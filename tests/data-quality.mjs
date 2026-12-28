@@ -3,7 +3,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync('src/server.js','utf8').replace('export default {','const handler = {');
 const context=vm.createContext({URL,URLSearchParams,Date,Number,encodeURIComponent,console,btoa,AbortSignal,fetch:(...a)=>globalThis.mockFetch(...a)});
-vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams,collectGazette,cleanGO}',context);
+vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams,collectGazette,cleanGO,tenderList}',context);
 const f=context.test;
 const go='<table><tr><td><a href="/government/government-orders/letter/">Letter No.42</a></td><td>Finance Department</td><td>Test record</td><td>2 July 2026</td><td><a href="https://cms.tn.gov.in/order.pdf">Official PDF</a></td></tr></table>';
 let g=f.parseGO(f.parseRows(go,'https://www.tamilnadudata.org/government/government-orders/'));assert.equal(g.records.length,1);assert.equal(g.records[0].recordType,'letter');assert.equal(g.status,'partial');assert.equal(g.sourceCount,469);
@@ -12,7 +12,7 @@ let ex=f.parseExtra(f.parseRows(extra,'https://stationeryprinting.tn.gov.in/extr
 const ord='<table><tr><!-- <td>bogus</td> --><td><a href="gazette_list_details.php?id=NTE=&amp;date=abc">51<br> dated:23-12-2026</a></td><td>Notifications</td></tr></table>';
 let o=f.parseOrdinary(f.parseRows(ord,'https://stationeryprinting.tn.gov.in/Gazette_Publications_2008.php'));assert.equal(o.records.length,1);assert.equal(o.records[0].issueNumber,51);assert.equal(o.status,'partial');
 let a=f.awardInfo({published_at:'2026-12-28',closing_at:'2024-01-11',awarded_at:'2024-03-01T18:02:47',value_inr:12340842,bids:[{status:'Accepted-AOC',bidder:'S Kannan',awarded_value_inr:12172827}]});assert.equal(a.award_date,'2024-03-01T18:02:47');assert.equal(a.award_amount,12172827);assert.equal(a.award_winner,'S Kannan');assert.equal(f.awardInfo({published_at:'2026-12-28',last_updated_at:'2026-12-28',value_inr:123}).award_date,null);assert.equal(f.awardInfo({value_inr:123,bids:[{status:'Accepted-AOC',bidder:'A',value_inr:111}]}).award_amount,null);
-let p=f.safeTenderParams(new URL('https://example.test/?status=awarded&published_from=2026-12-01&sort=published_desc'));assert.equal(p.get('sort'),'name_asc');assert.equal(p.has('published_from'),false);assert.equal(p.get('limit'),'10');
+let p=f.safeTenderParams(new URL('https://example.test/?status=awarded&published_from=2026-12-01&sort=published_desc'));assert.equal(p.get('sort'),'closing_desc');assert.equal(p.has('published_to'),false);assert.equal(p.has('published_from'),false);assert.equal(p.get('limit'),'10');
 // The live Gazette pages leave most </tr> and some </td> tags unclosed.
 const xrow=(n,d)=>`<tr><td>${n}</td><td>${d}</td><td><a href="extraordinary/x/${n}.pdf">Part II</a></td><td>Notification</td><td>Subject ${n}<td>Finance</td><td>G.O. ${n}</td>`;
 const xpage=rows=>'<table><tr><th>No</th></tr>'+rows+'</td></td></tr></table>';
@@ -25,6 +25,9 @@ const pages=empty=>async url=>{const y=Buffer.from(new URL(url).searchParams.get
 globalThis.mockFetch=pages(false);let y1=await f.collectGazette(2027);assert.equal(y1.status,'synced');assert.equal(y1.records.length,585);assert.equal(new Set(y1.records.map(r=>r.id)).size,585);
 globalThis.mockFetch=pages(true);let y2=await f.collectGazette(2027);assert.equal(y2.status,'partial');assert.equal(y2.records.length,581);
 globalThis.mockFetch=async()=>new Response('',{status:403});let y3=await f.collectGazette(2026);assert.equal(y3.status,'partial');assert.match(y3.extraordinary.error,/403/);
+// Awards: winner and value come from the tender detail when the list omits them; one failed lookup must not fail the page.
+const calls=[];globalThis.mockFetch=async url=>{calls.push(url);if(url.includes('?'))return Response.json({count:3,results:[{tender_id:'A_1',status:'awarded',closing_at:'2026-01-01',awarded_at:'2026-02-01',awarded_to:'Firm A',award_value_inr:100},{tender_id:'B_1',status:'awarded',closing_at:'2026-01-01',awarded_at:'2026-02-02',awarded_to:null,award_value_inr:null,value_inr:999},{tender_id:'C_1',status:'awarded',closing_at:'2026-01-01',awarded_at:'2026-02-03',value_inr:999}]});if(url.endsWith('C_1'))throw Error('timeout');return Response.json({bids:[{status:'Accepted-AOC',bidder:'Firm B',awarded_value_inr:200}]})};
+let aw=await f.tenderList(f.safeTenderParams(new URL('https://example.test/?status=awarded')));assert.equal(aw.results[1].award_winner,'Firm B');assert.equal(aw.results[1].award_amount,200);assert.equal(aw.results[2].award_amount,null);assert.equal(aw.results[2].award_detail_unavailable,true);assert.ok(!calls.some(u=>u.endsWith('A_1')));
 assert.equal(f.cleanGO({title:'Waiver of Rs.5,932.23 crore'}).amount,59322300000);
 assert.ok(fs.readFileSync('src/app.js','utf8').includes('collectorVersion==='+source.match(/COLLECTOR_VERSION=(\d+)/)[1]),'front end must expect the current collector version');
 console.log('Data quality checks passed');
