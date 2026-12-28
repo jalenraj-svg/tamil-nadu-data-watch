@@ -35,7 +35,7 @@ assert.equal(count("kind='letter' AND ref='Lr.Ms.No.182'"),1);
 // Search: words, prefixes, exact numbers, Tamil and filters.
 const search=async q=>(await (await get('/api/records?'+q)).json());
 assert.equal((await search('q=registration+hub')).count,1);assert.equal((await search('q=G.O.+164+hubs&group=orders')).results[0].ref,'G.O.(Ms) No.164');
-assert.equal((await search('q=registration+hub+16')).count,0);assert.equal((await search('q=%E0%AE%A8%E0%AF%80%E0%AE%B0%E0%AF%8D%E0%AE%B5%E0%AE%B3')).count,2);
+assert.equal((await search('q=registration+hub+16')).count,0);assert.equal((await search('q=%E0%AE%A8%E0%AF%80%E0%AE%B0%E0%AF%8D%E0%AE%B5%E0%AE%B3+subject')).count,2);
 assert.equal((await search('q='+encodeURIComponent('வணிக hubs'))).count,0);assert.ok((await search('q='+encodeURIComponent('குடிநீர் chennai')+'&group=orders')).count>0);
 assert.deepEqual((await search('q=commercial+dated+october+164&groups=1')).groups,{gazette:2});assert.equal((await search('q=%22%27%29+--')).count,0);
 assert.equal((await search('group=orders&from=2025-01-01&to=2025-12-31&dept=Commercial+Taxes+and+Registration')).count,2);
