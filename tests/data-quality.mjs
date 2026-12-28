@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=(fs.readFileSync('src/shared.js','utf8')+fs.readFileSync('src/server.js','utf8')).replace('export default {','const handler = {');
-const context=vm.createContext({URL,URLSearchParams,Date,Number,encodeURIComponent,console,btoa,AbortSignal,Response,SEED:{gos:[],tenders:[]},BACKFILL:{gazette:[],historical:[]},fetch:(...a)=>globalThis.mockFetch(...a)});
+const context=vm.createContext({englishQuery:q=>q,URL,URLSearchParams,Date,Number,encodeURIComponent,console,btoa,AbortSignal,Response,SEED:{gos:[],tenders:[]},BACKFILL:{gazette:[],historical:[]},fetch:(...a)=>globalThis.mockFetch(...a)});
 vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams,collectGazette,cleanGO,tenderList,tenderSearch,saveRecentAwards,topUpAwards,refresh,listPage}',context);
 const f=context.test;
 const go='<table><tr><td><a href="/government/government-orders/letter/">Letter No.42</a></td><td>Finance Department</td><td>Test record</td><td>2 July 2026</td><td><a href="https://cms.tn.gov.in/order.pdf">Official PDF</a></td></tr></table>';
