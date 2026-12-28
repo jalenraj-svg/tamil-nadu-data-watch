@@ -3,12 +3,16 @@
 Checked on 28 December 2026 with a web search, a page reader and a cloud browser outside India. "Not checked" means exactly that.
 A page marked *stored copy* was read from the page reader's saved copy of unknown date, because the site itself did not answer from abroad; its raw HTML and links were not seen.
 
-## Usable, best first
+## Main sources
 
 | Source | Holds | Count and years | Format | Terms | Limits | Overlap and use |
 |---|---|---|---|---|---|---|
 | [Reclaim Chennai tender archive](https://api.reclaim.city/docs/) (in use) | Tenders, bids with status, rank and remark, corrigenda, awards, evaluation papers and their text | 7,70,770 tenders, 13,40,533 bids, 23,030 corrigenda, 41,52,676 documents listed; since 2010 | JSON without a key; [bulk files](https://api.reclaim.city/tenders/v1/bulk) as Parquet, some as CSV | Describes the data as public records reproduced as published; asks to be cited. No formal licence stated for tenders | One privately funded server. Its rules ask users to honour a 5-minute cache and get in touch before heavy use. No tender request limit found | Bidder and evaluation details are now prepared on request (`tenderDetail`), not stored. |
-| [Internet Archive, Tamil Nadu Gazette](https://archive.org/advancedsearch.php) | A copy of each Gazette part, with subject and notification numbers | 15,633 items: 7,754 ordinary parts (first seen 7 January 2009, latest 23 December 2026), 7,879 extraordinary; from 1 December 2008 | JSON | No licence field on the item opened. The terms page did not load, so its terms were **not confirmed** | robots.txt closes only `/control/` and `/report/` | **Collector built** for ordinary parts: we have one row for an issue, the archive has each part with its subject. Extraordinary issues mostly overlap: of 9 issues missing on the official list, the archive had one (168 of 2025) |
+| [Internet Archive, Tamil Nadu Gazette](https://archive.org/advancedsearch.php) | A copy of each Gazette part, with subject and notification numbers | 15,633 items: 7,754 ordinary parts (first seen 7 January 2009, latest 23 December 2026), 7,879 extraordinary; from 1 December 2008 | JSON | Terms of 31 December 2014, read by the project lead in a browser: access is "for scholarship and research purposes only", and users agree not to collect or store personal data. Publishing here is not clearly allowed | robots.txt closes only `/control/` and `/report/` | **Not used.** A collector exists but is switched off. The official issue pages give the same parts, subjects and files. Extraordinary issues mostly overlap: of 9 issues missing on the official list, the archive had one (168 of 2025) |
+
+## Official Gazette: the parts of each ordinary issue
+
+Opened on 28 December 2026: the pages of issues 2 of 2010, 13 of 2016 and 50 of 2026, which our issue records already link to (`gazette_list_details.php`). They answered from abroad, without a login. Each lists the issue's parts (9, 8 and 4) with a PDF and the subjects. Stored until now: one record for a whole issue. The collector `readIssueParts` reads one issue at a time. Reuse terms: the site links to a policy PDF, not read.
 
 ## Official lists worth a look from India
 
@@ -40,7 +44,7 @@ Not checked at all: tntenders.gov.in, TNRDC, Highways, Water Resources, TWAD Boa
 
 ## Notes on the data
 
-- **Dates can disagree.** The Internet Archive dates ordinary issue 48 of 2026 to 12 December; the official list says 2 December. The collector leaves out every part whose issue has another date on the official list, and counts it.
+- **Dates can disagree.** The Internet Archive dates ordinary issue 48 of 2026 to 12 December; the official list says 2 December. The official date is used.
 - **A bid is not an award.** In tender 2024_TWAD_411238_1 the winner quoted ₹129.46 crore and the award is ₹112.80 crore, against an estimate of ₹97.30 crore.
 - **Evaluation papers** are often marked "released": the file is no longer offered, but its text can still be read. Papers marked "lost" have neither here.
 - **Left out on purpose** from the Gazette parts: name changes and private notices (Part VI, Section 4), appointments of named people (Part I), and parts whose subject says nothing beyond its weekly heading.

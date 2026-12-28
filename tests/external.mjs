@@ -23,9 +23,9 @@ const planning=recent(50,'2026-12-16','VI','1','Notification of interest to the 
 
 let p=w.parseGazetteParts(list);assert.equal(p.skipped,3,'private notices, appointments and lost certificates are left out');
 assert.deepEqual(p.records.map(r=>[r.id,r.ref,r.date,r.issue,r.origin,r.kind]),[
-  ['gazette-part-2016-03-30-13-iii-1b','Ordinary Gazette 13 · Part III – Section 1b','2016-03-30',13,'archive-org','ordinary'],
-  ['gazette-part-2016-03-30-13-vi-2','Ordinary Gazette 13 · Part VI – Section 2','2016-03-30',13,'archive-org','ordinary'],
-  ['gazette-part-2016-04-06-14-iv-2-t-sup','Ordinary Gazette 14 · Part IV – Section 2-T-Sup','2016-04-06',14,'archive-org','ordinary']]);
+  ['gazette-part-2016-03-30-13-iii-1b','Ordinary Gazette 13 · Part III – Section 1b','2016-03-30',13,'archive-org','part'],
+  ['gazette-part-2016-03-30-13-vi-2','Ordinary Gazette 13 · Part VI – Section 2','2016-03-30',13,'archive-org','part'],
+  ['gazette-part-2016-04-06-14-iv-2-t-sup','Ordinary Gazette 14 · Part IV – Section 2-T-Sup','2016-04-06',14,'archive-org','part']]);
 assert.match(p.records[0].title,/· PUBLIC WORKS DEPARTMENT - Adhoc Rules .* Subordinate Service$/,'the weekly heading is not part of the subject');
 assert.equal(p.records[0].source,'https://archive.org/details/in.gazette.tamilnadu.2016-03-30.Ordinary_13_Part-III_Section-1b');assert.match(p.records[0].archive,/^https:\/\/stationeryprinting\.tn\.gov\.in\//);
 p=w.parseGazetteParts([recent(48,'2026-12-12','II','1',aadhaar),planning]);
@@ -46,7 +46,7 @@ assert.equal(w.parseGazetteParts([{...list[0],date:'2016-03-31T00:00:00Z'},{...l
   await step();assert.equal(r.same,true,'unchanged: one request and no write');assert.equal(asked.at(-1),'1');
   total=52;await step();assert.equal(r.writes,0,'stored parts are not written again');assert.equal(sql.prepare('SELECT count(*) c FROM records').get().c,6);
   globalThis.fetch=async()=>Response.json({response:{numFound:99,docs:[{identifier:'x'}]}});await assert.rejects(step(),/earlier records kept/);globalThis.fetch=async()=>Response.json({error:'x'});await assert.rejects(step(),/Invalid archive response/);globalThis.fetch=realFetch;
-  const jobs=w.externalJobs();assert.ok(jobs.every(x=>w.EXTERNAL[x[2]]&&x[5]===3));assert.equal(jobs.at(-1)[0],'external:archive-org:2009');
+  assert.deepEqual(w.externalJobs(),[],'switched off');
 }
 { // Tender 2024_TWAD_411238_1: the accepted bid and the award differ, and must not be mixed up.
   const file=(id,filename,section,status,sha256)=>({document_id:id,filename,section,status,sha256,download_url:null,text_url:'https://api.reclaim.city/tenders/v1/documents/'+id+'/text'});
