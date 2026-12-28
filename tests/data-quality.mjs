@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync('src/server.js','utf8').replace('export default {','const handler = {');
-const context=vm.createContext({URL,URLSearchParams,Date,Number,encodeURIComponent,console});
-vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams}',context);
+const context=vm.createContext({URL,URLSearchParams,Date,Number,encodeURIComponent,console,btoa,AbortSignal,fetch:(...a)=>globalThis.mockFetch(...a)});
+vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams,collectGazette,cleanGO}',context);
 const f=context.test;
 const go='<table><tr><td><a href="/government/government-orders/letter/">Letter No.42</a></td><td>Finance Department</td><td>Test record</td><td>2 July 2026</td><td><a href="https://cms.tn.gov.in/order.pdf">Official PDF</a></td></tr></table>';
 let g=f.parseGO(f.parseRows(go,'https://www.tamilnadudata.org/government/government-orders/'));assert.equal(g.records.length,1);assert.equal(g.records[0].recordType,'letter');assert.equal(g.status,'partial');assert.equal(g.sourceCount,469);
@@ -13,4 +13,18 @@ const ord='<table><tr><!-- <td>bogus</td> --><td><a href="gazette_list_details.p
 let o=f.parseOrdinary(f.parseRows(ord,'https://stationeryprinting.tn.gov.in/Gazette_Publications_2008.php'));assert.equal(o.records.length,1);assert.equal(o.records[0].issueNumber,51);assert.equal(o.status,'partial');
 let a=f.awardInfo({published_at:'2026-12-28',closing_at:'2024-01-11',awarded_at:'2024-03-01T18:02:47',value_inr:12340842,bids:[{status:'Accepted-AOC',bidder:'S Kannan',awarded_value_inr:12172827}]});assert.equal(a.award_date,'2024-03-01T18:02:47');assert.equal(a.award_amount,12172827);assert.equal(a.award_winner,'S Kannan');assert.equal(f.awardInfo({published_at:'2026-12-28',last_updated_at:'2026-12-28',value_inr:123}).award_date,null);assert.equal(f.awardInfo({value_inr:123,bids:[{status:'Accepted-AOC',bidder:'A',value_inr:111}]}).award_amount,null);
 let p=f.safeTenderParams(new URL('https://example.test/?status=awarded&published_from=2026-12-01&sort=published_desc'));assert.equal(p.get('sort'),'name_asc');assert.equal(p.has('published_from'),false);assert.equal(p.get('limit'),'10');
+// The live Gazette pages leave most </tr> and some </td> tags unclosed.
+const xrow=(n,d)=>`<tr><td>${n}</td><td>${d}</td><td><a href="extraordinary/x/${n}.pdf">Part II</a></td><td>Notification</td><td>Subject ${n}<td>Finance</td><td>G.O. ${n}</td>`;
+const xpage=rows=>'<table><tr><th>No</th></tr>'+rows+'</td></td></tr></table>';
+const orow=(n,d)=>`<tr><!-- <td>x</td><td> --><td><a href="gazette_list_details.php?id=${n}">${n}<br>dated:${d}</a></td><td>Notifications`;
+let u1=f.parseExtra(f.parseRows(xpage(xrow(1,'02-01-2026')+xrow(2,'03-01-2026')+xrow(3,'04-01-2026')),'https://stationeryprinting.tn.gov.in/a.php'));
+assert.equal(u1.records.length,3);assert.equal(u1.records[1].title,'Subject 2');assert.equal(u1.records[1].department,'Finance');assert.equal(u1.records[2].goReference,'G.O. 3');assert.match(u1.records[2].source,/3\.pdf$/);
+let u2=f.parseOrdinary(f.parseRows(xpage(orow(1,'07-01-2026')+orow(2,'14-01-2026')),'https://stationeryprinting.tn.gov.in/a.php'));assert.equal(u2.records.length,2);
+// Year rollover: 2027 is collected beside 2026, and an empty new year stays partial.
+const pages=empty=>async url=>{const y=Buffer.from(new URL(url).searchParams.get('id'),'base64').toString(),extra=url.includes('extra_ordinary');const max=y==='2026'?(extra?530:51):(empty?0:2);let r='';for(let i=1;i<=max;i++)r+=(extra?xrow:orow)(i,'02-01-'+y);return new Response(xpage(r))};
+globalThis.mockFetch=pages(false);let y1=await f.collectGazette(2027);assert.equal(y1.status,'synced');assert.equal(y1.records.length,585);assert.equal(new Set(y1.records.map(r=>r.id)).size,585);
+globalThis.mockFetch=pages(true);let y2=await f.collectGazette(2027);assert.equal(y2.status,'partial');assert.equal(y2.records.length,581);
+globalThis.mockFetch=async()=>new Response('',{status:403});let y3=await f.collectGazette(2026);assert.equal(y3.status,'partial');assert.match(y3.extraordinary.error,/403/);
+assert.equal(f.cleanGO({title:'Waiver of Rs.5,932.23 crore'}).amount,59322300000);
+assert.ok(fs.readFileSync('src/app.js','utf8').includes('collectorVersion==='+source.match(/COLLECTOR_VERSION=(\d+)/)[1]),'front end must expect the current collector version');
 console.log('Data quality checks passed');
