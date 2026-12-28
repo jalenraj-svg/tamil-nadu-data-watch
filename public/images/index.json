@@ -1,1 +1,13 @@
-{"version":1,"topics":{},"records":{}}
+{
+ "version": 1,
+ "topics": {
+  "public": {
+   "path": "/images/topics/public.webp",
+   "width": 1200,
+   "height": 675,
+   "alt_en": "A village road, school building, water tank and hills",
+   "alt_ta": "கிராமச் சாலை, பள்ளிக் கட்டடம், குடிநீர்த் தொட்டி மற்றும் மலைகள்"
+  }
+ },
+ "records": {}
+}
