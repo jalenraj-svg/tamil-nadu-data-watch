@@ -17,6 +17,8 @@ assert.equal(r.s,200);assert.equal(r.b.added,1);assert.deepEqual(r.b.refused.map
 let row=sql.prepare("SELECT * FROM records").get();assert.equal(row.origin,'contributor');assert.equal(row.amount,250000000);assert.equal((await call('records',{records:[rec()]})).b.already_known,1);
 // Shown as not verified, and an official listing of the same order takes over.
 r=await c.w.fetch(new Request('https://site.test/api/record/'+encodeURIComponent(row.id)),env,{});assert.equal((await r.json()).verification.status,'pending');
+// What a site already gave can be asked beforehand, for one official site at a time.
+r=await call('known?host=www.karur.nic.in');assert.equal(r.b.count,1);assert.deepEqual(r.b.links,['karur.nic.in/files/go12.pdf']);assert.equal((await call('known?host=salem.nic.in')).b.count,0);for(const h of ['','%25','example.com','nic.in%27'])assert.equal((await call('known?host='+h)).s,400,h);
 // Work: nobody gets the same task twice while it is reserved.
 const a=(await call('work?kind=sites&limit=3')).b.tasks,b=(await call('work?kind=sites&limit=3')).b.tasks;assert.equal(a.length,3);assert.equal(b.length,3);assert.ok(!a.some(x=>b.some(y=>x.task===y.task)));assert.equal((await call('done',{task:a[0].task,note:'nothing public'})).b.ok,true);
 for(const [k,[u]] of Object.entries(c.sites))assert.ok(/^https:\/\//.test(u),k);
