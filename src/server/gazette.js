@@ -1,0 +1,12 @@
+// Official Gazette tables omit most </tr> and some </td> tags. As in the HTML spec, a new <tr> or <td> ends the previous one.
+function parseRows(html,url){
+  const cleaned=html.replace(/<!--[\s\S]*?-->/g,'').replace(/<script\b[\s\S]*?<\/script>/gi,'');
+  return cleaned.split(/<tr\b[^>]*>/i).slice(1).map(part=>part.split(/<\/tr\s*>|<\/table\s*>/i)[0].split(/<td\b[^>]*>/i).slice(1).map(cell=>{
+    const raw=cell.split(/<\/td\s*>/i)[0],links=!raw.includes('<')?[]:[...raw.matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)].map(a=>allowedLink(unentity(a[1]??a[2]??a[3]),url)).filter(Boolean);
+    return {text:unentity(raw.includes('<')?raw.replace(/<[^>]*>/g,' '):raw).replace(/\s+/g,' ').trim(),links};
+  })).filter(r=>r.length);
+}
+function audit(records,observed,minimum,extra={}){const expected=Math.max(observed,minimum);return {records,sourceCount:expected,observedRows:observed,parsedCount:records.length,missing:Math.max(0,expected-records.length),status:records.length<expected?'partial':'synced',...extra}}
+function parseExtra(rows,archive=GAZETTE,baseline=0){let out=[],keys=new Map();const numbered=rows.filter(c=>/^\d+$/.test(c[0]?.text)&&isoDMY(c[1]?.text)),listed=numbered.filter(c=>isoDMY(c[1].text)!=='1970-01-01'||c[4]?.text);
+ for(const c of listed){if(c.length<7)continue;const date=isoDMY(c[1].text),source=c[2].links[0],subject=c[4].text||c[6].text;if(!source||!subject)continue;const base='gazette-extra-'+date+'-'+c[0].text+'-'+encodeURIComponent(c[2].text.replace(/\s+/g,''));const n=(keys.get(base)||0)+1;keys.set(base,n);out.push({id:base+'-'+n,ref:'Extraordinary Gazette '+c[0].text+' · '+c[2].text,issueNumber:Number(c[0].text),department:c[5].text,title:subject,summary:subject,date,source,archive,gazette:true,edition:'extraordinary',goReference:c[6].text})}return audit(out,listed.length,baseline,{blank:numbered.length-listed.length})}
+function parseOrdinary(rows,archive=ORDINARY,baseline=0){const listed=rows.filter(c=>/^\d+\s*dated:/i.test(c[0]?.text)&&isoDMY(c[0].text));const out=[];for(const c of listed){if(c.length<2||!c[0].links[0])continue;const date=isoDMY(c[0].text),num=Number(c[0].text.match(/^\d+/)[0]);out.push({id:'gazette-ordinary-'+date+'-'+num,ref:'Ordinary Gazette '+num,issueNumber:num,department:'Stationery and Printing',title:'Ordinary Gazette issue '+num,summary:c[1].text,date,source:c[0].links[0],archive,gazette:true,edition:'ordinary'})}return audit(out,listed.length,baseline)}

@@ -1,7 +1,13 @@
 import fs from 'node:fs';
 import {createHash} from 'node:crypto';
-const get=x=>fs.readFileSync(x,'utf8');
-// Script and styles are static files with a versioned address, so browsers keep them and visits cost no Worker time.
-let page=get('src/index.html');
-for(const f of ['app.js','style.css']){const body=f==='app.js'?get('src/shared.js')+get('src/app.js'):get('src/'+f);fs.writeFileSync('public/'+f,body);page=page.replace('"/'+f+'"','"/'+f+'?v='+createHash('sha256').update(body).digest('hex').slice(0,10)+'"')}
-fs.writeFileSync('worker/index.js','const PAGE='+JSON.stringify(page)+';\n'+get('src/shared.js')+get('src/server.js').replace(/^export default /m,()=>get('src/records.js')+'\nexport default '));
+import {pathToFileURL} from 'node:url';
+// The source is kept in small files by subject and joined in this order. A name declared in one file is visible in all of them.
+const SERVER=['core','amounts','gazette','tenders','identity','store','sources','jobs','queue','coverage','search','pages','health','routes','main'],UI=['base','home','filters','navigation','browse','download','record','pictures','coverage','events'],STYLES=['style.css','style-search.css'];
+const get=x=>fs.readFileSync(new URL('../src/'+x,import.meta.url),'utf8');
+export const shared=()=>get('shared.js'),server=()=>SERVER.map(f=>get('server/'+f+'.js')).join(''),ui=()=>UI.map(f=>get('ui/'+f+'.js')).join(''),styles=()=>STYLES.map(get).join('');
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
+  // Script and styles are static files with a versioned address, so browsers keep them and visits cost no Worker time.
+  let page=get('index.html');
+  for(const [f,body] of [['app.js',shared()+ui()],['style.css',styles()]]){fs.writeFileSync('public/'+f,body);page=page.replace('"/'+f+'"','"/'+f+'?v='+createHash('sha256').update(body).digest('hex').slice(0,10)+'"')}
+  fs.writeFileSync('worker/index.js','const PAGE='+JSON.stringify(page)+';\n'+shared()+server());
+}

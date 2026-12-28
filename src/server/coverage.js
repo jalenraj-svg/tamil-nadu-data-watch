@@ -1,0 +1,36 @@
+// Counts, department lists and latest entries, prepared once so that visits need no counting.
+async function buildCoverage(env,working=false){
+  const batch=await env.DB.batch([
+    env.DB.prepare("SELECT kind,CAST(substr(date,1,4) AS INTEGER) y,count(*) c FROM records WHERE same_as IS NULL GROUP BY 1,2"),
+    env.DB.prepare("SELECT grp,dept,count(*) c FROM records WHERE same_as IS NULL GROUP BY 1,2 ORDER BY c DESC LIMIT 3000"),
+    env.DB.prepare("SELECT * FROM records WHERE grp='o' AND same_as IS NULL ORDER BY date DESC,n LIMIT 6"),
+    env.DB.prepare("SELECT * FROM records WHERE grp='g' ORDER BY date DESC,n LIMIT 6"),
+    env.DB.prepare("SELECT name,kind,part,label,year,listed,stored,note,error,done_at FROM jobs WHERE kind<>'watch'"),
+    env.DB.prepare("SELECT count(*) c,sum(changed_at IS NOT NULL) changed,min(first_closing_at) f FROM tender_watch")]),[years,rawDepts,latestO,latestG,jobs,watch]=batch.map(r=>r.results),latestMeta=batch.at(-1).meta;
+  const variants={o:{},g:{},d:{}},totals={o:{},g:{},d:{}};for(const d of rawDepts){const name=canonDept(d.dept);(variants[d.grp][name]??=[]).push(d.dept);totals[d.grp][name]=(totals[d.grp][name]||0)+d.c}
+  await writeCache(env,'deptmap',variants);
+  const depts=['o','g','d'].flatMap(grp=>Object.entries(totals[grp]).filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,150).map(([dept,c])=>({grp,dept,c})));
+  // Newest open tenders from the copy refreshed every three hours, so the home page never waits for the archive.
+  const copy=await readCache(env,'tenders'),nowIST=new Date(Date.now()+19800000).toISOString().slice(0,19),newest=(copy?.data?.results||[]).filter(t=>t.closing_at>nowIST&&!(t.published_at&&t.closing_at<t.published_at)).slice(0,3).map(t=>({tender_id:t.tender_id,title:str(t.title).slice(0,400),short_name:t.short_name||undefined,organisation:t.organisation,status:'live',value_inr:t.value_inr??null,published_at:t.published_at,closing_at:t.closing_at}));
+  const data={working,years,depts,latest:{orders:latestO.map(r=>shape(r)),gazette:latestG.map(r=>shape(r)),tenders:newest,tendersAt:copy?.updated||null},watch:watch[0],
+    gazette:jobs.filter(j=>j.kind==='extraordinary'||j.kind==='ordinary').map(j=>({edition:j.kind,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
+    sites:jobs.filter(j=>j.kind==='site').map(j=>({site:j.part,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),documents:jobs.filter(j=>j.kind==='docs').reduce((n,j)=>({lists:n.lists+1,read:n.read+(j.done_at?1:0)}),{lists:0,read:0}),
+    orders:jobs.filter(j=>j.kind==='go').map(j=>({dept:j.label,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
+    tenders:jobs.filter(j=>j.kind==='tcount').map(j=>({year:j.year,count:j.listed,checked:j.done_at,...(j.note?JSON.parse(j.note):{})})),
+    pending:jobs.filter(j=>!j.done_at&&!['docs','notes','links','dedupe','plan'].includes(j.kind)).length,failing:jobs.filter(j=>j.error).length};
+  const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 AND same_as IS NULL UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(r=>shape(r));
+  const listed=recent.map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),series=new Map();
+  // One entry per document and at most two from a run of near-identical subjects.
+  const top=listed.filter(x=>{const key=x.title.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff]+/g,'').slice(0,45),n=series.get(key)||0;if(docs.has(x.source)||n>=2)return false;docs.add(x.source);series.set(key,n+1);return true}).slice(0,20);
+  await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top});data.priority=top.slice(0,5);
+  // One checkpoint a day: the first counts after midnight, for before-and-after reports.
+  const day='checkpoint:'+todayIST(),size=latestMeta?.size_after||null;data.storage=size;
+  if(!await env.DB.prepare('SELECT 1 FROM source_cache WHERE name=?').bind(day).first())await writeCache(env,day,{years:data.years,pending:data.pending,watch:data.watch,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),storage:size});
+  await writeCache(env,'coverage',data);
+  // A total appears on the home page only once every year has been counted.
+  await writeCache(env,'home',{total:years.reduce((n,y)=>n+y.c,0),years:data.years.reduce((m,y)=>{const k=m[y.kind]??={count:0,from:9999,to:0};k.count+=y.c;k.from=Math.min(k.from,y.y);k.to=Math.max(k.to,y.y);return m},{}),depts,latest:data.latest,priority:data.priority,...(data.tenders.every(t=>t.count!=null)?{tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),awards:data.tenders.reduce((n,t)=>n+(t.awarded||0),0)}:{}),watch:data.watch,working,pending:data.pending});
+  return data;
+}
+async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELECT body,updated_at FROM source_cache WHERE name=?').bind(name).first();if(!row)return json({error:'This page is being prepared. Please try again in a few minutes.'},503);return new Response(row.body.replace(/^\{/,'{"updated":"'+row.updated_at+'",'),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'public, max-age='+seconds,'x-content-type-options':'nosniff'}})}
+// The shape the site already uses for a record.
+function shape(r,full=false){const x=r.extra?JSON.parse(r.extra):{},g=r.grp==='g';const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:x.amount??r.amount??null,...(r.amb&&x.amount==null?{amountAmbiguous:true}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc}else if(x.facts)out.read=true;out.rev=revision(out);return out}

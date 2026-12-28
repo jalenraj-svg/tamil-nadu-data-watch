@@ -31,10 +31,9 @@ GitHub main ──> Cloudflare builds and deploys automatically (about a minute)
 
 | Path | What it holds |
 |---|---|
-| `src/server.js` | Requests, tender search, corrections form, schedules |
-| `src/records.js` | Database, collection queue, parsers, duplicates, search, record pages, health checks |
+| `src/server/` | The Worker, in small files by subject: `amounts` and `identity` (what a record says), `store` (duplicates, revisions), `sources` and `jobs` (collectors), `queue`, `coverage`, `search`, `tenders`, `pages`, `health`, `routes`, `main` |
 | `src/shared.js` | Rules used by server and browser: government terms, topics, priority points, infographic |
-| `src/app.js`, `src/index.html`, `src/style.css` | Interface |
+| `src/ui/`, `src/index.html`, `src/style.css`, `src/style-search.css` | Interface, also by subject: `base` (words and formats), `home`, `filters`, `navigation`, `browse`, `download`, `record`, `pictures`, `coverage`, `events` |
 | `worker/index.js`, `public/app.js`, `public/style.css` | **Generated.** Never edit by hand; run `npm run assemble` |
 | `drizzle/` | Database migrations, numbered, additive only |
 | `public/images/` | Illustrations (ChatGPT) |
@@ -199,7 +198,8 @@ GitHub Issues is the only task list.
 - Before merging, bring in the latest `main` and run the tests again: `git fetch origin && git merge origin/main && npm run assemble && npm test`
 - **Conflict in a generated file** (`worker/index.js`, `public/app.js`, `public/style.css`): do not edit it. Resolve the files in `src/`, run `npm run assemble`, and commit the result.
 - Conflict in `src/`: keep both changes. If you are not sure what the other one meant, ask in its issue.
-- Two people should not work on `src/records.js` or `src/shared.js` at the same time. Name the files you will change when you claim.
+- The source files are joined in the order given in `scripts/assemble.mjs`, so a name used in one file must not be declared again in another.
+- Two people should not work on the same source file at the same time. Name the files you will change when you claim.
 - Avoid 03:45–05:30 IST for merging: the nightly run and the pictures are being published.
 
 ## 13. Known issues

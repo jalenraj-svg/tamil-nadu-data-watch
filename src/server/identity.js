@@ -1,0 +1,44 @@
+// Searchable records database, the collection queue that fills it, and the record pages built from it.
+const GO_PORTAL='https://www.tn.gov.in/go.php',GO_DEPTS='https://www.tn.gov.in/godept_list.php';
+// Other official lists: one page each, or one page for each department and financial year.
+const SITES={tnpcb:'https://tnpcb.gov.in/tamil/publicGOs.php',dte:'https://dte.tn.gov.in/Govt_orders',acts:'https://www.tn.gov.in/act_ordinances.php'};
+const docsPage=(dept,fy)=>'https://www.tn.gov.in/document.php?dep_id='+btoa(String(dept))+'&year='+btoa(fy)+'&cate_name=YWxs',fyOf=y=>y+'-'+(y+1),DOCS_FIRST_YEAR=2014;
+const DEPTS={1:'Social Justice',2:'Agriculture - Farmers Welfare',3:'Animal Husbandry, Dairying, Fisheries and Fishermen Welfare',4:'BC, MBC & Minorities Welfare',5:'Co-operation, Food and Consumer Protection',6:'Commercial Taxes and Registration',7:'Energy',8:'Environment, Climate Change and Forests',9:'Finance',10:'Handlooms, Handicrafts, Textiles and Khadi',11:'Health and Family Welfare',12:'Higher Education',13:'Highways and Minor Ports',14:'Home, Prohibition and Excise',15:'Housing and Urban Development',16:'Industries, Investment Promotion & Commerce',17:'Artificial Intelligence, Information Technology and Digital Services',18:'Labour Welfare and Skill Development',19:'Law',21:'Municipal Administration and Water Supply',22:'Human Resources Management',23:'Planning and Development',24:'Public',26:'Revenue and Disaster Management',27:'Rural Development and Panchayat Raj',28:'School Education',29:'Micro, Small and Medium Enterprises',30:'Social Welfare and Women Empowerment',31:'Tamil Development and Information',32:'Tourism, Culture and Special Initiatives',33:'Transport',34:'Youth Welfare and Sports Development',35:'Welfare of Differently Abled Persons',38:'Public (Elections)',41:'Special Programme Implementation',42:'Public Works',44:'Water Resources',45:'Natural Resources',46:'Hindu Religious and Charitable Endowments'};
+const GAZETTE_FIRST_YEAR=2008,TENDER_FIRST_YEAR=2010,WATCH_PAGES=100;
+// The free plan allows 100,000 row writes a day. Backfill stops at this many so that nightly updates always fit.
+const WRITE_BUDGET=85000;
+// The free plan holds 500 MB in one database. Backfill stops before that; daily updates continue.
+const STORAGE_LIMIT=420e6;
+const slug=s=>str(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
+const plain=s=>unentity(str(s).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
+const deptName=s=>str(s).replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s+(Department|Dept\.?)\.?$/i,'').trim()||'Not stated';
+// One name for the many ways the official lists write a department: capitals, addresses, section names, typing slips.
+const DEPT_KEYS=new Map(Object.values(DEPTS).map(d=>[slug(d),d]));
+const canonCache=new Map();
+function canonDept(raw){let out=canonCache.get(raw);if(out)return out;let s=str(raw).replace(/lesislative/i,'Legislative').replace(/\s*,?\s*(Chepauk|Fort St\.? George|Secretariat)?\s*,?\s*Chennai\s*[-–—]*\s*[\d ]*\.?\s*$/i,'').replace(/\s+(Department|Dept\.?)\s*(\([^)]*\))?\.?$/i,'').replace(/[\s,.]+$/,'').trim();
+  if(/legislative assembly/i.test(s))s='Tamil Nadu Legislative Assembly Secretariat';else if(/election commission of india/i.test(s))s='Election Commission of India';else if(/state election commission/i.test(s))s='Tamil Nadu State Election Commission';
+  const known=DEPT_KEYS.get(slug(s));if(known)s=known;else if(s===s.toUpperCase())s=s.toLowerCase().replace(/(^|[\s(,.\/-])([a-z])/g,(_,a,b)=>a+b.toUpperCase()).replace(/ (And|Of|The|For|In)(?= )/g,x=>x.toLowerCase());
+  out=s||str(raw);if(canonCache.size<3000)canonCache.set(raw,out);return out}
+const docName=u=>{try{return decodeURIComponent(new URL(u).pathname.split('/').pop()).toLowerCase().replace(/\.pdf$/,'').trim()}catch{return ''}};
+const goPage=(dept,year)=>GO_PORTAL+'?dep_id='+btoa(String(dept))+'&year='+btoa(String(year));
+// "G.O.(Ms) No.164" of 2026 becomes ms-164-2026. Used only to suggest related records, together with the department.
+function goKey(ref,year){const m=str(ref).toLowerCase().replace(/[^a-z0-9]/g,'').match(/^g[o0](ms|rt|[1-4]?d|p)?(?:no)?(\d+)/);return m&&year?(m[1]||'x')+'-'+Number(m[2])+'-'+year:null}
+function citedKey(text,fallbackYear){const m=str(text).match(/G\.?\s*[O0]\.?\s*\(?\s*(Ms|Rt|[1-4]?D|P)\.?\s*\)?\.?\s*(?:No)?s?\.?\s*(\d+)/i);if(!m)return null;const y=str(text).match(/\b(?:19|20)\d\d\b/g);return m[1].toLowerCase()+'-'+Number(m[2])+'-'+(y?y.at(-1):fallbackYear)}
+// One department and year on the official portal. Entries are blocks, not table rows.
+function parseGoPage(html,dept,year){
+  const archive=goPage(dept,year),blocks=html.split('row go-list').slice(1),out=[],seen=new Map();let skipped=0,repeated=0;
+  for(const b of blocks.reverse()){ // oldest first, so an existing record keeps its address when a later entry reuses its file
+    const date=isoDMY(b.match(/<b>\s*(\d{2}-\d{2}-\d{4})/)?.[1]),head=b.match(/event-name[^>]*>([\s\S]*?)<\/h4>/i)?.[1]||'',ref=plain(head),title=plain(b.match(/event-detail[^>]*>([\s\S]*?)<\/p>/i)?.[1]);
+    const link=allowedLink(unentity(b.match(/href\s*=\s*['"]([^'"]+\.pdf[^'"]*)['"]/i)?.[1]),archive);
+    if(!date||!/^(19|20)/.test(date)||!ref||!title){skipped++;continue}
+    const alt=slug(ref)+'-'+date;let id='go-'+(slug(docName(link))||dept+'-'+alt);const prior=seen.get(id);
+    if(prior){if(prior.has(alt)){repeated++;continue}prior.add(alt);id+='-'+alt}else seen.set(id,new Set([alt]));
+    const a=cleanGO({title,summary:'',department:''}),letter=!/^g\.?\s*[o0]/i.test(ref);
+    out.push({id,alt,grp:'o',kind:letter?'letter':'go',ref,dept:DEPTS[dept]||deptName(dept),title,date,amount:a.amount??null,amb:a.amountAmbiguous?1:null,source:link||archive,archive,origin:'portal',go_key:goKey(ref,date.slice(0,4))});
+  }
+  const years=[...new Set([...html.matchAll(/year=([A-Za-z0-9+/]+={0,2})/g)].map(m=>{try{return atob(m[1])}catch{return ''}}).filter(y=>/^(19|20)\d\d$/.test(y)))].map(Number);
+  return {records:out,listed:blocks.length,skipped,repeated,years};
+}
+const gazetteRow=r=>{const a=cleanGO({title:r.title,summary:'',department:''}),ord=r.edition==='ordinary';return {id:r.id,grp:'g',kind:r.edition,ref:r.ref,dept:deptName(unentity(r.department)),title:ord?r.title+(r.summary?' · '+unentity(r.summary):''):a.title,date:r.date,issue:r.issueNumber,amount:a.amount??null,amb:a.amountAmbiguous?1:null,source:r.source,archive:r.archive,origin:'gazette',go_ref:str(unentity(r.goReference)).slice(0,300)||null,go_key:citedKey(r.goReference,r.date.slice(0,4))}};
+// Issue numbers absent from the official list, below its highest number.
+function issueGaps(records){const have=new Set(records.map(r=>r.issue)),max=Math.max(0,...have),gaps=[];for(let i=1;i<=max;i++)if(!have.has(i))gaps.push(i);return {max,gaps}}

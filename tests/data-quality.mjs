@@ -1,8 +1,9 @@
 // Parsers, amounts and tender rules, run against small samples of the official formats.
 import assert from 'node:assert/strict';
+import {shared,server} from '../scripts/assemble.mjs';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const source=fs.readFileSync('src/shared.js','utf8')+fs.readFileSync('src/server.js','utf8').replace(/^export default /m,()=>fs.readFileSync('src/records.js','utf8')+'\nconst handler = ');
+const source=shared()+server().replace(/^export default /m,()=>'const handler = ');
 const context=vm.createContext({setTimeout,clearTimeout,URL,URLSearchParams,Date,console,btoa,atob,AbortSignal,Response,Request,crypto,TextEncoder,PAGE:'',fetch:(...a)=>globalThis.mockFetch(...a)});
 vm.runInContext(source+';globalThis.test={parseRows,parseExtra,parseOrdinary,awardInfo,safeTenderParams,cleanGO,tenderList,tenderSearch,saveRecentAwards,SITE_PARSERS,parseDocs,orderKey,sameOrder,SITES}',context);
 const f=context.test,plainOf=x=>JSON.parse(JSON.stringify(x));
