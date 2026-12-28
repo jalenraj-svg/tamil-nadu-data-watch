@@ -1,0 +1,9 @@
+2009 {"listed":493,"files":17,"fetched":17,"bytes":531321,"read_ms":289,"fetch_ms":10034,"ocr":0,"left":0,"official":16,"partial":14,"conflict":0,"unread":1} 
+2011 {"listed":796,"files":17,"fetched":17,"bytes":1921835,"read_ms":3092,"fetch_ms":9418,"ocr":1,"left":0,"official":27,"partial":2,"conflict":0,"unread":1} 
+2013 {"listed":664,"files":17,"fetched":17,"bytes":714146,"read_ms":303,"fetch_ms":9339,"ocr":0,"left":0,"official":15,"partial":18,"conflict":0,"unread":2} 
+2015 {"listed":312,"files":17,"fetched":17,"bytes":455199,"read_ms":163,"fetch_ms":6137,"ocr":0,"left":0,"official":9,"partial":3,"conflict":0,"unread":7} 
+2017 {"listed":778,"files":17,"fetched":17,"bytes":2733508,"read_ms":554,"fetch_ms":11241,"ocr":0,"left":0,"official":50,"partial":1,"conflict":0,"unread":6} 
+2019 {"listed":705,"files":17,"fetched":17,"bytes":5115514,"read_ms":343,"fetch_ms":13476,"ocr":0,"left":0,"official":20,"partial":9,"conflict":0,"unread":0} 
+2021 {"listed":838,"files":17,"fetched":17,"bytes":2962463,"read_ms":427,"fetch_ms":13454,"ocr":0,"left":0,"official":15,"partial":8,"conflict":0,"unread":4} 
+2023 {"listed":689,"files":17,"fetched":17,"bytes":3362985,"read_ms":341,"fetch_ms":13933,"ocr":0,"left":0,"official":15,"partial":4,"conflict":0,"unread":0} 
+2025 {"listed":878,"files":17,"fetched":17,"bytes":5148082,"read_ms":425,"fetch_ms":13689,"ocr":0,"left":0,"official":16,"partial":1,"conflict":0,"unread":0} 
