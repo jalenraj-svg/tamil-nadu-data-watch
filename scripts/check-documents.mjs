@@ -9,7 +9,7 @@ import {pathToFileURL} from 'node:url';
 import {server,shared} from './assemble.mjs';
 import {readPdf,fileFor} from './read-documents.mjs';
 const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',DIR='public/checks',PAGES=3,RUN_TIME=18*60000,DOC_TIME=2*60000,AT_ONCE=2;
-export function rules(){const c=vm.createContext({URL,URLSearchParams,TextEncoder,btoa,atob,console});vm.runInContext('const PAGE="";'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={goKey,MONEY,rupees,titleWords}',c);return c.t}
+export function rules(){const c=vm.createContext({URL,URLSearchParams,TextEncoder,btoa,atob,console});vm.runInContext('const PAGE="";'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={goKey,MONEY,rupees,titleWords,subjectFinancial}',c);return c.t}
 const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'],two=n=>String(n).padStart(2,'0');
 const isoOf=(d,m,y)=>{const s=y+'-'+two(m)+'-'+two(d);return new Date(s+'T00:00:00Z').toJSON()?.slice(0,10)===s?s:null};
 // All dates in a text with their place, written 14.12.2026, 14/12/2026, December 22, 2026 or 22nd December 2026.
@@ -29,6 +29,13 @@ const letters=s=>String(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,'');
 const SMALL='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),
   TENS='twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
 export function wordsAmount(text){
+  // Indian financial documents may spell a four-digit crore figure as "one thousand fifty crore".
+  const large=text.toLowerCase().match(/^([a-z\s-]*\bthousand\b[a-z\s-]*)\s+crores?\b(.*)$/);
+  if(large&&!/\b(?:crores?|lakhs?|lacs?|million)\b/.test(large[1])){
+    const cr=wordsAmount(large[1]),tail=large[2].trim().replace(/^and\s+/,'');const remainder=tail?wordsAmount(tail):0;
+    if(cr>=1000&&remainder!=null&&remainder<1e7&&Number.isSafeInteger(cr*1e7+remainder))return cr*1e7+remainder;
+    return null;
+  }
   const parts=text.toLowerCase().replace(/-/g,' ').trim().split(/\s+/).filter(w=>w!=='and');
   let sum=0,group=0,previous=Infinity,unit=false,hundred=false;
   for(const w of parts){
@@ -41,8 +48,8 @@ export function wordsAmount(text){
   }
   const value=sum+group;return Number.isSafeInteger(value)&&value>0?value:null;
 }
-const GRANT=/\b(?:(?:hereby\s+(?:accords?|accorded|grants?|granted))\s+|(?:the\s+)?government(?:\s*,\s*after[^,.]{1,100},\s+(?:(?:has|have)\s+)?(?:accords?|accorded|grants?|granted)|\s+(?:accords|grants))\s+)(?:necessary\s+)?(?:(?:administrative\s+(?:and\s+financial\s+)?|financial\s+(?:and\s+administrative\s+)?)sanction|sanction)\b|\b(?:(?:administrative\s+(?:and\s+financial\s+)?|financial\s+(?:and\s+administrative\s+)?)sanction)\s+is\s+hereby\s+accorded\b/gi;
-const ORDER=/^\s*(?:ORDER|ஆணை)\s*[:.]?\s*$/im;
+const GRANT=/\b(?:(?:hereby\s+(?:accords?|accorded|grants?|granted))\s+|(?:the\s+)?government(?:\s*,\s*after[^,.]{1,100},\s+(?:(?:has|have)\s+)?(?:accords?|accorded|grants?|granted)|\s+(?:accords|grants))\s+)(?:necessary\s+)?(?:(?:administrative\s+(?:and\s+financial\s+)?|financial\s+(?:and\s+administrative\s+)?)sanction|sanction)\b|\b(?:(?:administrative\s+(?:and\s+financial\s+)?|financial\s+(?:and\s+administrative\s+)?)sanction)\s+is\s+hereby\s+accorded\b|\bfinancial\s+sanction\s+is\s+accorded\b/gi;
+const ORDER=/^\s*(?:ORDER|ஆணை)\s*(?:[:.]\s*|$)/im;
 const NOT_GRANT=/\b(?:requested?|propos(?:al|ed)|recommend(?:ed|ation)?|previously|earlier|already|not|subject to|if|would|may|estimated?|estimate|ceiling|up to|maximum|per\s+(?:unit|person|head|beneficiary|month|year|day)|each|revised|release|releases|released|releasing|instalment|installment|vide|in the .*?read above)\b/i;
 export function documentFinancial(pages,total,t,identity){
   const good=pages.filter(p=>p.method!=='failed'&&p.text?.trim()).sort((a,b)=>a.page-b.page),state={status:'partial',pagesChecked:good.length,...(Number.isInteger(total)?{pagesTotal:total}:{})};
@@ -55,15 +62,20 @@ export function documentFinancial(pages,total,t,identity){
     for(const g of text.matchAll(GRANT)){
       // Keep the sentence before the grant in view to reject retrospective / conditional references.
       const before=text.slice(Math.max(0,g.index-180),g.index).split(/(?<=[.!?;])\s+/).at(-1);
-      if(NOT_GRANT.test(before))continue;
+      const paired=/^financial\s+sanction\s+is\s+accorded$/i.test(g[0]);
+      // A passive grant is accepted only as the continuation of a current explicit administrative grant.
+      if(paired&&!/\band\s*$/i.test(before))continue;
+      if(paired&&!all.some(a=>a.page===p.page&&a.type==='administrative'))continue;
+      const examined=/\bgovernment\s*,?\s+after\s+(?:careful\s+)?(?:examination|consideration)\s+of\s+the\s+proposal\b/i.test(before)&&/^hereby/i.test(g[0]);
+      if(NOT_GRANT.test(examined?before.replace(/\bproposal\b/i,''):before))continue;
       const tail=text.slice(g.index+g[0].length,g.index+g[0].length+340);
       const money=tail.match(new RegExp(t.MONEY.source,'i'));if(!money)continue;
       const lead=tail.slice(0,money.index),end=tail.slice(money.index+money[0].length);
       // No crossing a sentence or a paragraph number to match an unrelated amount.
-      if(lead.length>280||/[.!?;]\s+(?:[A-Z]|\d)/.test(lead)||NOT_GRANT.test(lead)||!/(?:^\s*(?:of|for)\s+(?:a\s+)?(?:sum\s+of\s+|amount\s+of\s+)?$|\b(?:at|of|for|to)\s+(?:a\s+)?(?:(?:total|project)\s+)*(?:cost|sum|amount)\s+of\s*$|\b(?:cost|sum|amount)\s+of\s*$)/i.test(lead))continue;
+      if(lead.length>280||/[.!?;]\s+(?:[A-Z]|\d)/.test(lead)||NOT_GRANT.test(lead)||!/(?:^\s*(?:of|for)\s+(?:a\s+)?(?:sum\s+of\s+|amount\s+of\s+)?$|\b(?:at|of|for|to)\s+(?:a\s+)?(?:(?:total|project)\s+)*(?:cost|sum|amount|claim)\s+of\s*$|\b(?:cost|sum|amount|claim)\s+of\s*$)/i.test(lead))continue;
       if(!/^(?:Rs|₹|ரூ)/i.test(money[0])||/^\s*(?:\/-\s*|[-/]\s*)?(?:for\s+(?:each|release)|per\b|each\b|x\s*\d|to\s+Rs|to\s+₹|[\d,]+\d)/i.test(end)){ambiguous=true;continue}
       const value=t.rupees(money[1],money[2]);if(!Number.isSafeInteger(value)||value<=0||!money[2]&&/^\s*(?:cr|la[kc]|கோ|இல|லட)/i.test(end)){ambiguous=true;continue}
-      const inWords=end.match(/^\s*(?:\/-\s*|\/\s*|-\s*)?\(\s*Rupees\s+([a-z\s-]+?)\s+only\s*\)/i);
+      const inWords=end.match(/^\s*(?:\/-\s*|\/\s*|-\s*)?\(\s*(?:Rupees\s+)?([a-z\s-]+?)\s+only\s*\)/i);
       const agrees=inWords?wordsAmount(inWords[1])===value:false;
       if(inWords&&!agrees){ambiguous=true;continue}
       // If another figure follows as a second grant, the other grant is handled independently.
@@ -73,7 +85,18 @@ export function documentFinancial(pages,total,t,identity){
       all.push({value,page:p.page,method:p.method,kind:'sanction',type,evidence:money[0].trim(),agrees});
     }
   }
-  const values=new Set(all.map(a=>a.value));if(ambiguous||values.size>1)return {...state,status:'review'};
+  const values=new Set(all.map(a=>a.value));if(ambiguous)return {...state,status:'review'};
+  if(values.size>1){
+    // Do not sum different grants. A single distinct financial sanction and a single
+    // administrative approval are two complementary facts, not two separate costs.
+    const admin=all.filter(a=>a.type==='administrative'),fin=all.filter(a=>a.type==='financial');
+    const verified=group=>group.length&&new Set(group.map(a=>a.value)).size===1&&(group.find(a=>a.method==='text'||a.agrees)||new Set(group.map(a=>a.page)).size>=2&&group[0]);
+    const a=verified(admin),f=verified(fin);
+    if(a&&f&&a.value!==f.value&&all.every(x=>x.type==='administrative'||x.type==='financial')){
+      const {agrees,...fact}=f;return {...state,status:'found',...fact,kind:'financial-sanction',items:[{kind:'financial-sanction',value:f.value,page:f.page,method:f.method},{kind:'administrative-sanction',value:a.value,page:a.page,method:a.method}]};
+    }
+    return {...state,status:'review'};
+  }
   if(values.size===1){
     const a=all.find(x=>x.method==='text'||x.agrees)||all[0];
     if(a.method==='text'||a.agrees||new Set(all.map(x=>x.page)).size>=2){
@@ -104,9 +127,19 @@ export function checkDocument(r,pages,t,total){
   }
   if(r.amount!=null)for(const m of all.matchAll(new RegExp(t.MONEY.source,'gi'))){const v=t.rupees(m[1],m[2]);if(v!=null&&Math.abs(v-r.amount)<1){out.amount='ok';break}}
   const words=t.titleWords(r.title),there=t.titleWords(all);let n=0;for(const w of words)if(there.has(w))n++;if(words.size&&n/words.size>=.6)out.subject='ok';
-  if(r.recordType==='go'&&r.amount==null&&!r.amountAmbiguous){
+  if(r.recordType==='go'&&r.amount==null){
     const own=headings(first.text,year,t)[0];
     extra.financial=documentFinancial(read,total,t,out.ref==='ok'&&out.date==='ok'&&out.subject==='ok'&&own?.key===t.goKey(r.ref,year)&&own?.date===r.date);
+    if(r.amountAmbiguous&&extra.financial.status==='found'){
+      const listed=t.subjectFinancial(r.title),f=extra.financial;
+      const matches=listed&&listed.primary.value===f.value;
+      // A verified financial sanction can corroborate one explicitly labelled subject figure
+      // without claiming that other list-only figures were verified too.
+      if(!f.items&&f.type==='financial'&&matches){f.kind='financial-sanction';f.items=[{kind:f.kind,value:f.value,page:f.page,method:f.method}]}
+      const disagrees=listed&&((f.type==='financial'&&!matches)||f.items?.some(a=>listed.items.some(b=>b.kind===a.kind&&b.value!==a.value)));
+      if(disagrees){out.amount='differs';extra.financial={status:'review',pagesChecked:f.pagesChecked,pagesTotal:f.pagesTotal}}
+      else if(!f.items)extra.financial={status:'review',pagesChecked:f.pagesChecked,pagesTotal:f.pagesTotal};
+    }
     if(extra.financial.status==='found')out.amount='ok';
   }
   const f=Object.values(out),s=f.includes('differs')?'conflict':f.every(x=>x==='ok'||x==='none')?'official':out.ref==='ok'||out.date==='ok'&&out.subject==='ok'?'partial':'unread';
@@ -117,7 +150,7 @@ export async function main(limit,began=Date.now()){
   let rows=[];try{rows=JSON.parse(fs.readFileSync(file,'utf8'))}catch{}
   const answer=await fetch(SITE+'/api/documents-to-check');if(answer.status===503||answer.status===404){console.log('No list of documents yet');return}if(!answer.ok)throw Error('List HTTP '+answer.status);
   // The same version of a record is not compared twice, unless it could not be read before.
-  const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[x.id+x.rev,x])),list=(await answer.json()).results.filter(r=>{const d=done.get(r.id+r.rev);return !d||r.recordType==='go'&&r.amount==null&&!r.amountAmbiguous&&!d.financial&&d.s!=='unread'}).slice(0,limit),tally={};let silent=0,left=0;
+  const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[x.id+x.rev,x])),list=(await answer.json()).results.filter(r=>{const d=done.get(r.id+r.rev);return !d||r.recordType==='go'&&r.amount==null&&!d.financial&&d.s!=='unread'}).slice(0,limit),tally={};let silent=0,left=0;
   const save=()=>fs.writeFileSync(file,'[\n'+rows.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n');
   await Promise.all(Array.from({length:AT_ONCE},async()=>{for(let r;r=list.shift();){
     if(silent>=6||Date.now()-began>RUN_TIME){left++;continue}
@@ -127,7 +160,7 @@ export async function main(limit,began=Date.now()){
       if(!pages){
         silent++;const pdf=await fetch(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf',{signal:AbortSignal.timeout(60000)});if(pdf.status<500)silent=0;if(!pdf.ok)throw Error('HTTP '+pdf.status);
         const body=Buffer.from(await pdf.arrayBuffer());silent=0;if(body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
-        const local=path.join(work,'d.pdf');fs.writeFileSync(local,body);const doc=await readPdf(local,work,[],Date.now()+DOC_TIME,2,r.recordType==='go'&&r.amount==null&&!r.amountAmbiguous?8:PAGES);pages=doc.pages;total=doc.total}
+        const local=path.join(work,'d.pdf');fs.writeFileSync(local,body);const doc=await readPdf(local,work,[],Date.now()+DOC_TIME,2,r.recordType==='go'&&r.amount==null?8:PAGES);pages=doc.pages;total=doc.total}
       result=checkDocument(r,pages,t,total);
     }catch(e){result={s:'unread',why:e.message.slice(0,60)}}
     finally{fs.rmSync(work,{recursive:true,force:true})}
