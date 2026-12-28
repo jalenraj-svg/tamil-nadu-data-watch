@@ -1,4 +1,5 @@
 const COLS=['id','grp','kind','ref','dept','title','date','issue','amount','amb','source','archive','origin','go_key','go_ref','ukey','added_at'];
+const STORED='n,id,grp,kind,ref,dept,title,date,amount,amb,source,go_ref,archive,origin,go_key,ukey,same_as'.split(',').map(c=>'r.'+c).join(',');
 const FACTS=['ref','dept','title','date','source','go_ref'];
 const written=rs=>(Array.isArray(rs)?rs:[rs]).reduce((n,r)=>n+(r?.meta?.rows_written||0),0);
 // Official identity of an order: department, series, number and exact date. The database keeps it unique.
@@ -15,55 +16,106 @@ function sameListing(a,b){if(!a.go_key||!b.go_key)return false;const [s,n,y]=a.g
 const unnamed=r=>r.dept==='Not stated';
 function sameUnnamed(a,b){if(unnamed(a)===unnamed(b)||!a.go_key||a.go_key!==b.go_key||a.go_key.startsWith('x-')||a.date!==b.date||a.date.length<10)return false;const x=titleWords(a.title),y=titleWords(b.title);let n=0;for(const w of x)if(y.has(w))n++;return n>=2&&n/Math.min(x.size,y.size)>=.5}
 async function unnamedPairs(env,rows){const l=rows.filter(r=>r.go_key&&!r.go_key.startsWith('x-')&&r.date.length===10).map(r=>[r.go_key,r.date,unnamed(r)?1:0]);
-  if(!l.length)return [];return (await env.DB.prepare("SELECT r.n,r.id,r.kind,r.ref,r.dept,r.title,r.date,r.source,r.go_ref,r.archive,r.origin,r.go_key,r.ukey,r.same_as FROM json_each(?1) j CROSS JOIN records r ON r.go_key=j.value->>0 WHERE r.date=j.value->>1 AND r.grp='o' AND (r.dept='Not stated')<>j.value->>2").bind(JSON.stringify(l)).all()).results}
+  if(!l.length)return [];return (await env.DB.prepare("SELECT "+STORED+" FROM json_each(?1) j CROSS JOIN records r ON r.go_key=j.value->>0 WHERE r.date=j.value->>1 AND r.grp='o' AND (r.dept='Not stated')<>j.value->>2").bind(JSON.stringify(l)).all()).results}
 // Stored orders of the same department and day (or year, where only that is known).
 async function neighbours(env,rows){const spans=new Set();for(const r of rows){if(!r.go_key)continue;const y=r.date.slice(0,4);spans.add(JSON.stringify([r.dept,y,r.date.length===4?y+'-99':y]));if(r.date.length>4)spans.add(JSON.stringify([r.dept,r.date,r.date]))}
-  if(!spans.size)return [];return (await env.DB.prepare("SELECT r.n,r.id,r.kind,r.ref,r.dept,r.title,r.date,r.source,r.go_ref,r.archive,r.origin,r.go_key,r.ukey,r.same_as FROM json_each(?1) j CROSS JOIN records r ON r.dept=j.value->>0 AND r.date BETWEEN j.value->>1 AND j.value->>2 WHERE r.grp='o'").bind('['+[...spans].join(',')+']').all()).results}
+  if(!spans.size)return [];return (await env.DB.prepare("SELECT "+STORED+" FROM json_each(?1) j CROSS JOIN records r ON r.dept=j.value->>0 AND r.date BETWEEN j.value->>1 AND j.value->>2 WHERE r.grp='o'").bind('['+[...spans].join(',')+']').all()).results}
+// Is this the same record, listed by a source of another kind? Needs the official number with department and year, the Gazette reference
+// with its date, or the document's own address. The subjects must agree too, and different numbers always mean different records.
+// A similar subject or an equal amount alone is never enough.
+const known=r=>r.go_key&&!r.go_key.startsWith('x-');
+const sameLink=(a,b)=>{const x=linkKey(a.source);return !!x&&x===linkKey(b.source)&&x!==linkKey(a.archive)&&x!==linkKey(b.archive)};
+function subjectsAgree(a,b){const x=titleWords(a.title),y=titleWords(b.title);let n=0;for(const w of x)if(y.has(w))n++;return n>=2&&n/Math.min(x.size,y.size)>=.5}
+function sameRecord(a,b){
+  if(a.grp!==b.grp)return false;const link=sameLink(a,b);
+  if(known(a)&&known(b)){if(a.go_key!==b.go_key)return false;const dept=canonDept(a.dept)===canonDept(b.dept);return dept&&link||(dept||unnamed(a)||unnamed(b)||link)&&subjectsAgree(a,b)}
+  if(a.go_key&&b.go_key&&a.go_key.split('-').slice(1).join()!==b.go_key.split('-').slice(1).join())return false;
+  return (link||a.grp==='g'&&a.date.length===10&&a.date===b.date&&slug(a.ref)===slug(b.ref))&&subjectsAgree(a,b)}
+// The stored record of another source that r belongs to: the most reliable one, then the one with the same date. In doubt, none.
+function bestMatch(list,r){
+  let l=list.filter(x=>x.id!==r.id&&!x.same_as&&x.origin!==r.origin&&(isThird(x)||isThird(r))&&sameRecord(x,r));if(l.length<2)return l[0];
+  const top=Math.max(...l.map(x=>trustOf(x.origin)));l=l.filter(x=>trustOf(x.origin)===top);if(l.length>1)l=l.filter(x=>x.date===r.date);return l.length===1?l[0]:undefined}
+// Official records take their address from the file name, so a file can be found without an index on links.
+function fileIds(url){const f=slug(docName(url));return f&&officialLink(url)?['go-','go-tnpcb-','go-dte-','go-cma-','act-','doc-'].flatMap(p=>[[p+f,p+f],[p+f+'-',p+f+'.']]):[]}
+// Stored rows that may be the same record as one of these, found through indexes only.
+async function candidates(env,rows,schema=true){
+  const keys=rows.filter(r=>r.grp==='o'&&known(r)).map(r=>r.go_key),links=rows.map(r=>linkKey(r.source)).filter(Boolean),files=rows.filter(isThird).flatMap(r=>fileIds(r.source)),days=rows.filter(r=>r.grp==='g'&&r.date.length===10).map(r=>r.date),run=[];
+  const ask=(list,join)=>{if(list.length)run.push(env.DB.prepare('SELECT '+STORED+(schema?',r.vstate':'')+' FROM json_each(?1) j CROSS JOIN records r ON '+join).bind(JSON.stringify([...new Set(list)])))};
+  ask(keys,"r.go_key=j.value WHERE r.grp='o'");if(schema)ask(links,'r.link_key=j.value');ask(files,'r.id BETWEEN j.value->>0 AND j.value->>1');ask(days,"r.grp='g' AND r.date=j.value");
+  if(!run.length)return [];return [...new Map((await env.DB.batch(run)).flatMap(x=>x.results).map(x=>[x.id,x])).values()]}
+// The candidates that share a number, a file or a Gazette day with a row, so that long lists are not compared pair by pair.
+function lookup(list){const m=new Map(),keys=r=>[known(r)&&'k'+r.go_key,'l'+linkKey(r.source),r.grp==='g'&&'d'+r.date].filter(Boolean);for(const x of list)for(const k of keys(x))m.has(k)?m.get(k).push(x):m.set(k,[x]);return r=>[...new Set(keys(r).flatMap(k=>m.get(k)||[]))]}
+// Whether the verification columns exist yet, and whether any third-party record is stored. One row is read.
+async function thirdStored(env){try{return {schema:true,any:(await env.DB.prepare('SELECT 1 x FROM records WHERE link_key IS NOT NULL LIMIT 1').all()).results.length>0}}catch(e){if(noSchema(e))return {schema:false,any:false};throw e}}
+// A lower source as a copy of its main record. Where both name the same file, the lower source's own page is the further link.
+const copyOf=(x,main)=>({...x,main:main.id,release:1,source:linkKey(x.source)===linkKey(main.source)?x.archive:x.source});
 // Every row is compared with what is stored first. Identical rows cost nothing, changed facts are corrected with the old
 // values kept in "revisions", and a second listing of a known order becomes an extra source instead of a second record.
 async function storeRecords(env,records){
   const stats={added:0,updated:0,unchanged:0,duplicates:0,writes:0};if(!records.length)return stats;
   for(const r of records)if(r.grp==='o')r.ukey=orderKey(r);
-  const ids=JSON.stringify(records.flatMap(r=>r.alt?[r.id,r.id+'-'+r.alt]:[r.id])),keys=JSON.stringify([...new Set(records.map(r=>r.ukey).filter(Boolean))]);
-  const {results}=await env.DB.prepare('SELECT id,kind,ref,dept,title,date,source,go_ref,archive,origin,ukey,same_as FROM records WHERE id IN (SELECT value FROM json_each(?1)) UNION SELECT id,kind,ref,dept,title,date,source,go_ref,archive,origin,ukey,same_as FROM records WHERE ukey IN (SELECT value FROM json_each(?2))').bind(ids,keys).all();
-  const byId=new Map(results.map(x=>[x.id,x])),byKey=new Map(results.filter(x=>x.ukey).map(x=>[x.ukey,x])),at=new Date().toISOString(),fresh=[],changed=[],before=[],extra=[],names=[],replaced=[],unseen=records.filter(r=>r.grp==='o'&&!byId.has(r.id)&&!byKey.has(r.ukey)),near=[...await neighbours(env,unseen),...await unnamedPairs(env,unseen)];
+  const {schema,any}=await thirdStored(env),mixed=any||records.some(isThird);if(mixed)records=[...records].sort((a,b)=>trustOf(b.origin)-trustOf(a.origin));
+  const ids=JSON.stringify(records.flatMap(r=>[r.id,...(r.alt?[r.id+'-'+r.alt]:[]),...(mixed?[r.id+'-'+r.origin]:[])])),keys=JSON.stringify([...new Set(records.map(r=>r.ukey).filter(Boolean))]);
+  const stored=STORED+(schema?',r.vstate':''),{results}=await env.DB.prepare('SELECT '+stored+' FROM records r WHERE id IN (SELECT value FROM json_each(?1)) UNION SELECT '+stored+' FROM records r WHERE ukey IN (SELECT value FROM json_each(?2))').bind(ids,keys).all();
+  const byId=new Map(results.map(x=>[x.id,x])),byKey=new Map(results.filter(x=>x.ukey).map(x=>[x.ukey,x])),at=new Date().toISOString(),fresh=[],changed=[],before=[],extra=[],names=[],replaced=[],unseen=records.filter(r=>r.grp==='o'&&!byId.has(r.id)&&!byKey.has(r.ukey)),near=[...await neighbours(env,unseen),...await unnamedPairs(env,unseen)],cross=mixed?await candidates(env,records.filter(r=>{const e=byId.get(r.id);return !e||trustOf(e.origin)!==trustOf(r.origin)}),schema):[],alike=lookup(cross),notes=[],queue=[],note=(main,r,force)=>{const n=noteFor(main,r,force);if(n)notes.push(n)};
   for(const r of records){
-    let e=byId.get(r.id);
+    r.link_key=isThird(r)?linkKey(r.source):null;let e=byId.get(r.id),same=null;
+    // One address used by sources of different reliability: the same record when file or number agree, otherwise the later one gets its own address.
+    if(e&&!e.same_as&&trustOf(e.origin)!==trustOf(r.origin)){
+      if(!(known(e)&&known(r)&&e.go_key!==r.go_key)&&sameLink(e,r)||sameRecord(e,r)){
+        if(trustOf(r.origin)<trustOf(e.origin))same=e;
+        else{ // the official entry takes over the row; the earlier values and link are kept
+          stats.updated++;changed.push(r);before.push({id:r.id,before:JSON.stringify(Object.fromEntries([...FACTS,'amount','origin'].filter(k=>(e[k]??null)!==(r[k]??null)).map(k=>[k,e[k]])))});
+          const c=copyOf(e,r);extra.push({...c,id:r.id});note(r,e,true);byId.set(r.id,r);continue}
+      }else{r.id+='-'+r.origin;e=byId.get(r.id)}}
     // One file listed for two different orders: the second order gets its own address.
     if(e&&r.alt&&e.archive!==r.archive&&e.origin!=='index'&&(e.ref!==r.ref||e.date!==r.date)){r.id+='-'+r.alt;e=byId.get(r.id)}
-    if(e){
-      const own=e.archive===r.archive||e.origin==='index',diff=own&&!e.same_as?FACTS.filter(k=>(e[k]??null)!==(r[k]??null)):[];
+    if(e&&!same){
+      const own=e.archive===r.archive||e.origin==='index',diff=own&&!e.same_as?(isThird(r)?[...FACTS,'amount']:FACTS).filter(k=>(e[k]??null)!==(r[k]??null)):[];
       if(!diff.length){stats.unchanged++;continue}
       stats.updated++;changed.push(r);before.push({id:r.id,before:JSON.stringify(Object.fromEntries(diff.map(k=>[k,e[k]])))});continue}
-    const k=r.ukey&&byKey.get(r.ukey),twin=k&&sameOrder(k,r)?k:r.grp==='o'?near.find(x=>!x.same_as&&(sameListing(x,r)||unnamed(r)&&sameUnnamed(x,r))):null;
+    const k=r.ukey&&byKey.get(r.ukey);let twin=same||(k&&sameOrder(k,r)?k:r.grp==='o'?near.find(x=>!x.same_as&&(sameListing(x,r)||unnamed(r)&&sameUnnamed(x,r))):null);
+    if(mixed&&!(twin&&!isThird(twin))){const x=bestMatch(alike(r),r);if(x&&(!twin||trustOf(x.origin)>trustOf(twin.origin)))twin=x}
+    if(twin&&trustOf(twin.origin)<trustOf(r.origin)){
+      // An official entry for a record known only from a third party: it becomes the main record. The earlier row stays, points to it, and its values are kept as history.
+      const x=cross.find(c=>c.id===twin.id)||twin;for(const c of [twin,x])c.same_as=r.id;replaced.push(copyOf(x,r));before.push({id:r.id,before:JSON.stringify(Object.fromEntries([...FACTS,'amount','origin'].filter(k=>(x[k]??null)!==(r[k]??null)).map(k=>[k,x[k]])))});note(r,x,true);
+      if(k&&k.id!==x.id)r.ukey+='|'+slug(r.title).slice(0,24);
+      r.added_at=at;stats.updated++;fresh.push(r);byId.set(r.id,r);if(r.ukey)byKey.set(r.ukey,r);if(r.grp==='o')near.push(r);continue}
+    if(twin&&isThird(r)&&twin.origin!==r.origin){const c=copyOf(r,twin);stats.duplicates++;if(r.id!==twin.id)names.push([r.id,twin.id]);extra.push({...c,id:twin.id});note(cross.find(c=>c.id===twin.id)||twin,r);continue}
     if(twin){const k=twin;stats.duplicates++;names.push([r.id,k.id]);if(k.source!==r.source||k.ref!==r.ref)extra.push({id:k.id,source:r.source,ref:r.ref,title:r.title,date:r.date,origin:r.origin,archive:r.archive});continue}
     if(k)r.ukey+='|'+slug(r.title).slice(0,24);
     // The entry that names the department becomes the main record; the earlier one without a department points to it.
-    if(r.grp==='o'&&!unnamed(r)){const x=near.find(x=>x.n&&!x.same_as&&sameUnnamed(x,r));if(x){x.same_as=r.id;replaced.push({...x,main:r.id})}}
+    if(r.grp==='o'&&!unnamed(r)){const x=near.find(x=>x.n&&!x.same_as&&trustOf(x.origin)<=trustOf(r.origin)&&sameUnnamed(x,r));if(x){x.same_as=r.id;replaced.push({...x,main:r.id})}}
+    if(isThird(r)||r.amount>=LARGE_AMOUNT)queue.push(r);
     r.added_at=at;stats.added++;fresh.push(r);byId.set(r.id,r);if(r.ukey)byKey.set(r.ukey,r);if(r.grp==='o')near.push(r)}
   const run=[],pick=cols=>cols.map(c=>"value->>'"+c+"' "+c).join(',');
-  if(fresh.length)run.push(env.DB.prepare('INSERT OR IGNORE INTO records('+COLS+') SELECT '+pick(COLS)+' FROM json_each(?1)').bind(JSON.stringify(fresh)));
-  run.push(...linkCopies(env,replaced,at));
-  if(changed.length){run.push(env.DB.prepare('INSERT OR IGNORE INTO revisions(record_id,at,before) SELECT value->>\'id\',?2,value->>\'before\' FROM json_each(?1)').bind(JSON.stringify(before),at));
-    const set=[...FACTS,'archive','origin','go_key','amount','amb'];run.push(env.DB.prepare('UPDATE records SET '+set.map(c=>c+'=j.'+c).join(',')+',changed_at=?2,ukey=CASE WHEN j.ukey IS NULL OR EXISTS(SELECT 1 FROM records o WHERE o.ukey=j.ukey AND o.id<>records.id) THEN records.ukey ELSE j.ukey END FROM (SELECT '+pick(['id','ukey',...set])+' FROM json_each(?1)) j WHERE records.id=j.id').bind(JSON.stringify(changed),at))}
+  const cols=schema?[...COLS,'link_key']:COLS;
+  run.push(...linkCopies(env,replaced,at)); // first, because a copy gives up its unique key
+  if(fresh.length)run.push(env.DB.prepare('INSERT OR IGNORE INTO records('+cols+') SELECT '+pick(cols)+' FROM json_each(?1)').bind(JSON.stringify(fresh)));
+  if(before.length)run.push(env.DB.prepare('INSERT OR IGNORE INTO revisions(record_id,at,before) SELECT value->>\'id\',?2,value->>\'before\' FROM json_each(?1)').bind(JSON.stringify(before),at));
+  if(changed.length){const set=[...FACTS,'archive','origin','go_key','amount','amb',...(schema?['link_key']:[])];run.push(env.DB.prepare('UPDATE records SET '+set.map(c=>c+'=j.'+c).join(',')+',changed_at=?2,ukey=CASE WHEN j.ukey IS NULL OR EXISTS(SELECT 1 FROM records o WHERE o.ukey=j.ukey AND o.id<>records.id) THEN records.ukey ELSE j.ukey END FROM (SELECT '+pick(['id','ukey',...set])+' FROM json_each(?1)) j WHERE records.id=j.id').bind(JSON.stringify(changed),at))}
   if(extra.length)run.push(env.DB.prepare("INSERT OR IGNORE INTO record_sources(record_id,source,ref,title,date,origin,archive,added_at) SELECT value->>'id',value->>'source',value->>'ref',value->>'title',value->>'date',value->>'origin',value->>'archive',?2 FROM json_each(?1)").bind(JSON.stringify(extra),at));
   if(names.length)run.push(env.DB.prepare('INSERT OR IGNORE INTO aliases(old_id,id) SELECT value->>0,value->>1 FROM json_each(?1)').bind(JSON.stringify(names)));
+  if(schema){run.push(...noteStatements(env,notes,at));if(queue.length)run.push(enqueueStatement(env,queue,at));
+    if(changed.length)run.push(env.DB.prepare('UPDATE verify_queue SET due=?2 WHERE record_id IN (SELECT value FROM json_each(?1)) AND due>?2').bind(JSON.stringify(changed.map(r=>r.id)),at))}
   if(run.length)stats.writes=written(await env.DB.batch(run));return stats;
 }
 // Points copies to their main record and keeps their addresses as further sources.
-function linkCopies(env,copies,at){if(!copies.length)return [];const b=JSON.stringify(copies);return [env.DB.prepare("UPDATE records SET same_as=j.m FROM (SELECT value->>'n' n,value->>'main' m FROM json_each(?1)) j WHERE records.n=j.n").bind(b),env.DB.prepare("INSERT OR IGNORE INTO record_sources(record_id,source,ref,title,date,origin,archive,added_at) SELECT value->>'main',value->>'source',value->>'ref',value->>'title',value->>'date',value->>'origin',value->>'archive',?2 FROM json_each(?1)").bind(b,at)]}
+function linkCopies(env,copies,at){if(!copies.length)return [];const b=JSON.stringify(copies);return [env.DB.prepare("UPDATE records SET same_as=j.m,ukey=CASE WHEN j.r THEN NULL ELSE ukey END FROM (SELECT value->>'n' n,value->>'main' m,value->>'release' r FROM json_each(?1)) j WHERE records.n=j.n").bind(b),
+  ...(copies.some(c=>c.release)?[env.DB.prepare("INSERT OR IGNORE INTO record_sources(record_id,source,ref,title,date,origin,archive,added_at) SELECT j.value->>'main',s.source,s.ref,s.title,s.date,s.origin,s.archive,s.added_at FROM json_each(?1) j CROSS JOIN record_sources s ON s.record_id=j.value->>'id' WHERE j.value->>'release'").bind(b)]:[]),
+  env.DB.prepare("INSERT OR IGNORE INTO record_sources(record_id,source,ref,title,date,origin,archive,added_at) SELECT value->>'main',value->>'source',value->>'ref',value->>'title',value->>'date',value->>'origin',value->>'archive',?2 FROM json_each(?1)").bind(b,at)]}
 // Reads stored subjects and references again after a rule here has improved, 500 rows at a time from number "after".
 // Only what these rules work out is written (amount, order key, order or letter); official facts, dates and links are not touched.
 // Safe to repeat: a second run finds nothing to write.
 async function recheckRecords(env,after=0,size=500){
   const {results}=await env.DB.prepare("SELECT n,id,grp,kind,ref,dept,title,date,amount,amb,go_key,go_ref,ukey,source,origin,archive,same_as FROM records WHERE n>? AND grp IN ('o','g') ORDER BY n LIMIT ?").bind(after,size).all(),fixed=[],keys=[],copies=[];
-  for(const r of results){const a=cleanGO({title:r.title}),year=r.date.slice(0,4),order=r.grp==='o',cut=str(r.go_ref).length>=299&&r.go_key?.slice(-4)<=year,now={ // a citation is stored up to 300 characters; a key read from the whole text is kept
+  for(const r of results){if(isThird(r))continue;const a=cleanGO({title:r.title}),year=r.date.slice(0,4),order=r.grp==='o',cut=str(r.go_ref).length>=299&&r.go_key?.slice(-4)<=year,now={ // a citation is stored up to 300 characters; a key read from the whole text is kept
       kind:order&&r.kind==='letter'&&isOrder(r.ref)?'go':r.kind,amount:a.amount??null,amb:a.amountAmbiguous?1:null,go_key:order?r.kind==='cited'?r.go_key:goKey(r.ref,year):cut?r.go_key:citedKey(r.go_ref,year)};
     if(Object.keys(now).some(k=>(r[k]??null)!==now[k]))fixed.push({n:r.n,...now});
     if(order&&!r.same_as&&now.go_key!==r.go_key){r.ukey=orderKey({...r,...now});keys.push([r.n,r.ukey])}
     Object.assign(r,now)}
-  const orders=results.filter(r=>r.grp==='o'&&!r.same_as),near=await neighbours(env,orders),linked=new Set();
-  for(const r of orders)for(const x of near){if(x.n===r.n||x.same_as||linked.has(x.id)||linked.has(r.id)||!sameListing(x,r))continue;
+  const orders=results.filter(r=>r.grp==='o'&&!r.same_as&&!isThird(r)),near=await neighbours(env,orders),linked=new Set();
+  for(const r of orders)for(const x of near){if(x.n===r.n||x.same_as||isThird(x)||linked.has(x.id)||linked.has(r.id)||!sameListing(x,r))continue;
     // The entry with the full date stays, then the one stored first.
     const first=r.date.length===x.date.length?r.n<x.n:r.date.length>x.date.length,[main,copy]=first?[r,x]:[x,r];linked.add(copy.id);
     for(const y of [copy,...near.filter(y=>y.same_as===copy.id)])copies.push({...y,main:main.id})}
