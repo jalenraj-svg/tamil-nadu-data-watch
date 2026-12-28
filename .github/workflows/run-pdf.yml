@@ -1,0 +1,23 @@
+name: PDF measurement
+# Temporary and never merged. Measures at most 40 documents through the site; results stay on this branch.
+on:
+  push:
+    branches: ["claude/run-pdf"]
+    paths: ["probe/plan.json"]
+permissions:
+  contents: write
+concurrency: run-pdf
+jobs:
+  measure:
+    runs-on: ubuntu-latest
+    timeout-minutes: 75
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-tam tesseract-ocr-osd qpdf
+      - run: node probe/measure.mjs > probe/log.txt 2>&1
+        continue-on-error: true
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe; git commit -qm "Measurement results"; git push -q
