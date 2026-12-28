@@ -5,6 +5,10 @@
   "compatibility_date": "2026-10-01",
   // 18:30 UTC is 00:00 IST. Orders, Gazette and other sources run separately to stay within the free CPU limit. The three-hourly run tops up saved awards. Every minute the collection queue runs a few due jobs (src/records.js).
   "triggers": { "crons": ["30 18 * * *", "34 18 * * *", "38 18 * * *", "45 */3 * * *", "* * * * *"] },
+  // Most readers and every government source are in India. Scheduled runs start anywhere in the world, where the G.O. portal
+  // often times out, so they hand the queue to this Worker through SELF, which runs near Mumbai.
+  "placement": { "region": "aws:ap-south-1" },
+  "services": [{ "binding": "SELF", "service": "tamil-nadu-data-watch" }],
   "workers_dev": true,
   "assets": { "directory": "public" },
   // Previews would share the live database.
