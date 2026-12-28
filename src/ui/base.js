@@ -32,7 +32,7 @@ const awardDate=r=>r.award_date?niceDate(r.award_date):tr('Award date unknown','
 const awarded=r=>isTender(r)&&r.status==='awarded';
 const notChecked=()=>tr('Not checked yet — open the record','இன்னும் சரிபார்க்கப்படவில்லை — பதிவைத் திறக்கவும்');
 const awardWinner=r=>r.award_winner||(r.award_detail_unavailable?notChecked():missing());
-const awardAmount=r=>r.award_amount==null&&r.award_detail_unavailable?notChecked():fmt(r.award_amount);
+const awardAmount=r=>r.award_doubt?tr('Doubtful — open the record','ஐயத்திற்குரியது — பதிவைத் திறக்கவும்'):r.award_amount==null&&r.award_detail_unavailable?notChecked():fmt(r.award_amount);
 // Documents are listed by year, and the reference already holds it ("Policy note 2025–26"), so the year is read from there.
 const recordDate=r=>r.documentRecord?String(r.ref||'').match(/\d{4}(–\d\d)?/)?.[0]||r.date||missing():awarded(r)?tr('Award date: ','ஒப்பந்த முடிவுத் தேதி: ')+awardDate(r):niceDate(dateOf(r));
 // Department, number and date for one line under a title, as plain text to be escaped. An unknown department is left out and a year appears once.

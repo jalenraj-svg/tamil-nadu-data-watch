@@ -32,15 +32,58 @@ None could be opened from abroad, so no collector was built.
 | Source | Why |
 |---|---|
 | [India tenders and awards on Hugging Face](https://huggingface.co/datasets/fireboy21/tenders_aoc) | CC BY 4.0, 49 lakh award listings from central and state portals, 2011–2026, but 13.9 GB, no list of states, unnormalised, may hold duplicates and test entries. Too large for a Worker, and it overlaps the tender archive. Could serve later to cross-check awards |
-| [OpenCity](https://data.opencity.in/) | The files found were Chennai Corporation budgets, marked public domain. No state orders or tenders found in one search |
-| [data.gov.in for Tamil Nadu](https://tn.data.gov.in/about) | Described as departmental datasets; no list of orders or awards found in one search. Its interface was not tested |
-| CivicDataLab, Open Contracting | The Indian entry that the search found covers Himachal Pradesh, not Tamil Nadu |
-| Zenodo, Dataverse, Kaggle, GitHub | One search found no dataset of Tamil Nadu orders. Not searched one by one |
+| [OpenCity](https://data.opencity.in/) | Chennai Corporation budgets only; see "Open data" below |
+| [Tamil Nadu open data site](https://tn.data.gov.in/about) | Closed to automatic reading and holds statistics; see "Open data" below |
+| CivicDataLab, Open Contracting | Tender data for Himachal Pradesh and Assam, none found for Tamil Nadu; see "Open data" below |
+| Zenodo, Dataverse, Kaggle, GitHub, Hugging Face | Nothing usable found; see "Open data" below |
 | [Horticulture orders](https://tnhorticulture.tn.gov.in/gos) | The search engine knows a list; the site now answers "404" |
 | Land Administration, Rural Development | As before: faulty certificate; automated access refused |
 | Finance department, tn.gov.in RTI order page | The page reader could not read the sites' robots rules, so the pages were not opened |
 
 Not checked at all: tntenders.gov.in, TNRDC, Highways, Water Resources, TWAD Board and TNIDB sites.
+
+## Open data
+
+Checked on 29 December 2026 with web searches, a page reader (which often reads stored copies) and one GitHub runner. No records were handed in: the one useful dataset holds contract awards, and the import inbox takes only orders, Gazette entries and documents.
+
+### Worth using: World Bank contract awards
+
+| | |
+|---|---|
+| Address | [Contract awards since the financial year 2020](https://financesone.worldbank.org/d/DS00005), described in the [data catalogue](https://datacatalog.worldbank.org/search/dataset/0066219) |
+| Licence | "Creative Commons Attribution 4.0 International", stated on both pages and in the dataset's own metadata. Credit the World Bank |
+| Collected | 4,102 rows, 4,091 contracts, in 8 projects named after Tamil Nadu; signed 17 July 2019 to 12 August 2026; data of 28 December 2026. The largest share is Irrigated Agriculture Modernization (3,661 rows). All of India has 35,219 rows |
+| Fields | World Bank contract number, borrower's reference, description, signing date, supplier, category, method, project, amount in US dollars. Description missing in 13 rows |
+| How to fetch | JSON without a key, 1,000 rows a request: `https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice?datasetId=DS00005&resourceId=RS00005&top=1000&skip=0&type=json&filter=project_id in ('P158522','P157702')`. No robots file (404). Five requests fetched everything |
+| Where it is | `out/DS00005.json` on the branch `claude/run-opendata`, which is never merged |
+| Overlap | No row carries a tntenders.gov.in tender number, so none can be joined to the tender archive by number. 3,127 rows are requests for quotations, 650 direct selections and 167 requests for bids. How many also stand in the archive was not measured |
+
+Rules if it is used:
+- The amount is the commitment converted into US dollars. It must not be shown as the rupee value of the award.
+- For a joint venture the total is split equally among the partners, one row each: add the rows of one contract number, never list them as separate awards.
+- Borrowers type in the data and the World Bank does not guarantee it: third-party, pending verification.
+- 62 rows for individual consultants are personal data. Their names were removed before saving and should stay out.
+- The list covers projects named after the State. Shares in national projects, such as dam rehabilitation, are missing.
+
+Proposal: show it as a separate award source keyed by World Bank contract number, starting with the 220 contracts with firms of at least 100,000 US dollars (55 are of at least 1 million). This needs a place for awards from outside the tender archive, which is the owner's decision.
+
+An [older list](https://financesone.worldbank.org/contract-awards-in-investment-project-financing-since-fy-2001-fy-2016/DS01004) covers contracts reviewed beforehand in 2001–2016 (146,802 rows worldwide, same licence). Two requests with a guessed resource number failed with "417"; the right number stands in its API page, which was not opened. The World Bank's project list returned 43 projects for "Tamil Nadu", some of them national, with approval and closing dates; its licence was not checked.
+
+### Looked at and not used
+
+| Source | Content, years, count | Terms | How to fetch | Verdict |
+|---|---|---|---|---|
+| [Tamil Nadu open data site](https://tn.data.gov.in/) | 33,273 datasets in 3,600 catalogues from 68 departments, by an [undated official post](https://community.data.gov.in/?p=112148). Those described are statistics: handbooks, health, schemes. No orders, tenders or awards seen | Government Open Data License – India, notified in February 2017, read in a [reprint](https://taxguru.in/?p=607566): "a worldwide, royalty-free, non-exclusive license to use, adapt, publish", with attribution and no suggestion of endorsement; personal data and logos are excluded. The [State data policy of 2022](https://it.tn.gov.in/sites/default/files/2022-09/TN%20DataPolicy_2022.pdf), section 3.2, grants similar rights. The licence shown beside single datasets was not seen | Its robots.txt closes the whole site (`Disallow: /`), so the catalogue interface was not called. A person can download files by hand; a registered key for the national interface is for the owner to request | Statistics, not records. Could give context later, for example the statistical handbooks; propose, do not import |
+| [OpenCity](https://data.opencity.in/dataset/gcc-budget-2026-27) | Chennai Corporation budgets as PDF; 2019-20 to 2026-27 seen in search results, not every year | "Other (Public Domain)", but "License not specified" on at least one Chennai file | The interface answered 403 and robots.txt turns AI crawlers away: not opened | Take these budgets from the Corporation's own site, which OpenCity names as its source |
+| Open Budgets India | The [old address](https://openbudgetsindia.org/) now shows a casino site. **Do not link to it.** Copies of State budget papers for 2018-19 and 2020-21 stand on [CivicDataLab's platform](https://ndp.ckan.civicdatalab.in/dataset/tamil-nadu-governor-address-2020-21) | "License not Specified" | PDF, one page each | No permission to reuse. The Finance Department has the originals |
+| CivicDataLab, Open Contracting | Tenders of [Himachal Pradesh](https://data.open-contracting.org/en/publication/77) (CC BY 4.0) and [Assam](https://data.open-contracting.org/en/publication/131) (Government Open Data License) | As stated | JSON, CSV | Other States |
+| Zenodo | One web search: nothing on the State's orders, tenders or budgets | – | robots.txt closes `/api` and `/search`: not called | Nothing found |
+| Harvard Dataverse | One web search: nothing | – | The interface answered 403: not asked again | Not really checked |
+| Kaggle | One web search: nothing | – | Site not opened | Not really checked |
+| GitHub | Two searches, first 50 results each: dashboards, apps, health and election data. No dataset of orders, Gazette, budgets or awards | Mostly none | Public search interface | Nothing to add. The only tender project is the archive already in use |
+| Hugging Face | 18 datasets for "Tamil Nadu": speech, bus pictures, housing, elections, health facilities, school books | Varies | Public search interface | Not our kinds. The tender dataset is in the table above |
+
+**For the owner:** the README of the [tender archive in use](https://github.com/reclaimchennai/tenders) says, as the page reader reported it, that its collector solves the official portal's CAPTCHAs by program. We do not do this ourselves. Whether to keep relying on a copy made this way is the owner's decision. The README claims no copyright over the tender documents and states no separate licence for the data; the AGPL-3.0 covers only its code.
 
 ## Notes on the data
 

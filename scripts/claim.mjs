@@ -13,4 +13,4 @@ export function claim(task,who,now=Date.now()){
 export const release=task=>{try{git('push','-q','origin','--delete',name(task));return true}catch{return false}};
 export const claims=()=>git('ls-remote','origin','refs/heads/claim/*').split('\n').filter(Boolean).map(l=>l.split('refs/heads/claim/')[1]);
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const [what,task,who='unnamed']=process.argv.slice(2);
-  if(what==='list')console.log(claims().join('\n')||'No open claims');else if(what==='release')console.log(release(task)?'Released':'There was no such claim');else{const r=claim(task,who);console.log(r.ok?'Claimed: '+task:'Taken: '+r.by);process.exitCode=r.ok?0:1}}
+  if(what==='list')console.log(claims().join('\n')||'No open claims');else if(what==='release')console.log(release(task)?'Released':claims().includes(task)?'Not released: GitHub refused to delete the claim. It lapses after six hours.':'There was no such claim');else{const r=claim(task,who);console.log(r.ok?'Claimed: '+task:'Taken: '+r.by);process.exitCode=r.ok?0:1}}

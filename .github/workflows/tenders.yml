@@ -1,0 +1,38 @@
+name: Tenders
+# Once a week: when the tender archive's bulk files have changed, renews the yearly tender counts and the list of doubtful award values.
+# Unchanged files are not downloaded and nothing is committed. No AI, no secrets, no database writes.
+on:
+  schedule:
+    - cron: "11 21 * * 6" # Sunday 02:41 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write # starts the checks that main requires
+concurrency: tenders
+jobs:
+  renew:
+    runs-on: ubuntu-latest
+    timeout-minutes: 65
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, ref: main }
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - id: counts
+        run: node scripts/refresh-tenders.mjs
+        continue-on-error: true
+      - id: awards
+        run: node --max-old-space-size=6000 scripts/awards-quality.mjs "$RUNNER_TEMP/bulk"
+        continue-on-error: true
+      - name: Save what changed
+        run: |
+          git add public/data/tenders public/checks/awards.json public/checks/awards-years.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "Renew tender counts and award checks"
+          scripts/publish-tested.sh tenders rebase
+        env: { GH_TOKEN: "${{ github.token }}" }
+      # One failed part does not lose the other, but the run is still shown as failed.
+      - if: steps.counts.outcome == 'failure' || steps.awards.outcome == 'failure'
+        run: exit 1

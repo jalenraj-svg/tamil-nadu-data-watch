@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 import {server,shared} from './assemble.mjs';
-export const DIR='public/import',INDEX=DIR+'/index.json',MOST=2000;
+export const DIR='public/import',INDEX=DIR+'/index.json',MOST=500;
 export function tools(){const c=vm.createContext({URL,URLSearchParams,TextEncoder,btoa,atob,console});vm.runInContext('const PAGE="";'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={inboxProblem,inboxRow,SOURCES,slug,docName,plain,unentity,parseRows,allowedLink,isoDMY,goKey,linkKey,cleanGO}',c);return c.t}
 export const hashOf=text=>createHash('sha256').update(text).digest('hex').slice(0,12);
 const read=f=>JSON.parse(fs.readFileSync(f,'utf8'));

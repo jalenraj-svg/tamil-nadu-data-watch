@@ -89,6 +89,7 @@ function cardStory(r,ta){
     if(r.gazette){add(['Gazette issue','அரசிதழ் எண்'],r.issueNumber,null,'number');add(['Order cited','குறிப்பிடப்பட்ட ஆணை'],r.goReference)}
     if(!items.length&&clean!==title)add(['Official subject','அதிகாரப்பூர்வ தலைப்பு'],clean);
   }
+  if(r.story?.title)title=r.story.title[ta?1:0]||r.story.title[0];
   const subject=!crop&&!r.tender_id&&items.length&&!ta&&clean!==title&&!items.some(x=>x.value===clean)&&clean.length>40?clean:'';
   return {title,subject,items:items.slice(0,4)};
 }
@@ -118,6 +119,12 @@ const CARD_ICONS={
   coverage:'<circle cx="24" cy="24" r="18"/><path d="M15 25l6 6 13-14"/>',eligibility:'<circle cx="24" cy="24" r="18"/><path d="M15 25l6 6 13-14"/>',location:'<path d="M24 43C14 30 10 25 10 19a14 14 0 0 1 28 0c0 6-4 11-14 24z"/><circle cx="24" cy="19" r="5"/>',
   timeline:'<rect x="7" y="10" width="34" height="31" rx="4"/><path d="M7 19h34M16 5v9M32 5v9M15 27h4M23 27h4M31 27h3M15 34h4M23 34h4"/>',funding:'<path d="M6 19L24 8l18 11zM11 19v17M20 19v17M29 19v17M37 19v17M6 40h36"/>',amount:'<path d="M15 10h18M15 18h18M16 10c14 0 14 16 0 16l14 14"/>',
   implementation:'<circle cx="24" cy="24" r="7"/><path d="M24 6v7M24 35v7M6 24h7M35 24h7M11 11l5 5M32 32l5 5M37 11l-5 5M16 32l-5 5"/>',condition:'<path d="M24 7L43 40H5zM24 19v10M24 34v1"/>',status:'<path d="M12 43V7h24l-6 9 6 9H12"/>',people:'<path d="M8 41V17L24 7l16 10v24zM19 41V29h10v12"/>',number:'<path d="M18 7l-4 34M34 7l-4 34M8 18h33M7 31h33"/>'};
+// The drawing beside a row follows a plain word in its English name.
+const ROW_ICONS=[[/\bpark|garden|green|\btrees?\b|forest|plant/i,'<path d="M24 42V26M24 6c-8 0-13 6-13 12 0 7 6 10 13 10s13-3 13-10c0-6-5-12-13-12zM14 42h20"/>'],[/water|tank|drain|sewer|river|lake|canal/i,'<path d="M24 6C16 17 11 23 11 30a13 13 0 0 0 26 0C37 23 32 17 24 6zM18 31a6 6 0 0 0 6 6"/>'],[/vehicle|bus|truck|transport|ambulance/i,'<path d="M4 12h24v22H4zM28 19h9l7 8v7H28zM12 38a4 4 0 1 0 0-.1M35 38a4 4 0 1 0 0-.1"/>'],[/school|class|college|student|educat|librar|train/i,'<path d="M4 18L24 8l20 10-20 10zM12 23v11c7 6 17 6 24 0V23M44 18v13"/>'],[/road|street|bridge|junction|highway|bt\b/i,'<path d="M17 6L6 42M31 6l11 36M24 8v6M24 21v7M24 35v7"/>'],[/beach|coast|sea|port|harbour|fish/i,'<path d="M4 20c5-6 9-6 14 0s9 6 14 0 7-5 12 0M4 33c5-6 9-6 14 0s9 6 14 0 7-5 12 0"/>'],[/hous|dwelling|tenement|building|hostel|office|hall|panchayat|habitation/i,'<path d="M7 41V20L24 7l17 13v21zM19 41V28h10v13"/>'],[/hospital|health|medic|clinic/i,'<path d="M8 12h32v28H8zM24 18v16M16 26h16"/>'],[/light|electric|solar|energy|power/i,'<path d="M27 5L11 27h12l-3 16 17-23H25z"/>'],[/fund|share|grant|loan|bank|finance|commission|nabard|kfw/i,'<path d="M6 19L24 8l18 11zM11 19v17M20 19v17M29 19v17M37 19v17M6 40h36"/>']];
+const rowIcon=(name,x,y,size,color)=>'<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 48 48" fill="none" stroke="'+color+'" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round">'+(ROW_ICONS.find(i=>i[0].test(name))?.[1]||CARD_ICONS.objective)+'</svg>';
+// Parts of a whole as a ring. Every slice is as long as its share; the parts were added up before.
+const RING=['#1d6fb8','#1b8a5a','#e08a1e','#7d55b5','#c94f6d','#3aa6a0','#8a6d3b','#5b6770'];
+function cardRing(rows,total,cx,cy,radius,width){let from=0;const len=2*Math.PI*radius;return rows.map((r,i)=>{const part=r.rs/total*len,out='<circle cx="'+cx+'" cy="'+cy+'" r="'+radius+'" fill="none" stroke="'+RING[i%RING.length]+'" stroke-width="'+width+'" stroke-dasharray="'+part.toFixed(2)+' '+(len-part).toFixed(2)+'" stroke-dashoffset="'+(-from).toFixed(2)+'" transform="rotate(-90 '+cx+' '+cy+')"/>';from+=part;return out}).join('')}
 const cardIcon=(k,x,y,size,color,line=3.4)=>'<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 48 48" fill="none" stroke="'+color+'" stroke-width="'+line+'" stroke-linecap="round" stroke-linejoin="round">'+(CARD_ICONS[k]||CARD_ICONS.objective)+'</svg>';
 const cardBag=(x,y,size)=>'<svg x="'+x+'" y="'+y+'" width="'+size+'" height="'+size+'" viewBox="0 0 100 100"><path d="M36 9c8 5 20 5 28 0l-7 19H43z" fill="#f5c22e"/><path d="M41 30h18c22 14 30 31 28 47-1 11-9 16-20 16H33c-11 0-19-5-20-16-2-16 6-33 28-47z" fill="#f5c22e"/><rect x="36" y="25" width="28" height="8" rx="4" fill="#d99a10"/><path d="M38 47h24M38 56h24M39 47c17 0 17 18 0 18l18 17" fill="none" stroke="#0e4a35" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 // The same layout, colours and portrait size for every government and every record.
@@ -135,7 +142,7 @@ function infographic(r,ta=false,art=''){
   const day=infographicOfficeDay(r),cm=cmOnDate(day),date=cardDate(day,ta)||(r.documentRecord&&/^\d{4}$/.test(r.date||'')?(ta?'ஆண்டு: ':'Year: ')+r.date:(ta?'தேதி கிடைக்கவில்லை':'Date not available')),by=(ta&&r.departmentTa)||r.department||r.organisation||'',ref=r.ref||r.tender_id||'';
   const cmLabel=award?(ta?'ஒப்பந்த முடிவு நாள் முதல்வர்':'CM on award date'):cancel?(ta?'ரத்து நாள் முதல்வர்':'CM on cancellation date'):tender?(ta?'ஏலம் கோரிய நாள் முதல்வர்':'CM at tender invitation'):ta?'அன்றைய முதலமைச்சர்':'Chief Minister in office';
   const wide=cm?726:1016;
-  let body='<defs><linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#eef5df"/></linearGradient><linearGradient id="card-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+DARK+'"/><stop offset="1" stop-color="'+GREEN+'"/></linearGradient></defs>'+rect(0,0,1080,1350,0,'url(#card-bg)');
+  let body='<defs><linearGradient id="card-bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fffdf5"/><stop offset="1" stop-color="#eef5df"/></linearGradient><linearGradient id="card-band" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="'+DARK+'"/><stop offset="1" stop-color="'+GREEN+'"/></linearGradient></defs>'+'<rect width="1080" height="100%" fill="url(#card-bg)"/>';
   // Heading of the site.
   body+=rect(0,0,1080,106,0,'#fff')+'<path d="M452 0H1080V106H396Z" fill="'+GOLD+'"/><path d="M464 0H1080V106H408Z" fill="url(#card-band)"/><image href="'+CARD_LOGO+'" x="28" y="12" width="82" height="82" preserveAspectRatio="xMidYMid meet"/>'
     +text('Tamil Nadu',122,42,34,800,DARK)+text('DATA WATCH',122,69,25,800,'#1c8a7a',' letter-spacing="2"')+text('G.O. · Tenders · Awards · Gazette',122,92,16,700,'#8a4b17');
@@ -157,6 +164,33 @@ function infographic(r,ta=false,art=''){
     y=Math.max(y,py+ph+12);
   }
   if(story.subject){const free=bandY+bh+12,narrow=cm&&y-free>40,v=wrapText(story.subject,(narrow?wide:1016)-12,narrow?Math.max(1,Math.min(3,Math.floor((y-free)/27))):2,22,20),from=narrow?free:y;body+=put(v.lines,40,from+20,v.size,600,SOFT,1.25);y=Math.max(y,from+v.lines.length*v.size*1.25+14)}
+  const safeArt=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(art)?art:'';let foot=1250;
+  if(r.story){const S=r.story,L=ta?1:0,tables=S.tables||[],points=S.points||[];
+    if(S.subtitle){const free=bandY+bh+12,narrow=cm&&y-free>34,v=wrapText(S.subtitle[L],(narrow?wide:1016)-20,2,26,20),from=narrow?free:y;body+=put(v.lines,40,from+v.size,v.size,650,INK,1.22);y=Math.max(y,from+v.lines.length*v.size*1.22+14)}
+    // The strip of figures: the amounts of the record with their kind first, then the other figures of the document.
+    const own=cardAmounts(r).filter(a=>typeof a.value==='number'),cells=[...own.map(a=>({v:cardMoney(a.value,ta),l:a.label[L],rs:a.value})),...(S.numbers||[]).filter(n=>!n.rs||!tables.some(t=>t.rows.some(x=>x.rs===n.rs))&&!own.some(a=>Math.abs(a.value-n.rs)<=n.rs*.001)).map(n=>({v:n.rs?cardMoney(n.rs,ta):n.v,l:n.l[L],rs:n.rs}))].slice(0,4);
+    if(cells.length){const share=cells.map(c=>Math.max(3.4,Math.min(7,emWidth(c.v)))),all=share.reduce((n,x)=>n+x,0);let x=32;body+=rect(32,y,1016,132,22,'url(#card-band)');
+      cells.forEach((c,i)=>{const w=1016*share[i]/all;if(i)body+=rect(x-1,y+24,2,84,0,'#ffffff66');const lv=wrapText(c.l,w-24,2,23,16);body+=one(c.v,x+w/2,y+(lv.lines.length>1?56:64),w-24,i?46:56,GOLD,850,mid)+lv.lines.map((l,k)=>text(l,x+w/2,y+(lv.lines.length>1?86:100)+k*lv.size*1.1,lv.size,650,'#fff',mid)).join('');x+=w});y+=148}
+    // Parts and who pays. Two short tables stand side by side.
+    const side=tables.length===2&&tables.every(t=>t.rows.length<=7),drawTable=(t,x,w,h)=>{const ring=t.kind==='funding'&&t.rows.length<=6,tw=Math.min(w-40,Math.round(emWidth(t.t[L])*sizeFor(t.t[L],w-90,26)*1.08)+56);const flank=ring&&w>700;let ty=y+58,out=rect(x,y+18,w,h-18,20,'#fff','#b9d6a6')+rect(x+(w-tw)/2,y,tw,42,14,t.kind==='funding'?'#8c1d2c':GREEN)+one(t.t[L],x+w/2,y+29,tw-28,26,'#fff',800,mid);
+        if(ring){const R=flank?92:74,cx=flank?x+150:x+w/2,cy=flank?y+18+(h-18)/2:ty+R+16;out+=cardRing(t.rows,t.total,cx,cy,R,flank?38:32)+one(cardMoney(t.total,ta).split(' ')[0],cx,cy+2,R*1.35,34,DARK,850,mid)+one(cardMoney(t.total,ta).split(' ')[1]||'',cx,cy+27,R*1.2,20,SOFT,750,mid);if(!flank)ty=cy+R+32}
+        const lx=flank?x+290:x,lw=flank?w-290:w;
+        const line=(h-(ty-y)-46)/t.rows.length;t.rows.forEach((row,i)=>{const m=ty+line*i+line/2,money=cardMoney(row.rs,ta)+(ring?' · '+(row.rs/t.total*100).toFixed(1)+'%':''),ms=sizeFor(money,ring?230:170,22),mw=Math.round(emWidth(money)*ms*1.1)+22,label=(row.count>1?row.count+' × ':'')+row.n[L],lv=wrapText(label,lw-mw-88,2,24,17);
+          if(i)out+=rect(lx+18,ty+line*i-1,lw-36,1.5,0,'#dbe8cf');out+=ring?rect(lx+22,m-12,24,24,6,RING[i%RING.length]):rowIcon(row.n[0],lx+16,m-18,36,GREEN);
+          out+=lv.lines.map((l,k)=>text(l,lx+62,m+lv.size*.35+(k-(lv.lines.length-1)/2)*lv.size*1.1,lv.size,700,INK)).join('')+rect(x+w-mw-14,m-19,mw,38,12,ring?PALE:GREEN)+text(money,x+w-14-mw/2,m+ms*.35,ms,800,ring?DARK:'#fff',mid)});
+        const pages=[...new Set(t.rows.map(x=>x.p))].join(', ');return out+one((ta?'மொத்தம் ':'Total ')+cardMoney(t.total,ta)+' · '+(ta?'PDF பக்கம் ':'PDF p. ')+pages,x+w/2,y+h-16,w-40,20,SOFT,750,mid)},
+      height=t=>58+46+(t.kind==='funding'&&t.rows.length<=6?side?2*74+48:0:0)+(t.kind==='funding'&&!side?Math.max(4,t.rows.length):t.rows.length)*54;
+    if(side){const h=Math.max(...tables.map(height));tables.forEach((t,i)=>body+=drawTable(t,i?546:32,502,h));y+=h+14}else for(const t of tables){const h=height(t);body+=drawTable(t,32,1016,h);y+=h+14}
+    if(points.length){const rows=[];for(let i=0;i<points.length;i+=2)rows.push(points.slice(i,i+2));
+      for(const row of rows){const parts=row.map(p=>({p,v:wrapText(p.x[L],(row.length===1?1016:502)-100,4,25,20)})),h=Math.max(...parts.map(a=>50+a.v.lines.length*a.v.size*1.2));
+        parts.forEach(({p,v},i)=>{const x=i?546:32,w=row.length===1?1016:502,k={what:'objective',who:'people',where:'location',period:'timeline',condition:'condition',how:'implementation'}[p.k],label=CARD_LABELS[k]||(p.k==='who'?['By whom','யார்']:CARD_LABELS.objective),hot=p.k==='condition';
+          body+=rect(x,y,w,h,18,hot?CREAM:'#fff',hot?'#e5c558':'#b9d6a6')+'<circle cx="'+(x+42)+'" cy="'+(y+h/2)+'" r="26" fill="'+(hot?'#b9861c':GREEN)+'"/>'+cardIcon(k,x+24,y+h/2-18,36,'#fff')+one(label[L],x+82,y+30,w-190,20,hot?'#7a5608':'#1c8a7a',800)+one((ta?'PDF பக்கம் ':'PDF p. ')+p.p,x+w-14,y+29,90,16,SOFT,650,' text-anchor="end"')+put(v.lines,x+82,y+34+v.size,v.size,700,INK,1.2)});y+=h+12}}
+    // What the document does, and what it does not show.
+    const done=S.status?.[L]||(ta?'ஆணை வெளியிடப்பட்டது':'Order issued'),open=ta?'பணி நிறைவு உறுதிப்படுத்தப்படவில்லை':'Completion not confirmed';
+    body+=rect(32,y,1016,56,18,DARK)+'<path d="M50 '+y+'H214L190 '+(y+56)+'H50a18 18 0 0 1-18-18V'+(y+18)+'a18 18 0 0 1 18-18Z" fill="'+GOLD+'"/>'+one(ta?'நிலை':'Status',118,y+38,120,28,DARK,850,mid)+cardIcon('coverage',226,y+13,30,'#fff',4)+text(done,266,y+37,Math.min(sizeFor(done,340,24),sizeFor(open,350,24)),750,'#fff')+rect(622,y+14,2,28,0,'#ffffff88')+cardIcon('implementation',640,y+13,30,'#ffe9a0',4)+text(open,680,y+37,Math.min(sizeFor(done,340,24),sizeFor(open,350,24)),750,'#ffe9a0');y+=70;
+    if(safeArt){body+='<svg x="0" y="'+y+'" width="1080" height="230"><image href="'+safeArt+'" width="1080" height="230" preserveAspectRatio="xMidYMid slice"/></svg>';y+=230}
+    foot=Math.round(y)}
+  else{
   // Amounts, each with its own kind and source. They are never added together.
   const amounts=cardAmounts(r);
   amounts.forEach((a,i)=>{const two=amounts.length>1,w=!two?1016:i?410:594,x=i?638:32,ok=typeof a.value==='number'&&Number.isFinite(a.value)&&a.value>=0,icon=i?0:138,source=a.source==='pdf'?(ta?'அசல் PDF':'Official PDF')+(a.page?' · '+(ta?'பக்கம் ':'p. ')+a.page:''):a.source==='subject'?(ta?'அதிகாரப்பூர்வ தலைப்பு · PDF சரிபார்ப்பு நிலுவை':'Official subject · PDF check pending'):a.source==='archive'?(ta?'ஒப்பந்தப்புள்ளி காப்பகம்':'Tender archive'):'';
@@ -166,8 +200,7 @@ function infographic(r,ta=false,art=''){
       +one(source,x+icon+20,y+136,w-icon-40,18,SOFT,600);});
   if(amounts.length)y+=166;
   // Facts. Every panel states what the record or the reviewed document says.
-  const safeArt=/^data:image\/(?:png|jpeg|webp);base64,[A-Za-z0-9+/=]+$/.test(art)?art:'';
-  const items=story.items.length?story.items:[{k:'objective',label:ta?'அசல் ஆவணம்':'Original record',value:ta?'இந்தப் பதிவின் கிடைக்கக்கூடிய விவரங்கள் மேலே உள்ளன. வரம்பையும் நிபந்தனைகளையும் அசல் ஆவணத்தில் பார்க்கவும்.':'The available details are shown above. See the original document for scope and conditions.',page:null}],rows=[];let foot=1250;
+  const items=story.items.length?story.items:[{k:'objective',label:ta?'அசல் ஆவணம்':'Original record',value:ta?'இந்தப் பதிவின் கிடைக்கக்கூடிய விவரங்கள் மேலே உள்ளன. வரம்பையும் நிபந்தனைகளையும் அசல் ஆவணத்தில் பார்க்கவும்.':'The available details are shown above. See the original document for scope and conditions.',page:null}],rows=[];
   // Each row is as high as its text needs. What is left belongs to the illustration, at least 230 of 1,350; without one the card simply ends after its facts.
   for(let i=0;i<items.length;i+=2)rows.push(items.slice(i,i+2));
   const lines=(x,w,size)=>wrapText(x.value,w-60,safeArt?5:7,size,22),need=size=>rows.map(row=>Math.max(98,...row.map(x=>{const v=lines(x,row.length===1?1016:502,size);return 74+v.lines.length*v.size*1.18}))),sum=list=>list.reduce((n,x)=>n+x,0),most=foot-(safeArt?230:0)-y-16-(rows.length-1)*12;
@@ -180,10 +213,11 @@ function infographic(r,ta=false,art=''){
   if(!safeArt)foot=y+6;
   // The illustration, over the full width. Without a real one there is none; nothing is drawn as a stand-in.
   if(safeArt){const ah=foot-y;body+='<svg x="0" y="'+y+'" width="1080" height="'+ah+'"><image href="'+safeArt+'" width="1080" height="'+ah+'" preserveAspectRatio="xMidYMid slice"/></svg>';
-  const note=ta?'விளக்கப்படம் · உண்மைப் பணியின் புகைப்படம் அல்ல':'Illustration · not a photograph of the actual work',ns=sizeFor(note,560,17),nw=Math.round(emWidth(note)*ns*1.05)+28;
-  body+='<rect x="'+(1064-nw)+'" y="'+(foot-38)+'" width="'+nw+'" height="28" rx="14" fill="#0e4a35" fill-opacity=".86"/>'+text(note,1064-nw/2,foot-18,ns,650,'#fff',mid)}
+  }
+  }
+  if(safeArt){const note=ta?'விளக்கப்படம் · உண்மைப் பணியின் புகைப்படம் அல்ல':'Illustration · not a photograph of the actual work',ns=sizeFor(note,560,17),nw=Math.round(emWidth(note)*ns*1.05)+28;body+='<rect x="'+(1064-nw)+'" y="'+(foot-38)+'" width="'+nw+'" height="28" rx="14" fill="#0e4a35" fill-opacity=".86"/>'+text(note,1064-nw/2,foot-18,ns,650,'#fff',mid)}
   body+=rect(0,foot,1080,100,0,DARK)+rect(0,foot,1080,5,0,GOLD)
-    +one(tender?(ta?'மதிப்பீடு அல்லது ஒப்பந்தத் தொகை, செலவு அல்ல':'Estimates and awards are not actual spending'):(ta?'ஆணை அல்லது ஒப்புதல், செலவிற்கோ பணி நிறைவிற்கோ ஆதாரம் அல்ல':'An order or sanction is not proof of spending or completed work'),540,foot+39,1000,23,'#fff',700,mid)
+    +one(tender?(ta?'மதிப்பீடு அல்லது ஒப்பந்தத் தொகை, செலவு அல்ல':'Estimates and awards are not actual spending'):r.story?(ta?'விவரங்கள் PDF-இலிருந்து AI மூலம் படிக்கப்பட்டு, ஆவண உரையுடன் ஒப்பிடப்பட்டவை':'Facts read from the PDF by AI and matched with its text'):(ta?'ஆணை அல்லது ஒப்புதல், செலவிற்கோ பணி நிறைவிற்கோ ஆதாரம் அல்ல':'An order or sanction is not proof of spending or completed work'),540,foot+39,1000,23,'#fff',700,mid)
     +one((ta?'அசல் ஆவணத்தைச் சரிபார்க்கவும்':'Check the original record')+' · '+(tender?'TN eProcurement via Reclaim Chennai · ':'')+'tamil-nadu-data-watch.tndatawatch.workers.dev',540,foot+74,1000,21,'#ffe9a0',600,mid);
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 '+(foot+100)+'" width="1080" height="'+(foot+100)+'" font-family=\''+font+'\' role="img" aria-label="'+svgText(story.title)+'">'+body+'</svg>';
 }

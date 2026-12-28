@@ -9,6 +9,8 @@
   // often times out, so they hand the queue to this Worker through SELF, which runs near Mumbai.
   "placement": { "region": "aws:ap-south-1" },
   "services": [{ "binding": "SELF", "service": "tamil-nadu-data-watch" }],
+  // Reads orders for the infographics (src/server/reader.js). Free plan: 10,000 units a day; beyond that calls fail and nothing is charged.
+  "ai": { "binding": "AI" },
   "workers_dev": true,
   "assets": { "directory": "public", "binding": "ASSETS" },
   // Previews would share the live database.
