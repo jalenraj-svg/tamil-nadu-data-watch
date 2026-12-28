@@ -9,6 +9,120 @@
  "read": 6,
  "read_on": "2026-12-28",
  "note": "Machine-read text. OCR can misread figures: check the page before using one.",
+ "candidates": {
+  "status": "for review, not confirmed",
+  "amounts": [
+   {
+    "text": "Rs.106.54 crore",
+    "value": 1065400000,
+    "page": 1,
+    "method": "ocr",
+    "near": "pply and Sewerage Board (CMWSSB) at a total project cost of Rs.106.54 crore - By the Common Project Sanctioning and"
+   },
+   {
+    "text": "Rs.106.54 crore",
+    "value": 1065400000,
+    "page": 2,
+    "method": "ocr",
+    "near": "or the financial year 2026-27, at a total appraised cost of Rs.106.54 crore, comprising a CMIUDM share of Rs.95.886"
+   },
+   {
+    "text": "Rs.95.886 crore",
+    "value": 958860000,
+    "page": 2,
+    "method": "ocr",
+    "near": "aised cost of Rs.106.54 crore, comprising a CMIUDM share of Rs.95.886 crore and a CMWSSB share of Rs.10.654 crore w"
+   },
+   {
+    "text": "Rs.10.654 crore",
+    "value": 106540000,
+    "page": 2,
+    "method": "ocr",
+    "near": "ing a CMIUDM share of Rs.95.886 crore and a CMWSSB share of Rs.10.654 crore was placed before the 6th Common Projec"
+   },
+   {
+    "text": "Rs.106,54,00,000",
+    "value": 1065400000,
+    "page": 3,
+    "method": "ocr",
+    "near": "ords administrative sanction for four projects at a cost of Rs.106,54,00,000/- (Rupees One Hundred and Six Crore and"
+   },
+   {
+    "text": "Rs.95.886 crore",
+    "value": 958860000,
+    "page": 3,
+    "method": "ocr",
+    "near": "Six Crore and Fifty Four lakh only) with a CMIUDM share of Rs.95.886 crore and a CMWSSB share of Rs.10.654 crore a"
+   },
+   {
+    "text": "Rs.10.654 crore",
+    "value": 106540000,
+    "page": 3,
+    "method": "ocr",
+    "near": "ith a CMIUDM share of Rs.95.886 crore and a CMWSSB share of Rs.10.654 crore as detailed in Annexure-I & II to this"
+   }
+  ],
+  "numbers": [
+   {
+    "text": "G.0.(4D) No. 40",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O.(Ms)No.182",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.40",
+    "page": 4,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.40",
+    "page": 5,
+    "method": "ocr"
+   }
+  ],
+  "dates": [
+   {
+    "text": "Dated: 15.12.2026",
+    "value": "2026-12-15",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 12.10.2026",
+    "value": "2026-10-12",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 30.11.2026",
+    "value": "2026-11-30",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:02.12.2026",
+    "value": "2026-12-02",
+    "page": 3,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 4,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 5,
+    "method": "ocr"
+   }
+  ]
+ },
  "text": [
   {
    "page": 1,

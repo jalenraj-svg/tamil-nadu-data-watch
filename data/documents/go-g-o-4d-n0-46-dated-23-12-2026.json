@@ -9,6 +9,206 @@
  "read": 13,
  "read_on": "2026-12-28",
  "note": "Machine-read text. OCR can misread figures: check the page before using one.",
+ "candidates": {
+  "status": "for review, not confirmed",
+  "amounts": [
+   {
+    "text": "Rs.148.102 crore",
+    "value": 1481020000,
+    "page": 1,
+    "method": "ocr",
+    "near": "various Municipalities and Corporations at a total cost of Rs.148.102 crore - By the Common Project Sanctioning and"
+   },
+   {
+    "text": "Rs.148.102 crore",
+    "value": 1481020000,
+    "page": 2,
+    "method": "ocr",
+    "near": "or the Financial year 2026-27, at a total appraised cost of Rs.148.102 crore comprising CMIUDM share of Rs.92.619 cr"
+   },
+   {
+    "text": "Rs.92.619 crore",
+    "value": 926190000,
+    "page": 2,
+    "method": "ocr",
+    "near": "praised cost of Rs.148.102 crore comprising CMIUDM share of Rs.92.619 crore, ULB share of Rs.3.563 crore, KFW share"
+   },
+   {
+    "text": "Rs.3.563 crore",
+    "value": 35630000,
+    "page": 2,
+    "method": "ocr",
+    "near": "re comprising CMIUDM share of Rs.92.619 crore, ULB share of Rs.3.563 crore, KFW share of Rs.26.96 crore and 16th C"
+   },
+   {
+    "text": "Rs.26.96 crore",
+    "value": 269600000,
+    "page": 2,
+    "method": "ocr",
+    "near": "Rs.92.619 crore, ULB share of Rs.3.563 crore, KFW share of Rs.26.96 crore and 16th Central Finance Commission Gra"
+   },
+   {
+    "text": "Rs.24.96 crores",
+    "value": 249600000,
+    "page": 2,
+    "method": "ocr",
+    "near": "6 crore and 16th Central Finance Commission Grants share of Rs.24.96 crores was placed before the 7“ Common Project"
+   },
+   {
+    "text": "Rs.148.102 crores",
+    "value": 1481020000,
+    "page": 2,
+    "method": "ocr",
+    "near": "or of Municipal Administration at a total appraised cost of Rs.148.102 crores, comprising a CMIUDM share of Rs.92.619"
+   },
+   {
+    "text": "Rs.3.563 crores",
+    "value": 35630000,
+    "page": 2,
+    "method": "ocr",
+    "near": "rising a CMIUDM share of Rs.92.619 crore plus ULBs share of Rs.3.563 crores plus KFW = share of Rs.26.96 crores (Lo"
+   },
+   {
+    "text": "Rs.26.96 crores",
+    "value": 269600000,
+    "page": 2,
+    "method": "ocr",
+    "near": "rore plus ULBs share of Rs.3.563 crores plus KFW = share of Rs.26.96 crores (Loan amount of Rs.13.48 crore and Gran"
+   },
+   {
+    "text": "Rs.13.48 crore",
+    "value": 134800000,
+    "page": 2,
+    "method": "ocr",
+    "near": "crores plus KFW = share of Rs.26.96 crores (Loan amount of Rs.13.48 crore and Grant of Rs.13.48 crore) and 16th C"
+   },
+   {
+    "text": "Rs.148,10,20,000",
+    "value": 1481020000,
+    "page": 3,
+    "method": "ocr",
+    "near": "ccords administrative sanction for 23 projects at a cost of Rs.148,10,20,000/- (Rupees One Hundred and Forty Eight C"
+   },
+   {
+    "text": "Rs.92.619 crore",
+    "value": 926190000,
+    "page": 3,
+    "method": "ocr",
+    "near": "ore and Ten Lakh and Twenty Thousand only) (CMIUDM share of Rs.92.619 crore and ULBs share of Rs.3.563 crores and K"
+   },
+   {
+    "text": "Rs.3.563 crores",
+    "value": 35630000,
+    "page": 3,
+    "method": "ocr",
+    "near": "nd only) (CMIUDM share of Rs.92.619 crore and ULBs share of Rs.3.563 crores and KfW share of Rs.26.96 crores and 16"
+   },
+   {
+    "text": "Rs.26.96 crores",
+    "value": 269600000,
+    "page": 3,
+    "method": "ocr",
+    "near": "19 crore and ULBs share of Rs.3.563 crores and KfW share of Rs.26.96 crores and 16th Central Finance Commission Gra"
+   },
+   {
+    "text": "Rs.24.96 crores",
+    "value": 249600000,
+    "page": 3,
+    "method": "ocr",
+    "near": ".26.96 crores and 16th Central Finance Commission Grants of Rs.24.96 crores) as detailed in Annexures-I-VI to this"
+   },
+   {
+    "text": "ரூ 8252",
+    "value": 8252,
+    "page": 12,
+    "method": "ocr",
+    "near": "‌ (2% Ig ஓ ஈர்‌ = 3 ய > + . பதித 9 nev io” ig Qa = ஷ்‌ a மூ ரூ 8252 jog (0 மல்க ja® க ™ 3 [5] > + ந பத தட த"
+   }
+  ],
+  "numbers": [
+   {
+    "text": "G.0.(4D) No.46",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.46",
+    "page": 4,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.46",
+    "page": 6,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.46",
+    "page": 8,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.46",
+    "page": 9,
+    "method": "ocr"
+   }
+  ],
+  "dates": [
+   {
+    "text": "Dated 23.12.2026",
+    "value": "2026-12-23",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 12.10.2026",
+    "value": "2026-10-12",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 09.12.2026",
+    "value": "2026-12-09",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:11.12.2026",
+    "value": "2026-12-11",
+    "page": 3,
+    "method": "ocr"
+   },
+   {
+    "text": "dated.23.12.2026",
+    "value": "2026-12-23",
+    "page": 4,
+    "method": "ocr"
+   },
+   {
+    "text": "dated. 23.12.2026",
+    "value": "2026-12-23",
+    "page": 6,
+    "method": "ocr"
+   },
+   {
+    "text": "dated.23.12.2026",
+    "value": "2026-12-23",
+    "page": 7,
+    "method": "ocr"
+   },
+   {
+    "text": "dated.23.12.2026",
+    "value": "2026-12-23",
+    "page": 8,
+    "method": "ocr"
+   },
+   {
+    "text": "dated.23.12.2026",
+    "value": "2026-12-23",
+    "page": 9,
+    "method": "ocr"
+   }
+  ]
+ },
  "text": [
   {
    "page": 1,

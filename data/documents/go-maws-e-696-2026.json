@@ -9,6 +9,86 @@
  "read": 25,
  "read_on": "2026-12-28",
  "note": "Machine-read text. OCR can misread figures: check the page before using one.",
+ "candidates": {
+  "status": "for review, not confirmed",
+  "amounts": [
+   {
+    "text": "Rs.200 Crore",
+    "value": 2000000000,
+    "page": 1,
+    "method": "ocr",
+    "near": "d Works in 125 Town Panchayats of 28 Districts at a cost of Rs.200 Crore for the year 2026-2027- Administrative"
+   },
+   {
+    "text": "Rs.200.00 crore",
+    "value": 2000000000,
+    "page": 1,
+    "method": "ocr",
+    "near": "125 Town Panchayats in 28 Districts at an estimated cost of Rs.200.00 crore for the year 2026-2027 for technical as"
+   }
+  ],
+  "numbers": [
+   {
+    "text": "G.0.(D) No.656",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O (D) No.656",
+    "page": 3,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O (D) No.656",
+    "page": 5,
+    "method": "ocr"
+   }
+  ],
+  "dates": [
+   {
+    "text": "Dated: 14.12.2026",
+    "value": "2026-12-14",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "Dated 22.09.2026",
+    "value": "2026-09-22",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "Dated 16.10.2026",
+    "value": "2026-10-16",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "Dated 01.10.2026",
+    "value": "2026-10-01",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 10.12.2026",
+    "value": "2026-12-10",
+    "page": 2,
+    "method": "ocr"
+   },
+   {
+    "text": "Dated 14.12.2026",
+    "value": "2026-12-14",
+    "page": 3,
+    "method": "ocr"
+   },
+   {
+    "text": "Dated 14.12.2026",
+    "value": "2026-12-14",
+    "page": 5,
+    "method": "ocr"
+   }
+  ]
+ },
  "text": [
   {
    "page": 1,

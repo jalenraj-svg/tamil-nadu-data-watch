@@ -9,6 +9,88 @@
  "read": 6,
  "read_on": "2026-12-28",
  "note": "Machine-read text. OCR can misread figures: check the page before using one.",
+ "candidates": {
+  "status": "for review, not confirmed",
+  "amounts": [
+   {
+    "text": "ரூ.7 கோடி",
+    "value": 70000000,
+    "page": 1,
+    "method": "ocr",
+    "near": "ுசார்‌ நோய்கள்‌ (Rare Genetic Disease) கண்டறியும்‌ சேவைகள்‌ ரூ.7 கோடி மதிப்பீட்டில்‌, Hub and Spoke முறையில்‌"
+   },
+   {
+    "text": "Rs.699.90 lakh",
+    "value": 69990000,
+    "page": 2,
+    "method": "ocr",
+    "near": "r stated that the Government of India has approved a sum of Rs.699.90 lakh for procurement of consumables for the"
+   },
+   {
+    "text": "Rs.6,99,90,000",
+    "value": 69990000,
+    "page": 2,
+    "method": "ocr",
+    "near": "irectorates, on the Hub-and-Spoke Model, at a total cost of Rs.6,99,90,000/- utilizing the funds approved under St"
+   },
+   {
+    "text": "Rs.6,99,90,000",
+    "value": 69990000,
+    "page": 3,
+    "method": "ocr",
+    "near": "directorates, on the Hub and Spoke Model at a total cost of Rs.6,99,90,000/- (six crore ninety nine lakh ninety th"
+   }
+  ],
+  "numbers": [
+   {
+    "text": "G.O.(Ms.).No.459",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O.(Ms).No.63",
+    "page": 2,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O.(Ms)No.459",
+    "page": 5,
+    "method": "ocr"
+   }
+  ],
+  "dates": [
+   {
+    "text": "Dated 04.12.2026",
+    "value": "2026-12-04",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 11.09.2026",
+    "value": "2026-09-11",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 11.03.2024",
+    "value": "2024-03-11",
+    "page": 2,
+    "method": "ocr"
+   },
+   {
+    "text": "dated: 17.11.2026",
+    "value": "2026-11-17",
+    "page": 3,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:04.12.2026",
+    "value": "2026-12-04",
+    "page": 5,
+    "method": "ocr"
+   }
+  ]
+ },
  "text": [
   {
    "page": 1,

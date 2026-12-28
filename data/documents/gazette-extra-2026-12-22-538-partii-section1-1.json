@@ -9,6 +9,60 @@
  "read": 7,
  "read_on": "2026-12-28",
  "note": "Machine-read text. OCR can misread figures: check the page before using one.",
+ "candidates": {
+  "status": "for review, not confirmed",
+  "amounts": [
+   {
+    "text": "Rs.1000 CRORES",
+    "value": 10000000000,
+    "page": 1,
+    "method": "text",
+    "near": "- IN THE FIRST PHASE – SANCTION OF AN INITIAL ALLOCATION OF Rs.1000 CRORES - ORDERS – ISSUED.] The following Gove"
+   },
+   {
+    "text": "Rs.1,000 crores",
+    "value": 10000000000,
+    "page": 4,
+    "method": "text",
+    "near": "ders are hereby issued sanctioning an initial allocation of Rs.1,000 crores to the Additional Chief Secretary / Com"
+   },
+   {
+    "text": "ரூ.1,000",
+    "value": null,
+    "page": 4,
+    "method": "text",
+    "near": "களைை வறட்சியாால் பாாதிக்கப்பட்ட மாாவட்டங்களாாக அறிவித்தல் – ரூ.1,000 கோ�ோடி ஆரம்பகட்ட நிதி ஒதுக்கீடு செெய்தல"
+   },
+   {
+    "text": "ரூ.1,000",
+    "value": null,
+    "page": 7,
+    "method": "text",
+    "near": "ர் மற்றும் மாாநில நிவாாரண ஆணை�யர் அவர்களுக்கு முதற்கட்டமாாக ரூ.1,000 கோ�ோடி நிதி ஒதுக்கீடு செெய்து அரசு ஆணை�"
+   }
+  ],
+  "numbers": [
+   {
+    "text": "G.O.Ms.No.891",
+    "page": 1,
+    "method": "text"
+   }
+  ],
+  "dates": [
+   {
+    "text": "dated 22.12.2026",
+    "value": "2026-12-22",
+    "page": 1,
+    "method": "text"
+   },
+   {
+    "text": "Dated 22.12.2026",
+    "value": "2026-12-22",
+    "page": 4,
+    "method": "text"
+   }
+  ]
+ },
  "text": [
   {
    "page": 1,

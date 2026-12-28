@@ -1,0 +1,378 @@
+{
+ "id": "go-hud-4d-48-2026",
+ "ref": "G.O. (4D) No.48",
+ "date": "2026-11-28",
+ "source": "https://cms.tn.gov.in/cms_migrated/document/GO/HUD_4D_48_2026.pdf",
+ "rev": "ae6412f21f5e",
+ "sha256": "ab48161a506753f460e4a28a1edf6d64cfe4fc5942d741f1222b246b5d6fd5a3",
+ "size": 2115575,
+ "modified": "Fri, 18 Dec 2026 09:10:14 GMT",
+ "pages": 25,
+ "read": 25,
+ "read_on": "2026-12-28",
+ "note": "Machine-read text. OCR can misread figures: check the page before using one.",
+ "candidates": {
+  "status": "for review, not confirmed",
+  "amounts": [
+   {
+    "text": "Rs.47632.00 lakh",
+    "value": 4763200000,
+    "page": 1,
+    "method": "ocr",
+    "near": "in 228 cities comprising of 7328 units at a project cost of Rs.47632.00 lakh - Mother sanction for release of Rs.43,"
+   },
+   {
+    "text": "Rs.43,96,80,000",
+    "value": 439680000,
+    "page": 1,
+    "method": "ocr",
+    "near": "t cost of Rs.47632.00 lakh - Mother sanction for release of Rs.43,96,80,000/- towards ist instalment of Central ass"
+   },
+   {
+    "text": "Rs.29,31,20,000",
+    "value": 293120000,
+    "page": 1,
+    "method": "ocr",
+    "near": "(001) and matching Government of Tamil Nadu (GoTN) share of Rs.29,31,20,000/- total amount of Rs.73,28,00,000/- to"
+   },
+   {
+    "text": "Rs.73,28,00,000",
+    "value": 732800000,
+    "page": 1,
+    "method": "ocr",
+    "near": "amil Nadu (GoTN) share of Rs.29,31,20,000/- total amount of Rs.73,28,00,000/- to be released to TNUHDB under SLS TN"
+   },
+   {
+    "text": "Rs.2.50 lakh",
+    "value": 250000,
+    "page": 1,
+    "method": "ocr",
+    "near": "r the Beneficiary Led Construction, financial assistance of Rs.2.50 lakh (Gol Share Rs.1.50 lakh and GoTN Share"
+   },
+   {
+    "text": "Rs.1.50 lakh",
+    "value": 150000,
+    "page": 1,
+    "method": "ocr",
+    "near": "nstruction, financial assistance of Rs.2.50 lakh (Gol Share Rs.1.50 lakh and GoTN Share Rs.1.00 lakh) will be re"
+   },
+   {
+    "text": "Rs.1.00 lakh",
+    "value": 100000,
+    "page": 1,
+    "method": "ocr",
+    "near": "ance of Rs.2.50 lakh (Gol Share Rs.1.50 lakh and GoTN Share Rs.1.00 lakh) will be released in 4 instalments. 2."
+   },
+   {
+    "text": "Rs.4.00 lakh",
+    "value": 400000,
+    "page": 2,
+    "method": "ocr",
+    "near": "gency projects | Houses Cost (1.5/per unit) | (Rs.1/ unit) (Rs.4.00 lakh/unit) TNUHDB 64 2203 14319.50 3304.50 2"
+   },
+   {
+    "text": "Rs.47632.00 lakh",
+    "value": 4763200000,
+    "page": 2,
+    "method": "ocr",
+    "near": "in 228 cities comprising of 7328 units at a project cost of Rs.47632.00 lakh. The 1% instalment of Central assistanc"
+   },
+   {
+    "text": "Rs.476,32,00,000",
+    "value": 4763200000,
+    "page": 2,
+    "method": "ocr",
+    "near": "in 228 cities comprising of 7328 units at a project cost of Rs.476,32,00,000/- and also requested to release the Gov"
+   },
+   {
+    "text": "Rs.43,96,80,000",
+    "value": 439680000,
+    "page": 2,
+    "method": "ocr",
+    "near": "also requested to release the Government of India Share of Rs.43,96,80,000/- and the"
+   },
+   {
+    "text": "Rs.29,31,20,000",
+    "value": 293120000,
+    "page": 3,
+    "method": "ocr",
+    "near": "aE matching Government of Tamil Nadu share of Rs.29,31,20,000/- totalling Rs.73,28,00,000/- towards t"
+   },
+   {
+    "text": "Rs.73,28,00,000",
+    "value": 732800000,
+    "page": 3,
+    "method": "ocr",
+    "near": "vernment of Tamil Nadu share of Rs.29,31,20,000/- totalling Rs.73,28,00,000/- towards the 1% instalment for 7328 un"
+   },
+   {
+    "text": "Rs.476,32,00,000",
+    "value": 4763200000,
+    "page": 3,
+    "method": "ocr",
+    "near": "in 228 cities comprising of 7328 units at a project cost of Rs.476,32,00,000/- (Rupees Four hundred and seventy six"
+   },
+   {
+    "text": "Rs.43,96,80,000",
+    "value": 439680000,
+    "page": 3,
+    "method": "ocr",
+    "near": "is order, and also release the Government of India Share of Rs.43,96,80,000/- and the matching Government of Tamil"
+   },
+   {
+    "text": "Rs.53,00,00,000",
+    "value": 530000000,
+    "page": 3,
+    "method": "ocr",
+    "near": "ove shall be debited under the following Head of Account:- Rs.53,00,00,000/- (0௦01 share Rs.31,80,00,000/- + GoTN"
+   },
+   {
+    "text": "Rs.31,80,00,000",
+    "value": 318000000,
+    "page": 3,
+    "method": "ocr",
+    "near": "following Head of Account:- Rs.53,00,00,000/- (0௦01 share Rs.31,80,00,000/- + GoTN share Rs.21,20,00,000/-) for O"
+   },
+   {
+    "text": "Rs.21,20,00,000",
+    "value": 212000000,
+    "page": 3,
+    "method": "ocr",
+    "near": "s.53,00,00,000/- (0௦01 share Rs.31,80,00,000/- + GoTN share Rs.21,20,00,000/-) for Other than SC & ST / General Com"
+   },
+   {
+    "text": "Rs.19,96,00,000",
+    "value": 199600000,
+    "page": 3,
+    "method": "ocr",
+    "near": "or Creation of Capital Assets (DPC: 2216 02 190 UM 30902) Rs.19,96,00,000/- (001 share Rs.11,97,60,000/- + GoTN s"
+   },
+   {
+    "text": "Rs.11,97,60,000",
+    "value": 119760000,
+    "page": 3,
+    "method": "ocr",
+    "near": "(DPC: 2216 02 190 UM 30902) Rs.19,96,00,000/- (001 share Rs.11,97,60,000/- + GoTN share Rs.7,98,40,000/-) for SC"
+   },
+   {
+    "text": "Rs.7,98,40,000",
+    "value": 79840000,
+    "page": 3,
+    "method": "ocr",
+    "near": "Rs.19,96,00,000/- (001 share Rs.11,97,60,000/- + GoTN share Rs.7,98,40,000/-) for SCP Component:- 2216 | - | Hous"
+   },
+   {
+    "text": "Rs.32,00,000",
+    "value": 3200000,
+    "page": 4,
+    "method": "ocr",
+    "near": "Rs.32,00,000/- (Gol share Rs.19,20,000/- + GoTN shar"
+   },
+   {
+    "text": "Rs.19,20,000",
+    "value": 1920000,
+    "page": 4,
+    "method": "ocr",
+    "near": "Rs.32,00,000/- (Gol share Rs.19,20,000/- + GoTN share Rs.12,80,000/-) for TSP"
+   },
+   {
+    "text": "Rs.12,80,000",
+    "value": 1280000,
+    "page": 4,
+    "method": "ocr",
+    "near": "Rs.32,00,000/- (Gol share Rs.19,20,000/- + GoTN share Rs.12,80,000/-) for TSP Component:- (ASL) 2216 | -"
+   },
+   {
+    "text": "Rs.2,67,000",
+    "value": 267000,
+    "page": 4,
+    "method": "ocr",
+    "near": "Account No. |01512701494 9. Necessary additional funds of Rs.2,67,000/- will be provided in RE/FMA 2026-2027."
+   }
+  ],
+  "numbers": [
+   {
+    "text": "G.0.(4D) No.48",
+    "page": 1,
+    "method": "ocr"
+   }
+  ],
+  "dates": [
+   {
+    "text": "Dated: 28.11.2026",
+    "value": "2026-11-28",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 16.09.2026",
+    "value": "2026-09-16",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 14.07.2026",
+    "value": "2026-07-14",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 08.09.2026",
+    "value": "2026-09-08",
+    "page": 2,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 06.01.2025",
+    "value": "2025-01-06",
+    "page": 4,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 27.11.2026",
+    "value": "2026-11-27",
+    "page": 5,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:18.11.2026",
+    "value": "2026-11-18",
+    "page": 5,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 28.11.2026",
+    "value": "2026-11-28",
+    "page": 6,
+    "method": "ocr"
+   }
+  ]
+ },
+ "text": [
+  {
+   "page": 1,
+   "method": "ocr",
+   "text": "ABSTRACT\n\nTamil Nadu Urban Habitat Development Board - Pradhan Mantri Awas\nYojana (PMAY) (ப) 2.0 - Beneficiary Led Construction - Construction of\n248 BLC projects in 228 cities comprising of 7328 units at a project cost of\nRs.47632.00 lakh - Mother sanction for release of Rs.43,96,80,000/-\ntowards ist instalment of Central assistance for 248 BLC (New) projects\nconsisting of 7328 units approved in 8'* CSMC meetings released by\nGovernment of India (001) and matching Government of Tamil Nadu\n(GoTN) share of Rs.29,31,20,000/- total amount of Rs.73,28,00,000/- to\nbe released to TNUHDB under SLS TN394-TN-BLC- Beneficiary Led\nConstruction Scheme through SNA SPARSH - Administrative and Financial\nSanction - Accorded - Orders - Issued.\n\nதிருவள்ளுவர்‌ ஆண்டு 2057\n\nRead:\n\nHOUSING AND URBAN DEVELOPMENT [UHD2(1)] DEPARTMENT\nG.0.(4D) No.48 Dated: 28.11.2026\nFrom the Managing Director, Tamil Nadu Urban Habitat\nDevelopment Board, Letter. No.TNUHDB/9846/HFA/PMAY 2.0/\nBLC/2024, dated 16.09.2026.\n\nபராபவ வருடம்‌, கார்த்திகை--12\n\nORDER:\n\nThe Managing Director, Tamil Nadu Urban Habitat Development\nBoard inthe letter read above, has stated that the Tamil Nadu Urban\nHabitat Development Board is the State Level Nodal Agency for\nimplementing the Pradhan Mantri Awas Yojana - Housing for All (Urban)\n2.0 in Tamil Nadu. Beneficiary Led Construction (BLC) is being\nimplemented by the Tamil Nadu Urban Habitat Development Board in\nCorporations and Municipalities and the Directorate of Town Panchayats in\nTown Panchayats. Under the Beneficiary Led Construction, financial\nassistance of Rs.2.50 lakh (Gol Share Rs.1.50 lakh and GoTN Share\nRs.1.00 lakh) will be released in 4 instalments.\n\n2. The approval for the construction of 248 BLC projects in 228 cities\ncomprising of 7328 units at a project cost of Rs.47632.00 lakh have been\nobtained from the SLSMC through Circulation Note dated 14.07.2026 and\nobtained approval from the CSMC in its 8° meeting held on 06.08.2026\n\n(71-27"
+  },
+  {
+   "page": 2,
+   "method": "ocr",
+   "text": "=F\n\nwith the following funding pattern. The project wise details on location and\nnumber of units sanctioned are given below:-\n\n(Rs. in lakh)\nBeneficiaries\nImplementing| No. of | No. of Project Gol share GoTN share share\n\nAgency projects | Houses Cost (1.5/per unit) | (Rs.1/ unit) (Rs.4.00\n\nlakh/unit)\nTNUHDB 64 2203 14319.50 3304.50 2203.00 8812.00\nDTP 184 5125 33312.50 7687.50 5125.00 20500.00\nGrand Total 248 7328 47632.00 10992.00 7328.00 29312.00\n\n3. The Note for the Board (Through Circulation) has approved the\nconstruction of 248 BLC projects in 228 cities comprising of 7328 units at\na project cost of Rs.47632.00 lakh. The 1% instalment of Central assistance\nhas been released by the Gol in its letter No.N-11012/1/2026-HFA-II-\nMoHUA-(CN 9211177) (HFA-II section), dated 08.09.2026 under SLS\nTN394-TN-BLC- Beneficiary Led Construction Scheme through SNA SPARSH\nbased on decisions & recommendation of CSMC as details given below:-\n\nBLC 1t Instalment Gol Share released through SNA Sparsh\n\nRs.in lakh\nOther than\n\nSC/ST SCC head STC head Total\n\nJ 3601.06.101. | 3601.06.789. | 3601.06.796.| released\n31.01.35 17.01.35 17.01.35\n4396.80\n3180.00 1197.60 19.20\nth\nSh ee oo Pe (5300 units) | (1996 units) (32 units) a\n\n4. Based on the Gol release, the matching GoTN share to be released\nby GoTN is arrived as follows: -\n\nBLC 1% Instalment GoTN Share to be released through SNA Sparsh\n\nRs. in lakh\n\noffer than | Scheduled Caste | Tribal Sub oe\n51௦ | No. of |No. of| st / General Sub Plan- SCSP | Plan- TSP | GoTN Share\nNo Projects} Units to be\n\n2216 02 190 2216 02 793 2216 02 794! released\n\nUM 30902 UF 30902 UF 30902\ndl gt 248 | 7328 2120.00 798.40 (1996 12.80 2931.20\n\n(5300 units) units) (32 units) 7328 units\n\n5. The Managing Director, Tamil Nadu Urban Habitat Development\nBoard has therefore requested the Government to accord Administrative\nSanction for the Construction of 248 BLC projects in 228 cities comprising\nof 7328 units at a project cost of Rs.476,32,00,000/- and also requested\nto release the Government of India Share of Rs.43,96,80,000/- and the"
+  },
+  {
+   "page": 3,
+   "method": "ocr",
+   "text": "aE\n\nmatching Government of Tamil Nadu share of Rs.29,31,20,000/- totalling\nRs.73,28,00,000/- towards the 1% instalment for 7328 units approved\nunder BLC in 8° CSMC meetings of PMAY ப 2.0 under Other than SC and\nST / General, SCSP and TSP components through SNA SPARSH.\n\n6. The Government after careful examination and accept the\nproposal of the Managing Director, Tamil Nadu Urban Habitat Development\nBoard and accord administrative sanction for the construction of 248 BLC\nprojects in 228 cities comprising of 7328 units at a project cost of\nRs.476,32,00,000/- (Rupees Four hundred and seventy six crore thirty\ntwo lakh only) as annexed to this order, and also release the Government\nof India Share of Rs.43,96,80,000/- and the matching Government of\nTamil Nadu share of Rs.29,31,20,000/- totalling Rs.73,28,00,000/-\n(Rupees Seventy three crore twenty eight lakh only) towards the\nist instalment for 7328 units approved under BLC in 8\" CSMC meetings of\nPMAY U 2.0 under Other than SC and ST / General, SCSP and TSP\ncomponents through SNA SPARSH.\n\n7. The amount sanctioned in para-6 above shall be debited under the\nfollowing Head of Account:-\n\nRs.53,00,00,000/- (0௦01 share Rs.31,80,00,000/- + GoTN share\nRs.21,20,00,000/-) for Other than SC & ST / General Component:-\n\n2216 | - | Housing\n\n02 - | Urban Housing\n\n190 - | Assistance to Public Sector and other Undertakings -\nSchemes shared between State and Centre\n\nUM - | Housing For All- Pradhan Mantri Awas Yojana (Urban) 2.0 -\nBeneficiary Led Construction\n\n309 - | Grants-in-Aid\n\n02 - | Grants for Creation of Capital Assets\n\n(DPC: 2216 02 190 UM 30902)\n\nRs.19,96,00,000/- (001 share Rs.11,97,60,000/- + GoTN share\nRs.7,98,40,000/-) for SCP Component:-\n\n2216 | - | Housing\n\n02 - | Urban Housing\n\n793 | - | Special Central Assistance for Scheduled Caste Component\nPlan - Schemes shared between State and Centre\n\nUF - | Housing For All - Pradhan Mantri Awas Yojana (Urban) 2.0 -\n\nBeneficiary Led Construction\n\n309 | - | Grants-in-Aid\n\n02 - | Grants for Creation of Capital Assets\n(DPC: 2216 02 793 UF 30902)\n\nCPt 2)"
+  },
+  {
+   "page": 4,
+   "method": "ocr",
+   "text": "Rs.32,00,000/- (Gol share Rs.19,20,000/- + GoTN share\nRs.12,80,000/-) for TSP Component:- (ASL)\n\n2216 | - | Housing\n\n02 - | Urban Housing\n\n794 |- | Special Central Assistance for Tribal Sub-Plan -Schemes\nshared between State and Centre\n\nUF - | Housing For All- Pradhan Mantri Awaas Yojana (Urban) 2.0 -\n\nBeneficiary Led Construction\n\n309 | - | Grants-in-Aid\n\n02 - | Grants for Creation of Capital Assets\n(DPC 2216 02 794 UF 30902)\n\n8. The Managing Director, Tamil Nadu Urban Habitat Development\nBoard is authorised to present the bill and disburse the same through Single\nNodal Agency SPARSH platform through the below mentioned RBI account.\n\nCentral Scheme Code 1989\n\nCSS Name Pradhan Mantri Awas Yojana (Urban) 2.0\nState Scheme Code TN 394\n\nName of the State Linked BLC - Beneficiary Led Construction\nScheme PMAY(U) 2.0\n\nName of Single Nodal Agency |The Tamil Nadu Urban Habitat\n\n(SNA) Development Board\n\nRBI State Drawing Account No. |01512701494\n\n9. Necessary additional funds of Rs.2,67,000/- will be provided in\nRE/FMA 2026-2027. Pending provision of such funds, the Managing\nDirector, Tamil Nadu Urban Habitat Development Board is authorized to\ndraw and disburse the amount sanctioned in para 6 above. The Managing\nDirector, Tamil Nadu Urban Habitat Development Board is directed to\ninclude this item of expenditure while sending the budget proposal for\nRE/FMA 2026-2027 to the Government in Finance (Infra-III/BG.1)\nDepartment at an appropriate time without fail.\n\n10. The Managing Director, Tamil Nadu Urban Habitat Development\nBoard is directed to implement this scheme through the new fund flow\nmechanism SNA-SPARSH mode as mandated by the financial procedure\noutlined by the Government of India. The Government also inform that the\nbills shall be presented in IFHRMS-SNA-SPARSH bill module for 100% under\nthe above head of account, which will be divided into Government of India\nand State share by the system itself, (i.e.) there will not be concept of\nseparate head of account for State and Government of India Share\nhereafter.\n\n11. Itis also directed to strictly adhere to the SNA-SPARSH guidelines\nissued in Government Letter No.573, Finance (PFMS) dated 06.01.2025 and"
+  },
+  {
+   "page": 5,
+   "method": "ocr",
+   "text": "படித\n\n17.02.2025. Further, the IFHRMS system will ensure that the expenditure\ndoes not exceed the budgetary provision and the mother sanction.\nHowever, the implementing department shall ensure that the overall\nexpenditure does not exceed the sanctioned amount in the Government\nOrder, under the scheme.\n\n12. This order issues with the concurrence of the Finance (Infra-III)\nDepartment vide its e-file No.15573485/Infra-III/2026, dated 27.11.2026\nwith Additional Sanction Ledger No.20261111061, dated:18.11.2026.\n\n(BY ORDER OF THE GOVERNOR)\n\nR. KIRLOSH KUMAR\nPRINCIPAL SECRETARY TO GOVERNMENT\n\nTo\n\nThe Managing Director,\n\nTamil Nadu Urban Habitat Development Board, Chennai-600 005.\nThe Pay and Accounts Officer (Secretariat), Chennai-600 009.\nThe Principal Accountant General (A&E), Chennai-600 018.\n\nThe Principal Accountant General (G&SSA), Chennai-600 018.\nThe Director of Treasuries and Accounts, Chennai-600 035.\n\nCopy to:-\n\nOffice of the Hon’ble Chief Minister, Chennai-600 009.\n\nThe Senior Personnel Assistant to Minister for (Finance Planning and\nDevelopment), Chennai-600 009.\n\nThe Senior Personnel Assistant to Minister for (Hg&UD),\nChennai-600 009.\n\nThe Private Secretary to Principal Secretary to Government,\nHousing and Urban Development Department, Chennai-600 009.\nThe Resident Audit Officer,\n\n0/௦ the Principal Accountant General, Secretariat, Chennai-600 009.\nThe Finance (Infrastructure-III/BG-II) Department,\n\nChennai-600 009.\n\nThe Housing and Urban Development Department (OP-II/UHD-1)\nDepartment, Chennai-600 009\n\nStock file / Spare Copy.\n\n// FORWARDED BY ORDER //\n\nவக்‌ அனி\nSk: ION OFFICER\n\nKor\n\n(74.௮"
+  },
+  {
+   "page": 6,
+   "method": "ocr",
+   "text": "-6-\n\nAnnexure\n\nG.O0.(4D) No.48, Housing and Urban Development [UHD2(1)] Department, dated 28.11.2026\n\nPMAY (பி) 2.0 - New 248 BLC project Details\n\nBene-\n5, Annexure a . ம்‌ Total] Project | Central | State ள்‌\nNo ID District Name City Name Projects Name pus! Cost Share | Share ficiary\nShare\nConstruction of 55\nCOIMBATORE டன வ்‌\n1 |5A33252653013510|Coimbatore MUNICIPAL ப்‌ 55 | 357.50 | 82.50 | 55.00 | 220.00\nCoimbatore\nCORPORATION ;\nCorporation Phase 2\nunder PMAY 2.0\nConstruction of 19\nindividual Houses at\n2 |5A33252613013501;Coimbatore பம ite Karamadai 19 | 123.50 | 28.50 | 19.00 | 76.00\nMUNICIPALITY ee\nMunicipality Phase\n1 under PMAY 2.0\nConstruction of 12\nZs COONOOR, individual EWS :\n3 |5A33252605013247|Nilgiris Houses at Coonoor: 12 | 78.00 18.00 | 12.00 | 48.00\nMUNICIPALITY le,\nMunicipality Phase\n1 under PMAY 2.0\nConstruction of 37\nindividual EWS\n= mae GUDALUR, Houses at Gudalur\n4 |5A33252920012093|Nilgiris MUNICIPALITY Municipality’ Phase 37 ; 240.50 | 55.50 37.00 | 148.00\n1 under PMAY\nUrban 2.0\nConstruction of 48\nIndividual Houses at\n5 |5A33252594013249| Nilgiris ம பதப்‌ Nelliyalam 48 |) 312.00 72.00 48.00 | 192.00\nMUNICIPALITY ie\nMunicipality Phase\n1 under PMAY 2.0\nConstruction of 71\nIndividual Houses at\n6 |5A33252600013251|Nilgiris SOA, Udhagamandalam | 71 | 461.50 | 106.50 | 71.00 | 284.00\nMUNICIPALITY\nPhase 2 under\nPMAY 2.0\nConstruction of 19\nindividual houses at\n. GUDALUR, Gudalur\n7 |5A33252596013846|Theni MUNICIPALITY Municipality Phase 19 | 123.50 | 28.50 19.00 | 76.00\nIl under PMAY(U)\n2.0\n\nConstruction of 12\n\nCHENNA? MUNICIPAL individual houses in\n\n8 |5A33252294012060| Chennai CORPORATION Chennai 12 | 78.00 18.00 | 12.00 | 48.00\ncorporation in Zone\n10,11,12\nConstruction of 51\nCHENNAI Nos of individual\nMETROPOLITAN houses in\n9 |5A33770133010717|chengalpattu DEVELOPMENT Chengalpattu CMDA 51 | 331.50 | 76.50 | 51.00 | 204.00\nAUTHORITY Kancheepuram\n\nDivision"
+  },
+  {
+   "page": 7,
+   "method": "ocr",
+   "text": "ae\n\n10\n\n5A33252347011039|chengalpattu\n\nMADURANTHAKAM,\nMUNICIPALITY\n\nConstruction of 21\nindividual houses in\nMaduranthagkam\nMunicipality\n\n21\n\n136.50\n\n31.50\n\n21.00\n\n84.00\n\n11\n\n5A33803366011079| Kancheepuram\n\nSEVILIMEDU,\nMUNICIPAL\nCORPORATION\n\nConstruction of 10\nNos of individual\nhouses in\nSevilimedu\nMunicipality\n\n10\n\n65.00\n\n15.00\n\n10.00\n\n40.00\n\n12\n\n5A33770333014321|Madurai\n\nMADURAI\nDEVELOPMENT\nAUTHORITY\n\nConstruction of 42\nindividual houses at\nMadurai\nCorporation {MDA)\nPhase | under\nPMAY(U) 2.0\n\n42\n\n273.00\n\n63.00\n\n42.00\n\n168.00\n\n13\n\n5A33252913013832!Theni\n\nCHINNAMANUR,\nMUNICIPALITY\n\nConstruction of 10\nindividual houses at\nChinnamanur\nMunicipality Phase |\nunder PMAY{U) 2.0\n\n10\n\n65.00\n\n15.00\n\n10.00\n\n40.00\n\n14\n\n5A33252918013831|Theni\n\nCUMBUM,\nMUNICIPALITY\n\nConstruction of 10\nindividual houses at\nCumbam\nMunicipality Phase\nIt under PMAY(U}\n2.0\n\n10\n\n65.00\n\n15.00\n\n10.00\n\n40.00\n\n15\n\n5A33252902013765|Theni\n\nPERIYAKULAM,\nMUNICIPALITY\n\nConstruction of 11\nindividual houses at\nPeriyakulam\nMunicipality under\nPMAY(U) 2.0\n\n11\n\n71.50\n\n16.50\n\n11.00\n\n44.00\n\n16\n\n5A33252947013604|Virudhunagar\n\nARUPPUKKOTTAI,\nMUNICIPALITY\n\nConstruction of 61\nindividual houses at\nAruppukottai\nMunicipality Phase\ntl under PMAY (U)\n2.0\n\n61\n\n396.50\n\n91.50\n\n61.00\n\n244.00\n\n17\n\n5A33252725013651)/Karur\n\nKARUR, MUNICIPAL\nCORPORATION\n\nConstruction of 12\nIndividual Houses at\nKarur Corporation\nPhase | in Karur\nDistrict under PMAY\n2.0\n\n12\n\n78.00\n\n18.00\n\n12.00\n\n48.00\n\n18\n\n5A33252518011097|Namakkal\n\nNAMAKKAL,\nMUNICIPALITY\n\nConstruction of 21\nindividual houses at\nNamakkal\nCorporation Phase II\nin Namakkal District\nunder PMAY 2.0\n\n21\n\n136.50\n\n31.50\n\n21.00\n\n84.00\n\n19\n\n5A33252512011072| Namakkal\n\nRASIPURAM,\nMUNICIPALITY\n\nConstruction of 17\nindividual houses at\nRasipuram\nMunicipality Phase\nIf in = Namakkal\nDistrict under PMAY\n2.0\n\n17\n\n110.50\n\n25.50\n\n17.00\n\n68.00\n\n20\n\n5A33252417014312|Dharmapuri\n\nDHARMAPURI,\nMUNICIPALITY\n\nConstruction of 15\nIndividual Houses in\nDharmapuri\nMunicipality,\nDharmapuri Dist\nUnder PMAY(U) 2.0\n\n15\n\n97.50\n\n22.50\n\n15.00\n\n60.00\n\n(CP -t-2)"
+  },
+  {
+   "page": 8,
+   "method": "ocr",
+   "text": "-B-\n\nConstruction of 10\nindividual Houses in\n\n21 |5A33252413014313)|Dharmapuri பவம்‌ மம்‌, Harur 12) 10 ; 65.00 15.00 | 10.00 | 40.00\nPANCHAYAT a .\nDharmapuri Dist\nunder PMAY(U) 2.0\nConstruction of 14\nIndividual Houses in\n- ப KRISHNAGIRI, the Krishnagiri\n22 }5A33252402014315) Krishnagiri MUNICIPALITY municipality, 14 | 91.00 21.00 14.00 | 56.00\nKrishnagiri Dist\nunder PMAY U 2.0\nConstruction of 17\nIndividual Houses in\n23 |5A33252491014314|Salem ATTUR, MUNICIPALITY [Attur Municipality,] 17 | 110.50 | 25.50 | 17.00 | 68.00\nSalem Dist Under\nPMAY U 2.0\nConstruction of 20\nIndividual House in\nEDAPPADI, Edappadi\n24 |5A33252468014310}/Salem MUNICIPALITY Municipality, Salem 20 | 130.00 | 30.00 | 20.00 | 80.00\nDist Under PMAY(U)\n2.0\nConstruction of 93\nIndividuat Houses in\n25 15A33252474014316|Salem பபப வு பவ Salem Corporation ,| 93 | 604.50 | 139.50 | 93.00 | 372.00\nCORPORATION .\nSalem Dist Under\nPMAY U 2.0\nConstruction of 27\nindividual houses at\n26 |5A33252958013841|Ramanathapuram eek எந்தப்‌ Keelakarai 27 | 175.50 | 40.50 | 27.00 | 108.00\nMUNICIPALITY hi\nMunicipality Phase |\nunder PMAY(U) 2.0\nConstruction of 11\nindividual houses at\n27 |5A33252863010978)Sivaganga பூஃ1-1131 அம்‌ Karaikudi 11 | 71.50 16.50 | 11.00 | 44.00\nMUNICIPALITY ’\nCorporation Phase II\nunder PMAY (ப) 2.0\nCHENNAI Construction of 60\nMETROPOLITAN Individual Houses\n28 |5A33770133013602)Thiruvallur DEVELOPMENT Ph Il in CMDA at! 60 | 390.00 | 90.00 | 60.00 | 240.00\nAUTHORITY Tiruvallur = District\nUnder PMAY U 2.0\nConstruction of 93\nIndividuat houses\n. த NAGERCOIL, MUNICIPAL|Phase II in Nagercoil\n29 |5A33253079014264| Kanniyakumari CORPORATION Municipal 93 | 604.50 | 139.50 | 93.00 | 372.00\nCorporation under\nPMAY{U) 2.0\nConsirction of 23\nIndividual houses\nKADAYANALLUR, Phase [| in\n30 |5A33252994014231/TENKASI MUNICIPALITY oevanalan 23 | 149.50 | 34.50 | 23.00 | 92.00\nMunicipality under\nPMAY (ம) 2.0\nConstruction of 63\nindividual houses ;\nPULIANKUDI, Phase | in\n31 |5A33252990014234/TENKASI MUNICIPALITY Puliankudi 63 | 409.50 | 94.50 63.00 | 252.00\n\nMunicipality under\nPMAY(U) 2.0"
+  },
+  {
+   "page": 9,
+   "method": "ocr",
+   "text": "-9-\n\n32\n\n5A33252992014226)TENKASI\n\nSANKARANKOVIL,\nMUNICIPALITY\n\nConstruction of 20\nindividual houses\nPhase | in\nSankarankovil\nMunicipality under\nPMAY (U) 2.0\n\n20\n\n130.00\n\n30.00\n\n20.00\n\n80.00\n\n33\n\n5A33253006014230/TENKASI\n\nSHENKOTTAI,\nMUNICIPALITY\n\nConstruction of 14\nIndividual houses\nPhase | in\nShenkottai\nMunicipality under\nPMAY (U} 2.0\n\n14\n\n91.00\n\n21.00\n\n14.00\n\n56.00\n\n34\n\n5A33252993014252)TENKASI\n\nSURANDAI,\nMUNICIPALITY\n\nConstruction of 19\nIndividual houses\nPhase | in Surandai\nMunicipality under\nPMAY(U) 2.0\n\n15]\n\n123.50\n\n28.50\n\n19.00\n\n76.00\n\n35\n\n5A33252997014233/TENKASI\n\nTENKASI, MUNICIPALITY\n\nConstruction of 61\nIndividual houses\nPhase II in Tenkasi\nMunicipality under\nPMAY(U) 2.0\n\n61\n\n396.50\n\n91.50\n\n61.00\n\n244.00\n\n36\n\n5A33252980014256|Thoothukkudi\n\nKAYALPATTINAM,\nMUNICIPALITY\n\nConstruction of 55\nIndividual houses\nPhase ll in\nKayalpattinam\nMunicipality under\nPMAY(U) 2.0\n\n55\n\n357.50\n\n82.50\n\n55.00\n\n220.00\n\n37\n\n5A33252970014260|Thoothukkudi\n\nTHOOTHUKKUDI,\nMUNICIPAL\nCORPORATION\n\nConstruction of 88\nIndividual houses\nPhase || in\nThoothukkudi,\nMunicipal\nCorporation under\nPMAY(U) 2.0\n\n88\n\n572.00\n\n132.00\n\n88.00\n\n352.00\n\n38\n\n5A33252984014255|Thoothukkudi\n\nTIRUCHENDUR,\nMUNICIPALITY\n\nConstruction of 29\nIndividual houses\nPhase | in\nTiruchendur\nMunicipality under\nPMAY(U) 2.0\n\n29\n\n188.50\n\n43.50\n\n29.00\n\n116.00\n\n39\n\n5A33253014014239) Tirunelveli\n\nAMBASAMUDRAM,\nMUNICIPALITY\n\nConstruction of 57\nIndividual houses\nPhase || in\nAmbasamudram\nMunicipality under\nPMAY(U) 2.0\n\n57\n\n370.50\n\n85.50\n\n57.00\n\n228.00\n\n40\n\n5A33300593014261| Tirunelveli\n\nKALAKADU,\nMUNICIPALITY\n\nConstruction of 25\nIndividual houses\nPhase | in Kalakad\nMunicipality under\nPMAY(U) 2.0\n\n25\n\n162.50\n\n37.50\n\n25.00\n\n100.00\n\n41\n\n5A33253011014241) Tirunelveli\n\nTIRUNELVELI,\nMUNICIPAL\nCORPORATION\n\nConstruction of 138\nIndividual houses\nPhase | in Tirunelveli\nMunicipal\nCorporation under\nPMAY(U) 2.0\n\n138\n\n897.00\n\n207.00\n\n138.00\n\n552.00\n\n42\n\n5A33253015014240| Tirunelveli\n\nVIKRAMASINGAPURAM,\nMUNICIPALITY\n\nConstruction of 25\nIndividual houses\nPhase பி in\nVikramasingapuram\n\n25\n\n162.50\n\n37.50\n\n25.00\n\n100.00\n\n(?-E-0)"
+  },
+  {
+   "page": 10,
+   "method": "ocr",
+   "text": "-10-\n\nMunicipality under\nPMAY(U) 2.0\n\n43\n\n5A33252568013389|Erode\n\nERODE, MUNICIPAL\nCORPORATION\n\nConstruction of 28\nindividual houses in\nErode Municipal\ncorporation Ph 2 in\nErode District under\nPMAY(U) 2.0\n\n28\n\n182.00\n\n42.00\n\n28.00\n\n112.00\n\n5A33252547011064| Erode\n\nGOBICHETTIPALAYAM,\nMUNICIPALITY\n\nConstruction of 10\nindividual houses in\nGobichettipalayam\nmunicipality Ph 1 in\nErode District under\nPMAY (ப) 2.0\n\n10\n\n65.00\n\n15.00\n\n10.00\n\n40.00\n\n45\n\n5A33252531014102] Erode\n\nPUNJAIPULIAMPATTI,\nMUNICIPALITY\n\nConstruction of 10\nindiduval houses in\nPunjaipuliyampatti\nMunicipality Ph 1 in\nErode District under\nPMAY{U) 2.0\n\n10\n\n65.00\n\n15.00\n\n10.00\n\n40.00\n\n46\n\n5A33252528011080) Erode\n\nSATHYAMANGALAM,\nMUNICIPALITY\n\nConstruction of 11\nindividual houses in\nSathyamangalam\nMunicipality Ph 2 in\nErode District under\nPMAY{U) 2.0\n\n11\n\n71.50\n\n16.50\n\n11.00\n\n44.00\n\n47\n\n5A33252621014012|Tiruppur\n\nTIRUPPUR, MUNICIPAL\nCORPORATION\n\nConstruction of 24\nindiduval houses in\nTiruppur Municipal\ncorporation Ph 4 in\nTiruppur District\nunder PMAY(U}2.0\n\n24\n\n156.00\n\n36.00\n\n24.00\n\n96.00\n\n48\n\n5A33803699014040/Thanjavur\n\nDHARASURAM, TOWN\nPANCHAYAT\n\nConstruction Of 15\nindividual Houses\nPhase | in\nDharasuram\nMunicipality\n\n15\n\n97.50\n\n22.50\n\n15.00\n\n60.00\n\n49\n\n5A33252839014034|Thanjavur\n\nPATTUKKOTTAI,\nMUNICIPALITY\n\nConstruction Of 23\nIndividual Houses\nPhase || in\nPattukkottai\nMunicipality\n\n23\n\n149.50\n\n34.50\n\n23.00\n\n92.00\n\n50\n\n5A33252833013995| Thanjavur\n\nTHANJAVUR,\nMUNICIPAL\nCORPORATION\n\nConstruction Of 26\nIndividual Houses\nPhase | in Thanjavur\nMunicipal\nCorporation Under\nPMAY (U) 2.0\n\n26\n\n169.00\n\n39.00\n\n26.00\n\n104.00\n\n51\n\n5A33252366011344|Ranipet\n\nMELVISHARAM,\nMUNICIPALITY\n\nConstruction of 18\nIndividual Houses\nPhase IV in\nMelvisharam\nMunicipality Under\nPMAY(U)2.0\n\n18\n\n117.00\n\n27.00\n\n18.00\n\n72.00\n\n52\n\n5A33252360011339|Ranipet\n\nSHOLINGUR,\nMUNICIPALITY\n\nConstruction of 30\nIndividual Houses\nphase II in Sholingur\nMunicipality under\nPMAY(U)2.0\n\n30\n\n195.00\n\n45.00\n\n30.00\n\n120.00"
+  },
+  {
+   "page": 11,
+   "method": "ocr",
+   "text": "-11-\n\n53\n\n5A33252365011462|Ranipet\n\nWALAJAPET,\nMUNICIPALITY\n\nConstruction of 12\nIndividual Houses\nfor Handloom\nWeavers Phase | in\nWalajapet\nMunicipality Under\nPMAY(U}2.0\n\n12\n\n78.00\n\n18.00 | 12.00\n\n48.00\n\n54\n\n5A33252391011069)Tirupathur\n\nAMBUR, MUNICIPALITY\n\nConstruction of 176\nIndividual Houses\nPhase II in Ambur\nMunicipality under\nPMAY(U}2.0\n\n176\n\n1144.00\n\n264.00 | 176.00\n\n704.00\n\n55\n\n5A33252397013211|Tirupathur\n\nJOLARPET,\nMUNICIPALITY\n\nConstruction of 16\nIndividual Houses\nPhase | in Jolarpet\nMunicipality Under\nPMAY(U)2.0\n\n16\n\n104.00\n\n24.00 | 16.00\n\n64.00\n\n56\n\n5A33252398011067|Tirupathur\n\nTHIRUPATHUR,\nMUNICIPALITY\n\nConstruction of 50\nIndividual Houses\nPhase | in\nThirupathur\nMunicipality Under\nPMAY(U)2.0\n\n50\n\n325.00\n\n75.00 | 50.00\n\n200.00\n\n57\n\n5A33252394011068| Tirupathur\n\nVANIYAMBADI,\nMUNICIPALITY\n\nConstruction of 81\nIndividual Houses\nPhase | in\nVaniyambadi\nMunicipality Under\nPMAY(U)2.0\n\n81\n\n526.50\n\n121.50 | 81.00\n\n324.00\n\n58\n\n5A33252351011066/Vellore\n\nGUDIYATHAM,\nMUNICIPALITY\n\nConstruction of 24\nIndividual Houses\nPhase li in\nGudiyatham\nMunicipality Under\nPMAY{(U) 2.0\n\n24\n\n156.00\n\n36.00 | 24.00\n\n96.00\n\n59\n\n5A33252350011065] Vellore\n\nPERNAMPATTU,\nMUNICIPALITY\n\nConstruction of 27\nIndividual Houses\nPhase fl in\nPernampattu\nMunicipality Under\nPMAY(U}2.0\n\n27\n\n175.50\n\n40.50 | 27.00\n\n108.00\n\n60\n\n533252769011714| Cuddalore\n\nNELLIKUPPAM,\nMUNICIPALITY\n\nConstruction of 10\nIndividual EWS\nHouses Phase | in\nNellikuppam\n\nMunicipality,\n\nCuddalore District\nunder PMAY (ப) 2.0\n\n10\n\n65.00\n\n15.00 | 10.00\n\n40.00\n\n61\n\n5A33252776012210) Cuddalore\n\nVADALUR,\nMUNICIPALITY\n\nConstruction of 15\nindividual EWS\nHouses Phase | in\nVadalur\nMunicipality,\nCuddalore District\nunder PMAY (ப) 2.0\n\n15\n\n97.50\n\n22.50 | 15.00\n\n60.00\n\n62\n\n5A33252451011551| KALLAKURICHI\n\nKALLAKURICHI,\nMUNICIPALITY\n\nConstruction of 20\nindividual EWS\nHouses Phase | in\nKallakurichi\n\nMunicipality,\n\nKallakurichi District\nunder PMAY {U) 2.0\n\n20\n\n130.00\n\n30.00 | 20.00\n\n80.00\n\n(0:27"
+  },
+  {
+   "page": 12,
+   "method": "ocr",
+   "text": "Aqp=\n\n| [Construction of 48\nIndividual EWS\nHouses Phase | in\n\nTHIRUVANNAMALAI, Tiruvannamalai\n\nMUNICIPALITY Municipality,\nTiruvannamalai\nDistrict under PMAY\n\n63 |5A33252434011164| Tiruvannamalai 48 | 312.00 | 72.00 | 48.00 ; 192.00\n\n(U) 2.0\nConstruction of 13\nIndividual EWS\nHouses Phase | in\n64 |5A33252442012149| Viluppuram மத்தியக்‌ Viluppuram 13 | 84.50 19.50 | 13.00 | 52.00\nMUNICIPALITY ட்ட\nMunicipality,\n\nViluppuram District\nunder PMAY (ப) 2.0\n\nTNUHDB Total] 2203/14319.50) 3304.50 |2203.00) 8812.00\n\nConstruction of 13\n\nindividual Houses in\n\nAlanthurai TP,| 13 | 84.50 19.50 | 13.00 | 52.00\nUnder PMayU2.0,\n\nPL.\n\nALANTHURAI TOWN\n\n1 |5A33252658011311/Coimbatore PANCHAYAT\n\nConstruction Of 12\n\nIndividual Houses in\n\nAnnur TP, under} 12 78.00 18.00 12.00 48.00\nPMayU 2.0, Phase 1,\n\nFY 2025/26.\n\nANNUR, TOWN\n\n2 |5A33252614010813 Coimbatore PANCHAYAT\n\nConstruction of 31\nindividual Houses in\nCHETTIPALAYAM, Cheitipalayam TP\nTOWN PANCHAYAT under PMayU 2.0,\nPhase Il, FY\n2025/26.\n\n3 |5A33252617011110| Coimbatore 31 | 201.50 | 46.50 | 31.00 | 124.00\n\nConstruction of 20\nindividual Houses in\nChettipalayam TP] 20 | 130.00 | 30.00 | 20.00 | 80.00\nunder PmayU 2.0\nPhase 4, FY 2025/26\n\nCHETTIPALAYAM,\n\n4 |5A33252617013532|Coimbatore TOWN PANCHAYAT\n\nConstruction of 12\nindividual Houses in\nSuleeswaranpatti 12 | 78.00 18.00 | 12.00 | 48.00\nTP, Under PMayU\n\nSULEESWARANPATTL,\n\n5 |5A33252676010880/ Coimbatore TOWN PANCHAYAT\n\n2.0, 01\nConstruction of 10\n. VELLALUR, TOWN individual Houses in\n6 |5A33252664010818)| Coimbatore PANCHAYAT Vellalur TP under 10 | 65.00 15.00 | 10.00 | 40.00\n\nPMayU2.0, p1\n\nConstruction of 10\n\nIndividual Houses\n\nPH | inf 10 | 65.00 15.00 | 10.00 | 40.00\nAnnamalainagar TP\n\nUnder PMAY 2.0\n\nANNAMALAI NAGAR,\n\n7 |5A33252782012812/ Cuddalore TOWN PANCHAYAT\n\nConstruction of 60\nBHUVANAGIRI, TOWN [Individual Houses\nPANCHAYAT PH | in Bhuvanagiri\nTP Under PMAY 2.0\n\n8 |5A33252779011839| Cuddalore 60 | 390.00 ; 90.00 | 60.00 } 240.00\n\nConstruction of 72\n\nIndividual Houses\n\nPH | | 72 | 468.00 | 108.00 | 72.00 | 288.00\nKattumannarkoil TP\n\nUnder PMAY 2.0\n\nKATTUMANNARKOIL,\n\n9 |5A33252785013468)| Cuddalore TOWN PANCHAYAT"
+  },
+  {
+   "page": 13,
+   "method": "ocr",
+   "text": "- 1இ-\n\nConstruction of 10\n\nKILLA], TOWN Individual Houses\n10 |5A33252780013471| Cuddalore PANCHAYAT PH | in விவா TP 10 | 65.00 15.00 | 10.00 | 40.00\nUnder PMAY 2.0\nCOnstruction of 98\nKURINJIPADL, TOWN Individual Houses\n11 |5A33252775014081|Cuddalore PANCHAYAT PH tin Kurinjipadi TP 98 | 637.00 | 147.00 | 98.00 | 392.00\nUnder PMAY 2.0\nConstruction of 28\nIndividual Houses\nMELPATTAMPAKKAM PH | in\nட d 42. 28.00 | 112.00\n12 |5A33252768012223)| Cuddalore TOWN PANCHAYAT Melpattampakkam 28 | 182.00 2.00 8\nTP Under PMAY(U)\n2.0\nConstruction 16\nPARANGIPETTAI, TOWN |Individual Houses\n13 |5A33252777011547|Cuddalore PANCHAYAT PH | in Parangipettai 16 | 104.00 | 24.00 | 16.00 | 64.00\nTP Under PMAY 2.0\nConstruction of 23\nSETHIATHOPPU, TOWN |Individual Houses\n14 |5A33252778011833] Cuddalore PANCHAYAT PH | in Sethiathoppu 23 | 149.50 | 34.50 | 23.00 | 92.00\nTP Under PMAY 2.0\nConstruction of 31\nSRIMUSHNAM, TOWN [Individual Houses\n15 |5A33252783014066| Cuddalore PANCHAYAT ண்பன்‌ 31 | 201.50 | 46.50 | 31.00 | 124.00\nTP Under PMAY 2.0\nConstruction of 16\nTHORAPADI, TOWN Individual Houses\n16 15A33252771012224| Cuddalore PANCHAYAT PH | in Thorapadi TP 16 | 104.00 24.00 16.00 64.00\nUnder PMAY(U) 2.0\nConstruction of 65\nindividual houses in\n17 |5A33252419010252) Dharmapuri பப 0718 Pennagaram 65 | 422.50 97.50 65.00 | 260.00\nPANCHAYAT\nTownpanchayat\nUnder PMAY (U) 2.0\nConstruction of 11\nIndividual houses in\n18 }5A33252714014250|Dindigul ARIMAINAICRANLE. Ammainaickanur TP} 12 } 71.50 16.50 | 11.00 | 44.00\nTOWN PANCHAYAT\nUnder PMAY 2.0\n(DTP)\nConstruction of 50\nSur, AYAKUDI, TOWN Individual Hosues in\n19 |5A33252691012760] Dindigut PANCHAYAT Ayakudi TP Under 50 | 325.00 | 75.00 | 50.00 | 200.00\nPMAY 2.0 (DTP)\nConstruction of 16\nIndividual Hosues in\n20 |5A33252709012170)Dindigul cane 1110 Chinnalapatti TP] 16 | 104.00 24.00 16.00 64.00\nUnder PMAY 2.0\n(DTP)\nConstruction of 28\nதட்‌ NATHAM, TOWN Individual Houses\n21 |5A33252701012552|Dindigut PANCHAYAT Under PMAY 28 | 182.00 42.00 28.00 | 112.00\n2.0(DTP)\nConstruction of 15\n. தீ PALAYAM, TOWN Individual Hosues in\n22 }5A33252696012703! Dindigul PANCHAYAT palevarn’ THCURGEr 15 | 97.50 22.50 | 15.00 | 60.00\nPMAY 2.0(DTP)\nConstruction of 23\nIndividual Hosues in\n23 |5A33252716012744|Dindigul panchayat TT, TOW Sevugampatti TP] 23 | 149.50 | 34.50 | 23.00 | 92.00\n\nUnder PMAY 2.0\n(DTP)\n\nC0-§-0)"
+  },
+  {
+   "page": 14,
+   "method": "ocr",
+   "text": "-14-\n\nVEDASANDUR, TOWN\n\nConstruction of 13\ntndividual Houses in\n\n24 |5A33252697012276! Dindigul PANCHAYAT Vedasandur TP} 13 84.50 19.50 13.00 52.00\nunder PMAY\n2.0(DTP})\nConstruction of 22\nIndividual Houses in\n25 |5A33252544011744/Erode NOT alow Kuhalur TP Erode; 22 | 143.00 33.00 22.00 88.00\nPANCHAYAT aie\nDistrict Phase |\nunder PMAY U 2.0\nConstruction of 41\nCHINNASALEM, TOWN |Individual houses\n26 (5A33252452011302/ KALLAKURICHI PANCHAYAT PH | in Chinnasalem 41 | 266.50 | 61.50 | 41.00 | 164.00\nTP under PMAY 2.0\nConstruction of 19\nIndividual Houses\n27 }5A33252449011347/ KALLAKURICHI TE ELD PH | in} 19 | 123.50 28.50 19.00 76.00\nTOWN PANCHAYAT\nVadakkanandal TP\nUnder PMAY 2.0\nConstruction of 38\nUTHIRAMERUR, TOWN [individual Houses at\n28 (5A433252342012739| Kancheepuram PANCHAYAT றியா TP 38 | 247.00 57.00 38.00 | 152.00\nunder PMAY U 2.0\nConstruction of 22\nIndividual Houses\n௫ . AGASTHEESWARAM, .\n29 |5A33253090012818} Kanniyakumari TOWN PANCHAYAT Ph [॥ in} 22 | 143.00 | 33.00 | 22.00 | 88.00\nAgastheeswaram TP\nunder PMAY U 2.0\nConstruction of 11\nIndividual Houses\nப்‌ ர்‌ ALAGAPPAPURAM, Ph II\n30 }5A33260288012880) Kanniyakumari TOWN PANCHAYAT inAlagappapuram 11 | 71.50 16.50 {| 11.00 | 44.00\nTP under PMAY U\n2.0\nConstruction of 13\nIndividual Houses\n: _ jANJUGRAMMAM, :\n31 |5A33253089012829;Kanniyakumari TOWN PANCHAYAT Ph | in| 13 84.50 19.50 13.00 52.00\nAnjugrammam TP\nunder PMAY ப 2.0\nConstruction of 32\nட . ARALVAIMOZHI, TOWN jIndividual Houses\n32 |5A33253076012886]| Kanniyakumari PANCHAYAT Ph Il in Aralvaimozhi 32 | 208.00 48.00 32.00 | 128.00\nTP under PMAY 2.0\nConstruction of 33\nத . |ARUMANAL TOWN Individual Houses\n33 {5A33253033012825)Kanniyakumari PANCHAYAT Ph If in Arumanai TP 33 | 214.50 49.50 33.00 | 132.00\nunder PMAY U 2.0\nConstruction of 12\n; _ |ATHUR, TOWN Individual Houses in\n34 |5A33253055012867|Kanniyakumari PANCHAYAT Athur TP under 12 78.00 18.00 12.00 | 48.00\nPMAY U 2.0\nConstruction of 12\nIndividual Houses\n4 ந AZHAGIAPANDIPURAM, |Ph | in\n35 (5A33253073012179|Kanniyakumari TOWN PANCHAYAT ரதி 12 | 78.00 18.00 | 12.00 | 48.00\nTP under PMAY ப\n2.0\nConstruction of 45\n36 |5433253034011582|Kanniyakumari | 00% TOWN Individual Houses) 4. | 29250 | 67.50 | 45.00 | 180.00\n\nPANCHAYAT\n\nPh [ in Edaicode TP\nunder PMAY U 2.0"
+  },
+  {
+   "page": 15,
+   "method": "ocr",
+   "text": "-15-\n\nERANIEL, TOWN\n\nConstruction of 33\nIndividual Houses\n\n37 15A33253064012208) Kanniyakumari PANCHAYAT Ph | in Eraniel TP 33 | 214.50 | 49.50 | 33.00 | 132.00\nunder PMAY U 2.0\nConstruction of 14\nIndividual Houses\n38 |5A33253081012848| Kanniyakumari Sa) ie te ட்‌ Ph Ml in| 14 91.00 21.00 14.00 56.00\nGanapathipuram TP\nunder PMAY U 2.0\nConstruction of 36\n' . |KADAYAL, TOWN Individual Houses\n39 |5A33253032012817|Kanniyakumari PANCHAYAT Ph I in Kadayal TP 36 | 234.00 54.00 36.00 | 144.00\nunder PMAY U 2.0\nConstruction of 24\nIndividual Houses\n40 |5A33253036011731}Kanniyakumari Bee eon Oe Ph | in Kaliyakkavilaij 24 | 156.00 | 36.00 | 24.00 | 96.00\nPANCHAYAT\nTP under PMAY U\n2.0\nConstruction of 37\n41 |5A33253058012428|Kanniyakumari a= ie hpi kien ae 37 | 240.50 | 55.50 | 37.00 | 148.00\nunder PMAY U 2.0\nConstruction of 26\nர . |KARUNGAL, TOWN Individuat Houses\n42 |5A33253046011754) Kanniyakumari PANCHAYAT Ph | in Karungal TP 26 | 169.00 | 39.00 | 26.00 | 104.00\nunder PMAY U 2.0\nConstruction of 37\nIndividual Houses\n43 |5A33253044012845|Kanniyakumari ணம்‌ பவ ay Ph tl in Keezhkulam] 37 | 240.50 55.50 37.00 | 148.00\nPANCHAYAT\nTP under PMAY U\n2.0\nConstruction of 23\nKOTHANALLUR, TOWN Individual Houses\n44 |5A33253053012828| Kanniyakumari ர Ph Il in Kothanallur| 23 | 149.50 | 34.50 | 23.00 | 92.00\nPANCHAYAT\nTP under PMAY U\n2.0\nConstruction of 12\n: . JKOTTARAM, TOWN Individual Houses\n45 |5A33253088012837} Kanniyakumari PANCHAYAT Ph | in Kottaram TP 12 78.00 18.00 12.00 48.00\nunder PMAY U 2.0\nConstruction of 13\nIndividual Houses\n46 |5A33253050012841) Kanniyakumari ace eagle BUS Ph fl in Kulasekaram| 13 | 84.50 19.50 | 13.00 | 52.00\nPANCHAYAT\nTP under PMAY U\n2.0\nConstruction of 27\nIndividual Houses\n47 |5433253052011575|Kanniyakumari ah ee Ph | in} 27 | 175.50 | 40.50 | 27.00 | 108.00\nKumarapuram TP\nunder PMAY U 2.0\nConstruction of 16\nIndividual Houses\n48 |5433253069012207|Kanniyakumari |MANAVALAKURICHL, ரு | in| 16 | 104.00 | 24.00 | 16.00 | 64.00\nTOWN PANCHAYAT Pad\nManavalakurichi TP\nunder PMAY U 2.0\nConstruction of 34\nIndividual Houses\n49 15A33253070012181| Kanniyakumari pp ok Ph | in Mandaikadu| 34 | 221.00 51.00 34.00 | 136.00\n\nPANCHAYAT\n\nTP under PMAY U\n2.0\n\nC0 -€-0)"
+  },
+  {
+   "page": 16,
+   "method": "ocr",
+   "text": "- 16 -\n\nConstruction of 35\nIndividual Houses\n\n50 |5A33253057012430;Kanniyakumari MELAS தட்ட, TOWN Phiin Mulagumudu] 35 j 227.50 | 52.50 | 35.00 | 140.00\nPANCHAYAT\nTP under PMAY U\n2.0\nConstruction of 32\nக . 11440000௦௩ TOWN Individual Houses\n51 (5A33260663012836]Kanniyakumari PANCHAYAT Ph | in Nalloor TP 32 | 208.00 | 48.00 | 32.00 | 128.00\nunder PMAY U 2.0\nConstruction of 22\nத 84200௩ TOWN Individual Houses\n52 {5A33253066011581) Kanniyakumari PANCHAYAT Ph | in Neyyoor TP 22 | 143.00 33.00 22.00 88.00\nunder PMAY U 2.0\nConstruction of 78\nத . |PACODE, TOWN Individual Houses\n53 |5A33253037011578] Kanniyakumari PANCHAYAT Ph | in Pacode TP 78 | 507.00 | 117.00 | 78.00 | 312.00\nunder PMAY U 2.0\nConstruction of 35\n. , |PALAPPALLAM, TOWN jIndividual Houses\n54 15A33260292012188) Kanniyakumari PANCHAYAT Ph in Patapallam TP 35 | 227.50 52.50 35.00 | 140.00\nunder PMAY U 2.0\nConstruction of 31\n. ர PALUGAL, TOWN Individual Houses\n55 [5A33253035012819] Kanniyakumari PANCHAYAT Ph Il in Palugal TP 31 | 201.50 | 46.50 | 31.00 | 124.00\nunder PMAY U 2.0\nConstruction of 21\n. ன்‌ PONMANAI, TOWN Individuat Houses\n56 |5433253051012824 Kanniyakumari PANCHAYAT Ph Il in Ponmanai TP 21 | 136.50 | 31.50 | 21.00 | 84.00\nunder PMAY U 2.0\nConstruction of 15\n. . PUTHALAM, TOWN Individual Houses\n57 |5A33253085012189) Kanniyakumari PANCHAYAT Ph | in Puthalam TP 15 | 97.50 22.50 15.00 60.00\nunder PMAY U 2.0\nConstruction of 19\n. _ {PUTHALAM, TOWN Individual Houses\n58 |5A33253085012842) Kanniyakumari PANCHAYAT Ph Il in Puthalam TP 19 | 123.50 28.50 19.00 76.00\nunder PMAY ப 2.0\nConstruction of 17\nPUTHUKKADAI, TOWN individual Houses\n59 |5A33253041012823} Kanniyakumari அ Ph Il in Puthukkadai] 17 | 110.50 25.50 17.00 68.00\nPANCHAYAT\nTP under PMAY U\n2.0\nConstruction of 16\nIndividual Houses\n. த THENTHAMARAIKULAM,|Ph || in\n60 |5A33253087012821) Kanniyakumari TOWN PANCHAYAT Thenthamaraikulam 16 | 104.00 24.00 16.00 64.00\nTP under PMAY U\n2.0\nConstruction of 14\n: . |THERUR, TOWN Individual Houses\n61 {5A33253077012862)Kanniyakumari PANCHAYAT Ph Il in Therur TP 14 | 91.00 21.00 | 14.00 56.00\nunder PMAY ப 2.0\nConstruction of 21\nIndividual Houses\n62 |5A33253071012212|Kanniyakumari ee NAC AB Lo Ph | in Thingalnagar| 21 | 136.50 | 31.50 | 21.00 | 84.00\nPANCHAYAT\nTP under PMAY U\n2.0\nConstruction of 19\nIndividual Houses\n63 (5A33253048013488) Kanniyakumari பயப்பது) Ph Il in Thirparappuj 19 | 123.50 | 28.50 | 19.00 | 76.00\n\nPANCHAYAT\n\nTP under PMAY U\n2.0"
+  },
+  {
+   "page": 17,
+   "method": "ocr",
+   "text": "ரப\n\n64\n\n5A33253049012865|Kanniyakumari\n\nTHIRUVATTAR, TOWN\nPANCHAYAT\n\nConstruction of 42\nIndividual Houses\nPh Il in Thiruvattar\nTP under PMAY U\n2.0\n\n42\n\n273.00\n\n63.00\n\n42.00\n\n168.00\n\n65\n\n5A33253059012835}Kanniyakumari\n\nTHIRUVITHANCODE,\nTOWN PANCHAYAT\n\nConstruction of 12\nIndividual Houses\nPh IE in\nThiruvithancode TP\nunder PMAY U 2.0\n\n12\n\n78.00\n\n18.00\n\n12.00\n\n48.00\n\n66\n\n5A33253039012206|Kanniyakumari\n\nUNNAMALAIKADAI,\nTOWN PANCHAYAT\n\nConstruction of 23\nIndividual Houses\nPh | in\nUnnamalaikadai TP\nunder PMAY U 2.0\n\n23\n\n149.50\n\n34.50\n\n23,00\n\n92.00\n\n67\n\n5A33253056012850)Kanniyakumari\n\nVALVAITHANKOSHTAM,\nTOWN PANCHAYAT\n\nConstruction of 11\nIndividual Houses\nPh 1| in\nValvaithankoshtam\nTP under PMAY U\n2.0\n\n11\n\n71.50\n\n16.50\n\n11.00\n\n44.00\n\n68\n\n5433253072012838| Kanniyakumari\n\nVELLIMALAI, TOWN\nPANCHAYAT\n\nConstruction of 27\nIndividual Houses\nPh Il in Vellimalai TP\nunder PMAY U 2.0\n\n27\n\n175.50\n\n40.50\n\n27.00\n\n108.00\n\n69\n\n5A33253054012876|Kanniyakumari\n\nVERKILAMBI, TOWN\nPANCHAYAT\n\nConstruction of 31\ntndividual Houses\nPh Il in Verkilambi\nTP under PMAY U\n2.0\n\n31\n\n201.50\n\n46.50\n\n31.00\n\n124.00\n\n70\n\n5A33253060012885|Kanniyakumari\n\nVILAVUR, TOWN\nPANCHAYAT\n\nConstruction of 43\nIndividual Houses\nPh |i in Vilavur TP\nunder PMAY U 2.0\n\n43\n\n279.50\n\n64.50\n\n43.00\n\n172.00\n\n71\n\n5A33253062011577|Kanniyakumari\n\nVILLUKURI, TOWN\nPANCHAYAT\n\nConstruction of 33\nIndividual Houses\nPh | in Villukuri TP\nunder PMAY U 2.0\n\n33\n\n214.50\n\n49.50\n\n33.00\n\n132.00\n\n72\n\n5A33252719010339) Karur\n\nARAVAKURICHI, TOWN\nPANCHAYAT\n\nCostruction of 14\nIndividual Hosues in\nAravakurichi TP\nUnder PMAY 2.0\n(DTP)\n\n14\n\n91.00\n\n21.00\n\n14.00\n\n56.00\n\n73\n\n5A33252729012350} Karur\n\nKRISHNARAYAPURAM,\nTOWN PANCHAYAT\n\nConstruction of 33\nIndividual Houses in\nKrishnarayapuram\nTP Under PMAY 2.0\n(DTP)\n\n33\n\n214.50\n\n49.50\n\n33.00\n\n132.00\n\n74\n\n5A33252732012770|Karur\n\nMARUDUR, TOWN\nPANCHAYAT\n\nCionstruction of 12\nIndividual Houses in\nMarudur TP under\nPMAY 2.0(DTP}\n\n12\n\n78.00\n\n18.00\n\n12.00\n\n48.00\n\n75\n\n5A33252733012746| Karur\n\nNANGAVARAM, TOWN\nPANCHAYAT\n\nConstruction of 21\nIndividual hosues in\nNangavaram TP\nUnder PMAY 2.0\n(DTP)\n\n21\n\n136.50\n\n31.50\n\n21.00\n\n84.00\n\n76\n\n5A33252401013409|Krishnagiri\n\nBARGUR, TOWN\nPANCHAYAT\n\nConstruction of 56\nindividual Houses in\nBargur\nTownpanchayat\nUnder PMAY(U) 2.0\n\n56\n\n364.00\n\n84.00\n\n56.00\n\n224.00\n\nC0--0)"
+  },
+  {
+   "page": 18,
+   "method": "ocr",
+   "text": "1\n\ng-\n\nConstruction of 30\nindividual houses in\n\nDENKANIKOTTAI, TOWN | Denkanikottai\n\n77 (5A33252406013768) Krishnagiri PANCHAYAT Townpanchayat 30 | 195.00 | 45.00 | 30.00 | 120.00\nUnder PMAY (U} 2.0\nPhase 1\nConstruction of 13\n78 |5A33252886014055| Madurai மப்பு Individual houses in} 13 | 84.50 19.50 | 13.00 | 52.00\nPANCHAYAT ச்‌\nPeraiyur TP\nCONSTRUCTION OF\n, . |KUTHALAM, TOWN 36 HOUSES\n79 |5A33252795013767|Mayiladuthurai PANCHAYAT KUTHALAM TP 36 | 234.00 | 54.00 36.00 | 144.00\nPHASE 2\nCONSTRUCTION OF\n80 |5A33252799011475| Nagapattinam ANCE 11 HOUSES] 11 71.50 16.50 11.00 44.00\nKILVELUR PHAS |\nCONSTRUCTION OF\n. THALAINAYAR, TOWN 33 HOUSES\n81 |5&33252801013749| Nagapattinam PANCHAYAT THALAINAYAR TP 33 + 214.50 49,50 33.00 | 132.00\nPHAS 2\nCONSTRUCTION OF\n. THITTACHERY, TOWN 21 HOUSES\n82 |5A33252797012065! Nagapattinam PANCHAYAT THITTACHERY 21 | 136.50 | 31.50 | 21.00 84.00\nPHASE |\nConstruction of 11\nindividual houses in\nKALAPPANAICKENPATTI, . ள்‌\n83 }5A33252516011086] Namakkal TOWN PANCHAYAT Kalappanaickenpatti} 11 71.50 16.50 11.00 44.00\nTownpanchayat\nUnder PMAY (ப) 2.0\nContruction of 11\nindividual houses in\nMALLASAMUDRAM,\n84 |5A33252501011576}Namakkal TOWN PANCHAYAT Mallasamudram i1 71.50 16.50 11.00 44.00\nTownpanchayat\nUnder PMAY (ப) 2.0\nConstruction of 23\nindividual houses in\n85 |5A33252513012162|Namakkal ee உ றிய 212117] 2-111] 23 | 149.50 | 34.50 | 23.00 | 92.00\nPANCHAYAT\nTownpanchayat\nUnder PMAY (U) 2.0\nConstruction of 22\nindividual houses in\nSENTHAMANGALAM,\n86 {5A33252517011573|Namakkal TOWN PANCHAYAT Senthamangalam 22 | 143.00 | 33.00 | 22.00 | 88.00\nTownpanchayat\nUnder PMAY (U) 2.0\nConstruction of 13\nindividual Houses in\n87 |5A33252595012877)Nilgiris DEV ERSHOLS, TOWN Devarshola TP} 13 84.50 19.50 13.00 52.00\nPANCHAYAT\nunder PMayU2.0 ,\nPhase 1\nConstruction of 13\na. HULIGAL, TOWN individual Houses in\n88 |5A33252608012981Nilgiris PANCHAYAT Hulical TP under 13 | 84.50 19.50 | 13.00 | 52.00\nPMayU 2.0, Phase I.\nConstruction of 14\nindividual Houses in\n89 |5A33252610012195)Nilgiris ewe Kitkundha TP, under] 14 | 91.00 21.00 | 14.00 | 56.00\nPANCHAYAT\nPmayU2.0, Phase1,\nFY2025/26\nConstruction of 99\n90 |5A33252760010453|Perambalur பதித்த ம்திய பபப indivitual houses in} 99 | 643.50 | 148.50 | 99.00 | 396.00\n\nPANCHAYAT\n\nArumbavur TP,"
+  },
+  {
+   "page": 19,
+   "method": "ocr",
+   "text": "-19-\n\nUnder PMAY 2.0\nPhase |\n\nConstruction of 28\nIndividual Houses in\n\n91 15A33252759010221)|Perambalur ee ee Poolambadi TP | 28 | 182.00 | 42.00 | 28.00 | 112.00\nPANCHAYAT\nUnder PMAY 2.0\nPhase |\nConstruction of 23\nANNAVASAL, TOWN Individual Houses in\n92 |5A33252844012808| Pudukkottai ள்‌ Annavasal TP ,| 23 | 149.50 | 34.50 | 23.00 | 92.00\nPANCHAYAT\nUnder PMAY 2.0\nPhase Il\nConstruction of 19\nARIMALAM, TOWN individual Houses in\n93 |5A33252850013161|Pudukkottai PANCHAYAT Arimalam TP, Under 19 | 123.50 | 28.50 | 19.00 6.00\nPMAY 2.0 Phase |\nConstruction of 42\nMANDAPAM, TOWN Individual Hosues in\n\nMandapam TP} 42 | 273.00 | 63.00 | 42.00 | 168.00\nUnder PMAY 2.0 |\n(DTP)\n\n94 |5A33252959012154|Ramanathapuram PANCHAYAT\n\nConstruction of 21\nindividual Houses in\nMudukulathur TP] 21 1 136.50 | 31.50 | 21.00 | 84.00\nUnder PMAY 2.0\n\nMUDUKULATHUR,\n\n95 |5A33252953014105|Ramanathapuram TOWN PANCHAYAT\n\n(DTP}\nConstruction of 31\nSAYALGUDI, TOWN Individual Houses in\n96 }5A33252956012159| Ramanathapuram PANCHAYAT Sayalgudi TP Under 31 | 201.50 | 46.50 | 31.00 | 124.00\nPMAY 2.0(DTP)\nConstruction of 61\nTHONDI, TOWN Individual Hosues in\n97 |5A33252950012155|Ramanathapuram PANCHAYAT Thondi TP Under 61 | 396.50 | 91.50 | 61.00 | 244.00\nPMAY 2.0 (DTP)\nConstruction of 11\nத AMMOOR, TOWN indivitual Houses in |\n98 |5A33252361013984|Ranipet PANCHAYAT கண்வ 11 | 71.50 16.50 | 11.00 | 44.00\n\nPMAY 2.0 Phase |\nConstruction of 53\n\nட்‌ KALAVAI, TOWN indivitual houses in\n99 |5A33252376012254|Ranipet PANCHAYAT Kalaviai TP , Under 53 | 344.50 | 79.50 | 53.00 | 212.00\nPMAY 2.0\nConstruction of 19\nக NEMILI, TOWN Individual Houses in ;\n100[5,433252369012763| Ranipet PANCHAYAT Nemili TP , Under 19 | 123.50 | 28.50 | 19.00 | 76.00\nPMAY 2.0 Phase |\nConstruction of 26\nட NEMILI, TOWN indivitual Houses in\n101)5A33252369013910)Ranipet PANCHAYAT Nemili TP , Under 26 | 169.00 39.00 26.00 | 104.00\nPMAY 2.0 Phase |\n\nConstruction Of 26\n\nIndivitual Houses in\n\nVilapakkam TP | 26 } 169.00 | 39.00 | 26.00 | 104.00\nUnder PMAY 2.0\n\nPhase |\n\nConstruction of 10\n\nIndividual Houses in\n\nVilapakkam TP ,| 10 65.00 15.00 10,00 40.00\nUnder PMAY 2.0\n\nPhase II\n\nVILAPAKKAM, TOWN\n\n102|5A33252374010449|Ranipet PANCHAYAT\n\nVILAPAKKAM, TOWN\n\n103]5A33252374012740| Ranipet PANCHAYAT\n\n00%-௮"
+  },
+  {
+   "page": 20,
+   "method": "ocr",
+   "text": "-20-\n\nConstruction of 21\nindividual houses in\n\n104/5A33252487011824|Salem து ம்‌ Belur 21 | 136.50 } 31.50 21.00 | 84.00\nPANCHAYAT\nTownpanchayat\nUnder PMAY(U)2.0\nConstruction of 23\nindividual! houses in\n105]5A33252489012907/Salem Sear ROWS Ethapur 23 ; 149.50 | 34.50 | 23.00 | 92.00\nPANCHAYAT\nTownpanchayat\n\nUnder PMAY(U) 2.0\n\nConstruction of 17\n\nindividual Houses in\n\nKolathur 17 | 110.50 25.50 17.00 68.00\nTownpanchayat\n\nUnder PMAY(U) 2.0\n\nKOLATHUR, TOWN\n\n106)]5A33252455012909] Salam PANCHAYAT\n\nConstruction of 50\n\nindividual houses in\n\nMecheri 50 | 325.00 | 75.00 | 50.00 | 200.00\nTownpanchayat\n\nUnder PMAY (ப) 2.0\n\nMECHERI, TOWN\n\n107/5A33252454011073|Salem PANCHAYAT\n\nConstruction of 28\n\nindividual houses in\n\nSentharapatti 28 | 182.00 | 42.00 | 28.00 | 112.00\nTownpanchayat\n\nUnder PMAY {U) 2.0\n\nSENTHARAPATTI, TOWN\n\n108/5A33252498011091|Salem PANCHAYAT\n\nContruction of 54\n\nindividuat houses in\n\nThammampatti 54 | 351.00 | 81.00 | 54.00 | 216.00\nTownpanchayat\n\nUnder PMAY (ப) 2.0\n\nTHAMMAMPATTI,\n\n109}5A33252497012911)/Salem TOWN PANCHAYAT\n\nConstruction of 36\n\nVEERAGANUR, TOWN individual houses in\n\n110)5A33252494014189) Salem PANCHAYAT Veeraganur 36 | 234.00 | 54.00 | 36.00 | 144.00\nTownpanchayat\nPMAY (U) 2.0\nConstruction of 17\nட்‌ KANDANUR, TOWN Individual Houses in\n111)5A33252861014323|Sivaganga PANCHAYAT Kandanur TP under 17 | 110.50 | 25.50 17.00 | 68.00\nPMAY 2.0 மாரு\nConstruction of 12\nட்‌ PALLATHUR, TOWN Individual Houes in\n112)5A33252859010248|Sivaganga PANCHAYAT Pallathur TP Under 12 | 78.00 18.00 | 12.00 | 48.00\npMAY 2.0 (DTP)\n\n: Construction of 13\nPUDUVAYAL, TOWN Individual houses in\nPANCHAYAT Puduvayal TP Under\nPMAY 2.0 (DTP)\nConstruction of 19\nIndividual houses in} 19 | 123.50 | 28.50 | 19.00 | 76.00\n\n113}5A433252862012232|Sivaganga 13 | 84.50 19.50 | 13.00 | 52.00\n\n114/5A33253002014037|TENKASI இட igo GRTOWN\n\nPANGS Achampudur TP\nConstruction of 27\n115]5A33253008014038)/TENKASI ia ows Individual Houses in| 27 | 175.50 | 40.50 27.00 | 108.00\n\nAlangulam TP\nConstruction of 12\nindividual Houses in} 12 | 78.00 18.00 | 12.00 | 48.00\n\n116|5A33253012014039)TENKASI A REA TOWNS\n\nட்ட! Alwarkurichi TP\nConstruction of 54\n117/5A33252996014041TENKASI ட்‌ IRN Individual Houses in| 54 | 351.00 | 81.00 | 54.00 | 216.00\nPANCHAYAT ட்‌\nAygudi TP\nconstruction of 68\nILANJI, TOWN =e\n118]5A33252999011516/TENKASI PANCHAYAT houses in ilanji tp} 68 | 442.00 | 102.00 | 68.00 | 272.00\n\ntenkasi district"
+  },
+  {
+   "page": 21,
+   "method": "ocr",
+   "text": "le\n\nconstruction of 23\nKILAPAVOOR, TOWN houses in\nPANCHAYAT பண எர 23 | 149.50 | 34.50 | 23.00 | 92.00\ntenkasi district\nconstruction of 93\nhouses in Pudur{s)| 93 | 604.50 | 139.50 | 93.00 | 372.00\nTp Tenkasi District\nConstruction of 44\nIndividual Hosues in| 44 | 286.00 |) 66.00 | 44.00 | 176.00\n\n119)5A33253007011518]TENKAS!\n\nPUDUR, TOWN\n\n120/5A33253005011605/TENKAS| PANCHAYAT\n\nRAYAGIRI, TOWN\n\n121}5A33252988014042|TENKASI PANCHAYAT\n\nRayagiri TP\nConstruction of 10\nSIVAGIR!I, TOWN Individual Houses in\n12215A33252987011521/TENKASI PANCHAYAT Sivagiri TP Under 10 | 65.00 15.00 | 10.00 | 40.00\nPMAY 2.0 (DTP}\nConstruction of 14\n123|5A33252987014044|TENKASI oe. Individual Houses in] 14 | 91.00 21.00 | 14.00 | 56.00\nPANCHAYAT அத டன்‌\nSivagiri TP\nVADAKARA Pema rates\n124|5A33253003014046|TENKASI KEEZHPADUGAI, TOWN ர 4 பி 106 | 689.00 | 159.00 | 106.00 | 424.00\nPANCHAYAT vagal\nKeezhapadugai TP\nVASUDEVANALLUR, construction of 38\n\nhouses in| 38 | 247.00 | 57.00 | 38.00 | 152.00\nvasudevanallur tp\nConstruction of 15\nIndividual Houses in| 15 | 97.50 22.50 | 15.00 | 60.00\nVasudevanallur TP\nCONSTRUCTION OF\n\n125]}5A33252989011523|TENKASI TOWN PANCHAYAT\n\nVASUDEVANALLUR,\n\n126|5A33252989014047/TENKASI TOWN PANCHAYAT\n\n127|5A33252819014247|Thanjavur CHOLAPURAM, TOWN |11 HOUSES 2026| 11 | 71.50 | 16.50 | 11.00 | 44.00\nPANCHAYAT\nPHASE 1\nCONSTRUCTION OF\n; MELATTUR, TOWN = /12.-—S—sINDIVIDUAL\n128|5A33252828011478| Thanjavur ame HOUSES MELATTUR) 22 | 7800 | 3800 | 12.00 | 48.00\nTP PHAS 1\nCONSTRUCTION OF\n; PERAVURANI, TOWN [26 HOUSES\n429]5A33252841013709| Thanjavur PAN Mad வப ஏஜி 25 | 169.00 | 39.00 | 26.00 | 104.00\nPHASE 2\n. [CONSTRUCTION OF\n; PERUMAGALUR, TOWN {11 HOUSES\n130|5A33252842011349| Thanjavur DAR GRAV SERUMAGALUR | 24 | 74:50 | 16:50 | 1100 | 44.00\nPHAS |\nCONSTRUCTION OF\nTHIRUKKATTUPALLI, 12 HOUSES\n131]5A33252831013490|Thanjavur TOWN PANCHAYAT. ITHIRUKATTUPALLI | 22} 78:00 | 1800 | 12.00 | 48.00\nTP PHASE 1\n\nCONSTRUCTION OF\n15 HOUSES IN\nTHIRUPPANANDAL | 15 | 97.50 22.50 | 15.00 | 60.00\nTOWN PANCHAYAT\n\nTHIRUPPANANDAL,\n\n132|5A33252814013901| Thanjavur TOWN PANCHAYAT\n\nPHASE II\nம VALLAM, TOWN CONSTRUCTION OF\n133]5A33252836011563) Thanjavur PANCHAYAT 30 HOUSES PHASE | 30 | 195.00 | 45.00 | 30.00 | 120.00\n\nCONSTRUCTION OF\n\n134)5A33252836013792|Thanjavur VALEAM ATO WN 11 HOUSES VALLAM) 11 | 71.50 16.50 | 11.00 | 44.00\nத PANCHAYAT :\nTP PHASE 2\nCONTRUCTION OF\nள்‌ VEPPATHUR, TOWN 14 INDIVIDUAL\n135]5A33252815013657| Thanjavur PANCHAYAT HOUSES 14 | 91.00 21.00 | 14.00 | 56.00\nVEPPATHUR TP\n\n(1.1.௮"
+  },
+  {
+   "page": 22,
+   "method": "ocr",
+   "text": "-22-\n\nConstruction of 13\n\nindividual Houses in\n\nDevadanapatti TP! 13 | 84.50 19.50 | 13.00 | 52.00\nUnder PMAY 2.0\n\n(DTP)\n\nDEVADANAPATTI,\n\n136|5A33252899014101/Theni TOWN PANCHAYAT\n\nConstruction of 20\nIndividual Houses in\n\n137|5A33252904010203|Theni ee al OWN Vadugapatti TP} 20 | 130.00 30.00 20.00 80.00\nPANCHAYAT\nunder PMAY 2.0\n(DTP)\nConstruction of 69\n்‌ ARANI, TOWN Individual Houses\n138]5A33252263014021! Thiruvallur PANCHAYAT Ph i in ARani TP 69 | 448.50 | 103.50 | 69.00 | 276.00\nunder PMAY U 2.0\nCONSTRUCTION OF\nA KODAVASAL, TOWN 25 INDIVIDUAL\n139/5A33252804011633)Thiruvarur PANCHAYAT HOUSES 25 | 162.50 | 37.50 | 25.00 | 100.00\nKODAVASAL TP\nCONSTRUCTION OF\n. KODAVASAL, TOWN 18 HOUSES\n140]5A33252804013865/Thiruvarur PANCHAYAT KODAVASAL TP 18 | 117.00 27.00 18.00 72.00\nPHASE 2\n\nCONTRUCTION OF\nNANNILAM, TOWN 16 HOUSES PH 1\nPANCHAYAT NANNILAM TP\n\nUNDER PMAY 2.0\n\n141|5A33252807013617|Thiruvarur 16 | 104.00 | 24.00 16.00 | 64.00\n\nConstruction of 28\n\n142|5A33252981014048)Thoothukkudi த பபப Teh Individual houses in| 28 | 182.00 | 42.00 | 28.00 | 112.00\nPANCHAYAT ர\nArumuganeri TP\nConstruction of 11\n143)5A33252979014049)Thoothukkudi gl MO individual Houses inj 12 | 71.50 16.50 | 11.00 | 44.00\nPANCHAYAT\nAthur TP\nconstruction of 49\nETTAYAPURAM, TOWN |houses in\n144|5A33252966011107|Thoothukkudi PANCHAYAT பளபள! 49 | 318.50 3.50 | 49.00 | 196.00\n\nThoothukudi District\nConstruction of 24\n\n145|5433252966014050|Thoothukkudi — |ETTAYAPURAM, TOWN | 1) houses in| 24 | 156.00 | 36.00 | 24.00 | 96.00\nPANCHAYAT\nEttayapuram TP\nConstruction of 13\n146|5A33252961014051|Thoothukkuci |KALUGUMALAL, TOWN பக்க uses in| 13 | g4.50 | 19.50 | 45.00 | 52.00\nPANCHAYAT\nKalugumalai TP\nconstruction of 34\n147/5A33252965011525|Thoothukkudi |/SAYATHARU, TOWN 0௯ ஈ kayathrul 34 | 221.00 | 5100 | 34.00 | 136.00\nPANCHAYAT Mi\nConstruction of 16\n148|5A33252965014052|Thoothukkudi |“AYATHARU, TOWN பல்கி Houses 16 | 104.00 | 24.00 | 16.00 | 64.00\nPANCHAYAT\nKayatharu TP\nConstruction of 26\n149|5433252973014053|Thoothukkudi Se ae TOWN individual houses in| 26 | 169.00 | 39.00 | 26.00 | 104.00\n\nSayapuram TP\n\nConstruction of 23\n\nIndividual Houses in\n\nThenthiruperai TP] 23 | 149.50 | 34.50 | 23.00 | 92.00\nUnder PMAY 2.0\n\nTHENTHIRUPERAI,\n\n150/5A33252978011526)Thoothukkudi TOWN PANCHAYAT\n\n. (DTP) .\n- UDANGUDI, TOWN construction of 10\n151/5A33252985011527|Thoothukkudi PANCHAYAT housesludangudftp 10 | 65.00 15.00 | 10.00 | 40.00\nConstruction of 30\n152|5A33252985014054|Thoothukkudi அபல பந்த்‌ Individual hosues in} 30 | 195.00 45.00 30.00 | 120.00\n\nUdangudi TP"
+  },
+  {
+   "page": 23,
+   "method": "ocr",
+   "text": "படட\n\nConstruction of 54\nIndividual Houses in\nBalakrishnampatti | 54 1 351.00 } 81.00 | 54.00 | 216.00\nTP, Under PMAY 2.0\n\nBALAKRISHNAMPATTI,\n\n153|5A33252740011018] Tiruchirappalli TOWN PANCHAYAT\n\nPhase |\nConstruction of 24\nத r PUVALUR, TOWN Individual Houses in\n154|5A33260293012771|Tiruchirappalli PANCHAYAT Puvalur TP , Under 24 | 156.00 36.00 | 24.00 | 96.00\n\nPMAY 2.0 Phase 1\n\nconstruction of 14\n\nhouses in} 14) $1.00 21.00 | 14.00 | 56.00\n\ncheranmahadevi tp\n\nConstruciton of 12\n\nCHERANMAHADEVI, individual Houses in\n\nTOWN PANCHAYAT Cheranmahadevi\nTown Panchayat\nConstruction of 13\n\nGOPALASAMUDRAM, _ jIndividual Houses in\n\nTOWN PANCHAYAT Gopalasamudram\nTown Panchayat\n\nCHERANMAHADEVI,\n\n155]5A33253019011528| Tirunelveli TOWN PANCHAYAT\n\n156|5A33253019014026| Tirunelveli 12 | 78.00 18.00 | 12.00 | 48.00\n\n15715A33253022014027| Tirunelveli 13 | 84.50 19.50 | 13.00 | 52.00\n\nconstruction of 17\n‘ - KALLADAIKURICHI, F\n158]5A33253017012704|Tirunelveli TOWN PANCHAYAT new _houses in} 17 | 110.50 | 25.50 | 17.00 | 68.00\nkallidaikurichi Tp\nConstruction of 11\n\nMANIMUTHARU, TOWN |Individual houses in\n\n159|5A33253023014028) Tirunelveli 11 | 71.50 16.50 | 11.00 | 44.00\n\nPANCHAYAT Manimutharu Town\nPanchayat\nconstruction of 11\n160] 5A33253024011530] Tirunelveli MOS ட டவல houses inf 11 71.50 16.50 | 11.00 | 44.00\n\nTOWN PANCHAYAT . .\nmoolakarai patti tp\n\nconstruction of 14\n\n16115,&33253013011531। Tirunelveli பட eS houses in mukkudalj 14 | 91.00 21.00 | 14.00 56.00\nPANCHAYAT ர்‌ cee\ntp tirunelveli district\nConstruction of 16\n: . MUKKUDAL, TOWN Individual houses in\n162/5A332530130140291 Tirunelveli PANCHAYAT Mukkudal Towh 16 | 104.00 | 24.00 | 16.00 | 64.00\n\npanchayat\n\nConstruction of 11\nNARANAMMALPURAM, [Individual hosues in\nTOWN PANCHAYAT Naranammalpuram\nTown Panchayat\nConstruction of 35\nIndividual Houses in} 35 | 227.50 | 52.50 | 35.00 | 140.00\nPanagudi TP\nConstruction of 16\nIndividual Houses inj 16 | 104.00 | 24.00 | 16.00 | 64.00\nPathamadai TP\nConstruction of 15\nTHIRUKARUNGUDI, Individual houses in\nTOWN PANCHAYAT Thirukarungudi\nTown panchayat\nconstruction of 38\nhouses in vadaku} 38 | 247.00 | 57.00 | 38.00 | 152.00\nvalliyur Tp\nConstruction of 39\nIndividual Houses in| 39 | 253.50 | 58.50 | 39.00 | 156.00\nVadakkuvalliyur TP\nconstruction of 31\ntp in tirunelveli] 31 | 201.50 | 46.50 | 31.00 | 124.00\nDistrict\n\n163]5A33253010014030) Tirunelveli 11 | 71.50 16.50 | 11.00 | 44.00\n\nPANAGUDI, TOWN\n\n164]5A33253031014033) Tirunelveli PANCHAYAT\n\nPATHAMADAI, TOWN\n\n16515A3325302001403 1) Tirunelveli PANCHAYAT\n\n166/5A33253027014032|Tirunelveli 15 | 97.50 2250 | 15.00 | 60.00\n\nVADAKKUVALLIYUR,\n\n167|5433253029011532| Tirunelveli TOWN PANCHAYAT\n\nVADAKKUVALLIYUR,\n\n168]5433253029014035| Tirunelveli . TOWN PANCHAYAT\n\nVEERAVANALLUR,\n\n169]5A33253018011693| Tirunelveli TOWN PANCHAYAT\n\n09. 1.௮)"
+  },
+  {
+   "page": 24,
+   "method": "ocr",
+   "text": "-24-\n\n| Construction of 18]\n\nVEERAVANALLUR,\n70154 Ti i i ivi i A : 8 ட\n1 33253018014036 Tirunelveli TOWN PANCHAYAT Individual Houses in| 18 | 117.00 | 27.00 | 18.00 | 72.00\nVeeravanallur TP\n\nConstruction of 126\nIndividual Houses in\n\n171) 5&33252395012225 Tirupathur icp ahh பபப பிபி Alangayam பாற ,| 126) 819.00 | 189.00 | 126.00! 504.00\nPANCHAYAT\nUnder PMAY 2.0\nPhase | _\nConstruction of 57\nIndividual Houses in\n172|5A33252395012758 | Tirupathur Neh, TO Alangayam TP, 57 j 370.50 | 85.50 | 57.00 | 228.00\nPANCHAYAT\nUnder PMAY 2.0\nPhase ||\nConstruction of 16\nIndividual Houses in\n173|5A33252396012766| Tirupathur i ae ட்டம்‌. Natrampalli TP ,| 16 | 104.00 | 24.00 | 16.00 | 64.00\n\nUnder PMAY 2.0\nPhase |\n\nConstruction of 26\nIndividual Houses in\nKOLATHUPALAYAM, Kolathupalayam TP\nTOWN PANCHAYAT Tiruppur District\nPhase | under PMAY\nU 2.0\n\n174 5&33252591013599 Tiruppur 26 | 169.00 | 39.00 | 26.00 | 104.00\n\nConstruction of 21\nIndividual Houses in\n\n175|5A33252585013593 | Tiruppur ய்‌ Muthur TP Tiruppur| 21 | 136.50 | 31.50 | 21.00 | 84.00\nPANCHAYAT =u.\nDistrict Phase |\nunder PMAY U 2.0\nConstruction of 14\n. . |KALAMBUR, TOWN indivitual Houses in\n176|5A33252428014328| Tiruvannamalai PANCHAYAT Kalambur TP, Under 14 | 91.00 21.00 | 14.00 | 56.00\n\nPMAY 2.0 Phase il\n\nConstruction of 25\n\nindivitual Houses in\n\nKilpennathur TP , 25 } 162.50 | 37.50 | 25.00 | 100.00\nUnder PMAY 2.0\n\nPhase |\n\nConstruction of 34\n\nindivitual Houses in\n\nPudupalayam TP ,| 34 | 221.00 | 51.00 ; 34.00 |) 136.00\nUnder PMAY 2.0\n\nPhase |\n\nConstruction of 53\n\nIndivitual Houses in\n\nVettavalam TP ப) 53 | 344.50 | 79.50 | 53.00 | 212.00\n\nKILPENNATHUR, TOWN\n\n177|5A33252433013913|Tiruvannamalai PANCHAYAT\n\nPUDUPALAYAM, TOWN\n\n178) 5&33252431013911 Tiruvannamalai PANCHAYAT\n\n179 5&33252435012827 Tiruvannamalai பூப்ப ப பட ட்ட\n\nPANCHAYAT Under PMAY 2.0\nPhase |\nConstruction of 15\nIndividual Houses in\nODUGATHUR, TOWN\n180|5A33252389012802! Vellore PANCHAYAT Odugathur 72 ,| 15 | 97.50 22.50 | 15.00 | 60.00\n\nUnder PMAY 2.0\nPhase |\nConstruction of 107\nMARAKKANAM, TOWN |Individual Houses\nPANCHAYAT PH | in Marakkanam\nTP Under PMAY 2.0\nConstruction of 33\nVALAVANUR, TOWN Individual Houses\nPANCHAYAT PH in Valavanur TP\nUnder PMAY 2.0\n\n181)5A33252439013523|Viluppuram 107 | 695.50 | 160.50 | 107.00 | 428.00\n\n182/5A33252443013570|Viluppuram 214.50 | 49.50 | 33.00 | 132.00"
+  },
+  {
+   "page": 25,
+   "method": "ocr",
+   "text": "; -25-\n\nConstruction of 58 | |\n\n183|5A33252441011061\\Viluppuram VIKRAVANDI, TOWN . jindividual’ shouses| 2 | 377.00 | 87.00 [58.00 ] 232.00\n\nPANCHAYAT PH | in Vikravandi TP\nUnder Pmay 2.0\nConstruction of 22\n184|5A33252924014057| Virudhunagar See ON Individual Houses in| 22 | 143.00 | 33.00 | 22.00 | 88.00\nPANCHAYAT ற\nSeithur TP\nDTP Total 5125]33312.50| 7687.50 |5125.00 20500.00\n\nGrand Total 7328|47632.00| 10992.00 7328.00) 29312.00)\n\nR. KIRLOSH KUMAR\nPRINCIPAL SECRETARY TO GOVERNMENT\n\nபத்தித்‌ a\n4 ION OFFICER\ny\n\n//True Copy//"
+  }
+ ]
+}
