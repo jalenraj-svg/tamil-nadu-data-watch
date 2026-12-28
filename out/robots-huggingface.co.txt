@@ -1,0 +1,5 @@
+200
+User-agent: *
+Allow: /
+
+Sitemap: https://huggingface.co/sitemap.xml
