@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync('src/shared.js','utf8')+fs.readFileSync('src/server.js','utf8').replace(/^export default /m,()=>fs.readFileSync('src/records.js','utf8')+'\nconst handler = ');
-const context=vm.createContext({URL,URLSearchParams,Date,console,btoa,atob,AbortSignal,Response,Request,crypto,TextEncoder,PAGE:'',fetch:(...a)=>globalThis.mockFetch(...a)});
+const context=vm.createContext({setTimeout,clearTimeout,URL,URLSearchParams,Date,console,btoa,atob,AbortSignal,Response,Request,crypto,TextEncoder,PAGE:'',fetch:(...a)=>globalThis.mockFetch(...a)});
 vm.runInContext(source+';globalThis.test={parseRows,parseExtra,parseOrdinary,awardInfo,safeTenderParams,cleanGO,tenderList,tenderSearch,saveRecentAwards,SITE_PARSERS,parseDocs,orderKey,sameOrder,SITES}',context);
 const f=context.test,plainOf=x=>JSON.parse(JSON.stringify(x));
 // The live Gazette pages leave most </tr> and some </td> tags unclosed, and hold a few blank rows dated 1970.
@@ -35,7 +35,8 @@ const db=new Map(),env={DB:{prepare:sql=>({bind(...x){this.a=x;return this},asyn
 let down=false,searches=0;globalThis.mockFetch=async url=>{if(down)throw Error('timeout');if(!url.includes('?'))return Response.json({bids:[{status:'Accepted-AOC',bidder:'Found',awarded_value_inr:5}]});searches++;const n=Number(new URL(url).searchParams.get('limit'));return Response.json({count:5000,results:Array.from({length:n},(_,i)=>({tender_id:'T_'+i,title:'Work '+i,status:'awarded',closing_at:'2026-01-01',awarded_at:'2026-02-01',awarded_to:i%2?'Firm':null,award_value_inr:i%2?i+1:null}))})};
 assert.equal((await f.saveRecentAwards(env)).count,100);let s=await f.tenderSearch(env,params('status=awarded&limit=10&offset=20'));assert.equal(s.mode,'saved copy');assert.equal(s.results[0].tender_id,'T_20');assert.equal(s.scope,'recent');
 s=await f.tenderSearch(env,params('status=awarded&q=road&limit=10'));assert.equal(s.mode,'live archive');assert.equal(s.results[0].award_winner,'Found');
+assert.ok(![...db.keys()].some(k=>k.startsWith('search:')&&k.includes('published_to')),'today is not part of a saved search name');
 for(const [k,v] of db)if(k.startsWith('search:'))v[1]=new Date(Date.now()-5*3600000).toISOString();searches=0;const bg=[];s=await f.tenderSearch(env,params('status=awarded&q=road&limit=10'),{waitUntil:x=>bg.push(x)});assert.equal(s.mode,'saved copy');await Promise.all(bg);assert.equal(searches,1);
 down=true;for(const [k,v] of db)if(k.startsWith('search:'))v[1]='2026-01-01T00:00:00.000Z';s=await f.tenderSearch(env,params('status=awarded&q=road&limit=10'),{waitUntil(){}});assert.equal(s.mode,'saved copy');assert.equal(s.updated,'2026-01-01T00:00:00.000Z');
-s=await f.tenderSearch(env,params('status=awarded&q=Work 7&limit=10'));assert.equal(s.mode,'partial cached snapshot');assert.match(s.warning,/not archive totals/);assert.ok(s.results.length>=1);
+s=await f.tenderSearch(env,params('status=awarded&q=Work 7&limit=10'));assert.equal(s.mode,'partial cached snapshot');assert.match(s.warning,/not the full total/);assert.ok(s.results.length>=1);
 console.log('Data quality checks passed');

@@ -2,7 +2,7 @@ const TENDER_API='https://api.reclaim.city/tenders/v1';
 const GAZETTE='https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAyNg%3D%3D';
 const ORDINARY='https://stationeryprinting.tn.gov.in/Gazette_Publications_2008.php?id=MjAyNg%3D%3D';
 // The archive is one shared server: the same broad search has taken 2 s and 32 s. Hence the saved copies below.
-const SEARCH_TIMEOUT=25000, DETAIL_TIMEOUT=6000, MAX_LOOKUPS=40, SAVED_AWARDS=100, RECENT_DAYS=210, SEARCH_FRESH=3600000;
+const SEARCH_TIMEOUT=25000, SLOW_SEARCH=48000, DETAIL_TIMEOUT=6000, MAX_LOOKUPS=40, SAVED_AWARDS=100, RECENT_DAYS=210, SEARCH_FRESH=3600000;
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const str=x=>String(x??'').trim();
 function unentity(value){const v=str(value);return !v.includes('&')?v:v.replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>{try{return String.fromCodePoint(n[0].toLowerCase()==='x'?parseInt(n.slice(1),16):parseInt(n,10))}catch{return _}}).replace(/&(?:amp|quot|apos|lt|gt|nbsp);/g,x=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>','&nbsp;':' '})[x])}
@@ -45,28 +45,35 @@ async function saveRecentAwards(env,timeout=45000){const old=await readCache(env
 async function topUpAwards(env){const old=await readCache(env,'awards_recent');if(!old||Date.now()-Date.parse(old.updated)>20*3600000||old.data.results.some(r=>r.award_detail_unavailable))try{await saveRecentAwards(env,120000)}catch(e){console.error('Awards copy',e.message)}}
 async function saveNewestTenders(env){try{const d=await tenderList(new URLSearchParams({limit:50,sort:'published_desc',published_to:todayIST()}));if(d.results.length)await writeCache(env,'tenders',{count:d.count,results:d.results})}catch(e){console.error('Tender copy',e.message)}}
 async function saveSearch(env,key,data){try{await writeCache(env,key,data);await env.DB.prepare("DELETE FROM source_cache WHERE name LIKE 'search:%' AND name NOT IN (SELECT name FROM source_cache WHERE name LIKE 'search:%' ORDER BY updated_at DESC LIMIT 300)").run()}catch{}}
+const searchKey=p=>{const k=new URLSearchParams(p);if(k.get('published_to')===todayIST())k.delete('published_to');return 'search:'+k};
+// The searches offered on the front page are prepared every three hours, one at a time.
+async function prepareSearches(env){for(const q of ['road','water','school'])for(const more of ['limit=5','limit=20','limit=5&status=awarded']){const p=safeTenderParams(new URL('https://x/?offset=0&q='+q+'&'+more)),old=await readCache(env,searchKey(p));if(old&&Date.now()-Date.parse(old.updated)<5*3600000)continue;
+  try{const d=await tenderList(p,100000);await saveSearch(env,searchKey(p),{count:d.count,results:d.results})}catch(e){console.error('Prepared search',q,e.message)}}}
 // Order: saved recent awards, a saved search (refreshed behind the scenes when older than an hour), the live archive, then whatever was saved.
 async function tenderSearch(env,p,ctx){
   const offset=Number(p.get('offset')||0),limit=Number(p.get('limit')),awards=p.get('status')==='awarded';
   const recentOnly=awards&&p.has('published_from')&&!p.has('published_to')&&p.get('published_from')===daysAgo(RECENT_DAYS);
   if(recentOnly){const s=await readCache(env,'awards_recent');if(s&&offset>=0&&offset+limit<=s.data.results.length)return {count:s.data.count,scope:'recent',results:s.data.results.slice(offset,offset+limit),mode:'saved copy',updated:s.updated}}
-  const key='search:'+p,saved=await readCache(env,key);
+  // Today's date is not part of the name, so yesterday's copy can still answer first after midnight.
+  const key=searchKey(p),saved=await readCache(env,key);
   if(saved){const age=Date.now()-Date.parse(saved.updated);if(age<SEARCH_FRESH)return {...saved.data,mode:'saved copy',updated:saved.updated};
     // Up to a day old: answer now and renew the copy for the next visitor.
     if(ctx&&age<86400000){ctx.waitUntil(tenderList(p).then(d=>d.results.some(r=>r.award_detail_unavailable)?null:saveSearch(env,key,{count:d.count,results:d.results})).catch(()=>{}));return {...saved.data,mode:'saved copy',updated:saved.updated}}}
-  try{const d=await tenderList(p);if(!d.results.some(r=>r.award_detail_unavailable))await saveSearch(env,key,{count:d.count,results:d.results});return {...d,mode:'live archive',...(recentOnly?{scope:'recent'}:{})}}
+  // Very common words can take the archive longer than a visitor should wait: that search finishes behind the scenes for the next attempt.
+  try{const run=tenderList(p,ctx?SLOW_SEARCH:SEARCH_TIMEOUT).then(async d=>{if(!d.results.some(r=>r.award_detail_unavailable))await saveSearch(env,key,{count:d.count,results:d.results});return d});
+    const settled=run.catch(()=>{});if(ctx)ctx.waitUntil(settled);let timer;const d=await Promise.race([run,new Promise((_,no)=>{timer=setTimeout(()=>no(Error('The archive is slow for this search')),SEARCH_TIMEOUT-5000)})]).finally(()=>clearTimeout(timer));return {...d,mode:'live archive',...(recentOnly?{scope:'recent'}:{})}}
   catch(e){if(saved)return {...saved.data,mode:'saved copy',updated:saved.updated};
     const old=await readCache(env,'tenders'),recent=awards?await readCache(env,'awards_recent'):null;
     if(old&&!awards&&!['q','bidder','status','org','published_from','category','value_min','value_max'].some(k=>p.get(k))&&p.get('published_to')===todayIST()&&!offset)return {...old.data,mode:'saved copy',updated:old.updated};
     return {...fallbackTenders(p,[...(recent?.data?.results||[]),...(old?.data?.results||[])]),reason:str(e.message).slice(0,120)}}
 }
-function fallbackTenders(p,cached=[]){let q=[p.get('q'),p.get('org'),p.get('bidder')].filter(Boolean).join(' ').toLowerCase();let m=new Map([...cached].map(t=>[t.tender_id,t]));let a=[...m.values()].filter(t=>(!q||JSON.stringify(t).toLowerCase().includes(q))&&(!p.get('status')||t.status===p.get('status'))&&(!p.get('published_from')||t.published_at>=p.get('published_from'))&&(p.get('status')==='awarded'||!p.get('published_to')||!t.published_at||t.published_at.slice(0,10)<=p.get('published_to')));if(p.get('status')==='awarded')a.sort((x,y)=>str(y.closing_at).localeCompare(str(x.closing_at)));let start=+p.get('offset')||0;return {results:a.slice(start,start+(+p.get('limit')||20)).map(r=>({...r,...awardInfo(r),award_date:r.award_date||awardInfo(r).award_date,award_winner:r.award_winner||awardInfo(r).award_winner,award_amount:r.award_amount??awardInfo(r).award_amount,...(r.status==='awarded'&&!r.bids&&!r.award_winner&&!awardInfo(r).award_winner?{award_detail_unavailable:true}:{})})),count:a.length,mode:'partial cached snapshot',warning:'Live tender search unavailable; showing only matching captured records. Counts are not archive totals.'}}
+function fallbackTenders(p,cached=[]){let q=[p.get('q'),p.get('org'),p.get('bidder')].filter(Boolean).join(' ').toLowerCase();let m=new Map([...cached].map(t=>[t.tender_id,t]));let a=[...m.values()].filter(t=>(!q||JSON.stringify(t).toLowerCase().includes(q))&&(!p.get('status')||t.status===p.get('status'))&&(!p.get('published_from')||t.published_at>=p.get('published_from'))&&(p.get('status')==='awarded'||!p.get('published_to')||!t.published_at||t.published_at.slice(0,10)<=p.get('published_to')));if(p.get('status')==='awarded')a.sort((x,y)=>str(y.closing_at).localeCompare(str(x.closing_at)));let start=+p.get('offset')||0;return {results:a.slice(start,start+(+p.get('limit')||20)).map(r=>({...r,...awardInfo(r),award_date:r.award_date||awardInfo(r).award_date,award_winner:r.award_winner||awardInfo(r).award_winner,award_amount:r.award_amount??awardInfo(r).award_amount,...(r.status==='awarded'&&!r.bids&&!r.award_winner&&!awardInfo(r).award_winner?{award_detail_unavailable:true}:{})})),count:a.length,mode:'partial cached snapshot',warning:'The tender archive is slow or unavailable. These are only the matching saved records, not the full total. Try again in a minute.'}}
 export default {async scheduled(event,env,ctx){
   // Placed near Mumbai through the SELF binding, where the government sites answer reliably.
   const run=(path,local)=>env.SELF?env.SELF.fetch('https://internal/'+path,{method:'POST'}).then(r=>{if(!r.ok)throw Error(path+' failed: '+r.status)}):local();
   if(event.cron==='* * * * *')return ctx.waitUntil(run('queue',()=>runQueue(env)));
   if(event.cron==='34 18 * * *')return ctx.waitUntil(run('nightly',()=>nightly(env)));
-  ctx.waitUntil((async()=>{await topUpAwards(env);await saveNewestTenders(env);await buildCoverage(env)})())
+  ctx.waitUntil((async()=>{await topUpAwards(env);await saveNewestTenders(env);await buildCoverage(env);await prepareSearches(env)})())
 },async fetch(req,env,ctx){const u=new URL(req.url);try{
   // Only reachable through the SELF binding: public requests always carry the site's own host name.
   if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):u.pathname==='/nightly'?json(await nightly(env)):json({error:'Not found'},404);

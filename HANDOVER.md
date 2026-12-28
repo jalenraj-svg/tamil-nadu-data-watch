@@ -1,17 +1,22 @@
 # Current architecture (28 December 2026)
 
-Read this section first; the older notes below are history.
+Read this section first; the notes below it are history and describe code that no longer exists.
 
-- `src/server.js` – requests, tender archive search, the older list collectors. `src/records.js` – records database, collection queue, record pages, search, sitemaps. `src/shared.js` – rules used by Worker and browser: government terms, topics, priority points, revision hash, infographic. `src/app.js`, `src/index.html`, `src/style.css` – interface. `node scripts/assemble.mjs` builds `worker/index.js` and the static `public/app.js` and `public/style.css`; commit the results.
+- `src/server.js` – requests, tender archive search, corrections. `src/records.js` – records database, collection queue, record pages, search, sitemaps, health checks. `src/shared.js` – rules used by Worker and browser: government terms, topics, priority points, revision hash, infographic. `src/app.js`, `src/index.html`, `src/style.css` – interface. `node scripts/assemble.mjs` builds `worker/index.js` and the static `public/app.js` and `public/style.css`; commit the results.
 - Hosting: Cloudflare Worker, D1 and static assets, free plan. Merging to `main` deploys. The Worker runs near Mumbai (`placement`).
-- **Queue** (`jobs` table): every minute a few due jobs run. Each job is one official list: a department and year of orders, a Gazette year, a tender count, or 100 live tenders. A job stores a content hash, so unchanged pages cost no writes. Failures retry later with growing gaps. Current-year lists are read every night, last year's weekly, older ones monthly. Backfill pauses at 80,000 row writes a day and at 420 MB.
-- **Records** (`records` table): one row for each order, letter or Gazette entry, with stable IDs from the official file name. Rows are inserted or corrected, never deleted. `added_at` and `changed_at` give the night's changes. `aliases` keeps old links working. `records_fts` is the search index.
-- **Tenders** are not copied. About 7.6 lakh stay in the Reclaim Chennai archive and are searched through its API; only yearly counts and the open tenders (`tender_watch`, for changed deadlines) are kept.
-- **Saved pages** (`source_cache`): `home`, `coverage`, `priority`, `checkpoint:YYYY-MM-DD` (counts at the start of each day), `writes` (today's row writes).
-- **Scale**: orders and Gazette use about 5–6 row writes and roughly 1 KB each. Lists page by position, counts are capped and pictures are drawn on request, so page cost does not grow with the database. Around 3–4 lakh stored records fit one free database; beyond that, split by year into a second D1 database (the free plan allows ten) and search both.
+- **Queue** (`jobs` table): every minute a few due jobs run. Kinds: `go` (a department and year), `extraordinary` and `ordinary` (a Gazette year), `tcount`, `watch` (100 open tenders), `site` (Pollution Control Board, Technical Education, Acts; weekly), `plan` and `docs` (policy notes, budgets, charters), `notes` (reviewed wording), `links` (20 random links a night), `dedupe`. A job stores a content hash, so unchanged pages cost no writes. Failures retry later with growing gaps. Backfill pauses at 85,000 row writes a day and at 420 MB.
+- **No duplicates**: before writing, rows are compared with what is stored: official file name (`id`), then department + series and number + year + date (`ukey`, a unique index) with a subject check. An identical row is skipped. The same order from a second source becomes a row in `record_sources`, and its old address goes to `aliases`. Older duplicates point to the main record through `same_as` and stay in the table. Similar titles alone never merge records.
+- **History**: a changed official field is updated and the earlier value goes to `revisions`. `daily` counts new, updated, unchanged and duplicate rows for each day.
+- **Records** are inserted or corrected, never deleted. `added_at` and `changed_at` give the night's changes. `records_fts` is the search index.
+- **Documents**: `.github/workflows/documents.yml` reads the PDFs of up to five priority announcements into `data/documents/` (text layer first, then OCR in English and Tamil; read once per revision). Checked facts go in `public/notes/YYYY-MM.json` with their page numbers; tests compare amounts with the saved page text. The `notes` job copies them into `records.extra`.
+- **Corrections** are private. Each night, and after each new report, they are copied to a second private database (`tndw-private-backup`). Only counts may leave the database.
+- **Tenders** are not copied. About 7.6 lakh stay in the Reclaim Chennai archive and are searched through its API; only yearly counts, open tenders (`tender_watch`), recent awards and the last 300 searches are kept. Front-page searches are prepared every three hours.
+- **Saved pages** (`source_cache`): `home`, `coverage`, `priority`, `health`, `links`, `checkpoint:YYYY-MM-DD` (counts at the start of each day), `writes` (today's row writes), `awards_recent`, `tenders`, `search:*`.
+- **Scale**: orders and Gazette use about 5–6 row writes and roughly 1 KB each. Lists page by position, counts are capped and pictures are drawn on request, so page cost does not grow with the database. Around 3–4 lakh stored records fit one free database; beyond that, split by year into another D1 database (the free plan allows ten) and search both.
 - **Government labels** come only from `TERMS` in `src/shared.js` (sources in `data/administrations.md`). When a government changes, add one line there.
 - Migrations are applied through the Cloudflare API and recorded in `d1_migrations`; add, never drop.
-- Nightly work and the image handover: `automation/README.md`.
+- **Sources that could not be used**: Land Administration (faulty certificate), Medical Recruitment Board and Tamil Nadu Archives (page not found), Rural Development (blocks automation; not bypassed).
+- Nightly work and the image handover: `automation/README.md`. Original v6 seed files: `data/archive/`.
 
 # Tamil Nadu Data Watch — v6 maintainer handover
 
