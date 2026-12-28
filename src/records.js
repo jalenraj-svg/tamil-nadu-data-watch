@@ -118,17 +118,19 @@ JOBS.extraordinary=JOBS.ordinary=JOBS.gazette;
 async function budget(env,add=0){const day=new Date().toISOString().slice(0,10),old=(await readCache(env,'writes'))?.data,n=(old?.day===day?old.n:0)+add;if(add)await writeCache(env,'writes',{day,n});return n}
 // Every minute: a few due jobs, limited by page size so that each run stays within the free CPU allowance.
 async function runQueue(env){
-  const now=new Date().toISOString(),used=await budget(env),{results,meta}=await env.DB.prepare('SELECT * FROM jobs WHERE due<=? ORDER BY prio,year DESC LIMIT 8').bind(now).all(),size=meta?.size_after||0;
+  const now=new Date().toISOString(),used=await budget(env),{results,meta}=await env.DB.prepare('SELECT * FROM (SELECT *,row_number() OVER (PARTITION BY kind ORDER BY prio,year DESC,name) k FROM jobs WHERE due<=?) WHERE k<=6 ORDER BY prio,k,year DESC LIMIT 14').bind(now).all(),size=meta?.size_after||0;
   if(!results.length&&!await env.DB.prepare('SELECT 1 FROM jobs LIMIT 1').first()){await seedJobs(env);return ['seeded']}
-  let bytes=0,writes=0,ran=0;const start=Date.now(),report=[];
+  const stalled=new Set();let bytes=0,writes=0,ran=0;const start=Date.now(),report=[];
   for(const j of results){
     if(ran&&(bytes>450000||Date.now()-start>25000))break;
+    // One failure means that source is struggling: leave it until the next run and use the time for the others.
+    if(stalled.has(j.kind))continue;
     if(j.prio>0&&(used+writes>WRITE_BUDGET||size>STORAGE_LIMIT))continue;ran++;
     // Leased first: a run that is cut off is retried later instead of repeating at once.
     await env.DB.prepare('UPDATE jobs SET due=?,tries=tries+1 WHERE name=?').bind(later(Math.min(DAY,180000*2**j.tries)),j.name).run();
     try{const r=await JOBS[j.kind](env,j);bytes+=r.bytes;writes+=(r.writes||0)+4;const due=j.kind==='depts'?later(7*DAY):j.kind==='watch'||j.kind==='index'?nextNight(15):nextDue(j.year);
       await (r.same?env.DB.prepare('UPDATE jobs SET due=?,tries=0,error=NULL,done_at=? WHERE name=?').bind(due,now,j.name):env.DB.prepare('UPDATE jobs SET due=?,tries=0,error=NULL,done_at=?,listed=?,stored=?,hash=?,note=? WHERE name=?').bind(due,now,r.listed,r.stored,r.hash||null,r.note?JSON.stringify(r.note):null,j.name)).run();report.push(j.name)}
-    catch(e){bytes+=100000;await env.DB.prepare('UPDATE jobs SET error=? WHERE name=?').bind(str(e.message).slice(0,150),j.name).run();report.push(j.name+' failed')}
+    catch(e){stalled.add(j.kind);bytes+=50000;await env.DB.prepare('UPDATE jobs SET error=? WHERE name=?').bind(str(e.message).slice(0,150),j.name).run();report.push(j.name+' failed')}
   }
   if(writes)await budget(env,writes);
   if(!ran||new Date().getUTCMinutes()%15===0){const c=await readCache(env,'coverage');if(!c||Date.now()-Date.parse(c.updated)>(ran?14*60000:6*3600000)||(!ran&&c.data.working))await buildCoverage(env,ran>0)}
