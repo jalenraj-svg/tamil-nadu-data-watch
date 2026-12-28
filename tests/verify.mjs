@@ -5,8 +5,8 @@ import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
 import {shared,server} from '../scripts/assemble.mjs';
 let answer=()=>new Response(null,{headers:{'content-type':'application/pdf'}}),asked=[];
-const context=vm.createContext({URL,URLSearchParams,Date,console,btoa,atob,AbortSignal,Response,Request,crypto,TextEncoder,setTimeout,clearTimeout,PAGE:'',fetch:async(u,o)=>{asked.push([String(u),o?.method]);return answer(String(u))}});
-vm.runInContext(shared()+server().replace(/^export default /m,()=>'const handler = ')+';globalThis.test={SOURCES,SITES,sourceList,trustOf,officialLink,linkKey,verification,verificationOf,storeRecords,recheckRecords,enqueueVerify,runVerify,goKey,getRecord}',context);
+const context=vm.createContext({URL,URLSearchParams,Date,console,btoa,atob,AbortSignal,AbortController,Response,Request,crypto,TextEncoder,setTimeout,clearTimeout,PAGE:'',fetch:async(u,o)=>{asked.push([String(u),o?.method,o?.headers?.Range]);return answer(String(u))}});
+vm.runInContext(shared()+server().replace(/^export default /m,()=>'const handler = ')+';globalThis.test={SOURCES,SITES,sourceList,trustOf,officialLink,linkKey,verification,verificationOf,storeRecords,recheckRecords,documentsToCheck,storeChecks,todayIST,shape,recordRoutes,enqueueVerify,runVerify,goKey,getRecord}',context);
 const f=context.test;
 // Two made-up third-party sources of different reliability.
 vm.runInContext("SOURCES.open={name:'Open',nameTa:'Open',type:'third',trust:2,status:'active'};SOURCES.blog={name:'Blog',nameTa:'Blog',type:'third',trust:1,status:'active'}",context);
@@ -98,4 +98,22 @@ for(const bad of [()=>new Response('',{status:403}),()=>new Response('',{status:
  s.sql.prepare("UPDATE records SET title=?,date='2026-04-04' WHERE id='open-1'").run(title);due(s);const r=await f.runVerify(s.env,20);assert.equal(r.changed,1);assert.equal(s.count(),1);assert.equal(s.rec('open-1').same_as,'go-agri-e-12-2026');assert.equal(s.rec('go-agri-e-12-2026').vstate,'conflict');due(s);await f.runVerify(s.env,20);assert.equal(s.rec('go-agri-e-12-2026').date,'2026-03-04')}
 // The queue is read through its index.
 {const s=site(),plan=s.sql.prepare("EXPLAIN QUERY PLAN SELECT record_id,prio,due FROM verify_queue WHERE prio=1 AND due<='x' AND (claimed_until IS NULL OR claimed_until<'x') ORDER BY due LIMIT 5").all().map(x=>x.detail).join();assert.match(plan,/verify_queue_due \(prio=\? AND due<\?\)/);assert.ok(!/TEMP B-TREE/.test(plan));assert.match(s.sql.prepare("EXPLAIN QUERY PLAN SELECT r.id FROM json_each('[]') j CROSS JOIN records r ON r.link_key=j.value").all().map(x=>x.detail).join(),/records_link_key/)}
+// The list of documents to compare. A record checked on the day it arrived leaves the list, comes back when its facts change, and a repeated file writes nothing.
+{const s=site(),day=f.todayIST(),now=new Date().toISOString(),ids=async most=>Array.from(await f.documentsToCheck(s.env,most),r=>r.id),good=r=>({id:r.id,rev:f.shape(r).rev,on:day,s:'official',f:{ref:'ok',date:'ok',amount:'none',subject:'ok'},m:'text',financial:{status:'not_found'}});
+ await store(s,...many(8).map((r,i)=>({...r,id:'c'+i,origin:'portal'})));s.sql.prepare('UPDATE records SET changed_at=?').run(now);assert.equal((await ids()).length,8);assert.equal((await ids(3)).length,3);
+ const rows=[0,1,2,3,4].map(i=>good(s.rec('c'+i)));assert.equal(await f.storeChecks(s.env,rows),5);assert.deepEqual((await ids()).sort(),['c5','c6','c7']);assert.equal((await ids(3)).length,3,'finished records do not crowd out the others');
+ assert.equal(await f.storeChecks(s.env,rows),0);assert.equal(await f.storeChecks(s.env,[{...rows[0],id:'nobody'}]),0);
+ s.sql.prepare("UPDATE records SET date='2020-01-01',changed_at=? WHERE id='c1'").run(new Date(Date.now()+1000).toISOString());assert.ok((await ids()).includes('c1'),'changed later on the same day');
+ // Changed between the comparison and the storing: the comparison is of the old version, so the record stays on the list.
+ s.sql.exec("UPDATE records SET date='2020-02-02' WHERE id='c5'");await f.storeChecks(s.env,[{...good(s.rec('c5')),rev:'old'}]);assert.ok((await ids()).includes('c5'))}
+// The document itself: one on the list, whole or in part, passed on as it comes; the answers tell the reader whether to go on.
+{const s=site(),before=answer,file='go-"x%"-1',get=(id,range,method='GET')=>f.recordRoutes(new Request('https://site.test/',{method,headers:range?{range}:{}}),s.env,new URL('https://site.test/api/priority/'+encodeURIComponent(id)+'.pdf'));
+ await store(s,order({id:file}),order({id:'go-2',ref:'G.O.(Ms) No.2',title:'Loan for metro rail',source:pdf.replace('_12_','_2_')}));s.sql.prepare("INSERT INTO source_cache VALUES('to_check',?,'x')").run(JSON.stringify({results:[{id:file,ref:'go-2'}]}));asked=[];
+ assert.equal((await get('go-2')).status,404);assert.equal((await get('go-"x')).status,404);assert.deepEqual(asked,[],'a document that is not on the list is never asked for');
+ answer=()=>new Response('%PDF-1.4',{headers:{'content-type':'application/pdf','content-length':'8'}});let r=await get(file);assert.equal(r.status,200);assert.equal(r.headers.get('x-source-size'),'8');assert.equal(await r.text(),'%PDF-1.4');assert.equal(asked.at(-1)[2],undefined);
+ answer=()=>new Response('%PDF',{status:206,headers:{'content-type':'application/pdf','content-length':'4','content-range':'bytes 0-3/90000000'}});r=await get(file,'bytes=0-3');assert.equal(r.status,206);assert.equal(r.headers.get('x-source-size'),'90000000');assert.equal(asked.at(-1)[2],'bytes=0-3');
+ for(const x of ['bytes=0-','bytes=-5','bytes=0-1,5-6','bytes=9-3','bytes=0-99999999','x']){await get(file,x);assert.equal(asked.at(-1)[2],undefined,x)}
+ answer=()=>new Response('x',{headers:{'content-type':'application/pdf','content-length':'20000000'}});assert.equal((await get(file)).status,413);assert.equal((await get(file,'bytes=0-9')).status,413,'a server without ranges');assert.equal((await get(file,null,'HEAD')).headers.get('x-source-size'),'20000000');
+ for(const [a,b] of [[404,404],[410,404],[403,503],[429,503],[503,503],[500,502],[522,502]]){answer=()=>new Response('',{status:a});assert.equal((await get(file)).status,b,'source '+a)}
+ answer=()=>{throw Error('timeout')};assert.equal((await get(file)).status,504);answer=before}
 console.log('Verification checks passed');

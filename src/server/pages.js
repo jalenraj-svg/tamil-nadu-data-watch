@@ -4,10 +4,10 @@ async function getRecord(env,id,related=true){
   id=str(id).slice(0,400);const find=x=>env.DB.prepare('SELECT * FROM records WHERE id=?').bind(x).first();
   let r=await find(id);if(!r){const a=await env.DB.prepare('SELECT id FROM aliases WHERE old_id=?').bind(id).first();if(a)r=await find(a.id)}
   if(r?.same_as)r=await find(r.same_as)||r;
-  if(!r)return null;const out=shape(r,true);
+  if(!r)return null;const out=shape(r,true);await withGazetteChecks(env,[out]);
   if(related)out.verification={...await verificationOf(env,r),...(out.verification.facts?out.verification:{})};
   if(related){const [also,past]=(await env.DB.batch([env.DB.prepare('SELECT source,ref,title,date,origin,archive FROM record_sources WHERE record_id=? LIMIT 10').bind(r.id),env.DB.prepare('SELECT at,before FROM revisions WHERE record_id=? ORDER BY at DESC LIMIT 10').bind(r.id)])).map(x=>x.results);if(also.length)out.sources=also;if(past.length)out.revisions=past.map(x=>({at:x.at,before:JSON.parse(x.before)}))}
-  if(related&&r.go_key){const {results}=await env.DB.prepare('SELECT * FROM records WHERE go_key=? AND n<>? AND same_as IS NULL LIMIT 20').bind(r.go_key,r.n).all();const same=results.filter(x=>sameDept(x.dept+' '+(x.go_ref||''),r.dept+' '+(r.go_ref||''))).slice(0,6).map(r=>shape(r));if(same.length)out.related=same}
+  if(related&&r.go_key){const {results}=await env.DB.prepare('SELECT * FROM records WHERE go_key=? AND n<>? AND same_as IS NULL LIMIT 20').bind(r.go_key,r.n).all();const same=results.filter(x=>sameDept(x.dept+' '+(x.go_ref||''),r.dept+' '+(r.go_ref||''))).slice(0,6).map(r=>shape(r));if(same.length)out.related=await withGazetteChecks(env,same)}
   return out;
 }
 const attr=s=>str(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));

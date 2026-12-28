@@ -70,7 +70,8 @@ const month=new Date(Date.now()+19800000).toISOString().slice(0,7),past=month+'-
   const c={n:3,issue:50,date:'2026-12-16',source:G+'gazette_list_details.php?id=NTA=&date=MjAyNi0xMi0xNg=='},C=issuePage(50,'16-12-2026',row('3-Part III - Section 2','2026\\50_III_2_2026.pdf','Statutory Notifications and Orders issued by Heads of Departments.','Southern Railway, Egmore--INDIAN RAILWAYS--Proforma 10-02--Introduction of AC 25 kV Traction--Warning to Road Users - Notification No. SRO C-33/2026.--(No. E.320/X/CRS Vol. XIII/01)'));
   p=w.parseIssue(C,c);assert.equal(p.records[0].id,'gazette-part-2026-12-16-50-iii-2');assert.match(p.records[0].title,/Warning to Road Users$/);assert.match(p.records[0].go_ref,/^Notification No\. SRO C-33/);
   assert.equal(w.parseIssue(C,{...c,date:'2026-12-09'}).conflict,true);assert.throws(()=>w.parseIssue('<h1>Error</h1>',c),/Not the expected/);assert.equal(w.parseIssue(C.replace('.pdf','.exe'),c).records.length,0);
-  assert.deepEqual(w.parseIssue(C.replace(/(<tr><td>.*<\/tr>)/,'$1$1'),c).records.map(r=>r.id),['gazette-part-2026-12-16-50-iii-2','gazette-part-2026-12-16-50-iii-2-n2']);
+  assert.equal(w.parseIssue(C.replace(/(<tr><td>.*<\/tr>)/,'$1$1'),c).records.length,1,'one part listed twice with one file is one record');
+  assert.deepEqual(w.parseIssue(C.replace(/(<tr><td>.*<\/tr>)/,m=>m+m.replace('2026.pdf','2026_B.pdf')),c).records.map(r=>r.id),['gazette-part-2026-12-16-50-iii-2','gazette-part-2026-12-16-50-iii-2-n2']);
   // One issue at each step, newest first; a page that keeps failing does not stop its year; nothing is written twice.
   const sql=open(files),env={DB:d1(sql)},issues=[1,2,3,4,5,6].map(i=>({id:'gazette-ordinary-2016-0'+i+'-06-'+i,grp:'g',kind:'ordinary',ref:'Ordinary Gazette '+i,dept:'Stationery and Printing',title:'Ordinary Gazette issue '+i,date:'2016-0'+i+'-06',issue:i,source:G+'gazette_list_details.php?id='+i,archive:G+'y',origin:'gazette'}));
   let j={year:2016,note:null,tries:0},r=await w.readIssueParts(env,j);assert.ok(r.due>new Date(Date.now()+80000000).toISOString(),'waits for the list of issues');
@@ -80,6 +81,15 @@ const month=new Date(Date.now()+19800000).toISOString().slice(0,7),past=month+'-
   await run();assert.deepEqual([...new Set(asked)],[6,5,4,3,2,1]);assert.equal(sql.prepare("SELECT count(*) c FROM records WHERE kind='part'").get().c,5);assert.deepEqual([r.listed,r.stored],[5,5]);
   broken=0;asked.length=0;await run();assert.equal(sql.prepare("SELECT count(*) c FROM records WHERE kind='part'").get().c,6,'the page that failed is read in the next pass');
   const before=sql.prepare('SELECT total_changes() c').get().c;asked.length=0;await run();assert.deepEqual(asked,[6,5,4,3],'four unchanged issues end a pass');assert.equal(sql.prepare('SELECT total_changes() c').get().c,before);
-  assert.equal(sql.prepare("SELECT count(*) c FROM records WHERE kind='ordinary'").get().c,6,'the issues keep their own records');assert.equal(w.partJobs().at(-1)[0],'parts:2009');
+  assert.equal(sql.prepare("SELECT count(*) c FROM records WHERE kind='ordinary'").get().c,6,'the issues keep their own records');  const year=new Date(Date.now()+198e5).getUTCFullYear();assert.deepEqual(w.partJobs().map(j=>j[0]),['parts:'+year,'parts:'+(year-1)],'older years came in through the inbox');
+  sql.prepare("INSERT INTO jobs(name,kind,year,prio,due) VALUES('parts:2012','parts',2012,3,'2020-01-01')").run();await w.seedJobs(env);
+  assert.deepEqual(sql.prepare("SELECT name FROM jobs WHERE kind='parts' AND due<'9999' ORDER BY name DESC").all().map(x=>x.name),['parts:'+year,'parts:'+(year-1)],'the job of an older year rests');
+  // Broken words and other headings do not let empty parts through; a subject behind a heading stays.
+  const one=text=>w.parseIssue(issuePage(50,'16-12-2026',row('3-Part VI - Section 2','2026\\50_VI_2.pdf',text,'')),c).records;
+  for(const x of ['GOVERNMENT EXAMINATIONS/EDUCATIONAL OFFICERS-Loss of Certififi cates.','COLLECTORS AND LOCAL AUTHORITIES - GOVERNMENT EXAMINATIONS / EDUCATIONAL OFFICERS - Loss of Certificates','NOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.','JUDICIAL NOTIFICATIONS - Insolvency Petitions','GOVERNMENT NOTIFICATIONS - TAMIL TRANSLATIONS'])assert.equal(one(x).length,0,x);
+  for(const x of ['GENERAL NOTIFICATIONS - Tamil Nadu Wakf Act','COLLECTORS AND LOCAL AUTHORITIES - Cuddalore','HOUSING AND URBAN DEVELOPMENT DEPARTMENT','Tamil Nadu Acts and Ordinances'])assert.equal(one(x).length,1,x);
+  // The key of an order: only from a whole citation with a single order.
+  const cite=x=>one('HOUSING DEPARTMENT - Amendment to the Rules - Notification No. SRO A-1/2026.--'+x)[0].go_key;
+  assert.equal(cite('G.O. Ms. No. 226, Housing, 18th October 2026'),'ms-226-2026');assert.equal(cite('G.O. Ms. No. 226, Housing -- G.O. Ms. No. 227, Housing'),null);assert.equal(cite('G.O. Ms. No. 226, Housing '+'and further words '.repeat(20)),null);
 }
 globalThis.fetch=realFetch;console.log('Collector checks passed');

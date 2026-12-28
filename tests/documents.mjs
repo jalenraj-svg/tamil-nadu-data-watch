@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {redact,alreadyRead,fileFor,checkDue,compareFile,main,readPdf,findCandidates} from '../scripts/read-documents.mjs';
+import {redact,alreadyRead,fileFor,checkDue,compareFile,main,readPdf,findCandidates,garbled,tidy,fetchPdf} from '../scripts/read-documents.mjs';
 assert.equal(redact('Call 98765 43210 or a.b@tn.gov.in'),'Call [phone removed] or [email removed]');
 assert.equal(redact('Rs.9876543210/- and Rs.2,00,00,00,000'),'Rs.9876543210/- and Rs.2,00,00,00,000','amounts stay');
 assert.equal(redact('ID 1234 5678 9012'),'ID [number removed]');
@@ -22,10 +22,15 @@ assert.equal(compareFile({size:5,modified:'a'},{size:5,modified:'a'}),'same');as
 { // Reading with stand-ins for the PDF tools: one bad page or file does not stop the rest, a cut document goes on later, and the limit counts new documents only.
   const {default:fs}=await import('node:fs'),{default:os}=await import('node:os'),home=process.cwd(),dir=fs.mkdtempSync(os.tmpdir()+'/docs-'),real=globalThis.fetch,log=console.log,PATH=process.env.PATH,tool=(n,body)=>fs.writeFileSync(dir+'/bin/'+n,'#!/bin/sh\n'+body+'\n',{mode:0o755});
   fs.mkdirSync(dir+'/bin');fs.symlinkSync(home+'/src',dir+'/src');process.env.PATH=dir+'/bin:'+PATH;
-  tool('pdfinfo','grep -q BROKEN "$1" && exit 1; echo "Pages:          5"');tool('pdftotext','[ "$3" = 4 ] && exit 1; [ "$3" = 2 ] && exit 0; echo "Page $3 G.O.(Ms) No.$3 Dated: 0$3.12.2026 sanction of Rs.1$3.50 crore for the works named in the annexure to this order"');tool('pdftoppm','for a; do :; done; touch "$a.png"');tool('tesseract','echo "scanned page, cost Rs.2,00,000/- only"');
+  tool('pdfinfo','grep -q BROKEN "$1" && exit 1; echo "Pages:          5"');tool('pdftotext','[ "$3" = 4 ] && exit 1; [ "$3" = 2 ] && exit 0; echo "Page $3 G.O.(Ms) No.$3 Dated: 0$3.12.2026 sanction of Rs.1$3.50 crore for the works named in the annexure to this order"');tool('pdftoppm','for a; do :; done; touch "$a.pgm"');tool('tesseract','echo "scanned page, cost Rs.2,00,000/- only"');
   try{
-    let x=await readPdf('f',dir,[],Infinity,2);assert.deepEqual(x.pages.map(p=>[p.page,p.method]),[[1,'text'],[2,'ocr'],[3,'text'],[4,'failed'],[5,'text']]);assert.equal(x.more,0);assert.equal(fs.existsSync(dir+'/p2.png'),false);
+    let x=await readPdf('f',dir,[],Infinity,2);assert.deepEqual(x.pages.map(p=>[p.page,p.method]),[[1,'text'],[2,'ocr'],[3,'text'],[4,'failed'],[5,'text']]);assert.equal(x.more,0);assert.equal(fs.existsSync(dir+'/p2.pgm'),false);
     x=await readPdf('f',dir,[],0,2);assert.deepEqual([x.pages.length,x.more],[0,5]);x=await readPdf('f',dir,[{page:1,method:'text',text:'kept'}],Infinity,2);assert.equal(x.pages[0].text,'kept');assert.equal(x.pages.length,5);
+    // Reading stops as soon as the caller has what it needs, and a page already at hand may be enough.
+    x=await readPdf('f',dir,[],Infinity,2,3,p=>p.length>=2);assert.deepEqual([x.pages.map(p=>p.page),x.more],[[1,2],1]);x=await readPdf('f',dir,[{page:1,method:'text',text:'kept'}],Infinity,2,3,()=>true);assert.deepEqual([x.pages.length,x.more],[1,2]);x=await readPdf('f',dir,[],Infinity,2,3,()=>false);assert.equal(x.pages.length,3);
+    // A page on its side is read again with its direction found out; two columns are read in the file's own order when that shows the number.
+    tool('tesseract','[ "$6" = 1 ] && yes "words of the turned page" | head -20 || echo "sm ap"');x=await readPdf('f',dir,[],Infinity,1,2);assert.match(x.pages[1].text,/turned page/);tool('tesseract','echo "scanned page, cost Rs.2,00,000/- only"');
+    fs.renameSync(dir+'/bin/pdftotext',dir+'/bin/was');tool('pdftotext','if [ "$1" = -raw ];then echo "G.O.(Ms) No.7 Dated 01.12.2026";else echo "Finance Department    G.O.(Ms) No.7";fi;echo "sanction of the works named in the annexure to this order of the Government"');x=await readPdf('f',dir,[],Infinity,1,1);assert.match(x.pages[0].text,/^G\.O\.\(Ms\) No\.7 Dated/);fs.renameSync(dir+'/bin/was',dir+'/bin/pdftotext');
     process.chdir(dir);console.log=()=>{};const rec=(i,o={})=>({id:'go-'+i,ref:'G.O. '+i,title:'t'+i,date:'2026-12-01',source:'https://cms.tn.gov.in/'+i+'.pdf',...o}),got=[];let down=false;
     globalThis.fetch=async u=>{if(u.endsWith('/api/priority'))return Response.json({results:[rec(1),rec(2),rec(3)],sanctions:[rec(3),rec(4),rec(5),rec(6)]});const id=u.match(/go-\d/)[0];got.push(id);if(down)return new Response('',{status:502});return id==='go-3'?new Response('',{status:404}):new Response('%PDF-1.4 '+(id==='go-1'?'BROKEN':id))};
     const saved=()=>fs.readdirSync('data/documents').sort();
@@ -34,6 +39,15 @@ assert.equal(compareFile({size:5,modified:'a'},{size:5,modified:'a'}),'same');as
     got.length=0;await main(3,Date.now(),1);assert.deepEqual(got,['go-1','go-3','go-5','go-6'],'documents already read are not fetched again');
     fs.rmSync('data/documents',{recursive:true});got.length=0;await main(3,0,1);assert.deepEqual(got,[],'no document is started late');down=true;await main(15,Date.now(),1);assert.equal(got.length,9,'three documents without an answer end the run')
   }finally{process.chdir(home);process.env.PATH=PATH;console.log=log;globalThis.fetch=real;fs.rmSync(dir,{recursive:true,force:true})}
+}
+assert.equal(tidy('அரசாணை (நிலை) எண்\u200c.10  நாள்\u200c'),'அரசாணை (நிலை) எண்.10 நாள்');
+// Old Tamil fonts give letters without meaning; ordinary English, Tamil and tables of figures are left as they are.
+assert.ok(garbled('jäœehL muR ntshªik cHt® eyªJiw muR mu¢ò mbkhŸ gâòl« '.repeat(8)));assert.ok(garbled('\uFFFD\uFFFD\uFFFD நிலை'));
+for(const t of ['ABSTRACT The Government of Tamil Nadu in the Finance Department orders sanction to the works for the year '.repeat(4),'தமிழ்நாடு அரசு சுருக்கம் நகராட்சி நிர்வாகம் '.repeat(8),'1 Madurai 12.50\n2 Salem 13.00','G.O. 5'])assert.ok(!garbled(t),t);
+{ // A file too large for one answer comes in parts; without parts, or when it changes meanwhile, it stays refused.
+  const real=globalThis.fetch,big=Buffer.alloc(30e6,7);let asked=[],stamp=()=>'a',parts=true;
+  globalThis.fetch=async(u,o)=>{const m=/bytes=(\d+)-(\d+)/.exec(o.headers.range||'');asked.push(o.headers.range);if(!m||!parts)return new Response('{}',{status:413});return new Response(big.subarray(+m[1],+m[2]+1),{status:206,headers:{'x-source-size':String(big.length),'x-source-modified':stamp()}})};
+  try{let r=await fetchPdf('x');assert.equal(r.status,200);assert.ok(Buffer.from(await r.arrayBuffer()).equals(big));assert.equal(asked.length,4);let n=0;stamp=()=>String(n++);assert.equal((await fetchPdf('x')).status,413);parts=false;asked=[];assert.equal((await fetchPdf('x')).status,413);assert.equal(asked.length,2)}finally{globalThis.fetch=real}
 }
 { // Candidates are only what stands on the page, with its page, and never a conclusion.
   const {default:vm}=await import('node:vm'),{default:fs}=await import('node:fs'),ctx=vm.createContext({});vm.runInContext(fs.readFileSync('src/server/amounts.js','utf8')+';globalThis.s={MONEY,rupees}',ctx);const find=t=>findCandidates([{page:7,method:'ocr',text:t}],ctx.s);

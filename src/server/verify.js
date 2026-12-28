@@ -50,18 +50,29 @@ function checkedFinancial(r,x,rev){
 // Priority announcements first, then orders missing a single amount (newest first), then the existing
 // comparison queue. A legacy comparison without financial extraction is eligible for one new pass.
 const MISSING_FINANCIAL="r.kind='go' AND r.amount IS NULL";
-// A document that could not be read is tried again after 3, 6, 12 … days.
-const CHECKABLE="r.kind IN ('go','letter','extraordinary') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
-async function documentsToCheck(env,most=150){
+// Extraordinary Gazette entries are compared by scripts/check-gazette.mjs instead. A document that could not be read is tried again after 3, 6, 12 … days.
+const CHECKABLE="r.kind IN ('go','letter') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
+// The list is long enough for several runs between two rebuilds. Only as many rows are worked out as the list takes.
+const CHECK_LIST=600;
+async function documentsToCheck(env,most=CHECK_LIST){
   const first=((await readCache(env,'priority'))?.data?.results||[]).map(r=>r.id),today=todayIST();
-  const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=json_extract(r.extra,'$.check.on') OR ("+MISSING_FINANCIAL+" AND json_extract(r.extra,'$.check.s')<>'unread' AND json_extract(r.extra,'$.check.financial') IS NULL)) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,("+MISSING_FINANCIAL+") DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most*2).all();
-  return results.filter(r=>officialLink(r.source)).map(r=>({s:shape(r,false,false),x:r.extra?JSON.parse(r.extra).check:null})).filter(({s,x})=>!x||x.s==='unread'||x.rev!==s.rev||s.recordType==='go'&&s.amount==null&&!x.financial).slice(0,most)
-    .map(({s})=>Object.fromEntries(['id','ref','title','date','amount','amountAmbiguous','recordType','edition','issueNumber','source','rev'].filter(k=>s[k]!=null).map(k=>[k,k==='ref'?s.verification.listRef||s.ref:s[k]])));
+  const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=date(json_extract(r.extra,'$.check.on'),'-1 day') AND r.changed_at IS NOT json_extract(r.extra,'$.check.at') OR ("+MISSING_FINANCIAL+" AND json_extract(r.extra,'$.check.s')<>'unread' AND json_extract(r.extra,'$.check.financial') IS NULL)) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,("+MISSING_FINANCIAL+") DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most+100).all(),out=[];
+  for(const r of results){if(out.length>=most)break;if(!officialLink(r.source))continue;
+    const x=r.extra?JSON.parse(r.extra).check:null,s=shape(r,false,false);if(x&&x.s!=='unread'&&x.rev===s.rev&&!(s.recordType==='go'&&s.amount==null&&!x.financial))continue;
+    out.push(Object.fromEntries(['id','ref','title','date','amount','amountAmbiguous','recordType','edition','issueNumber','source','rev'].filter(k=>s[k]!=null).map(k=>[k,k==='ref'?s.verification.listRef||s.ref:s[k]])))}
+  return out;
 }
-// Stores new comparisons, one write for each record whose result changed.
+// Stores new comparisons, one write for each record whose result changed. A record that was added or changed around the day of its check (days here are Indian, the stored times are UTC) keeps
+// the time of that change ("at") when the comparison is of its present version, or it would stay in the list above for ever.
 async function storeChecks(env,rows){
-  if(!rows.length)return 0;const old=new Map((await env.DB.prepare("SELECT id,json_extract(extra,'$.check.tries') t,json_extract(extra,'$.check.on') d FROM records WHERE id IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(rows.map(r=>r.id))).all()).results.map(r=>[r.id,r]));
-  const list=rows.filter(r=>old.has(r.id)&&!(r.s==='unread'&&old.get(r.id).d===r.on)).map(({id,...c})=>{if(c.s==='unread'){c.tries=(old.get(id).t||0)+1;c.next=nextDay(c.on,Math.min(60,3*2**(c.tries-1)))}return {id,c}});
+  if(!rows.length)return 0;const old=new Map((await env.DB.prepare("SELECT r.* FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value").bind(JSON.stringify([...new Set(rows.map(r=>r.id))])).all()).results.map(r=>[r.id,r])),list=[];
+  for(const {id,...c} of rows){
+    const r=old.get(id);if(!r)continue;const k=(r.extra?JSON.parse(r.extra).check:null)||{},{at,...same}=k;
+    if(c.s==='unread'?k.on===c.on:JSON.stringify(same)===JSON.stringify(c))continue;
+    if(c.s==='unread'){c.tries=(k.tries||0)+1;c.next=nextDay(c.on,Math.min(60,3*2**(c.tries-1)))}
+    else if((r.changed_at||'').slice(0,10)>=nextDay(c.on,-1)&&shape(r,false,false).rev===c.rev)c.at=r.changed_at;
+    list.push({id,c})}
+  if(!list.length)return 0;
   return written(await env.DB.prepare("UPDATE records SET extra=j.x FROM (SELECT r.n,json_set(coalesce(r.extra,'{}'),'$.check',json(v.value->'c')) x FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id') j WHERE records.n=j.n AND records.extra IS NOT j.x").bind(JSON.stringify(list)).run())}
 // The same with the date of the last check and the differing facts, for a record's own page.
 async function verificationOf(env,r){let q=null;try{q=await env.DB.prepare('SELECT checked_at,result FROM verify_queue WHERE record_id=?').bind(r.id).first()}catch(e){if(!noSchema(e))throw e}return verification(r,q)}
