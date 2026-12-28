@@ -1,6 +1,6 @@
 let recentWait=null;
 function row(r){
-  const isAward=awarded(r),live=isTender(r)&&(r.status==='live'||r.deadline_changed_at),meta=[esc(dept(r)),esc(r.ref||r.tender_id),esc(recordDate(r))];const day=isTender(r)&&dateConflict(r)?null:dateOf(r);if(inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(!isAward&&dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
+  const isAward=awarded(r),live=isTender(r)&&(r.status==='live'||r.deadline_changed_at),meta=[esc(isTender(r)?orgName(r.organisation)||missing():dept(r)),esc(r.ref||r.tender_id),esc(recordDate(r))];const day=isTender(r)&&dateConflict(r)?null:dateOf(r);if(inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(!isAward&&dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
   let extra='';
   if(isAward)extra='<p class="meta"><strong>'+tr('Winning bidder: ','வெற்றி பெற்ற ஏலதாரர்: ')+'</strong>'+esc(awardWinner(r))+'</p>';
   else if(live&&r.closing_at)extra='<p class="meta due"><strong>'+esc(closesIn(r.closing_at))+'</strong> · '+esc(dateTime(r.closing_at))+(r.deadline_changed_at?'<br><s>'+esc(dateTime(r.first_closing_at))+'</s> → <strong>'+esc(dateTime(r.closing_at))+'</strong>':'')+(r.notices?' · <span class="tag amber">'+tr('Amendment notice','திருத்த அறிவிப்பு')+'</span>':'')+'</p>';
@@ -8,7 +8,15 @@ function row(r){
   const amount=isAward?esc(awardAmount(r))+'<small>'+tr('Awarded value','ஒப்பந்தத் தொகை')+'</small><small>'+tr('Estimate: ','மதிப்பீடு: ')+esc(displayValue(r))+'</small>':value(r)!=null||r.amountAmbiguous||isTender(r)?esc(displayValue(r))+'<small>'+esc(amountLabel(r))+'</small>':'';
   return '<article class="recordrow"><div class="topic" aria-hidden="true">'+themeIcon(r)+'</div><div><span class="tag '+badgeClass(r)+'">'+esc(statusText(r))+'</span><h3'+langOf(title(r))+'>'+linkTo(r,'plain clamp',esc(title(r)))+'</h3><div class="meta">'+meta.join(' · ')+'</div>'+extra+'</div><div class="amount">'+amount+'</div>'+linkTo(r,'outline view',tr('View record','காண்க'))+'</article>'}
 const loading=slow=>'<div class="skeleton">'+(slow?tr('Loading records… The tender archive can take up to 30 seconds.','பதிவுகள் ஏற்றப்படுகின்றன… ஒப்பந்தக் காப்பகம் 30 விநாடிகள் வரை எடுக்கலாம்.'):tr('Loading records…','பதிவுகள் ஏற்றப்படுகின்றன…'))+'</div>';
-const nothing=()=>'<div class="empty"><img src="/no-results.webp" alt="" width="150" height="110">'+tr('No records found in the available source. This does not prove no such record exists.','கிடைக்கும் ஆதாரத்தில் பதிவுகள் இல்லை. அதனால் அத்தகைய பதிவு இல்லை என்று பொருளல்ல.')+'</div>';
+// Next steps for an empty result, from what is already on the page: no further search is made to suggest them.
+function nextSteps(view){
+  const q=$('#query').value.trim(),w=q.split(/\s+/),steps=activeFilters().map(f=>['data-drop="'+f.id+'"',tr('Without ','நீக்கு: ')+f.label+': '+f.text]);
+  if(view==='deadlines'&&showMode)steps.push(['data-drop="show"',tr('All open tenders','திறந்துள்ள அனைத்தும்')]);
+  const shorter=w.length>1?w.slice(0,-1).join(' '):!tenderView(view)&&/^[a-z]{6,}$/i.test(q)?q.slice(0,Math.ceil(q.length*.7)):'';
+  if(shorter)steps.push(['data-words="'+esc(shorter)+'"',tr('Shorter search: ','சுருக்கமான தேடல்: ')+'“'+shorter+'”']);
+  if(q&&view!=='all')steps.push(['data-more="all"',tr('Search all record types','அனைத்து வகைப் பதிவுகளிலும் தேடு')]);
+  return steps.length?'<div class="steps"><p><strong>'+tr('You can try','இவற்றை முயலலாம்')+'</strong></p>'+steps.map(([a,n])=>'<button type="button" class="outline" '+a+'>'+esc(n)+'</button>').join('')+'</div>':''}
+const nothing=(steps='')=>'<div class="empty"><img src="/no-results.webp" alt="" width="150" height="110">'+tr('No records found in the available source. This does not prove no such record exists.','கிடைக்கும் ஆதாரத்தில் பதிவுகள் இல்லை. அதனால் அத்தகைய பதிவு இல்லை என்று பொருளல்ல.')+steps+'</div>';
 const savedAt=d=>d?new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST':'';
 // Request for one list; the same one serves pages and downloads.
 // One party can have several terms. The tender archive accepts one period at a time, so tender lists offer single terms.
@@ -16,7 +24,8 @@ function fillGovernments(view){const ta=lang==='ta',chosen=$('#gov').value,terms
   $('#gov').innerHTML=opt('',tr('All governments','அனைத்து ஆட்சிகள்'))+terms.map(t=>opt(t.id,termName(t,ta))).join('')+(tenderView(view)?'':'<optgroup label="'+tr('All terms of','அனைத்துக் காலங்களும்')+'">'+[...new Set(terms.map(t=>t.party))].filter(p=>terms.filter(t=>t.party===p).length>1).map(p=>opt(p,PARTIES[p][ta?1:0])).join('')+'</optgroup>');$('#gov').value=chosen;if($('#gov').selectedIndex<0)$('#gov').value=''}
 function request(view,limit,offset){
   const [from,to]=dateRange(),p=new URLSearchParams({limit,offset}),set=(k,v)=>{if(v)p.set(k,v)};set('q',$('#query').value.trim());if(view!=='deadlines')set('gov',$('#gov').value);
-  if(GROUP[view]){p.set('group',GROUP[view]);set('dept',$('#department').value);set('from',from);set('to',to);return '/api/records?'+p}
+  set('district',inUse('district'));
+  if(GROUP[view]){p.set('group',GROUP[view]);set('kind',inUse('kind'));set('sector',inUse('sector'));set('dept',$('#department').value);set('from',from);set('to',to);return '/api/records?'+p}
   set('org',$('#org').value);
   if(view==='deadlines'&&showMode!=='cancelled'){if(showMode==='changed')p.set('mode','changed');else if(showMode==='notices')p.set('notices','1');else set('days',showMode);return '/api/deadlines?'+p}
   set('bidder',view==='deadlines'?'':$('#bidder').value.trim());set('status',view==='awards'?'awarded':view==='deadlines'?'cancelled':$('#status').value);if(view==='tenders'){set('published_from',from);set('published_to',to)}return '/api/tenders?'+p}
@@ -28,13 +37,13 @@ function sourceNote(view,d){
   if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தங்கள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தங்கள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
 let cursors={},cursorFor='';
 async function browse(){
-  const seq=++sequence,view=currentPage;if(view==='all')return browseAll(seq);
+  const seq=++sequence,view=currentPage;syncMore(false);filterNote(view);if(view==='all')return browseAll(seq);
   $('#records').innerHTML=loading(tenderView(view));$('#resultCount').textContent='';$('#resultState').textContent='';$('#pagination').innerHTML='';let d;
   const base=request(view,pageSize,0);if(base!==cursorFor){cursorFor=base;cursors={}}
   try{d=await api(request(view,pageSize,page*pageSize)+(cursors[page]?'&cursor='+cursors[page]:''));if(d.cursor)cursors[page+1]=d.cursor}catch(e){if(seq===sequence&&currentPage===view)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
   if(seq!==sequence||currentPage!==view)return;shown=d.results||[];resultTotal=d.count??shown.length;
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
-  $('#records').innerHTML=shown.map(row).join('')||(view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night from '+niceDate(d.watchingSince)+'.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. '+niceDate(d.watchingSince)+' முதல் ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing());
+  $('#records').innerHTML=shown.map(row).join('')||(view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night from '+niceDate(d.watchingSince)+'.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. '+niceDate(d.watchingSince)+' முதல் ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
   const last=Math.max(1,Math.ceil(resultTotal/pageSize));
   $('#pagination').innerHTML='<button class="outline" data-page="-1" '+(page===0?'disabled':'')+'>'+tr('Previous','முந்தையது')+'</button><span class="pageno">'+(page+1).toLocaleString('en-IN')+' / '+last.toLocaleString('en-IN')+'</span><button class="outline" data-page="1" '+(page+1>=last||(tenderView(view)&&page>=499)?'disabled':'')+'>'+tr('Next','அடுத்தது')+'</button>'}
 // One search over all four collections. Stored records appear at once; the shared tender archive fills in when it answers.
@@ -42,5 +51,6 @@ async function browseAll(seq){
   const parts=['gos','gazette','documents','tenders','awards'];shown=[];$('#pagination').innerHTML='';$('#resultCount').textContent=$('#query').value.trim()?'“'+$('#query').value.trim()+'”':t('all');$('#resultState').textContent='';
   $('#records').innerHTML='<div class="jump" role="group" aria-label="'+tr('Record type','பதிவு வகை')+'">'+parts.map(v=>'<button class="chip c-'+v+'" data-more="'+v+'">'+esc(t(v))+' <b id="n-'+v+'">…</b></button>').join('')+'</div>'+parts.map(v=>'<section class="group" aria-labelledby="h-'+v+'"><div class="sectionheading"><h2 id="h-'+v+'">'+esc(t(v))+'</h2><button class="outline" data-more="'+v+'">'+t('viewall')+'</button></div><div class="recordlist" id="g-'+v+'">'+loading(tenderView(v))+'</div></section>').join('');
   $('#org').value='';$('#bidder').value='';$('#status').value='';$('#department').value='';
-  await Promise.all(parts.map(async v=>{let html,count='—';try{const d=await api(request(v,5,0));count=(d.count??0).toLocaleString('en-IN');html=(d.results||[]).map(row).join('')||'<p class="muted">'+tr('No matching records in this source.','இந்த ஆதாரத்தில் பொருந்தும் பதிவு இல்லை.')+'</p>';if(d.warning)html='<p class="note">'+esc(warningText(d.warning))+'</p>'+html;if(d.scope==='recent')count+=' '+tr('recent','சமீபத்தியவை')}catch(e){html='<p class="muted">'+esc(e.message)+'</p>'}
-    if(seq!==sequence||currentPage!=='all')return;$('#n-'+v).textContent=count;$('#g-'+v).innerHTML=html}))}
+  const filled=await Promise.all(parts.map(async v=>{let html,count='—',empty=false;try{const d=await api(request(v,5,0));empty=!d.count&&!d.warning;count=(d.count??0).toLocaleString('en-IN');html=(d.results||[]).map(row).join('')||'<p class="muted">'+tr('No matching records in this source.','இந்த ஆதாரத்தில் பொருந்தும் பதிவு இல்லை.')+'</p>';if(d.warning)html='<p class="note">'+esc(warningText(d.warning))+'</p>'+html;if(d.scope==='recent')count+=' '+tr('recent','சமீபத்தியவை')}catch(e){html='<p class="muted">'+esc(e.message)+'</p>'}
+    if(seq!==sequence||currentPage!=='all')return;$('#n-'+v).textContent=count;$('#g-'+v).innerHTML=html;return empty}));
+  if(seq===sequence&&currentPage==='all'&&filled.every(Boolean))$('#records').innerHTML=nothing(nextSteps('all'))}
