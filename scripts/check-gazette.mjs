@@ -47,8 +47,10 @@ export async function main(argv,began=Date.now()){
         }catch(e){why=String(e.cause?.code||e.message).slice(0,60);if(!/^HTTP|PDF|large|pages/.test(why))bad++;if(bad>=5)stop='five failures in a row'}finally{fs.rmSync(work,{recursive:true,force:true})}}
       if(pages?.some(p=>p.method==='ocr'))n.ocr++;
       for(const r of bySource.get(source)){const c=pages?checkDocument(r,pages,t):{s:'unread',why};n[c.s]++;rows.push({id:r.id,rev:r.rev,on:today,...c});
-        if(opt.why)whys.push({id:r.id,ref:r.ref,title:r.title,go:r.goReference,date:r.date,issue:r.issueNumber,source,...c,notice:notice(r,pages),pages:pages?.length,...(c.s==='official'?{}:{top:pages?.[0]?.text.slice(0,1300)})})}}
+        if(opt.why&&c.s!=='official')whys.push({id:r.id,ref:r.ref,title:r.title,go:r.goReference,date:r.date,issue:r.issueNumber,source,...c,notice:notice(r,pages),pages:pages?.length,top:pages?.[0]?.text.slice(0,c.s==='conflict'?1300:700)})}}
     if(opt.out){fs.mkdirSync(opt.out,{recursive:true});fs.writeFileSync(path.join(opt.out,year+'-'+part+'.json'),'[\n'+rows.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n')}
     console.log(year,JSON.stringify(n),stop)}
-  if(opt.why)fs.writeFileSync(opt.why,JSON.stringify({stop,seconds:Math.round((Date.now()-began)/1000),stats,rows:whys},null,1));return stats}
+  if(opt.why)fs.writeFileSync(opt.why,JSON.stringify({stop,seconds:Math.round((Date.now()-began)/1000),stats,rows:whys},null,1));
+  // A refusal or a site that is down: the workflow asks it nothing more today.
+  if(stop)process.exitCode=3;return stats}
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await main(process.argv.slice(2));
