@@ -7,7 +7,24 @@
    "height": 675,
    "alt_en": "A village road, school building, water tank and hills",
    "alt_ta": "கிராமச் சாலை, பள்ளிக் கட்டடம், குடிநீர்த் தொட்டி மற்றும் மலைகள்"
+  },
+  "agriculture": {
+   "path": "/images/topics/agriculture.webp",
+   "width": 725,
+   "height": 318,
+   "mood": "bright",
+   "alt_en": "A farmer holding a sheaf of paddy in a green field at sunrise",
+   "alt_ta": "பசுமையான வயலில் நெற்கதிர்களை ஏந்திய விவசாயி"
   }
  },
- "records": {}
+ "records": {
+  "go-cfcp-e-113-2026-ms": {
+   "path": "/images/records/go-cfcp-e-113-2026-ms.webp",
+   "rev": "09f09853c97a",
+   "width": 1165,
+   "height": 318,
+   "alt_en": "A farmer holding a sheaf of paddy in front of a co-operative bank",
+   "alt_ta": "கூட்டுறவு வங்கியின் முன் நெற்கதிர்களை ஏந்திய விவசாயி"
+  }
+ }
 }

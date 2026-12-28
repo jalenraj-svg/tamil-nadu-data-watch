@@ -18,6 +18,7 @@ async function seedJobs(env){
   for(const o of Object.keys(OUTCOMES))rows.push(['outcome:'+o,'outcome',o,null,null,2,now]);
   if(CIRCULARS)for(const d of Object.keys(DEPTS))rows.push(['circular:'+d,'circular',d,DEPTS[d],null,4,now]);
   const month=todayIST().slice(0,7);for(const m of [month,nextDay(month+'-01',-1).slice(0,7)])rows.push(['notes:'+m,'notes',m,null,null,0,now],['checks:'+m,'checks',m,null,null,0,now]);
+  rows.push(['read:orders','read','orders',null,null,0,now]);
   // Jobs opened before keep their place in the queue, except these pages, which used to wait for everything else.
   await env.DB.prepare("UPDATE jobs SET prio=1 WHERE kind='watch' AND prio>1").run();
   // Jobs for the parts of older years rest: those years are complete. Nothing is written once they do.

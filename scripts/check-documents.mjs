@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import {pathToFileURL} from 'node:url';
 import {server,shared} from './assemble.mjs';
 import {readPdf,fileFor,fetchPdf} from './read-documents.mjs';
+import {publishText} from './read-texts.mjs';
 import {datesIn,datedLine,headings,MONTHS,isoOf} from './headings.mjs';
 export {datesIn};
 const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',DIR='public/checks',PAGES=3,DOC_TIME=2*60000,DAY_MOST=600;
@@ -171,14 +172,15 @@ export function checkDocument(r,pages,t,total){
 export const madeOn=(rows,day)=>rows.filter(x=>x.on===day&&x.s!=='unread').length;
 const indianDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10),fileOf=(day,dir=DIR)=>path.join(dir,day.slice(0,7)+'.json'),stored=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch{return []}};
 // One document. The pages are read one after another until all facts are found: most orders state them on the first page.
-async function compare(r,t,ask,work){
+async function compare(r,t,ask,work,texts){
   try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.rev===r.rev&&s.source===r.source)return checkDocument(r,s.text,t,s.pages)}catch{}
   const pdf=await ask(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf');if(!pdf.ok)throw Object.assign(Error('HTTP '+pdf.status),{again:pdf.status>=500&&pdf.status!==503});
   if(pdf.body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
   const local=path.join(work,'d.pdf');fs.writeFileSync(local,pdf.body);
   // An order without a listed amount is read up to its eighth page: a second grant further on changes what the first one means.
   const open=r.recordType==='go'&&r.amount==null,{pages,total}=await readPdf(local,work,[],Date.now()+DOC_TIME,1,open?8:PAGES,open?()=>false:pages=>checkDocument(r,pages,t).s==='official');
-  return checkDocument(r,pages,t,total)}
+  // The same text goes to the website's reader, so that no document is fetched twice.
+  publishText(r,pages,{dir:texts});return checkDocument(r,pages,t,total)}
 // What is still to do on the site's list. The same version of a record is not compared twice, in whichever month's file it stands, unless it could
 // not be read before today or its amount was never looked for.
 export function waiting(list,rows,today){const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[x.id+x.rev,x]));return list.filter(r=>{const d=done.get(r.id+r.rev);return !d||r.recordType==='go'&&r.amount==null&&!d.financial&&d.s!=='unread'})}
@@ -199,7 +201,7 @@ export async function main(limit,minutes=40,{pause=PAUSE,readers=os.availablePar
   await Promise.all(Array.from({length:readers},async()=>{for(let r;r=list.shift();){
     if(stop||Date.now()-began>minutes*60000){left++;continue}
     const work=fs.mkdtempSync(path.join(os.tmpdir(),'chk-'));let result;
-    try{result=await compare(r,t,ask,work)}catch(e){
+    try{result=await compare(r,t,ask,work,dir===DIR?'public/read':path.join(dir,'read'))}catch(e){
       if(e.stopped){left++;continue}
       // A source that did not answer is asked once more, after all the others.
       if(e.again&&!retried.has(r.id)){retried.add(r.id);list.push(r);continue}

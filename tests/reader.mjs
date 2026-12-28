@@ -1,0 +1,43 @@
+// The model proposes, the document decides: nothing reaches an infographic that the PDF's own text does not prove.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import os from 'node:os';
+import vm from 'node:vm';
+import {server,shared} from '../scripts/assemble.mjs';
+import {publishText,clearOld} from '../scripts/read-texts.mjs';
+const c=vm.createContext({URL,URLSearchParams,TextEncoder,btoa,atob,console,Response,Request,crypto});vm.runInContext('const PAGE="";'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={checkStory,orderText,readOrder,infographic,JOBS,READ_UNITS}',c);const t=c.t,plain=x=>JSON.parse(JSON.stringify(x));
+const pages=[{page:1,method:'ocr',text:'ABSTRACT\nMission works - Approval to take up 20 projects at a total cost of Rs.10.50 crore for the year 2026-27 - Administrative Sanction - Orders - Issued.\nThe work order to be issued only after the clearance from the NABARD and the Government in this Department.\nOther words about the scheme and its guidelines follow in this paragraph of the order.'},
+ {page:2,method:'ocr',text:'Rs.in crore\nNo Type of Work Works Appraised share share\n1. | Parks 15 2.500 2,250 0.250\n2. | Water Supply 5 8.000 7.200 0.800\nTotal 20 10.500 9.450 1.050\nwith a State share of Rs.9.45 crore and a local share of Rs.1.05 crore for these works\n\nTo\nThe Accountant General, Chennai.'}];
+const ta=x=>[x,'தமிழ் விவரம்'],plan=(x={})=>({title:ta('Approval for 20 projects'),subtitle:ta('Works for the year 2026-27'),status:ta('Administrative sanction issued'),numbers:[{v:'₹10.50 crore',l:ta('Total cost'),p:1,q:'total cost of Rs.10.50 crore'},{v:'20',l:ta('Projects'),p:'1',q:'20 projects'}],
+ tables:[{t:ta('Works'),kind:'projects',rows:[{n:ta('Parks'),count:15,crore:2.25,p:2,q:'Parks 15 2.500 2,250'},{n:ta('Water Supply'),count:5,crore:7.2,p:2,q:'Water Supply 5 8.000 7.200'}]},{t:ta('Who pays'),kind:'funding',rows:[{n:ta('State'),crore:9.45,p:2,q:'State share of Rs.9.45 crore'},{n:ta('Local bodies'),crore:1.05,p:2,q:'local share of Rs.1.05 crore'}]}],
+ points:[{k:'condition',x:ta('Work order only after NABARD clearance'),p:2,q:'only after the clearance from the NABARD'},{k:'period',x:ta('Year 2026-27'),p:1,q:'for the year 2026-27'}],...x});
+let r=plain(t.checkStory(plan(),pages,{amount:105000000}));assert.deepEqual(r.wrong,[]);
+// Shares given for full costs are put right from the printed row, because the full costs make the stated total.
+assert.deepEqual(r.story.tables[0].rows.map(x=>x.rs),[25000000,80000000]);assert.equal(r.story.tables[0].total,105000000);assert.equal(r.story.tables[1].rows.length,2);
+// The page comes from the text, whatever the model said.
+assert.equal(r.story.points[0].p,1);assert.equal(r.story.numbers[0].rs,105000000);assert.equal(r.story.numbers[1].v,'20');
+const only=(x,k)=>plain(t.checkStory(plan(x),pages,{amount:105000000})).story?.[k];
+// Invented or altered figures, quotes that are not in the document, praise, a missing Tamil text and marks of code are dropped.
+for(const n of [{v:'₹12 crore',l:ta('Cost'),p:1,q:'total cost of Rs.10.50 crore'},{v:'₹10.50 lakh',l:ta('Cost'),p:1,q:'total cost of Rs.10.50 crore'},{v:'21',l:ta('Projects'),p:1,q:'20 projects'},{v:'₹10.50 crore',l:ta('Cost'),p:1,q:'at a cost of Rs.10.50 crore only'},{v:'20',l:['Projects',''],p:1,q:'20 projects'},{v:'20',l:ta('<b>Projects'),p:1,q:'20 projects'}])assert.equal(only({numbers:[n]},'numbers')?.length||0,0,JSON.stringify(n));
+assert.ok(!only({points:[...plan().points,{k:'what',x:ta('A historic boost for towns'),p:1,q:'Mission works'}]},'points').some(p=>/historic/.test(p.x[0])));
+assert.ok(!only({points:[...plan().points,{k:'what',x:ta('Benefits 500 villages'),p:1,q:'Mission works'}]},'points').some(p=>/500/.test(p.x[0])));
+assert.equal(t.checkStory(plan({title:ta('Approval for 99 projects')}),pages,{}).story,null);
+// Parts that make no stated total are not shown, and the model is told why.
+{const x=plain(t.checkStory(plan({tables:[{t:ta('Who pays'),kind:'funding',rows:[{n:ta('State'),crore:9.45,p:2,q:'State share of Rs.9.45 crore'},{n:ta('State again'),crore:9.45,p:2,q:'State share of Rs.9.45 crore'}]}]}),pages,{amount:105000000}));assert.equal(x.story.tables.length,0);assert.match(x.wrong[0],/18\.900 crore/)}
+assert.ok(!t.orderText(pages).includes('Accountant General'));
+// One reading when all holds, a second one when not; a reply that is no JSON gives nothing.
+const env=(...replies)=>{const asked=[];return {asked,AI:{run:async(m,x)=>{asked.push(x);return {choices:[{message:{content:replies.shift()}}],usage:{neurons:40}}}}}};
+{const e=env(JSON.stringify(plan())),x=await t.readOrder(e,pages,{amount:105000000});assert.equal(e.asked.length,1);assert.equal(x.units,40);assert.ok(x.story)}
+{const e=env('sorry',JSON.stringify(plan())),x=await t.readOrder(e,pages,{});assert.equal(e.asked.length,2);assert.ok(x.story);assert.equal(x.units,80)}
+{const x=await t.readOrder(env('no','no'),pages,{});assert.equal(x.story,null);assert.ok(x.why)}
+// The day's free allowance is respected, and without the model the job rests.
+{const day=new Date().toISOString().slice(0,10),full=await t.JOBS.read({AI:{}},{note:JSON.stringify({day,units:t.READ_UNITS})});assert.equal(full.same,true);assert.equal((await t.JOBS.read({},{})).same,true)}
+// The card: figures, both tables, the condition, the source of the facts, and no line outside it.
+for(const lang of [false,true]){const v=t.infographic({ref:'G.O.(D) No.1',title:'x',date:'2026-12-01',department:'Water',amount:105000000,amountKind:'administrative-sanction',source:'https://x/a.pdf',story:r.story},lang);
+ assert.ok(v.includes('10.5'));assert.ok(v.includes('stroke-dasharray'));assert.ok(v.includes(lang?'AI மூலம்':'read from the PDF by AI'));assert.ok(v.includes(lang?'பணி நிறைவு உறுதிப்படுத்தப்படவில்லை':'Completion not confirmed'));
+ const bottom=+v.match(/viewBox="0 0 1080 (\d+)"/)[1];for(const m of v.matchAll(/<text x="([\d.]+)" y="(\d+)"/g))assert.ok(+m[1]>=0&&+m[1]<=1080&&+m[2]<bottom,m[0])}
+// Texts for the reader: unchanged ones are not written again, the day has a limit, old files go.
+{const dir=fs.mkdtempSync(os.tmpdir()+'/read-'),long='Government order text. '.repeat(30),one=(id,text=long,today='2026-12-29',most=2)=>publishText({id,source:'https://x/'+id+'.pdf'},[{page:1,method:'text',text}],{dir,today,most});
+ assert.equal(one('A 1'),true);assert.equal(one('A 1'),false);assert.equal(one('B'),true);assert.equal(one('C'),false,'the day is full');assert.equal(one('D','short','2026-12-30'),false);assert.equal(one('C',long,'2026-12-30'),true);
+ assert.equal(clearOld({dir,today:'2027-01-09'}),2);assert.deepEqual(JSON.parse(fs.readFileSync(dir+'/index.json','utf8')).map(x=>x.id),['C']);assert.deepEqual(fs.readdirSync(dir).sort(),['c.json','index.json']);fs.rmSync(dir,{recursive:true})}
+console.log('Reader checks passed');
