@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_ist": "2026-12-28T19:08:13+05:30",
+ "generated_ist": "2026-12-28T21:08:05+05:30",
  "report_status": "complete",
  "daily_limit": 5,
  "instructions": "See automation/README.md. Topic illustrations first: each one serves thousands of records.",
@@ -234,7 +234,7 @@
     }
    ],
    "purpose_and_benefits": "24 districts (first phase)",
-   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
    "status": "Published by the government; completion not verified",
    "content_hash": "9f31b25c4c91",
    "existing_image": null,
@@ -253,7 +253,45 @@
     "urgency": 2
    },
    "priority": 1,
-   "readiness": "ready"
+   "readiness": "ready",
+   "facts_from_document": [
+    {
+     "kind": "objective",
+     "en": "Declares 24 districts affected by drought in a first phase. The remaining districts will still be assessed.",
+     "ta": "முதற்கட்டமாக 24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிக்கப்படுகின்றன. மீதமுள்ள மாவட்டங்களின் மதிப்பீடு தொடரும்.",
+     "page": 2
+    },
+    {
+     "kind": "location",
+     "en": "Chengalpattu, Thanjavur, Ariyalur, Cuddalore, Dharmapuri, Kancheepuram, Karur, Madurai, Mayiladuthurai, Nagapattinam, Perambalur, Pudukkottai, Ranipet, Salem, Tiruvallur, Tiruvarur, Villupuram, Tiruvannamalai, Kanniyakumari, Namakkal, Tiruppur, Erode, Krishnagiri, Kallakurichi",
+     "ta": "செங்கல்பட்டு, தஞ்சாவூர், அரியலூர், கடலூர், தருமபுரி, காஞ்சிபுரம், கரூர், மதுரை, மயிலாடுதுறை, நாகப்பட்டினம், பெரம்பலூர், புதுக்கோட்டை, இராணிப்பேட்டை, சேலம், திருவள்ளூர், திருவாரூர், விழுப்புரம், திருவண்ணாமலை, கன்னியாகுமரி, நாமக்கல், திருப்பூர், ஈரோடு, கிருஷ்ணகிரி, கள்ளக்குறிச்சி",
+     "page": 3
+    },
+    {
+     "kind": "amount",
+     "en": "₹1,000 crore initial allocation sanctioned",
+     "ta": "தொடக்க ஒதுக்கீடாக ₹1,000 கோடிக்கு அனுமதி",
+     "page": 4
+    },
+    {
+     "kind": "eligibility",
+     "en": "Based on rainfall, dry spells, vegetation, soil moisture and groundwater measures in the Drought Manual, 2020. Rainfall up to 21 December 2026 was 310.2 mm against a normal 425.0 mm, 27% below.",
+     "ta": "2020 வறட்சிக் கையேட்டின்படி மழையளவு, மழையில்லாத நாட்கள், தாவர நிலை, ஈரப்பதம், நிலத்தடி நீர் ஆகியவை மதிப்பிடப்பட்டன. 21 டிசம்பர் 2026 வரை இயல்பான 425.0 மி.மீ.க்குப் பதிலாக 310.2 மி.மீ. மழை பெய்தது; இது 27% குறைவு.",
+     "page": 1
+    },
+    {
+     "kind": "beneficiaries",
+     "en": "Measures listed include relief for farmers, fodder and drinking water for livestock, and work for agricultural labourers. Separate orders will follow for each.",
+     "ta": "விவசாயிகளுக்கு நிவாரணம், கால்நடைகளுக்குத் தீவனம் மற்றும் குடிநீர், வேளாண் தொழிலாளர்களுக்கு வேலை ஆகியவை பட்டியலிடப்பட்டுள்ளன. ஒவ்வொன்றுக்கும் தனி ஆணைகள் வெளியிடப்படும்.",
+     "page": 3
+    },
+    {
+     "kind": "timeline",
+     "en": "Departments must send their fund requirements within 15 days.",
+     "ta": "துறைகள் தங்கள் நிதித் தேவையை 15 நாட்களுக்குள் அனுப்ப வேண்டும்.",
+     "page": 4
+    }
+   ]
   },
   {
    "id": "go-maws-e-696-2026",
@@ -278,7 +316,7 @@
     }
    ],
    "purpose_and_benefits": "125 works, 28 districts",
-   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
    "status": "Published by the government; completion not verified",
    "content_hash": "e1f18c676577",
    "existing_image": null,
@@ -296,7 +334,45 @@
     "reach": 1
    },
    "priority": 2,
-   "readiness": "ready"
+   "readiness": "ready",
+   "facts_from_document": [
+    {
+     "kind": "objective",
+     "en": "Improve and strengthen 125 roads, 212.843 km in total, in 125 town panchayats across 28 districts",
+     "ta": "28 மாவட்டங்களில் உள்ள 125 பேரூராட்சிகளில், மொத்தம் 212.843 கி.மீ. நீளமுள்ள 125 சாலைகளை மேம்படுத்தி வலுப்படுத்துதல்",
+     "page": 1
+    },
+    {
+     "kind": "amount",
+     "en": "₹200 crore administrative sanction for 2026–27",
+     "ta": "2026–27 ஆம் ஆண்டுக்கு ₹200 கோடி நிர்வாக அனுமதி",
+     "page": 1
+    },
+    {
+     "kind": "funding",
+     "en": "Loan assistance is sought from NABARD under RIDF-XXXII. The proposal was awaiting approval.",
+     "ta": "நபார்டு RIDF-XXXII திட்டத்தின் கீழ் கடனுதவி கோரப்பட்டுள்ளது. முன்மொழிவு ஒப்புதலுக்காகக் காத்திருந்தது.",
+     "page": 1
+    },
+    {
+     "kind": "condition",
+     "en": "Work orders may be issued only after NABARD clears the proposal and the Government confirms.",
+     "ta": "நபார்டு ஒப்புதலும் அரசின் உறுதிப்படுத்தலும் கிடைத்த பிறகே பணி ஆணைகள் வழங்கப்பட வேண்டும்.",
+     "page": 2
+    },
+    {
+     "kind": "implementation",
+     "en": "The Director of Town Panchayats is to follow the tender procedure.",
+     "ta": "பேரூராட்சிகள் இயக்குநர் ஒப்பந்தப்புள்ளி நடைமுறையைப் பின்பற்ற வேண்டும்.",
+     "page": 2
+    },
+    {
+     "kind": "status",
+     "en": "The document prints its number as G.O.(D) No.656. The portal lists it as G.O.(Ms).No.656.",
+     "ta": "ஆவணத்தில் அரசாணை எண் G.O.(D) No.656 என அச்சிடப்பட்டுள்ளது. அரசுத் தளத்தின் பட்டியலில் G.O.(Ms).No.656 என உள்ளது.",
+     "page": 1
+    }
+   ]
   },
   {
    "id": "go-g-o-4d-n0-46-dated-23-12-2026",
@@ -321,7 +397,7 @@
     }
    ],
    "purpose_and_benefits": "23 projects",
-   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
    "status": "Published by the government; completion not verified",
    "content_hash": "7f3d44bfac92",
    "existing_image": null,
@@ -338,7 +414,45 @@
     "money": 2
    },
    "priority": 3,
-   "readiness": "ready"
+   "readiness": "ready",
+   "facts_from_document": [
+    {
+     "kind": "objective",
+     "en": "23 projects for 2026–27: 15 parks, 1 mega park, 1 water supply, 1 sewerage vehicles, 4 safe school street and junction works, 1 beach front",
+     "ta": "2026–27 ஆம் ஆண்டுக்கு 23 திட்டங்கள்: 15 பூங்காக்கள், 1 பெரும் பூங்கா, 1 குடிநீர், 1 கழிவுநீர் வாகனங்கள், 4 பாதுகாப்பான பள்ளித் தெரு மற்றும் சந்திப்புப் பணிகள், 1 கடற்கரை மேம்பாடு",
+     "page": 2
+    },
+    {
+     "kind": "amount",
+     "en": "₹148.102 crore administrative sanction",
+     "ta": "₹148.102 கோடி நிர்வாக அனுமதி",
+     "page": 3
+    },
+    {
+     "kind": "funding",
+     "en": "Mission share ₹92.619 crore, KfW ₹26.96 crore (half loan, half grant), 16th Finance Commission ₹24.96 crore, local bodies ₹3.563 crore",
+     "ta": "இயக்கத்தின் பங்கு ₹92.619 கோடி, KfW ₹26.96 கோடி (பாதி கடன், பாதி மானியம்), 16வது நிதி ஆணையம் ₹24.96 கோடி, உள்ளாட்சி அமைப்புகள் ₹3.563 கோடி",
+     "page": 2
+    },
+    {
+     "kind": "location",
+     "en": "Largest located works: Mamallapuram water supply (₹48.05 crore)",
+     "ta": "இடம் குறிப்பிடப்பட்டவற்றில் பெரியது: மாமல்லபுரம் குடிநீர்த் திட்டம் (₹48.05 கோடி)",
+     "page": 7
+    },
+    {
+     "kind": "location",
+     "en": "Kanniyakumari beach front (₹38.51 crore)",
+     "ta": "கன்னியாகுமரி கடற்கரை மேம்பாடு (₹38.51 கோடி)",
+     "page": 9
+    },
+    {
+     "kind": "condition",
+     "en": "Subject to the conditions in each project’s appraisal report",
+     "ta": "ஒவ்வொரு திட்டத்தின் மதிப்பீட்டு அறிக்கையில் உள்ள நிபந்தனைகளுக்கு உட்பட்டது",
+     "page": 2
+    }
+   ]
   },
   {
    "id": "go-g-o-4d-no-40-date-15-12-2026",
@@ -363,7 +477,7 @@
     }
    ],
    "purpose_and_benefits": "4 projects",
-   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
    "status": "Published by the government; completion not verified",
    "content_hash": "9766a294eca5",
    "existing_image": null,
@@ -380,7 +494,39 @@
     "money": 2
    },
    "priority": 4,
-   "readiness": "ready"
+   "readiness": "ready",
+   "facts_from_document": [
+    {
+     "kind": "objective",
+     "en": "Four water supply and sewerage works in Chennai for 2026–27",
+     "ta": "2026–27 ஆம் ஆண்டுக்குச் சென்னையில் நான்கு குடிநீர் மற்றும் கழிவுநீர்ப் பணிகள்",
+     "page": 2
+    },
+    {
+     "kind": "amount",
+     "en": "₹106.54 crore administrative sanction",
+     "ta": "₹106.54 கோடி நிர்வாக அனுமதி",
+     "page": 3
+    },
+    {
+     "kind": "funding",
+     "en": "Mission share ₹95.886 crore, CMWSSB ₹10.654 crore",
+     "ta": "இயக்கத்தின் பங்கு ₹95.886 கோடி, சென்னைக் குடிநீர் வாரியம் ₹10.654 கோடி",
+     "page": 3
+    },
+    {
+     "kind": "location",
+     "en": "Raw water pipeline from Rajamangalam to the Kilpauk treatment plant (₹76.54 crore); water supply in RK Nagar constituency (₹14.73 crore); sewer works at Jermiah Road (₹8.26 crore) and from Balakrishna Road to Tondiarpet (₹7.01 crore)",
+     "ta": "ராஜமங்கலத்திலிருந்து கீழ்ப்பாக்கம் சுத்திகரிப்பு நிலையத்திற்குக் குழாய் (₹76.54 கோடி); ஆர்.கே. நகர் தொகுதியில் குடிநீர் விநியோகம் (₹14.73 கோடி); ஜெர்மையா சாலை (₹8.26 கோடி), பாலகிருஷ்ணா சாலை முதல் தண்டையார்பேட்டை வரை (₹7.01 கோடி) கழிவுநீர்ப் பணிகள்",
+     "page": 2
+    },
+    {
+     "kind": "condition",
+     "en": "Subject to the conditions in each project’s appraisal report",
+     "ta": "ஒவ்வொரு திட்டத்தின் மதிப்பீட்டு அறிக்கையில் உள்ள நிபந்தனைகளுக்கு உட்பட்டது",
+     "page": 2
+    }
+   ]
   },
   {
    "id": "go-hfw-e-459-ms-2026",
@@ -400,7 +546,7 @@
    "summary_ta": "அனைத்து அரசு மருத்துவ நிலையங்களிலும் பிறக்கும் குழந்தைகளுக்கு, ஏழு அரிய மரபணு நோய்களைக் கண்டறியும் விரிவான பரிசோதனைத் திட்டத்தைச் செயல்படுத்த அனுமதி.",
    "verified_figures": [],
    "purpose_and_benefits": "Seven diseases",
-   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
    "status": "Published by the government; completion not verified",
    "content_hash": "e50d8a6399cb",
    "existing_image": null,
@@ -417,7 +563,51 @@
     "reach": 2
    },
    "priority": 5,
-   "readiness": "ready"
+   "readiness": "ready",
+   "facts_from_document": [
+    {
+     "kind": "objective",
+     "en": "Screen newborns for Congenital Hypothyroidism, Congenital Adrenal Hyperplasia, G6PD Deficiency, Galactosemia, Biotinidase Deficiency, Cystic Fibrosis and Phenylketonuria",
+     "ta": "பச்சிளம் குழந்தைகளுக்கு ஏழு அரிய மரபணு நோய்களுக்கான பரிசோதனை: பிறவி தைராய்டு குறைபாடு, பிறவி அட்ரீனல் மிகைவளர்ச்சி, G6PD குறைபாடு, கேலக்டோசீமியா, பயோட்டினிடேஸ் குறைபாடு, சிஸ்டிக் ஃபைப்ரோசிஸ், ஃபீனைல்கீட்டோனூரியா",
+     "page": 2
+    },
+    {
+     "kind": "amount",
+     "en": "₹6.999 crore total cost",
+     "ta": "மொத்தச் செலவு ₹6.999 கோடி",
+     "page": 3
+    },
+    {
+     "kind": "funding",
+     "en": "National Health Mission funds, shared 60% by the Centre and 40% by the State",
+     "ta": "தேசிய சுகாதார இயக்க நிதி: மத்திய அரசு 60%, மாநில அரசு 40%",
+     "page": 2
+    },
+    {
+     "kind": "beneficiaries",
+     "en": "The Assembly announcement quoted in the order speaks of about 4.5 lakh newborns.",
+     "ta": "ஆணையில் மேற்கோள் காட்டப்பட்டுள்ள சட்டமன்ற அறிவிப்பு சுமார் 4.5 லட்சம் பச்சிளம் குழந்தைகளைக் குறிப்பிடுகிறது.",
+     "page": 1
+    },
+    {
+     "kind": "beneficiaries",
+     "en": "The order’s own district table expects fewer samples: its three hub totals add up to 2,22,201.",
+     "ta": "ஆணையின் மாவட்ட அட்டவணை குறைவான மாதிரிகளை எதிர்பார்க்கிறது: மூன்று மையங்களின் கூட்டுத்தொகை 2,22,201.",
+     "page": 6
+    },
+    {
+     "kind": "location",
+     "en": "Hubs: Institute of Child Health, Chennai; Government Coimbatore Medical College Hospital; Government Rajaji Hospital, Madurai. Other government delivery facilities send samples to them.",
+     "ta": "மையங்கள்: குழந்தைகள் நல நிறுவனம், சென்னை; கோயம்புத்தூர் அரசு மருத்துவக் கல்லூரி மருத்துவமனை; அரசு இராஜாஜி மருத்துவமனை, மதுரை. மற்ற அரசு மகப்பேறு நிலையங்கள் மாதிரிகளை இவற்றுக்கு அனுப்பும்.",
+     "page": 2
+    },
+    {
+     "kind": "condition",
+     "en": "No additional staff will be sanctioned for the programme. Vendors are paid only for tests actually done.",
+     "ta": "திட்டத்திற்குக் கூடுதல் பணியாளர்கள் அனுமதிக்கப்பட மாட்டார்கள். செய்யப்பட்ட பரிசோதனைகளுக்கு மட்டுமே நிறுவனங்களுக்குப் பணம் வழங்கப்படும்.",
+     "page": 3
+    }
+   ]
   }
  ]
 }
