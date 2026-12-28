@@ -13,25 +13,33 @@ async function recordCounts(env,working,fresh){
   const data={mark,yearsList,years:byYear.map(r=>({kind:r.name,y:r.y,c:r.c})),depts:['o','g','d'].flatMap(grp=>Object.entries(totals[grp]).filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,150).map(([dept,c])=>({grp,dept,c}))),watch:watch[0]};
   await writeCache(env,'counts',data);return data;
 }
+// One order list is one department and one year. A list that fails now may have been read before; its records stay and it still counts as read.
+const listState=j=>j.error?'failing':!j.done_at?'unread':j.listed?'read':'empty';
+// The share is rounded down, so 100% means every known list. Years still unknown to this site cannot be counted.
+function listSummary(jobs){const n={total:jobs.length,read:0,empty:0,failing:0,unread:0,everRead:0};for(const j of jobs){n[listState(j)]++;if(j.done_at)n.everRead++}return {...n,percent:n.total?Math.floor(1000*n.everRead/n.total)/10:0}}
 // Counts, department lists and latest entries, prepared once so that visits need no counting.
 async function buildCoverage(env,working=false,fresh=false){
   const {years,yearsList,depts,watch}=await recordCounts(env,working,fresh),batch=await env.DB.batch([
     env.DB.prepare("SELECT * FROM records WHERE grp='o' AND same_as IS NULL ORDER BY date DESC,n LIMIT 6"),
     env.DB.prepare("SELECT * FROM records WHERE grp='g' ORDER BY date DESC,n LIMIT 6"),
-    env.DB.prepare("SELECT name,kind,part,label,year,listed,stored,note,error,done_at FROM jobs WHERE kind<>'watch'")]),[latestO,latestG,jobs]=batch.map(r=>r.results),latestMeta=batch.at(-1).meta;
+    env.DB.prepare("SELECT name,kind,part,label,year,listed,stored,note,error,done_at FROM jobs WHERE kind<>'watch'")]),[latestO,latestG,jobs]=batch.map(r=>r.results),orderLists=jobs.filter(j=>j.kind==='go'),latestMeta=batch.at(-1).meta;
+  for(const j of jobs)if(j.error===RUNNING)j.error=null; // being read at this moment
   // Newest open tenders from the copy refreshed every three hours, so the home page never waits for the archive.
   const copy=await readCache(env,'tenders'),nowIST=new Date(Date.now()+19800000).toISOString().slice(0,19),newest=(copy?.data?.results||[]).filter(t=>t.closing_at>nowIST&&!(t.published_at&&t.closing_at<t.published_at)).slice(0,3).map(t=>({tender_id:t.tender_id,title:str(t.title).slice(0,400),short_name:t.short_name||undefined,organisation:t.organisation,status:'live',value_inr:t.value_inr??null,published_at:t.published_at,closing_at:t.closing_at}));
   const data={working,years,depts,latest:{orders:latestO.map(r=>shape(r)),gazette:latestG.map(r=>shape(r)),tenders:newest,tendersAt:copy?.updated||null},watch,
     gazette:jobs.filter(j=>j.kind==='extraordinary'||j.kind==='ordinary').map(j=>({edition:j.kind,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     sites:jobs.filter(j=>j.kind==='site').map(j=>({site:j.part,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),documents:jobs.filter(j=>j.kind==='docs').reduce((n,j)=>({lists:n.lists+1,read:n.read+(j.done_at?1:0)}),{lists:0,read:0}),
-    orders:jobs.filter(j=>j.kind==='go').map(j=>({dept:j.label,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
+    lists:listSummary(orderLists),
+    orders:orderLists.map(j=>({dept:j.label,year:j.year,state:listState(j),listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     tenders:jobs.filter(j=>j.kind==='tcount').map(j=>({year:j.year,count:j.listed,checked:j.done_at,...(j.note?JSON.parse(j.note):{})})),
-    pending:jobs.filter(j=>!j.done_at&&!['docs','notes','links','dedupe','plan','recheck','outcome'].includes(j.kind)).length,failing:jobs.filter(j=>j.error).length};
+    pending:jobs.filter(j=>!j.done_at&&!['docs','notes','links','dedupe','plan','recheck','outcome','verify'].includes(j.kind)).length,failing:jobs.filter(j=>j.error).length};
   const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 AND same_as IS NULL UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(r=>shape(r));
   const listed=recent.map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),series=new Map();
   // One entry per document and at most two from a run of near-identical subjects.
   const top=listed.filter(x=>{const key=x.title.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff]+/g,'').slice(0,45),n=series.get(key)||0;if(docs.has(x.source)||n>=2)return false;docs.add(x.source);series.set(key,n+1);return true}).slice(0,20);
-  await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top},true);data.priority=top.slice(0,5);
+  // Documents to read after these: the largest sums sanctioned in the same days, one entry for each document.
+  const listedDocs=new Set(top.map(x=>x.source)),sums=recent.filter(x=>x.recordType==='go'&&x.amount>=1e7&&['sanction','release','revised'].includes(x.amountKind)).sort((a,b)=>b.amount-a.amount||b.date.localeCompare(a.date)).filter(x=>!listedDocs.has(x.source)&&listedDocs.add(x.source)).slice(0,20);
+  await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top,sanctions:sums.map(x=>({id:x.id,ref:x.ref,title:x.title,date:x.date,amount:x.amount,source:x.source,rev:x.rev}))},true);data.priority=top.slice(0,5);
   // One checkpoint a day: the first counts after midnight, for before-and-after reports.
   const day='checkpoint:'+todayIST(),size=latestMeta?.size_after||null;data.storage=size;
   if(!await env.DB.prepare('SELECT 1 FROM source_cache WHERE name=?').bind(day).first())await writeCache(env,day,{years:data.years,pending:data.pending,watch:data.watch,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),storage:size});
