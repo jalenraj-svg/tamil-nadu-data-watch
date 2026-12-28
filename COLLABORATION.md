@@ -68,7 +68,9 @@ What the tests protect: amounts and dates, award rules, duplicate prevention, re
 2. Merge into `main`. Cloudflare deploys it within about a minute.
 3. Open the live site and check what changed. If something broke, revert the pull request at once; then investigate.
 
-The Cloudflare build of a *branch* always shows as failed. That is intended: previews are off because they would share the live database. Only the build of `main` matters.
+Cloudflare builds only `main`; there are no previews, because they would share the live database.
+
+`main` is protected: it cannot be deleted or force-pushed, and it accepts a commit only after the *test* and *browser* checks have passed on it. No approval by another person is needed. The nightly workflows follow the same rule through `scripts/publish-tested.sh`.
 
 **Only the owner's side merges** changes to:
 - `drizzle/` – the migration must be applied to the live database *before* the code that needs it is deployed
