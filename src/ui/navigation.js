@@ -12,7 +12,10 @@ function choose(view,save=true,keepPage=false){
   else if(view==='corrections'){if(save)history.pushState({},'','/?view=corrections')}
   else if(listing){
     const tender=tenderView(view);$('#browseTitle').textContent=t(view);$('#browseIntro').textContent=INTRO[view]();lastBrowse=view;if(tender)fillOrgs();else fillDepartments(view);
-    $('#monthWrap').hidden=$('#yearWrap').hidden=view==='awards'||view==='deadlines';$('#showWrap').hidden=view!=='deadlines';fillDates(view);pageSize=view==='awards'?10:20;
+    $('#monthWrap').hidden=$('#yearWrap').hidden=view==='awards'||view==='deadlines';$('#showWrap').hidden=view!=='deadlines';pageSize=view==='awards'?10:20;
+    // Documents are listed by year only. Deadlines come from a list without a district; the tender archive has no sector.
+    if(view==='documents'){$('#monthWrap').hidden=true;$('#month').value=''}$('#kindWrap').hidden=!KINDS[view];$('#districtWrap').hidden=view==='deadlines';$('#sectorWrap').hidden=tender||view==='all';fillChoices(view);
+    const first={documents:'kindWrap',deadlines:'showWrap',awards:'orgWrap'}[view]||'yearWrap';for(const el of $$('#filters .field,#filters>label'))el.classList.toggle('extra',!['queryWrap','typeWrap',first].includes(el.id));
     $('#deptWrap').hidden=tender||view==='all';$('#orgWrap').hidden=!tender;$('#statusWrap').hidden=!tender||view==='deadlines';$('#bidderWrap').hidden=!tender||view==='deadlines';$('#status').disabled=view==='awards';if(view==='awards')$('#status').value='awarded';else if($('#status').value==='awarded'&&!keepPage)$('#status').value='';
-    $('#govWrap').hidden=view==='deadlines';fillGovernments(view);$('#downloads').hidden=view==='all';syncCombos();if(!keepPage)page=0;if(save)history.pushState({},'',listUrl(view));browse()}
+    $('#govWrap').hidden=view==='deadlines';fillGovernments(view);fillDates(view,keepPage);$('#downloads').hidden=view==='all';syncCombos();if(!keepPage)page=0;if(save)history.pushState({},'',listUrl(view));browse()}
   window.scrollTo({top:0,behavior:'instant'})}

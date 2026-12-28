@@ -7,17 +7,26 @@ const nextDue=year=>year>=thisYear()?nextNight():year===thisYear()-1?later(7*DAY
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
 // Creates every known job once. Safe to repeat each night; it also opens the new year on 1 January.
 async function seedJobs(env){
-  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],['links','links',null,null,null,1,now]];
+  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],['recheck','recheck',null,null,null,1,now],['links','links',null,null,null,1,now]];
   for(const d of Object.keys(DEPTS))rows.push(['go:'+d+':'+y,'go',d,DEPTS[d],y,0,now]);
   for(let g=y;g>=GAZETTE_FIRST_YEAR;g--)for(const k of ['extraordinary','ordinary'])rows.push([k+':'+g,k,null,null,g,g===y?0:1,now]);
   for(let t=y;t>=TENDER_FIRST_YEAR;t--)rows.push(['tcount:'+t,'tcount',null,null,t,2,now]);
-  // The 2,000 tenders closing soonest come first.
-  for(let p=0;p<WATCH_PAGES;p++)rows.push(['watch:'+p,'watch',String(p),null,null,p<20?0:3,now]);
+  // The 2,000 tenders closing soonest come first. The others take turns with the older orders: a changed deadline is noticed only once a tender is known.
+  for(let p=0;p<WATCH_PAGES;p++)rows.push(['watch:'+p,'watch',String(p),null,null,p<20?0:1,now]);
   for(const s of Object.keys(SITES))rows.push(['site:'+s,'site',s,null,null,1,now]);
   rows.push(['plan','plan',null,null,null,4,now]);
+  for(const o of Object.keys(OUTCOMES))rows.push(['outcome:'+o,'outcome',o,null,null,2,now]);
+  if(CIRCULARS)for(const d of Object.keys(DEPTS))rows.push(['circular:'+d,'circular',d,DEPTS[d],null,4,now]);
   const month=todayIST().slice(0,7);for(const m of [month,nextDay(month+'-01',-1).slice(0,7)])rows.push(['notes:'+m,'notes',m,null,null,0,now]);
+  // Jobs opened before keep their place in the queue, except these pages, which used to wait for everything else.
+  await env.DB.prepare("UPDATE jobs SET prio=1 WHERE kind='watch' AND prio>1").run();
   return addJobs(env,rows);
 }
+// What became of watched tenders: how many months of invitations are looked at, and the days between two passes.
+const OUTCOMES={cancelled:[3,1],awarded:[7,7]},OUTCOME_FROM='2026-10';
+const monthBefore=(m,n=1)=>{const d=new Date(m+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-n);return d.toISOString().slice(0,7)};
+// Switched off: the address and layout of the portal's circulars page have to be confirmed first. Expected form: dept=>address.
+const CIRCULARS=null;
 async function digest(text){const h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(text));return [...new Uint8Array(h)].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('')}
 const AGENT='TamilNaduDataWatch/1.0 (public-interest records explorer)';
 const listRow=(x,url)=>{const a=cleanGO({title:x.title,summary:'',department:''});return {grp:'o',kind:/^g\.?\s*[o0]/i.test(x.ref)?'go':'letter',amount:a.amount??null,amb:a.amountAmbiguous?1:null,archive:url,go_key:goKey(x.ref,x.date.slice(0,4)),...x,title:a.title}};
@@ -30,8 +39,34 @@ const SITE_PARSERS={
     if(!source||!date||!/\d/.test(num)||title.length<6||/click to view/i.test(title)||seen.has(source)){skipped++;continue}seen.add(source);out.push(listRow({id:'go-dte-'+slug(docName(source)),ref:num,dept:'Technical Education (Directorate)',title,date,source,origin:'dte'},url))}return {records:out,listed:rows.length,skipped}},
   acts(html,url){const out=[],seen=new Set();let year=null,listed=0,skipped=0;for(const m of html.matchAll(/<p class='Day'>\s*((?:19|20)\d{2})\s*<|<a[^>]*href\s*=\s*['"]([^'"]*act_notification[^'"]*\.pdf)['"][^>]*>([\s\S]*?)<\/a>/gi)){if(m[1]){year=m[1];continue}listed++;const source=allowedLink(unentity(m[2]),url),title=plain(m[3]);if(!year||!source||!title||seen.has(source)){skipped++;continue}seen.add(source);out.push({id:'act-'+slug(docName(source)),grp:'d',kind:'act',ref:'Act or notification, '+year,dept:'Not stated',title,date:year,source,archive:url,origin:'portal'})}return {records:out,listed,skipped}}
 };
-function parseDocs(html,url,dept,year){const out=[],seen=new Set();let listed=0;const blocks=html.split(/row go-list/).length>1?html.split(/row go-list/).slice(1):html.split(/(?=<a\b[^>]*href\s*=\s*['"][^'"]*\/document\/)/i).slice(1);
-  for(const b of blocks){const href=b.match(/href\s*=\s*['"]([^'"]*\/document\/(?!GO\/)[^'"]*\.pdf)['"]/i)?.[1];if(!href)continue;listed++;const source=allowedLink(unentity(href),url),title=plain(b.match(/event-detail[^>]*>([\s\S]*?)<\/p>/i)?.[1])||plain(b.match(/event-name[^>]*>([\s\S]*?)<\/h4>/i)?.[1])||plain(b.match(/>([\s\S]*?)<\/a>/)?.[1]);if(!source||title.length<4||seen.has(source))continue;seen.add(source);
-    const type=/citizen/i.test(title+href)?['charter','Citizen charter']:/budget/i.test(title+href)?['budget','Performance budget']:/policy|note/i.test(title+href)?['policy','Policy note']:['document','Department document'],fy=year+'–'+String(year+1).slice(2);
-    out.push({id:'doc-'+dept+'-'+year+'-'+slug(docName(source)),grp:'d',kind:type[0],ref:type[1]+' '+fy,dept:DEPTS[dept]||'Not stated',title:title.toLowerCase()===type[1].toLowerCase()?type[1]+' '+fy+', '+(DEPTS[dept]||''):title,date:String(year),source,archive:url,origin:'portal'})}
-  return {records:out,listed}}
+// What a policy document is, from its own title; the file name is asked only when the title does not say.
+const DOC_TYPES=[[/citizen|charter|சாசன|(^|[_-])cc([_-]|$)/i,'charter','Citizen charter'],[/performance[\s_-]*budget|செயல்[\s\S]{0,25}வரவு[\s-]*செலவு/i,'budget','Performance budget'],[/budget|வரவு[\s-]*செலவு/i,'budget','Budget document'],[/policy[\s_-]*note|(^|[_-])pn([_-]|$)|கொள்கை\s*விளக்க/i,'policy','Policy note'],[/policy|கொள்கை/i,'policy','Policy document']];
+const docType=(...texts)=>{for(const t of texts){const d=DOC_TYPES.find(x=>x[0].test(t));if(d)return d}return null};
+// The financial year written in a title, such as 2023-24, 2023–2024 or 2023_24. Nothing when there is none or more than one.
+function statedYear(title){const y=[...new Set([...title.matchAll(/(?<!\d)(20\d\d)\s*[-–—_\/]\s*(?:20)?(\d\d)(?!\d)/g)].filter(m=>(+m[1]+1)%100===+m[2]).map(m=>+m[1]))];return y.length===1&&y[0]<=thisYear()+1?y[0]:null}
+const EMPTY_LABEL=/^(click here|download|view|open|pdf|read more|here|பதிவிறக்கம்?|பார்க்க|[\d.]+ ?[km]b|[^\p{L}\p{N}]*)$/iu;
+const pdfPath=u=>{try{const p=decodeURIComponent(new URL(u).pathname);return /\.pdf$/i.test(p)&&!/\/document\/go\//i.test(p)?p:''}catch{return ''}};
+// One department and year of policy notes, budgets and charters. The address of a document comes from its file, so a file listed
+// under two years or two departments is stored once. "untitled" counts entries for which neither title nor file name says anything.
+function parseDocs(html,url,dept,year){
+  const parts=html.split(/row go-list/),known=parts.length>1,out=[],seen=new Set();let listed=0,skipped=0,untitled=0;
+  for(const raw of known?parts.slice(1):html.split(/<tr\b|<li\b/i)){
+    const b=raw.split(/<footer\b|<\w+[^>]*(?:class|id)\s*=\s*["'][^"']*footer/i)[0],files=new Map();let pdfs=0;
+    for(const m of b.matchAll(/<a\b[^>]*?\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))[^>]*>([\s\S]*?)(?:<\/a>|(?=<a\b)|$)/gi)){const href=unentity(m[1]??m[2]??m[3]);if(!/\.pdf/i.test(href)||/\/document\/go\//i.test(href)||!known&&!/document\//i.test(href))continue;pdfs++;const source=allowedLink(href,url),label=plain(m[4]);if(!pdfPath(source))continue;files.set(source,EMPTY_LABEL.test(label)?files.get(source)||'':label)}
+    if(!files.size){if(known||pdfs){listed++;skipped++}continue}
+    const pick=re=>b.match(re)?.[1]||'',detail=plain(pick(/event-detail[^>]*>([\s\S]*?)<\/p>/i)),head=pick(/event-name[^>]*>([\s\S]*?)<\/h4>/i),several=files.size>1;
+    const base=[detail,plain(several?head.replace(/<a\b[\s\S]*?<\/a>/gi,' '):head)].find(t=>!EMPTY_LABEL.test(t))||'';
+    for(const [source,label] of files){listed++;if(seen.has(source))continue;seen.add(source);
+      let title=several?[base,label.toLowerCase().startsWith(base.toLowerCase())&&base?label.slice(base.length).trim():label].filter(Boolean).join(' – '):base||label;if(title.length>400){skipped++;continue}
+      const path=pdfPath(source).replace(/^.*?\/document\//i,'').replace(/\.pdf$/i,''),name=slug(path),type=docType(title,path.split('/').pop())||[0,'document','Department document'];
+      if(title.length<4){title='';if(type[1]==='document')untitled++}
+      const y=statedYear(title)||year,ref=type[2]+' '+y+'–'+String(y+1).slice(2);
+      out.push({id:'doc-'+name.slice(0,100)+(/[^\x00-\x7f]/.test(path)||name.length>100||!name?'-'+revision({source}):''),grp:'d',kind:type[1],ref,dept:DEPTS[dept]||'Not stated',title:!title||title.toLowerCase()===type[2].toLowerCase()?ref+', '+(DEPTS[dept]||''):title,date:String(y),source,archive:url,origin:'portal'})}
+  }
+  // Better an error that is seen and tried again than a list stored wrongly or taken for empty.
+  if(listed&&!out.length||untitled>2&&untitled>out.length/2)throw Error('Unexpected list layout: '+listed+' listed, '+out.length+' readable, '+untitled+' without a title');
+  if(!listed&&html.length>200&&!/document\.php|dep_id|go-list/i.test(html))throw Error('Not the expected list page');
+  return {records:out,listed,skipped};
+}
+// Circulars are expected in the same blocks as orders. A file already stored as an order keeps its address and is not stored again.
+function parseCirculars(html,url,dept){const p=parseGoPage(html,dept,thisYear());return {...p,records:p.records.filter(r=>/\.pdf/i.test(r.source)).map(r=>({...r,archive:url,kind:r.kind==='go'?'go':'circular'}))}}

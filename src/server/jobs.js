@@ -1,4 +1,6 @@
 const JOBS={
+  // Once after the reading rules improved: stored subjects and references are read again, 500 rows a minute. Nothing is deleted.
+  async recheck(env,j){const s=await recheckRecords(env,j.note?JSON.parse(j.note).next||0:0);return {bytes:400000,listed:s.read,stored:s.changed,writes:s.writes,due:s.done?later(3650*DAY):later(0),note:{next:s.done?0:s.next}}},
   // Links orders stored twice before identities were checked. Rows stay; the copy points to the main record.
   async dedupe(env){
     const {results}=await env.DB.prepare("SELECT n,id,kind,ref,dept,title,date,source,origin,archive,go_key,ukey FROM records WHERE grp='o' AND same_as IS NULL ORDER BY kind='cited',n").all(),main=new Map(results.filter(r=>r.ukey).map(r=>[r.ukey,r])),keys=[],copies=[];
@@ -32,7 +34,12 @@ const JOBS={
   // Policy notes, performance budgets and citizen charters.
   async docs(env,j){
     const url=docsPage(j.part,fyOf(j.year)),html=await (await fetchSource(url,12000)).text(),p=parseDocs(html,url,j.part,j.year),hash=await digest(JSON.stringify(p.records.map(r=>[r.source,r.title]))),due=later((j.year>=thisYear()-1?14:120)*DAY);
-    if(hash===j.hash)return {bytes:html.length,same:true,due};const s=await storeRecords(env,p.records);return {bytes:html.length,stats:s,writes:s.writes,listed:p.listed,stored:p.records.length,hash,due};
+    if(!p.records.length&&j.stored)throw Error('Official list came back empty; earlier records kept');
+    if(hash===j.hash)return {bytes:html.length,same:true,due};const s=await storeRecords(env,p.records);return {bytes:html.length,stats:s,writes:s.writes,listed:p.listed,stored:p.records.length,hash,note:p.skipped?{skipped:p.skipped}:null,due};
+  },
+  async circular(env,j){
+    const url=CIRCULARS(j.part),html=await (await fetchSource(url,12000)).text(),p=parseCirculars(html,url,j.part);if(!p.records.length&&(p.listed||j.stored))throw Error('No readable circulars; earlier records kept');
+    const s=await storeRecords(env,p.records);return {bytes:html.length*1.5,stats:s,writes:s.writes,listed:p.listed,stored:p.records.length,due:later(7*DAY)};
   },
   async go(env,j){
     const html=await (await fetchSource(goPage(j.part,j.year),12000)).text(),from=html.indexOf('go-list'),hash=await digest(html.slice(Math.max(0,from)));
@@ -63,9 +70,22 @@ const JOBS={
   // Live tenders, 100 at a time. A closing date that differs from the first one seen here is a deadline change.
   async watch(env,j){
     const p=new URLSearchParams({status:'live',sort:'closing_asc',limit:'100',offset:String(Number(j.part)*100)}),d=await (await fetchSource(TENDER_API+'/tenders?'+p,28000)).json();if(!Array.isArray(d.results))throw Error('Invalid archive response');
-    const rows=d.results.filter(t=>/^[a-zA-Z0-9_-]{1,100}$/.test(t.tender_id)&&t.closing_at).map(t=>({id:t.tender_id,t:str(t.short_name||t.title).slice(0,300),o:t.organisation||null,v:t.value_inr??null,p:t.published_at||null,c:t.closing_at,n:t.corrigenda?.length||0}));
-    const writes=rows.length?written(await env.DB.prepare("INSERT INTO tender_watch(tender_id,title,org,value,published_at,closing_at,first_closing_at,notices) SELECT value->>'id',value->>'t',value->>'o',value->>'v',value->>'p',value->>'c',value->>'c',value->>'n' FROM json_each(?1) WHERE true ON CONFLICT(tender_id) DO UPDATE SET changed_at=CASE WHEN closing_at<>excluded.closing_at THEN ?2 ELSE changed_at END,closing_at=excluded.closing_at,notices=excluded.notices,title=excluded.title,value=excluded.value WHERE closing_at<>excluded.closing_at OR notices IS NOT excluded.notices").bind(JSON.stringify(rows),new Date().toISOString()).run()):0;
+    const rows=d.results.filter(t=>/^[a-zA-Z0-9_-]{1,100}$/.test(t.tender_id)&&t.closing_at).map(t=>({id:t.tender_id,t:str(t.short_name||t.title).slice(0,300),o:t.organisation||null,v:t.value_inr??null,p:t.published_at||null,c:t.closing_at,n:t.corrigendum_count??t.corrigenda?.length??0}));
+    let writes=rows.length?written(await env.DB.prepare("INSERT INTO tender_watch(tender_id,title,org,value,published_at,closing_at,first_closing_at,notices) SELECT value->>'id',value->>'t',value->>'o',value->>'v',value->>'p',value->>'c',value->>'c',value->>'n' FROM json_each(?1) WHERE true ON CONFLICT(tender_id) DO UPDATE SET changed_at=CASE WHEN closing_at<>excluded.closing_at THEN ?2 ELSE changed_at END,closing_at=excluded.closing_at,notices=excluded.notices,title=excluded.title,value=excluded.value WHERE closing_at<>excluded.closing_at OR notices IS NOT excluded.notices").bind(JSON.stringify(rows),new Date().toISOString()).run()):0;
+    // Open again after a cancellation: the earlier date is kept, the tender counts as open. Not possible before migration 0005.
+    if(rows.length)try{writes+=written(await env.DB.prepare("UPDATE tender_watch SET outcome='relisted' WHERE outcome IN ('cancelled','awarded') AND tender_id IN (SELECT value->>'id' FROM json_each(?1))").bind(JSON.stringify(rows.map(r=>({id:r.id})))).run())}catch(e){if(!/no such column/i.test(e.message))throw e}
     return {bytes:300000,writes,listed:d.count,stored:rows.length};
+  },
+  // What the archive says became of watched tenders, 100 at a time by month of invitation. A tender costs one write when its outcome
+  // appears. Dates are the archive's own or absent, never the day it was noticed here. The next page to read is kept in the job's note.
+  async outcome(env,j){
+    const [months,days]=OUTCOMES[j.part],now=todayIST().slice(0,7),at=j.note?JSON.parse(j.note):{month:now,offset:0};
+    try{await env.DB.prepare('SELECT outcome FROM tender_watch LIMIT 1').first()}catch(e){if(/no such column/i.test(e.message))return {bytes:1000,same:true,due:later(DAY)};throw e}
+    const p=new URLSearchParams({status:j.part,sort:'published_asc',limit:'100',offset:String(at.offset),published_from:at.month+'-01',published_to:nextDay(monthBefore(at.month,-1)+'-01',-1)}),d=await (await fetchSource(TENDER_API+'/tenders?'+p,28000)).json();if(!Array.isArray(d.results))throw Error('Invalid archive response');
+    const own=v=>/^\d{4}-\d{2}-\d{2}/.test(v||'')&&Number.isFinite(Date.parse(v))&&v.slice(0,10)<=todayIST()?v:null,rows=d.results.filter(t=>t.status===j.part).map(t=>({id:t.tender_id,a:j.part==='awarded'?awardInfo(t).award_date:own(t.cancelled_at)}));
+    const writes=rows.length?written(await env.DB.prepare("UPDATE tender_watch SET outcome=?2,outcome_at=j.a FROM (SELECT value->>'id' id,value->>'a' a FROM json_each(?1)) j WHERE tender_id=j.id AND (outcome IS NOT ?2 OR j.a IS NOT NULL AND outcome_at IS NOT j.a)").bind(JSON.stringify(rows),j.part).run()):0;
+    const more=d.results.length===100&&at.offset<10000,next=more?{month:at.month,offset:at.offset+100}:{month:monthBefore(at.month),offset:0},end=next.month<OUTCOME_FROM||next.month<=monthBefore(now,months);
+    return {bytes:300000,writes,listed:d.results.length,stored:d.results.length,note:end?null:next,due:end?later(days*DAY):new Date().toISOString()};
   }
 };
 JOBS.extraordinary=JOBS.ordinary=JOBS.gazette;

@@ -1,6 +1,49 @@
-function cleanGO(g){let d={...g,title:unentity(g.title),summary:unentity(g.summary),department:unentity(g.department)};let m=[...d.title.matchAll(/(?:\bRs\.?\s*|₹\s*)(\d[\d,.]*)\s*(crores?|lakhs?|lacs?)?/gi)]; if(m.length>1){d.amount=null;d.amountAmbiguous=true;}else if(m.length===1){let v=Number(m[0][1].replace(/,/g,''));let unit=m[0][2]?.toLowerCase()||'';d.amount=Number.isFinite(v)?Math.round(v*(unit.startsWith('crore')?1e7:unit?1e5:1)*100)/100:null;}return d}
-function awardInfo(r){const a=r.award||{},b=(r.bids||[]).filter(x=>/^Accepted-AOC$/i.test(str(x.status))),one=b.length===1?b[0]:{};let date=r.awarded_at||a.awarded_at||null;
- if(!/^\d{4}-\d{2}-\d{2}/.test(date||'')||!Number.isFinite(Date.parse(date))||date.slice(0,10)>todayIST()||(r.closing_at&&date.slice(0,10)<r.closing_at.slice(0,10)))date=null;
+// Amounts stated in a subject. Fixed rules only: a figure that cannot be read safely is left out, and parts are never added up.
+// The portal drops "or" from some subjects, so "crore" also arrives as "cre".
+const UNIT='lakh crores?|crores?|cres?|cr|lakhs?|lacs?|கோடி|இலட்சம்|லட்சம்',DIGITS='(\\d[\\d,.]*(?:(?<=\\d,) \\d[\\d,.]*)?(?: \\d\\d(?=\\s*(?:crore|lakh)))?)';
+const MONEY=new RegExp('(?:(?:(?<![a-z])Rs|₹|ரூ)\\s*[.,]?\\s*|(?<![a-z])Ps\\.\\s*(?=[\\d.,]+\\s*(?:crore|lakh))|\\b(?:cost|sum|amount) of\\s+(?=[\\d.,]+\\s*(?:crore|lakh)))'+DIGITS+'(?:\\s*('+UNIT+')(?![a-z]))?','gi');
+function rupees(raw,unit=''){
+  let s=raw.replace(/[.,\s]+$/,'');unit=unit.toLowerCase();
+  if(/^\d+ \d\d$/.test(s))s=s.replace(' ','.'); // "57 00 crore": the point was lost
+  if(/, /.test(s)){if(/(^|,)\d{3,}, /.test(s)||s.split(',').length<3||!/[ ,]\d{3}(\.\d+)?$/.test(s))return null;s=s.replace(', ',',')} // "2,02,72, 120"
+  if(/^\d{1,3}\.\d\d(,\d\d)*,\d{3}$/.test(s))s=s.replace('.',','); // "2.50,00,000"
+  if(/^\d+(,\d{2,3})*,\d{3,}(\.\d+)?$/.test(s))s=s.replace(/,/g,'');
+  if(!/^\d+(\.\d+)?$/.test(s))return null;
+  const v=Number(s),k=/^lakh c/.test(unit)?1e12:/^cr|கோடி/.test(unit)?1e7:unit?1e5:1;
+  return Math.round(v*(v>=1e7?1:k)*100)/100; // a figure already written out in full needs no unit
+}
+const EACH=/^[\s\-\/,.]*(?:\([^)]*\)\s*)?(?:[a-z]+\s+){0,2}?(?:each|per(?!\s*(?:cent|annum|year)))\b|^\s*x\s*[\d(]/i,RATE=/(?:\bunit cost|\brate)(?:\s+(?:of|at|is))?\s*$|\d\s*x\s*$|\d\s*பயனாளிகளுக்கு\s*$/i,SUM=/(?:totall?ing|\btotally|\bin total|\baltogether)\W*(?:of\W*)?$/i;
+// The one figure a subject states for the whole order. "rate" marks an amount for each person or unit.
+function statedAmount(title){
+  const all=[...title.matchAll(MONEY)].map(m=>({v:rupees(m[1],m[2]),at:m.index,end:m.index+m[0].length})),whole=[];
+  all.forEach((a,i)=>{const before=title.slice(Math.max(0,a.at-40),a.at),after=title.slice(a.end,a.end+70),next=all[i+1];
+    if(next&&/^[\s\-\/,.]*(?:to|லிருந்து)\s*$/i.test(title.slice(a.end,next.at)))a.change=next.change=true;
+    a.rate=EACH.test(after)||RATE.test(before);a.sum=SUM.test(before);if(!a.rate&&!a.change)whole.push(a)});
+  if(!all.length)return null;
+  const list=whole.length?whole:all,values=new Set(list.map(a=>a.v)),top=list.reduce((m,a)=>a.v>m.v?a:m);
+  if(values.size===1&&!(all.length>1&&(list[0].v===null||list[0].change)))return list[0].v===null?null:{...list[0],rate:!whole.length};
+  // A total is used only when the subject calls it one, or when the parts beside it make exactly that sum.
+  if(whole.length&&!values.has(null)&&(top.sum||list.length>2&&Math.abs(list.reduce((n,a)=>n+a.v,0)-2*top.v)<1))return top;
+  return {many:true};
+}
+// What the figure is, only from the words beside it. Left out when they do not say.
+function kindOfAmount(title,a){
+  if(a.rate)return 'mentioned';
+  const parts=title.slice(0,a.at).split(/\s[-–—]+\s*|[-–—]\s|[;:]\s|\.\s+(?=[A-Z])/),short=parts.at(-1).trim().length<25&&!/cost|sanction|release/i.test(parts.at(-1)),before=parts.slice(short?-2:-1).join(' – ').slice(-90),after=title.slice(a.end);
+  if(/(?:exceeding|up ?to|ceiling|maximum|limit)\W*(?:of\W*)?$/i.test(before))return 'limit';
+  const hits=[...before.matchAll(/\b(?:((?<!press )releas(?:e|es|ed|ing))|(revised\s+(?:administrative|financial|estimate|cost|sanction))|((?<!budget )estimated?\b)|(sanction(?:s|ed|ing)?)|(cost))\b/gi)],last=hits.at(-1),has=n=>hits.some(h=>h[n]);
+  const next=/^[\s\-–—\/.,:)]*(?:funds?\s+|is\s+|are\s+)?(?:(?:administrative|financial|approval|and)\W+)*sanction(?:ed)?\b/i.test(after),later=after.match(/[-–—]\s*(revised\s+)?(?:(?:administrative|financial|approval|and)\W+)*sanction(?:ed)?\b/i);
+  if(has(2)&&!has(1))return 'revised';
+  if(last?.[1])return 'release';
+  if(has(3)&&(last[3]||last[5]))return 'estimate';
+  if(last?.[4])return has(1)?'release':'sanction';
+  if(last?.[5]){if(has(1)||/releas/i.test(after))return undefined;return later?.[1]?'revised':has(4)||next||later?'sanction':undefined}
+  return next||/நிதி ஒப்பளிப்பு/.test(after)?'sanction':undefined;
+}
+function cleanGO(g){const d={...g,title:unentity(g.title),summary:unentity(g.summary),department:unentity(g.department)},a=statedAmount(d.title);if(a?.many){d.amount=null;d.amountAmbiguous=true}else if(a){d.amount=a.v;const k=kindOfAmount(d.title,a);if(k)d.amountKind=k}return d}
+function awardInfo(r){const a=r.award||{},b=(r.bids||[]).filter(x=>/^Accepted-AOC$/i.test(str(x.status))),one=b.length===1?b[0]:{};let date=str(r.awarded_at||a.awarded_at)||null;const closing=str(r.closing_at).match(/^\d{4}-\d\d-\d\d.*/)?.[0],day=date?.slice(0,10);
+ // A real calendar day, not in the future, and not before the tender closed.
+ if(!date||!Number.isFinite(Date.parse(date))||new Date(day+'T00:00:00Z').toJSON()?.slice(0,10)!==day||day>todayIST()||closing&&(day<closing.slice(0,10)||date.length>18&&closing.length>18&&date.slice(0,19)<closing.slice(0,19)))date=null;
  const winner=r.awarded_to||a.awarded_to||a.bidder||a.bidder_name||((b.length>0)?b.map(x=>x.bidder||x.bidder_name).filter(Boolean).join('; '):null)||null;
  const raw=r.award_value_inr??a.award_value_inr??a.awarded_value_inr??one.awarded_value_inr??null;
  return {award_date:date,award_winner:winner,award_amount:raw!==null&&raw!==''&&Number.isFinite(Number(raw))&&Number(raw)>=0?Number(raw):null,award_date_field:date?'awarded_at':null};

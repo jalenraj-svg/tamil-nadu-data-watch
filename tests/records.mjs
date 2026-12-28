@@ -3,8 +3,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 const open=files=>{const s=new DatabaseSync(':memory:');for(const f of files)s.exec(fs.readFileSync('drizzle/'+f+'.sql','utf8'));return s};
-const d1=sql=>{const stmt=(q,args=[])=>({bind:(...a)=>stmt(q,a),async run(){const s=sql.prepare(q),n=()=>sql.prepare('SELECT total_changes() c').get().c,b=n(),read=/^\s*SELECT/i.test(q),results=read?s.all(...args):(s.run(...args),[]);return {results,meta:{rows_written:n()-b}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});return {prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}}};
-const sql=open(['0000_cache','0001_corrections','0002_records','0003_change_dates','0004_integrity']),priv=open(['0001_corrections']);
+const d1=sql=>{const stmt=(q,args=[])=>({bind:(...a)=>stmt(q,a),async run(){const s=sql.prepare(q),n=()=>sql.prepare('SELECT total_changes() c').get().c,b=n(),read=/^\s*(SELECT|WITH)/i.test(q),results=read?s.all(...args):(s.run(...args),[]);return {results,meta:{rows_written:n()-b}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});return {prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}}};
+const sql=open(['0000_cache','0001_corrections','0002_records','0003_change_dates','0004_integrity','0005_tender_outcome']),priv=open(['0001_corrections']);
 const month=new Date(Date.now()+19800000).toISOString().slice(0,7);let notes={};
 const env={DB:d1(sql),BACKUP:d1(priv),ASSETS:{fetch:async r=>{const p=new URL(r.url).pathname;return p==='/notes/'+month+'.json'?Response.json(notes):p==='/images/index.json'?new Response(fs.readFileSync('public/images/index.json')):new Response('',{status:404})}}};
 const realFetch=globalThis.fetch;let route=()=>new Response('',{status:404});globalThis.fetch=async u=>route(String(u?.url||u));
@@ -72,6 +72,11 @@ assert.equal(count(),before);assert.equal((await search('q=corrected')).count,1)
 // Deadlines: the first closing date is kept, so an extension is visible.
 let d=await (await get('/api/deadlines')).json();assert.equal(d.count,1);assert.equal(d.results[0].notices,1);
 closing='2999-02-05T15:00:00';again("name='watch:0'");await tick();d=await (await get('/api/deadlines?mode=changed')).json();assert.equal(d.results[0].first_closing_at,'2999-01-05T15:00:00');assert.equal(d.results[0].closing_at,closing);
+// A tender the archive has cancelled leaves the open list and stays in the table; open again, it returns.
+{const shown=async()=>(await (await get('/api/deadlines')).json()).count,n=await shown(),t=one('SELECT tender_id t FROM tender_watch').t;sql.prepare("UPDATE tender_watch SET outcome='cancelled',outcome_at='2026-12-01' WHERE tender_id=?").run(t);assert.equal(await shown(),n-1);sql.prepare("UPDATE tender_watch SET outcome='relisted' WHERE tender_id=?").run(t);assert.equal(await shown(),n)}
+// The one-time repair reads every stored subject again, corrects a wrong amount and then rests.
+{sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin,amount) VALUES('fix1','o','go','G.O.(Ms) No.9001','Finance','Sanction of Rs.109.75 crore - Orders','2019-01-02','s','a','portal',109)");again("kind='recheck'");sql.exec("UPDATE jobs SET note=NULL WHERE kind='recheck'");for(let i=0;i<4;i++)await tick();
+ assert.equal(one("SELECT amount a FROM records WHERE id='fix1'").a,1097500000);assert.ok(one("SELECT due d FROM jobs WHERE kind='recheck'").d>'2030');sql.exec("DELETE FROM records WHERE id='fix1'")}
 // The daily write budget holds back older years but not current ones.
 sql.exec("UPDATE source_cache SET body='{\"day\":\"'||date('now')||'\",\"n\":90000}' WHERE name='writes'");sql.exec("UPDATE jobs SET due='2000-01-01',done_at=NULL");await tick();
 assert.ok(one("SELECT count(*) c FROM jobs WHERE prio=0 AND done_at IS NOT NULL").c>0);assert.equal(one("SELECT count(*) c FROM jobs WHERE kind IN ('go','docs') AND prio>0 AND done_at IS NOT NULL").c,0);
@@ -88,4 +93,18 @@ const post=await get('/api/corrections',{method:'POST',headers:{origin:'https://
 deadLink=true;again("kind='links'");await cron('34 18 * * *');await tick();const h=JSON.parse(one("SELECT body b FROM source_cache WHERE name='health'").b);assert.equal(h.corrections.unresolved,1);assert.equal(h.corrections.new_24h,1);assert.equal(h.backup.ok,true);assert.equal(h.possible_duplicates,0);assert.ok(!JSON.stringify(h).includes('SECRET'));
 for(const u of ['/api/health','/api/corrections','/api/home','/api/coverage'])assert.ok(!(await (await get(u)).text()).includes('SECRET'),u);assert.equal((await get('/internal/nightly')).status,200);
 assert.ok(one("SELECT 1 x FROM source_cache WHERE name LIKE 'checkpoint:%'"));
+// Resources. Counting reads every record, so it happens only after something changed; identical answers are not written again.
+const seen=[];{const p=env.DB.prepare;env.DB.prepare=q=>{seen.push(q);return p(q)}}const times=x=>seen.filter(q=>q.includes(x)).length,every3h=async()=>{const e=console.error;console.error=()=>{};await cron('45 */3 * * *');console.error=e};
+sql.exec("DELETE FROM source_cache WHERE name IN ('counts','writes')");await every3h();const homeAt=one("SELECT updated_at u FROM source_cache WHERE name='home'").u;seen.length=0;await new Promise(f=>setTimeout(f,5));await every3h();
+assert.equal(times('WITH g AS'),0,'unchanged records are not counted again');assert.equal(one("SELECT updated_at u FROM source_cache WHERE name='home'").u,homeAt);
+sql.exec('UPDATE daily SET added=added+1');await every3h();assert.equal(times('WITH g AS'),1,'a new record renews the counts');
+// The counts agree with a plain count, and the year list holds exactly the years that have records.
+const homeNow=await (await get('/api/home')).json(),yearsOf=g=>sql.prepare("SELECT DISTINCT CAST(substr(date,1,4) AS INTEGER) y FROM records WHERE same_as IS NULL AND grp=? ORDER BY y DESC").all(g).map(r=>r.y);
+assert.equal(homeNow.total,count('same_as IS NULL'));assert.deepEqual(homeNow.yearsList,{o:yearsOf('o'),g:yearsOf('g'),d:yearsOf('d')});assert.ok(homeNow.yearsList.o.length>1);
+// While the backfill is paused, waiting lists are looked through once in some minutes, not each minute; when allowed again, they go on at once.
+sql.exec("UPDATE jobs SET due='2000-01-01' WHERE prio>0 AND kind IN ('go','docs')");sql.exec("UPDATE jobs SET due='2999' WHERE NOT(prio>0 AND kind IN ('go','docs'))");
+sql.exec("INSERT INTO source_cache VALUES('writes','{\"day\":\"'||date('now')||'\",\"n\":90000}','x') ON CONFLICT(name) DO UPDATE SET body=excluded.body");seen.length=0;for(let i=0;i<5;i++)await tick();
+assert.equal(times('row_number()'),1);assert.equal(times('SELECT * FROM jobs'),0);const left=()=>one("SELECT count(*) c FROM jobs WHERE due='2000-01-01'").c,waitingLists=left();assert.ok(waitingLists>5);
+sql.exec("UPDATE source_cache SET body=json_set(body,'$.n',0) WHERE name='writes'");await tick();assert.ok(left()<waitingLists,'the backfill goes on when allowed');
+seen.length=0;for(let i=0;i<200&&left();i++)await tick();assert.equal(left(),0,'every waiting list is reached');assert.ok(times('row_number()')<=30);
 globalThis.fetch=realFetch;console.log('Records database checks passed');
