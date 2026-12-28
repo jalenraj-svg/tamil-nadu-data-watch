@@ -104,6 +104,8 @@ details.sourcecard{margin:0 0 12px;padding:8px 20px}
 @media(max-width:680px){.stat{grid-template-columns:minmax(0,1fr)}.stat .stat-art{grid-row:1;grid-column:1;width:52px;height:46px}.stat>span:nth-child(2),.stat strong,.stat small{grid-row:auto;grid-column:1;overflow-wrap:normal}.stat>span:nth-child(2){font-size:13px}
 .brand small{font-size:11px}.priority li{padding:14px}.priority li h3{padding-left:40px;min-height:30px}.bidtable th,.bidtable td{padding:9px 6px;min-width:0;font-size:13px}.years td{min-width:84px}.bidtable th,.bidtable td{overflow-wrap:break-word}.pagehead{margin-bottom:16px}.keyfacts dt{font-size:13px}
 .sectionheading{align-items:flex-start}.sectionheading>div{min-width:0;overflow-wrap:anywhere}.sectionheading .outline{flex-shrink:0}.sectionheading .outline{padding:8px 12px;font-size:13px}.footin{align-items:flex-start;flex-direction:column}input,select,textarea,.search input,.filters input,.filters select{font-size:16px}.searchico{display:none}.panel h2{font-size:19px}}
+/* Phones differ in how wide their Tamil letters are: buttons may take two lines, and a table scrolls inside its own box. */
+.bidtable{overflow-x:auto;max-width:100%}@media(max-width:680px){.outline,.chip{white-space:normal;max-width:100%}.sectionheading .outline{flex-shrink:1;min-width:0;max-width:46%}}
 /* Search filters. Wide screens show all of them; a phone shows the first few and folds the rest. */
 .actions{display:flex;gap:8px;align-items:center}#more{display:none}
 #filterNote{margin:0 0 12px;font-size:13px;color:#486250;background:#edf4ee;padding:10px 12px;border-radius:12px}

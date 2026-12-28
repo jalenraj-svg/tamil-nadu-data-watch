@@ -53,6 +53,12 @@ def main():
                         wide = page.evaluate(WIDE)
                         if wide:
                             note(wide)
+                        if width < 500:  # and once more as on a phone whose letters are wider
+                            page.evaluate("document.body.style.letterSpacing = '.07em'")
+                            wide = page.evaluate(WIDE)
+                            page.evaluate("document.body.style.letterSpacing = ''")
+                            if wide:
+                                note('with wide letters: ' + wide)
                         page.evaluate(AXE + ';0')
                         for v in page.evaluate(RUN):
                             note(v)
