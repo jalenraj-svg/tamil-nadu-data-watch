@@ -19,6 +19,14 @@ const JOBS={
     const w=written(await env.DB.prepare("UPDATE records SET extra=json_patch(coalesce(extra,'{}'),j.note) FROM (SELECT value->>'id' id,value->>'note' note FROM json_each(?1)) j WHERE records.id=j.id AND json_patch(coalesce(records.extra,'{}'),j.note) IS NOT records.extra").bind(JSON.stringify(rows)).run());
     return {bytes:50000,listed:rows.length,stored:rows.length,hash,writes:w,due:later(3*3600000)};
   },
+  // Comparisons made by the Documents workflow, and once a day the list of the next documents to compare.
+  async checks(env,j){
+    const old=j.note?JSON.parse(j.note):{},today=todayIST(),current=j.part===today.slice(0,7),due=[later(3*3600000),nextNight(30)].sort()[0],res=await env.ASSETS.fetch(new Request('https://assets.local/checks/'+j.part+'.json')),text=res.ok?await res.text():'[]',hash=await digest(text),fresh=hash!==j.hash;
+    let w=0,rows=[];if(fresh){rows=JSON.parse(text).filter(r=>r.on>=(old.last||''));w=await storeChecks(env,rows)}
+    const list=current&&(old.day!==today||w>0);if(list){await writeCache(env,'to_check',{day:today,results:await documentsToCheck(env)});w++}
+    if(!fresh&&!list)return {bytes:1000,same:true,due};
+    return {bytes:50000,listed:rows.length,stored:rows.length,hash,writes:w,note:{day:list?today:old.day,last:rows.reduce((a,r)=>r.on>a?r.on:a,old.last||'')},due};
+  },
   // Twenty random source links a day. Only a clear "not found" counts as broken; a slow server does not.
   async links(env){
     const top=(await env.DB.prepare('SELECT max(n) m FROM records').first()).m,pick=Array.from({length:20},()=>1+Math.floor(Math.random()*top)),{results}=await env.DB.prepare('SELECT id,source FROM records WHERE n IN ('+pick.join(',')+')').all(),bad=[];let ok=0,unknown=0;

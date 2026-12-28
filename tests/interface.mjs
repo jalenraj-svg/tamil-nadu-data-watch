@@ -58,11 +58,13 @@ assert.ok(!/Award date<\/dt><dd>20/.test(h),'no other date stands in for the awa
 for(const r of [order,award,act]){h=text(await draw('ta',r));assert.ok(!/\b(the|not|and|from)\b/i.test(h.replace(r.title,'')),h.match(/.{30}\b(the|not|and|from)\b.{30}/i)?.[0])}
 // How far a record is checked: nothing without the field or with an unknown word; one sentence on the page; the caption says it in both languages.
 const seen=(s,x={})=>({...order,verification:{status:s,...x}});
-assert.deepEqual(Object.keys(ui.VERIFIED),['official','pending','partial','conflict','unavailable']);
+assert.deepEqual(Object.keys(ui.VERIFIED),['listed','official','pending','partial','conflict','unavailable']);
 for(const r of [order,seen('constructor'),seen(undefined),{...order,verification:null}]){assert.ok(!(await draw('en',r)).includes('tag checked'));assert.ok(!ui.card(r).includes('tag checked'));assert.ok(!ui.caption(r).includes('Verification'))}
 for(const s of Object.keys(ui.VERIFIED))for(const l of ['en','ta']){h=await draw(l,seen(s));const [en,ta,enLine,taLine]=ui.VERIFIED[s];assert.equal(h.split('class="tag checked"').length,2,'one label, one style');assert.ok(h.includes(l==='en'?en:ta)&&h.includes(l==='en'?enLine:taLine));
-  assert.equal(ui.card(seen(s)).includes('tag checked'),s!=='official','lists are quiet about official records');const c2=ui.caption(seen(s));assert.ok(c2.includes(en)&&c2.includes(ta))}
-assert.equal(ui.VERIFIED.official[0],'Matches the official list');assert.match(ui.VERIFIED.official[2],/not proof/);
+  assert.equal(ui.card(seen(s)).includes('tag checked'),s!=='listed','lists are quiet about the usual case');const c2=ui.caption(seen(s));assert.ok(c2.includes(en)&&c2.includes(ta))}
+assert.equal(ui.VERIFIED.official[0],'Verified in the document');assert.match(ui.VERIFIED.listed[2],/not yet been compared/);
+h=await draw('en',seen('official',{facts:{ref:'ok',date:'ok',amount:'none',subject:'ok'},listRef:'G.O.(Ms) No.9',method:'ocr',checkedAt:'2026-12-20'}));for(const x of ['Same in the document: number, date, subject','official list shows G.O.(Ms) No.9','scanned page','Checked on 20 Dec 2026'])assert.ok(h.includes(x),x);
+assert.match(ui.VERIFIED.official[2],/not proof/);
 h=await draw('en',seen('conflict',{fields:['amount','<b>'],checkedAt:'2026-12-20T01:00:00Z'}));assert.match(h,/Differs: amount\. Checked on 20 Dec 2026/);
 // A page that is not on a government address is never called an official document.
 h=await draw('en',{...seen('pending'),origin:'other',source:'https://example.org/x.pdf',archive:null});assert.ok(!/official document<\/a>|Original government source|Official Government|Credited G\.O\./.test(h));assert.match(h,/Open the source page/);

@@ -32,8 +32,8 @@ for(const u of ['http://www.CMS.tn.gov.in/a%20b.pdf','https://cms.tn.gov.in/a b.
 assert.notEqual(f.linkKey('https://x.in/a?id=1'),f.linkKey('https://x.in/a?id=2'));assert.equal(f.linkKey('no address'),null);
 // Statuses without anything stored.
 const status=(r,q)=>f.verification(r,q).status;
-assert.equal(status(order()),'official');assert.equal(status(third()),'pending');assert.equal(status({origin:'nobody'}),'pending');assert.equal(status({tender_id:'1',status:'awarded',award_amount:5}),'pending');
-assert.equal(status(third({vstate:'official'})),'pending','a third-party fact is never called official');assert.equal(status(order({vstate:'conflict'})),'conflict');assert.equal(status(order({vstate:'nonsense'})),'official');
+assert.equal(status(order()),'listed');assert.equal(status(third()),'pending');assert.equal(status({origin:'nobody'}),'pending');assert.equal(status({tender_id:'1',status:'awarded',award_amount:5}),'pending');
+assert.equal(status(third({vstate:'official'})),'pending','a third-party fact is never called official');assert.equal(status(order({vstate:'conflict'})),'conflict');assert.equal(status(order({vstate:'nonsense'})),'listed');assert.equal(status(order({vstate:'official'})),'listed','only a comparison with the document makes a record official');
 
 // Official first: the third-party listing becomes a further source; nothing official changes; a repeat writes nothing.
 {const s=site();await store(s,order());const was=JSON.stringify(s.rec('go-agri-e-12-2026'));let r=await store(s,third());assert.equal(r.duplicates,1);assert.equal(s.count(),1);assert.equal(JSON.stringify(s.rec('go-agri-e-12-2026')),was);
@@ -51,7 +51,7 @@ assert.equal(status(third({vstate:'official'})),'pending','a third-party fact is
  await f.runVerify(s.env,20);assert.equal(s.rec(m.id).vstate,'partial');assert.equal((await store(s,third({amount:6e7}))).writes,0)}
 // Third party first: the official entry becomes the main record, the old values are history, the old address still works.
 for(const x of [{},{date:'2026-04-04'},{amount:9e7}]){const s=site();await store(s,third(x));assert.equal(status(s.rec('open-1')),'pending');await store(s,order());assert.equal(s.count(),1);
- const m=s.rec('go-agri-e-12-2026');assert.equal(m.origin,'portal');assert.equal(m.date,'2026-03-04');assert.equal(m.amount,null);assert.equal(m.ukey,'finance|ms-12-2026|2026-03-04');assert.equal(status(m),x.date?'conflict':x.amount?'partial':'official');
+ const m=s.rec('go-agri-e-12-2026');assert.equal(m.origin,'portal');assert.equal(m.date,'2026-03-04');assert.equal(m.amount,null);assert.equal(m.ukey,'finance|ms-12-2026|2026-03-04');assert.equal(status(m),x.date?'conflict':x.amount?'partial':'listed');
  assert.equal(s.rec('open-1').same_as,m.id);assert.equal(s.one('SELECT source x FROM record_sources WHERE record_id=?',m.id).x,'https://open.example/item/1');const old=JSON.parse(s.one('SELECT before x FROM revisions WHERE record_id=?',m.id).x);assert.equal(old.origin,'open');if(x.date)assert.equal(old.date,x.date);
  assert.equal((await f.getRecord(s.env,'open-1')).id,m.id);for(const y of [order(),third(x)])assert.equal((await store(s,y)).writes,0)}
 // Both orders give the same main record, also when the two share the address made from the official file name.
@@ -70,7 +70,7 @@ for(const flip of [false,true]){const s=site(),l=[order(),third({id:'go-agri-e-1
 // The repair of amounts reads subjects only of official records.
 {const s=site();await store(s,third({amount:6e7}));await f.recheckRecords(s.env);assert.equal(s.rec('open-1').amount,6e7)}
 // Everything works before the migration, too.
-{const s=site(files.findIndex(x=>x.startsWith('0006')));await store(s,order());assert.equal((await store(s,third({date:'2026-04-04'}))).duplicates,1);assert.equal(s.rec('go-agri-e-12-2026').date,'2026-03-04');assert.equal((await store(s,order())).writes,0);assert.equal(await f.enqueueVerify(s.env,[order()]),0);assert.deepEqual({...await f.runVerify(s.env,5)},{checked:0,changed:0,writes:0,bytes:0});assert.equal((await f.verificationOf(s.env,order())).status,'official')}
+{const s=site(files.findIndex(x=>x.startsWith('0006')));await store(s,order());assert.equal((await store(s,third({date:'2026-04-04'}))).duplicates,1);assert.equal(s.rec('go-agri-e-12-2026').date,'2026-03-04');assert.equal((await store(s,order())).writes,0);assert.equal(await f.enqueueVerify(s.env,[order()]),0);assert.deepEqual({...await f.runVerify(s.env,5)},{checked:0,changed:0,writes:0,bytes:0});assert.equal((await f.verificationOf(s.env,order())).status,'listed')}
 // The migration queues the entries of the old index and large official amounts, and marks nothing else.
 {const s=site(files.length,sql=>{for(const [id,o,a] of [['i1','index',null],['big','portal',2e9],['small','portal',5]])sql.prepare("INSERT INTO records(id,grp,kind,ref,dept,title,date,amount,source,archive,origin) VALUES(?,'o','go','r','d','t','2026-01-01',?,'https://cms.tn.gov.in/x.pdf','a',?)").run(id,a,o)});
  assert.deepEqual(s.sql.prepare('SELECT record_id r,prio p FROM verify_queue ORDER BY 1').all().map(x=>({...x})),[{r:'big',p:1},{r:'i1',p:3}]);assert.equal(s.rec('i1').link_key,f.linkKey('https://cms.tn.gov.in/x.pdf'))}
@@ -83,14 +83,14 @@ const due=s=>s.sql.exec("UPDATE verify_queue SET due='2000-01-01'"),q=(s,id)=>s.
 {const s=site();await store(s,...many(6));s.sql.exec("UPDATE verify_queue SET prio=0 WHERE record_id='t5';UPDATE verify_queue SET prio=1 WHERE record_id='t4'");due(s);asked=[];await f.runVerify(s.env,2);assert.deepEqual(asked.map(x=>x[0].match(/t\d/)[0]).sort(),['t4','t5']);assert.ok(asked.every(x=>x[1]==='HEAD'));
  asked=[];const both=await Promise.all([f.runVerify(s.env,3),f.runVerify(s.env,3)]);assert.equal(new Set(asked.map(x=>x[0])).size,asked.length);assert.ok(both[0].checked+both[1].checked<=4);await f.runVerify(s.env,20);assert.equal(s.one('SELECT count(*) c FROM verify_queue WHERE checked_at IS NULL').c,0);
  due(s);s.sql.exec("UPDATE verify_queue SET claimed_until='2999'");assert.equal((await f.runVerify(s.env,20)).checked,0);s.sql.exec("UPDATE verify_queue SET claimed_until='2001'");assert.equal((await f.runVerify(s.env,20)).checked,6)}
-// The official document opens: partly verified, and the next check is further away each time. Nothing due costs nothing.
-{const s=site();await store(s,third({source:pdf}));const r=await f.runVerify(s.env,20);assert.equal(r.checked,1);assert.equal(r.changed,1);assert.equal(s.rec('open-1').vstate,'partial');const days=()=>(Date.parse(q(s,'open-1').due)-Date.now())/864e5;assert.ok(days()>29);
+// The official document opens: that is noted, but it verifies nothing. The next check is further away each time. Nothing due costs nothing.
+{const s=site();await store(s,third({source:pdf}));const r=await f.runVerify(s.env,20);assert.equal(r.checked,1);assert.equal(r.changed,0);assert.equal(s.rec('open-1').vstate,null);const days=()=>(Date.parse(q(s,'open-1').due)-Date.now())/864e5;assert.ok(days()>29);
  assert.equal((await f.runVerify(s.env,20)).writes,0);due(s);s.sql.prepare('UPDATE verify_queue SET checked_at=?').run(new Date(Date.now()-50*864e5).toISOString());const again=await f.runVerify(s.env,20);assert.ok(days()>95);assert.equal(again.changed,0)}
 // Failures: tried again with growing gaps, never a conflict, "unavailable" only after several tries, and back once the document opens.
 for(const bad of [()=>new Response('',{status:403}),()=>new Response('',{status:404}),()=>{throw Error('timeout')},()=>new Response('page',{headers:{'content-type':'text/html'}})]){const s=site(),good=answer;await store(s,third({source:pdf}),order({id:'off',ref:'G.O.(Ms) No.2',title:'Loan for metro rail',amount:2e9}));answer=bad;let last=0;
  for(let i=0;i<4;i++){due(s);await f.runVerify(s.env,20);const gap=Date.parse(q(s,'open-1').due)-Date.now();assert.ok(gap>last*1.5);last=gap;assert.equal(s.rec('open-1').vstate,i<3?null:'unavailable')}
- assert.equal(q(s,'open-1').checked_at,null);let gone=false;try{gone=bad().status===404}catch{}assert.equal(status(s.rec('off')),gone?'unavailable':'official','an official fact is not doubted because its site is slow');
- answer=good;due(s);await f.runVerify(s.env,20);assert.equal(s.rec('open-1').vstate,'partial');assert.equal(s.rec('off').vstate,null)}
+ assert.equal(q(s,'open-1').checked_at,null);let gone=false;try{gone=bad().status===404}catch{}assert.equal(status(s.rec('off')),gone?'unavailable':'listed','an official fact is not doubted because its site is slow');
+ answer=good;due(s);await f.runVerify(s.env,20);assert.equal(s.rec('open-1').vstate,null);assert.equal(s.rec('off').vstate,null)}
 // A struggling site is left alone after two failures; the others are not counted as tried.
 {const s=site(),good=answer;await store(s,...many(12));answer=()=>new Response('',{status:503});asked=[];await f.runVerify(s.env,20);assert.ok(asked.length<=5);assert.ok(s.one('SELECT count(*) c FROM verify_queue WHERE tries=0').c>=7);answer=good}
 // Without an official link and without a match it stays pending. A later official match in the table is linked by the queue itself.
