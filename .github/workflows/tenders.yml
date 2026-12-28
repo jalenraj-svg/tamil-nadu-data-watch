@@ -24,6 +24,9 @@ jobs:
       - id: awards
         run: node --max-old-space-size=6000 scripts/awards-quality.mjs "$RUNNER_TEMP/bulk"
         continue-on-error: true
+      - id: insights
+        run: pip install -q duckdb && python scripts/tender-insights.py "$RUNNER_TEMP/parquet"
+        continue-on-error: true
       - name: Save what changed
         run: |
           git add public/data/tenders public/checks/awards.json public/checks/awards-years.json
@@ -34,5 +37,5 @@ jobs:
           scripts/publish-tested.sh tenders rebase
         env: { GH_TOKEN: "${{ github.token }}" }
       # One failed part does not lose the other, but the run is still shown as failed.
-      - if: steps.counts.outcome == 'failure' || steps.awards.outcome == 'failure'
+      - if: steps.counts.outcome == 'failure' || steps.awards.outcome == 'failure' || steps.insights.outcome == 'failure'
         run: exit 1

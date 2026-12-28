@@ -90,7 +90,7 @@ function cardStory(r,ta){
     if(!items.length&&clean!==title)add(['Official subject','அதிகாரப்பூர்வ தலைப்பு'],clean);
   }
   if(r.story?.title)title=r.story.title[ta?1:0]||r.story.title[0];
-  const subject=!crop&&!r.tender_id&&items.length&&!ta&&clean!==title&&!items.some(x=>x.value===clean)&&clean.length>40?clean:'';
+  const subject=!r.story&&!crop&&!r.tender_id&&items.length&&!ta&&clean!==title&&!items.some(x=>x.value===clean)&&clean.length>40?clean:'';
   return {title,subject,items:items.slice(0,4)};
 }
 // Two amounts only when each is explicit. Separate financial sanctions, administrative approvals, estimates and awards.
