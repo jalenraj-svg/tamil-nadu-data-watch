@@ -58,9 +58,9 @@ def count(folder, doubtful):
       FROM (SELECT *, {clean} name FROM t WHERE winner IS NOT NULL AND NOT cancelled) WHERE regexp_matches(lower(name),?) AND length(name) BETWEEN 5 AND 90 GROUP BY 1 HAVING sum(paid)>0 ORDER BY paid DESC LIMIT 250""", FIRM)
     out['largest'] = rows(f"SELECT id, title, org, CASE WHEN regexp_matches(lower(winner),?) THEN winner END winner, est, paid, strftime(awarded,'%Y-%m-%d') awarded FROM t WHERE paid>0 AND NOT cancelled ORDER BY paid DESC LIMIT 100", FIRM)
     out['changes'] = rows("SELECT coalesce(nullif(trim(kind),''),'Not stated') name, count(*) n, count(DISTINCT tender_id) tenders FROM corrigenda GROUP BY 1 ORDER BY n DESC LIMIT 12")
-    out['series'] = rows("""SELECT s.series_id id, s.org, s.label, s.n_years years, s.n_tenders tenders, s.first_fy, s.last_fy, list({'fy':m.fy,'n':m.n,'paid':m.paid,'est':m.est} ORDER BY m.fy) by_year FROM series s
+    out['series'] = rows("""SELECT s.series_id id, s.org, s.label, s.n_years AS "years", s.n_tenders AS tenders, s.first_fy, s.last_fy, list({'fy':m.fy,'n':m.n,'paid':m.paid,'est':m.est} ORDER BY m.fy) by_year FROM series s
       JOIN (SELECT series_id, fy, count(*) n, round(sum(t.paid)) paid, round(sum(t.est)) est FROM series_members JOIN t ON t.id=series_members.tender_id GROUP BY 1,2) m ON m.series_id=s.series_id
-      GROUP BY ALL ORDER BY years DESC, tenders DESC LIMIT 300""")
+      GROUP BY ALL ORDER BY s.n_years DESC, s.n_tenders DESC LIMIT 300""")
     out['metro_awards'] = rows("SELECT ref_no ref, department, work, contractor, value_inr AS \"value\", awarded_date awarded, tender_id FROM cmrl_awards ORDER BY awarded_date DESC NULLS LAST")
     out['totals'] = {t: db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in TABLES}
     return out
