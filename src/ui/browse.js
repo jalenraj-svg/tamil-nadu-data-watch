@@ -1,13 +1,13 @@
 let recentWait=null;
 function row(r){
-  const isAward=awarded(r),live=isTender(r)&&(r.status==='live'||r.deadline_changed_at),meta=[esc(isTender(r)?orgName(r.organisation)||missing():dept(r)),esc(r.ref||r.tender_id),esc(recordDate(r))];const day=isTender(r)&&dateConflict(r)?null:dateOf(r);if(inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(!isAward&&dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
+  const isAward=awarded(r),live=isTender(r)&&(r.status==='live'||r.deadline_changed_at),meta=metaLine(r).map(esc);const day=isTender(r)&&dateConflict(r)?null:dateOf(r);if(inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(!isAward&&dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
   let extra='';
   if(isAward)extra='<p class="meta"><strong>'+tr('Winning bidder: ','வெற்றி பெற்ற ஏலதாரர்: ')+'</strong>'+esc(awardWinner(r))+'</p>';
   else if(live&&r.closing_at)extra='<p class="meta due"><strong>'+esc(closesIn(r.closing_at))+'</strong> · '+esc(dateTime(r.closing_at))+(r.deadline_changed_at?'<br><s>'+esc(dateTime(r.first_closing_at))+'</s> → <strong>'+esc(dateTime(r.closing_at))+'</strong>':'')+(r.notices?' · <span class="tag amber">'+tr('Amendment notice','திருத்த அறிவிப்பு')+'</span>':'')+'</p>';
   else if(r.status==='cancelled')extra='<p class="meta"><strong>'+tr('Cancelled','ரத்து')+(r.cancelled_at?': ':'')+'</strong>'+esc(r.cancelled_at?niceDate(r.cancelled_at):'')+(r.cancellation_note?' · '+esc(r.cancellation_note):'')+'</p>';
   const amount=isAward?esc(awardAmount(r))+'<small>'+tr('Awarded value','ஒப்பந்தத் தொகை')+'</small><small>'+tr('Estimate: ','மதிப்பீடு: ')+esc(displayValue(r))+'</small>':value(r)!=null||r.amountAmbiguous||isTender(r)?esc(displayValue(r))+'<small>'+esc(amountLabel(r))+'</small>':'';
   return '<article class="recordrow"><div class="topic" aria-hidden="true">'+themeIcon(r)+'</div><div><span class="tag '+badgeClass(r)+'">'+esc(statusText(r))+'</span><h3'+langOf(title(r))+'>'+linkTo(r,'plain clamp',esc(title(r)))+'</h3><div class="meta">'+meta.join(' · ')+'</div>'+extra+'</div><div class="amount">'+amount+'</div>'+linkTo(r,'outline view',tr('View record','காண்க'))+'</article>'}
-const loading=slow=>'<div class="skeleton">'+(slow?tr('Loading records… The tender archive can take up to 30 seconds.','பதிவுகள் ஏற்றப்படுகின்றன… ஒப்பந்தக் காப்பகம் 30 விநாடிகள் வரை எடுக்கலாம்.'):tr('Loading records…','பதிவுகள் ஏற்றப்படுகின்றன…'))+'</div>';
+const loading=slow=>'<div class="skeleton">'+(slow?tr('Loading records… The tender archive can take up to 30 seconds.','பதிவுகள் ஏற்றப்படுகின்றன… ஒப்பந்தப்புள்ளிக் காப்பகம் 30 விநாடிகள் வரை எடுக்கலாம்.'):tr('Loading records…','பதிவுகள் ஏற்றப்படுகின்றன…'))+'</div>';
 // Next steps for an empty result, from what is already on the page: no further search is made to suggest them.
 function nextSteps(view){
   const q=$('#query').value.trim(),w=q.split(/\s+/),steps=activeFilters().map(f=>['data-drop="'+f.id+'"',tr('Without ','நீக்கு: ')+f.label+': '+f.text]);
@@ -17,7 +17,7 @@ function nextSteps(view){
   if(q&&view!=='all')steps.push(['data-more="all"',tr('Search all record types','அனைத்து வகைப் பதிவுகளிலும் தேடு')]);
   return steps.length?'<div class="steps"><p><strong>'+tr('You can try','இவற்றை முயலலாம்')+'</strong></p>'+steps.map(([a,n])=>'<button type="button" class="outline" '+a+'>'+esc(n)+'</button>').join('')+'</div>':''}
 const nothing=(steps='')=>'<div class="empty"><img src="/no-results.webp" alt="" width="150" height="110">'+tr('No records found in the available source. This does not prove no such record exists.','கிடைக்கும் ஆதாரத்தில் பதிவுகள் இல்லை. அதனால் அத்தகைய பதிவு இல்லை என்று பொருளல்ல.')+steps+'</div>';
-const savedAt=d=>d?new Date(d).toLocaleString('en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST':'';
+const savedAt=d=>d?new Date(d).toLocaleString(lang==='ta'?'ta-IN':'en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST':'';
 // Request for one list; the same one serves pages and downloads.
 // One party can have several terms. The tender archive accepts one period at a time, so tender lists offer single terms.
 function fillGovernments(view){const ta=lang==='ta',chosen=$('#gov').value,terms=TERMS.filter(t=>!t.next||t.next>(tenderView(view)?'2010':view==='gazette'?'2008':'1963')).reverse(),opt=(v,n)=>'<option value="'+v+'">'+esc(n)+'</option>';
@@ -34,7 +34,7 @@ function sourceNote(view,d){
   const parts=[tr('TN eProcurement portal records, via a public archive','அரசு மின்-கொள்முதல் தளப் பதிவுகள், பொதுக் காப்பகம் வழியாக')];
   if(view==='deadlines'&&d.watchingSince)parts.push(tr('checked ','சரிபார்த்தது ')+savedAt(d.updated),...(showMode==='changed'?[tr('changes noticed since ','மாற்றங்கள் கவனிக்கப்படுவது: ')+niceDate(d.watchingSince)]:[]));
   else parts.push(warningText(d.warning)||(d.updated?tr('saved copy, ','சேமித்த நகல், ')+savedAt(d.updated):tr('live archive','நேரடிக் காப்பகம்')));
-  if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தங்கள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தங்கள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
+  if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
 let cursors={},cursorFor='';
 async function browse(){
   const seq=++sequence,view=currentPage;syncMore(false);filterNote(view);if(view==='all')return browseAll(seq);

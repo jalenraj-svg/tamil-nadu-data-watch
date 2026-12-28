@@ -1,12 +1,13 @@
 // Documents waiting to be read, for the text-extraction workflow: the priority list only.
-async function priorityDocument(env,id){
+async function priorityDocument(env,id,method='GET'){
   const list=(await readCache(env,'priority'))?.data?.results||[],r=list.slice(0,10).find(x=>x.id===id);if(!r)return json({error:'Only documents on the priority list are available here.'},404);
   if(!allowedLink(r.source))return json({error:'Not an official address.'},404);
-  const f=await fetch(r.source,{headers:{'User-Agent':AGENT},signal:AbortSignal.timeout(25000)});if(!f.ok)return json({error:'Source HTTP '+f.status},502);
+  const f=await fetch(r.source,{method,headers:{'User-Agent':AGENT},signal:AbortSignal.timeout(25000)});if(!f.ok)return json({error:'Source HTTP '+f.status},502);
   // A redirect may not lead away from the official sites, and an error page is not a document.
   if((f.url&&!allowedLink(f.url))||/^text\/html/i.test(f.headers.get('content-type')||''))return json({error:'The source did not return a document.'},502);
   if(Number(f.headers.get('content-length')||0)>15e6)return json({error:'Document too large.'},413);
-  return new Response(f.body,{headers:{'content-type':'application/pdf','cache-control':'public, max-age=86400','x-robots-tag':'noindex','x-content-type-options':'nosniff'}});
+  const size=f.headers.get('content-length'),modified=f.headers.get('last-modified');
+  return new Response(method==='HEAD'?null:f.body,{headers:{...(size?{'x-source-size':size}:{}),...(modified?{'x-source-modified':modified}:{}),'content-type':'application/pdf','cache-control':'public, max-age=86400','x-robots-tag':'noindex','x-content-type-options':'nosniff'}});
 }
 // Routes for this module; null lets the main handler continue.
 async function recordRoutes(req,env,u){
@@ -15,7 +16,7 @@ async function recordRoutes(req,env,u){
   if(path.startsWith('/api/record/')){const r=await getRecord(env,decodePath(path.slice(12)));return r?json(r,200,300):json({error:'Record not found.'},404)}
   if(path==='/api/home')return storedJson(env,'home',300);
   if(path==='/api/priority')return storedJson(env,'priority',900);
-  const pd=path.match(/^\/api\/priority\/(.+)\.pdf$/);if(pd)return priorityDocument(env,decodePath(pd[1]));
+  const pd=path.match(/^\/api\/priority\/(.+)\.pdf$/);if(pd)return priorityDocument(env,decodePath(pd[1]),req.method==='HEAD'?'HEAD':'GET');
   // Infographic drawn on request from the record's fields. Nothing is generated ahead or stored for each record.
   const card=path.match(/^\/card\/(tender\/)?(.+)\.svg$/);
   if(card){const id=decodePath(card[2]);let r=null;if(card[1]){if(/^[a-zA-Z0-9_-]{1,100}$/.test(id))try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();r={...r,...awardInfo(r)}}catch{}}else r=await getRecord(env,id,false);

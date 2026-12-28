@@ -77,7 +77,7 @@ async function searchRecords(env,p){
   const cursor=str(p.get('cursor')).match(/^(?:([0-2])\.)?(\d{4}(?:-\d{2}-\d{2})?)\.(\d+)$/),useCursor=cursor&&!exporting&&!!rank===(cursor[1]!=null);
   if(useCursor){const d=bind(cursor[2]),n=bind(Number(cursor[3])),later='(r.date<'+d+' OR (r.date='+d+' AND r.n>'+n+'))',k=rank&&bind(Number(cursor[1]));where.push(rank?'(rank_>'+k+' OR (rank_='+k+' AND '+later+'))':later)}
   const filtered=where.length?' WHERE '+where.join(' AND '):'',simple=grp&&countWhere.length===(kind?3:2)&&(!kind||GROUPS[grp].includes(kind));
-  const limit=Math.max(1,Math.min(exporting?500:50,Number(p.get('limit'))||20)),offset=Math.max(0,Math.min(100000,Math.floor(Number(p.get('offset'))||0)));
+  const limit=whole(p.get('limit'),1,exporting?500:50,20),offset=whole(p.get('offset'),0,100000,0);
   const list=env.DB.prepare('SELECT r.*'+(rank?','+rank+' rank_':'')+' FROM '+from+filtered+(exporting?' ORDER BY r.n LIMIT '+limit:' ORDER BY '+(rank?'rank_,':'')+'r.date DESC,r.n LIMIT '+limit+' OFFSET '+(useCursor?0:offset))).bind(...args);
   let count=null,groups;let saved=simple?(await readCache(env,'home'))?.data:null;if(saved&&!GROUPS[grp].some(k=>saved.years?.[k]))saved=null;
   const statements=[list];

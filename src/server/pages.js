@@ -41,11 +41,13 @@ async function sitemap(env,origin,part){
 async function deadlines(env,p){
   const mode=p.get('mode')==='changed'?'changed':'closing',now=new Date(Date.now()+19800000).toISOString().slice(0,19),where=[],args=[];
   if(mode==='closing'){args.push(now);where.push('closing_at>?1');const days=whole(p.get('days'),0,90,0);if(days){args.push(new Date(Date.now()+19800000+days*DAY).toISOString().slice(0,19));where.push('closing_at<=?'+args.length)}}else where.push('changed_at IS NOT NULL');
+  // A tender that the archive has since cancelled or awarded is no longer open.
+  if(mode==='closing')where.push("(outcome IS NULL OR outcome='relisted')");
   if(p.get('org')){args.push(p.get('org').slice(0,150));where.push('org=?'+args.length)}
   const q=str(p.get('q')).slice(0,100);if(q){args.push('%'+q.replace(/[%_]/g,' ')+'%');where.push('(title LIKE ?'+args.length+' OR tender_id LIKE ?'+args.length+')')}
   if(p.get('notices')==='1')where.push('notices>0');
   const limit=whole(p.get('limit'),1,50,20),offset=whole(p.get('offset'),0,20000,0),w=' WHERE '+where.join(' AND ');
   const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+' LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,min(done_at) f FROM jobs WHERE name>='watch:' AND name<'watch;'")]);
-  return {count:total.results[0].c,updated:last.results[0].d,watchingSince:last.results[0].f,results:list.results.map(t=>({tender_id:t.tender_id,title:t.title,organisation:t.org,value_inr:t.value,published_at:t.published_at,closing_at:t.closing_at,first_closing_at:t.first_closing_at,deadline_changed_at:t.changed_at,notices:t.notices,status:'live'}))};
+  return {count:total.results[0].c,updated:last.results[0].d,watchingSince:last.results[0].f,results:list.results.map(t=>({tender_id:t.tender_id,title:t.title,organisation:t.org,value_inr:t.value,published_at:t.published_at,closing_at:t.closing_at,first_closing_at:t.first_closing_at,deadline_changed_at:t.changed_at,notices:t.notices,...(t.outcome&&t.outcome!=='relisted'?{status:t.outcome,outcome_at:t.outcome_at}:{status:'live'})}))};
 }
 async function deadlineHistory(env,id){try{const w=await env.DB.prepare('SELECT first_closing_at,closing_at,changed_at FROM tender_watch WHERE tender_id=? AND changed_at IS NOT NULL').bind(id).first();return w?{first:w.first_closing_at,current:w.closing_at,noticed:w.changed_at}:null}catch{return null}}
