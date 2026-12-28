@@ -9,6 +9,8 @@ async function priorityDocument(env,id,method='GET'){
   const size=f.headers.get('content-length'),modified=f.headers.get('last-modified');
   return new Response(method==='HEAD'?null:f.body,{headers:{...(size?{'x-source-size':size}:{}),...(modified?{'x-source-modified':modified}:{}),'content-type':'application/pdf','cache-control':'public, max-age=86400','x-robots-tag':'noindex','x-content-type-options':'nosniff'}});
 }
+// The same reusable raster illustration used for the on-page PNG. No remote image calls or database writes.
+async function cardArt(env,origin,r){try{const pic=cardIllustration(await images(env,origin),r);if(!pic||!env.ASSETS)return {data:'',etag:''};const res=await env.ASSETS.fetch(new Request(origin+pic.path));if(!res.ok)return {data:'',etag:''};const mime=res.headers.get('content-type')?.split(';')[0];if(!/^image\/(?:png|jpeg|webp)$/.test(mime||'')||Number(res.headers.get('content-length')||0)>400000)return {data:'',etag:''};const bytes=new Uint8Array(await res.arrayBuffer());if(bytes.length>400000)return {data:'',etag:''};let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));return {data:'data:'+mime+';base64,'+btoa(bin),etag:pic.path+(res.headers.get('etag')||'')};}catch{return {data:'',etag:''}}}
 // Routes for this module; null lets the main handler continue.
 async function recordRoutes(req,env,u){
   const path=u.pathname;
@@ -20,8 +22,8 @@ async function recordRoutes(req,env,u){
   // Infographic drawn on request from the record's fields. Nothing is generated ahead or stored for each record.
   const card=path.match(/^\/card\/(tender\/)?(.+)\.svg$/);
   if(card){const id=decodePath(card[2]);let r=null;if(card[1]){if(/^[a-zA-Z0-9_-]{1,100}$/.test(id))try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();r={...r,...awardInfo(r)}}catch{}}else r=await getRecord(env,id,false);
-    if(!r)return json({error:'Record not found.'},404);const tag='"'+'cm-v1-'+revision(r)+(r.amountKind||'')+(infographicOfficeDay(r)||'')+(u.searchParams.get('lang')==='ta'?'t':'e')+'"',headers={'content-type':'image/svg+xml; charset=utf-8','cache-control':'public, max-age=86400','etag':tag,'x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src data:"};
-    return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta'),{headers})}
+    if(!r)return json({error:'Record not found.'},404);const art=await cardArt(env,u.origin,r),tag='"'+'editorial-v2-'+revision({...r,title:JSON.stringify([r.title,r.shortTitle,r.titleTa,r.summary,r.summaryTa,r.metric,r.metricTa,r.facts,r.documentAmount,r.amountBreakdown,r.award_winner,r.award_date,r.cancelled_at,art.etag])})+(r.amountKind||'')+(infographicOfficeDay(r)||'')+(u.searchParams.get('lang')==='ta'?'t':'e')+'"',headers={'content-type':'image/svg+xml; charset=utf-8','cache-control':'public, max-age=86400','etag':tag,'x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src data:"};
+    return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta',art.data),{headers})}
   if(path==='/api/documents-to-check')return storedJson(env,'to_check',300);
   if(path==='/api/sources')return json(sourceList(),200,3600);
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
