@@ -19,7 +19,7 @@ let failGazette=false;
 route=u=>{const x=new URL(u),dec=k=>atob(x.searchParams.get(k)||'');
  if(x.pathname==='/go.php'){if(dec('dep_id')!=='6')return new Response(page([]));return new Response(dec('year')==='2026'?page(ctax,[2026,2025]):page([go('05-05-2025','Lr.Ms.No.182','Older letter','l_182.pdf'),go('06-05-2025','G.O.(Ms) No.77','Reuses a file listed in 2026','ctax_e_164_2026.pdf')]))}
  if(x.pathname==='/godept_list.php')return new Response(`<a href='go.php?dep_id=${btoa('99')}&year=x'>New Test Department</a>`);
- if(x.pathname==='/extra_ordinary_lists.php')return failGazette?new Response('',{status:500}):new Response(dec('id')==='2026'?'<table>'+gx(3,'02-11-2026')+gx(1,'01-11-2026')+'</table>':'<table></table>');
+ if(x.pathname==='/extra_ordinary_lists.php')return failGazette?new Response('',{status:500}):new Response(dec('id')==='2026'?'<table>'+gx(3,'02-11-2026')+gx(1,'01-11-2026')+'<tr><td>9</td><td>01-01-1970</td><td><a href="extraordinary/2026/"> </a></td><td></td><td></td><td></td><td></td>'+'</table>':'<table></table>');
  if(x.pathname==='/Gazette_Publications_2008.php')return new Response('<table></table>');
  if(x.hostname==='api.reclaim.city'){if(x.searchParams.get('status')==='live')return Response.json({count:1,results:x.searchParams.get('offset')==='0'?[{tender_id:'T_1',title:'Road work',organisation:'Highways',closing_at:closing,published_at:'2026-12-01',corrigenda:[{title:'x'}]}]:[]});return Response.json({count:10,results:[]})}
  return new Response('',{status:404})};
@@ -46,6 +46,10 @@ assert.match(await (await get('/sitemap-1.xml')).text(),new RegExp('/record/'+id
 // Coverage reports the gap in Gazette numbers.
 const cov=await (await get('/api/coverage')).json();assert.deepEqual(cov.gazette.find(g=>g.edition==='extraordinary'&&g.year===2026).gaps,[2]);
 assert.ok((await (await get('/api/home')).json()).latest.orders.length);
+assert.equal(sql.prepare("SELECT listed||'/'||stored x FROM jobs WHERE name='extraordinary:2026'").get().x,'2/2');
+// Spellings of one department are filtered and shown as one.
+sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin) VALUES('t1','g','extraordinary','X','FINANCE DEPARTMENT (Salaries)','a','2020-01-01','s','a','gazette'),('t2','g','extraordinary','X','FINANCE','b','2020-01-02','s','a','gazette')");sql.exec("DELETE FROM source_cache WHERE name='coverage'");sql.exec("UPDATE jobs SET due='2999'");await tick();
+const fin=await search('group=gazette&dept=Finance');assert.equal(fin.count,2);assert.equal(fin.results[0].department,'Finance');
 // Failures and empty lists keep earlier records; corrections update in place; nothing is deleted.
 const before=count();failGazette=true;ctax=[];sql.exec("UPDATE jobs SET due='2000-01-01',hash=NULL WHERE kind IN ('extraordinary','go')");for(let i=0;i<150;i++)await tick();
 assert.equal(count(),before);assert.match(sql.prepare("SELECT error FROM jobs WHERE name='extraordinary:2026'").get().error,/500/);assert.match(sql.prepare("SELECT error FROM jobs WHERE name='go:6:2026'").get().error,/empty/);
