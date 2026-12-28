@@ -9,6 +9,13 @@ const STORAGE_LIMIT=420e6;
 const slug=s=>str(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const plain=s=>unentity(str(s).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
 const deptName=s=>str(s).replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s+(Department|Dept\.?)\.?$/i,'').trim()||'Not stated';
+// One name for the many ways the official lists write a department: capitals, addresses, section names, typing slips.
+const DEPT_KEYS=new Map(Object.values(DEPTS).map(d=>[slug(d),d]));
+const canonCache=new Map();
+function canonDept(raw){let out=canonCache.get(raw);if(out)return out;let s=str(raw).replace(/lesislative/i,'Legislative').replace(/\s*,?\s*(Chepauk|Fort St\.? George|Secretariat)?\s*,?\s*Chennai\s*[-–—]*\s*[\d ]*\.?\s*$/i,'').replace(/\s+(Department|Dept\.?)\s*(\([^)]*\))?\.?$/i,'').replace(/[\s,.]+$/,'').trim();
+  if(/legislative assembly/i.test(s))s='Tamil Nadu Legislative Assembly Secretariat';else if(/election commission of india/i.test(s))s='Election Commission of India';else if(/state election commission/i.test(s))s='Tamil Nadu State Election Commission';
+  const known=DEPT_KEYS.get(slug(s));if(known)s=known;else if(s===s.toUpperCase())s=s.toLowerCase().replace(/(^|[\s(,.\/-])([a-z])/g,(_,a,b)=>a+b.toUpperCase()).replace(/ (And|Of|The|For|In)(?= )/g,x=>x.toLowerCase());
+  out=s||str(raw);if(canonCache.size<3000)canonCache.set(raw,out);return out}
 const docName=u=>{try{return decodeURIComponent(new URL(u).pathname.split('/').pop()).toLowerCase().replace(/\.pdf$/,'').trim()}catch{return ''}};
 const goPage=(dept,year)=>GO_PORTAL+'?dep_id='+btoa(String(dept))+'&year='+btoa(String(year));
 // "G.O.(Ms) No.164" of 2026 becomes ms-164-2026. Used only to suggest related records, together with the department.
@@ -69,7 +76,8 @@ async function seedJobs(env){
   for(const d of Object.keys(DEPTS))rows.push(['go:'+d+':'+y,'go',d,DEPTS[d],y,0,now]);
   for(let g=y;g>=GAZETTE_FIRST_YEAR;g--)for(const k of ['extraordinary','ordinary'])rows.push([k+':'+g,k,null,null,g,g===y?0:1,now]);
   for(let t=y;t>=TENDER_FIRST_YEAR;t--)rows.push(['tcount:'+t,'tcount',null,null,t,2,now]);
-  for(let p=0;p<WATCH_PAGES;p++)rows.push(['watch:'+p,'watch',String(p),null,null,3,now]);
+  // The 2,000 tenders closing soonest come first.
+  for(let p=0;p<WATCH_PAGES;p++)rows.push(['watch:'+p,'watch',String(p),null,null,p<20?0:3,now]);
   return addJobs(env,rows);
 }
 async function digest(text){const h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(text));return [...new Uint8Array(h)].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('')}
@@ -93,7 +101,7 @@ const JOBS={
     if(hash===j.hash)return {bytes:html.length,same:true};
     const p=(extra?parseExtra:parseOrdinary)(parseRows(html,url),url,0);if(!p.records.length&&j.stored)throw Error('Official list came back empty; earlier records kept');
     const rows=p.records.map(gazetteRow),writes=await storeRecords(env,rows,false);
-    return {bytes:html.length*3,writes,listed:p.observedRows,stored:rows.length,hash,note:issueGaps(rows)};
+    return {bytes:html.length*3,writes,listed:p.observedRows,stored:rows.length,hash,note:{...issueGaps(rows),...(p.blank?{blank:p.blank}:{})}};
   },
   // Counts reported by the tender archive. They are the archive's totals, not records copied here.
   async tcount(env,j){
@@ -125,7 +133,7 @@ async function runQueue(env){
     if(ran&&(bytes>450000||Date.now()-start>25000))break;
     // One failure means that source is struggling: leave it until the next run and use the time for the others.
     if(stalled.has(j.kind))continue;
-    if(j.prio>0&&(used+writes>WRITE_BUDGET||size>STORAGE_LIMIT))continue;ran++;
+    if(j.prio>0&&!['tcount','depts'].includes(j.kind)&&(used+writes>WRITE_BUDGET||size>STORAGE_LIMIT))continue;ran++;
     // Leased first: a run that is cut off is retried later instead of repeating at once.
     await env.DB.prepare('UPDATE jobs SET due=?,tries=tries+1 WHERE name=?').bind(later(Math.min(DAY,180000*2**j.tries)),j.name).run();
     try{const r=await JOBS[j.kind](env,j);bytes+=r.bytes;writes+=(r.writes||0)+4;const due=j.kind==='depts'?later(7*DAY):j.kind==='watch'||j.kind==='index'?nextNight(15):nextDue(j.year);
@@ -140,18 +148,23 @@ async function runQueue(env){
 async function buildCoverage(env,working=false){
   const batch=await env.DB.batch([
     env.DB.prepare("SELECT kind,CAST(substr(date,1,4) AS INTEGER) y,count(*) c FROM records GROUP BY 1,2"),
-    env.DB.prepare("SELECT grp,dept,count(*) c FROM records GROUP BY 1,2 HAVING c>1 ORDER BY c DESC LIMIT 400"),
+    env.DB.prepare("SELECT grp,dept,count(*) c FROM records GROUP BY 1,2 ORDER BY c DESC LIMIT 3000"),
     env.DB.prepare("SELECT * FROM records WHERE grp='o' ORDER BY date DESC,n LIMIT 6"),
     env.DB.prepare("SELECT * FROM records WHERE grp='g' ORDER BY date DESC,n LIMIT 6"),
     env.DB.prepare("SELECT name,kind,part,label,year,listed,stored,note,error,done_at FROM jobs WHERE kind<>'watch'"),
-    env.DB.prepare("SELECT count(*) c,sum(changed_at IS NOT NULL) changed,min(first_closing_at) f FROM tender_watch")]),[years,depts,latestO,latestG,jobs,watch]=batch.map(r=>r.results),latestMeta=batch.at(-1).meta;
+    env.DB.prepare("SELECT count(*) c,sum(changed_at IS NOT NULL) changed,min(first_closing_at) f FROM tender_watch")]),[years,rawDepts,latestO,latestG,jobs,watch]=batch.map(r=>r.results),latestMeta=batch.at(-1).meta;
+  const variants={o:{},g:{}},totals={o:{},g:{}};for(const d of rawDepts){const name=canonDept(d.dept);(variants[d.grp][name]??=[]).push(d.dept);totals[d.grp][name]=(totals[d.grp][name]||0)+d.c}
+  await writeCache(env,'deptmap',variants);
+  const depts=['o','g'].flatMap(grp=>Object.entries(totals[grp]).filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,150).map(([dept,c])=>({grp,dept,c})));
   const data={working,years,depts,latest:{orders:latestO.map(shape),gazette:latestG.map(shape)},watch:watch[0],
     gazette:jobs.filter(j=>j.kind==='extraordinary'||j.kind==='ordinary').map(j=>({edition:j.kind,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     orders:jobs.filter(j=>j.kind==='go').map(j=>({dept:j.label,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     tenders:jobs.filter(j=>j.kind==='tcount').map(j=>({year:j.year,count:j.listed,checked:j.done_at,...(j.note?JSON.parse(j.note):{})})),
     pending:jobs.filter(j=>!j.done_at).length};
   const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(shape);
-  const listed=recent.map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),top=listed.filter(x=>!docs.has(x.source)&&docs.add(x.source)).slice(0,20);
+  const listed=recent.map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),series=new Map();
+  // One entry per document and at most two from a run of near-identical subjects.
+  const top=listed.filter(x=>{const key=x.title.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff]+/g,'').slice(0,45),n=series.get(key)||0;if(docs.has(x.source)||n>=2)return false;docs.add(x.source);series.set(key,n+1);return true}).slice(0,20);
   await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top});data.priority=top.slice(0,5);
   // One checkpoint a day: the first counts after midnight, for before-and-after reports.
   const day='checkpoint:'+todayIST(),size=latestMeta?.size_after||null;data.storage=size;
@@ -161,7 +174,7 @@ async function buildCoverage(env,working=false){
 }
 async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELECT body,updated_at FROM source_cache WHERE name=?').bind(name).first();if(!row)return json({error:'This page is being prepared. Please try again in a few minutes.'},503);return new Response(row.body.replace(/^\{/,'{"updated":"'+row.updated_at+'",'),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'public, max-age='+seconds,'x-content-type-options':'nosniff'}})}
 // The shape the site already uses for a record.
-function shape(r){const x={...(r.extra?JSON.parse(r.extra):{}),...(SUMMARIES[r.id]||{})},g=r.grp==='g';const out={id:r.id,ref:r.ref,department:r.dept,title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),date:r.date,amount:x.amount??r.amount??null,...(r.amb&&x.amount==null?{amountAmbiguous:true}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin};out.rev=revision(out);return out}
+function shape(r){const x={...(r.extra?JSON.parse(r.extra):{}),...(SUMMARIES[r.id]||{})},g=r.grp==='g';const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),date:r.date,amount:x.amount??r.amount??null,...(r.amb&&x.amount==null?{amountAmbiguous:true}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin};out.rev=revision(out);return out}
 // Every word must match; words match from their beginning and numbers exactly. "G.O.", "No." and similar are ignored.
 function ftsQuery(q){const words=str(q).toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(w=>w&&!['g','o','go','no','nos','dt','dated','the','of','and'].includes(w)).slice(0,8);return {match:words.map(w=>/^\d+$/.test(w)?'"'+w+'"':'"'+w+'"*').join(' '),numbers:words.filter(w=>/^\d+$/.test(w))}}
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
@@ -174,7 +187,7 @@ async function searchRecords(env,p){
   if(f.match){from='records_fts f JOIN records r ON r.n=f.rowid';where.push('records_fts MATCH '+bind(f.match))}
   const scope=where.slice(),scopeArgs=args.slice();
   if(grp)where.push('r.grp='+bind(grp));if(/^[a-z]{2,15}$/.test(kind||''))where.push('r.kind='+bind(kind));
-  if(p.get('dept'))where.push('r.dept='+bind(p.get('dept').slice(0,150)));
+  if(p.get('dept')){const name=p.get('dept').slice(0,150),m=(await readCache(env,'deptmap'))?.data||{},all=[...new Set([name,...(grp!=='g'?m.o?.[name]||[]:[]),...(grp!=='o'?m.g?.[name]||[]:[])])].slice(0,60);where.push('r.dept IN ('+all.map(bind).join(',')+')')}
   if(isDate(p.get('from')))where.push('r.date>='+bind(p.get('from')));if(isDate(p.get('to')))where.push('r.date<='+bind(p.get('to')));
   const gov=govRanges(p.get('gov'));if(p.get('gov')){if(!gov.length)return {count:0,results:[]};where.push('('+gov.map(([a,b])=>'(r.date>='+bind(a)+(b?' AND r.date<='+bind(b):'')+')').join(' OR ')+')')}
   const exporting=p.get('export')==='1',after=Math.max(0,Math.floor(Number(p.get('after'))||0)),countWhere=where.slice(),countArgs=args.slice();
@@ -218,6 +231,7 @@ function recordPage(origin,path,r,kind,status=200,picture=null){
     html=html.replace(/<title>[^<]*<\/title>/,()=>'<title>'+attr(heading)+' | Tamil Nadu Data Watch</title><link rel="canonical" href="'+attr(url)+'">');
     put(/(<meta name="description" content=")[^"]*(")/,about);put(/(<meta property="og:title" content=")[^"]*(")/,heading);put(/(<meta property="og:description" content=")[^"]*(")/,about);put(/(<meta property="og:url" content=")[^"]*(")/,url);if(picture){put(/(<meta property="og:image" content=")[^"]*(")/,origin+picture.path);put(/(<meta property="og:image:width" content=")[^"]*(")/,picture.width);put(/(<meta property="og:image:height" content=")[^"]*(")/,picture.height);put(/(<meta property="og:image:alt" content=")[^"]*(")/,picture.alt_en||heading)}
     html=html.replace('property="og:type" content="website"','property="og:type" content="article"');
+    if(namesPerson(r))html=html.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"');
     const source=tender?(r.page_url||'https://tntenders.gov.in/'):r.source;
     html=html.replace('<section id="home">','<section id="home" hidden>').replace('<section id="detail" hidden></section>',()=>'<section id="detail"><h1 class="detailtitle">'+attr(name)+'</h1><p>'+attr([type,ref,by,date].filter(Boolean).join(' · '))+'</p><p><a href="'+attr(source)+'" rel="noopener">Original source</a></p></section><script type="application/json" id="recordData">'+JSON.stringify({kind,record:r}).replace(/</g,'\\u003c')+'</script>');
   }
