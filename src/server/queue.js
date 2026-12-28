@@ -1,11 +1,11 @@
 // The queue's memory, one row called "writes": rows written today ("by" kind, with "got", the records these added), the jobs to do next, sources that need a rest, and when a job last ran.
 // Choosing the next jobs means reading every waiting one, so the choice is kept for some minutes instead of made each minute.
-const PLAN_FOR=600000,PLAN_SIZE=200,RUN_LISTS=6,ALWAYS=['tcount','depts','links','site'],RUNNING='running';
+const PLAN_FOR=600000,PLAN_SIZE=200,RUN_LISTS=6,RUN_BYTES=3e6,ALWAYS=['tcount','depts','links','site'],RUNNING='running';
 // While all wait, order lists get half of the backfill's row writes, files from the import inbox a third and open tenders a sixth.
 // What one does not need goes to the others. Imported files belong to the backfill whatever priority they ask for.
 const SHARE={go:3,import:2,watch:1};
 // Nothing is collected beyond this many writes, so that readers' correction reports and saved searches always have room below the free limit.
-const DAY_STOP=97000;
+const DAY_STOP=1200000;
 const isBackfill=j=>j.kind==='import'||j.prio>0&&!ALWAYS.includes(j.kind),line=j=>j.kind==='import'?1:j.prio;
 // Lists that come from one server share its bad days.
 const SERVER_OF={go:'portal',docs:'portal',depts:'portal',circular:'portal',extraordinary:'gazette',ordinary:'gazette',watch:'archive',tcount:'archive',outcome:'archive'},serverOf=name=>SERVER_OF[name.split(':')[0]]||name;
@@ -33,7 +33,7 @@ async function runQueue(env){
   const waiting=new Set(list.map(j=>j.name)),down=new Set(),tally={added:0,updated:0,unchanged:0,duplicates:0,pages_unchanged:0,pages_read:0};let bytes=0,writes=0,ran=0;const start=Date.now(),report=[];
   const save=async(set,...values)=>{const n=written(await env.DB.prepare('UPDATE jobs SET '+set+' WHERE name=?').bind(...values).run());writes+=n;return n};
   while(list.length){
-    if(ran&&(ran>=RUN_LISTS||bytes>450000||Date.now()-start>25000))break;
+    if(ran&&(ran>=RUN_LISTS||bytes>RUN_BYTES||Date.now()-start>25000))break;
     const j=takeNext(list,by),server=serverOf(j.name);
     // One unanswered request is enough for this run: the time goes to the other servers.
     if(down.has(server))continue;

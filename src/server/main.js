@@ -10,6 +10,7 @@ export default {async scheduled(event,env,ctx){
   // Only reachable through the SELF binding: public requests always carry the site's own host name.
   if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):u.pathname==='/nightly'?json(await nightly(env)):json({error:'Not found'},404);
   if(['/api/gos','/api/gazette','/api/status','/api/refresh'].includes(u.pathname))return json({error:'Replaced by /api/records and /api/coverage.'},410);
+  const partner=await partnerRoutes(req,env,u);if(partner)return partner;
   const reading=['GET','HEAD'].includes(req.method);if(!reading&&!(u.pathname==='/api/corrections'&&req.method==='POST'))return json({error:'Method not allowed.'},405);
   const special=reading&&await recordRoutes(req,env,u);if(special)return special;
   if(u.pathname==='/api/tenders'){const d=await tenderSearch(env,safeTenderParams(u),ctx);return json(d,200,d.warning||d.reason?0:300)}

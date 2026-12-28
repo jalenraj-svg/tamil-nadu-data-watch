@@ -73,7 +73,7 @@ JOBS.read=async function(env,j){
   const old=j.note?JSON.parse(j.note):{},day=new Date().toISOString().slice(0,10),note={day,units:old.day===day?old.units:0,made:old.made||0,none:old.none||0};
   if(!env.AI||note.units>=READ_UNITS)return {bytes:1000,same:true,due:later(3600000)};
   const list=JSON.parse(await readAsset(env,'/read/index.json')||'[]');if(!list.length)return {bytes:1000,same:true,due:later(3600000)};
-  const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash'||'"+STORY_RULES+"' ORDER BY v.key LIMIT 2").bind(JSON.stringify(list)).all();
+  const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash'||'"+STORY_RULES+"' AND json_extract(r.extra,'$.story.partner') IS NULL ORDER BY v.key LIMIT 2").bind(JSON.stringify(list)).all();
   if(!results.length)return {bytes:20000,same:true,due:later(3600000)};
   let writes=0;for(const r of results){const item=list[r.k],doc=JSON.parse(await readAsset(env,'/read/'+item.file)||'null'),base=shape(r,false,false);const old=r.extra?JSON.parse(r.extra).story:null;let s={story:null,units:0,why:'the record or its link has changed'};
     if(doc&&doc.id===r.id&&doc.source===r.source)s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,base);note.units+=s.units;if(!old)s.story?note.made++:note.none++;

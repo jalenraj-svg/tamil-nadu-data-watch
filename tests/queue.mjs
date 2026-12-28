@@ -4,7 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {server,shared} from '../scripts/assemble.mjs';
-const SCALE=+process.env.SCALE||10,LISTS=Math.round(476/SCALE),PAGES=Math.round(80/SCALE),source='const PAGE="";\n'+shared()+server().replace('WRITE_BUDGET=85000','WRITE_BUDGET='+85000/SCALE)+'\nexport {runQueue,buildCoverage,JOBS,takeNext,allowance}';
+const SCALE=+process.env.SCALE||10,LISTS=Math.round(476/SCALE),PAGES=Math.round(80/SCALE),source='const PAGE="";\n'+shared()+server().replace('WRITE_BUDGET=1000000','WRITE_BUDGET='+85000/SCALE).replace('DAY_STOP=1200000','DAY_STOP=97000').replace('INBOX_STEP=250','INBOX_STEP=60').replace('RUN_BYTES=3e6','RUN_BYTES=450000')+'\nexport {runQueue,buildCoverage,JOBS,takeNext,allowance}';
 const load=(extra='')=>import('data:text/javascript;base64,'+Buffer.from(source+extra).toString('base64'));
 const w=await load(),RealDate=Date,realFetch=globalThis.fetch;let clock=RealDate.parse('2026-12-28T23:50:00Z');
 globalThis.Date=class extends RealDate{constructor(...a){a.length?super(...a):super(clock)}static now(){return clock}};

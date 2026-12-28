@@ -430,10 +430,11 @@ const SITES={tnpcb:'https://tnpcb.gov.in/tamil/publicGOs.php',dte:'https://dte.t
 const docsPage=(dept,fy)=>'https://www.tn.gov.in/document.php?dep_id='+btoa(String(dept))+'&year='+btoa(fy)+'&cate_name=YWxs',fyOf=y=>y+'-'+(y+1),DOCS_FIRST_YEAR=2014;
 const DEPTS={1:'Social Justice',2:'Agriculture - Farmers Welfare',3:'Animal Husbandry, Dairying, Fisheries and Fishermen Welfare',4:'BC, MBC & Minorities Welfare',5:'Co-operation, Food and Consumer Protection',6:'Commercial Taxes and Registration',7:'Energy',8:'Environment, Climate Change and Forests',9:'Finance',10:'Handlooms, Handicrafts, Textiles and Khadi',11:'Health and Family Welfare',12:'Higher Education',13:'Highways and Minor Ports',14:'Home, Prohibition and Excise',15:'Housing and Urban Development',16:'Industries, Investment Promotion & Commerce',17:'Artificial Intelligence, Information Technology and Digital Services',18:'Labour Welfare and Skill Development',19:'Law',21:'Municipal Administration and Water Supply',22:'Human Resources Management',23:'Planning and Development',24:'Public',26:'Revenue and Disaster Management',27:'Rural Development and Panchayat Raj',28:'School Education',29:'Micro, Small and Medium Enterprises',30:'Social Welfare and Women Empowerment',31:'Tamil Development and Information',32:'Tourism, Culture and Special Initiatives',33:'Transport',34:'Youth Welfare and Sports Development',35:'Welfare of Differently Abled Persons',38:'Public (Elections)',41:'Special Programme Implementation',42:'Public Works',44:'Water Resources',45:'Natural Resources',46:'Hindu Religious and Charitable Endowments'};
 const GAZETTE_FIRST_YEAR=2008,TENDER_FIRST_YEAR=2010,WATCH_PAGES=100;
-// The free plan allows 100,000 row writes a day. Backfill stops at this many so that nightly updates always fit.
-const WRITE_BUDGET=85000;
-// The free plan holds 500 MB in one database. Backfill stops before that; daily updates continue.
-const STORAGE_LIMIT=420e6;
+// The paid plan includes 50 million row writes a month; more would be charged. A million a day is at most 31 million, so nothing extra is ever billed.
+// Back on the free plan (100,000 a day) this must be 85000 again, with DAY_STOP=97000 in queue.js.
+const WRITE_BUDGET=1000000;
+// 5 GB of storage are included. Backfill stops before that; daily updates continue.
+const STORAGE_LIMIT=4e9;
 const slug=s=>str(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const plain=s=>unentity(str(s).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
 const deptName=s=>str(s).replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s+(Department|Dept\.?)\.?$/i,'').trim()||'Not stated';
@@ -682,6 +683,7 @@ const SOURCES={
   dte:{name:'Directorate of Technical Education',nameTa:'தொழில்நுட்பக் கல்வி இயக்ககம்',url:SITES.dte,hosts:['dte.tn.gov.in'],type:'official',licence:'Not recorded',access:'Public page, read weekly',trust:3,status:'active',note:'Many entries give only a year.'},
   cma:{name:'Directorate of Municipal Administration',nameTa:'நகராட்சி நிர்வாக இயக்குநரகம்',url:SITES.cma,hosts:['tnurbantree.tn.gov.in'],type:'official',licence:'Not recorded',access:'Public page, read weekly',trust:3,status:'active',note:'The listed date is often the upload date; only a date in the order number is used.'},
   index:{name:'Tamil Nadu Data (order index)',nameTa:'Tamil Nadu Data (அரசாணைப் பட்டியல்)',url:'https://www.tamilnadudata.org/government/government-orders/',hosts:['tamilnadudata.org'],type:'third',licence:'Not recorded',access:'No longer read',trust:2,status:'active',note:'A few early entries remain until the official list shows them. Each links to the official file.'},
+  contributor:{name:'Contributors, from official sites',nameTa:'பங்களிப்பாளர்கள் (அதிகாரப்பூர்வ தளங்களிலிருந்து)',url:'https://tamil-nadu-data-watch.tndatawatch.workers.dev/?view=sources',hosts:['gov.in','nic.in'],type:'third',licence:'As on each official site',access:'Collected by volunteers’ assistants from public official pages',trust:2,status:'active',note:'Each entry links to the official document and stays unverified until it is compared with it.'},
   reclaim:{name:'Reclaim Chennai tender archive',nameTa:'Reclaim Chennai ஒப்பந்தப்புள்ளிக் காப்பகம்',url:'https://tenders.reclaimchennai.city/',hosts:['reclaim.city','reclaimchennai.city'],type:'third',licence:'See the archive’s usage policy',access:'Public search service, searched on request',trust:2,status:'active',note:'Independent copy of the official tender portal, for tenders and awards since 2010.'}
 };
 // A source missing from the register is never treated as official.
@@ -1112,7 +1114,7 @@ function trichyBudget(html,url=TRICHY_BUDGET){const rows=corpRows(html,url,SOURC
 // The only door into the database for data collected outside the Worker (GitHub jobs, agents, collaborators). They put files under
 // public/import/ and list them in index.json; the queue stores them in small steps within the daily allowance, through the same
 // duplicate checks as everything else. Nobody else writes records.
-const INBOX_STEP=60,INBOX_FIELDS={id:[1,160],grp:[1,1],kind:[2,20],ref:[1,300],dept:[1,200],title:[3,4000],date:[4,10],source:[12,600],archive:[1,600],origin:[2,30]};
+const INBOX_STEP=250,INBOX_FIELDS={id:[1,160],grp:[1,1],kind:[2,20],ref:[1,300],dept:[1,200],title:[3,4000],date:[4,10],source:[12,600],archive:[1,600],origin:[2,30]};
 // Problems of one record, or none. Used by the tests before a file can be merged and again before it is stored.
 function inboxProblem(r){
   for(const [k,[a,b]] of Object.entries(INBOX_FIELDS))if(typeof r[k]!=='string'||r[k].length<a||r[k].length>b)return k;
@@ -1324,7 +1326,7 @@ JOBS.read=async function(env,j){
   const old=j.note?JSON.parse(j.note):{},day=new Date().toISOString().slice(0,10),note={day,units:old.day===day?old.units:0,made:old.made||0,none:old.none||0};
   if(!env.AI||note.units>=READ_UNITS)return {bytes:1000,same:true,due:later(3600000)};
   const list=JSON.parse(await readAsset(env,'/read/index.json')||'[]');if(!list.length)return {bytes:1000,same:true,due:later(3600000)};
-  const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash'||'"+STORY_RULES+"' ORDER BY v.key LIMIT 2").bind(JSON.stringify(list)).all();
+  const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash'||'"+STORY_RULES+"' AND json_extract(r.extra,'$.story.partner') IS NULL ORDER BY v.key LIMIT 2").bind(JSON.stringify(list)).all();
   if(!results.length)return {bytes:20000,same:true,due:later(3600000)};
   let writes=0;for(const r of results){const item=list[r.k],doc=JSON.parse(await readAsset(env,'/read/'+item.file)||'null'),base=shape(r,false,false);const old=r.extra?JSON.parse(r.extra).story:null;let s={story:null,units:0,why:'the record or its link has changed'};
     if(doc&&doc.id===r.id&&doc.source===r.source)s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,base);note.units+=s.units;if(!old)s.story?note.made++:note.none++;
@@ -1333,12 +1335,12 @@ JOBS.read=async function(env,j){
   note.units=Math.round(note.units);return {bytes:50000,listed:list.length,stored:note.made,writes,note,due:note.units>=READ_UNITS?later(3600000):later(0)}};
 // The queue's memory, one row called "writes": rows written today ("by" kind, with "got", the records these added), the jobs to do next, sources that need a rest, and when a job last ran.
 // Choosing the next jobs means reading every waiting one, so the choice is kept for some minutes instead of made each minute.
-const PLAN_FOR=600000,PLAN_SIZE=200,RUN_LISTS=6,ALWAYS=['tcount','depts','links','site'],RUNNING='running';
+const PLAN_FOR=600000,PLAN_SIZE=200,RUN_LISTS=6,RUN_BYTES=3e6,ALWAYS=['tcount','depts','links','site'],RUNNING='running';
 // While all wait, order lists get half of the backfill's row writes, files from the import inbox a third and open tenders a sixth.
 // What one does not need goes to the others. Imported files belong to the backfill whatever priority they ask for.
 const SHARE={go:3,import:2,watch:1};
 // Nothing is collected beyond this many writes, so that readers' correction reports and saved searches always have room below the free limit.
-const DAY_STOP=97000;
+const DAY_STOP=1200000;
 const isBackfill=j=>j.kind==='import'||j.prio>0&&!ALWAYS.includes(j.kind),line=j=>j.kind==='import'?1:j.prio;
 // Lists that come from one server share its bad days.
 const SERVER_OF={go:'portal',docs:'portal',depts:'portal',circular:'portal',extraordinary:'gazette',ordinary:'gazette',watch:'archive',tcount:'archive',outcome:'archive'},serverOf=name=>SERVER_OF[name.split(':')[0]]||name;
@@ -1366,7 +1368,7 @@ async function runQueue(env){
   const waiting=new Set(list.map(j=>j.name)),down=new Set(),tally={added:0,updated:0,unchanged:0,duplicates:0,pages_unchanged:0,pages_read:0};let bytes=0,writes=0,ran=0;const start=Date.now(),report=[];
   const save=async(set,...values)=>{const n=written(await env.DB.prepare('UPDATE jobs SET '+set+' WHERE name=?').bind(...values).run());writes+=n;return n};
   while(list.length){
-    if(ran&&(ran>=RUN_LISTS||bytes>450000||Date.now()-start>25000))break;
+    if(ran&&(ran>=RUN_LISTS||bytes>RUN_BYTES||Date.now()-start>25000))break;
     const j=takeNext(list,by),server=serverOf(j.name);
     // One unanswered request is enough for this run: the time goes to the other servers.
     if(down.has(server))continue;
@@ -1643,6 +1645,71 @@ async function health(env,backup){
 }
 // Once a night: open new jobs, copy private reports, take the health reading.
 async function nightly(env){const opened=await seedJobs(env);let backup;try{backup=await backupCorrections(env)}catch(e){backup={ok:false,reason:str(e.message).slice(0,120)}}return {opened,health:await health(env,backup)}}
+// The door for contributors' assistants: they ask for work, collect from official public sites on their own machine and send the result here.
+// They never reach the database, the code or anything private, and nothing can be deleted or overwritten: records go through the same duplicate
+// checks as all others, stay "pending verification", and give way to an official listing. Facts must be proved by the document's text (checkStory).
+const PARTNER_DAY={sent:20000,asked:6000},PARTNER_HOLD=3*3600000,PARTNER_KINDS={go:'o',letter:'o',act:'d',policy:'d',budget:'d',charter:'d',document:'d'};
+// Official sites that the site's own machines do not read yet. The visitor reads robots.txt first and leaves a site that refuses.
+const PARTNER_SITES={
+ tnhb:['https://tnhb.tn.gov.in/','Tamil Nadu Housing Board: orders, circulars, annual reports'],twad:['https://twadboard.tn.gov.in/','TWAD Board: orders, project lists, reports'],cmwssb:['https://cmwssb.tn.gov.in/','Chennai Metrowater: orders, tariffs, reports'],
+ tnerc:['https://www.tnerc.tn.gov.in/','Electricity Regulatory Commission: orders and regulations'],tnhighways:['https://tnhighways.tn.gov.in/','Highways Department: orders and project documents'],wrd:['https://wrd.tn.gov.in/','Water Resources Department: orders and project documents'],
+ ctd:['https://ctd.tn.gov.in/','Commercial Taxes: notifications and circulars'],hrce:['https://hrce.tn.gov.in/','Hindu Religious and Charitable Endowments: orders and circulars'],spc:['https://spc.tn.gov.in/','State Planning Commission: reports'],
+ finance:['https://financedept.tn.gov.in/','Finance Department: orders, circulars, letters'],budget:['https://tnbudget.tn.gov.in/','Budget speeches, demands and statements, all years'],health:['https://tnhealth.tn.gov.in/','Health Department: orders'],dph:['https://www.tndphpm.com/','Public Health: circulars'],
+ rural:['https://tnrd.tn.gov.in/','Rural Development: orders and circulars'],agri:['https://www.tnagrisnet.tn.gov.in/','Agriculture: orders, schemes'],cooperation:['https://www.tncu.tn.gov.in/','Co-operation: circulars'],fisheries:['https://www.fisheries.tn.gov.in/','Fisheries: orders, policy documents'],
+ schools:['https://dse.tn.gov.in/','School Education: proceedings and orders'],collegiate:['https://tngasa.in/','Collegiate Education: orders'],msme:['https://www.msmetamilnadu.tn.gov.in/','MSME: policies and orders'],industries:['https://investingintamilnadu.com/','Industrial policies'],
+ sipcot:['https://sipcot.tn.gov.in/','SIPCOT: orders and notifications'],transport:['https://tnsta.gov.in/','Transport Commissioner: orders and notifications'],police:['https://eservices.tnpolice.gov.in/','Police: published policy documents and statistics only, no cases or names'],
+ registration:['https://tnreginet.gov.in/','Registration: orders and circulars'],survey:['https://tnlandsurvey.tn.gov.in/','Survey and Settlement: circulars'],environment:['https://www.environment.tn.gov.in/','Environment: orders and clearances'],forests:['https://www.forests.tn.gov.in/','Forests: orders and reports'],
+ rera:['https://www.rera.tn.gov.in/','Real Estate Regulatory Authority: notifications and circulars'],sec:['https://tnsec.tn.gov.in/','State Election Commission: notifications'],lokayukta:['https://www.lokayukta.tn.gov.in/','Lokayukta: rules and annual reports'],sic:['https://www.tnsic.gov.in/','Information Commission: circulars and annual reports'],
+ cag:['https://cag.gov.in/en/state-accounts-report?defuat_state_id=88','Comptroller and Auditor General: reports on Tamil Nadu'],des:['https://www.tn.gov.in/deptst/','Economics and Statistics: statistical handbooks'],twad2:['https://tnuhdb.tn.gov.in/','Urban Habitat Development Board: orders']};
+for(const d of ['ariyalur','chengalpattu','chennai','coimbatore','cuddalore','dharmapuri','dindigul','erode','kallakurichi','kancheepuram','kanniyakumari','karur','krishnagiri','madurai','mayiladuthurai','nagapattinam','namakkal','nilgiris','perambalur','pudukkottai','ramanathapuram','ranipet','salem','sivaganga','tenkasi','thanjavur','theni','thoothukudi','tiruchirappalli','tirunelveli','tirupathur','tiruppur','tiruvallur','tiruvannamalai','tiruvarur','vellore','viluppuram','virudhunagar'])PARTNER_SITES['district-'+d]=['https://'+d+'.nic.in/','District administration: notices, orders, statistical handbook and other documents. No recruitment lists, no names of applicants or beneficiaries'];
+const PERSONAL=/(?<![\d,.])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\d,])|(?<!\d)\d{4}[ -]\d{4}[ -]\d{4}(?!\d)|[\w.+-]+@[\w-]+\.[a-z]{2,}/i;
+// One record as sent, turned into the shape of the import inbox. A problem is named so that the sender can put it right.
+async function partnerRecord(x){
+  const s=k=>str(x?.[k]).replace(/\s+/g,' ').trim(),kind=s('kind'),grp=Object.hasOwn(PARTNER_KINDS,kind)?PARTNER_KINDS[kind]:null;if(!grp)return {bad:'kind'};
+  const source=s('source'),title=s('title'),r={id:'',grp,kind,ref:s('ref')||(grp==='d'?title.slice(0,200):''),dept:s('department')?canonDept(s('department')):'Not stated',title,date:s('date'),issue:null,amount:null,source,archive:s('page')||source,origin:'contributor',go_ref:null};
+  if(!/^https?:\/\//.test(source)||new URL(source).pathname.length<2)return {bad:'source must be the address of the document itself'};if(!onHost(r.archive,SOURCES.contributor.hosts))return {bad:'page'};
+  if(PERSONAL.test(title+' '+r.ref))return {bad:'personal number or address in the title'};
+  if(grp==='o'&&!/\d/.test(r.ref))return {bad:'ref needs the number printed on the document'};
+  r.id='c-'+(await digest(linkKey(source)+'|'+r.ref)).slice(0,20);const bad=inboxProblem(r);return bad?{bad}:{r:inboxRow(r)}}
+const partnerDay=()=>new Date().toISOString().slice(0,10);
+async function partnerRoutes(req,env,u){
+  if(!u.pathname.startsWith('/api/partner/'))return null;
+  const what=u.pathname.slice(13),code=str(req.headers.get('authorization')).replace(/^Bearer\s+/i,'').trim(),no=(error,status)=>json({error},status,0);
+  if(code.length<20||code.length>100)return no('Send the private code as "Authorization: Bearer <code>".',401);
+  const hash=await digest('partner|'+code),me=await env.DB.prepare('SELECT * FROM partners WHERE code_hash=? AND active=1').bind(hash).first();if(!me)return no('This code is not valid.',401);
+  const day=partnerDay(),fresh=me.day!==day,today={sent:fresh?0:me.sent,asked:fresh?0:me.asked};if(today.asked>=PARTNER_DAY.asked)return no('Today’s number of requests is used up. Continue after 05:30 IST.',429);
+  const count=(sent=0,added=0,facts=0)=>env.DB.prepare('UPDATE partners SET day=?1,sent=?2,asked=?3,added=added+?4,facts=facts+?5,last_at=?6 WHERE code_hash=?7').bind(day,today.sent+sent,today.asked+1,added,facts,new Date().toISOString(),hash).run();
+  if(req.method==='GET'&&what==='status'){const t=await env.DB.prepare("SELECT sum(done_at IS NOT NULL) done,sum(done_at IS NULL) open FROM partner_tasks").first(),left=await env.DB.prepare("SELECT count(*) c FROM records r WHERE "+PARTNER_FACTS).first();
+    return json({records_added:me.added,facts_added:me.facts,sent_today:today.sent,limit_today:PARTNER_DAY.sent,tasks_done:t?.done||0,tasks_open:t?.open||0,orders_without_facts:left.c},200,0)}
+  if(req.method==='GET'&&what==='work'){
+    const kind=u.searchParams.get('kind'),most=Math.max(1,Math.min(25,Number(u.searchParams.get('limit'))||10)),now=new Date().toISOString(),until=later(PARTNER_HOLD);let found=[];
+    if(kind==='facts')found=(await env.DB.prepare("SELECT r.id,r.ref,r.dept,r.title,r.date,r.source FROM records r LEFT JOIN partner_tasks t ON t.task='facts:'||r.id WHERE "+PARTNER_FACTS+" AND (t.task IS NULL OR t.done_at IS NULL AND t.until<?1 AND t.tries<3) ORDER BY substr(r.date,1,4) DESC,coalesce(r.amount,0) DESC,r.n DESC LIMIT ?2").bind(now,most).all()).results.map(r=>({task:'facts:'+r.id,...r}));
+    else if(kind==='sites'){const held=new Map((await env.DB.prepare("SELECT * FROM partner_tasks WHERE task LIKE 'site:%'").all()).results.map(t=>[t.task,t]));found=Object.entries(PARTNER_SITES).map(([k,[url,about]])=>({task:'site:'+k,url,about})).filter(t=>{const h=held.get(t.task);return !h||(h.done_at?h.done_at<later(-30*DAY):h.until<now)}).slice(0,Math.min(most,3))}
+    else return no('kind is "facts" or "sites".',400);
+    // The claim decides: of two requests at the same moment only one gets a task.
+    const got=[];for(const t of found){const c=await env.DB.prepare('INSERT INTO partner_tasks(task,until,tries) VALUES(?1,?2,1) ON CONFLICT(task) DO UPDATE SET until=?2,done_at=NULL,tries=tries+1 WHERE until<?3 OR done_at<?4').bind(t.task,until,now,later(-30*DAY)).run();if(written(c))got.push(t)}
+    await count();return json({until,tasks:got},200,0)}
+  if(req.method!=='POST')return no('Unknown request.',404);
+  const raw=await smallBody(req,900000);if(raw===null)return no('At most 900 KB in one request.',413);let d;try{d=JSON.parse(raw)}catch{}if(!d||typeof d!=='object')return no('The body must be one JSON object.',400);
+  if(what==='records'){
+    const list=Array.isArray(d.records)?d.records:[];if(!list.length||list.length>200)return no('Send 1 to 200 records.',400);if(today.sent+list.length>PARTNER_DAY.sent)return no('Today’s number of records is used up. Continue after 05:30 IST.',429);
+    const good=[],refused=[];for(const [i,x] of list.entries()){let p;try{p=await partnerRecord(x)}catch{p={bad:'source'}}p.r?good.push(p.r):refused.push({index:i,problem:p.bad})}
+    const s=await storeRecords(env,good);await count(list.length,s.added);return json({received:list.length,added:s.added,updated:s.updated,already_known:s.unchanged+s.duplicates,refused},200,0)}
+  if(what==='facts'){
+    const id=str(d.id).slice(0,200),r=await env.DB.prepare('SELECT * FROM records WHERE id=? AND same_as IS NULL').bind(id).first();if(!r||r.source!==str(d.source))return no('No such record with this address.',404);
+    const pages=(Array.isArray(d.pages)?d.pages:[]).slice(0,60).map(p=>({page:Number(p?.page),method:p?.method==='text'?'text':'ocr',text:str(p?.text).slice(0,20000)})).filter(p=>Number.isInteger(p.page)&&p.page>0&&p.text),text=pages.map(p=>p.text).join('\n');if(text.length<300)return no('The text of the pages is missing or too short.',400);
+    // The text must be this record's own document: its number and most words of its subject stand there.
+    const said=new Set(figuresIn(text)),words=titleWords(r.title),there=titleWords(text);let n=0;for(const w of words)if(there.has(w))n++;
+    if(!figuresIn(r.ref).some(v=>said.has(v))||words.size&&n/words.size<.45){await count();return json({accepted:false,problems:['The text does not look like this document: its number or subject is not in it.']},200,0)}
+    const base=shape(r,false,false),{story,wrong}=checkStory(d.plan,pages,base),old=r.extra?JSON.parse(r.extra).story:null;if(!story){await count();return json({accepted:false,problems:wrong.length?wrong:['Too few facts could be proved by exact quotes from the text.']},200,0)}
+    const better=!old||old.none||old.partner,kept={...story,by:'contributor: '+(str(d.model).replace(/[^\w .-]/g,'').slice(0,30)||'AI'),partner:1,ocr:pages.some(p=>p.method==='ocr'),on:todayIST(),rev:base.rev,of:'partner'};
+    if(better)await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.story',json(?1)) WHERE n=?2").bind(JSON.stringify(kept),r.n).run();
+    await env.DB.prepare('INSERT INTO partner_tasks(task,until,done_at,tries) VALUES(?1,?2,?2,1) ON CONFLICT(task) DO UPDATE SET done_at=?2').bind('facts:'+id,new Date().toISOString()).run();await count(1,0,better?1:0);
+    return json({accepted:true,kept:{numbers:story.numbers.length,tables:story.tables.length,points:story.points.length},not_used:wrong},200,0)}
+  if(what==='done'){const task=str(d.task).slice(0,220);if(!/^(?:facts|site):/.test(task))return no('Unknown task.',400);const c=await env.DB.prepare('UPDATE partner_tasks SET done_at=?1,note=?2 WHERE task=?3').bind(new Date().toISOString(),str(d.note).replace(/[<>]/g,'').slice(0,500),task).run();await count();return json({ok:!!written(c)},200,0)}
+  return no('Unknown request.',404)}
+// Orders whose official file can be opened and from which nothing was read yet.
+const PARTNER_FACTS="r.kind='go' AND r.same_as IS NULL AND r.source LIKE 'https://%.pdf' AND length(r.date)=10 AND (r.extra IS NULL OR json_extract(r.extra,'$.story') IS NULL OR json_extract(r.extra,'$.story.none') IS NOT NULL AND json_extract(r.extra,'$.story.partner') IS NULL)";
 // Documents waiting to be read, for the text-extraction workflow: only those on the priority list and on the day's list to compare.
 // The longer list is searched by the database, not unpacked here, so a request stays far below the free processor time.
 async function waitingSource(env,id){
@@ -1705,6 +1772,7 @@ export default {async scheduled(event,env,ctx){
   // Only reachable through the SELF binding: public requests always carry the site's own host name.
   if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):u.pathname==='/nightly'?json(await nightly(env)):json({error:'Not found'},404);
   if(['/api/gos','/api/gazette','/api/status','/api/refresh'].includes(u.pathname))return json({error:'Replaced by /api/records and /api/coverage.'},410);
+  const partner=await partnerRoutes(req,env,u);if(partner)return partner;
   const reading=['GET','HEAD'].includes(req.method);if(!reading&&!(u.pathname==='/api/corrections'&&req.method==='POST'))return json({error:'Method not allowed.'},405);
   const special=reading&&await recordRoutes(req,env,u);if(special)return special;
   if(u.pathname==='/api/tenders'){const d=await tenderSearch(env,safeTenderParams(u),ctx);return json(d,200,d.warning||d.reason?0:300)}
