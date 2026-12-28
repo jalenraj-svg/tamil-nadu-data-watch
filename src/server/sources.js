@@ -20,6 +20,8 @@ async function seedJobs(env){
   const month=todayIST().slice(0,7);for(const m of [month,nextDay(month+'-01',-1).slice(0,7)])rows.push(['notes:'+m,'notes',m,null,null,0,now],['checks:'+m,'checks',m,null,null,0,now]);
   // Jobs opened before keep their place in the queue, except these pages, which used to wait for everything else.
   await env.DB.prepare("UPDATE jobs SET prio=1 WHERE kind='watch' AND prio>1").run();
+  // Jobs for the parts of older years rest: those years are complete. Nothing is written once they do.
+  await env.DB.prepare("UPDATE jobs SET due='9999-01-01T00:00:00.000Z' WHERE kind='parts' AND year<?1 AND due<'9999'").bind(y-1).run();
   return addJobs(env,rows);
 }
 // What became of watched tenders: how many months of invitations are looked at, and the days between two passes.
@@ -95,4 +97,5 @@ async function readIssueParts(env,j){
   const s=await storeRecords(env,p.records);seen[issue.n]=[hash,p.records.length,p.skipped];
   return done(at,0,html.length*3,{stats:s,writes:s.writes});
 }
-const PARTS_FIRST_YEAR=2009,partJobs=()=>{const now=new Date().toISOString();return Array.from({length:thisYear()-PARTS_FIRST_YEAR+1},(_,i)=>thisYear()-i).map(y=>['parts:'+y,'parts',null,null,y,3,now])};
+// Only this year and last year are read here. The parts of 2008 to 2026 came in through the import inbox (scripts/gazette-pages.mjs).
+const partJobs=()=>{const now=new Date().toISOString();return [thisYear(),thisYear()-1].map(y=>['parts:'+y,'parts',null,null,y,3,now])};
