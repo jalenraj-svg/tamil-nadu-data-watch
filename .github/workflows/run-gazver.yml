@@ -1,0 +1,34 @@
+name: Gazette check sample
+# Temporary and never merged. Reads public Gazette PDFs, at most two at a time; results stay on this branch. No secrets.
+on:
+  push:
+    branches: ["claude/run-gazver"]
+    paths: ["run/plan.txt"]
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 175
+    strategy:
+      max-parallel: 2
+      fail-fast: false
+      matrix: { half: [1, 2] }
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-tam
+      - uses: actions/cache/restore@v5
+        with: { path: /tmp/texts, key: "gaz-${{ matrix.half }}-${{ github.run_id }}", restore-keys: "gaz-${{ matrix.half }}-" }
+      - run: |
+          mkdir -p run/out /tmp/texts
+          read -r years args < <(sed -n '${{ matrix.half }}p' run/plan.txt)
+          node scripts/check-gazette.mjs "$years" $args --gap=2000 --texts=/tmp/texts --out=run/out --why=run/why-${{ matrix.half }}.json > run/log-${{ matrix.half }}.txt 2>&1 || echo "exit $?" >> run/log-${{ matrix.half }}.txt
+      - uses: actions/cache/save@v5
+        if: always()
+        with: { path: /tmp/texts, key: "gaz-${{ matrix.half }}-${{ github.run_id }}" }
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add run; git commit -qm "Results ${{ matrix.half }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin claude/run-gazver && git push -q origin HEAD:claude/run-gazver && break; sleep 5; done
