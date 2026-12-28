@@ -1,12 +1,16 @@
 name: Documents
-# Reads the PDFs of up to 15 documents: priority announcements, then the largest recent sanctions, after the midnight refresh. No AI, no secrets.
+# Reads the PDFs of up to 15 priority announcements and large sanctions once a day, and compares up to 600 records a day with their own PDFs.
+# Then up to 150 new or changed Gazette entries are compared with theirs. Each start goes on where the last one stopped, and does nothing when no document is waiting. No AI, no secrets.
 on:
   schedule:
     - cron: "23 20 * * *" # 01:53 IST
+    - cron: "53 0 * * *" # 06:23 IST, after the nightly releases
+    - cron: "41 4 * * *" # 10:11 IST
+    - cron: "11 15 * * *" # 20:41 IST
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/read-documents.mjs", "scripts/check-documents.mjs", "scripts/publish-tested.sh", ".github/workflows/documents.yml"]
+    paths: ["scripts/read-documents.mjs", "scripts/check-documents.mjs", "scripts/headings.mjs", "scripts/check-gazette.mjs", "scripts/merge-checks.mjs", "scripts/publish-tested.sh", ".github/workflows/documents.yml"]
 permissions:
   contents: write
   actions: write # starts the checks that main requires
@@ -14,23 +18,47 @@ concurrency: documents
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 65
+    timeout-minutes: 115
     steps:
       - uses: actions/checkout@v7
-        with: { fetch-depth: 0 }
+        with: { fetch-depth: 0, ref: main } # a run that waited for another one starts from what that one published
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
-      - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-tam
-      - run: node scripts/read-documents.mjs
-      # Compares up to 120 records with their own PDFs. A failure here must not lose the text saved above.
-      - run: node scripts/check-documents.mjs
+      # Comparisons that an earlier run could not publish. They are not made again.
+      - uses: actions/cache/restore@v4
+        with: { path: .checks-kept, key: "checks-${{ github.run_id }}-${{ github.run_attempt }}", restore-keys: "checks-" }
+      - run: node scripts/merge-checks.mjs .checks-kept
+      # "made": compared today. "waiting": still on the site's list.
+      - id: today
+        run: node --no-warnings scripts/check-documents.mjs waiting >> "$GITHUB_OUTPUT" || true
+      - id: go
+        if: github.event_name != 'schedule' || steps.today.outputs.waiting != '0'
+        run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-tam tesseract-ocr-osd
+      - if: steps.go.outcome == 'success' && (github.event_name != 'schedule' || steps.today.outputs.made == '0')
+        run: node scripts/read-documents.mjs
         continue-on-error: true
+      # A failure here must not lose the text saved above.
+      - if: steps.go.outcome == 'success'
+        run: node --no-warnings scripts/check-documents.mjs 600
+        env: { CHECK_MINUTES: "40" }
+        continue-on-error: true
+      - if: steps.go.outcome == 'success'
+        run: rm -rf .checks-kept && mkdir .checks-kept && cp public/checks/20??-??.json .checks-kept/ 2>/dev/null || true
+      - if: steps.go.outcome == 'success'
+        uses: actions/cache/save@v4
+        with: { path: .checks-kept, key: "checks-${{ github.run_id }}-${{ github.run_attempt }}" }
+      # The tools are needed here too, so this part runs with the others. It saves after each entry and goes on there next time.
+      - if: steps.go.outcome == 'success'
+        run: node scripts/check-gazette.mjs new --files=150 --minutes=12
+        continue-on-error: true
+      # At most one commit a run; also when only kept comparisons are waiting. If main is too busy, they go out with the next run.
       - name: Save new text
         run: |
-          git add data/documents public/checks
+          git add data/documents
+          [ ! -d public/checks ] || git add public/checks
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Read priority documents"
+          git commit -qm "Read priority documents and compare records"
           scripts/publish-tested.sh documents rebase
         env: { GH_TOKEN: "${{ github.token }}" }

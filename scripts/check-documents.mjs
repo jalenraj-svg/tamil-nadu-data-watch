@@ -1,5 +1,5 @@
 // Compares official records with their own PDFs: number, date, amount and subject. Fixed rules, no AI.
-// node scripts/check-documents.mjs [limit]. Results go to public/checks/YYYY-MM.json, one line each; the site's "checks" job reads them.
+// node scripts/check-documents.mjs [most a day], or "waiting" for the numbers compared today and still waiting. Results go to public/checks/YYYY-MM.json, one line each; the site's "checks" job reads them.
 // A link that opens proves nothing here: only facts found in the document's own text count.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -7,20 +7,14 @@ import path from 'node:path';
 import vm from 'node:vm';
 import {pathToFileURL} from 'node:url';
 import {server,shared} from './assemble.mjs';
-import {readPdf,fileFor} from './read-documents.mjs';
-const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',DIR='public/checks',PAGES=3,RUN_TIME=18*60000,DOC_TIME=2*60000,AT_ONCE=2;
+import {readPdf,fileFor,fetchPdf} from './read-documents.mjs';
+import {datesIn,datedLine,headings,MONTHS,isoOf} from './headings.mjs';
+export {datesIn};
+const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',DIR='public/checks',PAGES=3,DOC_TIME=2*60000,DAY_MOST=600;
+// Measured on 28 December 2026: a document takes 2 seconds to fetch and 4 seconds of one processor for each page read. The source is asked by two
+// readers at a time, each at most once every two seconds; the processors read meanwhile, so more machines would only wait for the source.
+const AT_ONCE=2,PAUSE=2000;
 export function rules(){const c=vm.createContext({URL,URLSearchParams,TextEncoder,btoa,atob,console});vm.runInContext('const PAGE="";'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={goKey,MONEY,rupees,titleWords,subjectFinancial,gazetteKey}',c);return c.t}
-const MONTHS=['january','february','march','april','may','june','july','august','september','october','november','december'],two=n=>String(n).padStart(2,'0');
-const isoOf=(d,m,y)=>{const s=y+'-'+two(m)+'-'+two(d);return new Date(s+'T00:00:00Z').toJSON()?.slice(0,10)===s?s:null};
-// All dates in a text with their place, written 14.12.2026, 14/12/2026, December 22, 2026 or 22nd December 2026.
-export function datesIn(t){const out=[],add=(i,v)=>v&&out.push({i,v});
-  for(const m of t.matchAll(/(?<!\d)(\d{1,2})\s?[.\/-]\s?(\d{1,2})\s?[.\/-]\s?((?:19|20)\d\d)(?!\d)/g))add(m.index,isoOf(m[1],m[2],m[3]));
-  for(const m of t.matchAll(new RegExp('('+MONTHS.join('|')+')\\s+(\\d{1,2})\\s*,\\s*((?:19|20)\\d\\d)|(\\d{1,2})(?:st|nd|rd|th)?\\s+('+MONTHS.join('|')+')\\s*,?\\s*((?:19|20)\\d\\d)','gi')))add(m.index,m[1]?isoOf(m[2],MONTHS.indexOf(m[1].toLowerCase())+1,m[3]):isoOf(m[4],MONTHS.indexOf(m[5].toLowerCase())+1,m[6]));
-  return out.sort((a,b)=>a.i-b.i)}
-// Order numbers that begin a line, as in the document's own heading and its page headers. Text recognition often reads the letter O as a zero.
-const HEADING=/^[^\p{L}\p{N}]*(G\s?\.?\s?[O0]{1,2}\s?\.?\s?\(?\s?(?:M\.?\s?s|R\.?\s?t|[1-4]?\s?D|P)?\.?\s?\)?\s?\.?\s?N[o0]s?\s?[.:]?\s?\d+|அரசாணை\s*\(\s*(?:நிலை|நி|[1-4]?\s?டி)\s*\)[\s.]*எண்[\s.:]*\d+)/gimu;
-const clean=s=>s.replace(/^G\s?\.?\s?[O0]{1,2}/i,'G.O').replace(/N0/,'No').replace(/\s+/g,' ').trim();
-const headings=(text,year,t)=>[...text.matchAll(HEADING)].map(m=>{const at=m.index+m[0].length,text2=clean(m[1]);return {ref:text2,key:t.goKey(text2,year),date:datesIn(text.slice(at,at+160))[0]?.v||null}}).filter(h=>h.key);
 const letters=s=>String(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,'');
 const share=(words,there)=>{let n=0;for(const w of words)if(there.has(w))n++;return words.size?n/words.size:0};
 // Heading of a Gazette issue: "No. 538] CHENNAI, TUESDAY, DECEMBER 22, 2026", also "FRIDAY 11, JUNE, 2021" or "No. 161 CHENNAI". A Tamil supplement is
@@ -144,16 +138,19 @@ export function checkDocument(r,pages,t,total){
   }else if(r.recordType==='letter'){
     const n=letters(r.ref).replace(/^\p{L}+/u,'');if(n.length>=4&&letters(top).includes(n))out.ref='ok';if(datesIn(top).some(x=>x.v===r.date))out.date='ok';
   }else{
-    const key=t.goKey(r.ref,year),own=headings(first.text,year,t),h=own.find(x=>x.key===key)||own[0],again=read.flatMap(p=>headings(p.text,year,t));
-    if(key&&h){const [s,n]=key.split('-'),[s2,n2]=h.key.split('-'),seen=again.filter(x=>x.key===h.key).length;
+    const key=t.goKey(r.ref,year),heads=headings(first.text,year,t),own=heads.filter(x=>!x.unsure),h=own.find(x=>x.key===key)||own[0],again=read.flatMap(p=>headings(p.text,year,t)).filter(x=>!x.unsure);
+    // Only the series could not be read: number and date agree, which confirms the date and leaves the reference open.
+    if(key&&h?.key!==key&&heads.some(x=>x.unsure&&x.key.split('-')[1]===key.split('-')[1]&&x.date===r.date))out.date='ok';
+    else if(key&&h){const [s,n]=key.split('-'),[s2,n2]=h.key.split('-'),seen=again.filter(x=>x.key===h.key).length;
       out.ref=n===n2&&(s===s2||s==='x'||s2==='x')?'ok':sure(seen)?'differs':'missing';if(out.ref==='differs')extra.docRef=h.ref;
-      if(h.date){const same=again.filter(x=>x.key===h.key&&x.date===h.date).length;out.date=h.date===r.date||r.date.length===4&&h.date.startsWith(r.date)?'ok':sure(same)?'differs':'missing';if(out.date==='differs')extra.docDate=h.date}}
+      if(h.date){const same=again.filter(x=>x.key===h.key&&x.date===h.date).length;out.date=h.date===r.date||r.date.length===4&&h.date.startsWith(r.date)?'ok':sure(same)?'differs':'missing';if(out.date==='differs')extra.docDate=h.date}
+      else if(out.ref==='ok'&&datedLine(top)===r.date)out.date='ok'}
   }
   if(r.amount!=null)for(const m of all.matchAll(new RegExp(t.MONEY.source,'gi'))){const v=t.rupees(m[1],m[2]);if(v!=null&&Math.abs(v-r.amount)<1){out.amount='ok';break}}
   if(r.edition==='extraordinary'){if(gazetteSubject(r,read,t))out.subject='ok'}
   else if(share(t.titleWords(r.title),t.titleWords(all))>=.6)out.subject='ok';
   if(r.recordType==='go'&&r.amount==null){
-    const own=headings(first.text,year,t)[0];
+    const own=headings(first.text,year,t).find(x=>!x.unsure);
     extra.financial=documentFinancial(read,total,t,out.ref==='ok'&&out.date==='ok'&&out.subject==='ok'&&own?.key===t.goKey(r.ref,year)&&own?.date===r.date);
     if(r.amountAmbiguous&&extra.financial.status==='found'){
       const listed=t.subjectFinancial(r.title),f=extra.financial;
@@ -170,26 +167,47 @@ export function checkDocument(r,pages,t,total){
   const f=Object.values(out),s=f.includes('differs')?'conflict':f.every(x=>x==='ok'||x==='none')?'official':out.ref==='ok'||out.date==='ok'&&out.subject==='ok'?'partial':'unread';
   return {s,f:out,m:ocr?'ocr':'text',...extra};
 }
-export async function main(limit,began=Date.now()){
-  const t=rules(),today=new Date(Date.now()+19800000).toISOString().slice(0,10),file=path.join(DIR,today.slice(0,7)+'.json');fs.mkdirSync(DIR,{recursive:true});
-  let rows=[];try{rows=JSON.parse(fs.readFileSync(file,'utf8'))}catch{}
-  const answer=await fetch(SITE+'/api/documents-to-check');if(answer.status===503||answer.status===404){console.log('No list of documents yet');return}if(!answer.ok)throw Error('List HTTP '+answer.status);
-  // The same version of a record is not compared twice, unless it could not be read before.
-  const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[x.id+x.rev,x])),list=(await answer.json()).results.filter(r=>{const d=done.get(r.id+r.rev);return !d||r.recordType==='go'&&r.amount==null&&!d.financial&&d.s!=='unread'}).slice(0,limit),tally={};let silent=0,left=0;
+// How many documents were really compared on a day; a day on which the source was down does not count.
+export const madeOn=(rows,day)=>rows.filter(x=>x.on===day&&x.s!=='unread').length;
+const indianDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10),fileOf=(day,dir=DIR)=>path.join(dir,day.slice(0,7)+'.json'),stored=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch{return []}};
+// One document. The pages are read one after another until all facts are found: most orders state them on the first page.
+async function compare(r,t,ask,work){
+  try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.rev===r.rev&&s.source===r.source)return checkDocument(r,s.text,t,s.pages)}catch{}
+  const pdf=await ask(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf');if(!pdf.ok)throw Object.assign(Error('HTTP '+pdf.status),{again:pdf.status>=500&&pdf.status!==503});
+  if(pdf.body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
+  const local=path.join(work,'d.pdf');fs.writeFileSync(local,pdf.body);
+  // An order without a listed amount is read up to its eighth page: a second grant further on changes what the first one means.
+  const open=r.recordType==='go'&&r.amount==null,{pages,total}=await readPdf(local,work,[],Date.now()+DOC_TIME,1,open?8:PAGES,open?()=>false:pages=>checkDocument(r,pages,t).s==='official');
+  return checkDocument(r,pages,t,total)}
+// What is still to do on the site's list. The same version of a record is not compared twice, in whichever month's file it stands, unless it could
+// not be read before today or its amount was never looked for.
+export function waiting(list,rows,today){const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[x.id+x.rev,x]));return list.filter(r=>{const d=done.get(r.id+r.rev);return !d||r.recordType==='go'&&r.amount==null&&!d.financial&&d.s!=='unread'})}
+const everything=dir=>fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>/^\d{4}-\d\d\.json$/.test(f)).flatMap(f=>stored(path.join(dir,f))):[];
+const siteList=async()=>{const a=await fetch(SITE+'/api/documents-to-check');if(a.status===503||a.status===404)return null;if(!a.ok)throw Error('List HTTP '+a.status);return (await a.json()).results};
+export async function main(limit,minutes=40,{pause=PAUSE,readers=os.availableParallelism()+AT_ONCE,dir=DIR}={}){
+  const began=Date.now(),t=rules(),today=indianDay(),file=fileOf(today,dir);fs.mkdirSync(dir,{recursive:true});let rows=stored(file);
+  const all=await siteList();if(!all){console.log('No list of documents yet');return}
+  // The limit is for the whole day, however many runs it has.
+  const list=waiting(all,everything(dir),today).slice(0,Math.max(0,limit-rows.filter(x=>x.on===today).length)),tally={},stats={fetched:0,failed:0,fetchMs:0,bytes:0},retried=new Set();let silent=0,refused=0,left=0,stop=false;
+  // Two refusals in a row, or six documents without an answer, end the night. A place at the source is free again only when its pause is over.
+  const places=Array.from({length:AT_ONCE},()=>Promise.resolve());let turn=0;
+  const ask=url=>{const i=turn++%AT_ONCE,mine=places[i].then(async()=>{if(stop)throw Object.assign(Error('stopped'),{stopped:true});const s=Date.now();
+      try{const x=await fetchPdf(url),body=Buffer.from(await x.arrayBuffer());refused=x.status===503||x.status===429?refused+1:0;silent=x.status<500?0:silent+1;x.ok?stats.fetched++:stats.failed++;stats.bytes+=body.length;return {ok:x.ok,status:x.status,body,wait:pause-(Date.now()-s)}}
+      catch(e){silent++;stats.failed++;throw Object.assign(e,{again:true})}finally{stats.fetchMs+=Date.now()-s;if(silent>=6||refused>=2)stop=true}});
+    places[i]=mine.then(x=>new Promise(ok=>setTimeout(ok,Math.max(0,x.wait))),()=>new Promise(ok=>setTimeout(ok,pause)));return mine};
   const save=()=>fs.writeFileSync(file,'[\n'+rows.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n');
-  await Promise.all(Array.from({length:AT_ONCE},async()=>{for(let r;r=list.shift();){
-    if(silent>=6||Date.now()-began>RUN_TIME){left++;continue}
+  await Promise.all(Array.from({length:readers},async()=>{for(let r;r=list.shift();){
+    if(stop||Date.now()-began>minutes*60000){left++;continue}
     const work=fs.mkdtempSync(path.join(os.tmpdir(),'chk-'));let result;
-    try{
-      let pages=null,total;try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.rev===r.rev&&s.source===r.source){pages=s.text;total=s.pages}}catch{}
-      if(!pages){
-        silent++;const pdf=await fetch(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf',{signal:AbortSignal.timeout(60000)});if(pdf.status<500)silent=0;if(!pdf.ok)throw Error('HTTP '+pdf.status);
-        const body=Buffer.from(await pdf.arrayBuffer());silent=0;if(body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
-        const local=path.join(work,'d.pdf');fs.writeFileSync(local,body);const doc=await readPdf(local,work,[],Date.now()+DOC_TIME,2,r.recordType==='go'&&r.amount==null?8:PAGES);pages=doc.pages;total=doc.total}
-      result=checkDocument(r,pages,t,total);
-    }catch(e){result={s:'unread',why:e.message.slice(0,60)}}
+    try{result=await compare(r,t,ask,work)}catch(e){
+      if(e.stopped){left++;continue}
+      // A source that did not answer is asked once more, after all the others.
+      if(e.again&&!retried.has(r.id)){retried.add(r.id);list.push(r);continue}
+      result={s:'unread',why:e.message.slice(0,60)}}
     finally{fs.rmSync(work,{recursive:true,force:true})}
     tally[result.s]=(tally[result.s]||0)+1;if(result.financial)tally['financial_'+result.financial.status]=(tally['financial_'+result.financial.status]||0)+1;rows=rows.filter(x=>x.id!==r.id);rows.push({id:r.id,rev:r.rev,on:today,...result});save()}}));
-  console.log('Compared with the document:',JSON.stringify({...tally,left}));
+  console.log('Compared with the document:',JSON.stringify({...tally,left,...stats,seconds:Math.round((Date.now()-began)/1000)}));
 }
-if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await main(Math.min(150,+process.argv[2]||120));
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
+  if(process.argv[2]==='waiting'){const day=indianDay();console.log('made='+madeOn(stored(fileOf(day)),day)+'\nwaiting='+waiting(await siteList()||[],everything(DIR),day).length)}
+  else await main(Math.min(DAY_MOST,+process.argv[2]||DAY_MOST),+process.env.CHECK_MINUTES||40)}
