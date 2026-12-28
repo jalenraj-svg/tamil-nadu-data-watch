@@ -1,0 +1,46 @@
+// Town Planning, Chennai planning authority, Public Service Commission and Finance Department, against rows copied from the real pages on
+// 28 December 2026 (long subjects shortened).
+import assert from 'node:assert/strict';
+import vm from 'node:vm';
+import {shared,server} from '../scripts/assemble.mjs';
+const c=vm.createContext({URL,URLSearchParams,TextEncoder,btoa,atob,console});
+vm.runInContext('const PAGE="";'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={SITE_PARSERS,SITES,SOURCES,statedDate,inboxProblem,orderKey,sameUnnamed,sameOrder,parseDocs,docsPage}',c);
+const t=c.t,run=(k,html)=>JSON.parse(JSON.stringify(t.SITE_PARSERS[k](html,t.SITES[k]||t.SOURCES[k].url))),valid=p=>p.records.forEach(r=>assert.equal(t.inboxProblem(r),null,r.id));
+const file='https://tcp.tn.gov.in/storage/app/document/',row=(n,ref,s,f)=>`<tr>\r\n<td>${n}</td>\r\n<td>${ref}</td>\r\n<td>${s}</td>\r\n<td style="text-align:center"><a href="${f}" target="_blank"><img alt="" src="${file}pdf.png" /></a></td>\r\n</tr>`;
+let p=run('tcp','<table class="darkblueTable"><thead><tr><th>S.No</th><th>G.O Number</th></tr></thead><tbody>'+
+ row(1,'G.O Ms. No. 180<br />\r\n(08-10-2026)','Urban Development –Revised delegation of powers to Urban Local Bodies and Rural Local Bodies. – Orders issued.',file+'G.o.ms.180 dated 08.10.2026.pdf')+
+ row(2,'G.O.Ms.No.225<br />(26.11.2024)','Housing and Urban Development - Amendment to Tamil Nadu Combined Development and Building Rules','\t'+file+'Amendment_GO_Ms_No_225_Dated_26_11_2024.pdf')+'<!--'+row(18,'G.O.Ms.No.69<br />(11.03.2024)','Urban Development - hidden by the site itself',file+'x.pdf')+'-->'+
+ row(32,'G.O.Ms.No.01<br />(02.01.2023)','Urban Development - Amendment to rule 45, entry without a file','#')+
+ row(50,'G.O.Ms.No.36<br />(21.02.2020) <!-- <td>Cancellation of PCPIR H_UD Department dated_21.02.2020</td> -->','Cancellation of the notification declaring 45 villages of Nagapattinam and Cuddalore',file+'Ub8E.pdf')+
+ row(64,'G.O.Ms.No.<br />(26.06.2018)','TamilNadu Trensparency In Tender_act_Rules_Amended',file+'E0Xf.pdf')+row(70,'G.O (Ms) No.105','Amendments to the Planning Authority (Levy of Development Charges) Rules, 1975',file+'mrZC.pdf')+
+ row(71,'G.O.Ms.No.9 (01-02-2026)','Urban Development – file name with another date',file+'go 9 dated 02.02.2026.pdf')+'</tbody></table>');
+valid(p);assert.equal(p.listed,7);assert.equal(p.skipped,4);assert.deepEqual(p.records.map(r=>[r.id,r.ref,r.dept,r.go_key]),[
+ ['go-tcp-ms-180-2026-10-08','G.O Ms. No. 180','Housing and Urban Development','ms-180-2026'],['go-tcp-ms-225-2024-11-26','G.O.Ms.No.225','Housing and Urban Development','ms-225-2024'],['go-tcp-ms-36-2020-02-21','G.O.Ms.No.36','Not stated','ms-36-2020']]);
+assert.equal(p.records[0].source,file+'G.o.ms.180%20dated%2008.10.2026.pdf');
+const old=(ref,s,f)=>`<tr><td><a class="text" href="${f}" target="_blank">${ref}</a></td><td>${s}</td></tr>`;
+// The older page of the directorate has the link on the number and no serial number.
+p=run('tcp','<table class="minimalistBlack">'+old('G.O.(Ms) No. 21,<br />\r\nDated: 5.2.2019','Rules - Regularisation of Unapproved Plots and Layouts Rules, 2017',file+'52GC.pdf')+old('G.O.(Ms) No.289,<br />Dated: 16.12.2010','Urban Development - Curbing of Unauthorized Developments','https://www.w3schools.com/tags/gos/hud_e_289_2010.pdf')+
+ old('G.O.(Ms)No. 71,<br />Dated: 21.3.2012','Maintenance of Park and Playfields','http://www.tn.gov.in/gosdb/gorders/house/hud_e_71_2012.pdf')+old('G.O.Ms.163<br />Dated: 6th July 1993','Conservation and Development of Cultural and historical towns in Tamilnadu',file+'JNv9.pdf')+old('Infrastructure and Amenities GOs and Circular','Town and Country Planning - Infrastructure and Amenities GOs and Circular',file+'yVwB.pdf')+'</table>');
+valid(p);assert.deepEqual(p.records.map(r=>[r.ref,r.date]),[['G.O.(Ms) No. 21','2019-02-05'],['G.O.Ms.163','1993-07-06']]);assert.equal(p.skipped,3); // a file on another site, an address no longer served, a bundle
+const cm=(n,ref,f,d,dep,s)=>`<tr><td>${n}</td><td><a href="${f}" target="_blank">${ref} <i\r\n class="fas fa-file-pdf"></i></a>\r\n</td><td>${d}</td><td>${dep}</td><td>${s}</td></tr>`;
+p=run('cmda','<table class="datatable"><thead><tr><th>SNo.</th></tr></thead>'+cm(1,'G.O.Ms.No.195','pdfs/go/2026/GO195.pdf','26.10.2026','Housing and Urban Development','CMDA - Budget Announcement 2026-2027 - Administrative Sanction for Rs.75\r\n Crore and constitution of High-Level Steering Committee')+
+ cm(2,'G.O.Ms.No.97','http://cms.tn.gov.in/sites/default/files/gos/maws_e_97_2015_Ms.pdf','07.07.2015','Municipal Administration and Water Supply Department','Framing of Tamil Nadu Urban Local Bodies Rules')+cm(3,'G.O.Ms.No.10','pdfs/go/go10.pdf','23.01.2012','Highways & Minor Ports','Chennai Outer Ring Road Phase-II formation of road')+
+ cm(4,'G.O.Ms.No.160','pdfs/go/2021/go160.pdf','29.06.2021','Finance (Salaries)','MEDICAL AID – New Health Insurance Scheme, 2021')+cm(5,'G.O.No.2380','pdfs/go/go2380.pdf','13.11.1972','Rural Development And Local Administration Department','Madras Metropolitan Plan, 1971-1991')+'<tfoot><tr><th>SNo.</th></tr></tfoot></table>');
+valid(p);assert.equal(p.skipped,0);assert.deepEqual(p.records.map(r=>r.dept),['Housing and Urban Development','Municipal Administration and Water Supply','Highways and Minor Ports','Finance','Rural Development And Local Administration']);
+assert.equal(p.records[0].source,'https://cmdachennai.gov.in/pdfs/go/2026/GO195.pdf');assert.equal(p.records[1].source,'https://cms.tn.gov.in/sites/default/files/gos/maws_e_97_2015_Ms.pdf');assert.equal(p.records[0].amount,75e7);assert.equal(p.records[4].id,'go-cmda-x-2380-1972-11-13');
+// The same order on both planning lists has one identity, also when one list does not name the department.
+{const a={dept:'Not stated',go_key:'ms-21-2019',date:'2019-02-05',title:'Rules - Regularisation of Unapproved Plots and Layouts Rules, 2017'};assert.ok(t.sameUnnamed(a,{...a,dept:'Housing and Urban Development'}));assert.ok(!t.sameUnnamed(a,{...a,dept:'Housing and Urban Development',date:'2019-02-06'}))}
+const ps=(n,ref,f,s)=>`<tr>\r\n<td class="comissiondisplay1 text-center">${n}</td>\r\n<td><a href="../static_pdf/gos/${f}" target="_blank">${ref}</a></td>\r\n<td>${s}</td>\r\n</tr>`;
+p=run('tnpsc','<table>'+ps(1,'G.O(Ms)No.28,Backward Classes, Most Backward Classes and Minorities Welfare (BCC) Department, Dated 06.04.2015','G.O.Ms.No.28.pdf','Inclusion of Transgender in the list of Most Backward Classes')+ps(8,'G.O.(Ms) No.91 HRM (S) DEPT dated 13.09.2021','G.O.Ms.No.91.pdf','Maximum Age Limit has been increased from 30 to 32 years')+
+ ps(13,'G.O.(Ms) No.13 P &amp; AR (M) DEPT dated 20.01.2012','chairman.pdf','Appointment as chairman')+ps(17,'G.O.(Ms) No.1 Adi Dravidar and Tribal Welfare (CV-1) Department dated 02.01.2009','adtw_e_1_2009.pdf','The constitutional benefits conferred.')+
+ ps(22,'அரசாணை (நிலை) எண். 296 வருவாய் மற்றும் பேரிடர் மேலாண்மைத் துறை நாள் 19.06.2023','GO_rev_t_296_2023.pdf','முதல் தலைமுறை பட்டதாரி சான்றிதழ்')+'</table>');
+valid(p);assert.equal(p.skipped,2);assert.deepEqual(p.records.map(r=>[r.ref,r.dept,r.date,r.go_key]),[['G.O(Ms)No.28','BC, MBC & Minorities Welfare','2015-04-06','ms-28-2015'],['G.O.(Ms) No.91','Human Resources Management','2021-09-13','ms-91-2021'],['அரசாணை (நிலை) எண். 296','Revenue and Disaster Management','2023-06-19','ms-296-2023']]);
+const fin=(f,s)=>`<a href="/en/my-documents/2020/07/${f}" target="_blank">${s}</a>`;
+p=run('finance',fin('TN_White_Paper_English-2026.pdf','White Paper-2026').repeat(2)+fin('Pre-Budget-2023.pdf','Pre-Budget Speech of GOTN for Union Budget &#8211; 2023')+fin('STATE_FM_SPEECH_2021-1.pdf','Pre-Budget Speech of GOTN for Union Budget')+fin('FSE-I-2025-26_book.pdf','First FSE 2025_26')+fin('G.O.Ms_.No_.133.pdf','G.O Ms. No. 133'));
+valid(p);assert.deepEqual(p.records.map(r=>[r.kind,r.date,r.ref]),[['document','2026','White Paper 2026'],['budget','2023','Pre-budget speech 2023'],['budget','2025','Supplementary estimates 2025–26']]);assert.equal(p.skipped,1);
+for(const [a,b] of [['30.02.2024',null],['01.01.2099',null],['5.2.2019 and 6.2.2019',null],['24th July 1974','1974-07-24'],['No.35 of 1972',null]])assert.equal(t.statedDate(a),b,a);
+// The portal's page of policy documents: each file is linked twice, by title and by picture.
+{const li=(f,s)=>`<li class='d-flex align-items-center padbt20'><li  class='d-flex align-items-center mb-3'><img src='sites/default/icons/department_doc.png'><a href='https://cms.tn.gov.in/cms_migrated/document/docfiles/${f}.pdf' target='_blank'> ${s}</a>\r\n <a href='https://cms.tn.gov.in/cms_migrated/document/docfiles/${f}.pdf' target='_blank'> <img src='pdf_img.png'> </a></li></li>`;
+ const d=t.parseDocs('<a href="document_dept_list.php">x</a><ul>'+li('pension_e_pn_2023_24','Policy Note - Pension and other Retirement benefits- 2023-24')+li('budget_speech_e_2023_2024','Budget Speech of the Honble Minister for Finance')+li('lfa_consolidated_audit_report_e_2020_21_1','Local Fund Audit Department -Consolidated Audit Report -2020-21 - Part I')+'</ul>',t.docsPage(9,'2023-2024'),'9',2023);
+ assert.deepEqual(Array.from(d.records,r=>r.kind+' '+r.date),['policy 2023','budget 2023','document 2020'])}
+console.log('Planning, recruitment and finance lists: passed');
