@@ -17,18 +17,21 @@ const HEADING=new RegExp('^[^\\p{L}\\p{N}\\n]*(?:([G6C]\\s?\\.?\\s?[O0Q]{1,2}\\s
 const CITING=/(?:\b(?:in|vide|per|and|with|under|the|to|of|by|from|read|also)|[,&(])\s*$/i;
 // Text recognition also spoils the first letters and the series: "0.0.(20) No.7" is G.O.(2D) No.7, for no series is called 20. Any other
 // unreadable series, "(145)", stays unknown ("unsure"): the number and the date can then be compared, the full reference cannot.
-const SPOILT=new RegExp('^[^\\p{L}\\p{N}\\n]*(?:[G6C0]\\s?[.,]?\\s?)?[O0Q]{1,2}\\s?[.,]?\\s?\\(([^()\\n]{1,5})\\)\\s?[.,]?\\s?N\\s?[o0]\\s?[.,:]{0,2}\\s?('+D+'{1,4})(?![\\p{L}\\p{N}])','gimu');
+const SPOILT=new RegExp('^[^\\p{L}\\p{N}\\n]*(?:[G6C0]\\s?[.,]?\\s?)?[O0Q]{1,2}\\s?[.,]?\\s?\\(([^()\\n]{1,5})\\)\\s?[.,]?\\s?(?:N\\s?[o0]\\s?[.,:]{0,2}|(?:[1௩]௦|110)\\s?[.,:])\\s?('+D+'{1,4})(?![\\p{L}\\p{N}])','gimu');
+// "No." also comes out as "1௦." or "110.", and the Tamil (நிலை) as "(௫லை)"; the other Tamil series end differently.
+const SPOILT_TA=new RegExp('^[^\\p{L}\\p{N}\\n]*அரசாணை\\s?\\([^()\\n]{1,3}லை\\)\\s?எண்[\\s.:]{0,4}('+D+'{1,4})(?![\\p{L}\\p{N}])','gimu');
 const seriesOf=s=>{const c=s.replace(/[.,\s]/g,'');return /^[1-4][0OQD]$/i.test(c)?c[0]+'D':/^(?:M[s5]|Rt|D|P)$/i.test(c)?c.replace('5','s'):null};
 // The first date after the number, not beyond the next part of the order or the first paper in its list ("4. The Minutes ... dated").
 const dateAfter=(text,at)=>datesIn(text.slice(at,at+200).split(/\n\s*(?:Read|ORDER|படிக்க|பார்வை|ஆணை|\d{1,2}\s?[.,)]\s*\p{L})/u)[0])[0]?.v||null;
 // goKey: the site's own rule for one number in one year. date: the first one after the number, on the same or the next lines.
 export function headings(text,year,{goKey}){const out=[];
-  const cited=i=>{const above=text.slice(0,i).trimEnd().split('\n').at(-1);return CITING.test(above)&&!/^\s*(?:abstract|read)\b/i.test(above)};
+  const cited=i=>{const above=text.slice(0,i).trimEnd().split('\n').at(-1);return CITING.test(above)&&!/^\s*(?:abstract|read)\b/i.test(above)&&!/^[^a-z]*\bDEPARTMENT\W*$/.test(above)}; // the department in capitals stands above the order's own number
   for(const m of text.matchAll(HEADING)){if(cited(m.index))continue;
     const no=figures(m[4]);if(!no)continue;const ref=m[1]?'G.O.'+(m[2]?'('+m[2].replace(/[.,\s]/g,'')+')':'')+' No.'+no:'அரசாணை ('+m[3].replace(/\s/g,'')+') எண்.'+no,at=m.index+m[0].length,key=goKey(ref,year);
     if(key)out.push({i:m.index,ref,key,date:dateAfter(text,at)})}
   for(const m of text.matchAll(SPOILT)){const no=figures(m[2]),series=seriesOf(m[1]),date=dateAfter(text,m.index+m[0].length);if(!no||out.some(h=>h.i===m.index)||!date||cited(m.index))continue;
     const ref='G.O.'+(series?'('+series+')':'')+' No.'+no,key=goKey(ref,year);if(key)out.push({i:m.index,ref,key,date,...(series?{}:{unsure:true})})}
+  for(const m of text.matchAll(SPOILT_TA)){const no=figures(m[1]),date=dateAfter(text,m.index+m[0].length),ref='அரசாணை (நிலை) எண்.'+no,key=no&&date&&!out.some(h=>h.i===m.index)&&goKey(ref,year);if(key)out.push({i:m.index,ref,key,date})}
   return out.sort((a,b)=>a.i-b.i).map(({i,...h})=>h)}
 // Recognition can take the right-hand date before the number on the left. A line above "Read" that holds nothing but "Dated: 13.06.2025"
 // is the order's own date; two different ones decide nothing.

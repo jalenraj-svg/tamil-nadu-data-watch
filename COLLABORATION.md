@@ -152,7 +152,7 @@ Never add a paid product, a card, or a second Worker or database without the own
 - Party labels only say who was in office on a record's official date. No credit, no blame, the same neutral style for every party.
 - Priority points are the same for every government; the party is never an input.
 - No comparison between governments until coverage is comparable and the owner agrees.
-- No party colours, leaders or symbols. No profiles of private people.
+- No party colours or symbols, and no profiles of private people. Only the owner-approved, equally sized historical Chief Minister portraits in record infographics are permitted as date context; never use leaders in branding, illustrations or priority ranking.
 
 **Accuracy**
 - Never guess. Missing means "not available".

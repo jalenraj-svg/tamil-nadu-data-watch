@@ -1,0 +1,209 @@
+{
+ "id": "go-msme-e-41-ms-2026",
+ "ref": "G.O.(Ms.) No.41",
+ "date": "2026-12-09",
+ "source": "https://cms.tn.gov.in/cms_migrated/document/GO/msme_e_41_ms_2026.pdf",
+ "rev": "e95d670745d7",
+ "sha256": "532af9adbe87680419386605764452ace798eb35a877947db4e45a374be451ea",
+ "size": 5233872,
+ "modified": "Tue, 15 Dec 2026 06:24:36 GMT",
+ "pages": 9,
+ "read": 9,
+ "read_on": "2026-12-28",
+ "note": "Machine-read text. OCR can misread figures: check the page before using one.",
+ "candidates": {
+  "status": "for review, not confirmed",
+  "amounts": [
+   {
+    "text": "Rs.9.75 Crore",
+    "value": 97500000,
+    "page": 1,
+    "method": "ocr",
+    "near": "een Steel Production Incentive Scheme (GSPIS) - Sanction of Rs.9.75 Crore for the year 2026-2027 - Orders - Issue"
+   },
+   {
+    "text": "Rs 10,000",
+    "value": 10000,
+    "page": 2,
+    "method": "ocr",
+    "near": "r their products. viii. For registry, a one-time amount of Rs 10,000 shall be charged per Steel Plant by th"
+   },
+   {
+    "text": "Rs. 1,000",
+    "value": 1000,
+    "page": 3,
+    "method": "ocr",
+    "near": "3 ix. For certification, an amount of Rs. 1,000 shall be charged for every 500 tonnes o"
+   },
+   {
+    "text": "Rs. 2 lakh",
+    "value": 200000,
+    "page": 4,
+    "method": "ocr",
+    "near": "tivity. Each camp will be conducted at a cost not exceeding Rs. 2 lakh / camp to cover the expenses such as ha"
+   },
+   {
+    "text": "Rs.1000",
+    "value": 1000,
+    "page": 5,
+    "method": "ocr",
+    "near": "acquiring the Green Steel Certification i.e., an amount of Rs.1000 for every 500 tons of Finished Steel ce"
+   },
+   {
+    "text": "Rs. 1.50 crore",
+    "value": 15000000,
+    "page": 6,
+    "method": "ocr",
+    "near": "fired furnace: 30% on the cost of the furnace not exceeding Rs. 1.50 crore. For acquiring Green Steel Certificati"
+   },
+   {
+    "text": "Rs.1.5 crore",
+    "value": 15000000,
+    "page": 6,
+    "method": "ocr",
+    "near": "cluding GST. (30 % on the cost of the furnace not exceeding Rs.1.5 crore will be subsidy) (b) For acquiring Gre"
+   },
+   {
+    "text": "Rs.1000",
+    "value": 1000,
+    "page": 6,
+    "method": "ocr",
+    "near": "acquiring the Green Steel Certification i.e., an amount of Rs.1000 for every 500 tons of Finished Steel ce"
+   },
+   {
+    "text": "Rs. 300 crore",
+    "value": 3000000000,
+    "page": 7,
+    "method": "ocr",
+    "near": "estimated cost of the Green Steel Production Initiative is Rs. 300 crore over five years (FY 2026-27 to FY 2030-"
+   },
+   {
+    "text": "Rs. 60 crore",
+    "value": 600000000,
+    "page": 7,
+    "method": "ocr",
+    "near": "300 crore over five years (FY 2026-27 to FY 2030-31), with Rs. 60 crore provided in the Revised Budget Estimate"
+   },
+   {
+    "text": "Rs.9.75 crore",
+    "value": 97500000,
+    "page": 7,
+    "method": "ocr",
+    "near": "t Estimates 2026-27. Out of this for first-year (2026-2027) Rs.9.75 crore is required for the implementation of t"
+   },
+   {
+    "text": "Rs. 2 lakh",
+    "value": 200000,
+    "page": 7,
+    "method": "ocr",
+    "near": "t Calculation details (Rs. Lakhs) 5 Camps at not exceeding Rs. 2 lakh per camp 1001. Capital Subsidy for rep"
+   },
+   {
+    "text": "Rs. 1.50 lakh",
+    "value": 150000,
+    "page": 7,
+    "method": "ocr",
+    "near": "es for | 150 MSMEs at not exceeding 225.00 taking up Audit Rs. 1.50 lakh per MSME : Charges for every ton of F"
+   },
+   {
+    "text": "Rs. 9.75 crore",
+    "value": 97500000,
+    "page": 8,
+    "method": "ocr",
+    "near": "Production Incentive Scheme (GSPIS)’ and sanction a sum of Rs. 9.75 crore for the year 2026-2027 for implementati"
+   },
+   {
+    "text": "Rs.9.75 Crore",
+    "value": 97500000,
+    "page": 8,
+    "method": "ocr",
+    "near": "d Director of Industries and Commerce and sanction a sum of Rs.9.75 Crore (Rupees Nine crore and seventy five lak"
+   }
+  ],
+  "numbers": [
+   {
+    "text": "G.O. (Ms) No.41",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O(Ms).No. 37",
+    "page": 5,
+    "method": "ocr"
+   }
+  ],
+  "dates": [
+   {
+    "text": "Dated 09.12.2026",
+    "value": "2026-12-09",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 04.11.2026",
+    "value": "2026-11-04",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated 06.07.2021",
+    "value": "2021-07-06",
+    "page": 5,
+    "method": "ocr"
+   },
+   {
+    "text": "Dated 12.11.2026",
+    "value": "2026-11-12",
+    "page": 8,
+    "method": "ocr"
+   }
+  ]
+ },
+ "text": [
+  {
+   "page": 1,
+   "method": "ocr",
+   "text": "ABSTRACT\nMicro, Small and Medium Enterprises Department - Announcement made by\nthe Hon’ble Minister for Finance, Planning and Development during the\npresentation of Revised Budget Estimate for the year 2026-2027 - Green Steel\nProduction Incentive Scheme (GSPIS) - Sanction of Rs.9.75 Crore for the year\n2026-2027 - Orders - Issued.\n\nMicro, Small and Medium Enterprises (D2) Department\n\nG.O. (Ms) No.41 Dated 09.12.2026\nதிருவள்ளுவர்‌ ஆண்டூ 2057\nபராபவ வருடம்‌, கார்த்திகை-23\n\nRead:\n\n1. Announcement made by the Hon’ble Minister for Finance,\nPlanning and Development during the presentation of\nRevised Budget Estimate for the year 2026-2027 on\n05.08.2026.\n\n2. From the Principal Secretary / Industries Commissioner and\nDirector of Industries and Commerce, Letter Rc. No.19799/\nLC3/2026 dated 04.11.2026.\n\nORDER:\n\nThe Hon’ble Minister for Finance, Planning and Development, during the\npresentation of Revised Budget Estimate for the year 2026-2027 on\n05.08.2026, has made the following announcement on the floor of the\nAssembly:-\n\n\"சுற்றுச்சூழலுக்கு உகந்த எஃகு உற்பத்தியை ஊக்குவிக்கவும்‌, எஃகு\nஉருளை ஆலைகளால்‌ ஏற்படும்‌ சுற்றுச்சூழல்‌ தாக்கத்தைத்‌ தணிக்கவும்‌, பசுமை\nஎஃகு உற்பத்தி முன்முயற்சிக்கு அடுத்த 5 ஆண்டுகளில்‌ 300 கோடி ரூபாய்‌\nமதிப்பீட்டில்‌ இத்திட்டம்‌ செயல்படுத்தப்படும்‌. இத்திட்டத்திற்காக திருத்த வரவு-\nசெலவுத்‌ திட்ட மதிப்பீடுகளில்‌ 60 கோடி ரூபாய்‌ நிதி ஒதுக்கீடு செய்யப்படுகிறது.”\n\n(P.T.O.)"
+  },
+  {
+   "page": 2,
+   "method": "ocr",
+   "text": "2\n\n2. In the letter second read above, the Industries Commissioner and\nDirector of Industries and Commerce has sent the proposal as follows: -\n\nI. Green Steel:\n\nAs per G.S.R 763(E) dt. 12.12.2024 of Ministry of Steel, Government of\nIndia, the Taxonomy for Green Steel for India is as follows:\n\n“Green Steel” shall be defined in terms of percentage greenness of the\nsteel which is produced from the steel plant with CO2 equivalent emission\nintensity less than 2.2 tonnes of CO2 e per tonne of finished steel (tfs). The\ngreenness of the steel shall be expressed as a percentage, based on how much\nthe steel plant’s emission intensity is lower compared to the 2.2 t-CO2e/\n\ntfs threshold.\n\nII. Green Steel Taxonomy:\n\nLaunched on December 12, 2024, the Green Steel Taxonomy positions\nIndia as the first country to define and classify steel based on carbon emission\nintensity by National Institute of Secondary Steel Technology (NISST)\nestablished by the Ministry of Steel, Government of India. This step reaffirms\nIndia’s commitment to innovation-led climate action. NISST serves as the nodal\nagency for a structured certification framework covering registration, MRV and\nreporting—delivered through a single-window digital platform.\n\nThe technical explanation for measuring greenness of the steel produced\nwithin a plant is as below:\n\ni. Five-star green-rated steel: Steel with emission intensity lower than 1.6\nt-CO2e/tfs shall be defined as five-star green-rated steel.\n\nii. Four-star green-rated steel: Steel with emission intensity between 1:6\nand 2.0 t-CO2e/tfs shall be defined as four-star green-rated steel.\n\niii. Three-star green-rated steel: Steel with emission intensity between 2.0\nand 2.2 t-CO2e/tfs shall be defined as three-star green-rated steel.\n\niv. Steel with emission intensity higher than 2.2 t-CO2e/tfs shall not be\neligible for green rating.\n\nv. The National Institute of Secondary Steel Technology (NISST) shall serve\nas the nodal agency for Measurement, Reporting, and Verification (MRV)\nas well as for issuing greenness certificates and star ratings for steel.\n\nvi. The certificate of green-rated steel shall specify plant name, embodied\nemissions at finished steel level, greenness percentage at finished steel\nlevel, star rating of the steel and the quantity.\n\nvii. Steel plants may register with NISST to obtain greenness certificates and\nstar rating for their products.\n\nviii. For registry, a one-time amount of Rs 10,000 shall be charged per Steel\n\nPlant by the NISST."
+  },
+  {
+   "page": 3,
+   "method": "ocr",
+   "text": "3\n\nix. For certification, an amount of Rs. 1,000 shall be charged for every 500\ntonnes of Finished Steel certified.\n\nx. The certificate shall be issued on yearly basis (financial year). In case the\nsteel plants opt for MRV more frequently, then the certificate may be\nissued more than once in a year as per the requirement.\n\nIII. Overview of the Green Steel Production Initiative:\n\nThe Green Steel Production Initiative is envisaged as a State-level\nframework to decarbonise secondary steel production in Tamil Nadu to facilitate\nMSMEs engaged in Steel Rolling / Re-rolling to shift towards Green Steel\nProduction by acquiring the Green Steel Certification by NISST thereby shifting\ntowards cleaner routes of energy and circular-economy practices.\n\nTamil Nadu hosts one of the largest and most dispersed bases of\nsecondary steel rolling mills in the country, supplying TMT bars, rods and\nstructural sections to the domestic and export market. Many of these mills,\nbeing MSMEs, are not financially sound to acquire the Green Steel Certification.\n\nIV. Background and Rationale:\n\n(i) The Steel Rolling Mill Sector in Tamil Nadu\n\nTamil Nadu hosts several hundred secondary steel rolling mills,\nconcentrated in industrial clusters, converting billets and ingots into finished\nlong products. This segment operates predominantly in the MSME category and\nshows wide variance in technology vintage from modern re-rolling mills with\nautomated reheating furnaces to older units using conventional oil or coal-fired\nfurnaces with limited heat recovery.\n\n(ii) Environmental Challenges\n\na. High specific energy consumption owing to inefficient reheating furnaces\nand poor insulation.\n\nb. Significant particulate matter (PM), SOx and NOx emissions, often\nexceeding TNPCB norms in older units.\n\nc. Limited adoption of waste-heat recovery, renewable energy and energy\nmanagement systems.\n\nd. Inefficient water use in cooling/descaling, with limited recycling or Zero\nLiquid Discharge (ZLD) infrastructure.\n\n6. Fragmented monitoring of emissions and energy performance, hindering\ncompliance and benchmarking.\n\nf. Slow transition toward low-carbon routes such as scrap-based EAF\nsteelmaking and hydrogen-ready processes."
+  },
+  {
+   "page": 4,
+   "method": "ocr",
+   "text": "4\n\n(iii) MSME Steel Sector Needs Targeted Support\n\nSecondary steel MSMEs contribute nearly half of the country's steel\nproduction but have the least access to capital for technology upgradation,\nunlike large integrated plants that can self-fund emission-reduction technology.\nDecarbonisation is also becoming a condition for export competitiveness, as\ncarbon-conscious markets and carbon border levies increasingly penalise high-\nemission steel. Left unsupported, this segment, a significant employer in\nindustrially important but economically sensitive clusters, risks exclusion from\nthe low-carbon transition. A State-sponsored, MSME-focused incentive scheme\nis therefore necessary to complement emerging Central mechanisms such as\nthe proposed National Strategy for Sustainable Secondary Steel and MSE-\nSPICE, Micro and Small Enterprises - Scheme for promotion and investment in\ncircular Economy whose uptake among MSMEs so far has been very limited.\n\nV. Objectives of the Scheme\n\ni.Create awareness among steel rolling mill MSMEs on green/low-carbon\n\nproduction technologies.\nii.Build technical capacity for adoption of Energy Management Systems\n(EnMS), EAF/hydrogen-ready processes and pollution-control upgrades.\niii.Encourage them to go for Green Steel Certification by subsidizing the cost\n\nof acquiring the certification.\n\nVI. Scope and Coverage\n\nThe Scheme shall cover secondary steel rolling / re-rolling mills operating\nwithin Tamil Nadu, engaged in rolling / re-rolling of billets/ingots into finished\nlong products (TMT bars, rods, structural sections) or in scrap-based steel\n\nmaking.\nVII. Scheme Components\n\nThe Green Steel Production Incentive Scheme (GSPIS) shall comprise the\nfollowing two components.\n\nComponent (i) - Awareness Camps:\n\nIt is proposed to conduct 5 awareness camps in 5 regions to disseminate\nabout the advantages of acquiring ‘Green Steel Certification’ and the salient\nfeatures of Green Steel Production Incentive Scheme (GSPIS) among the\nMSMEs engaged in Steel Rolling / Re-rolling activity. Each camp will be\nconducted at a cost not exceeding Rs. 2 lakh / camp to cover the expenses such\nas hall rent, refreshment, honorarium for resource persons, advertisement etc."
+  },
+  {
+   "page": 5,
+   "method": "ocr",
+   "text": "5\nComponent (ii) - Subsidy for Green Steel Production Initiatives:\n\n(ii)(a) Capital Subsidy for replacement of coal fired furnace with\nelectric or gas fired furnace:\n\n30% subsidy on the cost incurred for replacement of existing coal fired\nfurnace to electric furnace or gas fired furnace in the existing steel rolling / re-\nrolling mills.\n\n(ii)(b) Subsidy for acquiring Green Steel Certification:\n\nI.Actual expenses incurred by the MSMEs engaged in Steel Polling / Re-\nrolling activity for acquiring the Green Steel Certification including\nRegistration charges, Professional charges for conducting the audit.\n\nII.Charges paid to NISST for acquiring the Green Steel Certification i.e., an\namount of Rs.1000 for every 500 tons of Finished Steel certified.\n\nVIII. Eligibility\n\n(i) Eligible Enterprises\n(a) For replacement of Coal fired furnace with electric or gas fired\nfurnace:\n\ni.The Scheme will be in operation for a period of five years starting from\nthe financial year 2026-27.\n\nii. All Existing Micro, Small and Medium manufacturing enterprises set up\nanywhere in Tamil Nadu and engaged in Steel rolling / re-rolling which\nhave taken up effective steps for conversion of Coal fired furnace with\nelectric (or) gas fired furnace on or after 05.08.2026 (Date of presentation\nof Budget 2026-2027 by Hon’ble Minister for Finance, Planning and\nDevelopment).\n\niii. The date of taking effective steps for this purpose is as defined in Para\n5.5 of the guidelines issued with G.O(Ms).No. 37, MSME(B) Department,\ndated 06.07.2021 issued for the implementation of the MSME Policy 2021.\n\n(b) For acquiring Green Steel Certification:\n\ni.The Scheme will be in operation for a period of five years starting from\nthe financial year 2026-27.\nii.All new Micro, Small and Medium manufacturing enterprises set up\nanywhere in Tamil Nadu and engaged in the manufacture of Green Steel\nas certified by the National Nodal Agency NISST on or after 05.08.2026.\niii.Existing Micro, Small and Medium Green Steel Production enterprise\nwhich have acquired Green Steel Certification from the National Nodal\nAgency NISST on or after 05.08.2026."
+  },
+  {
+   "page": 6,
+   "method": "ocr",
+   "text": "(ii) Quantum of Subsidy:\n\nFor replacement of Coal fired furnace with electric or gas fired\nfurnace:\n30% on the cost of the furnace not exceeding Rs. 1.50 crore.\n\nFor acquiring Green Steel Certification:\n\n100% on the expenses incurred for acquiring the Green Steel\nCertification.\n\n(iii) Eligible Components:\n\n(a) For replacement of Coal fired furnace with electric or gas fired\nfurnace:\n\nCost of electric or gas fired furnace excluding GST. (30 % on the cost\nof the furnace not exceeding Rs.1.5 crore will be subsidy)\n\n(b) For acquiring Green Steel Certification:\n\ni.Registration charges\n\nii. Professional charges for conducting the audit and\n\niii.Charges paid to NISST for acquiring the Green Steel Certification i.e., an\namount of Rs.1000 for every 500 tons of Finished Steel certified.\n\niv.Additional incentive of Rs. 2 per Ton of Green Steel produced with five-\nstar rating and Rs. 1 per Ton of Green Steel produced with four-star rating\nas per the Green Steel Certification.\n\nv.This subsidy will be paid for a maximum period of five years upon\nacquiring the certification every year.\n\n(iv) Periodicity:\n\na. For replacement of coal fired furnace with electric or gas fired furnace\nMSMEs engaged in Steel rolling / re-rolling can avail this subsidy only\nonce for first time replacement.\n\nb. MSMEs engaged in the manufacture of Green Steel as certified by the\nNational Nodal Agency NISST can claim the subsidy once in every year\nfor a period not exceeding five years subject to the condition that the\npercentage of greenness certified should be equal to or greater than the\npercentage of greenness certified during the previous year.\n\nc. The claim for subsidy should be preferred online with the respective GM,\nDIC within 6 months from the date of issue of Green Steel Certification\nby NISST.\n\nd. Any unit which is eligible for assistance will be provided subsidy for\ncertification obtained in that financial year.\n\nIX. Monitoring, Review and Audit\n\ni. The Principal Secretary / Industries Commissioner & Director of Industries\nand Commerce will review the progress of the scheme periodically."
+  },
+  {
+   "page": 7,
+   "method": "ocr",
+   "text": "7\n\nii.The General Manager, DIC / RJD, Chennai will carry out physical\ninspection of steel rolling mills and shall verify claims prior to\nrecommending disbursement.\niii. The Scheme shall be subject to periodic financial, functional and technical\naudit as directed by Government.\nX. Financial Outlay\n\nThe total estimated cost of the Green Steel Production Initiative is\nRs. 300 crore over five years (FY 2026-27 to FY 2030-31), with Rs. 60 crore\nprovided in the Revised Budget Estimates 2026-27. Out of this for first-year\n(2026-2027) Rs.9.75 crore is required for the implementation of this scheme\nas follows:-\n\nS. ்‌ Amount\nNG. Component Calculation details (Rs. Lakhs)\n\n5 Camps at not exceeding Rs.\n2 lakh per camp 1001.\n\nCapital Subsidy for replacement of Coal fired furnace with electric or\ngas fired furnace\n\n1. | Awareness Camps\n\n10 MSMEs with average\n\nCapital Subsidy subsidy at 20 lakh each 200.00\n3. | Subsidy for Certification\n\nRegistration Charges TBO MOMES: டட வட per 15.00\n\nMSME\n\nProfessional Charges for | 150 MSMEs at not exceeding 225.00\n\ntaking up Audit Rs. 1.50 lakh per MSME :\n\nCharges for every ton\n\nof Finished Steel 1,00,000 Ton per MSME X 300.00\n\ncertified - payable to 150 units X Rs. 2 per Ton ;\n\nNISST\n\nAdditional incentive for 1,00,000 Ton per MSME X\n\nacquiring 5 star / 4 star\ndreen stecl certification | அட வ sere Per Ton\nTotal 975.00\n\n225.00\n\nXI. Anticipated Outcomes\n\ni. At least 150 steel rolling mills certified under the “Green Steel Mill” rating\n\nwithin the Scheme period.\nii. Creation of over 10,000 green jobs across the secondary steel sector in\n\nTamil Nadu.\niii. Improved compliance of steel rolling mills with TNPCB norms and reduced\n\nlocalised air/water pollution.\niv. Enhanced export competitiveness of Tamil Nadu's steel MSMEs in carbon-\n\nconscious markets."
+  },
+  {
+   "page": 8,
+   "method": "ocr",
+   "text": "8\n\nv. A replicable, verified MSME green-transition model that can draw co-\nfinancing from Central mechanisms such as the proposed National\nStrategy for Sustainable Secondary Steel.\n\n3. The Principal Secretary / Industries Commissioner and Director of\nIndustries has requested the Government to issue necessary order for sanction\nof the scheme ‘Green Steel Production Incentive Scheme (GSPIS)’ and sanction\na sum of Rs. 9.75 crore for the year 2026-2027 for implementation.\n\n4, The Government after careful examination, accept the proposal of the\nPrincipal Secretary / Industries Commissioner and Director of Industries and\nCommerce and sanction a sum of Rs.9.75 Crore (Rupees Nine crore and seventy\nfive lakhs) for implementation of the “Green Steel Scheme Production Incentive\nScheme (GSPIS)” for the year 2026-2027 subject to the condition that the\nsubsidy shall be released only against the actual eligible expenditure, supported\nby bills, invoices and other relevant documents.\n\n5. The amount sanctioned at para 4 above shall be debited to the\nfollowing Head of Account\n\n“2851 - 00 Village and Small Industries - 102 Small Scale Industries-\nState’s Expenditure - DO Green Steel Production initiative - 311\nSubsidies - 01 - Individual Based Subsidy”.\n\n(IFHRMS DP Code: 2851-00-102-DO-31101)\n\n6. The Principal Secretary / Industries Commissioner and Director of\nIndustries and Commerce is authorized to draw and disburse the amount\nsanctioned at para 4 above.\n\n7. This order issues with the concurrence of the Finance (Industries)\nDepartment vide its e-file No.3370/D2/2026, Dated 12.11.2026.\n\n(BY ORDER OF THE GOVERNOR)\n\nPRADEEP YADAV\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\nTo\nThe Principal Secretary /Industries Commissioner and\nDirector of Industries and Commerce,\nThiru. Vi.ka. Industrial Estate, Guindy, Chennai-32.\nThe Accountant General (A&E), Chennai - 18.\nThe Pay and Accounts Officer, Chennai - 8.\nCopy to:\nThe Resident Audit Officer,\nOffice of the Principal Accountant General (Audit-I) Tamil Nadu,\nSecretariat, Chennai-9."
+  },
+  {
+   "page": 9,
+   "method": "ocr",
+   "text": "இ\n\nThe Chief Minister’s office, Secretariat, Chennai-9.\n\nThe Special Personal Assistant to Hon’ble Minister (MS&ME),\nSecretariat, Chennai -9.\n\nThe Special Personal Assistant to Hon’ble Minister (Finance, Planning and\nDevelopment), Secretariat, Chennai -9.\n\nThe Private Secretary to Additional Chief Secretary to Government,\nMicro, Small and Medium Enterprises Department, Secretariat, Chennai-9.\n\nThe Micro, Small and Medium Enterprises (OP/Budget) Department,\nSecretariat, Chennai-9.\n\nThe Finance (Industries) Department, Secretariat, Chennai-9.\n\nStock File/Spare Copy. (C.No.3370/D2/2026).\n\n/ /FORWARDED BY ORDER//\n\nநண்ணி la\n\nSECTI OFFICER\n\nlol pfoe2b"
+  }
+ ]
+}

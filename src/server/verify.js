@@ -30,17 +30,36 @@ function verification(r,q=null){
 function withDocument(v,x,rev,ref,date){const c=x.check;if(!c||c.rev!==rev||c.s==='unread')return v;
   const settled=x.docRef&&c.f.ref==='differs'&&goKey(x.docRef,date.slice(0,4))===goKey(c.docRef,date.slice(0,4)),f=settled?{...c.f,ref:'ok'}:c.f,all=Object.values(f),s=all.includes('differs')?'conflict':all.every(k=>k==='ok'||k==='none')?'official':'partial';
   return {...v,status:v.status==='conflict'?'conflict':s,facts:f,checkedAt:c.on,method:c.m,...(c.docRef?{documentRef:c.docRef}:{}),...(c.docDate?{documentDate:c.docDate}:{}),...(settled?{listRef:ref}:{})}}
-// Official records whose documents should be compared next, prepared once a day for the Documents workflow: priority announcements, then the
-// largest amounts, orders before the Gazette, newest first. A document that could not be read is tried again after 3, 6, 12 … days.
+// Financial results are separate from the official index and apply only to the exact revision of that
+// index record. No overwrite of records.amount (nor an extra row). Only a page-attributed, explicit
+// sanction found after matching the document's identity can fill a missing single amount.
+function checkedFinancial(r,x,rev){
+  const c=x.check,f=c?.financial;
+  if(r.kind!=='go'||r.amount!=null||!officialLink(r.source)||!c||c.rev!==rev||c.s==='unread'||!f)return null;
+  const pages={pagesChecked:f.pagesChecked,pagesTotal:f.pagesTotal};
+  if(f.status==='found'&&c.f?.ref==='ok'&&c.f?.date==='ok'&&c.f?.subject==='ok'&&c.f?.amount==='ok'&&
+    c.s!=='conflict'&&Number.isSafeInteger(f.value)&&f.value>0&&Number.isInteger(f.page)&&f.page>0&&
+    (!f.pagesTotal||f.page<=f.pagesTotal)&&['text','ocr'].includes(f.method)&&['sanction','financial-sanction'].includes(f.kind)){
+    const items=f.items;
+    if(r.amb&&(!Array.isArray(items)||items.length<1||items.length>2||f.kind!=='financial-sanction'))return {status:'review',...pages};
+    if(items&&(!Array.isArray(items)||items.length<1||items.length>2||!items.every(a=>['financial-sanction','administrative-sanction'].includes(a.kind)&&Number.isSafeInteger(a.value)&&a.value>0&&Number.isInteger(a.page)&&a.page>0&&(!f.pagesTotal||a.page<=f.pagesTotal)&&['text','ocr'].includes(a.method))||!items.some(a=>a.kind===f.kind&&a.value===f.value&&a.page===f.page)||new Set(items.map(a=>a.kind)).size!==items.length||items.length===1&&subjectFinancial(r.title)?.primary.value!==f.value))return {status:'review',...pages};
+    return {status:'found',value:f.value,page:f.page,method:f.method,kind:f.kind,type:f.type,evidence:str(f.evidence).slice(0,100),...(items?{items}:{}),...pages};
+  }
+  return {status:['not_found','partial','review'].includes(f.status)?f.status:'review',...pages};
+}
+// Priority announcements first, then orders missing a single amount (newest first), then the existing
+// comparison queue. A legacy comparison without financial extraction is eligible for one new pass.
+const MISSING_FINANCIAL="r.kind='go' AND r.amount IS NULL";
+// A document that could not be read is tried again after 3, 6, 12 … days.
 const CHECKABLE="r.kind IN ('go','letter','extraordinary') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
 // The list is long enough for several runs between two rebuilds. Only as many rows are worked out as the list takes.
 const CHECK_LIST=600;
 async function documentsToCheck(env,most=CHECK_LIST){
   const first=((await readCache(env,'priority'))?.data?.results||[]).map(r=>r.id),today=todayIST();
-  const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=date(json_extract(r.extra,'$.check.on'),'-1 day') AND r.changed_at IS NOT json_extract(r.extra,'$.check.at')) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most+100).all(),out=[];
+  const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=date(json_extract(r.extra,'$.check.on'),'-1 day') AND r.changed_at IS NOT json_extract(r.extra,'$.check.at') OR ("+MISSING_FINANCIAL+" AND json_extract(r.extra,'$.check.s')<>'unread' AND json_extract(r.extra,'$.check.financial') IS NULL)) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,("+MISSING_FINANCIAL+") DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most+100).all(),out=[];
   for(const r of results){if(out.length>=most)break;if(!officialLink(r.source))continue;
-    const x=r.extra?JSON.parse(r.extra).check:null,s=shape(r);if(x&&x.s!=='unread'&&x.rev===s.rev)continue;
-    out.push(Object.fromEntries(['id','ref','title','date','amount','recordType','edition','issueNumber','source','rev'].filter(k=>s[k]!=null).map(k=>[k,k==='ref'?s.verification.listRef||s.ref:s[k]])))}
+    const x=r.extra?JSON.parse(r.extra).check:null,s=shape(r,false,false);if(x&&x.s!=='unread'&&x.rev===s.rev&&!(s.recordType==='go'&&s.amount==null&&!x.financial))continue;
+    out.push(Object.fromEntries(['id','ref','title','date','amount','amountAmbiguous','recordType','edition','issueNumber','source','rev'].filter(k=>s[k]!=null).map(k=>[k,k==='ref'?s.verification.listRef||s.ref:s[k]])))}
   return out;
 }
 // Stores new comparisons, one write for each record whose result changed. A record that was added or changed around the day of its check (days here are Indian, the stored times are UTC) keeps
@@ -51,7 +70,7 @@ async function storeChecks(env,rows){
     const r=old.get(id);if(!r)continue;const k=(r.extra?JSON.parse(r.extra).check:null)||{},{at,...same}=k;
     if(c.s==='unread'?k.on===c.on:JSON.stringify(same)===JSON.stringify(c))continue;
     if(c.s==='unread'){c.tries=(k.tries||0)+1;c.next=nextDay(c.on,Math.min(60,3*2**(c.tries-1)))}
-    else if((r.changed_at||'').slice(0,10)>=nextDay(c.on,-1)&&shape(r).rev===c.rev)c.at=r.changed_at;
+    else if((r.changed_at||'').slice(0,10)>=nextDay(c.on,-1)&&shape(r,false,false).rev===c.rev)c.at=r.changed_at;
     list.push({id,c})}
   if(!list.length)return 0;
   return written(await env.DB.prepare("UPDATE records SET extra=j.x FROM (SELECT r.n,json_set(coalesce(r.extra,'{}'),'$.check',json(v.value->'c')) x FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id') j WHERE records.n=j.n AND records.extra IS NOT j.x").bind(JSON.stringify(list)).run())}
