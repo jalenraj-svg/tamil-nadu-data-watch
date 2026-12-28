@@ -19,8 +19,8 @@ const CM_PORTRAITS={"vijay":"data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/
 function validCardDay(value){const d=String(value||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const n=new Date(d+'T00:00:00Z');return Number.isFinite(n.getTime())&&n.toISOString().slice(0,10)===d&&d<=new Date(Date.now()+19800000).toISOString().slice(0,10)?d:null}
 function cmOnDate(value){const d=validCardDay(value);if(!d||d>new Date(Date.now()+19800000).toISOString().slice(0,10))return null;const t=CM_DATES.findLast(([from])=>from<=d);if(!t||t[0]===d||!t[1])return null;return {id:t[1],name:CM_NAMES[t[1]],photo:CM_PORTRAITS[t[1]]||null}}
 function infographicOfficeDay(r){if(r.documentRecord)return null;if(!r.tender_id)return validCardDay(r.date);
-  if(r.status==='awarded'){const a=validCardDay(r.award_date),closing=validCardDay(r.closing_at);const published=validCardDay(r.published_at);return a&&(!closing||a>=closing)&&(!published||a>=published)?a:null}
-  if(r.status==='cancelled'){const a=validCardDay(r.cancelled_at),p=validCardDay(r.published_at);return a&&(!p||a>=p)?a:null}
+  if(r.status==='awarded'){const a=validCardDay(r.award_date),closing=validCardDay(r.closing_at);return a&&(!closing||a>=closing)?a:null}
+  if(r.status==='cancelled'){return validCardDay(r.cancelled_at)}
   const d=validCardDay(r.published_at),closing=validCardDay(r.closing_at);return d&&(!closing||closing>=d)&&!(r.closing_at&&r.published_at&&r.closing_at<r.published_at)?d:null}
 // Order cited in a Gazette entry, only when it gives a complete date.
 function citedDate(text){const s=String(text||''),n=s.match(/\b(\d{1,2})[.\/-](\d{1,2})[.\/-]((?:19|20)\d\d)\b/),w=s.match(/\b(\d{1,2})(?:st|nd|rd|th)?\s+(January|February|March|April|May|June|July|August|September|October|November|December)[,\s]+((?:19|20)\d\d)\b/i);let y,m,d;if(n)[d,m,y]=[+n[1],+n[2],+n[3]];else if(w)[d,m,y]=[+w[1],['jan','feb','mar','apr','may','jun','jul','aug','sep','oct','nov','dec'].indexOf(w[2].slice(0,3).toLowerCase())+1,+w[3]];else return null;const v=new Date(Date.UTC(y,m-1,d));return v.getUTCMonth()===m-1&&v.getUTCDate()===d?v.toISOString().slice(0,10):null}
