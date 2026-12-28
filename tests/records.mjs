@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
-const sql=new DatabaseSync(':memory:');for(const f of ['0000_cache','0001_corrections','0002_records'])sql.exec(fs.readFileSync('drizzle/'+f+'.sql','utf8'));
+const sql=new DatabaseSync(':memory:');for(const f of ['0000_cache','0001_corrections','0002_records','0003_change_dates'])sql.exec(fs.readFileSync('drizzle/'+f+'.sql','utf8'));
 const stmt=(q,args=[])=>({bind:(...a)=>stmt(q,a),run(){const numbered=/\?\d/.test(q),s=sql.prepare(q);const a=args.map(x=>x===undefined?null:x);const before=sql.prepare('SELECT total_changes() c').get().c;const results=/^\s*SELECT/i.test(q)?s.all(...a):(s.run(...a),[]);return Promise.resolve({results,meta:{rows_written:sql.prepare('SELECT total_changes() c').get().c-before}})},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});
 const env={DB:{prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}}};
 const realFetch=globalThis.fetch;let route=()=>new Response('',{status:404});globalThis.fetch=async u=>route(String(u));
@@ -58,4 +58,13 @@ d=await (await get('/api/deadlines?mode=changed')).json();assert.equal(d.results
 // The daily write budget holds back older years but not current ones.
 sql.exec("UPDATE source_cache SET body='{\"day\":\"'||date('now')||'\",\"n\":90000}' WHERE name='writes'");sql.exec("UPDATE jobs SET due='2000-01-01',done_at=NULL");await tick();
 assert.ok(sql.prepare("SELECT count(*) c FROM jobs WHERE prio=0 AND done_at IS NOT NULL").get().c>0);assert.equal(sql.prepare("SELECT count(*) c FROM jobs WHERE prio>0 AND done_at IS NOT NULL").get().c,0);
+// Pages continue from the last record without gaps or repeats.
+const all=[];let cur='';for(let i=0;i<60;i++){const x=await search('group=orders&dept=Municipal+Administration+and+Water+Supply&limit=7'+(cur?'&cursor='+cur:''));all.push(...x.results.map(r=>r.id));cur=x.cursor;if(!cur)break}
+assert.equal(new Set(all).size,all.length);assert.equal(all.length,count("grp='o' AND dept='Municipal Administration and Water Supply'"));
+// Government filter: whole terms, changeover day excluded, every party handled by the same rule.
+assert.equal((await search('group=orders&gov=tvk&limit=1')).count,count("grp='o' AND date>'2026-05-10'"));assert.equal((await search('group=orders&gov=dmk&limit=1')).count,count("grp='o' AND ((date>'2021-05-07' AND date<'2026-05-10') OR (date>'2006-05-13' AND date<'2011-05-16'))"));assert.equal((await search('group=orders&gov=nobody')).count,0);
+// Infographic and shared pictures.
+const card=await get('/card/'+id+'.svg?lang=ta');assert.equal(card.headers.get('content-type').split(';')[0],'image/svg+xml');assert.match(await card.text(),/^<svg/);assert.equal((await get('/card/'+id+'.svg?lang=ta',{headers:{'if-none-match':card.headers.get('etag')}})).status,304);
+const pr=await (await get('/api/priority')).json();assert.ok(pr.results.every((x,i,l)=>!i||l[i-1].score>=x.score));
+assert.ok(sql.prepare("SELECT 1 FROM source_cache WHERE name LIKE 'checkpoint:%'").get());
 globalThis.fetch=realFetch;console.log('Records database checks passed');

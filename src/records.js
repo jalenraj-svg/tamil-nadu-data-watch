@@ -4,6 +4,8 @@ const DEPTS={1:'Social Justice',2:'Agriculture - Farmers Welfare',3:'Animal Husb
 const GAZETTE_FIRST_YEAR=2008,TENDER_FIRST_YEAR=2010,WATCH_PAGES=100;
 // The free plan allows 100,000 row writes a day. Backfill stops at this many so that nightly updates always fit.
 const WRITE_BUDGET=80000;
+// The free plan holds 500 MB in one database. Backfill stops before that; daily updates continue.
+const STORAGE_LIMIT=420e6;
 const slug=s=>str(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const plain=s=>unentity(str(s).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
 const deptName=s=>str(s).replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s+(Department|Dept\.?)\.?$/i,'').trim()||'Not stated';
@@ -30,14 +32,14 @@ function parseGoPage(html,dept,year){
 const gazetteRow=r=>{const a=cleanGO({title:r.title,summary:'',department:''}),ord=r.edition==='ordinary';return {id:r.id,grp:'g',kind:r.edition,ref:r.ref,dept:deptName(unentity(r.department)),title:ord?r.title+(r.summary?' · '+unentity(r.summary):''):a.title,date:r.date,issue:r.issueNumber,amount:a.amount??null,amb:a.amountAmbiguous?1:null,source:r.source,archive:r.archive,origin:'gazette',go_ref:str(unentity(r.goReference)).slice(0,300)||null,go_key:citedKey(r.goReference,r.date.slice(0,4))}};
 // Issue numbers absent from the official list, below its highest number.
 function issueGaps(records){const have=new Set(records.map(r=>r.issue)),max=Math.max(0,...have),gaps=[];for(let i=1;i<=max;i++)if(!have.has(i))gaps.push(i);return {max,gaps}}
-const COLS=['id','grp','kind','ref','dept','title','date','issue','amount','amb','source','archive','origin','go_key','go_ref','extra'];
+const COLS=['id','grp','kind','ref','dept','title','date','issue','amount','amb','source','archive','origin','go_key','go_ref','extra','added_at'];
 const picked=(first="value->>'id'")=>[first,...COLS.slice(1).map(c=>"value->>'"+c+"'")].join(',');
 const CHANGED=['ref','dept','title','date','source','go_ref'].map(c=>'records.'+c+' IS NOT excluded.'+c).join(' OR ');
-const setAll=COLS.filter(c=>!['id','grp','extra','amount','amb'].includes(c)).map(c=>c+'=excluded.'+c).join(',')+',amount=coalesce(excluded.amount,records.amount),amb=excluded.amb';
+const setAll=COLS.filter(c=>!['id','grp','extra','amount','amb','added_at'].includes(c)).map(c=>c+'=excluded.'+c).join(',')+',changed_at=excluded.added_at,amount=coalesce(excluded.amount,records.amount),amb=excluded.amb';
 const written=rs=>(Array.isArray(rs)?rs:[rs]).reduce((n,r)=>n+(r?.meta?.rows_written||0),0);
 // Records are inserted or corrected, never deleted. A second page may correct a record only if it listed it first.
 async function storeRecords(env,records,own=true){
-  if(!records.length)return 0;const body=JSON.stringify(records);
+  if(!records.length)return 0;const at=new Date().toISOString(),body=JSON.stringify(records.map(x=>({...x,added_at:at})));
   const main='INSERT INTO records('+COLS+') SELECT '+picked()+' FROM json_each(?1) WHERE true ON CONFLICT(id) DO UPDATE SET '+setAll+" WHERE (records.archive=excluded.archive OR records.origin='index') AND ("+CHANGED+')';
   const statements=[env.DB.prepare(main).bind(body)];
   if(own)statements.unshift(env.DB.prepare('INSERT INTO records('+COLS+') SELECT '+picked("value->>'id'||'-'||(value->>'alt')")+" FROM json_each(?1) WHERE value->>'alt' IS NOT NULL AND EXISTS(SELECT 1 FROM records r WHERE r.id=value->>'id' AND r.origin<>'index' AND r.archive<>value->>'archive' AND (r.ref<>value->>'ref' OR r.date<>value->>'date')) ON CONFLICT(id) DO NOTHING").bind(body));
@@ -47,7 +49,7 @@ async function storeRecords(env,records,own=true){
 async function storeIndex(env,gos){
   const rows=gos.map(g=>{const extra={};for(const k of ['titleTa','summaryTa','metric','metricTa'])if(g[k])extra[k]=g[k];if(g.summary&&g.summary!==g.title)extra.summary=g.summary;if(g.amount!=null)extra.amount=g.amount;if(g.titleTa&&g.title)extra.short=g.title;
     return {id:'go-'+(slug(docName(g.source))||slug(g.id)),old:g.id,grp:'o',kind:g.recordType==='letter'?'letter':'go',ref:g.ref,dept:deptName(g.department),title:g.title,date:g.date,amount:g.amount??null,amb:g.amountAmbiguous?1:null,source:g.source,archive:GO_INDEX,origin:'index',go_key:goKey(g.ref,g.date.slice(0,4)),extra:Object.keys(extra).length?extra:null}});
-  const body=JSON.stringify(rows);
+  const at=new Date().toISOString(),body=JSON.stringify(rows.map(x=>({...x,added_at:at})));
   return written(await env.DB.batch([env.DB.prepare('INSERT INTO records('+COLS+') SELECT '+picked()+' FROM json_each(?1) WHERE true ON CONFLICT(id) DO UPDATE SET extra=excluded.extra WHERE records.extra IS NOT excluded.extra').bind(body),env.DB.prepare("INSERT INTO aliases(old_id,id) SELECT value->>'old',value->>'id' FROM json_each(?1) WHERE true ON CONFLICT(old_id) DO NOTHING").bind(body)]));
 }
 async function storeCited(env){
@@ -79,7 +81,7 @@ const JOBS={
     writes+=await storeIndex(env,gos)+await storeCited(env);return {bytes:500000,writes,listed:gos.length,stored:gos.length,hash};
   },
   async go(env,j){
-    const html=await (await fetchSource(goPage(j.part,j.year),20000)).text(),from=html.indexOf('go-list'),hash=await digest(html.slice(Math.max(0,from)));
+    const html=await (await fetchSource(goPage(j.part,j.year),12000)).text(),from=html.indexOf('go-list'),hash=await digest(html.slice(Math.max(0,from)));
     if(from<0&&j.stored)throw Error('Official list came back empty; earlier records kept');
     if(hash===j.hash)return {bytes:html.length,same:true};
     const p=parseGoPage(html,j.part,j.year);let writes=await storeRecords(env,p.records);
@@ -116,14 +118,14 @@ JOBS.extraordinary=JOBS.ordinary=JOBS.gazette;
 async function budget(env,add=0){const day=new Date().toISOString().slice(0,10),old=(await readCache(env,'writes'))?.data,n=(old?.day===day?old.n:0)+add;if(add)await writeCache(env,'writes',{day,n});return n}
 // Every minute: a few due jobs, limited by page size so that each run stays within the free CPU allowance.
 async function runQueue(env){
-  const now=new Date().toISOString(),used=await budget(env),{results}=await env.DB.prepare('SELECT * FROM jobs WHERE due<=? ORDER BY prio,year DESC LIMIT 8').bind(now).all();
+  const now=new Date().toISOString(),used=await budget(env),{results,meta}=await env.DB.prepare('SELECT * FROM jobs WHERE due<=? ORDER BY prio,year DESC LIMIT 8').bind(now).all(),size=meta?.size_after||0;
   if(!results.length&&!await env.DB.prepare('SELECT 1 FROM jobs LIMIT 1').first()){await seedJobs(env);return ['seeded']}
   let bytes=0,writes=0,ran=0;const start=Date.now(),report=[];
   for(const j of results){
     if(ran&&(bytes>450000||Date.now()-start>25000))break;
-    if(j.prio>0&&used+writes>WRITE_BUDGET)continue;ran++;
+    if(j.prio>0&&(used+writes>WRITE_BUDGET||size>STORAGE_LIMIT))continue;ran++;
     // Leased first: a run that is cut off is retried later instead of repeating at once.
-    await env.DB.prepare('UPDATE jobs SET due=?,tries=tries+1 WHERE name=?').bind(later(Math.min(DAY,300000*2**j.tries)),j.name).run();
+    await env.DB.prepare('UPDATE jobs SET due=?,tries=tries+1 WHERE name=?').bind(later(Math.min(DAY,180000*2**j.tries)),j.name).run();
     try{const r=await JOBS[j.kind](env,j);bytes+=r.bytes;writes+=(r.writes||0)+4;const due=j.kind==='depts'?later(7*DAY):j.kind==='watch'||j.kind==='index'?nextNight(15):nextDue(j.year);
       await (r.same?env.DB.prepare('UPDATE jobs SET due=?,tries=0,error=NULL,done_at=? WHERE name=?').bind(due,now,j.name):env.DB.prepare('UPDATE jobs SET due=?,tries=0,error=NULL,done_at=?,listed=?,stored=?,hash=?,note=? WHERE name=?').bind(due,now,r.listed,r.stored,r.hash||null,r.note?JSON.stringify(r.note):null,j.name)).run();report.push(j.name)}
     catch(e){bytes+=100000;await env.DB.prepare('UPDATE jobs SET error=? WHERE name=?').bind(str(e.message).slice(0,150),j.name).run();report.push(j.name+' failed')}
@@ -134,27 +136,35 @@ async function runQueue(env){
 }
 // Counts, department lists and latest entries, prepared once so that visits need no counting.
 async function buildCoverage(env,working=false){
-  const [years,depts,latestO,latestG,jobs,watch]=(await env.DB.batch([
+  const batch=await env.DB.batch([
     env.DB.prepare("SELECT kind,CAST(substr(date,1,4) AS INTEGER) y,count(*) c FROM records GROUP BY 1,2"),
     env.DB.prepare("SELECT grp,dept,count(*) c FROM records GROUP BY 1,2 HAVING c>1 ORDER BY c DESC LIMIT 400"),
     env.DB.prepare("SELECT * FROM records WHERE grp='o' ORDER BY date DESC,n LIMIT 6"),
     env.DB.prepare("SELECT * FROM records WHERE grp='g' ORDER BY date DESC,n LIMIT 6"),
     env.DB.prepare("SELECT name,kind,part,label,year,listed,stored,note,error,done_at FROM jobs WHERE kind<>'watch'"),
-    env.DB.prepare("SELECT count(*) c,sum(changed_at IS NOT NULL) changed,min(first_closing_at) f FROM tender_watch")])).map(r=>r.results);
+    env.DB.prepare("SELECT count(*) c,sum(changed_at IS NOT NULL) changed,min(first_closing_at) f FROM tender_watch")]),[years,depts,latestO,latestG,jobs,watch]=batch.map(r=>r.results),latestMeta=batch.at(-1).meta;
   const data={working,years,depts,latest:{orders:latestO.map(shape),gazette:latestG.map(shape)},watch:watch[0],
     gazette:jobs.filter(j=>j.kind==='extraordinary'||j.kind==='ordinary').map(j=>({edition:j.kind,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     orders:jobs.filter(j=>j.kind==='go').map(j=>({dept:j.label,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     tenders:jobs.filter(j=>j.kind==='tcount').map(j=>({year:j.year,count:j.listed,checked:j.done_at,...(j.note?JSON.parse(j.note):{})})),
     pending:jobs.filter(j=>!j.done_at).length};
-  await writeCache(env,'coverage',data);await writeCache(env,'home',{total:years.reduce((n,y)=>n+y.c,0),years:data.years.reduce((m,y)=>{const k=m[y.kind]??={count:0,from:9999,to:0};k.count+=y.c;k.from=Math.min(k.from,y.y);k.to=Math.max(k.to,y.y);return m},{}),depts,latest:data.latest,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),awards:data.tenders.reduce((n,t)=>n+(t.awarded||0),0),watch:data.watch,working,pending:data.pending});
+  const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(shape);
+  const listed=recent.map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),top=listed.filter(x=>!docs.has(x.source)&&docs.add(x.source)).slice(0,20);
+  await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top});data.priority=top.slice(0,5);
+  // One checkpoint a day: the first counts after midnight, for before-and-after reports.
+  const day='checkpoint:'+todayIST(),size=latestMeta?.size_after||null;data.storage=size;
+  if(!await env.DB.prepare('SELECT 1 FROM source_cache WHERE name=?').bind(day).first())await writeCache(env,day,{years:data.years,pending:data.pending,watch:data.watch,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),storage:size});
+  await writeCache(env,'coverage',data);await writeCache(env,'home',{total:years.reduce((n,y)=>n+y.c,0),years:data.years.reduce((m,y)=>{const k=m[y.kind]??={count:0,from:9999,to:0};k.count+=y.c;k.from=Math.min(k.from,y.y);k.to=Math.max(k.to,y.y);return m},{}),depts,latest:data.latest,priority:data.priority,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),awards:data.tenders.reduce((n,t)=>n+(t.awarded||0),0),watch:data.watch,working,pending:data.pending});
   return data;
 }
 async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELECT body,updated_at FROM source_cache WHERE name=?').bind(name).first();if(!row)return json({error:'This page is being prepared. Please try again in a few minutes.'},503);return new Response(row.body.replace(/^\{/,'{"updated":"'+row.updated_at+'",'),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'public, max-age='+seconds,'x-content-type-options':'nosniff'}})}
 // The shape the site already uses for a record.
-function shape(r){const x=r.extra?JSON.parse(r.extra):{},g=r.grp==='g';return {id:r.id,ref:r.ref,department:r.dept,title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),date:r.date,amount:x.amount??r.amount??null,...(r.amb&&x.amount==null?{amountAmbiguous:true}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin}}
+function shape(r){const x={...(r.extra?JSON.parse(r.extra):{}),...(SUMMARIES[r.id]||{})},g=r.grp==='g';const out={id:r.id,ref:r.ref,department:r.dept,title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),date:r.date,amount:x.amount??r.amount??null,...(r.amb&&x.amount==null?{amountAmbiguous:true}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin};out.rev=revision(out);return out}
 // Every word must match; words match from their beginning and numbers exactly. "G.O.", "No." and similar are ignored.
 function ftsQuery(q){const words=str(q).toLowerCase().split(/[^\p{L}\p{M}\p{N}]+/u).filter(w=>w&&!['g','o','go','no','nos','dt','dated','the','of','and'].includes(w)).slice(0,8);return {match:words.map(w=>/^\d+$/.test(w)?'"'+w+'"':'"'+w+'"*').join(' '),numbers:words.filter(w=>/^\d+$/.test(w))}}
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
+// Exact totals above this would mean reading every match; the site then shows "50,000+".
+const COUNT_CAP=50000;
 async function searchRecords(env,p){
   const where=[],args=[],bind=v=>{args.push(v);return '?'+args.length};let from='records r';
   const q=str(p.get('q')).slice(0,150),grp={orders:'o',gazette:'g'}[p.get('group')],kind=p.get('kind'),f=ftsQuery(q);
@@ -164,47 +174,58 @@ async function searchRecords(env,p){
   if(grp)where.push('r.grp='+bind(grp));if(/^[a-z]{2,15}$/.test(kind||''))where.push('r.kind='+bind(kind));
   if(p.get('dept'))where.push('r.dept='+bind(p.get('dept').slice(0,150)));
   if(isDate(p.get('from')))where.push('r.date>='+bind(p.get('from')));if(isDate(p.get('to')))where.push('r.date<='+bind(p.get('to')));
+  const gov=govRanges(p.get('gov'));if(p.get('gov')){if(!gov.length)return {count:0,results:[]};where.push('('+gov.map(([a,b])=>'(r.date>='+bind(a)+(b?' AND r.date<='+bind(b):'')+')').join(' OR ')+')')}
   const exporting=p.get('export')==='1',after=Math.max(0,Math.floor(Number(p.get('after'))||0)),countWhere=where.slice(),countArgs=args.slice();
   // Downloads continue from the last record's number, which avoids rereading earlier pages.
   if(exporting)where.push('r.n>'+bind(after));
+  // Pages after the first continue from the last record shown, so deep pages cost the same as the first one.
+  const cursor=str(p.get('cursor')).match(/^(\d{4}-\d{2}-\d{2})\.(\d+)$/),useCursor=cursor&&!exporting&&!f.numbers.length;
+  if(useCursor){const d=bind(cursor[1]),n=bind(Number(cursor[2]));where.push('(r.date<'+d+' OR (r.date='+d+' AND r.n>'+n+'))')}
   const filtered=where.length?' WHERE '+where.join(' AND '):'',simple=grp&&countWhere.length===1;
   const limit=Math.max(1,Math.min(exporting?500:50,Number(p.get('limit'))||20)),offset=Math.max(0,Math.min(100000,Math.floor(Number(p.get('offset'))||0)));
   const best=f.numbers.length&&!exporting?"(' '||replace(replace(replace(r.ref,'.',' '),')',' '),'/',' ')||' ' LIKE "+bind('% '+f.numbers[0]+' %')+') DESC,':'';
-  const list=env.DB.prepare('SELECT r.* FROM '+from+filtered+(exporting?' ORDER BY r.n LIMIT '+limit:' ORDER BY '+best+'r.date DESC,r.n LIMIT '+limit+' OFFSET '+offset)).bind(...args);
+  const list=env.DB.prepare('SELECT r.* FROM '+from+filtered+(exporting?' ORDER BY r.n LIMIT '+limit:' ORDER BY '+best+'r.date DESC,r.n LIMIT '+limit+' OFFSET '+(useCursor?0:offset))).bind(...args);
   let count=null,groups;const saved=simple?(await readCache(env,'home'))?.data:null;
   const statements=[list];
   if(saved)count=Object.entries(saved.years).filter(([k])=>(grp==='g')===['extraordinary','ordinary'].includes(k)).reduce((n,[,v])=>n+v.count,0);
-  else if(!after)statements.push(env.DB.prepare('SELECT count(*) c FROM '+from+(countWhere.length?' WHERE '+countWhere.join(' AND '):'')).bind(...countArgs));
+  else if(!after)statements.push(env.DB.prepare('SELECT count(*) c FROM (SELECT 1 FROM '+from+(countWhere.length?' WHERE '+countWhere.join(' AND '):'')+' LIMIT '+(COUNT_CAP+1)+')').bind(...countArgs));
   if(f.match&&p.get('groups')==='1')statements.push(env.DB.prepare('SELECT r.grp,count(*) c FROM '+from+' WHERE '+scope.join(' AND ')+' GROUP BY 1').bind(...scopeArgs));
-  const rs=await env.DB.batch(statements);if(!saved&&!after)count=rs[1].results[0].c;
+  const rs=await env.DB.batch(statements);if(!saved&&!after)count=rs[1].results[0].c;const capped=count>COUNT_CAP;if(capped)count=COUNT_CAP;
   if(p.get('groups')==='1'&&f.match)groups=Object.fromEntries(rs.at(-1).results.map(g=>[g.grp==='g'?'gazette':'orders',g.c]));
-  return {count,...(exporting?{after:rs[0].results.at(-1)?.n||after}:{}),results:rs[0].results.map(shape),...(groups?{groups}:{})};
+  const end=rs[0].results.at(-1);
+  return {count,...(capped?{more:true}:{}),...(end&&!exporting&&!f.numbers.length&&rs[0].results.length===limit?{cursor:end.date+'.'+end.n}:{}),...(exporting?{after:rs[0].results.at(-1)?.n||after}:{}),results:rs[0].results.map(shape),...(groups?{groups}:{})};
 }
 const significant=s=>new Set(str(s).toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3&&!['department','welfare','development','management'].includes(w)));
 const sameDept=(a,b)=>{const x=significant(a),y=significant(b);for(const w of x)if(y.has(w))return true;return false};
-async function getRecord(env,id){
+async function getRecord(env,id,related=true){
   id=str(id).slice(0,400);const find=x=>env.DB.prepare('SELECT * FROM records WHERE id=?').bind(x).first();
   let r=await find(id);if(!r){const a=await env.DB.prepare('SELECT id FROM aliases WHERE old_id=?').bind(id).first();if(a)r=await find(a.id)}
   if(!r)return null;const out=shape(r);
-  if(r.go_key){const {results}=await env.DB.prepare('SELECT * FROM records WHERE go_key=? AND n<>? LIMIT 20').bind(r.go_key,r.n).all();const related=results.filter(x=>sameDept(x.dept+' '+(x.go_ref||''),r.dept+' '+(r.go_ref||''))).slice(0,6).map(shape);if(related.length)out.related=related}
+  if(related&&r.go_key){const {results}=await env.DB.prepare('SELECT * FROM records WHERE go_key=? AND n<>? LIMIT 20').bind(r.go_key,r.n).all();const same=results.filter(x=>sameDept(x.dept+' '+(x.go_ref||''),r.dept+' '+(r.go_ref||''))).slice(0,6).map(shape);if(same.length)out.related=same}
   return out;
 }
 const attr=s=>str(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clip=(s,n)=>{s=str(s).replace(/\s+/g,' ');return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s};
 const longDate=d=>isDate(str(d).slice(0,10))?new Date(d.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-IN',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}):'';
 // The normal page with this record's own title, description and content, so links preview correctly and work without scripts.
-function recordPage(origin,path,r,kind,status=200){
+function recordPage(origin,path,r,kind,status=200,picture=null){
   let html=PAGE;
   if(r){const tender=kind==='tender',name=tender?(r.short_name||r.title):r.shortTitle||r.title,ref=r.ref||r.tender_id,by=r.department||r.organisation||'',date=longDate(r.date||r.published_at),type=tender?'Tender':r.gazette?'Gazette':r.recordType==='letter'?'Government letter':'Government order';
     const heading=clip(name,110),about=clip([type,ref,by,date].filter(Boolean).join(' · ')+'. '+(r.summary||(tender?r.work_description:'')||name),250),url=origin+path;
     const put=(p,v)=>{html=html.replace(p,(_,a,b)=>a+attr(v)+b)};
     html=html.replace(/<title>[^<]*<\/title>/,()=>'<title>'+attr(heading)+' | Tamil Nadu Data Watch</title><link rel="canonical" href="'+attr(url)+'">');
-    put(/(<meta name="description" content=")[^"]*(")/,about);put(/(<meta property="og:title" content=")[^"]*(")/,heading);put(/(<meta property="og:description" content=")[^"]*(")/,about);put(/(<meta property="og:url" content=")[^"]*(")/,url);html=html.replace('property="og:type" content="website"','property="og:type" content="article"');
+    put(/(<meta name="description" content=")[^"]*(")/,about);put(/(<meta property="og:title" content=")[^"]*(")/,heading);put(/(<meta property="og:description" content=")[^"]*(")/,about);put(/(<meta property="og:url" content=")[^"]*(")/,url);if(picture){put(/(<meta property="og:image" content=")[^"]*(")/,origin+picture.path);put(/(<meta property="og:image:width" content=")[^"]*(")/,picture.width);put(/(<meta property="og:image:height" content=")[^"]*(")/,picture.height);put(/(<meta property="og:image:alt" content=")[^"]*(")/,picture.alt_en||heading)}
+    html=html.replace('property="og:type" content="website"','property="og:type" content="article"');
     const source=tender?(r.page_url||'https://tntenders.gov.in/'):r.source;
     html=html.replace('<section id="home">','<section id="home" hidden>').replace('<section id="detail" hidden></section>',()=>'<section id="detail"><h1 class="detailtitle">'+attr(name)+'</h1><p>'+attr([type,ref,by,date].filter(Boolean).join(' · '))+'</p><p><a href="'+attr(source)+'" rel="noopener">Original source</a></p></section><script type="application/json" id="recordData">'+JSON.stringify({kind,record:r}).replace(/</g,'\\u003c')+'</script>');
   }
   return new Response(html,{status,headers:{'content-type':'text/html; charset=utf-8','cache-control':r?'public, max-age=600':'no-store','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'}});
 }
+// Shared pictures: public/images/index.json maps topics and records to files. Read at most every ten minutes.
+let imageIndex=null,imageIndexAt=0;
+async function images(env,origin){if(imageIndex&&Date.now()-imageIndexAt<600000)return imageIndex;try{const r=await env.ASSETS.fetch(new Request(origin+'/images/index.json'));if(r.ok){imageIndex=await r.json();imageIndexAt=Date.now()}}catch{}return imageIndex||{topics:{},records:{}}}
+// Link previews need a PNG, JPEG or WebP; drawings are used on the page itself.
+async function previewImage(env,origin,r){const list=await images(env,origin),own=list.records?.[r.id||r.tender_id],topic=list.topics?.[topicOf(r)[0]],ok=x=>x?.path&&/\.(png|jpe?g|webp)$/i.test(x.path)&&x.width>=600;return ok(own)&&own.rev===(r.rev||revision(r))?own:ok(topic)?topic:null}
 const SITEMAP_SIZE=5000,xml=body=>new Response('<?xml version="1.0" encoding="UTF-8"?>'+body,{headers:{'content-type':'application/xml; charset=utf-8','cache-control':'public, max-age=21600'}});
 async function sitemap(env,origin,part){
   if(!part){const top=(await env.DB.prepare('SELECT max(n) m FROM records').first())?.m||0,pages=Math.ceil(top/SITEMAP_SIZE);return xml('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Array.from({length:pages},(_,i)=>'<sitemap><loc>'+origin+'/sitemap-'+(i+1)+'.xml</loc></sitemap>').join('')+'</sitemapindex>')}
@@ -228,13 +249,19 @@ async function recordRoutes(req,env,u){
   if(path==='/api/records')return new Response(JSON.stringify(await searchRecords(env,u.searchParams)),{headers:{'content-type':'application/json; charset=utf-8','cache-control':'public, max-age=300','x-content-type-options':'nosniff'}});
   if(path.startsWith('/api/record/')){const r=await getRecord(env,decodeURIComponent(path.slice(12)));return r?json(r):json({error:'Record not found.'},404)}
   if(path==='/api/home')return storedJson(env,'home',300);
+  if(path==='/api/priority')return storedJson(env,'priority',900);
+  // Infographic drawn on request from the record's fields. Nothing is generated ahead or stored for each record.
+  const card=path.match(/^\/card\/(tender\/)?(.+)\.svg$/);
+  if(card){const id=decodeURIComponent(card[2]);let r=null;if(card[1]){if(/^[a-zA-Z0-9_-]{1,100}$/.test(id))try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();r={...r,...awardInfo(r)}}catch{}}else r=await getRecord(env,id,false);
+    if(!r)return json({error:'Record not found.'},404);const tag='"'+revision(r)+(u.searchParams.get('lang')==='ta'?'t':'e')+'"',headers={'content-type':'image/svg+xml; charset=utf-8','cache-control':'public, max-age=86400','etag':tag,'x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src data:"};
+    return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta'),{headers})}
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
   if(path==='/api/deadlines')return json(await deadlines(env,u.searchParams));
   if(path==='/sitemap.xml')return sitemap(env,u.origin,0);
   const sm=path.match(/^\/sitemap-(\d{1,3})\.xml$/);if(sm)return sitemap(env,u.origin,Number(sm[1]));
   const old=path==='/'&&u.searchParams.get('record');
   if(old)return Response.redirect(u.origin+'/record/'+(u.searchParams.get('type')==='tender'?'tender/':'')+encodeURIComponent(old),302);
-  if(path.startsWith('/record/tender/')){const id=decodeURIComponent(path.slice(15));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return recordPage(u.origin,path,null,'tender',404);let r=null;try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();const h=await deadlineHistory(env,id);r={...r,...awardInfo(r),mode:'live archive',...(h?{deadline_history:h}:{})}}catch{}return recordPage(u.origin,path,r,'tender')}
-  if(path.startsWith('/record/')){const r=await getRecord(env,decodeURIComponent(path.slice(8)));return recordPage(u.origin,r?'/record/'+encodeURIComponent(r.id):path,r,r?.gazette?'gazette':'go',r?200:404)}
+  if(path.startsWith('/record/tender/')){const id=decodeURIComponent(path.slice(15));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return recordPage(u.origin,path,null,'tender',404);let r=null;try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();const h=await deadlineHistory(env,id);r={...r,...awardInfo(r),mode:'live archive',...(h?{deadline_history:h}:{})}}catch{}return recordPage(u.origin,path,r,'tender',200,r&&await previewImage(env,u.origin,r))}
+  if(path.startsWith('/record/')){const r=await getRecord(env,decodeURIComponent(path.slice(8)));return recordPage(u.origin,r?'/record/'+encodeURIComponent(r.id):path,r,r?.gazette?'gazette':'go',r?200:404,r&&await previewImage(env,u.origin,r))}
   return null;
 }
