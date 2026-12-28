@@ -756,6 +756,7 @@ async function documentsToCheck(env,most=CHECK_LIST){
 }
 // Stores new comparisons, one write for each record whose result changed. A record that was added or changed around the day of its check (days here are Indian, the stored times are UTC) keeps
 // the time of that change ("at") when the comparison is of its present version, or it would stay in the list above for ever.
+// The list leads and finds each record by its id: joined the other way round, every comparison reads the whole table (tests/plans.mjs).
 async function storeChecks(env,rows){
   if(!rows.length)return 0;const old=new Map((await env.DB.prepare("SELECT r.* FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value").bind(JSON.stringify([...new Set(rows.map(r=>r.id))])).all()).results.map(r=>[r.id,r])),list=[];
   for(const {id,...c} of rows){
@@ -765,7 +766,7 @@ async function storeChecks(env,rows){
     else if((r.changed_at||'').slice(0,10)>=nextDay(c.on,-1)&&shape(r,false,false).rev===c.rev)c.at=r.changed_at;
     list.push({id,c})}
   if(!list.length)return 0;
-  return written(await env.DB.prepare("UPDATE records SET extra=j.x FROM (SELECT r.n,json_set(coalesce(r.extra,'{}'),'$.check',json(v.value->'c')) x FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id') j WHERE records.n=j.n AND records.extra IS NOT j.x").bind(JSON.stringify(list)).run())}
+  return written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(records.extra,'{}'),'$.check',json(j.c)) FROM (SELECT value->>'id' id,value->'c' c FROM json_each(?1)) j WHERE records.id=j.id AND records.extra IS NOT json_set(coalesce(records.extra,'{}'),'$.check',json(j.c))").bind(JSON.stringify(list)).run())}
 // The same with the date of the last check and the differing facts, for a record's own page.
 async function verificationOf(env,r){let q=null;try{q=await env.DB.prepare('SELECT checked_at,result FROM verify_queue WHERE record_id=?').bind(r.id).first()}catch(e){if(!noSchema(e))throw e}return verification(r,q)}
 // 0 priority announcements, 1 large amounts and conflicts, 2 awards, 3 the rest. The party in office is never an input.
