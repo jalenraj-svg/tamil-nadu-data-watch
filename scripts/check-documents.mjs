@@ -50,7 +50,8 @@ async function compare(r,t,ask,work){
   const pdf=await ask(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf');if(!pdf.ok)throw Object.assign(Error('HTTP '+pdf.status),{again:pdf.status>=500&&pdf.status!==503});
   if(pdf.body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
   const local=path.join(work,'d.pdf');fs.writeFileSync(local,pdf.body);
-  return checkDocument(r,(await readPdf(local,work,[],Date.now()+DOC_TIME,1,PAGES,pages=>checkDocument(r,pages,t).s==='official')).pages,t)}
+  const b=Date.now(),pages=(await readPdf(local,work,[],Date.now()+DOC_TIME,1,PAGES,pages=>checkDocument(r,pages,t).s==='official')).pages,res=checkDocument(r,pages,t);
+  fs.mkdirSync('probe/texts',{recursive:true});fs.appendFileSync('probe/pages.txt',[r.id,pages.length,Date.now()-b,pdf.body.length,res.s].join('\t')+'\n');if(res.s!=='official')fs.writeFileSync('probe/texts/'+fileFor(r.id).split('/').pop(),JSON.stringify({r,res,pages},null,1));return res}
 export async function main(limit,minutes=40,{pause=PAUSE,readers=os.availableParallelism()+AT_ONCE,dir=DIR}={}){
   const began=Date.now(),t=rules(),today=indianDay(),file=fileOf(today,dir);fs.mkdirSync(dir,{recursive:true});let rows=stored(file);
   const answer=await fetch(SITE+'/api/documents-to-check');if(answer.status===503||answer.status===404){console.log('No list of documents yet');return}if(!answer.ok)throw Error('List HTTP '+answer.status);
