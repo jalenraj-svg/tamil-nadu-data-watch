@@ -2,8 +2,8 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 const source=fs.readFileSync('src/server.js','utf8').replace('export default {','const handler = {');
-const context=vm.createContext({URL,URLSearchParams,Date,Number,encodeURIComponent,console,btoa,AbortSignal,SEED:{gos:[],tenders:[]},BACKFILL:{gazette:[],historical:[]},fetch:(...a)=>globalThis.mockFetch(...a)});
-vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams,collectGazette,cleanGO,tenderList,tenderSearch,saveRecentAwards,topUpAwards}',context);
+const context=vm.createContext({URL,URLSearchParams,Date,Number,encodeURIComponent,console,btoa,AbortSignal,Response,SEED:{gos:[],tenders:[]},BACKFILL:{gazette:[],historical:[]},fetch:(...a)=>globalThis.mockFetch(...a)});
+vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams,collectGazette,cleanGO,tenderList,tenderSearch,saveRecentAwards,topUpAwards,refresh,listPage}',context);
 const f=context.test;
 const go='<table><tr><td><a href="/government/government-orders/letter/">Letter No.42</a></td><td>Finance Department</td><td>Test record</td><td>2 July 2026</td><td><a href="https://cms.tn.gov.in/order.pdf">Official PDF</a></td></tr></table>';
 let g=f.parseGO(f.parseRows(go,'https://www.tamilnadudata.org/government/government-orders/'));assert.equal(g.records.length,1);assert.equal(g.records[0].recordType,'letter');assert.equal(g.status,'partial');assert.equal(g.sourceCount,469);
@@ -28,6 +28,7 @@ globalThis.mockFetch=async()=>new Response('',{status:403});let y3=await f.colle
 // Awards: winner and value come from the tender detail when the list omits them; one failed lookup must not fail the page.
 const calls=[];globalThis.mockFetch=async url=>{calls.push(url);if(url.includes('?'))return Response.json({count:3,results:[{tender_id:'A_1',status:'awarded',closing_at:'2026-01-01',awarded_at:'2026-02-01',awarded_to:'Firm A',award_value_inr:100},{tender_id:'B_1',status:'awarded',closing_at:'2026-01-01',awarded_at:'2026-02-02',awarded_to:null,award_value_inr:null,value_inr:999},{tender_id:'C_1',status:'awarded',closing_at:'2026-01-01',awarded_at:'2026-02-03',value_inr:999}]});if(url.endsWith('C_1'))throw Error('timeout');return Response.json({bids:[{status:'Accepted-AOC',bidder:'Firm B',awarded_value_inr:200}]})};
 let aw=await f.tenderList(f.safeTenderParams(new URL('https://example.test/?status=awarded')));assert.equal(aw.results[1].award_winner,'Firm B');assert.equal(aw.results[1].award_amount,200);assert.equal(aw.results[2].award_amount,null);assert.equal(aw.results[2].award_detail_unavailable,true);assert.ok(!calls.some(u=>u.endsWith('A_1')));
+assert.equal(f.cleanGO({title:'Ministry of Consumer Affairs, Food'}).amount,undefined);assert.equal(f.cleanGO({title:'Officers, 2026 rules for Rs. 25 lakhs'}).amount,2500000);
 assert.equal(f.cleanGO({title:'Waiver of Rs.5,932.23 crore'}).amount,59322300000);
 // Saved copies keep awards available when the shared archive is slow.
 const db=new Map(),env={DB:{prepare:sql=>({bind(...a){this.a=a;return this},async first(){const r=db.get(this.a[0]);return r?{body:r[0],updated_at:r[1]}:null},async run(){if(sql.startsWith('INSERT'))db.set(this.a[0],[this.a[1],this.a[2]]);if(sql.startsWith('UPDATE'))db.set(this.a[1],[this.a[0],db.get(this.a[1])[1]])}})}};
@@ -42,5 +43,10 @@ let s2=await f.tenderSearch(env,params('status=awarded&q=road&limit=10'));assert
 down=true;for(const [k,v] of db)if(k.startsWith('search:'))v[1]='2026-01-01T00:00:00.000Z';
 let s3=await f.tenderSearch(env,params('status=awarded&q=road&limit=10'));assert.equal(s3.mode,'saved copy');assert.equal(s3.updated,'2026-01-01T00:00:00.000Z');
 let s4=await f.tenderSearch(env,params('status=awarded&q=Work 7&limit=10'));assert.equal(s4.mode,'partial cached snapshot');assert.match(s4.warning,/not archive totals/);assert.equal(s4.reason,'timeout');assert.ok(s4.results.length>1);
+// Lists are stored ready to serve, and one-source runs keep the rest of the report.
+db.clear();const again=x=>f.listPage(env,x).then(r=>r.json());down=false;globalThis.mockFetch=async url=>new Response(go);
+await f.refresh(env,['gos']);assert.ok(db.has('page:1:gos'));assert.equal((await again('gos')).records.length,1);
+db.set('page:1:gos',['{"records":["stored"]}','x']);assert.equal((await again('gos')).records[0],'stored');
+await f.refresh(env,['gazette']);const rep=JSON.parse(db.get('last_attempt')[0]);assert.ok(rep.gos&&rep.gazette&&!rep.tenders);
 assert.ok(fs.readFileSync('src/app.js','utf8').includes('collectorVersion==='+source.match(/COLLECTOR_VERSION=(\d+)/)[1]),'front end must expect the current collector version');
 console.log('Data quality checks passed');
