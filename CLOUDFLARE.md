@@ -14,7 +14,7 @@ The D1 database exists and its tables are created. Cloudflare Workers Builds is 
 Local run: `npx wrangler d1 migrations apply DB --local`, then `npx wrangler dev --local --test-scheduled`.
 
 ## Notes
-- `DISABLE_MCP=1` turns off `/mcp`. Its caller header is trustworthy only inside ChatGPT Sites. Do not remove this setting.
+- `BACKUP` is a second private D1 database that holds a copy of correction reports. Never bind it to a public route.
 - The Workers Free plan allows 10 ms of CPU time per run. The refresh therefore runs as separate jobs (orders 00:00, Gazette 00:04, other sources 00:08 IST), and the long lists are stored ready to serve. Check Workers metrics if records stop loading.
 - Correction requests in the ChatGPT-hosted database are private and are not moved by these steps.
 - Keep the original site running until counts, search and one midnight refresh are verified here.

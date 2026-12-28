@@ -107,7 +107,56 @@
   "summary": "Permission to run a comprehensive newborn screening programme for seven rare genetic diseases, for babies delivered in all government health institutions, on a hub-and-spoke model.",
   "summaryTa": "அனைத்து அரசு மருத்துவ நிலையங்களிலும் பிறக்கும் குழந்தைகளுக்கு, ஏழு அரிய மரபணு நோய்களைக் கண்டறியும் விரிவான பரிசோதனைத் திட்டத்தைச் செயல்படுத்த அனுமதி.",
   "metric": "Seven diseases",
-  "metricTa": "ஏழு நோய்கள்"
+  "metricTa": "ஏழு நோய்கள்",
+  "doc": {
+   "pages": 6,
+   "read": 6,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Screen newborns for Congenital Hypothyroidism, Congenital Adrenal Hyperplasia, G6PD Deficiency, Galactosemia, Biotinidase Deficiency, Cystic Fibrosis and Phenylketonuria",
+    "ta": "பச்சிளம் குழந்தைகளுக்கு ஏழு அரிய மரபணு நோய்களுக்கான பரிசோதனை: பிறவி தைராய்டு குறைபாடு, பிறவி அட்ரீனல் மிகைவளர்ச்சி, G6PD குறைபாடு, கேலக்டோசீமியா, பயோட்டினிடேஸ் குறைபாடு, சிஸ்டிக் ஃபைப்ரோசிஸ், ஃபீனைல்கீட்டோனூரியா",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "₹6.999 crore total cost",
+    "ta": "மொத்தச் செலவு ₹6.999 கோடி",
+    "page": 3
+   },
+   {
+    "k": "funding",
+    "en": "National Health Mission funds, shared 60% by the Centre and 40% by the State",
+    "ta": "தேசிய சுகாதார இயக்க நிதி: மத்திய அரசு 60%, மாநில அரசு 40%",
+    "page": 2
+   },
+   {
+    "k": "beneficiaries",
+    "en": "The Assembly announcement quoted in the order speaks of about 4.5 lakh newborns.",
+    "ta": "ஆணையில் மேற்கோள் காட்டப்பட்டுள்ள சட்டமன்ற அறிவிப்பு சுமார் 4.5 லட்சம் பச்சிளம் குழந்தைகளைக் குறிப்பிடுகிறது.",
+    "page": 1
+   },
+   {
+    "k": "beneficiaries",
+    "en": "The order’s own district table expects fewer samples: its three hub totals add up to 2,22,201.",
+    "ta": "ஆணையின் மாவட்ட அட்டவணை குறைவான மாதிரிகளை எதிர்பார்க்கிறது: மூன்று மையங்களின் கூட்டுத்தொகை 2,22,201.",
+    "page": 6
+   },
+   {
+    "k": "location",
+    "en": "Hubs: Institute of Child Health, Chennai; Government Coimbatore Medical College Hospital; Government Rajaji Hospital, Madurai. Other government delivery facilities send samples to them.",
+    "ta": "மையங்கள்: குழந்தைகள் நல நிறுவனம், சென்னை; கோயம்புத்தூர் அரசு மருத்துவக் கல்லூரி மருத்துவமனை; அரசு இராஜாஜி மருத்துவமனை, மதுரை. மற்ற அரசு மகப்பேறு நிலையங்கள் மாதிரிகளை இவற்றுக்கு அனுப்பும்.",
+    "page": 2
+   },
+   {
+    "k": "condition",
+    "en": "No additional staff will be sanctioned for the programme. Vendors are paid only for tests actually done.",
+    "ta": "திட்டத்திற்குக் கூடுதல் பணியாளர்கள் அனுமதிக்கப்பட மாட்டார்கள். செய்யப்பட்ட பரிசோதனைகளுக்கு மட்டுமே நிறுவனங்களுக்குப் பணம் வழங்கப்படும்.",
+    "page": 3
+   }
+  ]
  },
  "go-g-o-4d-n0-46-dated-23-12-2026": {
   "doc": {
