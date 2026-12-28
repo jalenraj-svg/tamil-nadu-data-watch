@@ -34,8 +34,8 @@ const env=(...replies)=>{const asked=[];return {asked,AI:{run:async(m,x)=>{asked
 // The day's free allowance is respected, and without the model the job rests.
 {const day=new Date().toISOString().slice(0,10),full=await t.JOBS.read({AI:{}},{note:JSON.stringify({day,units:t.READ_UNITS})});assert.equal(full.same,true);assert.equal((await t.JOBS.read({},{})).same,true)}
 // The card: figures, both tables, the condition, the source of the facts, and no line outside it.
-for(const lang of [false,true]){const v=t.infographic({ref:'G.O.(D) No.1',title:'x',date:'2026-12-01',department:'Water',amount:105000000,amountKind:'administrative-sanction',source:'https://x/a.pdf',story:r.story},lang);
- assert.ok(v.includes('10.5'));assert.ok(v.includes('stroke-dasharray'));assert.ok(v.includes(lang?'AI மூலம்':'read from the PDF by AI'));assert.ok(v.includes(lang?'பணி நிறைவு உறுதிப்படுத்தப்படவில்லை':'Completion not confirmed'));
+for(const lang of [false,true]){const v=t.infographic({ref:'G.O.(D) No.1',title:'Announcement of the scheme – Construction of many works in several towns of the State – Administrative Sanction – Orders – Issued.',date:'2026-12-01',department:'Water',amount:105000000,amountKind:'administrative-sanction',source:'https://x/a.pdf',story:r.story},lang);
+ assert.ok(v.includes('10.5'));assert.ok(v.includes('stroke-dasharray'));assert.ok(!v.includes('Announcement of the scheme'),'one subtitle only');assert.ok(v.includes(lang?'AI மூலம்':'read from the PDF by AI'));assert.ok(v.includes(lang?'பணி நிறைவு உறுதிப்படுத்தப்படவில்லை':'Completion not confirmed'));
  const bottom=+v.match(/viewBox="0 0 1080 (\d+)"/)[1];for(const m of v.matchAll(/<text x="([\d.]+)" y="(\d+)"/g))assert.ok(+m[1]>=0&&+m[1]<=1080&&+m[2]<bottom,m[0])}
 // Texts for the reader: unchanged ones are not written again, the day has a limit, old files go.
 {const dir=fs.mkdtempSync(os.tmpdir()+'/read-'),long='Government order text. '.repeat(30),one=(id,text=long,today='2026-12-29',most=2)=>publishText({id,source:'https://x/'+id+'.pdf'},[{page:1,method:'text',text}],{dir,today,most});
