@@ -4,6 +4,10 @@ const clearFilters=()=>{HTMLFormElement.prototype.reset.call($('#filters'));for(
 $('#filters').onsubmit=e=>{e.preventDefault();for(const i of $$('.combo input'))i.blur();searching=true;document.body.classList.add('searching');page=0;showMode=$('#show').value;history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'instant'})};
 $('#recordType').onchange=e=>choose(e.target.value);$('#show').onchange=()=>$('#filters').requestSubmit();
 $('#month').onchange=()=>{if($('#month').value&&!$('#year').value)$('#year').selectedIndex=1};
+// The years offered follow the government; a year outside its term is cleared.
+$('#gov').onchange=()=>{fillDates(currentPage);syncMore()};$('#more').onclick=()=>syncMore(!$('#filters').classList.contains('open'));$('#filters').addEventListener('change',()=>syncMore());
+// One filter less, or other words, for the same list.
+function change(set){set();fillDates(currentPage,true);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse();$('#resultCount').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
 $('#reset').onclick=()=>{clearFilters();if(currentPage==='awards')$('#status').value='awarded';fillDates(currentPage);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse()};
 $('#searchForm').onsubmit=e=>{e.preventDefault();clearFilters();$('#query').value=$('#globalSearch').value;searching=true;choose(/^[0-9]{4}_[A-Za-z0-9]+_[0-9]+/i.test($('#globalSearch').value.trim())?'tenders':'all')};
 $('#csv').onclick=e=>download('csv',e.target);$('#json').onclick=e=>download('json',e.target);
@@ -12,6 +16,8 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!
   if(el.dataset.record){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();detail(el.dataset.record,el.dataset.kind)}
   else if(el.dataset.view){const back=el.classList.contains('back')&&el.dataset.view===lastBrowse;if(!back){searching=false;clearFilters()}else searching=!!$('#query').value;choose(el.dataset.view,true,back)}
   else if(el.dataset.more){searching=true;choose(el.dataset.more)}
+  else if(el.dataset.drop)change(()=>{if(el.dataset.drop==='show')showMode=$('#show').value='';else $('#'+el.dataset.drop).value='';if(el.dataset.drop==='year')$('#month').value=''})
+  else if(el.dataset.words)change(()=>{$('#query').value=el.dataset.words})
   else if(el.dataset.query){clearFilters();$('#query').value=el.dataset.query;searching=true;choose('all')}
   else if(el.dataset.page){page=Math.max(0,page+Number(el.dataset.page));history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'smooth'})}});
 let embedded=$('#recordData');
@@ -20,8 +26,8 @@ async function route(){
   if(m){if(embedded){const x=JSON.parse(embedded.textContent);embedded.remove();embedded=null;currentRecord=x.record;currentKind=x.kind;choose('detail',false);return renderDetail()}return detail(decodeURIComponent(m[2]),m[1]?'tender':'go',false)}
   if(p.get('record'))return detail(p.get('record'),p.get('type')||'go',false);
   const view=[...browseViews,'coverage','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';
-  if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view))await loadHome();clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);
-    for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=p.get(k)||'';if(id==='department'&&v&&![...el.options].some(o=>o.value===v))el.add(new Option(deptLabel(v),v));el.value=v}
-    page=Math.max(0,(Number(p.get('page'))||1)-1);searching=!!(p.get('q')||p.get('dept')||p.get('org')||p.get('gov'));return choose(view,false,true)}
+  if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view))await loadHome();clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);fillChoices(view);
+    for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=p.get(k)||'';if(id==='department'&&v&&![...el.options].some(o=>o.value===v))el.add(new Option(deptLabel(v),v));if(id==='year'&&/^(19|20)\d\d$/.test(v)&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v));el.value=v;if(el.selectedIndex===-1)el.value=''}
+    page=Math.max(0,(Number(p.get('page'))||1)-1);searching=!!(p.get('q')||p.get('dept')||p.get('org')||p.get('gov')||p.get('district')||p.get('sector'));return choose(view,false,true)}
   choose(view,false)}
 window.addEventListener('popstate',route);applyLanguage();loadHome();route();
