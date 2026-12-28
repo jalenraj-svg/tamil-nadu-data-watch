@@ -5,7 +5,50 @@
   "summary": "After deficit rainfall in the 2026 northeast monsoon, 24 districts are declared affected by drought in a first phase, with an initial allocation of ₹1,000 crore sanctioned.",
   "summaryTa": "2026 வடகிழக்குப் பருவமழை குறைவாகப் பெய்ததைத் தொடர்ந்து, முதற்கட்டமாக 24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிக்கப்பட்டு, தொடக்க ஒதுக்கீடாக ₹1,000 கோடிக்கு அனுமதி அளிக்கப்பட்டுள்ளது.",
   "metric": "24 districts (first phase)",
-  "metricTa": "24 மாவட்டங்கள் (முதற்கட்டம்)"
+  "metricTa": "24 மாவட்டங்கள் (முதற்கட்டம்)",
+  "doc": {
+   "pages": 7,
+   "read": 7,
+   "how": "text"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Declares 24 districts affected by drought in a first phase. The remaining districts will still be assessed.",
+    "ta": "முதற்கட்டமாக 24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிக்கப்படுகின்றன. மீதமுள்ள மாவட்டங்களின் மதிப்பீடு தொடரும்.",
+    "page": 2
+   },
+   {
+    "k": "location",
+    "en": "Chengalpattu, Thanjavur, Ariyalur, Cuddalore, Dharmapuri, Kancheepuram, Karur, Madurai, Mayiladuthurai, Nagapattinam, Perambalur, Pudukkottai, Ranipet, Salem, Tiruvallur, Tiruvarur, Villupuram, Tiruvannamalai, Kanniyakumari, Namakkal, Tiruppur, Erode, Krishnagiri, Kallakurichi",
+    "ta": "செங்கல்பட்டு, தஞ்சாவூர், அரியலூர், கடலூர், தருமபுரி, காஞ்சிபுரம், கரூர், மதுரை, மயிலாடுதுறை, நாகப்பட்டினம், பெரம்பலூர், புதுக்கோட்டை, இராணிப்பேட்டை, சேலம், திருவள்ளூர், திருவாரூர், விழுப்புரம், திருவண்ணாமலை, கன்னியாகுமரி, நாமக்கல், திருப்பூர், ஈரோடு, கிருஷ்ணகிரி, கள்ளக்குறிச்சி",
+    "page": 3
+   },
+   {
+    "k": "amount",
+    "en": "₹1,000 crore initial allocation sanctioned",
+    "ta": "தொடக்க ஒதுக்கீடாக ₹1,000 கோடிக்கு அனுமதி",
+    "page": 4
+   },
+   {
+    "k": "eligibility",
+    "en": "Based on rainfall, dry spells, vegetation, soil moisture and groundwater measures in the Drought Manual, 2020. Rainfall up to 21 December 2026 was 310.2 mm against a normal 425.0 mm, 27% below.",
+    "ta": "2020 வறட்சிக் கையேட்டின்படி மழையளவு, மழையில்லாத நாட்கள், தாவர நிலை, ஈரப்பதம், நிலத்தடி நீர் ஆகியவை மதிப்பிடப்பட்டன. 21 டிசம்பர் 2026 வரை இயல்பான 425.0 மி.மீ.க்குப் பதிலாக 310.2 மி.மீ. மழை பெய்தது; இது 27% குறைவு.",
+    "page": 1
+   },
+   {
+    "k": "beneficiaries",
+    "en": "Measures listed include relief for farmers, fodder and drinking water for livestock, and work for agricultural labourers. Separate orders will follow for each.",
+    "ta": "விவசாயிகளுக்கு நிவாரணம், கால்நடைகளுக்குத் தீவனம் மற்றும் குடிநீர், வேளாண் தொழிலாளர்களுக்கு வேலை ஆகியவை பட்டியலிடப்பட்டுள்ளன. ஒவ்வொன்றுக்கும் தனி ஆணைகள் வெளியிடப்படும்.",
+    "page": 3
+   },
+   {
+    "k": "timeline",
+    "en": "Departments must send their fund requirements within 15 days.",
+    "ta": "துறைகள் தங்கள் நிதித் தேவையை 15 நாட்களுக்குள் அனுப்ப வேண்டும்.",
+    "page": 4
+   }
+  ]
  },
  "go-maws-e-696-2026": {
   "short": "125 road works in 125 town panchayats",
@@ -13,7 +56,50 @@
   "summary": "Administrative sanction to improve and strengthen 125 roads in 125 town panchayats across 28 districts, at a stated cost of ₹200 crore for 2026–27 under a NABARD scheme (RIDF-XXXII).",
   "summaryTa": "நபார்டு திட்டத்தின் (RIDF-XXXII) கீழ் 2026–27 ஆம் ஆண்டுக்கு ₹200 கோடி மதிப்பில், 28 மாவட்டங்களில் உள்ள 125 பேரூராட்சிகளில் 125 சாலைகளை மேம்படுத்தி வலுப்படுத்த நிர்வாக அனுமதி.",
   "metric": "125 works, 28 districts",
-  "metricTa": "125 பணிகள், 28 மாவட்டங்கள்"
+  "metricTa": "125 பணிகள், 28 மாவட்டங்கள்",
+  "doc": {
+   "pages": 25,
+   "read": 25,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Improve and strengthen 125 roads, 212.843 km in total, in 125 town panchayats across 28 districts",
+    "ta": "28 மாவட்டங்களில் உள்ள 125 பேரூராட்சிகளில், மொத்தம் 212.843 கி.மீ. நீளமுள்ள 125 சாலைகளை மேம்படுத்தி வலுப்படுத்துதல்",
+    "page": 1
+   },
+   {
+    "k": "amount",
+    "en": "₹200 crore administrative sanction for 2026–27",
+    "ta": "2026–27 ஆம் ஆண்டுக்கு ₹200 கோடி நிர்வாக அனுமதி",
+    "page": 1
+   },
+   {
+    "k": "funding",
+    "en": "Loan assistance is sought from NABARD under RIDF-XXXII. The proposal was awaiting approval.",
+    "ta": "நபார்டு RIDF-XXXII திட்டத்தின் கீழ் கடனுதவி கோரப்பட்டுள்ளது. முன்மொழிவு ஒப்புதலுக்காகக் காத்திருந்தது.",
+    "page": 1
+   },
+   {
+    "k": "condition",
+    "en": "Work orders may be issued only after NABARD clears the proposal and the Government confirms.",
+    "ta": "நபார்டு ஒப்புதலும் அரசின் உறுதிப்படுத்தலும் கிடைத்த பிறகே பணி ஆணைகள் வழங்கப்பட வேண்டும்.",
+    "page": 2
+   },
+   {
+    "k": "implementation",
+    "en": "The Director of Town Panchayats is to follow the tender procedure.",
+    "ta": "பேரூராட்சிகள் இயக்குநர் ஒப்பந்தப்புள்ளி நடைமுறையைப் பின்பற்ற வேண்டும்.",
+    "page": 2
+   },
+   {
+    "k": "status",
+    "en": "The document prints its number as G.O.(D) No.656. The portal lists it as G.O.(Ms).No.656.",
+    "ta": "ஆவணத்தில் அரசாணை எண் G.O.(D) No.656 என அச்சிடப்பட்டுள்ளது. அரசுத் தளத்தின் பட்டியலில் G.O.(Ms).No.656 என உள்ளது.",
+    "page": 1
+   }
+  ]
  },
  "go-hfw-e-459-ms-2026": {
   "short": "Newborn screening for seven rare genetic diseases",
@@ -22,5 +108,89 @@
   "summaryTa": "அனைத்து அரசு மருத்துவ நிலையங்களிலும் பிறக்கும் குழந்தைகளுக்கு, ஏழு அரிய மரபணு நோய்களைக் கண்டறியும் விரிவான பரிசோதனைத் திட்டத்தைச் செயல்படுத்த அனுமதி.",
   "metric": "Seven diseases",
   "metricTa": "ஏழு நோய்கள்"
+ },
+ "go-g-o-4d-n0-46-dated-23-12-2026": {
+  "doc": {
+   "pages": 13,
+   "read": 11,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "23 projects for 2026–27: 15 parks, 1 mega park, 1 water supply, 1 sewerage vehicles, 4 safe school street and junction works, 1 beach front",
+    "ta": "2026–27 ஆம் ஆண்டுக்கு 23 திட்டங்கள்: 15 பூங்காக்கள், 1 பெரும் பூங்கா, 1 குடிநீர், 1 கழிவுநீர் வாகனங்கள், 4 பாதுகாப்பான பள்ளித் தெரு மற்றும் சந்திப்புப் பணிகள், 1 கடற்கரை மேம்பாடு",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "₹148.102 crore administrative sanction",
+    "ta": "₹148.102 கோடி நிர்வாக அனுமதி",
+    "page": 3
+   },
+   {
+    "k": "funding",
+    "en": "Mission share ₹92.619 crore, KfW ₹26.96 crore (half loan, half grant), 16th Finance Commission ₹24.96 crore, local bodies ₹3.563 crore",
+    "ta": "இயக்கத்தின் பங்கு ₹92.619 கோடி, KfW ₹26.96 கோடி (பாதி கடன், பாதி மானியம்), 16வது நிதி ஆணையம் ₹24.96 கோடி, உள்ளாட்சி அமைப்புகள் ₹3.563 கோடி",
+    "page": 2
+   },
+   {
+    "k": "location",
+    "en": "Largest located works: Mamallapuram water supply (₹48.05 crore)",
+    "ta": "இடம் குறிப்பிடப்பட்டவற்றில் பெரியது: மாமல்லபுரம் குடிநீர்த் திட்டம் (₹48.05 கோடி)",
+    "page": 7
+   },
+   {
+    "k": "location",
+    "en": "Kanniyakumari beach front (₹38.51 crore)",
+    "ta": "கன்னியாகுமரி கடற்கரை மேம்பாடு (₹38.51 கோடி)",
+    "page": 9
+   },
+   {
+    "k": "condition",
+    "en": "Subject to the conditions in each project’s appraisal report",
+    "ta": "ஒவ்வொரு திட்டத்தின் மதிப்பீட்டு அறிக்கையில் உள்ள நிபந்தனைகளுக்கு உட்பட்டது",
+    "page": 2
+   }
+  ]
+ },
+ "go-g-o-4d-no-40-date-15-12-2026": {
+  "doc": {
+   "pages": 6,
+   "read": 5,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Four water supply and sewerage works in Chennai for 2026–27",
+    "ta": "2026–27 ஆம் ஆண்டுக்குச் சென்னையில் நான்கு குடிநீர் மற்றும் கழிவுநீர்ப் பணிகள்",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "₹106.54 crore administrative sanction",
+    "ta": "₹106.54 கோடி நிர்வாக அனுமதி",
+    "page": 3
+   },
+   {
+    "k": "funding",
+    "en": "Mission share ₹95.886 crore, CMWSSB ₹10.654 crore",
+    "ta": "இயக்கத்தின் பங்கு ₹95.886 கோடி, சென்னைக் குடிநீர் வாரியம் ₹10.654 கோடி",
+    "page": 3
+   },
+   {
+    "k": "location",
+    "en": "Raw water pipeline from Rajamangalam to the Kilpauk treatment plant (₹76.54 crore); water supply in RK Nagar constituency (₹14.73 crore); sewer works at Jermiah Road (₹8.26 crore) and from Balakrishna Road to Tondiarpet (₹7.01 crore)",
+    "ta": "ராஜமங்கலத்திலிருந்து கீழ்ப்பாக்கம் சுத்திகரிப்பு நிலையத்திற்குக் குழாய் (₹76.54 கோடி); ஆர்.கே. நகர் தொகுதியில் குடிநீர் விநியோகம் (₹14.73 கோடி); ஜெர்மையா சாலை (₹8.26 கோடி), பாலகிருஷ்ணா சாலை முதல் தண்டையார்பேட்டை வரை (₹7.01 கோடி) கழிவுநீர்ப் பணிகள்",
+    "page": 2
+   },
+   {
+    "k": "condition",
+    "en": "Subject to the conditions in each project’s appraisal report",
+    "ta": "ஒவ்வொரு திட்டத்தின் மதிப்பீட்டு அறிக்கையில் உள்ள நிபந்தனைகளுக்கு உட்பட்டது",
+    "page": 2
+   }
+  ]
  }
 }

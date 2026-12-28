@@ -4,7 +4,8 @@ Two assistants work on this project. They never do each other's work.
 
 | Time (IST) | Who | Does |
 |---|---|---|
-| 00:01 | The website itself | Reads new official records (no AI) |
+| 00:04 | The website itself | Reads new official records, backs up correction reports and checks its own data (no AI) |
+| about 01:53 | GitHub | Reads the PDFs of up to five priority announcements into `data/documents/` (no AI) |
 | about 03:52 | Claude | Data, code, tests, releases, then writes the two handover files |
 | 05:00 | ChatGPT | Shared illustrations, templates and at most five requested pictures |
 
@@ -51,4 +52,4 @@ Politically neutral. Never invent facts. Estimates, awarded amounts and spending
 
 ## AI use
 
-No model runs per record. Summaries are built from fields by fixed templates. Reviewed wording for a few important records can be added to `src/summaries.json` (`titleTa`, `summary`, `summaryTa`), and pictures for at most five a day.
+No model runs per record. Summaries are built from fields by fixed templates. Reviewed wording for a few important records go in `public/notes/YYYY-MM.json` (`titleTa`, `summary`, `summaryTa`, and `facts` with page numbers); the site imports only what changed, and pictures for at most five a day.
