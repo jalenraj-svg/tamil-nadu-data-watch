@@ -58,11 +58,12 @@ async function documentsToCheck(env,most=150){
   return results.filter(r=>officialLink(r.source)).map(r=>({s:shape(r,false,false),x:r.extra?JSON.parse(r.extra).check:null})).filter(({s,x})=>!x||x.s==='unread'||x.rev!==s.rev||s.recordType==='go'&&s.amount==null&&!x.financial).slice(0,most)
     .map(({s})=>Object.fromEntries(['id','ref','title','date','amount','amountAmbiguous','recordType','edition','issueNumber','source','rev'].filter(k=>s[k]!=null).map(k=>[k,k==='ref'?s.verification.listRef||s.ref:s[k]])));
 }
-// Stores new comparisons, one write for each record whose result changed.
+// Stores new comparisons, one write for each record whose result changed. The list leads and finds each record by its id: joined the other way
+// round, every comparison reads the whole table (tests/plans.mjs).
 async function storeChecks(env,rows){
   if(!rows.length)return 0;const old=new Map((await env.DB.prepare("SELECT id,json_extract(extra,'$.check.tries') t,json_extract(extra,'$.check.on') d FROM records WHERE id IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(rows.map(r=>r.id))).all()).results.map(r=>[r.id,r]));
   const list=rows.filter(r=>old.has(r.id)&&!(r.s==='unread'&&old.get(r.id).d===r.on)).map(({id,...c})=>{if(c.s==='unread'){c.tries=(old.get(id).t||0)+1;c.next=nextDay(c.on,Math.min(60,3*2**(c.tries-1)))}return {id,c}});
-  return written(await env.DB.prepare("UPDATE records SET extra=j.x FROM (SELECT r.n,json_set(coalesce(r.extra,'{}'),'$.check',json(v.value->'c')) x FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id') j WHERE records.n=j.n AND records.extra IS NOT j.x").bind(JSON.stringify(list)).run())}
+  return written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(records.extra,'{}'),'$.check',json(j.c)) FROM (SELECT value->>'id' id,value->'c' c FROM json_each(?1)) j WHERE records.id=j.id AND records.extra IS NOT json_set(coalesce(records.extra,'{}'),'$.check',json(j.c))").bind(JSON.stringify(list)).run())}
 // The same with the date of the last check and the differing facts, for a record's own page.
 async function verificationOf(env,r){let q=null;try{q=await env.DB.prepare('SELECT checked_at,result FROM verify_queue WHERE record_id=?').bind(r.id).first()}catch(e){if(!noSchema(e))throw e}return verification(r,q)}
 // 0 priority announcements, 1 large amounts and conflicts, 2 awards, 3 the rest. The party in office is never an input.
