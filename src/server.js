@@ -10,7 +10,7 @@ const GO_BASELINE=469, EXTRA_BASELINE=530, ORD_BASELINE=51;
 const SEARCH_TIMEOUT=25000, DETAIL_TIMEOUT=6000, MAX_LOOKUPS=40, SAVED_AWARDS=100, RECENT_DAYS=210, SEARCH_FRESH=3600000;
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const str=x=>String(x??'').trim();
-function unentity(value){return str(value).replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>{try{return String.fromCodePoint(n[0].toLowerCase()==='x'?parseInt(n.slice(1),16):parseInt(n,10))}catch{return _}}).replace(/&(?:amp|quot|apos|lt|gt|nbsp);/g,x=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>','&nbsp;':' '})[x])}
+function unentity(value){const v=str(value);return !v.includes('&')?v:v.replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>{try{return String.fromCodePoint(n[0].toLowerCase()==='x'?parseInt(n.slice(1),16):parseInt(n,10))}catch{return _}}).replace(/&(?:amp|quot|apos|lt|gt|nbsp);/g,x=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>','&nbsp;':' '})[x])}
 function cleanGO(g){let d={...g,title:unentity(g.title),summary:unentity(g.summary),department:unentity(g.department)};let m=[...d.title.matchAll(/(?:\bRs\.?\s*|₹\s*)(\d[\d,.]*)\s*(crores?|lakhs?|lacs?)?/gi)]; if(m.length>1){d.amount=null;d.amountAmbiguous=true;}else if(m.length===1){let v=Number(m[0][1].replace(/,/g,''));let unit=m[0][2]?.toLowerCase()||'';d.amount=Number.isFinite(v)?Math.round(v*(unit.startsWith('crore')?1e7:unit?1e5:1)*100)/100:null;}return d}
 
 const allowedLink=(value,base)=>{try{const u=new URL(value,base);return u.protocol==='https:'&&/(^|\.)tn\.gov\.in$|(^|\.)tamilnadudata\.org$|(^|\.)reclaimchennai\.city$|(^|\.)reclaim\.city$/.test(u.hostname)?u.href:''}catch{return ''}};
@@ -23,8 +23,8 @@ function cat(s){s=s.toLowerCase();if(/school|education|sport/.test(s))return 'Ed
 function parseRows(html,url){
   const cleaned=html.replace(/<!--[\s\S]*?-->/g,'').replace(/<script\b[\s\S]*?<\/script>/gi,'');
   return cleaned.split(/<tr\b[^>]*>/i).slice(1).map(part=>part.split(/<\/tr\s*>|<\/table\s*>/i)[0].split(/<td\b[^>]*>/i).slice(1).map(cell=>{
-    const raw=cell.split(/<\/td\s*>/i)[0],links=[...raw.matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)].map(a=>allowedLink(unentity(a[1]??a[2]??a[3]),url)).filter(Boolean);
-    return {text:unentity(raw.replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim(),links};
+    const raw=cell.split(/<\/td\s*>/i)[0],links=!raw.includes('<')?[]:[...raw.matchAll(/<a\b[^>]*\bhref\s*=\s*(?:"([^"]*)"|'([^']*)'|([^\s>]+))/gi)].map(a=>allowedLink(unentity(a[1]??a[2]??a[3]),url)).filter(Boolean);
+    return {text:unentity(raw.includes('<')?raw.replace(/<[^>]*>/g,' '):raw).replace(/\s+/g,' ').trim(),links};
   })).filter(r=>r.length);
 }
 async function rowsFrom(url){return parseRows(await (await fetchSource(url)).text(),url)}
@@ -111,9 +111,11 @@ async function mcp(req,env){let r=await req.json();const reply=(result)=>json({j
   if(!req.headers.get('oai-authenticated-user-id'))return reply({isError:true,content:[{type:'text',text:'Authenticated Site caller required.'}]});
   let result;if(name==='refresh_public_records'){let last=await readCache(env,'last_attempt');if(last?.data?.collectorVersion===COLLECTOR_VERSION&&Date.now()-Date.parse(last.updated)<1800000)result={message:'Refresh throttled; latest attempt shown.',...last.data};else result=await refresh(env)}else result=await readCache(env,'last_attempt');return reply({content:[{type:'text',text:JSON.stringify(result)}]})}return json({jsonrpc:'2.0',id:r.id??null,error:{code:-32601,message:'Method not found'}},400)}
 function fallbackTenders(p,cached=[]){let q=[p.get('q'),p.get('org'),p.get('bidder')].filter(Boolean).join(' ').toLowerCase();let m=new Map([...cached,...SEED.tenders].map(t=>[t.tender_id,t]));let a=[...m.values()].filter(t=>(!q||JSON.stringify(t).toLowerCase().includes(q))&&(!p.get('status')||t.status===p.get('status'))&&(!p.get('published_from')||t.published_at>=p.get('published_from'))&&(p.get('status')==='awarded'||!p.get('published_to')||!t.published_at||t.published_at.slice(0,10)<=p.get('published_to')));if(p.get('status')==='awarded')a.sort((x,y)=>str(y.closing_at).localeCompare(str(x.closing_at)));let start=+p.get('offset')||0;return {results:a.slice(start,start+(+p.get('limit')||20)).map(r=>({...r,...awardInfo(r),award_date:r.award_date||awardInfo(r).award_date,award_winner:r.award_winner||awardInfo(r).award_winner,award_amount:r.award_amount??awardInfo(r).award_amount,...(r.status==='awarded'&&!r.bids&&!r.award_winner&&!awardInfo(r).award_winner?{award_detail_unavailable:true}:{})})),count:a.length,mode:'partial cached snapshot',warning:'Live tender search unavailable; showing only matching captured records. Counts are not archive totals.'}}
-export default {async scheduled(event,env,ctx){const only={'30 18 * * *':['gos'],'34 18 * * *':['gazette'],'38 18 * * *':['historical','tenders']}[event.cron];ctx.waitUntil(only?refresh(env,only):topUpAwards(env))},async fetch(req,env,ctx){const u=new URL(req.url);try{
+export default {async scheduled(event,env,ctx){if(event.cron==='* * * * *')return ctx.waitUntil(runQueue(env));const only={'30 18 * * *':['gos'],'34 18 * * *':['gazette'],'38 18 * * *':['historical','tenders']}[event.cron];
+ctx.waitUntil(only?refresh(env,only):topUpAwards(env))},async fetch(req,env,ctx){const u=new URL(req.url);try{
   // Outside ChatGPT Sites the caller header can be forged, so other hosts set DISABLE_MCP.
   if(u.pathname==='/mcp'&&req.method==='POST')return env.DISABLE_MCP==='1'?json({error:'Not found'},404):mcp(req,env);
+  const special=await recordRoutes(req,env,u);if(special)return special;
   if(u.pathname==='/api/gos')return listPage(env,'gos');
   if(u.pathname==='/api/gazette')return listPage(env,'gazette');
   if(u.pathname==='/api/tenders')return json(await tenderSearch(env,safeTenderParams(u)));
