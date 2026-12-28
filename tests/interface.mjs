@@ -22,14 +22,14 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
 import {shared} from '../scripts/assemble.mjs';
-const read=f=>fs.readFileSync('src/'+f,'utf8'),mine=['ui/base.js','ui/home.js','ui/record.js','ui/pictures.js'],html=read('index.html').split('\n').filter(l=>!/^<header|^<section id="browse"/.test(l)).join('\n');
+const read=f=>fs.readFileSync('src/'+f,'utf8'),mine=['ui/base.js','ui/home.js','ui/record.js','ui/pictures.js','ui/coverage.js'],html=read('index.html').split('\n').filter(l=>!/^<header|^<section id="browse"/.test(l)).join('\n');
 const forbidden=/ஒப்பந்த எண்|ஒப்பந்தத் தளம்|ஒப்பந்தத் தரவு|வழங்கப்பட்ட தொகை|ஏலக்கடைசி|ஏலக் கடைசி (நாள்|நேரம்)|செயலில்|சேமிப்பக|சேமிப்புப் பதிவு|மூல ஆ|அறிவிக்கை|கொள்கைக் குறிப்பு|முயற்சிக்க|'தேடு'|பிஸி/;
 for(const [f,x] of [...mine.map(f=>[f,read(f)]),['index.html',html]])assert.equal(x.match(new RegExp('.{0,20}('+forbidden.source+').{0,20}'))?.[0],undefined,f+' uses another Tamil word for a term in the table');
 
 // The page stand-in: each selector gives one object that keeps what is written to it.
 const els={},el=s=>els[s]??={dataset:{},style:{},hidden:false,innerHTML:'',textContent:'',remove(){},classList:{add(){},remove(){}},focus(){}};
 const c=vm.createContext({console,setTimeout,clearTimeout,URL,encodeURIComponent,location:{origin:'https://site.test'},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:el,querySelectorAll:()=>[],documentElement:{}},fetch:async()=>({ok:true,json:async()=>({topics:{},records:{}})})});
-vm.runInContext(shared()+mine.map(read).join('')+";const orgName=o=>o;let lastBrowse=null;const GROUP={};globalThis.ui={words,metaLine,amountLabel,AMOUNT_KINDS,priorityItem,card,caption,brief,WHY,explain,PRIORITY,set:(l,r)=>{lang=l;currentPage='detail';currentRecord=r},draw:renderDetail}",c);
+vm.runInContext(shared()+mine.map(read).join('')+";const orgName=o=>o;let lastBrowse=null;const GROUP={};globalThis.ui={words,metaLine,amountLabel,AMOUNT_KINDS,priorityItem,card,caption,brief,WHY,explain,PRIORITY,VERIFIED,verifiedLabel,loadSources,set:(l,r)=>{lang=l;currentPage='detail';currentRecord=r},draw:renderDetail}",c);
 const ui=c.ui,text=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),draw=async(l,r)=>{ui.set(l,r);await ui.draw();return els['#detail'].innerHTML};
 for(const [k,v] of Object.entries(ui.words))assert.ok(v.length===2&&v[0]&&v[1],k+' needs both languages');
 const order={id:'go-1',ref:'G.O.(Ms) No.9',department:'Finance',title:'Purchase of books - Orders - Issued',date:'2026-11-11',amount:null,source:'https://cms.tn.gov.in/a.pdf',archive:'https://www.tn.gov.in/go.php',recordType:'go',origin:'portal'};
@@ -56,6 +56,27 @@ h=await draw('en',award);for(const x of ['Firm A','₹24 lakh','₹25 lakh','Ten
 assert.ok(!/Award date<\/dt><dd>20/.test(h),'no other date stands in for the award date');
 // Every part of a record page has Tamil wording: no English sentence is left in the Tamil page.
 for(const r of [order,award,act]){h=text(await draw('ta',r));assert.ok(!/\b(the|not|and|from)\b/i.test(h.replace(r.title,'')),h.match(/.{30}\b(the|not|and|from)\b.{30}/i)?.[0])}
+// How far a record is checked: nothing without the field or with an unknown word; one sentence on the page; the caption says it in both languages.
+const seen=(s,x={})=>({...order,verification:{status:s,...x}});
+assert.deepEqual(Object.keys(ui.VERIFIED),['official','pending','partial','conflict','unavailable']);
+for(const r of [order,seen('constructor'),seen(undefined),{...order,verification:null}]){assert.ok(!(await draw('en',r)).includes('tag checked'));assert.ok(!ui.card(r).includes('tag checked'));assert.ok(!ui.caption(r).includes('Verification'))}
+for(const s of Object.keys(ui.VERIFIED))for(const l of ['en','ta']){h=await draw(l,seen(s));const [en,ta,enLine,taLine]=ui.VERIFIED[s];assert.equal(h.split('class="tag checked"').length,2,'one label, one style');assert.ok(h.includes(l==='en'?en:ta)&&h.includes(l==='en'?enLine:taLine));
+  assert.equal(ui.card(seen(s)).includes('tag checked'),s!=='official','lists are quiet about official records');const c2=ui.caption(seen(s));assert.ok(c2.includes(en)&&c2.includes(ta))}
+assert.equal(ui.VERIFIED.official[0],'Matches the official list');assert.match(ui.VERIFIED.official[2],/not proof/);
+h=await draw('en',seen('conflict',{fields:['amount','<b>'],checkedAt:'2026-12-20T01:00:00Z'}));assert.match(h,/Differs: amount\. Checked on 20 Dec 2026/);
+// A page that is not on a government address is never called an official document.
+h=await draw('en',{...seen('pending'),origin:'other',source:'https://example.org/x.pdf',archive:null});assert.ok(!/official document<\/a>|Original government source|Official Government|Credited G\.O\./.test(h));assert.match(h,/Open the source page/);
+// A long subject is only cut on screen: the page still holds every word, with a button to open it.
+const longTitle='Water supply scheme for villages - Administrative sanction - Orders issued. '.repeat(5).trim();els['#wholeTitle']={setAttribute(){},getAttribute:()=>'false'};els['#recordTitle']={classList:{toggle(){}}};
+h=await draw('en',{...order,title:longTitle});assert.ok(h.includes('>'+longTitle+'</h1>')&&h.includes('id="wholeTitle"'));assert.ok(!(await draw('en',order)).includes('wholeTitle'));
+// Register of sources: official first, unsafe links dropped, hidden when it cannot be read.
+const list=[{id:'x',name:'Archive <b>',url:'javascript:1',type:'third',status:'planned'},{id:'p',name:'Portal',nameTa:'அரசுத் தளம்',url:'https://www.tn.gov.in/',type:'official',status:'active',licence:'Public record',access:'Read nightly',note:''}],box=el('#sourceRegister');
+c.fetch=async()=>({ok:true,text:async()=>JSON.stringify(list)});ui.set('ta');await ui.loadSources();assert.equal(box.hidden,false);assert.ok(box.innerHTML.includes('அரசுத் தளம்')&&!/javascript:|Archive <b>/.test(box.innerHTML));assert.ok(box.innerHTML.indexOf('அரசுத் தளம்')<box.innerHTML.indexOf('Archive'));
+for(const bad of ['{"error":"x"}','[]']){c.fetch=async()=>({ok:true,text:async()=>bad});await ui.loadSources();assert.equal(box.hidden,true)}
+// The glossary covers every name the interface translates, says "confirmed" only with a page, and agrees with the interface.
+const glossary=fs.readFileSync('data/tamil-glossary.md','utf8').split('\n').filter(l=>l.startsWith('| ')).map(l=>l.split('|').slice(1,-1).map(x=>x.trim())),rows=new Map(glossary.map(x=>[x[0],x])),names=vm.runInNewContext(read('ui/base.js').match(/const DEPT_TA=\{[^}]*\}/)[0]+';'+read('ui/filters.js').match(/const ORG_NAMES=\{.*?\};/)[0]+'({DEPT_TA,ORG_NAMES})');
+for(const [k,v] of [...Object.entries(names.DEPT_TA),...Object.entries(names.ORG_NAMES).map(([k,v])=>[k,v[1]])])assert.equal(rows.get(k)?.[1],v,k+' in data/tamil-glossary.md');
+for(const x of glossary)if(x[3]==='confirmed')assert.match(x[2],/^https:\/\/[^ ]+$/,x[0]+' needs the page that confirms it');
 // Official text is escaped.
 h=await draw('en',{...order,title:'<img src=x onerror=1>',goReference:'<b>x</b>'});assert.ok(!/<img src=x|<b>x/.test(h));
 // Priority cards: the same parts for every government, and words for every point the rules can give.

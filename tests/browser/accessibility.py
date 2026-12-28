@@ -1,9 +1,10 @@
-"""Opens the sample site in Chrome at phone and desktop width, in both languages, and fails on serious accessibility
+"""Opens the sample site in Chrome at two phone widths and desktop width, in both languages, and fails on serious accessibility
 problems, sideways scrolling, script errors or anything the content security policy blocks.
 Not part of npm test, because it needs Chrome, Playwright and axe-core:
   pip install playwright && npm install --prefix /tmp/axe axe-core
+  Set SHOTS to a folder to keep a picture of every page.
   AXE=/tmp/axe/node_modules/axe-core/axe.min.js python3 tests/browser/accessibility.py"""
-import os, pathlib, subprocess, sys, time, urllib.request
+import json, os, pathlib, re, subprocess, sys, time, urllib.request
 from playwright.sync_api import sync_playwright
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 PORT = os.environ.get('PORT', '8898')
@@ -12,6 +13,50 @@ AXE = pathlib.Path(os.environ.get('AXE', '/tmp/axe/node_modules/axe-core/axe.min
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 PAGES = ['/', '/?view=all&q=water', '/?view=gos', '/?view=tenders', '/?view=awards', '/?view=gazette', '/?view=documents', '/?view=deadlines',
          '/?view=priority', '/?view=coverage', '/?view=sources', '/?view=corrections', '/record/go-d2-e-101-2026', '/record/tender/2026_AW_1_1']
+# The same pages once more with what the sample data lacks: verification labels, a very long official subject and the register of sources.
+MARKED = ['/', '/?view=gos', '/?view=tenders', '/?view=priority', '/?view=sources', '/record/go-d2-e-101-2026', '/record/tender/2026_AW_1_1']
+STATUSES = ['pending', 'partial', 'conflict', 'unavailable', 'official']
+LONG = {'en': 'Municipal Administration and Water Supply Department - Drinking water supply scheme for habitations in Villupuram, Kallakurichi and Cuddalore districts - ' * 3,
+        'ta': 'நகராட்சி நிர்வாகம் மற்றும் குடிநீர் வழங்கல் துறை - கூட்டுக் குடிநீர்த் திட்டம் - நிர்வாக அனுமதி வழங்கி ஆணை வெளியிடப்படுகிறது - ' * 3}
+SOURCES = [{'id': 'portal', 'name': 'Government of Tamil Nadu portal', 'nameTa': 'தமிழ்நாடு அரசு இணையதளம்', 'url': 'https://www.tn.gov.in/', 'type': 'official', 'licence': 'Public record', 'access': 'Read nightly within its limits', 'status': 'active', 'note': 'Often slow'},
+           {'id': 'sample', 'name': 'Sample archive with a long name for testing narrow screens', 'url': 'https://example.org/', 'type': 'third', 'licence': 'CC BY 4.0', 'access': 'https://example.org/a-very-long-address/that-has-no-spaces/anywhere/in/it', 'status': 'planned', 'note': ''}]
+
+
+def mark(value, lang, count=None):
+    """Gives every record in an answer a status in turn, and the first a very long subject."""
+    count = count if count is not None else [0]
+    if isinstance(value, dict):
+        if value.get('title') and (value.get('ref') or value.get('tender_id')):
+            value['verification'] = {'status': STATUSES[count[0] % 5], 'checkedAt': '2026-12-20T00:00:00Z', 'fields': ['amount', 'date']}
+            if count[0] == 0:
+                value['title'] = LONG[lang]
+                value.pop('short_name', None)
+            count[0] += 1
+        for x in list(value.values()):
+            mark(x, lang, count)
+    elif isinstance(value, list):
+        for x in value:
+            mark(x, lang, count)
+    return value
+
+
+def add_marks(page, lang):
+    def answer(route):
+        got = route.fetch()
+        try:
+            route.fulfill(response=got, json=mark(got.json(), lang))
+        except ValueError:
+            route.fulfill(response=got)
+
+    def record(route):
+        got = route.fetch()
+        embedded = lambda m: m[1] + json.dumps(mark(json.loads(m[2]), lang)).replace('<', '\\u003c') + m[3]
+        route.fulfill(response=got, body=re.sub(r'(id="recordData">)(.*?)(</script>)', embedded, got.text(), flags=re.S))
+    page.route('**/api/**', answer)
+    page.route('**/record/**', record)
+    page.route('**/api/sources', lambda route: route.fulfill(json=SOURCES))
+
+
 # Loading ends when no placeholder is left; then the page is checked as a reader sees it.
 SETTLED = "() => ![...document.querySelectorAll('main .skeleton')].some(x => x.checkVisibility()) && document.querySelector('main').innerText.trim().length > 40"
 RUN = "async () => (await axe.run(document, {resultTypes: ['violations'], runOnly: ['wcag2a', 'wcag2aa', 'wcag21a', 'wcag21aa', 'best-practice']})).violations.filter(v => ['serious', 'critical'].includes(v.impact)).map(v => v.id + ': ' + v.help + ' (' + v.nodes.length + ') ' + v.nodes[0].target.join(' ') + ' ' + (v.nodes[0].any[0]?.message || ''))"
@@ -33,23 +78,41 @@ def main():
                 time.sleep(1)
         with sync_playwright() as p:
             browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--no-proxy-server'])
-            for width, height in ((360, 780), (1280, 900)):
+            for width, height in ((360, 780), (390, 844), (1280, 900)):
                 for lang in ('en', 'ta'):
                     context = browser.new_context(viewport={'width': width, 'height': height}, reduced_motion='reduce')
                     context.add_init_script("localStorage.setItem('tndw-lang','" + lang + "')")
                     page = context.new_page()
                     where = ['']
+                    marked = False
                     note = lambda text: problems.setdefault(text, []).append(where[0])
                     page.on('pageerror', lambda e: note('script error: ' + str(e)[:200]))
                     page.on('console', lambda m: 'Content Security Policy' in m.text and note('blocked: ' + m.text[:200]))
-                    for path in PAGES:
-                        where[0] = f'{path} [{width}px, {lang}]'
+                    for path in PAGES + ['marks'] + MARKED:
+                        if path == 'marks':
+                            add_marks(page, lang)
+                            marked = True
+                            continue
+                        where[0] = f'{path} [{width}px, {lang}{", with labels" if marked else ""}]'
                         page.goto(SITE + path)
                         try:
                             page.wait_for_function(SETTLED, timeout=15000)
                         except Exception:
                             note('did not finish loading')
                         page.wait_for_timeout(250)
+                        if marked and path == '/?view=sources':
+                            if not page.locator('#sourceRegister').is_visible():
+                                note('the register of sources is not shown')
+                        elif marked and not page.locator('.tag.checked:visible').count():
+                            note('no verification label is shown')
+                        if marked and width < 500 and path == '/record/go-d2-e-101-2026':  # on a phone the heading is cut, and one tap shows all of it
+                            cut = page.locator('#recordTitle').bounding_box()['height']
+                            page.click('#wholeTitle')
+                            if page.locator('#recordTitle').bounding_box()['height'] <= cut:
+                                note('the full subject does not open')
+                        shots = os.environ.get('SHOTS')
+                        if shots:
+                            page.screenshot(path=f'{shots}/{width}-{lang}-{"m" if marked else "p"}-{re.sub("[^a-z0-9]+", "_", path.lower())}.png', full_page=True)
                         wide = page.evaluate(WIDE)
                         if wide:
                             note(wide)
@@ -70,7 +133,7 @@ def main():
     if os.environ.get('GITHUB_ACTIONS'):  # shown on the pull request itself
         for text, at in problems.items():
             print('::error::' + text.replace('\n', ' ') + f' ({len(at)} time(s), first on {at[0]})')
-    print('\n'.join(f'{text}\n    {len(at)} time(s), first on {at[0]}' for text, at in problems.items()) or f'Accessibility checks passed: {len(PAGES)} pages, two widths, two languages')
+    print('\n'.join(f'{text}\n    {len(at)} time(s), first on {at[0]}' for text, at in problems.items()) or f'Accessibility checks passed: {len(PAGES) + len(MARKED)} pages, three widths, two languages')
     sys.exit(1 if problems else 0)
 
 

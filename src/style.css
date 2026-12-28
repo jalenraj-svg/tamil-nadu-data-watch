@@ -106,3 +106,14 @@ details.sourcecard{margin:0 0 12px;padding:8px 20px}
 .sectionheading{align-items:flex-start}.sectionheading>div{min-width:0;overflow-wrap:anywhere}.sectionheading .outline{flex-shrink:0}.sectionheading .outline{padding:8px 12px;font-size:13px}.footin{align-items:flex-start;flex-direction:column}input,select,textarea,.search input,.filters input,.filters select{font-size:16px}.searchico{display:none}.panel h2{font-size:19px}}
 /* Phones differ in how wide their Tamil letters are: buttons may take two lines, and a table scrolls inside its own box. */
 .bidtable{overflow-x:auto;max-width:100%}@media(max-width:680px){.outline,.chip{white-space:normal;max-width:100%}.sectionheading .outline{flex-shrink:1;min-width:0;max-width:46%}}
+
+/* Verification label: one neutral style for every status; the words tell them apart */
+.tag.checked{background:#fff;color:#465a56;border:1px solid #b9c6c0;text-transform:none;letter-spacing:0;font-weight:650;white-space:normal;line-height:1.35;border-radius:12px}
+.recordrow .tag.checked{margin-top:3px}.panel .checkedline{font-size:14px;margin:12px 0 14px}.checkedline .tag{display:flex;width:fit-content;margin-bottom:4px}
+/* Long official subjects as a heading */
+.pagehead .detailtitle.long{font-size:clamp(18px,1.9vw,24px);line-height:1.45;letter-spacing:0}.detailtitle.cut{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
+@media print{.detailtitle.cut{display:block}#wholeTitle{display:none}}
+/* Register of sources */
+#sourceRegister h3{font-size:16px;margin:18px 0 2px}#sourceRegister ul{list-style:none;margin:0;padding:0}#sourceRegister li{margin:0;padding:10px 0;border-top:1px solid #edf0ee}#sourceRegister h4{margin:0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#sourceRegister h4 a{margin:0}#sourceRegister .keyfacts{margin:0}#sourceRegister .keyfacts>div{border:0;padding:3px 0}#sourceRegister dd{font-size:14px}
+/* Phones: the topic picture stays beside the title of a tall record, and the chosen filter has room to be read */
+@media(max-width:680px){.recordrow .topic{align-self:start}.filters input,.filters select{font-weight:500}.filters select{padding-left:8px;padding-right:2px}}

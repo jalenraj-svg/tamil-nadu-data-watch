@@ -11,7 +11,7 @@ function change(set){set();fillDates(currentPage,true);syncCombos();page=0;histo
 $('#reset').onclick=()=>{clearFilters();if(currentPage==='awards')$('#status').value='awarded';fillDates(currentPage);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse()};
 $('#searchForm').onsubmit=e=>{e.preventDefault();clearFilters();$('#query').value=$('#globalSearch').value;searching=true;choose(/^[0-9]{4}_[A-Za-z0-9]+_[0-9]+/i.test($('#globalSearch').value.trim())?'tenders':'all')};
 $('#csv').onclick=e=>download('csv',e.target);$('#json').onclick=e=>download('json',e.target);
-$('#digest').onclick=()=>copyText(shown.slice(0,12).map(r=>shorten(title(r),200)+'\n'+(r.ref||r.tender_id)+' · '+niceDate(dateOf(r))+(value(r)!=null?' · '+amountLabel(r)+': '+exact(value(r)):'')+'\n'+shareUrl(r)).join('\n\n')||tr('No records found','பதிவுகள் இல்லை'));
+$('#digest').onclick=()=>copyText(shown.slice(0,12).map(r=>shorten(title(r),200)+'\n'+(r.ref||r.tender_id)+' · '+niceDate(dateOf(r))+(value(r)!=null?' · '+amountLabel(r)+': '+exact(value(r)):'')+(listVerified(r)?'\n'+listVerified(r):'')+'\n'+shareUrl(r)).join('\n\n')||tr('No records found','பதிவுகள் இல்லை'));
 document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!el||el.disabled)return;
   if(el.dataset.record){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();detail(el.dataset.record,el.dataset.kind)}
   else if(el.dataset.view){const back=el.classList.contains('back')&&el.dataset.view===lastBrowse;if(!back){searching=false;clearFilters()}else searching=!!$('#query').value;choose(el.dataset.view,true,back)}
@@ -30,4 +30,4 @@ async function route(){
     for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=p.get(k)||'';if(id==='department'&&v&&![...el.options].some(o=>o.value===v))el.add(new Option(deptLabel(v),v));if(id==='year'&&/^(19|20)\d\d$/.test(v)&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v));el.value=v;if(el.selectedIndex===-1)el.value=''}
     page=Math.max(0,(Number(p.get('page'))||1)-1);searching=!!(p.get('q')||p.get('dept')||p.get('org')||p.get('gov')||p.get('district')||p.get('sector'));return choose(view,false,true)}
   choose(view,false)}
-window.addEventListener('popstate',route);applyLanguage();loadHome();route();
+window.addEventListener('popstate',route);window.addEventListener('resize',fitHeading);applyLanguage();loadHome();route();
