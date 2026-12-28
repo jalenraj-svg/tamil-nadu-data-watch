@@ -33,13 +33,13 @@ async function main(limit){
     if(alreadyRead(saved,r,rev)){tally.skipped++;continue}
     const work=fs.mkdtempSync(path.join(os.tmpdir(),'doc-'));
     try{
-      const pdf=await fetch(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf',{signal:AbortSignal.timeout(90000)});if(!pdf.ok)throw Error('HTTP '+pdf.status);
+      let pdf;for(let t=0;t<4;t++){if(t)await new Promise(ok=>setTimeout(ok,20000*t));try{pdf=await fetch(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf',{signal:AbortSignal.timeout(90000)});if(pdf.ok||pdf.status===404)break}catch(e){if(t===3)throw e}}if(!pdf?.ok)throw Error('HTTP '+pdf?.status);
       const body=Buffer.from(await pdf.arrayBuffer());if(body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
       const sha256=createHash('sha256').update(body).digest('hex');
       if(saved?.sha256===sha256){fs.writeFileSync(file,JSON.stringify({...saved,source:r.source,rev},null,1)+'\n');tally.skipped++;continue}
       const local=path.join(work,'d.pdf');fs.writeFileSync(local,body);const {total,pages}=readPdf(local,work);
       fs.writeFileSync(file,JSON.stringify({id:r.id,ref:r.ref,date:r.date,source:r.source,rev,sha256,pages:total,read:pages.length,read_on:new Date().toISOString().slice(0,10),note:'Machine-read text. OCR can misread figures: check the page before using one.',text:pages},null,1)+'\n');tally.read++;
-    }catch(e){tally.failed++;console.log('Not read: '+r.id+' ('+e.message.slice(0,120)+')')}
+    }catch(e){tally.failed++;console.log('::warning::Not read: '+r.id+' ('+e.message.slice(0,120)+')')}
     finally{fs.rmSync(work,{recursive:true,force:true})}
   }
   console.log(`Documents read ${tally.read}, unchanged ${tally.skipped}, failed ${tally.failed}`);
