@@ -22,6 +22,21 @@ const HEADING=/^[^\p{L}\p{N}]*(G\s?\.?\s?[O0]{1,2}\s?\.?\s?\(?\s?(?:M\.?\s?s|R\.
 const clean=s=>s.replace(/^G\s?\.?\s?[O0]{1,2}/i,'G.O').replace(/N0/,'No').replace(/\s+/g,' ').trim();
 const headings=(text,year,t)=>[...text.matchAll(HEADING)].map(m=>{const at=m.index+m[0].length,text2=clean(m[1]);return {ref:text2,key:t.goKey(text2,year),date:datesIn(text.slice(at,at+160))[0]?.v||null}}).filter(h=>h.key);
 const letters=s=>String(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,'');
+const share=(words,there)=>{let n=0;for(const w of words)if(there.has(w))n++;return words.size?n/words.size:0};
+// Heading of a Gazette issue: "No. 538] CHENNAI, TUESDAY, DECEMBER 22, 2026". Older issues leave out "No.", a Tamil supplement is "No. 154A]" and
+// names the month in Tamil, in Unicode or in the letters of an old Tamil font. Digits that stand apart ("1 9") can confirm a number, never contradict it.
+const TAMIL_MONTHS=[['ஜனவரி','üùõK'],['பிப்ரவரி','HŠóõK'],['மார்ச்','ñ£˜„'],['ஏப்ரல்','ãŠó™'],['மே','«ñ'],['ஜூன்','ü¨¡'],['ஜூலை','ü¨¬ô'],['ஆகஸ்ட்','Ýèv†'],['செப்டம்பர்','ªêŠì‹ð˜'],['அக்டோபர்','Ü‚«ì£ð˜'],['நவம்பர்','ïõ‹ð˜'],['டிசம்பர்','®ê‹ð˜']];
+export function gazetteHeading(text){
+  const top=text.slice(0,1500).replace(/(\p{M})\1+/gu,'$1'),m=top.match(/\bNo\.?\s*(\d[\d ]{0,5}?)\s*[A-Z]?\s*[\])|]/)||top.match(/(?:^|\s)(\d[\d ]{0,5}?)\s*[\])|]\s*CHENNAI/i),out={no:m?+m[1].replace(/ /g,''):null,spaced:!!m&&/\d \d/.test(m[1]),date:datesIn(top)[0]?.v||null};
+  if(!out.date&&m)for(const d of top.slice(m.index).matchAll(/,\s*(\S+)\s+(\d{1,2}),\s*((?:19|20)\d\d)/g)){const i=TAMIL_MONTHS.findIndex(x=>x.includes(d[1]));if(i>=0){out.date=isoOf(d[2],i+1,d[3]);break}}
+  return out}
+// The list often calls an entry only "Acts (English)" and names the Act beside it: then that name and its number must both be in the document.
+// The words must stand together, on one page or two that follow each other, because a long issue holds nearly every word somewhere.
+export function gazetteSubject(r,pages,t){
+  const kind=/^\s*(?:L\.?A\.?\s*)?(?:Tamil Nadu\s+)?(?:Acts?|Bills?|Ordinances?)\s*\((?:English|Tamil)\)[\s.]*$/i.test(r.title),said=kind?r.goReference||'':r.title,numbers=kind?[...said.matchAll(/No\s*\.?\s*(\d+)\s*(?:of|\/)\s*((?:19|20)\d\d)/gi)]:[];
+  if(kind&&(!numbers.length||!numbers.every(m=>pages.some(p=>new RegExp('(?<!\\d)'+m[1]+'\\s*(?:of|\\/)\\s*'+m[2]+'(?!\\d)','i').test(p.text)))))return false;
+  const words=t.titleWords(said.replace(/\b(?:L\.?\s*A\.?\s*)?(?:Act|Bill|Ordinance)?\s*\.?\s*No\s*\.?\s*\d+\s*of\s*\d{4}/gi,' '));if(kind&&!words.size)return true;
+  return pages.some((p,i)=>share(words,t.titleWords(p.text+'\n'+(pages[i+1]?.text||'')))>=.6)}
 // ok: the document says the same. differs: it clearly says something else. missing: not found, which proves nothing. none: the record states no such fact.
 export function checkDocument(r,pages,t){
   const read=pages.filter(p=>p.method!=='failed'&&p.text),first=read.find(p=>p.page===1),out={ref:'missing',date:'missing',amount:r.amount==null?'none':'missing',subject:'missing'};
@@ -29,8 +44,8 @@ export function checkDocument(r,pages,t){
   const year=r.date.slice(0,4),all=read.map(p=>p.text).join('\n'),top=first.text.split(/\n\s*(?:Read|ORDER|படிக்க\S*|பார்வை|ஆணை)\s*[:;]?\s*\n?/)[0].slice(0,4000),ocr=read.some(p=>p.method==='ocr'),extra={};
   const sure=n=>!ocr||n>=2; // one recognised page can be misread; the same reading on two pages is taken as what is printed
   if(r.edition==='extraordinary'){
-    const no=first.text.match(/\bNo\.?\s*(\d+)\s*[\])|]/)?.[1],d=datesIn(first.text.slice(0,1500))[0]?.v;
-    if(no)out.ref=+no===r.issueNumber?'ok':ocr?'missing':'differs';if(d)out.date=d===r.date?'ok':ocr?'missing':'differs';
+    const h=gazetteHeading(first.text);
+    if(h.no)out.ref=h.no===r.issueNumber?'ok':ocr||h.spaced?'missing':'differs';if(h.date)out.date=h.date===r.date?'ok':ocr?'missing':'differs';if(out.date==='differs')extra.docDate=h.date;
   }else if(r.recordType==='letter'){
     const n=letters(r.ref).replace(/^\p{L}+/u,'');if(n.length>=4&&letters(top).includes(n))out.ref='ok';if(datesIn(top).some(x=>x.v===r.date))out.date='ok';
   }else{
@@ -40,7 +55,8 @@ export function checkDocument(r,pages,t){
       if(h.date){const same=again.filter(x=>x.key===h.key&&x.date===h.date).length;out.date=h.date===r.date||r.date.length===4&&h.date.startsWith(r.date)?'ok':sure(same)?'differs':'missing';if(out.date==='differs')extra.docDate=h.date}}
   }
   if(r.amount!=null)for(const m of all.matchAll(new RegExp(t.MONEY.source,'gi'))){const v=t.rupees(m[1],m[2]);if(v!=null&&Math.abs(v-r.amount)<1){out.amount='ok';break}}
-  const words=t.titleWords(r.title),there=t.titleWords(all);let n=0;for(const w of words)if(there.has(w))n++;if(words.size&&n/words.size>=.6)out.subject='ok';
+  if(r.edition==='extraordinary'){if(gazetteSubject(r,read,t))out.subject='ok'}
+  else if(share(t.titleWords(r.title),t.titleWords(all))>=.6)out.subject='ok';
   const f=Object.values(out),s=f.includes('differs')?'conflict':f.every(x=>x==='ok'||x==='none')?'official':out.ref==='ok'||out.date==='ok'&&out.subject==='ok'?'partial':'unread';
   return {s,f:out,m:ocr?'ocr':'text',...extra};
 }
