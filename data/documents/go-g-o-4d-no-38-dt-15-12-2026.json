@@ -1,0 +1,263 @@
+{
+ "id": "go-g-o-4d-no-38-dt-15-12-2026",
+ "ref": "G.O.(4D) No. 38",
+ "date": "2026-12-15",
+ "source": "https://cms.tn.gov.in/cms_migrated/document/GO/G%20O%20(4D)%20No%2038%20dt%2015%2012%202026.pdf",
+ "rev": "cdb3b39d6fb8",
+ "sha256": "01e764040c0cc63299aee613d72a348463780f9c372f11aab4d7a5aaf2e9edda",
+ "size": 870028,
+ "modified": "Thu, 17 Dec 2026 11:20:36 GMT",
+ "pages": 13,
+ "read": 13,
+ "read_on": "2026-12-28",
+ "note": "Machine-read text. OCR can misread figures: check the page before using one.",
+ "candidates": {
+  "status": "for review, not confirmed",
+  "amounts": [
+   {
+    "text": "Rs.71.217 crore",
+    "value": 712170000,
+    "page": 1,
+    "method": "ocr",
+    "near": "Municipalities and Corporations at a total project cost of Rs.71.217 crore - By the Common Project Sanctioning and"
+   },
+   {
+    "text": "Rs71.217 crore",
+    "value": 712170000,
+    "page": 2,
+    "method": "ocr",
+    "near": "or the Financial year 2026-27, at a total appraised cost of Rs71.217 crore comprising CMIUDM share of Rs.66.401 cr"
+   },
+   {
+    "text": "Rs.66.401 crore",
+    "value": 664010000,
+    "page": 2,
+    "method": "ocr",
+    "near": "appraised cost of Rs71.217 crore comprising CMIUDM share of Rs.66.401 crore and ULB share of Rs.4.816 crore was pla"
+   },
+   {
+    "text": "Rs.4.816 crore",
+    "value": 48160000,
+    "page": 2,
+    "method": "ocr",
+    "near": "comprising CMIUDM share of Rs.66.401 crore and ULB share of Rs.4.816 crore was placed before the 5th Common Projec"
+   },
+   {
+    "text": "Rs.71.217 crore",
+    "value": 712170000,
+    "page": 2,
+    "method": "ocr",
+    "near": "tor of Municipal Administration at a total approved cost of Rs.71.217 crore comprising CMIUDM share of Rs.66.401 cr"
+   },
+   {
+    "text": "Rs.71,21,70,000",
+    "value": 712170000,
+    "page": 3,
+    "method": "ocr",
+    "near": "cords administrative sanction for 127 projects at a cost of Rs.71,21,70,000/- (Rupees Seventy One Crore and Twenty"
+   },
+   {
+    "text": "Rs. 66.401 crore",
+    "value": 664010000,
+    "page": 3,
+    "method": "ocr",
+    "near": "Twenty one lakh and Seventy Thousand only) (CMIUDM share of Rs. 66.401 crore and ULB share of Rs. 4.816 crore) as de"
+   },
+   {
+    "text": "Rs. 4.816 crore",
+    "value": 48160000,
+    "page": 3,
+    "method": "ocr",
+    "near": "nd only) (CMIUDM share of Rs. 66.401 crore and ULB share of Rs. 4.816 crore) as detailed in Annexures-I-VIII to thi"
+   }
+  ],
+  "numbers": [
+   {
+    "text": "G.0.(4D) No.38",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O.(Ms)No.182",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.38",
+    "page": 4,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.38",
+    "page": 8,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.38",
+    "page": 9,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.38",
+    "page": 10,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.38",
+    "page": 11,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.38",
+    "page": 12,
+    "method": "ocr"
+   },
+   {
+    "text": "G.O. (4D) No.38",
+    "page": 13,
+    "method": "ocr"
+   }
+  ],
+  "dates": [
+   {
+    "text": "Dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:12.10.2026",
+    "value": "2026-10-12",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:25.11.2026",
+    "value": "2026-11-25",
+    "page": 1,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:30.11.2026",
+    "value": "2026-11-30",
+    "page": 3,
+    "method": "ocr"
+   },
+   {
+    "text": "dated. 15.12.2026",
+    "value": "2026-12-15",
+    "page": 4,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 7,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 8,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 9,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 10,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 11,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 12,
+    "method": "ocr"
+   },
+   {
+    "text": "dated:15.12.2026",
+    "value": "2026-12-15",
+    "page": 13,
+    "method": "ocr"
+   }
+  ]
+ },
+ "text": [
+  {
+   "page": 1,
+   "method": "ocr",
+   "text": "ABSTRACT\n\n‘Chief Minister’s Integrated Urban Development Mission (CMIUDM), 2026-31’ -\nFinancial year 2026-27 - Approval to take up 127 works in various Municipalities\nand Corporations at a total project cost of Rs.71.217 crore - By the Common\nProject Sanctioning and Monitoring Committee at its 5th meeting under CMIUDM\nheld on 17.11.2026 - Administrative Sanction - Accorded - Orders - Issued.\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY (SS&FC) DEPARTMENT\nG.0.(4D) No.38 Dated:15.12.2026\nபராபல வருடம்‌, கார்த்திகை--29\nதிருவள்ளுவராண்டு 2057\nRead:\n\n1. G.O.(Ms)No.182, Municipal Administration and Water Supply\n(SS&FC) Department, dated:12.10.2026\n\n2. Minutes of the 54 Common Project Sanctioning and Monitoring\nCommittee meeting under Chief Minister’s Integrated Urban\nDevelopment Mission (CMIUDM) held on 17.11.2026.\n\n3. From the Principal Secretary/ Managing Director, Tamil Nadu Urban\nFinance and Infrastructure Development Corporation Limited\n\n(TUFIDCO), letter No.TUFIDCO/CMIUDM/ 490/M(M)/2026,\ndated:25.11.2026.\n\n26 ek OK 2\n\nORDER:\n\nIn the Government Order first read above, the Government issued\nguidelines for the implementation of ‘Chief Minister’s Integrated Urban\nDevelopment Mission (CMIUDM)’ 2026-2031.’\n\n2. In the above Guidelines for the implementation of the ‘Chief Minister’s\nIntegrated Urban Development Mission (CMIUDM) 2026-2031, among other\n\nthings, the Common Project Sanctioning and Monitoring Committee (CPS&MC) is\nconstituted as mentioned below:\n\nSI. ம்‌ ட Position in the\nNo Designation Committee\n(i) | Additional Chief Secretary to Government, Chairman\nMunicipal Administration & Water Supply\nDepartment\n(ii) | Commissioner, Greater Chennai Corporation. Member\n(iii) | Managing Director, Chennai Metropolitan Member\nWater Supply and Sewerage Board (CMWSSB) தி\n(iv) | Managing Director, Tami! Nadu Water Supply Member\nand Drainage Board.\n(v) | Secretary (Expenditure), Finance Department Member\n\nor nominee ட |"
+  },
+  {
+   "page": 2,
+   "method": "ocr",
+   "text": "-2-\n\n(vi) | Director of Municipal Administration. Member\n(vii) | Director of Town Panchayats. Member\n(viii) | Managing Director, Tamil Nadu Urban Finance Convener\n\nInfrastructure and Development Corporation\nLimited (TUFIDCO).\n\n3. The Principal Secretary/Managing Director, Tamil Nadu Urban Finance\nand Infrastructure Development Corporation Limited in his proposal third read\nabove has stated that the proposal of the Director of Municipal Administration for\napproval of 127 works received from various ULBs for implementation of works\nunder CMIUDM for the Financial year 2026-27, at a total appraised cost of\nRs71.217 crore comprising CMIUDM share of Rs.66.401 crore and ULB share of\nRs.4.816 crore was placed before the 5th Common Project Sanctioning and\nMonitoring Committee meeting under Chief Minister’s Integrated Urban\nDevelopment Mission (CMIUDM)held on 17.11.2026. The details are furnished in\n\nthe below:\n\nList of Proposed works - Director of Municipal Administration\n\nRs.in crores\n\n1. | Parks 31 6.055 5.451] 0.604\n2. | Complete Streetscape 3 3.490 3.141 | 0.349\n3, விதவா 1 2,390) 2,151] 0.239\n4, | Water Supply 1 46.080 | 43.776| 2.304\n5. | SWD 13 3.591 2.900 2.610 | 0.290\n6. | Renewal BT Roads 58 13.566 8.320 7.488 | 0.8320\n7. | Renewal CC Roads 19 3.944 1.910 1.719 | 0.1910\n8. | BT to ILP 1 0.105 0.0720 0.0650 | 0.0070\n\nTotal 127 21,206 71.217 66.401 | 4.816\n\nAfter detailed deliberations, the Common Project Sanctioning and Monitoring\nCommittee (CPSMC) has accorded approval for the above 127 works submitted\nby the Director of Municipal Administration at a total approved cost of\nRs.71.217 crore comprising CMIUDM share of Rs.66.401 crore and ULB share of\nRs.4.816 crore under Chief Minister Integrated Urban Development Mission\n(CMIUDM) 2026-27 subject to the conditions specified in the appraisal report of\n\nthe respective projects.\n\n4. Further, the Principal Secretary/Managing Director, Tamil Nadu Urban\nFinance and Infrastructure Development Corporation Limited has requested the\nGovernment to accord Administrative sanction for the above projects to the\nDirector of Municipal Administration."
+  },
+  {
+   "page": 3,
+   "method": "ocr",
+   "text": "ie\n\n5. The Government, after careful examination of the proposal of the\nPrincipal Secretary/Managing Director, Tamil Nadu Urban Finance and\nInfrastructure Development Corporation Limited and considering the approval\naccorded by the 5\" Common Project Sanctioning and Monitoring Committee\nmeeting under Chief Minister’s Integrated Urban Development Mission (CMIUDM)\nheld on 17.11.2026, hereby accords administrative sanction for 127 projects at a\ncost of Rs.71,21,70,000/- (Rupees Seventy One Crore and Twenty one lakh and\nSeventy Thousand only) (CMIUDM share of Rs. 66.401 crore and ULB share of\nRs. 4.816 crore) as detailed in Annexures-I-VIII to this order under ‘Chief\n\nMinister’s Integrated Urban Development Mission (CMIUDM), 2026-31’ for the\nFinancial year 2026-27.\n\n6. This order issues with the concurrence of Finance Department vide its\nC.N0.3483/FS/P/2026, dated:30.11.2026.\n\n(BY ORDER OF THE GOVERNOR)\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\nTo:\n\nThe Principal Secretary/Managing Director,\n\nTamil Nadu Urban Finance and Infrastructure Development Corporation Limited,\nChennai - 600 035.\n\nThe Director of Municipal Administration, Chennai - 600 028.\n\nThe Accountant General, Chennai-600 018.\n\nThe Commissioner of Treasuries and Accounts, Chennai - 600035.\n\nThe Pay and Accounts Officer (Secretariat), Chennai - 600 009.\n\nThe Pay and Accounts Officer (North), Chennai - 600 001.\n\nThe Pay and Accounts Officer (East), Chennai - 600 005.\n\nThe Resident Audit Officer, Chennai - 600 009.\n\nCopy to:\n\nThe 0/௦ the Hon'ble Chief Minister, Chennai-600009.\n\nThe O/o the Hon’ble Minister for Finance, Planning & Development,\nChennai-600 009.\n\nThe Senior Principal Private Secretary to Additional Chief Secretary to Government\nMunicipal Administration and Water Supply Department,\nChennai-600009\n\nAll Officers/ Scheme Sections of the Municipal Administration and Water Supply\n\nDepartment, Chennai-600 009.\n\nThe Municipal Administration and Water Supply (OP2) Department,\nSecretariat, Chennai-600 009.\n\nThe Finance (Infra-III) Department, Chennai-600 009.\n\nStock File/Spare copy.\n\nC.No.efile 5215/SS&FC/2026\n\nச்‌\n\n/ /FORWARDED BY ORDER //\n\ny hoon wr\n\nION OFFICER\n\nBee"
+  },
+  {
+   "page": 4,
+   "method": "ocr",
+   "text": "-A-\n\nAnnexure-I to G.O. (4D) No.38, Municipal Administration and Water Supply\nDepartment, dated. 15.12.2026.\n\nChief Minister’s Integrated Urban Development Mission (CMIUDM),\n(Financial Year 2026-27)\n\nPark Projects in Corporations and Municipalities as approved in\nதன்‌ Common Project Sanctioning and Monitoring Committee under CMIUDM\n\n(Rs. in crore)\n\nCMIUDM\nSl. Name of the Name of Approved ULB\nNo District Name of the ULB the Projects Cost Seedy Share\n\nProviding Park at around\nthe Anna Statue in front\n\na 4 of Bryant Park (Lake\n1. | Dindigul Kodaikanal road opposite) Ward No 0.166 0.149 0.017\n\n:2,B, TS. No: 4, Block\nNo: 22\nProviding Park at\n\nVirusham Nagar Ward\n2. | Chengaipattu Madhuranthagam No: 5, Survey. No 0.143 0.129 0.014\n\n768/3,768/4A,786/4B\nProviding Park at\nTiruvannamalai படப்பட\n\n3. Tiruvathipuram Thirugnanasambanthan 0.190 0.171 0.019\nWard No: 24, B, SF. No\n: 6/10\nProviding Park at T.M.S\n\n4, | Tiruppur Palladam Nagar Ward No: 17, SF. 0.150 0.135 0.015\nNo : 20\nProviding Park at\n\nPooncheri (Padasalai\n5. | Chengalpattu) | Mamallapuram Street) Ward No: 10, SF. 0.180 0.162 0.018\n\nNo : 54B\nProviding Park at Mullai\n6. | Coimbatore Madukkarai Nagar Ward No: 26, SF. 0.180 0.162 0.018\nNo : 279/2\nProviding Park at\nL.Manigandan Nagar\n7. | Ranipettai Sholinghur (Bus Stand back side) 0.195 0.176 0.019\nWard No : 21, Survey .\nNo : 819/71\nProviding park at ப\n8. | Tiruppur bide alma Pate ம்‌. ர 0.15) 0,140) 0,015\n212122\nProviding park at\nSalamedu Barbar\n9. | Villupuram Villupuram Quarters (Housing 0.270 0.243 0.027\nBoard) Ward No :40 ,\nSurvey No: 235/72\nProviding park at RM\n10. | Dindigul Dindigul தப a க, ப்ட்‌ 0.160 0.144, 0.016\n\n719/Pt & 720/Pt"
+  },
+  {
+   "page": 5,
+   "method": "ocr",
+   "text": "11.\n\nDindigul\n\nDindigul\n\n12.\n\nDindigul\n\nDindigul\n\n-S-\n\nProviding park at PAK\nColony Ward No :35\n_| Survey No: 4/3\n\nசீ\n\n0.146\n\n0.131\n\n0.015\n\nProviding park at\nSamiyar Thottam Ward\nNo : 35 , Survey No:\n63/1 part , 64\n\n13.\n\nDindigul\n\nDindigul\n\n0.098\n\n0.088\n\n0.010\n\nProviding park at\nMohammed Yusif Nagar\nWard No : 39 , Survey\nNo: 673/4A7_\n\n0.057\n\n0.051\n\n0.006\n\n14.\n\nDharmapuri\n\nDharmapuri\n\n15.\n\nTirupathur\n\n. Ambur\n\nProviding park at\nNattanmaipuram\nChandramouli layout\nWard No : 27, C , TS.\nNo: 69/1A1A, block no:\n25\n\n0.056\n\n0.050\n\n0.006\n\nProviding park at Thar\nvazhi Ward No : 7, C\npourvey . No: 06/1,\nBlock NO:5 |\n\n0.210\n\n0.189\n\n0.021\n\n16.\n\nVellore\n\nVellore\n\nProviding park at\nThorapadi Shanmuga\nNagar Ward No : 56 ,SF\n. No: 34/18\n\n0.218\n\n0.196\n\n0.022\n\n17.\n\nVellore\n\nVellore\n\nProviding park at\nGarudathri Nagar Ward\nNo: 3,SF. No: 354/3B\n\n0.119\n\n0.107\n\n0.012\n\n18.\n\nTiruppur\n\nAvinashi\n\nProviding park at VSV\nColony Ward No: 7 ,\nSurvey No: 327\n\n0.130\n\n0.117\n\n0.013\n\n19,\n\nPudukkottai\n\nPudukkottai\n\nProviding park at\nMeenatchi Nagar Ward\nNo : 38 , Survey No:\n8569/18,19,8594/2,3,\n8595/2-12,8596/4\n\n0.133\n\n0.120\n\n0.013\n\n20.\n\nPudukkottai\n\nPudukkottai\n\nProviding park at\nPooncholai Nagar Ward\nNo :37 , SF No: 8547/1\n\n0.060\n\n0.054\n\n0.006\n\n21.\n\nThoothukudi\n\nThoothukudi\n\nProviding Park at P& T\n\nColony West Zone (Near\n| Leo School) Ward No :\n| 34, Survey No : 469/1\n\n22.\n\nThoothukudi\n\nThoothukudi\n\n0.214\n\n0.193\n\n0.021\n\nProviding Park at\n\nMasilamani Nagar East\n“Zone Ward No : 26,\n\n0.057\n\n0.051\n\n0.006\n\n23.\n\nTiruppur\n\nTiruppur\n\nProviding Park at Om\n_Vinayaga Garden Road\n| (Velampalayam) Ward\n14௦ : 10, Survey No :\n| 416/14\n\n‘ Prowal No : 907/1_\n\n0.203\n\n0.183\n\n0.020\n\n24,\n\nTiruppur\n\nTiruppur\n\n'Providing Park at\nKavilapalayam Road\n(Velampalayam) Ward\n-No : 25, Survey No :\n| 169/5,168/2B1B\n\n0.280\n\n0.252\n\n0.028"
+  },
+  {
+   "page": 6,
+   "method": "ocr",
+   "text": "-6-\n\n25,\n\nThoothukudi\n\nProviding Park at Sri\n\nGokul Nagar Ward No: 2\n\nSurvey No: 0.160 0.144\n268/2A,1,6,7,9\n\nTiruchendur\n\n0.016\n\n26.\n\nSalem\n\nProviding part at Sri\n: kumaran Nagar Ward No\nEdappadi : 4 , C, TS.No: 9PT, 0.160 0.144\nBlock No : 7\n\n0.016\n\n27.\n\nMadurai\n\nProviding park at Raja\n: Mill road (Padmasini)\nMadurai Zone - 3, Ward No : 55 0.625 0.563\n, Survey No: 58,60\n\n0.062\n\n28.\n\nMadurai\n\nProviding park at\nVivekanandhan Street\nMadurai (Pykara) Zone - 5, 0.310 0.279\nWard No: 72, Survey\nNo: 85,\n\n0.031\n\n29,\n\nMadurai\n\nProviding park at\nAnuppanadi Housing\nMadurai Board (TNHB) Zone - 4, 0.735 0.662\nWard No :87, Survey\nNo: 198\n\n0.073\n\n30.\n\nTiruvallur\n\nProviding park at Geesan\nThiruverkadu Nagar Ward No: 6, 0.240 0.216\nSurvey No: 297/1AiB\n\n0.024\n\n31.\n\nTheni\n\nProviding park at\n\nயா Veerappa Ayyanar Plot\nTheni Allinagaram Ward No: 6, B, TS. No: 0.055 0.050\n\n17/12,17/18,17/10\n\n0.005\n\nTotai 6.055 5.451\n\n0.604\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\n// True Copy //\n\na hon OFFIC\n\nபது"
+  },
+  {
+   "page": 7,
+   "method": "ocr",
+   "text": "டட\nAnnexure-II to 0.0. (4D) 4௦.38, Municipal Administration and Water Supply\n\nDepartment, dated:15.12.2026.\n\nChief Minister's Integrated Urban Development Mission (CMIUDM),\n(Financial Year 2026-27)\n\nComplete Streetscape Projects in Corporation as approved in\n5. Common Project Sanctioning and Monitoring Committee under CMIUDM\n\n(Rs. in crore)\n\nSh, Name of the | Name of Name of Approved aioe ULB\n\nNo District the ULB the Projects Cost 2026-27 Share\nProposed Safe School Access and\n\n1. | Krishnagiri Hosur Complete Street to Dr.Kamaraj 1.180 1.062 0.118\nColony,\nProposed Non-Motorised Transport\n\n2. | Krishnagiri Hosur and Complete Street to New 0.970 0.873 0.097\nHUDCO Colony,\nProposed Non-Motorised Transport\n\n3. | Krishnagiri Hosur Provision and Complete Street to 1.340 1.206 0.134\nDenkanikottai Road.\n\nTotal 3.490 3.141 0.349\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\n// True Copy //\n\nRYE ட்‌ 1310\nSECTION OFFICER\n658\n\nev"
+  },
+  {
+   "page": 8,
+   "method": "ocr",
+   "text": "-8-\n\nAnnexure-III to G.O. (4D) No.38, Municipal Administration and Water Supply\nDepartment, dated:15.12.2026.\n\nChief Minister's Integrated Urban Development Mission (CMIUDM),\n(Financial Year 2026-27)\n\nSkill Development Centre Project in Municipality as approved in\nதர Common Project Sanctioning and Monitoring Committee under CMIUDM\n\n(Rs. in crore)\n\nSI.| Name of the Name of | Approved bo) ULB\nப ஆட்‌ Name of the ULB . Share -\nNo District the Projects Cost 2026-27 Share\n\nConstruction of வசி!\nDevelopment Centre near\n1 | Chengalpattu) Madhuranthagam | Uzhavar Sandhai Ward)\nNo : 20, 8, 15. No:5/3 ,\nBlock No : 8\n\n2.390 2.151); 0.239\n\n—— (அன =a —— +\n\nTotal 2.390, 2.151) 0.239\n\n4\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\n// True Copy //\n\nலபரத\n\nஸ்‌ ION ane\n\n5"
+  },
+  {
+   "page": 9,
+   "method": "ocr",
+   "text": "-9-\n\nAnnexure-IV to G.O. (4D) No.38, Municipal Administration and Water Supply\nDepartment, dated:15.12.2026.\n\nChief Minister's Integrated Urban Development Mission (CMIUDM),\n(Financial Year 2026-27)\n\nWater Supply Project in Municipality as approved in 541 Common Project\nSanctioning and Monitoring Committee under CMIUDM\n\n(Rs. in crore)\n\nCMIUDM\n\nSi. | Name of the Name of Name of Approved Share - ULB\nNo District the ULB the Projects Cost 2026-27 Share\nImprovement of Water\n1 Salem Attur Supply System in Attur 46.080 43.776 2.304\nMunicipality\nTotal 46.080 43.776 | 2.304\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\n// True Copy //\n\n\\ shou w |r\n\ners orric\n\nAne"
+  },
+  {
+   "page": 10,
+   "method": "ocr",
+   "text": "-10-\n\nAnnexure-V to G.O. (4D) No.38, Municipal Administration and Water Supply\nDepartment, dated:15.12.2026.\n\nChief Minister’s Integrated Urban Development Mission (CMIUDM),\n(Financial Year 2026-27)\n\nStorm Water Drain Project in Municipality as approved in\n5th Common Project Sanctioning and Monitoring Committee under CMIUDM\n\n(Rs. in crore)\n\nSi. | Name of the Name of the Name of ne Length | Approved ண்‌ ULB\nNo District ULB the Project Drains in KM Cost 2026-27 Share\nConstruction\n1 | Chengalpattu| Madhuranthagam| of Strom 13 3.591 2.900 2,610) 0.290\nWater Drain\nTotal 13 3.591 2.900 2.610) 0.290\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\n// True Copy //\n\nயி பது\n\nSECTION OFFICER\n\nShe"
+  },
+  {
+   "page": 11,
+   "method": "ocr",
+   "text": "-11-\n\nRuna to G.O. (4D) No.38, Municipal Administration and Water Supply\nDepartment, dated:15.12.2026.\n\nChief Minister’s Integrated Urban Development Mission (CMIUDM),\n(Financial Year 2026-27)\n\nRenewal to BT Roads in Corporations and Municipalities as approved in\n5 Common Project Sanctioning and Monitoring Committee under CMIUDM\n\n(Rs. in crore)\n\nSI. Name of the Name of the ae Length | Approved a het ULB\nNo District ULB Roads in KM Cost 2026-27 Share\n1. Krishnagiri Krishnagiri 1 0.638 0.270 0.243 | 0.027\n2. | Kanniyakumari | Colachel 4 0.952 0.440 0.396 | 0.044\n3. | Chengalpattu Chengalpattu 14 5.392 2.350 2,115 | 0.235\n4. | Salem Salem 14 2.101 1,120 1.008 | 0,112\n5. | Thanjavur Thanjavur 25 4.483 4.140 3.726 | 0.414\nTotal 58 13.566 8.320 7.488 | 0,832\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\n// True Copy //\n\nடை ய்‌\n\nவ N OFFICER\n\nae"
+  },
+  {
+   "page": 12,
+   "method": "ocr",
+   "text": "-12-\n\nAnnexure-VII to G.O. (4D) No.38, Municipal Administration and Water Supply\nDepartment, dated:15.12.2026.\n\nChief Minister’s Integrated Urban Development Mission (CMIUDM), .\n்‌ (Financial Year 2026-27)\n\nRenewal to CC Roads in Corporation and Municipalities as approved in\n5% Common Project Sanctioning and Monitoring Committee under CMIUDM\n\n(Rs. in crore)\n\nSI. Name ofthe | Name of the No Length | Approved pe ULB\nNo District ULB ot in KM Cost share | share\nRoads 2026-27\n1. | Kanniyakumari | Colachel 3 0.783 0.290 0.261 | 0.029\n2. | Chengalpattu Chengalipattu 7 2.107 1.020 0.918 | 0.102\n3. | Thanjavur Thanjavur 9 1.054 0.600 0.540 | 0.060\nTotal 19 3.944 1.910 1.719 | 0.191\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\n// True Copy //\n\nSECTION OFFICER\n\noe"
+  },
+  {
+   "page": 13,
+   "method": "ocr",
+   "text": "-13-\n\nAnnexure-VIITI to G.O. (4D) No.38, Municipal Administration and Water Supply\nDepartment, dated:15.12.2026.\n\nChief Minister’s Integrated Urban Development Mission (CMIUDM),\n(Financial Year 2026-27)\n\nRenewal to ILP(Paver Block) Roads in Municipality as approved in\nதர்‌ Common Project Sanctioning and Monitoring Committee under CMIUDM\n\n(Rs. in crore)\n\nSI. | Name ofthe | Name of ie Length | Approved Pee ULB\nNo District the ULB Roads in KM Cost 2026-27 Share\n1 | Kanniyakumari | Colachel 1 0.105 0.072 0.065 | 0.007\nTotal 1 0.105 0.072 0.065 | 0.007\n\nGAGANDEEP SINGH BEDI\nADDITIONAL CHIEF SECRETARY TO GOVERNMENT\n\nபி ca re\n\nஇப்‌! N OFFICER\n\na\n\n// True Copy //"
+  }
+ ]
+}
