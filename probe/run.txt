@@ -1,0 +1,3 @@
+Comparisons kept from an earlier run: 0
+Compared with the document: {"official":98,"partial":6,"unread":13,"left":0,"fetched":113,"failed":21,"fetchMs":666364,"bytes":222819375,"seconds":391}
+today 104
