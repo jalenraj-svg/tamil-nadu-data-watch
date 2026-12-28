@@ -1,0 +1,11 @@
+dist/
+site.tar.gz
+
+# Local deployment identity, dependencies and secrets; never publish these.
+.openai/hosting.json
+node_modules/
+.wrangler/
+.dev.vars
+.dev.vars.*
+.env
+.env.*

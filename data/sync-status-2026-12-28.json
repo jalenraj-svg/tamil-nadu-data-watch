@@ -1,0 +1,64 @@
+{
+    "lastAttempt": "2026-12-28T09:10:28.910Z",
+    "sources": {
+        "collectorVersion": 6,
+        "gos": {
+            "success": true,
+            "sourceCount": 469,
+            "observedRows": 469,
+            "parsedCount": 469,
+            "missing": 0,
+            "status": "synced",
+            "letters": 8,
+            "orders": 461,
+            "skipped": [],
+            "updated": "2026-12-28T09:10:19.605Z",
+            "count": 469,
+            "backfillCount": 0
+        },
+        "gazette": {
+            "success": false,
+            "sourceCount": 581,
+            "observedRows": 2,
+            "parsedCount": 2,
+            "missing": 579,
+            "status": "partial",
+            "extraordinary": {
+                "sourceCount": 530,
+                "observedRows": 1,
+                "parsedCount": 1,
+                "missing": 529,
+                "status": "partial"
+            },
+            "ordinary": {
+                "sourceCount": 51,
+                "observedRows": 1,
+                "parsedCount": 1,
+                "missing": 50,
+                "status": "partial"
+            },
+            "updated": "2026-12-28T09:10:22.952Z",
+            "count": 581,
+            "backfillCount": 581
+        },
+        "historical": {
+            "success": false,
+            "status": "partial",
+            "error": "Source HTTP 403",
+            "count": 172,
+            "backfillCount": 172,
+            "updated": "2026-12-28T09:10:26.650Z",
+            "lastSuccess": "2026-12-28T09:06:05.429Z"
+        },
+        "tenders": {
+            "success": true,
+            "status": "synced",
+            "updated": "2026-12-28T09:10:28.550Z",
+            "count": 763539
+        }
+    },
+    "planned": "Daily at 00:00 IST",
+    "automaticSocialPublishing": false,
+    "comparisonsEnabled": false,
+    "seedAsOf": "2026-12-28"
+}

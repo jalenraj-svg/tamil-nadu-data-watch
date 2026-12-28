@@ -1,0 +1,16 @@
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+const source=fs.readFileSync('src/server.js','utf8').replace('export default {','const handler = {');
+const context=vm.createContext({URL,URLSearchParams,Date,Number,encodeURIComponent,console});
+vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams}',context);
+const f=context.test;
+const go='<table><tr><td><a href="/government/government-orders/letter/">Letter No.42</a></td><td>Finance Department</td><td>Test record</td><td>2 July 2026</td><td><a href="https://cms.tn.gov.in/order.pdf">Official PDF</a></td></tr></table>';
+let g=f.parseGO(f.parseRows(go,'https://www.tamilnadudata.org/government/government-orders/'));assert.equal(g.records.length,1);assert.equal(g.records[0].recordType,'letter');assert.equal(g.status,'partial');assert.equal(g.sourceCount,469);
+const extra='<table><tr><td>538</td><td>22-12-2026</td><td><a href="extraordinary/2026/538.pdf">Part II</a></td><td>Notification</td><td>Test</td><td>Finance</td><td>G.O. 66</td></tr><tr><td>538</td><td>22-12-2026</td><td><a href="extraordinary/2026/538.pdf">Part II</a></td><td>Notification</td><td>Another notification</td><td>Finance</td><td>G.O. 67</td></tr></table>';
+let ex=f.parseExtra(f.parseRows(extra,'https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php'));assert.equal(ex.records.length,2);assert.notEqual(ex.records[0].id,ex.records[1].id);assert.equal(ex.status,'partial');
+const ord='<table><tr><!-- <td>bogus</td> --><td><a href="gazette_list_details.php?id=NTE=&amp;date=abc">51<br> dated:23-12-2026</a></td><td>Notifications</td></tr></table>';
+let o=f.parseOrdinary(f.parseRows(ord,'https://stationeryprinting.tn.gov.in/Gazette_Publications_2008.php'));assert.equal(o.records.length,1);assert.equal(o.records[0].issueNumber,51);assert.equal(o.status,'partial');
+let a=f.awardInfo({published_at:'2026-12-28',closing_at:'2024-01-11',awarded_at:'2024-03-01T18:02:47',value_inr:12340842,bids:[{status:'Accepted-AOC',bidder:'S Kannan',awarded_value_inr:12172827}]});assert.equal(a.award_date,'2024-03-01T18:02:47');assert.equal(a.award_amount,12172827);assert.equal(a.award_winner,'S Kannan');assert.equal(f.awardInfo({published_at:'2026-12-28',last_updated_at:'2026-12-28',value_inr:123}).award_date,null);assert.equal(f.awardInfo({value_inr:123,bids:[{status:'Accepted-AOC',bidder:'A',value_inr:111}]}).award_amount,null);
+let p=f.safeTenderParams(new URL('https://example.test/?status=awarded&published_from=2026-12-01&sort=published_desc'));assert.equal(p.get('sort'),'name_asc');assert.equal(p.has('published_from'),false);assert.equal(p.get('limit'),'10');
+console.log('Data quality checks passed');
