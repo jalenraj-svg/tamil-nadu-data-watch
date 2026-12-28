@@ -208,8 +208,8 @@ async function runQueue(env){
   if(writes)await budget(env,writes);
   const minute=new Date().getUTCMinutes();
   // Counts are rebuilt every quarter of an hour during a long load, and once more within five minutes of its end.
-  if(ran?minute%15===0:minute%5===0){const c=await readCache(env,'coverage'),age=c?Date.now()-Date.parse(c.updated):Infinity;
-    if(ran?age>14*60000:age>6*3600000||c.data.working||(await env.DB.prepare('SELECT max(done_at) d FROM jobs').first()).d>c.updated)await buildCoverage(env,ran>0)}
+  if(!ran||minute%15===0){const c=await readCache(env,'coverage'),age=c?Date.now()-Date.parse(c.updated):Infinity;
+    if(ran?age>14*60000:!c||age>6*3600000||c.data.working||minute%5===0&&(await env.DB.prepare('SELECT max(done_at) d FROM jobs').first()).d>c.updated)await buildCoverage(env,ran>0)}
   return report;
 }
 // Counts, department lists and latest entries, prepared once so that visits need no counting.
