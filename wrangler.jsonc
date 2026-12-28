@@ -6,6 +6,7 @@
   // 18:30 UTC is 00:00 IST. The three-hourly run only tops up saved awards.
   "triggers": { "crons": ["30 18 * * *", "45 */3 * * *"] },
   "workers_dev": true,
+  "assets": { "directory": "public" },
   // Previews would share the live database.
   "preview_urls": false,
   "observability": { "enabled": true },

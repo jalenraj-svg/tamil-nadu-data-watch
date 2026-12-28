@@ -30,3 +30,16 @@ nav button.active,nav button:hover{background:var(--tint);color:var(--strong)}na
 .combo{position:relative}.combo input{padding-right:28px}.combo:after{content:"";position:absolute;right:13px;top:17px;width:7px;height:7px;border:solid var(--ink);border-width:0 2px 2px 0;transform:rotate(45deg);pointer-events:none}
 .combo ul{position:absolute;z-index:20;top:calc(100% + 4px);right:0;width:max(100%,min(330px,84vw));max-height:270px;overflow:auto;overscroll-behavior:contain;margin:0;padding:6px;list-style:none;background:#fff;border:1px solid #d5dfe3;border-radius:14px;box-shadow:0 14px 34px #14353029}
 .combo li{padding:10px 11px;border-radius:9px;font-size:14px;line-height:1.35;font-weight:600;color:var(--ink);cursor:pointer}.combo li:hover,.combo li[aria-selected=true]{background:var(--tint)}.combo li.none{color:var(--muted);cursor:default;background:none}
+/* Warm teal theme: teal leads; amber and coral are accents */
+.logo{width:48px;height:48px;display:block}
+body{background:linear-gradient(180deg,#fff6e6 0,#fffaf3 340px,#f8fbfa 900px)}
+body[data-view=home]{--tint:#fdebc8;--strong:#8a4b12}
+.top{border-bottom:0;box-shadow:0 2px 14px #7a4a1412}.top:after{content:"";display:block;height:3px;background:linear-gradient(90deg,#1b7a5e,#4c9fc0 40%,#f5b942 72%,#ef8f6c)}
+.hero{background:radial-gradient(circle at 88% 12%,#f5b94266 0,transparent 42%),linear-gradient(120deg,#0f4f4d 0,#1b7372 58%,#3f93a8 100%)}
+.eyebrow{color:#ffe0a3}.live-dot{background:#f5b942}
+.search button{background:#f5b942;border-color:#f5b942;color:#133b38}.search button:hover{background:#ffcb61}
+.sectionheading h2{display:inline-block;padding-left:13px;position:relative}.sectionheading h2:before{content:"";position:absolute;left:0;top:14%;height:72%;width:5px;border-radius:4px;background:linear-gradient(#f5b942,#ef8f6c)}
+.card{border-top:4px solid #f5b942}.card:nth-child(3n+2){border-top-color:#ef8f6c}.card:nth-child(3n){border-top-color:#3fa28d}
+.card footer button{color:#b04a2a}.outline{border-color:#efd9b8;color:#8a4b12}.outline:hover{background:#fff3dc}
+.k-public{background:#e3f4ee}.sourcebanner{background:linear-gradient(90deg,#fff0cf,#ffe9df);border-color:#f7dfb4}
+body>footer{background:#fffaf1}
