@@ -21,7 +21,7 @@ export async function summarise(rows,made){
   for await(const r of rows){if(r.unreadable){unreadable++;continue}total++;if(ids.has(r.tender_id))repeated++;ids.add(r.tender_id);
     const p=r.published_at,c=r.closing_at,o=r.opening_at,y=p.slice(0,4),status=r.awarded_at?'awarded':r.cancelled_at?'cancelled':'none',est=amount(r.value_raw)??amount(r.value_inr),emd=amount(r.emd_raw);
     if(status==='none'&&c>made)open++;
-    const org=r.organisation.split('||')[0].trim()||BLANK,slot=p?years[y]??={...YEAR(),months:Array(12).fill(0),problems:{}}:undated,part=(orgs[org]??={})[p?y:0]??=YEAR();
+    const org=r.organisation.split('||')[0].replace(/\s+/g,' ').trim()||BLANK,slot=p?years[y]??={...YEAR(),months:Array(12).fill(0),problems:{}}:undated,part=(orgs[org]??={})[p?y:0]??=YEAR();
     for(const n of [slot,part]){n.all++;n[status]++;if(est>0)n.estimate++;if(+r.corrigendum_count>0)n.amended++}
     if(p)slot.months[+p.slice(5,7)-1]++;
     const found={noPublished:!p,future:p>made,oldNumber:p&&/^\d{4}_/.test(r.tender_id)&&+r.tender_id.slice(0,4)<+y,closingFirst:p&&c&&c<p,openingFirst:c&&o&&o<c,longOpen:p&&c&&days(p,c)>365,zeroEstimate:est===0,tinyEstimate:est>0&&est<100,depositAbove:est>=100&&emd>=est,hugeEstimate:est>=1e10};
