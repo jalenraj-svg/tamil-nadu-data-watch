@@ -22,8 +22,71 @@ const HEADING=/^[^\p{L}\p{N}]*(G\s?\.?\s?[O0]{1,2}\s?\.?\s?\(?\s?(?:M\.?\s?s|R\.
 const clean=s=>s.replace(/^G\s?\.?\s?[O0]{1,2}/i,'G.O').replace(/N0/,'No').replace(/\s+/g,' ').trim();
 const headings=(text,year,t)=>[...text.matchAll(HEADING)].map(m=>{const at=m.index+m[0].length,text2=clean(m[1]);return {ref:text2,key:t.goKey(text2,year),date:datesIn(text.slice(at,at+160))[0]?.v||null}}).filter(h=>h.key);
 const letters=s=>String(s).toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,'');
+// A missing list amount can be filled only by an explicit grant in the operative order, not a prior
+// sanction, proposal, unit rate, ceiling, estimate, allocation table or a reference to another G.O.
+// A scanned figure additionally needs agreement with its amount in words, or the same explicit
+// grant on a second page. A disagreement or multiple different grants is left for human review.
+const SMALL='zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),
+  TENS='twenty thirty forty fifty sixty seventy eighty ninety'.split(' ');
+export function wordsAmount(text){
+  const parts=text.toLowerCase().replace(/-/g,' ').trim().split(/\s+/).filter(w=>w!=='and');
+  let sum=0,group=0,previous=Infinity,unit=false,hundred=false;
+  for(const w of parts){
+    const n=SMALL.indexOf(w),ten=TENS.indexOf(w),scale={crore:1e7,crores:1e7,lakh:1e5,lakhs:1e5,lac:1e5,lacs:1e5,thousand:1e3,million:1e6}[w];
+    if(n>=0){if(n===0||unit||group%100>=20&&group%10!==0||group%100>0&&group%100<20||group%100>=20&&n>=10)return null;group+=n;unit=true}
+    else if(ten>=0){if(group%100||unit)return null;group+=(ten+2)*10}
+    else if(w==='hundred'){if(hundred||group<1||group>9)return null;group*=100;unit=false;hundred=true}
+    else if(scale){if(scale>=previous||!group)return null;sum+=group*scale;group=0;previous=scale;unit=false;hundred=false}
+    else return null;
+  }
+  const value=sum+group;return Number.isSafeInteger(value)&&value>0?value:null;
+}
+const GRANT=/\b(?:(?:hereby\s+(?:accords?|accorded|grants?|granted))\s+|(?:the\s+)?government(?:\s*,\s*after[^,.]{1,100},\s+(?:(?:has|have)\s+)?(?:accords?|accorded|grants?|granted)|\s+(?:accords|grants))\s+)(?:necessary\s+)?(?:(?:administrative\s+(?:and\s+financial\s+)?|financial\s+(?:and\s+administrative\s+)?)sanction|sanction)\b|\b(?:(?:administrative\s+(?:and\s+financial\s+)?|financial\s+(?:and\s+administrative\s+)?)sanction)\s+is\s+hereby\s+accorded\b/gi;
+const ORDER=/^\s*(?:ORDER|ஆணை)\s*[:.]?\s*$/im;
+const NOT_GRANT=/\b(?:requested?|propos(?:al|ed)|recommend(?:ed|ation)?|previously|earlier|already|not|subject to|if|would|may|estimated?|estimate|ceiling|up to|maximum|per\s+(?:unit|person|head|beneficiary|month|year|day)|each|revised|release|releases|released|releasing|instalment|installment|vide|in the .*?read above)\b/i;
+export function documentFinancial(pages,total,t,identity){
+  const good=pages.filter(p=>p.method!=='failed'&&p.text?.trim()).sort((a,b)=>a.page-b.page),state={status:'partial',pagesChecked:good.length,...(Number.isInteger(total)?{pagesTotal:total}:{})};
+  if(!identity)return {...state,status:'review'};
+  const all=[];let begun=false,ambiguous=false;
+  for(const p of good){
+    let text=p.text;const start=text.match(ORDER);if(start){begun=true;text=text.slice(start.index+start[0].length)}
+    if(!begun)continue;
+    text=text.replace(/\s+/g,' ');
+    for(const g of text.matchAll(GRANT)){
+      // Keep the sentence before the grant in view to reject retrospective / conditional references.
+      const before=text.slice(Math.max(0,g.index-180),g.index).split(/(?<=[.!?;])\s+/).at(-1);
+      if(NOT_GRANT.test(before))continue;
+      const tail=text.slice(g.index+g[0].length,g.index+g[0].length+340);
+      const money=tail.match(new RegExp(t.MONEY.source,'i'));if(!money)continue;
+      const lead=tail.slice(0,money.index),end=tail.slice(money.index+money[0].length);
+      // No crossing a sentence or a paragraph number to match an unrelated amount.
+      if(lead.length>280||/[.!?;]\s+(?:[A-Z]|\d)/.test(lead)||NOT_GRANT.test(lead)||!/(?:^\s*(?:of|for)\s+(?:a\s+)?(?:sum\s+of\s+|amount\s+of\s+)?$|\b(?:at|of|for|to)\s+(?:a\s+)?(?:(?:total|project)\s+)*(?:cost|sum|amount)\s+of\s*$|\b(?:cost|sum|amount)\s+of\s*$)/i.test(lead))continue;
+      if(!/^(?:Rs|₹|ரூ)/i.test(money[0])||/^\s*(?:\/-\s*|[-/]\s*)?(?:for\s+(?:each|release)|per\b|each\b|x\s*\d|to\s+Rs|to\s+₹|[\d,]+\d)/i.test(end)){ambiguous=true;continue}
+      const value=t.rupees(money[1],money[2]);if(!Number.isSafeInteger(value)||value<=0||!money[2]&&/^\s*(?:cr|la[kc]|கோ|இல|லட)/i.test(end)){ambiguous=true;continue}
+      const inWords=end.match(/^\s*(?:\/-\s*|\/\s*|-\s*)?\(\s*Rupees\s+([a-z\s-]+?)\s+only\s*\)/i);
+      const agrees=inWords?wordsAmount(inWords[1])===value:false;
+      if(inWords&&!agrees){ambiguous=true;continue}
+      // If another figure follows as a second grant, the other grant is handled independently.
+      // The first figure is not a total if it is immediately followed by an additive amount.
+      if(/^\s*(?:\/-\s*)?(?:and|plus|along with)\s+(?:Rs|₹|ரூ)/i.test(end)){ambiguous=true;continue}
+      const type=/administrative\s+and\s+financial|financial\s+and\s+administrative/i.test(g[0])?'administrative-financial':/financial/i.test(g[0])?'financial':/administrative/i.test(g[0])?'administrative':'sanction';
+      all.push({value,page:p.page,method:p.method,kind:'sanction',type,evidence:money[0].trim(),agrees});
+    }
+  }
+  const values=new Set(all.map(a=>a.value));if(ambiguous||values.size>1)return {...state,status:'review'};
+  if(values.size===1){
+    const a=all.find(x=>x.method==='text'||x.agrees)||all[0];
+    if(a.method==='text'||a.agrees||new Set(all.map(x=>x.page)).size>=2){
+      const {agrees,...fact}=a;return {...state,status:'found',...fact};
+    }
+    return {...state,status:'review'};
+  }
+  // This is a bounded pass: even a completed OCR pass may miss a figure. Never assert that the
+  // document contains no amount simply because the parser did not find an explicit sanction.
+  return {...state,status:total&&good.length===total?'not_found':'partial'};
+}
 // ok: the document says the same. differs: it clearly says something else. missing: not found, which proves nothing. none: the record states no such fact.
-export function checkDocument(r,pages,t){
+export function checkDocument(r,pages,t,total){
   const read=pages.filter(p=>p.method!=='failed'&&p.text),first=read.find(p=>p.page===1),out={ref:'missing',date:'missing',amount:r.amount==null?'none':'missing',subject:'missing'};
   if(!first)return {s:'unread',f:out};
   const year=r.date.slice(0,4),all=read.map(p=>p.text).join('\n'),top=first.text.split(/\n\s*(?:Read|ORDER|படிக்க\S*|பார்வை|ஆணை)\s*[:;]?\s*\n?/)[0].slice(0,4000),ocr=read.some(p=>p.method==='ocr'),extra={};
@@ -41,6 +104,11 @@ export function checkDocument(r,pages,t){
   }
   if(r.amount!=null)for(const m of all.matchAll(new RegExp(t.MONEY.source,'gi'))){const v=t.rupees(m[1],m[2]);if(v!=null&&Math.abs(v-r.amount)<1){out.amount='ok';break}}
   const words=t.titleWords(r.title),there=t.titleWords(all);let n=0;for(const w of words)if(there.has(w))n++;if(words.size&&n/words.size>=.6)out.subject='ok';
+  if(r.recordType==='go'&&r.amount==null&&!r.amountAmbiguous){
+    const own=headings(first.text,year,t)[0];
+    extra.financial=documentFinancial(read,total,t,out.ref==='ok'&&out.date==='ok'&&out.subject==='ok'&&own?.key===t.goKey(r.ref,year)&&own?.date===r.date);
+    if(extra.financial.status==='found')out.amount='ok';
+  }
   const f=Object.values(out),s=f.includes('differs')?'conflict':f.every(x=>x==='ok'||x==='none')?'official':out.ref==='ok'||out.date==='ok'&&out.subject==='ok'?'partial':'unread';
   return {s,f:out,m:ocr?'ocr':'text',...extra};
 }
@@ -49,21 +117,21 @@ export async function main(limit,began=Date.now()){
   let rows=[];try{rows=JSON.parse(fs.readFileSync(file,'utf8'))}catch{}
   const answer=await fetch(SITE+'/api/documents-to-check');if(answer.status===503||answer.status===404){console.log('No list of documents yet');return}if(!answer.ok)throw Error('List HTTP '+answer.status);
   // The same version of a record is not compared twice, unless it could not be read before.
-  const done=new Set(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>x.id+x.rev)),list=(await answer.json()).results.filter(r=>!done.has(r.id+r.rev)).slice(0,limit),tally={};let silent=0,left=0;
+  const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[x.id+x.rev,x])),list=(await answer.json()).results.filter(r=>{const d=done.get(r.id+r.rev);return !d||r.recordType==='go'&&r.amount==null&&!r.amountAmbiguous&&!d.financial&&d.s!=='unread'}).slice(0,limit),tally={};let silent=0,left=0;
   const save=()=>fs.writeFileSync(file,'[\n'+rows.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n');
   await Promise.all(Array.from({length:AT_ONCE},async()=>{for(let r;r=list.shift();){
     if(silent>=6||Date.now()-began>RUN_TIME){left++;continue}
     const work=fs.mkdtempSync(path.join(os.tmpdir(),'chk-'));let result;
     try{
-      let pages=null;try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.rev===r.rev&&s.source===r.source)pages=s.text}catch{}
+      let pages=null,total;try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.rev===r.rev&&s.source===r.source){pages=s.text;total=s.pages}}catch{}
       if(!pages){
         silent++;const pdf=await fetch(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf',{signal:AbortSignal.timeout(60000)});if(pdf.status<500)silent=0;if(!pdf.ok)throw Error('HTTP '+pdf.status);
         const body=Buffer.from(await pdf.arrayBuffer());silent=0;if(body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
-        const local=path.join(work,'d.pdf');fs.writeFileSync(local,body);pages=(await readPdf(local,work,[],Date.now()+DOC_TIME,2,PAGES)).pages}
-      result=checkDocument(r,pages,t);
+        const local=path.join(work,'d.pdf');fs.writeFileSync(local,body);const doc=await readPdf(local,work,[],Date.now()+DOC_TIME,2,r.recordType==='go'&&r.amount==null&&!r.amountAmbiguous?8:PAGES);pages=doc.pages;total=doc.total}
+      result=checkDocument(r,pages,t,total);
     }catch(e){result={s:'unread',why:e.message.slice(0,60)}}
     finally{fs.rmSync(work,{recursive:true,force:true})}
-    tally[result.s]=(tally[result.s]||0)+1;rows=rows.filter(x=>x.id!==r.id);rows.push({id:r.id,rev:r.rev,on:today,...result});save()}}));
+    tally[result.s]=(tally[result.s]||0)+1;if(result.financial)tally['financial_'+result.financial.status]=(tally['financial_'+result.financial.status]||0)+1;rows=rows.filter(x=>x.id!==r.id);rows.push({id:r.id,rev:r.rev,on:today,...result});save()}}));
   console.log('Compared with the document:',JSON.stringify({...tally,left}));
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await main(Math.min(150,+process.argv[2]||120));

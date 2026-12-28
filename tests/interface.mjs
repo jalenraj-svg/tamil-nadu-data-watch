@@ -42,6 +42,14 @@ const facts=[{k:'objective',en:'Books',ta:'நூல்கள்',page:1},{k:'am
 h=await draw('en',{...order,facts,document:{pages:4}});assert.ok(!h.includes('Not stated in the subject'));assert.match(h,/Amount in the document<\/dt><dd><strong>₹8 crore<\/strong> <a class="page"[^>]*a\.pdf#page=3"/);
 h=await draw('ta',{...order,facts});assert.ok(!h.includes('தலைப்பில் குறிப்பிடப்படவில்லை'));assert.match(h,/₹8 கோடி/);
 h=await draw('en',{...order,amount:5e7,facts});assert.match(h,/₹5 crore<\/strong> <small>₹5,00,00,000/,'the exact figure stays');assert.ok(!h.includes('Amount in the document'),'the subject and the document are not merged into one figure');
+// The source of an extracted sanction is visible in both languages, and a pending or partial
+// document never makes the amount look like a confirmed zero.
+h=await draw('en',{...order,amount:5e7,amountKind:'sanction',documentAmount:{status:'found',page:2,method:'text'}});
+assert.match(h,/Amount sanctioned/);assert.match(h,/a\.pdf#page=2/);assert.match(h,/Read from the official PDF, not the subject/);
+h=await draw('ta',{...order,amount:5e7,amountKind:'sanction',documentAmount:{status:'found',page:2,method:'ocr'}});assert.match(h,/₹5 கோடி/);assert.match(h,/பக்கம் 2/);
+h=await draw('en',{...order,documentAmount:{status:'pending'}});assert.match(h,/PDF verification pending/);
+h=await draw('en',{...order,documentAmount:{status:'partial',pagesChecked:2,pagesTotal:10}});assert.match(h,/2 of 10 PDF pages read/);
+h=await draw('en',{...order,amount:5e7,facts}); // restore the first-panel fixture below
 // The first panel answers what, how much, when, who and where, before anything else.
 const first=h.slice(0,h.indexOf('id="art"'));for(const x of ['Purchase of books','₹5 crore','11 Nov 2026','Finance','G.O.(Ms) No.9','href="https://cms.tn.gov.in/a.pdf"','not proof that work was completed'])assert.ok(first.includes(x),x);
 // Labels for each kind of amount, in both languages; an unknown or missing kind keeps the neutral label.
