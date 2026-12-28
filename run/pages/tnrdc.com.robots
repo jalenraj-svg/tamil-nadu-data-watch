@@ -1,0 +1,7 @@
+User-agent: *
+Disallow: /wp-admin/
+Allow: /wp-admin/admin-ajax.php
+
+Sitemap: https://tnrdc.com/wp-sitemap.xml
+
+Sitemap: https://tnrdc.com/sitemapindex.xml

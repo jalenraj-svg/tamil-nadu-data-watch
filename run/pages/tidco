@@ -1,0 +1,1700 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<meta name="description" content="TIDCO"/>
+<meta name="keywords" content="TIDCO"/>
+<title>TIDCO</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- Stylesheets -->
+
+<!--<link href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">-->
+
+<link href="css/bootstrap.min.css" rel="stylesheet">
+
+<link href="css/style.css" rel="stylesheet">
+<link href="css/responsive.css" rel="stylesheet">
+<link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
+<link rel="stylesheet" href="inc/custom-slider/css/nivo-slider.css"/>   
+<link rel="stylesheet" href="inc/custom-slider/css/preview.css"/>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-29592794-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-29592794-1');
+</script>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTVG5REEGV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NTVG5REEGV');
+</script>
+
+
+<style>
+.wrapper {
+  width:960px;
+  margin:150px auto;
+}
+
+.demof ul {
+padding: 0;
+list-style: none;
+}
+.demof li {
+padding: 20px;
+border-bottom: 1px dashed #606060;
+    display: flex;
+}
+.demof li.odd {
+background: #fafafa;
+}
+.demof li:after {
+content: '';
+display: block;
+clear: both;
+}
+.demof img {
+float: left;
+margin: 5px 15px 0 0;
+    height: 15px;
+}
+.demof a {
+font-family: Arial, sans-serif;
+    font-size: 15px;
+/*font-weight: bold;*/
+/*color: #000;*/
+word-break:break-word;
+}
+.demof p {
+margin: 0px 0 0;
+    font-size: 14px;
+}
+</style>
+<!-- Responsive -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+    
+<!-- Wrapper Start ======= -->
+<div class="page-wrapper"> 
+  <!-- Preloader start -->
+  <div class="preloader"></div>
+  <!-- Preloader End --> 
+  
+  <!-- HEADER SECTION START ================================================== -->
+  <header class="main-header header-style-one"> 
+    <!--****** Top Bar Start ****** -->
+    <div class="header-top">
+      <div class="auto-container clearfix">
+        <div class="top-left">
+          <div class="text">
+              
+
+             
+              
+              <span style="color:#0062af">Choose Font Size : 
+                
+<button id="btn-decrease" style="cursor: pointer;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+    background-color: #06d8e3;
+    color: #000;">A-</button>
+<button id="btn-orig" style="cursor: pointer;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+    background-color: #06d8e3;
+    color: #000;">A</button>
+<button id="btn-increase" style="cursor: pointer;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+    background-color: #06d8e3;
+    color: #000;">A+</button>
+          
+          </span> | 
+          
+          <span style="color:#94c4d8"><a href="reader.php">Screen Reader Access <img src="images/screen.png" style="margin:-10px 0" alt="readericon"></a> <h1 hidden>.</h1></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+         
+          
+          <!--<span><a href="#">Events</a></span> <span class="divider">|</span> <span><a href="#"> FAQ's </a></span><span class="divider">|</span> <span><a href="#"> RTI </a></span><span class="divider">|</span> <!--<span><a href="#"> Policy Note </a></span><span class="divider">|</span> -><span><a href="#"> Contact Us</a></span>--></div>
+        </div>
+        <div class="top-right3 clearfix">
+          <div class="text"><span><a href="#">English Version</a></span><span class="divider">|</span><span><a href="tamil/index.php">தமிழ் வடிவம்</a></span>    </div>
+        </div>
+        <!--<div class="top-right clearfix">
+          <ul class="contact-info">
+            <li> <span style="color:#ffdc80; font-weight:bold; margin-right:10px;">Latest News:</span>
+              <marquee style="width:75%" onmouseover="this.stop();" onmouseout="this.start();">
+              land Allotment land Allotment land Allotment – Apply Now
+              </marquee>
+            </li>
+          </ul>
+        </div>-->
+      </div>
+    </div>
+    <!--****** Top Bar End ****** --> 
+    
+    <!-- *******Ceneter Bar(Logo, Images) Start ******* -->
+    <div class="header-upper">
+      <div class="auto-container">
+        <div class="clearfix">
+          <div class="pull-left logo-outer">
+
+            <div class="logo"><a href="index.php"><img src="images/tidco-logo.png" style="border-radius: 10%;width:17%;margin-top: -18px;" alt="Tidco-logo"> <img src="images/TamilNadu_Logo.jpg" alt="" title="" class="tnlogo" alt="logo"></a></div>
+          </div>
+          <div class="pull-right upper-right clearfix"> 
+            
+            <!--Info Box-->
+            <div class="upper-column info-box">
+              <div style="margin-right: -20px;">
+                  
+                  <!--<img class="kalai" src="images/kalaingar100 Logo.png" style="border-radius: 10%;max-width:40%" alt="former-cm">-->
+                  
+                  <img src="images/karunanidhi-m-1310.jpg" style="border-radius: 10%; alt="former-cm">
+              
+              </div>
+            </div>
+            
+            <!--Info Box--->
+            <!-- <div class="upper-column info-box btn-box"> <a href="admission-form.html" class="theme-btn btn-style-one"><span class="btn-title">Admission Enquiry</span></a> </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ******* Ceneter Bar End ******* --> 
+    
+    <!--***** Menu Bar Start ***** -->
+    <div class="header-lower">
+      <div class="auto-container">
+        <div class="main-box clearfix"> 
+          <!--Nav Box-->
+          <div class="nav-outer clearfix"> 
+            <!--Mobile Navigation Toggler-->
+            <div class="mobile-nav-toggler"><span class="icon flaticon-menu"></span></div>
+            
+            <!-- Main Menu -->
+            <nav class="main-menu navbar-expand-md navbar-light">
+              <div class="collapse navbar-collapse clearfix" id="navbarSupportedContent">
+                <ul class="navigation clearfix">
+                  <li class="current"><a href="index.php">Home</a></li>
+                  <li class="dropdown"><a href="#">About Tidco <i class="fa fa-caret-down"></i></a>
+                    <ul>
+                      <li><a href="whoweare.php">Who Are We</a></li>
+                      <li><a href="boardofdirector.php">Board of Directors</a></li>
+                      <li><a href="committee.php">Board Committee</a></li>
+                      <li><a href="projectofficers.php">Project Officers</a></li>
+                      <!--<li><a href="#">Public Disclosure</a></li>-->
+                    </ul>
+                  </li>
+                  <li class="dropdown"><a href="#">Joint Venture<i class="fa fa-caret-down"></i></a>
+                    <ul>
+                      <li><a href="ongoingprojects.php">Ongoing Projects</a></li>
+                      <li><a href="implementedprojects.php">Implemented Projects </a></li>
+                    </ul>
+                  </li>
+                  <li><a href="industrialcorridors.php">Industrial Corridors</a></li>
+                  <li class="dropdown"><a href="#">Policies <i class="fa fa-caret-down"></i></a>
+                    <ul>
+                      <li><a href="actandpolicy.php">Act & Policies </a></li>
+                      <li><a href="rbipolicy.php">RBI Policy</a></li>
+                      <li><a href="reports.php">Reports & Documents</a></li>
+                      <!--<li><a href="#">Free Bicycles </a></li> -->
+                    </ul>
+                  </li>
+                  <li><a href="gallery.php">Gallery</a></li>
+                  <li><a href="tender.php">Tenders</a></li>
+                   <li><a href="https://careers.tidco.com">Careers</a></li>
+                   <!--<li><a href="careers.php">Careers</a></li>-->
+                  <li><a href="contactus.php">Contact Us</a></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--***** Menu Bar End ***** --> 
+    
+    <!-- ***** Sticky Header Start *****  -->
+    <div class="sticky-header">
+      <div class="auto-container clearfix"> 
+        <!--Logo-->
+        <!--<div class="logo pull-left" style="margin-left: 30%;"> <a href="index.html" title=""><img src="images/TamilNadu_Logo.jpg" alt="" title=""></a> </div>-->
+        <!--Right Col-->
+        <div class="pull-right"> 
+          <!-- Main Menu -->
+          <nav class="main-menu">
+            <div class="navbar-collapse show collapse clearfix">
+              <ul class="navigation clearfix">
+              </ul>
+            </div>
+          </nav>
+          <!-- Main Menu End--> 
+        </div>
+      </div>
+    </div>
+    <!-- ***** Sticky Header End *****  --> 
+    
+    <!-- ***** Mobile Menu Start *****-->
+    <div class="mobile-menu">
+      <div class="menu-backdrop"></div>
+      <div class="close-btn"><span class="icon flaticon-close-1"></span></div>
+      <nav class="menu-box">
+        <div class="nav-logo"><a href="index.php"><img src="images/nav-logo.png" title="" alt="cm"></a></div>
+        <ul class="navigation clearfix">
+        </ul>
+      </nav>
+    </div>
+    <!-- ***** Mobile Menu Start *****--> 
+  </header>
+  <!-- HEADER SECTION END ================================================== --> 
+ 
+<style>
+.youtube-video {
+  aspect-ratio: 16 / 9;
+  width: 100%;
+}
+.modal {
+  display:block;
+}
+</style>
+
+
+
+
+<div id="simpleModal" class="modal" tabindex="-1" role="dialog">
+        <div class="modal-dialog" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <!--<h5 class="modal-title">Customer Details Form</h5>-->
+                    <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                  <!--<p>hi test</p>--> <a target="_blank" href="https://forms.gle/ae2LEqQLQvMTi8ND9"><img src="app-form.png"></a>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    
+    
+    <!-- jQuery (required) -->
+<script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+<!-- Popper.js (required for Bootstrap 4) -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js"></script>
+
+<!-- Bootstrap JS (IMPORTANT - you commented this) -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+    
+    <script type="text/javascript">
+       $(document).ready(function () {
+    $("#simpleModal").modal('show');
+});
+        function OpenBootstrapPopup() {
+            $("#simpleModal").modal('show');
+        }
+        
+        $(document).on('click', '.close, .btn-secondary', function () {
+    $('#simpleModal').removeClass('show');
+    $('body').removeClass('modal-open');
+    $('.modal-backdrop').remove();
+    $('#simpleModal').hide();
+});
+    </script>
+
+<!-- BANNER SECTION START ========================== -->
+<section class="banner-section">
+<!-- <div class="auto-container p-b"> -->
+  <div>
+    <!--<marquee onmouseover="this.stop();" onmouseout="this.start();" class="scroll" style="color:#000000; ">
+     <ul class="marquee-news" style="padding:10px;">
+            <li style="display: inline;margin: 0 50px;"><b><a style="color: white; text-shadow: 1px 1px 2px black, 0 0 25px blue, 0 0 5px darkblue;" href="pages/view/Vallam-Vadagal-Industrial-Park.html" target="_blank"><img src="webroot/img/new.gif" alt="" width="25" height="11" /> Short film is produced on Corporate Video Production on Vallam-Vadagal Industrial Park </a> </b> </li>
+          
+    </ul>
+  </marquee>-->
+        <div class="row">        
+            <div class="col-lg-9 col-md-8 col-sm-8 col-xs-12 padding-0">
+                <div class="slider-area">
+                    <div class="bend niceties preview-2">
+                       <div id="ensign-nivoslider" class="slides">
+                              <div class="item">
+                  <img src="frontend/banner/20210427044957sli.jpg" alt="Sliderimage5">
+                </div>
+                              <div class="item">
+                  <img src="frontend/banner/20210427044637sli.jpg" alt="Sliderimage1">
+                </div>
+                              <div class="item">
+                  <img src="frontend/banner/20210427044341slide.jpg" alt="Sliderimage2">
+                </div>
+                              <div class="item">
+                  <img src="frontend/banner/20190817062039slider8a-m.jpg" alt="Sliderimage3">
+                </div>
+                              <div class="item">
+                  <img src="frontend/banner/20190817062003slider10a-m.jpg" alt="Sliderimage4">
+                </div>
+                             
+            </div>
+                     </div>
+                </div>
+            </div>
+       <div class="col-lg-3 col-md-4 col-sm-4 col-xs-12 paddimg-left-none" style="background-color: #fdfdfd; border-bottom: 1px solid #adadad;">
+        <h3 style="margin:0 0 10px 0; color: #fff;background-image: linear-gradient(45deg, #a21d21, #fbdede9e);margin-left: -25px;padding-left: 15px;">What's New:</h3>
+                <div class="demo1 demof">
+          <ul>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />e-TENDER FOR REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF LICENSEES FOR ALLOTMENT OF FOOD COURT KIOSKS (FOOD KIOSK WITH KITCHEN, TEA & COFFEE KIOSK AND JUICE & SANDWICH KIOSK) ON LEAVE AND LICENCE BASIS AT FINTECH TOWER, CHENNAI
+
+</a></p></li> 
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL (RFP)  FOR  SELECTION OF MARKETING CONSULTANT FOR INVESTMENT PROMOTION AND MARKETING OF TAMIL NADU DEFENCE INDUSTRIAL CORRIDOR (TNDIC) 
+
+</a></p></li> 
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR PREPARATION OF DETAILED PROJECT REPORT (DPR), BILL OF QUANTITIES (BOQ) AND GOOD FOR CONSTRUCTION (GFC) DRAWINGS FOR INFRASTRUCTURE WORKS OF THE AEROSPACE INDUSTRIAL PARK AT SULUR, COIMBATORE DISTRICT 
+
+</a></p></li> 
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />e-TENDER FOR GAS PIPELINE CONNECTION FOR KITCHENS AT FINTECH TOWER, FINTECH CITY, NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT. 
+
+</a></p></li> 
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR PREPARATION OF DETAILED PROJECT REPORT (DPR) FOR “QUANTUM SAFE & SECURE TAMIL NADU” (QSSTN)
+
+</a></p></li> 
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR PREPARATION OF TECHNO ECONOMIC FEASIBILITY REPORT FOR ESTABLISHMENT OF DIGITAL FINTECH HUB AT COIMBATORE 
+
+</a></p></li> 
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT  FOR  PREPARATION OF DETAILED PROJECT REPORT AND FINANCIAL ANALYSIS FOR SIVAKASI PYROTECHNIC COMMON FACILITY CENTRE (SPCFC) AT SIVAKASI, VIRUDHUNAGAR DISTRICT, TAMIL NADU 
+
+</a></p></li> 
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR PREPARATION OF DETAILED FEASIBILITY REPORT AND PROJECT STRUCTURING OPTIONS FOR DEVELOPING THE MULTI-MODAL LOGISTICS HUB (MMLH) IN TIRUCHIRAPPALLI DISTRICT
+
+</a></p></li> 
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />e-TENDER FOR PROVIDING CHAIN LINK FENCE AND SECURITY CABIN IN KANADUKATHAN AIRSTRIP , KARAIKUDI TALUK, SIVAGANGAI DISTRICT 
+
+</a></p></li> 
+              
+              
+              
+            <!-----------  <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Tender Document  for E- Tender cum E-Auction of Vacant Plots at Fintech City, Nandambakkam, Chennai  on Lease basis 
+
+</a></p></li> 
+
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />e-TENDER FOR LAYING OF GRANOLITHIC FLOORING AT FINTECH TOWER, FINTECH CITY, NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT.
+</a></p></li>
+
+
+--------->
+<li><p><a style="color:#000;" href="https://forms.gle/ae2LEqQLQvMTi8ND9" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />TIDCO Startup Investment Application Form
+</a></p></li>
+              
+              <!--<li><p><a style="color:#000;" href="https://careers.tidco.com/" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />RECRUITMENT NOTIFICATION FOR THE POST OF ACCOUNTS OFFICER ON A FIXED TERM CONTRACT BASIS AT TIDCO 
+</a></p></li>-->
+
+
+              
+<!--              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF INDEPENDENT ENGINEER TO MONITOR THE CONSTRUCTION OF FLYING TRAINING ORGANISATION (FTO) AT KOVILPATTI-->
+
+<!--</a></p></li>-->
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Tender for Selection of Agency for providing A/C sedan or equivalent cars on monthly rental basis 2026
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="https://forms.gle/ae2LEqQLQvMTi8ND9" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />TIDCO Startup Investment Application Form - 
+
+Click here to apply
+
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Prebid Queries & Replies - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR ASSET AND INTEGRATED FACILITY MANAGEMENT SERVICES FOR FINTECH TOWER IN THE FINTECH CITY PROJECT, NANDAMBAKKAM, CHENNAI
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for Proposal Development of International Cricket Stadium and Commercial Complex in Coimbatore on Design, Build, Finance, Operate and Transfer (DBFOT) format 
+
+</a></p></li>-->
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR IDENTIFICATION, ASSESSMENT AND COMPILATION OF VACANT LAND PARCELS ACROSS STATE GOVERNMENT DEPARTMENTS / PSUS / CORPORATIONS / BOARDS WITHIN THE OLD CHENNAI METROPOLITAN AREA (OLD CMA)
+
+</a></p></li>
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR ASSET AND INTEGRATED FACILITY MANAGEMENT SERVICES FOR FINTECH TOWER IN THE FINTECH CITY PROJECT, NANDAMBAKKAM, CHENNAI
+
+</a></p></li>-->
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Tender for Selection of Manpower Agency for deployment of manpower to TIDCO office   
+
+</a></p></li>-->
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR IDENTIFICATION, ASSESSMENT AND COMPILATION OF VACANT LAND PARCELS ACROSS STATE GOVERNMENT DEPARTMENTS / PSUS / CORPORATIONS / BOARDS WITHIN THE OLD CHENNAI METROPOLITAN AREA (OLD CMA)   
+
+</a></p></li>-->
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for Proposal SELECTION OF CONSULTANT FOR DEVELOPMENT OF GREENFIELD INTERNATIONAL AIRPORT IN HOSUR, KRISHNAGIRI DISTRICT, TAMIL NADU, INDIA
+
+</a></p></li>
+
+                <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR ESTABLISHING A CENTRE OF EXCELLENCE (COE) FOR SEMICONDUCTOR DESIGN AND TESTING INFRASTRUCTURE DEVELOPMENT  
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR ESTABLISHMENT OF FLYING TRAINING ORGANISATION (FTO) AT KOVILPATTI UNDER PPP MODE
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="careers.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Recruitment for the Position of Office Assistant / அலுவலக உதவியாளர் பணிக்கான ஆட்சேர்ப்பு
+
+</a></p></li>
+
+            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - e-TENDER FOR DEVELOPMENT OF RUNWAY WORKS FOR CHETTINADU AERONADU AVIATION HUB IN KANADUKATHAN VILLAGE, KARAIKUDI TALUK, SIVAGANGA DISTRICT. 
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Pre-bid replies - e-TENDER FOR DEVELOPMENT OF INFRASTRUCTURE WORKS FOR CHETTINADU AERONADU AVIATION HUB IN KANADUKATHAN VILLAGE, KARAIKUDI TALUK, SIVAGANGA DISTRICT 
+
+</a></p></li>
+              
+              
+              
+              
+              
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL (RFP) FOR ESTABLISHMENT OF FLYING TRAINING ORGANISATION (FTO) AT KOVILPATTI UNDER PPP MODE 
+
+</a></p></li>
+              
+              
+              
+              
+              
+              
+
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - TENDER FOR SUPPLY, INSTALLATION AND SETTING UP OF DESIGN AND ADDITIVE MANUFACTURING FACILITY FOR HEALTHCARE APPLICATIONS 
+
+</a></p></li>
+              
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for Proposal (RFP) For Selection of Operation and Maintenance Agency For Tamil Nadu Smart and Advance Manufacturing Centre (TANSAM) 
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />TENDER FOR SUPPLY, INSTALLATION AND SETTING UP OF DESIGN AND ADDITIVE MANUFACTURING FACILITY FOR HEALTHCARE APPLICATIONS
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="2nd-tender-prebidmeeting.pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Request for Proposal SELECTION OF CONSULTANT FOR DEVELOPMENT OF GREENFIELD INTERNATIONAL AIRPORT IN HOSUR, KRISHNAGIRI DISTRICT, TAMIL NADU, INDIA 
+              </a></p></li>-->
+              
+              <!--<li><p><a style="color:#000;" href="2nd-tender-prebidmeeting.pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL (RFP) FOR ESTABLISHMENT OF FLYING TRAINING ORGANISATION (FTO) AT KOVILPATTI UNDER PPP MODE-->
+              <!--</a></p></li>-->
+              
+              
+              
+              <!--<li><p><a style="color:#000;" href="2nd-tender-prebidmeeting.pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - E- Tender cum E-Auction of Allotment of Vacant Plot for development of Prime Hotel (4 & 5 Star) at Fintech City, Nandambakkam, Chennai on Lease basis
+              </a></p></li>-->
+              
+              
+<!--              <li><p><a style="color:#000;" href="https://careers.tidco.com/" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />RECRUITMENT NOTIFICATION FOR THE POST OF CONSULTANT - STARTUP ENGAGEMENT LEAD ON A FIXED TERM CONTRACT BASIS AT TIDCO-->
+<!--</a></p></li>-->
+              
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL FOR SELECTION OF CONSULTANT FOR ASSET AND INTEGRTED FACILITY MANAGEMENT SERVICES FOR FINTECH TOWER IN THE FINTECH CITY PROJECT, NANDAMBAKKAM, CHENNAI 
+
+</a></p></li>
+              
+               <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF THE COMPREHENSIVE DEVELOPMENT PLAN FOR THE KNOWLEDGE CORRIDOR IN HOSUR 
+
+</a></p></li>
+
+
+              
+              
+              
+              
+              
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR PREPARATION OF MASTER PLAN FOR DEVELOPMENT OF A GLOBAL CITY AT MADURANTHAKAM TALUK, CHENGALPATTU DISTRICT, TAMIL NADU 
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR EXPRESSION OF INTEREST (REOI) FOR DEVELOPMENT OF AN INTERNATIONAL CRICKET STADIUM ALONG WITH A COMMERCIAL COMPLEX AT COIMBATORE ON PPP MODE  
+              </a></p></li>
+              
+              <li><p><a style="color:#000;" href="tidco-meeting.pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Pre-bid meeting - REQUEST FOR PROPOSAL FOR SELECTION OF CONSULTANT FOR ASSET AND INTEGRTED FACILITY MANAGEMENT SERVICES FOR FINTECH TOWER IN THE FINTECH CITY PROJECT, NANDAMBAKKAM, CHENNAI 
+              </a></p></li>-->
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />E- Tender cum E-Auction of Allotment of Vacant Plot for development of Prime Hotel (4 & 5 Star) at Fintech City, Nandambakkam, Chennai on Lease basis
+
+</a></p></li>-->
+              
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF THE COMPREHENSIVE DEVELOPMENT PLAN FOR THE KNOWLEDGE CORRIDOR IN HOSUR 
+
+</a></p></li>
+              
+              
+              
+              
+              
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR SELECTION OF CONSULTANT FOR PREPARATION OF DETAILED PROJECT REPORT (DPR) FOR THE COMMON FACILITIES CENTRE (CFC) AT THE PROPOSED SEMICONDUCTOR PARK, SULUR, COIMBATORE 
+
+</a></p></li>
+
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT  FOR PREPARATION OF MASTER PLAN AND DETAILED PROJECT REPORT (DPR) FOR DEVELOPMENT OF BIOTECH INDUSTRIAL PARK IN CHENGALPATTU TALUK, CHENGALPATTU DISTRICT, TAMIL NADU
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF THE COMPREHENSIVE DEVELOPMENT PLAN FOR THE KNOWLEDGE CORRIDOR IN HOSUR
+
+</a></p></li>
+              
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR ESTABLISHING A CENTRE OF EXCELLENCE (COE) FOR SEMICONDUCTOR DESIGN AND TESTING INFRASTRUCTURE DEVELOPMENT
+
+</a></p></li>
+              
+              
+              
+              
+              
+              
+              
+              
+
+              
+              <li><p><a style="color:#000;" href="wp-content/uploads/2025/09/AeroDefCon25 SM-01.pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />AeroDefCon'25 
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF THE COMPREHENSIVE DEVELOPMENT PLAN FOR THE KNOWLEDGE CORRIDOR IN HOSUR 
+
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL (RFP) FOR ESTABLISHING A CENTRE OF EXCELLENCE (COE) FOR SEMICONDUCTOR DESIGN AND TESTING INFRASTRUCTURE DEVELOPMENT 
+</a></p></li>-->
+              
+              
+<!--              <li><p><a style="color:#000;" href="https://careers.tidco.com/" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />RECRUITMENT NOTIFICATION FOR THE POST OF ADMIN/ACCOUNTS MANAGER ON A FIXED-TERM CONTRACT BASIS AT TAMILNADU RESEARCH PARK FOUNDATION, MADURAI-->
+<!--</a></p></li>
+
+<li><p><a style="color:#000;" href="https://careers.tidco.com/" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />RECRUITMENT NOTIFICATION FOR THE POST OF RESEARCH ADVISOR ON A FIXED-TERM CONTRACT BASIS AT TAMILNADU RESEARCH PARK FOUNDATION, COIMBATORE
+</a></p></li>-->
+              
+              
+              
+              <!--<li><p><a style="color:#000;" href="tidco-post.pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Global Startup Summit - 2025
+              
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR PREPARING DPR FOR A SPACE VEHICLES COMMON TECHNICAL FACILITY CENTRE (SV CTFC) FOR SPACE LAUNCH INDUSTRY AT THOOTHUKUDI -->
+<!--</a></p></li>-->
+              
+              <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONCESSIONAIRE FOR DEVELOPMENT OF PLUG AND PLAY FACILITIES UNDER PPP MODE ON DBFOT BASIS WITH A CONCESSION PERIOD OF 45 YEARS AT DEFENCE INDUSTRIAL PARK, VARAPATTI VILLAGE, SULUR TALUK, COIMBATORE DISTRICT 
+              
+</a></p></li>
+
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL (RFP) FOR SELECTION OF CONSULTANT FOR PREPARING DPR FOR A SPACE VEHICLES COMMON TECHNICAL FACILITY CENTRE (SV CTFC) FOR SPACE LAUNCH INDUSTRY AT THOOTHUKUDI 
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - EXPRESSION OF INTEREST (EOI) FOR ESTABLISHING A STATE-OF-THE-ART ANTI-VENOM PRODUCTION FACILITY IN TAMIL NADU UNDER JOINT VENTURE (JV) MODE
+              
+</a></p></li>
+              
+                
+              
+              
+              
+              
+              
+              
+              
+            
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PROVIDING ARCHITECTURE, ENGINEERNING DESIGN CUM PROJECT MANAGEMENT CONSULTANCY SERVICES FOR  DEVELOPMENT OF KNOWLEDGE TOWER (IN TAMIL NADU KNOWLEDGE CITY) AT TIRUVALLUR DISTRICT TAMIL NADU  
+</a></p></li>-->
+              
+              
+               <!--<li><p><a style="color:#000;" href="https://careers.tidco.com/" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />RECRUITMENT NOTIFICATION FOR THE POST OF COMPANY SECRETARY ON A FIXED TERM CONTRACT BASIS AT TIDCO 
+</a></p></li>
+              
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />CORRIGENDUM e-TENDER FOR SUPPLY,ERECTION,TESTING,COMMISSIONING AND COMPLETENESS OF KITCHEN EQUIPMENT WORKS FOR FINTECH TOWER FOOD COURT AT FINTECH CITY IN NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT. 
+</a></p></li> 
+              
+              
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />CORRIGENDUM e-TENDER FOR CONSTRUCTION OF 4000 KLD CAPACITY SEWAGE TREATMENT PLANT (STP) BASED ON MEMBRANE BIOREACTOR (MBR) TECHNOLOGY WITH 2 YEARS OF OPERATION AND MAINTENANCE ON TURNKEY BASIS AT FINTECH CITY IN NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT. 
+</a></p></li>              
+              
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Tender Document for E- Tender cum E-Auction of Vacant Plots at Fintech City, Nandambakkam, Chennai on Lease basis 
+</a></p></li>--->
+
+<!--<li><p><a style="color:#000;" href="https://careers.tidco.com" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />RECRUITMENT NOTIFICATION FOR THE POST OF MANAGER – (FINANCE & ACCOUNTS), COMPANY SECRETARY (CS) AND CONSULTANT - LEGAL ON A FIXED-TERM CONTRACT BASIS FOR TIDCO JV COMPANIES – TN ENGINE & CHENNAI AEROSPACE PARK LTD (CAPL)
+</a></p></li>-->
+               
+                 <!--<li><p><a style="color:#000;" href="https://careers.tidco.com/" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" /> Extension of Last Date for Submission of Application Online upto 06-04-2024, 5.00 PM - Recruitment for the Post of Accounts Officer on a Fixed Contract Basis
+</a></p></li>-->
+
+               <!-- <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR TECHNO ECONOMIC VIABILITY STUDY AND TRANSACTION ADVISORY SERVICES FOR THE DEVELOPMENT OF DISTRICT COOLING SYSTEM (DCS) AT FINTECH CITY IN NANDAMBAKKAM, CHENNAI
+</a></p></li>---->
+
+<!--
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF REGIONAL DEVELOPMENT PLAN FOR KRISHNAGIRI DISTRICT
+</a></p></li>--->
+
+<!--<li><p><a style="color:#000;" href="https://careers.tidco.com" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />RECRUITMENT NOTIFICATION FOR THE POST OF CHIEF EXECUTIVE OFFICER ON A FIXED TERM CONTRACT BASIS AT TAMILNADU RESEARCH PARK FOUNDATION, COIMBATORE
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Tender Document for E- Tender cum E-Auction of Vacant Plots at Fintech City, Nandambakkam, Chennai on Lease basis 
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum e-TENDER FOR CONSTRUCTION AND LAYING OF MS PIPELINE FROM STORM WATER PUMPING STATION TO ADYAR RIVER AT FINTECH CITY IN NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT
+</a></p></li>
+
+
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - RFP for Selection of Consultant for Preparation of Detailed 
+Project Report (DPR) and Detailed Estimate for 
+Development of Basic Infrastructure at Kovilpatti Airstrip 
+in Thoothukudi District, Tamil Nadu
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="https://www.tnpolymerpark.com/careers" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Recruitment Notification for the Post of Company Secretary of Tamilnadu Polymer Industries Park Limited
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Tender Document for E- Tender cum E-Auction of Vacant Plots at Fintech City, Nandambakkam, Chennai on Lease basis
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for Proposal (RFP) For Selection of Consultants For Master Plan, Detailed Engineering And Project Management Consultancy services for development of basic infrastructure at Kovilpati Airstrip
+</a></p></li>-->
+
+
+
+
+
+
+<!--
+
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL Selection of Consultant for Providing Project Management Unit (PMU) services to support TIDCO in various strategic initiatives
+</a></p></li>-->
+
+
+
+
+<!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Request for Proposal (RFP) For Selection of Operation and Maintenance Agency For Tamil Nadu Centre of Excellence for Advanced Manufacturing (TANCAM) 
+</a></p></li>
+
+
+
+
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL for Selection of Consultant To Prepare a Master Plan For Establishing TN TECH City in Chennai, Tamil Nadu.
+</a></p></li>-->
+<!--
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF MASTER PLAN, PROVIDING DESIGN CUM PROJECT MANAGEMENT CONSULTANCY(PMC) SERVICES FOR THE RESETTLEMENT SITES OF PROJECT-AFFECTED FAMILIES (PAF) FOR THE DEVELOPMENT OF THE CHENNAI GREENFIELD AIRPORT AT PARANDUR.
+</a></p></li>
+
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - e-TENDER FOR SUPPLY, INSTALLATION, TESTING AND COMMISSIONING MEP WORKS (ELECTRICAL HT/LT, DG SET, LIFT, HVAC & ELV ) OF FINTECH TOWER AT FINTECH CITY IN NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT
+</a></p></li>
+-->
+
+
+
+
+<!--<li><p><a style="color:#000;" href="https://careers.tidco.com/" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Recruitment Notification For The Post Of Consultant (IT) On A Fixed Term Contract Basis At Tidco
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="https://careers.tidco.com/" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Recruitment Notification for the post of Technical Expert on a fixed term Contract basis at tidco
+</a></p></li>-->
+
+<!--<li><p><a style="color:#000;" href="Advertisement.pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" /> Recruitment Notification for District Revenue Officer(Retd.) On Contract basis
+</a></p></li>-->
+
+ <!----<li><p><a style="color:#000;" href="wp-content/uploads/2024/06/Draft Tamil Nadu Space Industrial Policy.pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Draft Tamil Nadu Space Industrial Policy - Click to View
+</a>
+
+<br><br>
+    
+    <a style="color:#000;" href="https://forms.gle/Xh41SohcCiDJVcc87" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Click this link and Give your Suggestion / Comments on the Draft for Space Policy 2024
+</a></p></li>--->
+
+
+<!---<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Request for Expression of Interest (EoI) from operators for Flying Training Organization (FTO) at Kovilpatti Thoothukudi District
+</a></p></li>--->
+
+
+
+
+                <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Tender For Selection of Agency for providing 3 Scorpio & 6 Bolero A/C SUV vehicles on monthly rental basis 2023-2024</a></p></li>
+
+                <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Tender Document for E- Tender cum E-Auction of Vacant Plots at Fintech City, Nandambakkam, Chennai on Lease basis
+</a></p></li>
+--->
+                
+
+                
+
+ <!--
+                <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />EXPRESSION OF INTEREST CALLED FOR Requirement of Industrial Plots/ Parcels for setting up Industries or To develop and market the Industrial Park in association with TIDCO at Kattur & Ebrahanpuram Villages in Ponneri Taluk, Tiruvallur District, Tamil Nadu.
+</a></p></li>
+
+                <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Tender Document for Selection of Manpower Agency 2023-2024
+</a></p></li>
+
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum -   REQUEST FOR PROPOSAL for SELECTION OF CONSULTANT to Prepare a Techno-Economic Feasibility Report for Setting up Tamil Nadu Knowledge City near Chennai, TN.
+</a></p></li>
+
+              <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Expression Of Interest (EoI) for Identifying Partners for Establishing an Integrated EMI/EMC and Communication Test Centre at Vallam Vadagal, Kanchipuram District
+</a></p></li> 
+             
+             <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Pre-Bid Meeting Link Update - REQUEST FOR PROPOSAL for SELECTION OF CONSULTANT to Prepare a Techno-Economic Feasibility Report for Setting up Tamil Nadu Knowledge City near Chennai, TN.
+</a></p></li> 
+              
+ 
+ <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for Proposal (RFP)  FOR DEVELOPMENT, OPERATION AND MAINTENANCE OF DEFENCE TESTING INFRASTRUCTURE (DTI) FOR MECHANICAL AND MATERIAL TESTS UNDER THE DEFENCE TESTING INFRASTRUCTURE SCHEME (DTIS)
+</a></p></li>             
+             
+      
+      <li><p><a style="color:#000;" href="http://tidco.com/wp-content/uploads/2023/08/ECLSEIAA_220285_332X61_SIA_TN_INFRA2_430708_2023(1).pdf" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Environmental Clearance (EC) for Fintech City
+</a></p></li> -->
+
+
+<!-- <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Expression of Interest (EoI) for allotment of Industrial Plots at the proposed Industrial Park, Varapatti Village, Sulur Taluk, Coimbatore District
+</a></p></li>
+
+ <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Expression of Interest (EoI) for allotment of Industrial Plots at the proposed Industrial Park, Karani Village, Tiruvallur District
+</a></p></li> 
+
+
+ <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL for SELECTION OF CONSULTANT FOR MARKETING AND FACILITATING E - AUCTION OF DEVELOPED COMMERCIAL PLOTS AT FINTECH CITY IN NANDAMBAKKAM, CHENNAI
+</a></p></li>
+
+ -->
+
+
+
+<!-- <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF TECHNO ECONOMIC FEASIBILITY REPORT FOR SETTING UP STRATEGIC ELECTRONICS AND DEFENCE INDUSTRIAL PARK AT KARANI, TIRUVALLUR DISTRICT
+</a></p></li> 
+
+
+<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum -Request for proposal (RFP) volume. I for development, operation and maintenance of defence testing infrastructure (DTI) for electro optics under the defence testing infrastructure scheme (DTIS)</a></p></li>
+
+-->
+
+
+
+                              
+                             
+                             <!-- <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF TECHNO ECONOMIC FEASIBILITY REPORT FOR SETTING UP AEROSPACE INDUSTRIAL PARK AT SULUR, COIMBATORE </a></p></li>
+                             
+                            
+                             
+                             
+                             <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for proposal (RFP) volume. I for development, operation and maintenance of defence testing infrastructure (DTI) for electro optics under the defence testing infrastructure scheme (DTIS)</a></p></li>
+                             
+                             
+                             
+                             <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - REQUEST FOR PROPOSAL FOR ESTABLISHING FLYING TRAINING ORGANIZATION (FTO) AT KOVILPATTI</a></p></li>
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             
+                             <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />SELECTION OF CONSULTANT For Preparing Reassessed Detailed Project Report For developing Industrial Park for promotion of other Industrial /Infra Projects including specialized industries like Wind mill, Component Manufacturing, Hydrogen fuel Cell, Logistics, etc & Providing Transaction Advisory Services For selection of JV partners/developers to develop the Projects in the lands identified at Ponneri Taluk, Tiruvallur District, TamilNadu.</a></p></li>
+                              -->
+                             
+                             
+                             
+                             <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for proposal (RFP) volume. I for development, operation and maintenance of defence testing infrastructure (DTI) for electro optics under the defence testing infrastructure scheme (DTIS)</a></p></li>
+                             
+                             <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Pre Bid Details - Request For Proposal Selection Of Consultant For Preparation Of Feasibility Report For Setting Up Of Space Industrial Park And Propellants Park Near Thoothukudi, Tamil Nadu (Dtis)</a></p></li>
+                             
+                             
+                             <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - e-TENDER FOR CONSTRUCTION OF FINTECH TOWER AT FINTECH CITY, NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT</a></p></li>
+                             
+                             <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - RFP for Development, Operation and Management of Defence Testing Infrastructure (DTI) for Electronic Warfare under DTIS</a></p></li>
+                             
+                             <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Pre-Bid Clarifications - e-TENDER FOR CONSTRUCTION OF FINTECH TOWER AT FINTECH CITY, NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT</a></p></li>
+                             
+                             
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />e-TENDER FOR CONSTRUCTION OF FINTECH TOWER AT FINTECH CITY, NANDAMBAKKAM VILLAGE, ALANDUR TALUK, CHENNAI DISTRICT</a></p></li>
+                            
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for proposal (RFP) volume. I for development, operation and maintenance of defence testing infrastructure (DTI) for electro optics under the defence testing infrastructure scheme (DTIS)</a></p></li>
+                            
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Tender For Selection of Agency for providing A/C sedan or equivalent cars on monthly rental basis 2023-2024</a></p></li>
+                            
+                           
+                            
+                            
+                            
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for proposal (RFP) volume. I for development, operation and maintenance of defence testing infrastructure (DTI) for electro optics under the defence testing infrastructure scheme (DTIS)</a></p></li>
+                            
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />REQUEST FOR PROPOSAL SELECTION OF CONSULTANT FOR PREPARATION OF FEASIBILITY REPORT FOR SETTING UP OF SPACE INDUSTRIAL PARK and PROPELLANTS PARK NEAR THOOTHUKUDI, TAMIL NADU</a></p></li>
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request For Proposal for Preparation of Detailed Project Report for Setting Up Defence Industrial Park at Varapatti Village, Coimbatore</a></p></li>
+                            
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - RFP for Development, Operation and Management of Defence Testing Infrastructure (DTI) for Electronic Warfare under DTIS</a></p></li>
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Request for Proposal for selection of Consultant for preparing Detailed Techno Economic Report for development of Greenfield Airport at Parandur near Chennai, Tamil Nadu, India</a></p></li>
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - e-TENDER for Development of Infrastructure works at Fintech City for 56.48 acres in Nandambakkam Village, Alandur Taluk, Chennai District</a></p></li>
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender3" width="25" height="11" />Corrigendum - Tender for selection of consultant for preparation of detailed techno economic report for Greenfield airport Parandur</a></p></li>--->
+                            
+                            
+                            <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender1" width="25" height="11" />Corrigendum 2-Tender for selection of consultant for preparing Feasibility report for Semi High Speed and High Speed Rail Corridor and dedicated Frieght Corridor</a></p></li>
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender1" width="25" height="11" />Pre-bid Clarifications to Queries - Tender for Selection of Consultant for preparing Feasibilty report for development of Semi High Speed and High Speed Rail Corridor and Dedicated Frieght Corridor</a></p></li>-->
+                            
+                            
+                            
+                            <!--<li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender1" width="25" height="11" />Corrigendum - I - Request For Proposal Selection Of Consultant For Preparation Of Feasibility Study Report For High Speed/Semi High Speed Passenger Rail Corridor And Dedicated Freight Rail Corridor In The State Of Tamil Nadu </a></p></li>
+                            
+                            <li><p><a style="color:#000;" href="tender.php" target="_blank"><img src="images/new.gif" alt="tender1" width="25" height="11" /> Request for proposal selection of consultant for preparation of feasibility study report for high speed/semi high-speed passenger rail corridor and dedicated freight rail corridor in the state of Tamil Nadu              </a></p></li>-->
+                            
+                            
+                            
+                          <!--  <li><p><a style="color:#000;" href="#" target="_blank"> CORRIGENDUM - 1 on extension of date of bid submission for selection of consultant for developmen of Airport in Hosur. </a></p></li>
+                        li><a href="https://mslabs.biz/sipcotcms/webroot/img/Change_in_Management_Transfer_of_leasehold_rights-Policy.pdf" target="_blank"><img src="https://mslabs.biz/sipcotcms/webroot/img/new.gif" style="width:25px;"/> Revised Policy on Change in Management</a>
+            </li>
+            <li><a href="https://mslabs.biz/sipcotcms/webroot/img/Change_in_Management_Transfer_of_leasehold_rights-Policy.pdf" target="_blank"><img src="https://mslabs.biz/sipcotcms/webroot/img/new.gif" style="width:25px;"/> Revised Policy on Change in Management</a>
+            </li>
+            <li><a href="https://mslabs.biz/sipcotcms/webroot/img/Change_in_Management_Transfer_of_leasehold_rights-Policy.pdf" target="_blank"><img src="https://mslabs.biz/sipcotcms/webroot/img/new.gif" style="width:25px;"/> Change in Management</a>
+            </li>
+            <li><a href="https://mslabs.biz/sipcotcms/webroot/img/Change_in_Management_Transfer_of_leasehold_rights-Policy.pdf" target="_blank"><img src="https://mslabs.biz/sipcotcms/webroot/img/new.gif" style="width:25px;"/> New Revised Policy updated</a>
+            </li>
+            <li><a href="https://mslabs.biz/sipcotcms/webroot/img/Change_in_Management_Transfer_of_leasehold_rights-Policy.pdf" target="_blank"><img src="https://mslabs.biz/sipcotcms/webroot/img/new.gif" style="width:25px;"/> Extended Revised Policy on Change in Management</a>
+            </li>
+            <li><a href="https://mslabs.biz/sipcotcms/webroot/img/Change_in_Management_Transfer_of_leasehold_rights-Policy.pdf" target="_blank"><img src="https://mslabs.biz/sipcotcms/webroot/img/new.gif" style="width:25px;"/> Revised Policy on Change in Management</a>
+            </li-->
+          </ul>
+        </div>
+            </div>
+        </div>
+      </div>
+</section>
+<!-- BANNER SECTION END ========================== -->
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+  <!-- BANNER SECTION START ========================== ->
+  <section class="banner-section">
+  <div class="banner-carousel owl-carousel owl-theme"> 
+    
+    <!-- Slide 1 ->
+    <div class="slide-item" style="background-image: url(images/main-slider/1.jpg);">
+      <div class="content-box">
+        <div class="content">
+          <div class="auto-container"> <!--<span class="title">Celebration</span>->
+            <h2>Honorable   <Br>
+              Chief Minister</h2>
+            <div class="text">Inaugurated a scheme to provide bicycles to <br>students in government and government-aided schools</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Slide 2 ->
+    <div class="slide-item" style="background-image: url(images/main-slider/2.jpg);">
+      <div class="content-box">
+        <div class="content">
+          <div class="auto-container"> <!--<span class="title">Technical</span>->
+            <h2>Meeting <Br>
+              for DBCWC Welfare Scheme</h2>
+            <div class="text">Inaugurated a scheme to provide bicycles to <br>students in government and government-aided schools</div>
+          </div>
+        </div>
+      </div>
+    </div>
+    
+    <!-- Slide 3 ->
+    <div class="slide-item" style="background-image: url(images/main-slider/3.jpg);">
+      <div class="content-box2"> </div>
+    </div>
+  </div>
+  
+  <!-- Slide Item 
+      <div class="slide-item" style="background-image: url(images/main-slider/4.jpg);">
+        <div class="content-box">
+          <div class="content">
+            <div class="auto-container"> <span class="title">Welcome to</span>
+              <h2>Manufacturing <Br>
+                Company</h2>
+              <div class="text">Our Company has consistently embraced innovation to provide a <br>
+                superior level of excellence for our customers. </div>
+              <div class="btn-box"> <a href="#" class="theme-btn btn-style-two"><span class="btn-title">Our Solution</span></a> <a href="#" class="theme-btn btn-style-three"><span class="btn-title">Read More</span></a> </div>
+            </div>
+          </div>
+        </div>
+      </div>  -> 
+  
+</div>
+</section>
+<!--BANNER SECTION END ============================= --> 
+
+
+
+
+
+
+
+
+
+
+
+
+<!-- WELCOME SECTION START =================-->
+<section class="welcome-section2">
+  <div class="auto-container">
+
+        <div class="sec-title text-center"> <!-- <span class="title">Latest Updations</span> -->
+          <h2><strong>TIDCO –  </strong> <span> Building A Global Tamil Nadu</span></h2>
+        </div>
+
+     <div class="row" style="text-align:center">
+      
+      
+      <div class="title-column col-lg-8 col-md-12 col-sm-12">
+       <div class="inner-column"> Tamilnadu Industrial Development Corporation Limited is a premier industrial development agency of the Government of Tamil Nadu, established in 1965. TIDCO endeavours to achieve a balanced and continual industrial growth by promoting medium and large industries in the State through Joint Ventures. TIDCO is also the Nodal Agency for the development of various industrial corridor projects in Tamil Nadu. <br><br>
+
+        <ul>
+          <li style="list-style: inside;">Joint Sector (equity participation - Above 11% and upto 50%)</li>
+          <li style="list-style: inside;">Associate Sector (equity participation - Above 2% and upto 11%)</li>
+          <li style="list-style: inside;">Escort Sector (1% Equity)</li>
+          <li style="list-style: inside;">Escort Services (no equity participation)</li>
+        </ul>
+
+       </div>
+      </div>
+
+
+      <div class="title-column col-lg-4 col-md-12 col-sm-12">
+        <img src="images/tidco.jpg" class="img-fluid" alt="tidco">
+      </div>
+
+      
+
+
+      <!-- <div class="text-column col-lg-8 col-md-12 col-sm-12">
+        <div class="inner-column">
+          <div class="text">
+            <h3 style="color:#17587e;"><strong>Thiru S.S.Sivasankar</strong></h3>
+            Tamil Nadu Cabinet Minister for the Backward Classes Welfare, Most Backward Classes Welfare and Denofied Communities Welfare department</div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</section>
+<!-- WELCOME SECTION END =================--> 
+
+
+
+
+
+
+
+
+<!-- WELCOME SECTION START =================-->
+<section class="welcome-section1">
+  <div class="auto-container">
+
+        <div class="sec-title text-center"> <!-- <span class="title">Latest Updations</span> -->
+          <h2 style="color:#fff"><strong>Why </strong> <span>TN</span></h2>
+        </div>
+
+     <div class="row" style="text-align:center">
+      
+      <div class="title-column col-lg-2 col-md-12 col-sm-12">
+        <img src="images/persentage.png" class="img-fluid" alt="persentage">
+        <div class="inner-column"> Of India’s <br>GDP </div>
+      </div>
+      <div class="title-column col-lg-2 col-md-12 col-sm-12">
+        <img src="images/persentage1.png" class="img-fluid" alt="persentage1">
+        <div class="inner-column"> Of India’s<br>
+Industrial Output </div>
+      </div>
+      <div class="title-column col-lg-2 col-md-12 col-sm-12">
+        <img src="images/persentage2.png" class="img-fluid" alt="persentage2">
+        <div class="inner-column"> Of India’s <br>Share In
+Number Of Factories </div>
+      </div>
+      <div class="title-column col-lg-2 col-md-12 col-sm-12">
+        <img src="images/persentage3.png" class="img-fluid" alt="persentage3">
+        <div class="inner-column"> 
+Share In India’s<br>
+Industrial Workforce </div>
+      </div>
+      <div class="title-column col-lg-2 col-md-12 col-sm-12">
+        <img src="images/persentage4.png" class="img-fluid" alt="persentage4">
+        <div class="inner-column"> Of India’s<br>
+Renewable Energy </div>
+      </div>
+      <div class="title-column col-lg-2 col-md-12 col-sm-12">
+        <img src="images/persentage5.png" class="img-fluid" alt="persentage">
+        <div class="inner-column"> Of India’s<br>
+Technical Universities </div>
+      </div>
+
+      
+
+
+      <!-- <div class="text-column col-lg-8 col-md-12 col-sm-12">
+        <div class="inner-column">
+          <div class="text">
+            <h3 style="color:#17587e;"><strong>Thiru S.S.Sivasankar</strong></h3>
+            Tamil Nadu Cabinet Minister for the Backward Classes Welfare, Most Backward Classes Welfare and Denofied Communities Welfare department</div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</section>
+<!-- WELCOME SECTION END =================--> 
+
+
+
+
+
+
+
+
+<!-- WELCOME SECTION START =================-->
+<section class="welcome-section">
+  <div class="auto-container">
+     <div class="sec-title text-center"> <!-- <span class="title">Latest Updations</span> -->
+      <h2><strong>About </strong> <span>Tidco</span></h2>
+    </div>
+    <div class="row">
+      <div class="title-column col-lg-12 col-md-12 col-sm-12">
+        <div class="inner-column"> <!--<img src="images/cor.jpg" class="img-fluid" alt="corredor">--> 
+        <iframe class="youtube-video" src="https://www.youtube.com/embed/npMZGM9pkH8?si=1evZMII0hkdDaEmX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
+        <!--<iframe class="youtube-video" src="https://www.youtube.com/embed/ynSVhGF3Hhk?si=YNxkADa7ypz-boWX" title="YouTube video player" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>-->
+        
+        </div>
+      </div>
+
+      
+
+
+
+      <!-- <div class="text-column col-lg-8 col-md-12 col-sm-12">
+        <div class="inner-column">
+          <div class="text">
+            <h3 style="color:#17587e;"><strong>Thiru S.S.Sivasankar</strong></h3>
+            Tamil Nadu Cabinet Minister for the Backward Classes Welfare, Most Backward Classes Welfare and Denofied Communities Welfare department</div>
+        </div>
+      </div> -->
+    </div>
+  </div>
+</section>
+<!-- WELCOME SECTION END =================--> 
+
+
+
+
+
+
+
+
+
+
+
+<!-- WELCOME SECTION START =================-->
+<section class="welcome-section"style="background-image:url(images/sector.jpg);height: 100%;position: absolute;">
+  <div class="auto-container" >
+     
+    
+  </div>
+</section>
+<!-- WELCOME SECTION END =================--> 
+
+
+
+
+
+
+
+
+
+
+<!-- THUMB's SECTION START ===============-->
+<!--<section class="news-section">
+  <div class="auto-container">
+    <div class="row"> 
+      
+      <!-- ***** Students Corner Start ***** ->
+      <div class="news-block col-lg-4 col-md-6 col-sm-12 wow fadeInUp" data-wow-delay="400ms">
+        <div class="inner-box">
+          <div class="row">
+            <div class="col-md-12 col-sm-12" style="margin-bottom:16px;"> <a href="#"><img src="images/thumb/students-corner.jpg"></a> </div>
+            <div class="col-md-12 col-sm-12"> <a href="#"><img src="images/thumb/alumi.jpg"></a> </div>
+          </div>
+        </div>
+      </div>
+      
+      <!--  ***** Slider Image Start *****   ->
+      <div class="news-block col-lg-4 col-md-6 col-sm-12 wow fadeInUp">
+        <div class="inner-box">
+          <div class="image-box">
+            <div class="single-item-carousel owl-carousel owl-theme">
+              <figure class="image"><img src="images/thumb/1.jpg" alt=""></figure>
+              <figure class="image"><img src="images/thumb/2.jpg" alt=""></figure>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <!--  ***** Announcements Start *****  ->
+      <div class="form-column col-lg-4 col-md-12 col-sm-12 wow fadeInUp" data-wow-delay="800ms">
+        <div class="inner-column">
+          <div class="subscribe-form">
+            <h3>Announcements</h3>
+            <marquee direction="up" height="210" scrollAmount=2 scrollDelay=80 class="mlink" onMouseDown="this.stop()" onMouseOver="this.stop()" onMouseMove="this.stop()" onMouseOut="this.start()" vspace="2">
+            <div><a href="#">
+              <div class="mText">School College Schollership Application Download here!</strong> <img src="images/DenseGaseousBobwhite-small.gif" width="60" height="40"> </div>
+              </a></div>
+            <hr class="new1">
+            <a href="#">
+            <div class="mText">Inaugurated a scheme to provide bicycles to students in government and government-aided schools</div>
+            </a>
+            <hr class="new1">
+            <a href="#">
+            <div class="mText">Review Meeting @ 3.00 PM, 07-01-2022 Venue Ezhilagam </div>
+            </a> </span>
+            <hr class="new1">
+            </marquee>
+            <div style="height:25px;"></div>
+            <!--<a href="#" class="read-more">Read More <span class="fa fa-angle-double-right"></span></a>-> </div>
+        </div>
+      </div>
+      <!-- ***** Announcements End ***** -> 
+    </div>
+  </div>
+</section>-->
+<!-- THUMB's SECTION END ===============--> 
+
+<!-- EVENT SECTION START ===================================-->
+<!--<section class="news-section-three" style="background:url(images/events/bg.jpg) center top">
+  <div class="auto-container">
+    <div class="sec-title text-center"> <span class="title">Latest Updations</span>
+      <h2><strong>News</strong> <span>and Events</span></h2>
+    </div>
+    <div class="carousel-outer"> 
+      <!-- News Carousel  ->
+      <div class="news-carousel owl-carousel owl-theme"> 
+        <!-- Events Item 1->
+        <div class="news-block">
+          <div class="inner-box">
+            <div class="image-box">
+              <div class="single-item-carousel owl-carousel owl-theme">
+                <figure class="image"><a href="#"><img src="images/events/1-head.jpg" alt=""></a></figure>
+              </div>
+            </div>
+            <div class="lower-content">
+              <ul class="post-info">
+                <li>17-Dec-2021</li>
+              </ul>
+              <h3><a href="#">Celebration Program</a></h3>
+              <div class="text">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</div>
+              <div class="link-box"><a href="#">View More <i class="fa fa-long-arrow-alt-right"></i></a></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Events Item 2 ->
+        <div class="news-block">
+          <div class="inner-box">
+            <div class="image-box">
+              <div class="single-item-carousel owl-carousel owl-theme">
+                <figure class="image"><a href="#"><img src="images/events/2-head.jpg" alt=""></a></figure>
+              </div>
+            </div>
+            <div class="lower-content">
+              <ul class="post-info">
+                <li>17-Dec-2021</li>
+              </ul>
+              <h3><a href="#">Celebration Program</a></h3>
+              <div class="text">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</div>
+              <div class="link-box"><a href="#">View More <i class="fa fa-long-arrow-alt-right"></i></a></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Events Item 3 ->
+        <div class="news-block">
+          <div class="inner-box">
+            <div class="image-box">
+              <div class="single-item-carousel owl-carousel owl-theme">
+                <figure class="image"><a href="#"><img src="images/events/3-head.jpg" alt=""></a></figure>
+              </div>
+            </div>
+            <div class="lower-content">
+              <ul class="post-info">
+                <li>17-Dec-2021</li>
+              </ul>
+              <h3><a href="#">Celebration Program</a></h3>
+              <div class="text">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</div>
+              <div class="link-box"><a href="#">View More <i class="fa fa-long-arrow-alt-right"></i></a></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Events Item 4 ->
+        <div class="news-block">
+          <div class="inner-box">
+            <div class="image-box">
+              <div class="single-item-carousel owl-carousel owl-theme">
+                <figure class="image"><a href="#"><img src="images/events/4-head.jpg" alt=""></a></figure>
+              </div>
+            </div>
+            <div class="lower-content">
+              <ul class="post-info">
+                <li>17-Dec-2021</li>
+              </ul>
+              <h3><a href="#">Celebration Program</a></h3>
+              <div class="text">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</div>
+              <div class="link-box"><a href="#">View More <i class="fa fa-long-arrow-alt-right"></i></a></div>
+            </div>
+          </div>
+        </div>
+        
+        <!-- Events Item 5 ->
+        <div class="news-block">
+          <div class="inner-box">
+            <div class="image-box">
+              <div class="single-item-carousel owl-carousel owl-theme">
+                <figure class="image"><a href="#"><img src="images/events/5-head.jpg" alt=""></a></figure>
+              </div>
+            </div>
+            <div class="lower-content">
+              <ul class="post-info">
+                <li>17-Dec-2021</li>
+              </ul>
+              <h3><a href="#">Celebration Program</a></h3>
+              <div class="text">It is a long established fact that a reader will be distracted by the readable content of a page when looking at its layout.</div>
+              <div class="link-box"><a href="#">View More <i class="fa fa-long-arrow-alt-right"></i></a></div>
+            </div>
+          </div>
+        </div>
+        <!-- Events Item 5 End -> 
+        
+      </div>
+    </div>
+  </div>
+</section>-->
+<!-- EVENT SECTION END ===================================--> 
+
+<!-- ACHIEVERS SECTION START ===================================-->
+<section class="clients-section">
+  <div class="auto-container">
+    <div class="sponsors-outer">
+      <div class="title-box"> <!-- <span class="title">Dept. BCWC</span> -->
+        <h2>Our <span>Partners</span></h2>
+        <!-- <div class="text">It is a long established fact that a reader <br>will be distracted by the readable content of a page when looking at its layout.</div> -->
+      </div>
+      <!--Scroll Images start -->
+      <ul class="sponsors-carousel owl-carousel owl-theme">
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/1.png" alt="flogo"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/2.png" alt="flogo1"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/3.png" alt="flogo2"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/4.png" alt="flogo3"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/5.png" alt="flogo4"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/6.png" alt="flogo5"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/7.png" alt="flogo6"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/8.png" alt="flogo7"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/9.png" alt="flogo8"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+        <li class="slide-item">
+          <figure class="image-box" style="border: 1px #ccc solid;
+    border-radius: 17px;"><img src="images/logo/10.png" alt="flogo9"></figure>
+          <!-- <h5>Meeting</h5> -->
+          <!-- <h6>M.E(AE)</h6> -->
+        </li>
+      </ul>
+      <!--Scroll Images end --> 
+    </div>
+  </div>
+</section>
+
+<!-- jQuery -->
+<script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+
+<!-- Bootstrap JS -->
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.5.2/js/bootstrap.min.js"></script>
+
+<!-- ACHIEVERS SECTION END ===================================--> 
+
+<!-- FOOTER SECTION START ===================================-->
+<footer class="main-footer"> 
+  <!--Widgets Section Start -->
+  <div class="widgets-section" >
+    <div class="auto-container">
+      <div class="row"> 
+        <!--Column 1 Start -->
+        <div class="big-column col-xl-6 col-lg-12 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="footer-column col-xl-8 col-lg-6 col-md-6 col-sm-12">
+              <div class="footer-widget about-widget" style="padding-right: 17px;">
+                <div class="logo"> <a href="index.html"><img src="images/jupiter-logo.png" alt="premarilogo" /></a><br> </div>
+                <div class="text">
+                  <p style="padding-top: 10px;">Tamilnadu Industrial Development Corporation Limited is a premier industrial development agency of the Government of Tamil Nadu, established in 1965. </p><p>TIDCO endeavours to achieve a balanced and continual industrial growth by promoting medium and large industries in the State through Joint Ventures. TIDCO is also the Nodal Agency for the development of various industrial corridor projects in Tamil Nadu.</p>
+                </div>
+                <ul class="social-icon-two">
+                  <li class="title" style="color:#000;">Follow Us:</li>
+                  <li><a href="https://www.facebook.com/profile.php?id=61556721285375" target="_blank">.<i class="fab fa-facebook-f"></i></a></li>
+                  <li><a href="https://x.com/TIDCO_1965/" target="_blank">.<i class="fab fa-twitter"></i></a></li>
+                  <!-- <li><a href="https://skype.com" target="_blank">.<i class="fab fa-skype"></i></a></li> -->
+                  <li><a href="https://www.linkedin.com/company/tidco.com/" target="_blank">.<i class="fab fa-linkedin-in"></i></a></li>
+                  <li><a href="https://www.instagram.com/tidco_/" target="_blank">.<i class="fab fa-instagram"></i></a></li> 
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Column 2 Start -->
+            <div class="footer-column col-xl-4 col-lg-6 col-md-6 col-sm-12">
+              <div class="footer-widget about-widget">
+                <h2 class="widget-title">Organisations</h2>
+                <ul class="user-links">
+                  <li><a href="https://tidco.com/whoweare.php">Who Are We</a></li>
+                  <li><a href="https://tidco.com/boardofdirector.php">Board of Directors </a></li>
+                  <li><a href="https://tidco.com/projectofficers.php">Project Officers</a></li>
+                  <li><a href="https://tidco.com/ongoingprojects.php">Ongoing Projects</a></li>
+                  <li><a href="https://tidco.com/implementedprojects.php">Implemented Projects  </a></li>
+                  <!-- <li><a href="#">Commissions</a></li> -->
+                  <li><a href="https://tidco.com/industrialcorridors.php">Industrial Corridor</a></li>
+                  <!--<li><a href="#">Welfare Boards</a></li>
+                   <li><a href="facilities.html">Facilities</a></li> -->
+                </ul>
+              </div>
+            </div>
+            <!-- Column--> 
+          </div>
+        </div>
+        <!-- Column 2 End --> 
+        
+        <!-- Column 3 Start -->
+        <div class="big-column col-xl-6 col-lg-12 col-md-12 col-sm-12">
+          <div class="row"> 
+            <!--Footer Column-->
+            <div class="footer-column col-lg-4 col-md-4 col-sm-12"> 
+              <!--Footer Column-->
+              <div class="footer-widget recent-posts">
+                <h2 class="widget-title">Useful Links</h2>
+                <ul class="user-links">
+                  <li><a href="https://tidco.com/reports.php">Terms & Condition</a></li>
+                  <!-- <li><a href="https://tidco.com/reports.php">Privacy Policy</a></li> -->
+                  <li><a href="https://tidco.com/rbipolicy.php">RBI Policy</a></li>
+                  <li><a href="https://tidco.com/tender.php">Tenders</a></li>
+                  <li><a href="https://tidco.com/gallery.php">Gallery</a></li>
+                  <li><a href="https://careers.tidco.com/index.php">Careers</a></li>
+                  <li><a href="https://tidco.com/contactus.php">Contact Us</a></li>
+                  <!--<li><a href="#">TAMCO</a></li>
+                   <li><a href="#">Downloads</a></li> -->
+                  <!-- <li><a href="placements.html">Placements</a></li> -->
+                </ul>
+              </div>
+            </div>
+            <!-- Column 3 End --> 
+            
+            <!-- Column 4 Start -->
+            <div class="footer-column col-lg-8 col-md-8 col-sm-12"> 
+              <!--Footer Column-->
+              <div class="footer-widget contact-widget">
+                <h2 class="widget-title">Contact Us</h2>
+                <!--Footer Column-->
+                <div class="widget-content">
+                  <ul class="contact-list">
+                    <li> <span class="icon flaticon-classroom"></span><span class="head2"> Tamilnadu Industrial Development Corporation Limited</span>
+                      <div class="text">19-A, Rukmani Lakshmipathy Road,<br> Egmore, <br>Chennai-600 008, <br>Tamil Nadu, India.<br>U65993TN1965SGC005327</div>
+                    </li>
+                    <!--<li> <span class="icon flaticon-worldwide"></span>
+                        <div class="text">13005 Greenville Avenue<br>
+                          California, TX 70240</div>
+                      </li>-->
+                    <li> <span class="icon flaticon-mails"></span>
+                      <div class="text"><a href="tel:+91 9876543210">044 - 28554479, 28554480</a><br>
+                        <a href="/cdn-cgi/l/email-protection#a6cfc8c0c9e6c4c5d1c588c8cfc588cfc8"><span class="__cf_email__" data-cfemail="d4bdbab2bb94a0bdb0b7bbfab7bbb9">[email&#160;protected]</span></a><br>
+                        <a href="#">www.tidco.com</a></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <!-- Column 4 End --> 
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Widgets Section End --> 
+  
+  <!--Foot Bottom Start -->
+  <div class="footer-bottom"> 
+    <!-- Scroll To Top -->
+    <div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-angle-up"></span></div>
+    <div class="auto-container">
+      <div class="inner-container clearfix">
+        <div class="copyright-text" >
+          <p>© Copyright 2022, TIDCO All Rights Reserved - Developed By : <a href="https://shakthitech.in"> Shakthi Tech</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Foot Bottom End --> 
+</footer>
+<!-- FOOTER SECTION END ===================================-->
+
+<!-- Wrapper End ==== --> 
+<!-- <script src="js/jquery.js"></script>  -->
+<!--<script-->
+<!--  src="https://code.jquery.com/jquery-3.7.1.min.js"-->
+<!--  integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="-->
+<!--  crossorigin="anonymous"></script>-->
+<!--<script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>-->
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/new/custmqj.min.js"></script>
+
+<script src="js/popper.min.js"></script> 
+
+
+<script src="js/jquery.fancybox.js"></script> 
+<script src="js/owl.js"></script> 
+<script src="js/wow.js"></script> 
+<script src="js/appear.js"></script> 
+<script src="js/scrollbar.js"></script><script src="js/script.js"></script>
+
+ 
+<!--<script src="js/jquery.min.js"></script>-->
+<script src="inc/custom-slider/js/jquery.nivo.slider.js"></script>    
+<script src="inc/custom-slider/home.js"></script>
+<script src="js/jquery.easy-ticker.js"></script>
+<!--<script src="js/slick.js"></script>-->
+<script>
+    $(function(){
+      $('.demo1').easyTicker({
+        direction: 'up',
+        easing: 'swing',
+        speed: 'slow',
+                interval: 4000,
+          visible: 4,
+          mousePause: 1,
+          controls: {
+            up:'',
+            down:'',
+            toggle:'',
+            playText:'Play',
+            stopText:'Stop'
+          }
+      });
+    });
+    
+
+    $('.popup').hide();
+
+$('#helloworld').mouseenter(function(e) {
+    e.stopPropagation();
+    $('.popup').fadeIn(100);
+});
+$('#helloworld').mouseleave(function(e) {
+    e.stopPropagation();
+    $('.popup').fadeOut(100);
+});
+
+  $( document ).ready(function() {
+    var $affectedElements = $(".wrapper, #content, li, p, a, .container, #page"); // Can be extended, ex. $("div, p, span.someClass")
+
+ var counter_add=1;
+var counter_sub=1;
+// Storing the original size in a data attribute so size can be reset
+
+
+$affectedElements.each( function(){
+  var $this = $(this);
+  $this.data("orig-size", $this.css("font-size") );
+});
+
+
+$(".increase").click(function(){
+
+if(counter_add<3)
+{
+  changeFontSize(1);
+counter_add=counter_add+1;
+counter_sub=counter_sub-1;
+}
+})
+
+$(".decrease").click(function(){
+if(counter_sub<3)
+{
+  changeFontSize(-1);
+  counter_sub=counter_sub+1;
+counter_add=counter_add-1;
+}
+})
+
+$(".reset").click(function(){
+  $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , $this.data("orig-size") );
+        counter_add=1;
+      counter_sub=1;
+   });
+})
+
+function changeFontSize(direction){
+    $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , parseInt($this.css("font-size"))+direction );
+    });
+}
+});
+</script>
+
+
+<script type="text/javascript">
+        var $affectedElements = $("div, p, span.title, li, a, h2, strong"); // Can be extended, ex. $("div, p, span.someClass")
+
+// Storing the original size in a data attribute so size can be reset
+$affectedElements.each( function(){
+  var $this = $(this);
+  $this.data("orig-size", $this.css("font-size") );
+});
+
+$("#btn-increase").click(function(){
+  changeFontSize(1);
+})
+
+$("#btn-decrease").click(function(){
+  changeFontSize(-1);
+})
+
+$("#btn-orig").click(function(){
+  $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , $this.data("orig-size") );
+   });
+})
+
+function changeFontSize(direction){
+    $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , parseInt($this.css("font-size"))+direction );
+    });
+}
+</script> 
+
+ 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b175461bfe36496181766cbc25bece67","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>

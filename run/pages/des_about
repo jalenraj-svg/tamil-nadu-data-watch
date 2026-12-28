@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr" prefix="content: http://purl.org/rss/1.0/modules/content/  dc: http://purl.org/dc/terms/  foaf: http://xmlns.com/foaf/0.1/  og: http://ogp.me/ns#  rdfs: http://www.w3.org/2000/01/rdf-schema#  schema: http://schema.org/  sioc: http://rdfs.org/sioc/ns#  sioct: http://rdfs.org/sioc/types#  skos: http://www.w3.org/2004/02/skos/core#  xsd: http://www.w3.org/2001/XMLSchema# ">
+  <head>
+    <meta charset="utf-8" />
+<meta name="Generator" content="Drupal 8 (https://www.drupal.org)" />
+<meta name="MobileOptimized" content="width" />
+<meta name="HandheldFriendly" content="true" />
+<meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no" />
+<meta http-equiv="x-ua-compatible" content="ie=edge" />
+<link rel="shortcut icon" href="/sites/default/files/favicon.ico" type="image/vnd.microsoft.icon" />
+<link rel="alternate" hreflang="en" href="https://des.tn.gov.in/en/node/168" />
+<link rel="canonical" href="https://des.tn.gov.in/en/node/168" />
+<link rel="shortlink" href="https://des.tn.gov.in/en/node/168" />
+<link rel="revision" href="https://des.tn.gov.in/en/node/168" />
+
+    <title>About Us | DES </title>
+    <link rel="stylesheet" media="all" href="/core/modules/system/css/components/ajax-progress.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/align.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/autocomplete-loading.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/fieldgroup.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/container-inline.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/clearfix.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/details.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/hidden.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/item-list.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/js.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/nowrap.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/position-container.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/progress.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/reset-appearance.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/resize.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/sticky-header.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/system-status-counter.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/system-status-report-counters.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/system-status-report-general-info.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/tabledrag.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/tablesort.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/core/modules/system/css/components/tree-child.module.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/sites/all/modules/text_resize/css/text_resize.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/user.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/progress.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/node.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/alerts.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/book.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/comments.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/contextual.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/feed-icon.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/field.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/header.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/help.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/icons.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/image-button.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/item-list.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/list-group.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/node-preview.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/page.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/search-form.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/shortcut.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/sidebar.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/site-footer.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/skip-link.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/table.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/tabledrag.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/tableselect.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/tablesort-indicator.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/ui.widget.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/tabs.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/vertical-tabs.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/views.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/ui-dialog.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/custom/des/css/style.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/custom/des/css/colors.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/custom/des/css/font-awesome.min.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/custom/des/css/slick.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/custom/des/css/slick-theme.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/custom/des/css/bootstrap.min.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/breadcrumb.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/form.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/fonts/roboto.css?scsz4q" />
+<link rel="stylesheet" media="all" href="//fonts.googleapis.com/css?family=Roboto|Roboto+Condensed:700" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/bootstrap-icons.css?scsz4q" />
+<link rel="stylesheet" media="all" href="//fonts.googleapis.com/icon?family=Material+Icons" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/colors/messages/messages-white.css?scsz4q" />
+<link rel="stylesheet" media="all" href="/themes/bootstrap_barrio/css/components/affix.css?scsz4q" />
+<link rel="stylesheet" media="print" href="/themes/bootstrap_barrio/css/print.css?scsz4q" />
+
+    
+<!--[if lte IE 8]>
+<script src="/core/assets/vendor/html5shiv/html5shiv.min.js?v=3.7.3"></script>
+<![endif]-->
+
+  </head>
+  <body class="layout-no-sidebars page-node-168 path-node node--type-article">
+    <a href="#main-content" class="visually-hidden focusable skip-link">
+      Skip to main content
+    </a>
+    
+      <div class="dialog-off-canvas-main-canvas" data-off-canvas-main-canvas>
+    <div id="page-wrapper">
+  <div id="page">
+    <header id="header" class="header" role="banner" aria-label="Site header">
+                        <nav class="navbar navbar-light  topBarbg" >
+                    <div class="container ">
+                        
+              
+                              <div class="form-inline navbar-form ml-auto">
+                    
+    <div class="high-contrast-switch block block-high-contrast" data-drupal-selector="high-contrast-switch" id="block-highcontrast">
+  
+    
+      <div class="content">
+      
+<form action="/en/node/168" method="post" id="high-contrast-switch" accept-charset="UTF-8">
+  <a href="/en/high-contrast/enable?destination=/en/node/168" data-drupal-selector="edit-enable-link" id="edit-enable-link"><i class="fa fa-square" aria-hidden="true"></i></a><a href="/en/high-contrast/disable?destination=/en/node/168" data-drupal-selector="edit-disable-link" id="edit-disable-link"><i class="fa fa-square-o" aria-hidden="true"></i></a><input autocomplete="off" data-drupal-selector="form-2hh6kumejpwvn6-cxlbfi46jdfhmyteb8oliw3earqe" type="hidden" name="form_build_id" value="form-2hh6kuMeJPwVN6_cXLBfi46JdfhmYTeB8olIw3EarQE" class="form-control" />
+<input data-drupal-selector="edit-high-contrast-switch" type="hidden" name="form_id" value="high_contrast_switch" class="form-control" />
+
+</form>
+
+    </div>
+  </div>
+<div id="block-textresize" class="block block-text-resize block-text-resize-block">
+  
+    
+      <div class="content">
+      <div class="content"><a href="javascript:;" class="changer" id="text_resize_decrease"><sup>-</sup>A</a> <a href="javascript:;" class="changer" id="text_resize_reset">A</a> <a href="javascript:;" class="changer" id="text_resize_increase"><sup>+</sup>A</a><div id="text_resize_clear"></div></div>
+
+
+    </div>
+  </div>
+<div class="language-switcher-language-url block block-language block-language-blocklanguage-interface" id="block-languageswitcher" role="navigation">
+  
+    
+      <div class="content">
+      
+
+  <nav class="links nav links-inline"><span hreflang="en" data-drupal-link-system-path="node/168" class="en nav-link is-active"><a href="/en/node/168" class="language-link is-active" hreflang="en" data-drupal-link-system-path="node/168">English</a></span><span hreflang="ta" data-drupal-link-system-path="node/168" class="ta nav-link"><a href="/ta/node/168" class="language-link" hreflang="ta" data-drupal-link-system-path="node/168">தமிழ்</a></span></nav>
+
+    </div>
+  </div>
+<nav role="navigation" aria-labelledby="block-useraccountmenu-menu" id="block-useraccountmenu" class="block block-menu navigation menu--account">
+            
+  <h2 class="sr-only" id="block-useraccountmenu-menu">User account menu</h2>
+  
+
+        
+              <div block="block-useraccountmenu" class="clearfix nav">
+                      <a href="#main-content" class="nav-link nav-link-main-content">Skip to Main content</a>
+                      <a href="/en/user/login" class="nav-link nav-link--en-user-login" data-drupal-link-system-path="user/login">Log in</a>
+            </div>
+      
+
+
+  </nav>
+
+
+
+                </div>
+                                  </div>
+                    </nav>
+                      <nav class="navbar customwhite bg-white navbar-light  navbar-expand-lg"  data-toggle="affix">
+                    <div class="container">
+                              <a href="/en" title="Home" rel="home" class="navbar-brand  englishlogo">
+              <img src="https://des.tn.gov.in/sites/default/files/2021-03/3Artboard 1.png" alt="Home" class="img-fluid d-inline-block align-top" />
+            
+    </a>
+ <a href="/en" title="Home" rel="home" class="navbar-brand tamillogo">
+              <img src="/sites/default/files/deslogonew.png" alt="Home" class="img-fluid d-inline-block align-top" />
+            
+    </a>
+    
+
+                          <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#CollapsingNavbar" aria-controls="CollapsingNavbar" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
+              <div class="collapse navbar-collapse justify-content-end" id="CollapsingNavbar">
+                
+                                  <div class="form-inline navbar-form justify-content-end">
+                      
+    <div class="search-block-form block block-search block-search-form-block" data-drupal-selector="search-block-form" id="block-des-search" role="search">
+  
+    
+    <div class="content container-inline">
+        <div class="content container-inline">
+      <form action="/en/search/node" method="get" id="search-block-form" accept-charset="UTF-8" class="search-form search-block-form form-row">
+  
+
+
+  <fieldset class="js-form-item js-form-type-search form-type-search js-form-item-keys form-item-keys form-no-label form-group">
+          <label for="edit-keys" class="sr-only">Search</label>
+                    <input title="Enter the terms you wish to search for." placeholder="Search" data-drupal-selector="edit-keys" type="search" id="edit-keys" name="keys" value="" size="15" maxlength="128" class="form-search form-control" />
+
+                      </fieldset>
+<div data-drupal-selector="edit-actions" class="form-actions js-form-wrapper form-group" id="edit-actions"><button class="search-button button js-form-submit form-submit btn btn-primary" data-drupal-selector="edit-submit" type="submit" id="edit-submit" value=""></button>
+</div>
+
+</form>
+
+    </div>
+  
+  </div>
+</div>
+
+
+
+                  </div>
+                	          </div>
+                                            </div>
+                  </nav>
+          </header>
+          <div class="highlighted">
+        <div class="container" >
+            <nav role="navigation" aria-labelledby="block-des-main-menu-menu" id="block-des-main-menu" class="block block-menu navigation menu--main">
+            
+  <h2 class="sr-only" id="block-des-main-menu-menu">Main navigation</h2>
+  
+
+        
+              <ul block="block-des-main-menu" class="clearfix nav navbar-nav">
+                    <li class="nav-item">
+                          <a href="/en" class="nav-link nav-link--en" data-drupal-link-system-path="&lt;front&gt;">Home</a>
+              </li>
+                <li class="nav-item active">
+                          <a href="/en/node/168" class="nav-link active nav-link--en-node-168 is-active" data-drupal-link-system-path="node/168">About us</a>
+              </li>
+                <li class="nav-item">
+                          <a href="/en/node/346" class="nav-link nav-link--en-node-346" data-drupal-link-system-path="node/346">Publications</a>
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <a href="" class="nav-link dropdown-toggle nav-link-" data-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Division</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/en/node/339" class="nav-link--en-node-339" data-drupal-link-system-path="node/339">Agricultural Division</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/en/node/341" class="nav-link--en-node-341" data-drupal-link-system-path="node/341">State Income Division</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/en/node/340" class="nav-link--en-node-340" data-drupal-link-system-path="node/340">Social Statistics Division</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/en/node/322" class="nav-link--en-node-322" data-drupal-link-system-path="node/322">Administration &amp; Establishment</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item">
+                          <a href="https://csaf.des.tn.gov.in/" target="_blank" class="nav-link nav-link-https--csafdestngovin-"> CSAF</a>
+              </li>
+                <li class="nav-item">
+                          <a href="/en/node/404" target="_blank" class="englishlink nav-link nav-link--en-node-404" data-drupal-link-system-path="node/404"> SDG</a>
+              </li>
+                <li class="nav-item">
+                          <a href="/en/node/40" class="nav-link nav-link--en-node-40" data-drupal-link-system-path="node/40">DAU</a>
+              </li>
+                <li class="nav-item menu-item--expanded dropdown">
+                          <a href="/en/node/1" class="nav-link dropdown-toggle nav-link--en-node-1" data-toggle="dropdown" aria-expanded="false" aria-haspopup="true" data-drupal-link-system-path="node/1">Special Survey</a>
+                        <ul class="dropdown-menu">
+                    <li class="dropdown-item">
+                          <a href="/en/node/342" class="nav-link--en-node-342" data-drupal-link-system-path="node/342">Tamilnadu Household Panel Survey</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/en/node/343" class="nav-link--en-node-343" data-drupal-link-system-path="node/343">Tamilnadu Elderly Population Survey</a>
+              </li>
+                <li class="dropdown-item">
+                          <a href="/en/node/344" class="nav-link--en-node-344" data-drupal-link-system-path="node/344">Tamilnadu Covid Pulse Survey</a>
+              </li>
+        </ul>
+  
+              </li>
+                <li class="nav-item">
+                          <a href="/en/node/348" class="nav-link nav-link--en-node-348" data-drupal-link-system-path="node/348">TNSSTI</a>
+              </li>
+                <li class="nav-item">
+                          <a href="/en/node/172" class="nav-link nav-link--en-node-172" data-drupal-link-system-path="node/172">Contact us</a>
+              </li>
+        </ul>
+  
+
+
+  </nav>
+
+
+        </div>
+      </div>
+            <div id="main-wrapper" class="layout-main-wrapper clearfix">
+      <section class="bg-customivory mb-4">
+	 <div class="container"> 
+            <div id="block-des-breadcrumbs" class="block block-system block-system-breadcrumb-block">
+  
+    
+      <div class="content">
+      
+
+  <nav role="navigation" aria-label="breadcrumb">
+    <ol class="breadcrumb">
+                  <li class="breadcrumb-item">
+          <a href="/en">Home</a>
+        </li>
+                        <li class="breadcrumb-item active">
+          About Us
+        </li>
+              </ol>
+  </nav>
+
+
+    </div>
+  </div>
+
+
+		  
+		  
+
+          </div>
+          
+          
+          
+          
+          </section>
+        <div id="main" class="container ">
+      
+          <div class="row row-offcanvas row-offcanvas-left clearfix">
+              <main class="main-content col" id="content" role="main">
+                <section class="section customp">
+                  <a id="main-content" tabindex="-1"></a>
+                    <div data-drupal-messages-fallback class="hidden"></div>
+<div id="block-des-page-title" class="block block-core block-page-title-block">
+  
+    
+      <div class="content">
+      
+  <h1 class="title custom-title"><span property="schema:name" class="field field--name-title field--type-string field--label-hidden">About Us</span>
+</h1>
+
+
+    </div>
+  </div>
+<div id="block-des-content" class="block block-system block-system-main-block">
+  
+    
+      <div class="content">
+      
+
+<article data-history-node-id="168" role="article" about="/en/node/168" typeof="schema:Article" class="node node--type-article node--promoted node--view-mode-full clearfix">
+    <div class="node__content clearfix">
+    
+            <div property="schema:text" class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><h3 class="bg-primary text-white p-2">Origin and Development</h3>
+
+<table class="table table-bordered"><tbody><tr><td>
+			<p><strong>1902 </strong></p>
+			</td>
+			<td>
+			<p>The State statistics department was originated as a 3 member unit in Board of Revenue for collecting and compiling agriculture statistics, retail price and seasonal report.</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1922- June </strong></p>
+			</td>
+			<td>
+			<p>This unit was then transferred to Directorate of Agricultureoffice with 4 officials</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1932</strong></p>
+			</td>
+			<td>
+			<p>Shifted back to land revenue division in Board of revenue.</p>
+
+			<p>Statistical Officer Post was created.</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1936 </strong></p>
+			</td>
+			<td>
+			<p>This statistical unit was brought under the control of industrial Directorate in Board of Revenue</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1942-August </strong></p>
+			</td>
+			<td>
+			<p>During the Second world war, in order to collect data on the production of essential commodities, transport , prices and , demand in food grains, this unit was shifted to public distribution department in Board of revenue</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1948</strong></p>
+			</td>
+			<td>
+			<p>This Statistical unit was headed by Economic Advisor in the cadre of joint secretary to Government.</p>
+
+			<p>This Statistical unit was started working as an independent unit in Board of revenue with Thiru. N. K. Athyandaya as first director</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1953</strong></p>
+			</td>
+			<td>
+			<p>Evolved into a independent department under the name Department of Statistics</p>
+
+			<p>First district office was created in then South Arcot District.</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1964-65 </strong></p>
+			</td>
+			<td>
+			<p>Taluk level offices were created</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1980-81 </strong></p>
+			</td>
+			<td>
+			<p>Regional level offices and Block level were created</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>1988 </strong></p>
+			</td>
+			<td>
+			<p>In July 1988, this department was brought under the Administrative control of Planning and Development Department</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>8.2.1996 </strong></p>
+			</td>
+			<td>
+			<p>Renamed as Department of Economics and Statistics</p>
+			</td>
+		</tr><tr><td>
+			<p><strong>2013</strong></p>
+			</td>
+			<td>
+			<p>Department was restructured</p>
+			</td>
+		</tr></tbody></table><h3 class="bg-primary text-white p-2">Functions</h3>
+
+<ul class="deslist"><li>This department is the sole authority of Agricultural statistics in the state
+	<ul><li>SASA- State Agricultural Statistics Authority</li>
+	</ul></li>
+	<li>Plays a pivotal role in collection, compilation, analysis and dissemination of various types of socio-economic data for planning &amp; policy decisions.</li>
+	<li>This department is also functioning as “Nodal Agency” for the matters relating to economic statistics of the State Government.</li>
+	<li>Works in co-ordination with the National Sample Survey Organization (NSSO), and Central Statistical Organization, Government of India for certain studies.</li>
+	<li>Organizes adhoc studies depending on the requirements of the Government of Tamil Nadu and Government of India</li>
+</ul></div>
+      
+
+
+  </div>
+</article>
+
+    </div>
+  </div>
+
+
+                </section>
+              </main>
+                                  </div>
+        </div>
+          </div>
+        <footer class="customFooter py-3">
+              <div class="container">
+                      <div class="site-footer__top clearfix">
+                
+    <div id="block-footer2" class="block block-block-content block-block-contenta74e6fcb-c396-46c1-879d-9ad8b1e613bc">
+  
+    
+      <div class="content">
+      
+            <div class="clearfix text-formatted field field--name-body field--type-text-with-summary field--label-hidden field__item"><div class="row  ">
+<div class="col-sm-3 ">
+<h4 class="mt-3">What's New</h4>
+
+<ul class="footerUL"><li><a href="/node/346">Publications</a></li>
+	<li><a href="/node/348">TNSSTI</a></li>
+	<li><a href="/node/172">Contact us</a></li>
+	<li><a href="https://tnsdg.tn.gov.in/" target="_blank">SDG</a></li>
+</ul></div>
+
+<div class="col-sm-9 ">
+<p class="lead">For more information, Please Contact</p>
+
+<h4 class="mb-0">Department of Economics and Statistics (DoES)</h4>
+
+<p class="mt-0">Government of Tamil Nadu, Teynampet, Chennai -600006</p>
+
+<hr /><p style="margin-bottom:13px"><span style="font-size:11pt"><span style="line-height:115%"><span style="font-family:Calibri,&quot;sans-serif&quot;"><span lang="EN-IN" style="font-size:14.0pt" xml:lang="EN-IN"><span style="line-height:115%">“Bribe giving and receiving is an offence”</span></span></span></span></span></p>
+
+<p style="margin-bottom:13px"><span style="font-size:11pt"><span style="line-height:115%"><span style="font-family:Calibri,&quot;sans-serif&quot;"><span lang="EN-IN" style="font-size:14.0pt" xml:lang="EN-IN"><span style="line-height:115%">The complaints about corruption may be sent to </span></span></span></span></span></p>
+
+<p style="margin-bottom:13px"><span style="font-size:11pt"><span style="line-height:115%"><span style="font-family:Calibri,&quot;sans-serif&quot;"><span lang="EN-IN" style="font-size:14.0pt" xml:lang="EN-IN"><span style="line-height:115%">The Directorate of Vigilance and Anti-corruption,</span></span></span></span></span></p>
+
+<p style="margin-bottom:13px"><span style="font-size:11pt"><span style="line-height:115%"><span style="font-family:Calibri,&quot;sans-serif&quot;"><span lang="EN-IN" style="font-size:14.0pt" xml:lang="EN-IN"><span style="line-height:115%">No.293, MKN Road, Alandur, Chennai – 600 016.</span></span></span></span></span></p>
+
+<p style="margin-bottom:13px"><span style="font-size:11pt"><span style="line-height:115%"><span style="font-family:Calibri,&quot;sans-serif&quot;"><span lang="EN-IN" style="font-size:14.0pt" xml:lang="EN-IN"><span style="line-height:115%">Mobile: 94981 80936(Whatsapp)</span></span></span></span></span></p>
+
+<p style="margin-bottom:13px"><span style="font-size:11pt"><span style="line-height:115%"><span style="font-family:Calibri,&quot;sans-serif&quot;"><span lang="EN-IN" style="font-size:14.0pt" xml:lang="EN-IN"><span style="line-height:115%">Fax: 91-44-2232 1005</span></span></span></span></span></p>
+
+<p style="margin-bottom:13px"><span style="font-size:11pt"><span style="line-height:115%"><span style="font-family:Calibri,&quot;sans-serif&quot;"><span lang="EN-IN" style="font-size:14.0pt" xml:lang="EN-IN"><span style="line-height:115%">E-mail:dvac@nic.in</span></span></span></span></span></p>
+
+<p class="float-left footer-bottom"> </p>
+
+<p class="float-left footer-bottom"> </p>
+
+<p class="float-left footer-bottom"><a href="#">Terms and conditions</a> <a href="#"> Privacy </a><a href="#"> Copyright</a></p>
+
+<p class="float-right footer-bottom"><a href="#"><i aria-hidden="true" class="fa&#10; fa-arrow-circle-up fa-2x"> </i> </a></p>
+</div>
+</div>
+</div>
+      
+    </div>
+  </div>
+
+
+
+              
+              
+              
+            </div>
+                            </div>
+          </footer>
+  </div>
+</div>
+
+  </div>
+
+    
+    <script type="application/json" data-drupal-selector="drupal-settings-json">{"path":{"baseUrl":"\/","scriptPath":null,"pathPrefix":"en\/","currentPath":"node\/168","currentPathIsAdmin":false,"isFront":false,"currentLanguage":"en"},"pluralDelimiter":"\u0003","text_resize":{"text_resize_scope":"body","text_resize_minimum":"14","text_resize_maximum":"24","text_resize_line_height_allow":1,"text_resize_line_height_min":"","text_resize_line_height_max":""},"suppressDeprecationErrors":true,"password_encrypt":{"passkey":"4a530450a4bb2747"},"ajaxTrustedUrl":{"\/en\/search\/node":true,"form_action_p_pvdeGsVG5zNF_XLGPTvYSKCf43t8qZYSwcfZl2uzM":true},"user":{"uid":0,"permissionsHash":"43b919461cb1b820ba1f81294378648a197ea37b1a1fbf9f0d4f4eddab7e07e0"}}</script>
+<script src="/core/assets/vendor/jquery/jquery.min.js?v=3.5.1"></script>
+<script src="/core/misc/polyfills/object.assign.js?v=8.9.13"></script>
+<script src="/core/assets/vendor/jquery-once/jquery.once.min.js?v=2.2.3"></script>
+<script src="/core/misc/drupalSettingsLoader.js?v=8.9.13"></script>
+<script src="/core/misc/drupal.js?v=8.9.13"></script>
+<script src="/core/misc/drupal.init.js?v=8.9.13"></script>
+<script src="/themes/bootstrap_barrio/js/global.js?v=8.9.13"></script>
+<script src="/themes/custom/des/js/global.js?v=8.9.13"></script>
+<script src="/themes/custom/des/js/slick.min.js?v=8.9.13"></script>
+<script src="/themes/custom/des/js/custom.js?v=8.9.13"></script>
+<script src="/themes/custom/des/js/bootstrap.bundle.min.js?v=8.9.13"></script>
+<script src="/themes/custom/des/js/popper.min.js?v=8.9.13"></script>
+<script src="/sites/all/modules/password_encrypt/js/password_encrypt.js?v=8.9.13"></script>
+<script src="/libraries/CryptoJS/aes.js?v=8.9.13"></script>
+<script src="/core/assets/vendor/js-cookie/js.cookie.min.js?v=3.0.0-rc0"></script>
+<script src="/core/misc/jquery.cookie.shim.js?v=8.9.13"></script>
+<script src="/core/misc/debounce.js?v=8.9.13"></script>
+<script src="/core/misc/form.js?v=8.9.13"></script>
+<script src="/sites/all/modules/text_resize/js/text_resize.js?v=8.9.13"></script>
+<script src="/themes/bootstrap_barrio/js/affix.js?v=8.9.13"></script>
+
+  </body>
+</html>

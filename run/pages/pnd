@@ -1,0 +1,1714 @@
+<!doctype html>
+<html class="no-js" lang="zxx">
+  
+   <head>
+      <meta charset="utf-8">
+       <meta http-equiv="x-ua-compatible" content="ie=edge">
+      <title>State Planning Commission</title>
+      <meta name="description" content="">
+      <meta name="viewport" content="width=device-width, initial-scale=1">
+      <meta http-equiv="Content-Type" content="text/html; charset=utf-8"> 
+ <link rel="stylesheet" href="css/bootstrap.min.css">
+ <link rel="stylesheet" 
+href="https://cdn.datatables.net/1.10.20/css/dataTables.bootstrap4.min.css">
+ <link rel="stylesheet" href="css/font-awesome.min.css">
+ <link rel="stylesheet" href="css/animate.css">
+ <link rel="stylesheet" href="css/hover-min.css">
+      <!-- magnific-popup css -->
+      <link rel="stylesheet" href="css/magnific-popup.css">
+      <!-- owl.carousel css -->
+      <link rel="stylesheet" href="css/owl.carousel.css">
+      <!-- Slick css -->
+      <link rel="stylesheet" href="css/slick.css">
+      <!-- Slick Theme css -->
+      <link rel="stylesheet" href="css/slick-theme.css">
+      <!-- lightbox css -->
+      <link href="css/lightbox.min.css" rel="stylesheet">
+      <!-- nivo slider CSS -->
+      <!-- nivo slider CSS -->
+      <link rel="stylesheet" href="inc/custom-slider/css/nivo-slider.css" type="text/css" />
+      <link rel="stylesheet" href="inc/custom-slider/css/preview.css" type="text/css" media="screen" />
+      <!-- style css -->
+      <link rel="stylesheet" href="style.css">
+      <!-- responsive css -->
+      <link rel="stylesheet" href="css/responsive.css">
+	 
+	  <link rel="stylesheet" href="css/blast.min.css">
+	  <link rel="stylesheet" href="css/circular.css">
+	  
+	  
+	  
+	  
+	  
+      <!-- modernizr js -->
+      <script src="js/modernizr-2.8.3.min.js"></script>
+     
+   </head>
+ 
+      
+   
+     
+    
+ 
+   <body class="home-two">
+      <!--Preloader area end here-->
+      <!--Header area start here-->
+      
+
+<header id="header" class="style1">
+         <div class="header-top-area d-sm-block" data-blast="bgColor">
+            <div class="container">
+                <div class="row">
+                   
+                    <div class="col-lg-7 col-md-7 col-sm-7 col-xs-12 text-right">
+                        <div class="header-top-left">
+                           <nav>
+   
+   <ul class="menu">
+   
+    
+	
+ 
+  </ul>
+  </nav>
+                        </div>  
+                    </div>
+					
+					
+					 <div class="col-lg-5 col-md-5 col-sm-5 col-xs-12">
+                        <div class="header-top-left">
+						
+						 
+                            <ul data-blast="bgColor">
+                                <li><span id="today"></span></li>
+                                <li class="decrease"><a href="#">A-</a></li>
+                                <li class="reset"><a href="#">A</a></li>
+                                <li class="increase"><a href="#">A+</a></li>
+								<li><a href="#">Site Map</a></li> 
+                                
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+         </div>
+         <div class="header-middle-area" >
+            <div class="container">
+               <div class="row">
+                  <div class="col-lg-8 col-md-8 col-sm-8 col-xs-12">
+                     <div class="logo-area">
+                        <a href="index.php"><img src="images/logo.png" alt="logo"></a>
+                     </div>
+                  </div>
+				  <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                     <div class="logo-area">
+                        <a href="index.php"><img src="images/logo-mon.png" alt="logo"></a>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+         <div class="header-bottom-area" id="sticky" data-blast="bgColor">
+            <div class="container-fluid">
+               <div class="row">
+                  <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                     <nav class="navbar navbar-expand-lg navbar-dark">
+                        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                        <span class="navbar-toggler-icon"></span>
+                        </button>
+                        <div class="main-menu collapse navbar-collapse" id="navbarSupportedContent">
+                           <ul class="navbar-nav mr-auto" >
+                              <li class="nav-item">
+                                  <a class="nav-link" href="index.php" >Home</a>
+                              <li class="nav-item dropdown">
+                                 <a class="nav-link has dropdown-toggle" href="#">SBGF</a>
+                                 <ul class="sub-menu">
+								 <li><a href="About-SBGF.php">About SBGF</a></li>
+                                    <li><a href="go-SBGF.php">Government Orders</a></li>
+                                    <li><a href="Projects-implementation-SBGF.php">SLEC Constitution</a></li>
+                                    <li><a href="pdf/Project_Template_Revised.pdf" target="_blank">Appraisal Format</a></li>
+                                    <li><a href="pdf/dpo_address_web.pdf" target="_blank">Districts/Departments</a></li>
+                                    <li><a href="Committee-Recommendations.php">Committee Recommendations</a></li>
+                                    <li><a href="Progress-SBGF.php">Progress on SBGF</a></li>
+                                    <li><a href="Reports-SBGF.php">Reports</a></li>
+                                    <li><a href="Success-Stories-SBGF.php">Success  Stories</a></li>
+                                    <!--<li><a href="Photo-Gallery-SBGF.php">Gallery</a></li>-->
+                                 </ul>
+                                 <div class="navigation__arrow"></div>
+                              </li>
+                              <li class="nav-item">
+                                 <a class="nav-link has dropdown-toggle" href="#">SADP</a>
+								<ul class="sub-menu">
+								 <li><a href="About-SADP.php">About SADP</a></li>
+                                    <li><a href="go-SADP.php">Government Orders</a></li>                                    
+                                    <li><a href="appraisal-sadp.php">Appraisal Format</a></li>
+                                    <li><a href="pdf/dpo_address_web.pdf" target="_blank">Districts/Departments</a></li>
+                                    <li><a href="Committee-Recommendations-SADP.php">Committee Recommendations</a></li>
+                                    <li><a href="pdf/Sadp_Map.pdf" target="_blank">SADP Map</a></li>                                    
+                                    <li><a href="Success-Stories-SADP.php">Success  Stories</a></li>
+                                    <!--<li><a href="Photo-Gallery-SADP.php">Gallery</a></li>-->
+                                 </ul>
+                                 <div class="navigation__arrow"></div>
+                              </li>
+                              <li class="nav-item">
+									<a class="nav-link has dropdown-toggle" href="#">TANII</a>
+									<ul class="sub-menu">                                    
+                                    <li><a href="About-TANII.php">About TANII</a></li>
+                                    <li><a href="go-tanii.php">Formation Go's</a></li>
+                                    <li><a href="composition-tanii.php">SDP Council composition</a></li>
+                                    <li><a href="appraisal-tanii.php">Appraisal formats</a></li>
+                                    <li><a href="tanii-depart.php">Departments</a></li>
+                                    <li><a href="sdp-council.php">SDP Council Recommendations</a></li>
+                                    <li><a href="Progress-Tanii.php">Progress on TANII</a></li>
+                                    <!--<li><a href="tanii-reports.php">Reports</a></li>-->
+									<li><a href="tanii-Success-Stories.php">Success  Stories</a></li>
+									<li><a href="sanctioned_go_tanii.php">Sanctioned Go's</a></li>
+									<li><a href="organisational_chart_sdpc.php">Organisational Chart SDPC</a></li>
+									<!--<li><a href="tanii-gallery.php">Gallery</a></li>-->
+									</li>
+                                 </ul>
+                                 <div class="navigation__arrow"></div>
+                               <li class="nav-item">
+                                 <a class="nav-link" href="contact.php">Contact Us</a>
+                              </li>
+							  <li class="nav-item"><a class="nav-link has dropdown-toggle blink" href="#">Login</a>
+   <ul class="sub-menu">
+   <li><a href="https://pndschemes.tn.gov.in/portal/sbgf" target="_blank">SBGF Login</a></li>
+   <li><a href="https://pndschemes.tn.gov.in/portal/" target="_blank">SADP Login</a></li>
+   <li><a href="https://pndschemes.tn.gov.in/portal/tanii" target="_blank">TANII Login</a></li>
+      
+   </ul>
+   </li>
+                             
+							  
+                             
+                           </ul>
+                        </div>
+                     </nav>
+                  </div>
+               </div>
+            </div>
+         </div>
+      </header>
+     
+      
+   
+  
+      <!--Header area end here-->
+     <div class="inner-page-header">
+        <div class="banner">
+            <img src="images/banner/3.jpg" alt="Banner">
+        </div>
+        <div class="banner-text">
+            <div class="container">
+                <div class="row">
+                    <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                        <div class="header-page-locator">
+                            <ul>
+                                <li><a href="index.php">Home <i class="fa fa-compress" aria-hidden="true"></i> </a>Departments</li>
+                            </ul>
+                        </div>
+                        <div class="header-page-title">
+                            
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+       
+<div class="single-team-page-area">
+        <div class="container">
+            <div class="row">
+                <div class="col-lg-9 col-md-9 col-sm-7 col-xs-12 single-bio">
+				<h4>Departments</h4>
+                    <div class="member-desc">
+                       
+					  <table class="table table-bordered">
+<tbody>
+<tr>
+<td>Dept.<br />Sl.no</td>
+<td>HoD<br />Sl.no</td>
+<td>Department / Heads of Department</td>
+</tr>
+<tr>
+<td>1</td>
+<td>&nbsp;</td>
+<td>4 ADI-DRAVIDAR AND TRIBAL WELFARE DEPARTMENT&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>1</td>
+<td>4 2 Directorate of Adi Dravidar Welfare</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>2</td>
+<td>4 3 Directorate of Tribal Welfare</td>
+</tr>
+<tr>
+<td>2</td>
+<td>&nbsp;</td>
+<td>5 AGRICULTURE DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>3</td>
+<td>5 2 Directorate of Agriculture</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>4</td>
+<td>5 3 Directorate of Agricultural Marketing &amp; Agri Business</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>5</td>
+<td>5 4 Directorate of Seed Certification</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>6</td>
+<td>5 5 Directorate of Horticulture and Plantation Crops</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>7</td>
+<td>5 6 Agricultural Engineering Department</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>8</td>
+<td>5 7 Agro Engineering Services</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>9</td>
+<td>5 8 Tamil Nadu Agricultural University, Coimbatore</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>10</td>
+<td>5 9 Directorate of Organic Certification</td>
+</tr>
+<tr>
+<td>3</td>
+<td>&nbsp;</td>
+<td>6 ANIMAL HUSBANDRY (Animal Husbandry, Dairying and Fisheries Department)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>11</td>
+<td>6 2 Directorate of Animal Husbandry</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>12</td>
+<td>6 3 Tamil Nadu Veterinary and Animal Sciences University</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>13</td>
+<td>7 1 Directorate of Fisheries</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>14</td>
+<td>8 1 Commissionerate of Milk Production and Dairy Development</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>15</td>
+<td>8 2 Directorate of Audit for Milk Co-operatives</td>
+</tr>
+<tr>
+<td>4</td>
+<td>&nbsp;</td>
+<td>9 BACKWARD CLASSES, MOST BACKWARD CLASSES AND MINORITIES WELFARE DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>16</td>
+<td>9 2 Directorate of Backward Classes Welfare</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>17</td>
+<td>9 3 Directorate of Most Backward Classes &amp; Denotified Communities Welfare</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>18</td>
+<td>9 4 Backward Classes Commission</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>19</td>
+<td>9 5 State Minorities Commission</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>20</td>
+<td>9 6 Directorate of Minorities Welfare</td>
+</tr>
+<tr>
+<td>5</td>
+<td>&nbsp;</td>
+<td>10 COMMERCIAL TAXES (Commercial Taxes and Registration Department)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>21</td>
+<td>10 2 Commissionerate of Commercial Taxes</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>22</td>
+<td>10 3 Sales Tax Appellate Tribunal</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>23</td>
+<td>10 4 Tamil Nadu Taxation Special Tribunal</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>24</td>
+<td>11 1 Registration Department</td>
+</tr>
+<tr>
+<td>6</td>
+<td>&nbsp;</td>
+<td>12 CO-OPERATION (Co-operation , Food and Consumer Protection Department)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>25</td>
+<td>12 2 Registrar of Co-operative Societies</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>26</td>
+<td>13 1 Commissionerate of Civil Supplies and Consumer Protection</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>27</td>
+<td>13 2 State Consumer Disputes Redressal Commission</td>
+</tr>
+<tr>
+<td>7</td>
+<td>&nbsp;</td>
+<td>14 ENERGY DEPARTMENT&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>28</td>
+<td>14 2 Chief Electrical Inspectorate</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>29</td>
+<td>14 3 Tamil Nadu Electricity Board</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>30</td>
+<td>14 4 Tamil Nadu Energy Development Agency</td>
+</tr>
+<tr>
+<td>8</td>
+<td>&nbsp;</td>
+<td>ENVIRONMENT AND FORESTS DEPARTMENT&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>31</td>
+<td>15 2 Directorate of Environment</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>32</td>
+<td>54 1 Forests Department</td>
+</tr>
+<tr>
+<td>9</td>
+<td>&nbsp;</td>
+<td>16 FINANCE DEPARTMENT&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>33</td>
+<td>16 2 Directorate of Treasuries and Accounts</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>34</td>
+<td>16 3 Directorate of Local Fund Audit</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>35</td>
+<td>16 4 Directorate of Small Savings</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>36</td>
+<td>16 5 Directorate of Raffles</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>37</td>
+<td>16 6 Commissionerate of Government Data Centre</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>38</td>
+<td>16 7 Directorate of Co-operative Audit</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>39</td>
+<td>16 8 Chief Auditor and Chief Auditor of Statutory Boards</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>40</td>
+<td>16 9 Directorate of Pension</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>41</td>
+<td>16 10 Loans and Advances Cell</td>
+</tr>
+<tr>
+<td>10</td>
+<td>&nbsp;</td>
+<td>17 KHADI, VILLAGE INDUSTRIES AND HANDICRAFTS (Handlooms, Handicrafts, Textiles and Khadi Department)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>42</td>
+<td>17 2 Directorate of Handlooms and Textiles</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>43</td>
+<td>18 1 Khadi and Village Industries Board</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>44</td>
+<td>18 2 Directorate of Sericulture</td>
+</tr>
+<tr>
+<td>11</td>
+<td>&nbsp;</td>
+<td>19 HEALTH AND FAMILY WELFARE DEPARTMENT&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>45</td>
+<td>19 2 Directorate of Medical and Rural Health Services</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>46</td>
+<td>19 3 Directorate of Medical Education</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>47</td>
+<td>19 4 Directorate of Public Health and Preventive Medicine</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>48</td>
+<td>19 5 Directorate of Family Welfare</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>49</td>
+<td>19 6 Tamil Nadu Food Safety and Drug Administration Department</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>50</td>
+<td>19 7 Directorate of Indian Medicine and Homoeopathy</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>51</td>
+<td>19 8 Directorate of Tamil Nadu State Health Transport</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>52</td>
+<td>19 9 Project Director, Reproductive Child Health Project</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>53</td>
+<td>19 10 Tamil Nadu Health Systems Project</td>
+</tr>
+<tr>
+<td>12</td>
+<td>&nbsp;</td>
+<td>20 HIGHER EDUCATION DEPARTMENT&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>54</td>
+<td>20 2 Directorate of Collegiate Education</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>55</td>
+<td>20 3 Directorate of Technical Education</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>56</td>
+<td>20 4 Universities</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>57</td>
+<td>20 5 Commissionerate of Archives and Historical Research</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>58</td>
+<td>20 6 Tamil Nadu State Council for Science &amp; Technology</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>59</td>
+<td>20 7 Tamil Nadu Science and Technology Centre</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>60</td>
+<td>20 8 Science City, Chennai</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>61</td>
+<td>20 9 Tamil Nadu State Council for Higher Education</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>62</td>
+<td>20 10 Tamil Nadu State Council for Technical Education</td>
+</tr>
+<tr>
+<td>13</td>
+<td>&nbsp;</td>
+<td>21 HIGHWAYS AND MINOR PORTS DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>63</td>
+<td>21 2 Chief Engineer - National Highways</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>64</td>
+<td>21 3 Chief Engineer (Construction &amp; Maintenance) - Highways</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>65</td>
+<td>21 4 Chief Engineer (Highways) - Projects</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>66</td>
+<td>21 5 Project Director - Tamil Nadu Road Sector Project</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>67</td>
+<td>21 6 Chief Engineer (Quality Assurance and Research)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>68</td>
+<td>21 7 Chief Engineer (Highways) - NABARD &amp; Rural Roads</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>69</td>
+<td>21 8 Highways, Planning, Designs &amp; Investigation</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>70</td>
+<td>21 9 Tamil Nadu Maritime Board</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>71</td>
+<td>21 10 Chief Engineer (Metro)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>72</td>
+<td>21 11 Director General, Highways Department</td>
+</tr>
+<tr>
+<td>14</td>
+<td>&nbsp;</td>
+<td>HOME, PROHIBITION AND EXCISE DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>73</td>
+<td>22 2 Director General of Police</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>74</td>
+<td>22 3 Commissioner of Police, Chennai</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>75</td>
+<td>22 4 Protection of Civil Rights (IGP)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>76</td>
+<td>22 5 Directorate of Prosecution</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>77</td>
+<td>22 6 Directorate of Civil Defence</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>78</td>
+<td>22 7 Police Training College (DGP)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>79</td>
+<td>22 8 Directorate of Litigation</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>80</td>
+<td>22 9 Directorate of Forensic Sciences Department</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>81</td>
+<td>22 10 Tamil Nadu Uniformed Service Recruitment Board</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>82</td>
+<td>23 1 Directorate of Fire and Rescue Services</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>83</td>
+<td>24 1 Prisons (IGP)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>84</td>
+<td>25 1 Commissionerate of Transport</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>85</td>
+<td>37 1 Commissionerate of Prohibition and Excise</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>86</td>
+<td>37 2 Advisory Board Constituted under Bootlegger Act 1982</td>
+</tr>
+<tr>
+<td>15</td>
+<td>&nbsp;</td>
+<td>26 HOUSING AND URBAN DEVELOPMENT DEPARTMENT&nbsp;</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>87</td>
+<td>26 2 Directorate of Town and Country Planning</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>88</td>
+<td>26 3 Registrar of Co-operative Societies (Housing)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>89</td>
+<td>26 4 Chennai Metropolitan Development Authority</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>90</td>
+<td>26 5 Tamil Nadu Housing Board</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>91</td>
+<td>26 6 Tamil Nadu Slum Clearance Board</td>
+</tr>
+<tr>
+<td>16</td>
+<td>&nbsp;</td>
+<td>27 INDUSTRIES DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>92</td>
+<td>27 2 Commissionerate of Industries and Commerce</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>93</td>
+<td>27 3 Directorate of Sugar</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>94</td>
+<td>27 4 Directorate of Geology and Mining</td>
+</tr>
+<tr>
+<td>17</td>
+<td>&nbsp;</td>
+<td>TAMIL DEVELOPMENT, RELIGIOUS ENDOWMENTS AND INFORMATION DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>95</td>
+<td>28 2 Directorate of Information and Public Relations</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>96</td>
+<td>30 1 Directorate of Stationery and Printing</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>97</td>
+<td>46 2 Directorate of Tamil Development</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>98</td>
+<td>46 3 Directorate of Tamil Etymological Dictionary Project</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>99</td>
+<td>47 1 Commissionerate of Hindu Religious and Charitable Endowments</td>
+</tr>
+<tr>
+<td>18</td>
+<td>&nbsp;</td>
+<td>TOURISM AND CULTURE DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>100</td>
+<td>29 2 Directorate of Tourism</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>101</td>
+<td>29 3 Directorate of Archaeology</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>102</td>
+<td>29 4 Directorate of Government Museum</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>103</td>
+<td>29 5 Directorate of Art and Culture `</td>
+</tr>
+<tr>
+<td>19</td>
+<td>&nbsp;</td>
+<td>31 INFORMATION TECHNOLOGY DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>104</td>
+<td>31 2 Tamil Virtual University</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>105</td>
+<td>31 3 Directorate of e-Governance</td>
+</tr>
+<tr>
+<td>20</td>
+<td>&nbsp;</td>
+<td>32 LABOUR AND EMPLOYMENT DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>106</td>
+<td>32 2 Commissionerate of Labour</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>107</td>
+<td>32 3 Directorate of Employment and Training</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>108</td>
+<td>32 4 Chief Inspectorate of Factories</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>109</td>
+<td>32 5 Directorate of Medical and Rural Health Services (ESIS)</td>
+</tr>
+<tr>
+<td>21</td>
+<td>&nbsp;</td>
+<td>33 LAW DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>110</td>
+<td>33 2 Directorate of Legal Studies</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>111</td>
+<td>33 3 State Official Language (Legislation) Commission</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>112</td>
+<td>33 4 Tamil Nadu Dr. Ambedkar Law University</td>
+</tr>
+<tr>
+<td>22</td>
+<td>&nbsp;</td>
+<td>34 MUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>113</td>
+<td>34 2 Commissionerate of Municipal Administration</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>114</td>
+<td>34 3 Directorate of Town Panchayat</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>115</td>
+<td>34 4 Tamil Nadu Water Supply and Drainage Board</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>116</td>
+<td>34 5 Chennai Metropoliton Water Supply and Sewerage Board</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>117</td>
+<td>34 6 Tamil Nadu Urban Finance &amp; Infrastructure Development Corporation</td>
+</tr>
+<tr>
+<td>23</td>
+<td>&nbsp;</td>
+<td>35 PERSONNEL AND ADMINISTRATIVE REFORMS DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>118</td>
+<td>35 2 Directorate of Vigilance and Anti Corruption</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>119</td>
+<td>35 3 State Vigilance Commission</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>120</td>
+<td>35 4 Tamil Nadu Public Service Commission</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>121</td>
+<td>35 6 Anna Institute of Management</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>122</td>
+<td>35 7 Tamil Nadu Civil Services Training Institute</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>123</td>
+<td>35 8 Commissionerate of Disciplinary Proceedings</td>
+</tr>
+<tr>
+<td>24</td>
+<td>&nbsp;</td>
+<td>36 PLANNING, DEVELOPMENT AND SPECIAL INITIATIVES DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>124</td>
+<td>36 2 Commissionerate of Economics and Statistics</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>125</td>
+<td>36 3 Directorate of Evaluation and Applied Research</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>126</td>
+<td>36 4 State Planning Commission (Tamil Nadu)</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>127</td>
+<td>36 5 Hill Areas Development Programme</td>
+</tr>
+<tr>
+<td>25</td>
+<td>&nbsp;</td>
+<td>38 PUBLIC DEPARTMENT 38</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>128</td>
+<td>38 2 Chief Electoral Officer and Secretary to Government</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>129</td>
+<td>38 3 Directorate of Ex-Servicemen</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>130</td>
+<td>38 4 Commissionerate of Rehabilitation and Welfare of Non- Resident Tamils</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>131</td>
+<td>38 5 Tamil Nadu House at New Delhi</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>132</td>
+<td>38 6 State Human Rights Commission</td>
+</tr>
+<tr>
+<td>26</td>
+<td>&nbsp;</td>
+<td>PUBLIC WORKS DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>133</td>
+<td>39 2 Public Works - Buildings</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>134</td>
+<td>40 1 Public Works-Irrigation</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>135</td>
+<td>40 2 Public Works -Ground Water</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>136</td>
+<td>40 3 Project Director, IAMWARM</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>137</td>
+<td>40 4 Directorate of Boilers</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>138</td>
+<td>40 5 Institute of Water Studies</td>
+</tr>
+<tr>
+<td>27</td>
+<td>&nbsp;</td>
+<td>41 REVENUE DEPARTMENT 41</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>139</td>
+<td>41 2 Commissionerate of Revenue Administration</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>140</td>
+<td>41 3 Commissionerate of Land Reforms</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>141</td>
+<td>41 4 Commissionerate of Agricultural Income Tax</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>142</td>
+<td>41 5 Commissionerate of Survey and Settlement</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>143</td>
+<td>41 6 Commissionerate of Land Administration</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>144</td>
+<td>41 7 Directorate of Urban Land Ceiling &amp; Urban Land Tax</td>
+</tr>
+<tr>
+<td>28</td>
+<td>&nbsp;</td>
+<td>42 RURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>145</td>
+<td>42 2 Directorate of Rural Development and Panchayat Raj</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>146</td>
+<td>42 3 State Election Commission</td>
+</tr>
+<tr>
+<td>29</td>
+<td>&nbsp;</td>
+<td>43 SCHOOL EDUCATION DEPARTMENT 43</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>147</td>
+<td>43 2 Directorate of Elementary Education</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>148</td>
+<td>43 3 Directorate of School Education</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>149</td>
+<td>43 4 Directorate of Government Examination</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>150</td>
+<td>43 5 Directorate of Public Libraries</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>151</td>
+<td>43 6 Directorate of Non-Formal and Adult Education</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>152</td>
+<td>43 7 Directorate of Teachers Education, Research &amp; Training</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>153</td>
+<td>43 8 Sarva Shiksha Abhiyan</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>154</td>
+<td>43 9 Teachers Recruitment Board</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>155</td>
+<td>43 10 Directorate of Matriculation Schools</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>156</td>
+<td>43 11 Rasitriya Mathyamik Shiksha Abhiyan (RMSA)</td>
+</tr>
+<tr>
+<td>30</td>
+<td>&nbsp;</td>
+<td>44 MICRO, SMALL AND MEDIUM ENTERPRISES DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>157</td>
+<td>44 2 Commissionerate of Industries and Commerce</td>
+</tr>
+<tr>
+<td>31</td>
+<td>&nbsp;</td>
+<td>45 SOCIAL WELFARE AND NUTRITIOUS MEAL PROGRAMME DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>158</td>
+<td>45 2 Directorate of Social Defence</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>159</td>
+<td>45 3 Directorate of Social Welfare</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>160</td>
+<td>45 4 Commissionerate of Integrated Child Development Services Scheme</td>
+</tr>
+<tr>
+<td>34</td>
+<td>&nbsp;</td>
+<td>48 TRANSPORT DEPARTMENT 48</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>161</td>
+<td>48 2 Directorate of Motor Vehicles Maintenance</td>
+</tr>
+<tr>
+<td>35</td>
+<td>&nbsp;</td>
+<td>49 YOUTH WELFARE AND SPORTS DEVELOPMENT DEPARTMENT</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>162</td>
+<td>49 2 Sports Development Authority of Tamil Nadu</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>163</td>
+<td>49 3 Directorate of National Cadet Corps</td>
+</tr>
+<tr>
+<td>36</td>
+<td>&nbsp;</td>
+<td>52 DEPARTMENT FOR THE WELFARE OF DIFFERENTLY ABLED PERSONS</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>164</td>
+<td>52 2 Commissionerate for the Welfare of Differently Abled Persons</td>
+</tr>
+<tr>
+<td>37</td>
+<td>&nbsp;</td>
+<td>53 DEPARTMENT OF SPECIAL PROGRAMME IMPLEMENTATION</td>
+</tr>
+<tr>
+<td>&nbsp;</td>
+<td>165</td>
+<td>53 1 Department of Special Programme Implementation</td>
+</tr>
+</tbody>
+</table> 
+					   
+                       
+                    </div>
+                </div>
+              <div class="col-lg-3 col-md-3 col-sm-3 col-xs-12 sidebar">
+<div class="single-block white">
+                  <div class="singleblock-text">
+                     <div class="hot-news">
+                              <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                 <div class="slider-right">
+                                    <div class="featured">
+                                       <div class="blog-img">
+                                          <a href="#"><img src="images/home/img1.jpg" alt="" title="News image"></a>
+                                       </div>
+                                       <div class="blog-content">
+                                          <h4><a href="#">Photo Gallery</a></h4>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                 <div class="slider-right">
+                                    <div class="featured">
+                                       <div class="blog-img">
+                                          <a href="#"><img src="images/home/img2.jpg" alt="" title="News image"></a>
+                                       </div>
+                                       <div class="blog-content">
+                                          <h4><a href="#">Contacts</a></h4>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                 <div class="slider-right">
+                                    <div class="featured">
+                                       <div class="blog-img">
+                                          <a href="#"><img src="images/home/sign.jpg" alt="" title="News image"></a>
+                                       </div>
+                                       <div class="blog-content">
+                                          <h4><a href="#">Policy Documents</a></h4>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                 <div class="slider-right">
+                                    <div class="featured">
+                                       <div class="blog-img">
+                                          <a href="#"><img src="images/home/img3.jpg" alt="" title="News image"></a>
+                                       </div>
+                                       <div class="blog-content">
+                                          <h4><a href="#">Useful Links </a></h4>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                 <div class="slider-right">
+                                    <div class="featured">
+                                       <div class="blog-img">
+                                          <a href="#"><img src="images/home/img4.jpg" alt="" title="News image"></a>
+                                       </div>
+                                       <div class="blog-content">
+                                          <h4><a href="#">Reports</a></h4>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                              <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12">
+                                 <div class="slider-right">
+                                    <div class="featured">
+                                       <div class="blog-img">
+                                          <a href="#"><img src="images/home/img5.jpg" alt="" title="News image"></a>
+                                       </div>
+                                       <div class="blog-content">
+                                          <h4><a href="#">Press Clippings</a></h4>
+                                       </div>
+                                    </div>
+                                 </div>
+                              </div>
+                     </div>
+                  </div>
+               </div>
+</div>            </div>
+        </div>
+    </div>
+       
+      <footer >
+      <div class="footer-top-area" data-blast="bgColor">
+         <div class="container">
+            <div class="row">
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                     <div class="single-footer footer-one">
+                        <h3>About The State Planning Commission</h3>
+                        <p>The State Planning Commission (SPC) was constituted in Tamil Nadu on 25th May 1971 under the Chairmanship of the Hon’ble Chief Minister as an Advisory Body to make recommendations to the Government on various matters pertaining to the development of the State.</p>
+                     </div>
+                  </div>
+                
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                  <div class="single-footer footer-two">
+                     <h3>Useful Links</h3>
+                      <nav>
+                        <ul class="footer-text">
+                           <li><a href="Reports-SBGF.php">SBGF Reports</a></li>
+                           <li><a href="About-SBGF.php">SBGF</a></li>
+                           <!--<li><a href="Photo-Gallery-SBGF.php"> Photo Gallery</a></li>-->
+                           <li><a href="sbgf-pressclippings.php">Press Clipping</a></li>
+                           <li><a href="tanii-reports.php">TANII Reports</a></li>
+<!--                           <li><a href="contact.php">Contact Us</a></li>-->
+                        </ul>
+                     </nav>
+                  </div>
+               </div>
+               <!-- Footer About Section End Here -->
+               <!-- Footer Popular Post Section End Here -->
+               <!-- Footer From Flickr Section Start Here -->
+               
+                <div class="col-lg-4 col-md-4 col-sm-4 col-xs-12">
+                  <div class="single-footer footer-two">
+                     <h3>Contact Us</h3>
+					 
+					 <nav>
+                        <ul class="footer-text">
+                           <li class="text-white">State Planning Commission <br>Ezhilagam, Chepauk, <br>Chennai 600 005. </li>
+                           
+                          
+                           <li class="text-white">E-mail : <a href="mailto:tnspc.tn@nic.in">tnspc[dot]tn[at]nic[dot]in</a></li>
+                           
+                        </ul>
+                     </nav>
+                      
+                  </div>
+               </div>
+               <!-- Footer From Flickr Section End Here -->
+            </div>
+         </div>
+      </div>
+       
+        <!-- Footer Copyright Area Start Here -->
+         <div class="footer-bottom-area" >
+            <div class="container">
+               <div class="row">
+                  <div class="col-lg-5 col-md-5 col-sm-12 col-xs-12">
+                     <div class="footer-bottom">
+                        <p class="text-left"> &copy; All Rights Reserved<br>State Planning Commission 2011 - 2020.</p>
+                     </div>
+                  </div> 
+				  <div class="col-lg-3 col-md-3 col-sm-12 col-xs-12">
+                     <div class="footer-bottom text-center">
+                       <!-- Start of WebFreeCounter Code -->
+                        <img src="https://www.webfreecounter.com/hit.php?id=gxcqpf&nd=9&style=52" border="0" alt="hit counter"><br>visitors count
+                        <!-- End of WebFreeCounter Code -->
+                     </div>
+                  </div>
+                  <div class="col-lg-4 col-md-4 col-sm-12 col-xs-12">
+                     <div class="footer-bottom">
+                        <p style="color: #999999">Developed by <a style="color: #0e6eae" href="https://www.mslabs.in/"> Muthu Soft Labs</a></p>
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </div>
+       
+   </footer>
+ <div class="blast-box">
+        <div class="blast-icon">≡</div>
+        <div class="blast-frame">
+          <p>change colors</p>
+          <div class="blast-colors">
+            <div class="blast-color">#3D261A</div>
+            <div class="blast-color">#B6B254</div>
+            <div class="blast-color">#6B2E56</div>
+            <div class="blast-color">#48A871</div>
+            <div class="blast-color">#2D1D44</div>
+            <div class="blast-color">#3F4E92</div>
+            <div class="blast-color">#DCC218</div>
+            <div class="blast-color">#F5005E</div>
+            <div class="blast-color">#916E30</div>
+            <div class="blast-color">#D0A571</div>
+            <div class="blast-color">#379AA4</div>
+            <div class="blast-color">#216348</div>
+            <div class="blast-color">#3B3B3B</div>
+            <div class="blast-color">#CF2626</div>
+          </div>
+          <p class="blast-custom-colors">Custom colors</p>
+          <input type="color" name="blastCustomColor" value="#cf2626" placeholder="color code...">
+        </div>
+    </div>      <!-- Start scrollUp  -->
+      <div id="return-to-top">
+         <span>Top</span>
+      </div>
+      <!-- End scrollUp  -->
+      <!-- Footer Area Section End Here -->
+      <!-- all js here -->
+      <!--<script>
+         class SplitLine{
+         constructor(el) {
+         this.el = el;
+         this.el.classList.add('text--idle');
+         this.classes = {
+         word: 'splitText__word',
+         line: 'splitText__line'
+         }
+         this.initialState = this.el.innerHTML;
+         this.init();
+         }
+         
+         init(){
+         this.addSpans();
+         this.animate();
+         }
+         
+         addSpans() {
+         let text = this.el.textContent.split(' ');
+         let textHtml = '';	
+         for (let i = 0; i < text.length; i++) {
+         let space = i == text.length - 1 ? '' : '&#160;';
+         
+         textHtml += `<span class="${this.classes.word} ${this.classes.word}--idle" data-content="${text[i]}">${space}</span>`;
+         
+         }
+         this.el.innerHTML = textHtml;
+         }
+         
+         animate() {
+         let divs = this.el.querySelectorAll('.' + this.classes.word);
+         let delay = 0;
+         let i = 0;
+         let timer;
+         this.el.classList.remove('text--idle');
+         timer = window.setInterval(() => {
+         divs[i].classList.remove(this.classes.word + '--idle');
+         i++;
+         if (i >= divs.length) {
+         window.clearTimeout(timer);
+         window.setTimeout(this.resetState.bind(this), 1000);
+         }
+         },30);
+         }
+         
+         
+         resetState() {
+         this.el.innerHTML = this.initialState;
+         }
+         }
+         
+         new SplitLine(document.querySelector('.text'));
+         </script>-->
+      <!-- jquery latest version -->
+                    <script src="js/jquery.min.js"></script>
+      <script src='js/jquery.bootstrap.newsbox.min.js'></script>
+
+      <script  src="js/news-box.js"></script>
+      <!-- jquery-ui js -->
+      <script src="js/jquery-ui.min.js"></script>
+      <!-- bootstrap js -->
+      <script src="js/bootstrap.min.js"></script>
+      <!-- meanmenu js -->
+      <script src="js/jquery.meanmenu.js"></script>
+      <!-- wow js -->
+      <script src="js/wow.min.js"></script>
+      <!-- Slick js -->
+      <script src="js/slick.min.js"></script>
+      <!-- magnific-popup js -->
+      <!-- owl.carousel js -->
+      <script src="js/owl.carousel.min.js"></script>
+      <!-- magnific-popup js -->
+      <script src="js/jquery.magnific-popup.js"></script>
+      <!-- jquery.counterup js -->
+      <script src="js/jquery.counterup.min.js"></script>
+      <script src="js/waypoints.min.js"></script>
+      <!-- jquery light box -->
+      <script src="js/lightbox.min.js"></script>
+      
+      <!-- Nivo slider js -->
+      <script src="inc/custom-slider/js/jquery.nivo.slider.js" type="text/javascript"></script>
+      <script src="inc/custom-slider/home.js" type="text/javascript"></script>
+      <!-- main js -->
+      <script src="js/main.js"></script>
+      <script src="js/pagi.js"></script>
+	 
+	  <script src="js/blast.min.js"></script>
+	 
+	  
+	  <script  src="flipping.js"></script>
+	  
+	  
+ 
+ <script src='https://cdn.datatables.net/1.10.20/js/jquery.dataTables.min.js'></script>
+ <script src='https://cdn.datatables.net/1.10.20/js/dataTables.bootstrap4.min.js'></script>
+<script>
+       /* $('#datepicker').datepicker({
+            uiLibrary: 'bootstrap4'
+        });*/
+    </script>
+<script>$(document).ready(function() {
+    $('#example').DataTable();
+} );</script>
+
+	  <script language="javascript"> 
+function login()
+ {
+	$("#login").fadeIn(0);
+	$("#emailid").focus();
+	$("div.close").click(function() 
+	 {
+		 $("#login").fadeOut("normal"); 
+		 $('input[type=text]').val(''); 
+		 $('input[type=password]').val('');   						
+	 });
+	$(this).keyup(function(event)
+	{
+		if (event.which == 27) { // 27 is 'Ecs' in the keyboard
+			 $("#login").fadeOut("normal"); 
+		} 
+		if (event.which == 13) { // 13 is 'Enter' in the keyboard
+			loginAction(document.forms.frmlogin);
+		}  	
+	});
+ }
+function reset()
+ {
+	 $('input[type=text]').val(''); 
+	 $('input[type=password]').val('');   
+ }
+ function blockspecialcharacters(e)
+{
+	var k;
+	document.all ? k = e.keyCode : k = e.which;
+	return (k !== 39 && k !== 34 && k !== 96 && k !== 40 && k !== 41 && k !== 91 && k !== 93 && k !== 123 && k !== 125 && k !== 58 && k !== 59 && k !== 33 && k !== 64 && k !== 36 && k !== 37 && k !== 94 && k !== 38 && k !== 42 && k !== 60 && k !== 62 && k !== 47 && k !== 45 && k !== 92 );
+}
+function captch() {
+	var x = document.getElementById("ran")
+	x.value = Math.floor((Math.random() * 10000) + 1);
+}
+$(document).ready(function(){
+	  var label = new Array('.toptext','.textclr');
+	  label = label.join(',');  
+	  var row1 = new Array('.row1','.menu');
+	  row1 = row1.join(',');
+	  var li = new Array('.li');
+	  li = li.join(',');
+	  var list = new Array('#list');
+	  list = list.join(',');
+	  var resize = new Array('.notification');
+	  resize = resize.join(',');
+	  var menu1 = new Array('.menu1');
+	  menu1 = menu1.join(',');
+	  var rebody = new Array('#body');
+	  rebody = rebody.join(',');
+	  var resizefont = new Array('.toptext','#button li a','.menu','.li','.menu1','.textclr');
+	  resizefont = resizefont.join(',');
+	  
+	  //resets the font size when "reset" is clicked
+	  var resetFont = $(resizefont).css('font-size');
+		$(".reset").click(function(){
+		  $(resizefont).css('font-size', resetFont);
+		});
+	  
+	  //increases font size when "+" is clicked
+	  $(".increase").click(function(){
+		var originalFontSize = $(resizefont).css('font-size');
+		var originalFontNumber = parseFloat(originalFontSize, 10);
+		var newFontSize = originalFontNumber*1.2;
+		$(resizefont).css('font-size', newFontSize);
+		return false;
+	  });
+	  
+	  //decrease font size when "-" is clicked
+	  
+	  $(".decrease").click(function(){
+		var originalFontSize = $(resizefont).css('font-size');
+		var originalFontNumber = parseFloat(originalFontSize, 10);
+		var newFontSize = originalFontNumber*0.8;
+		$(resizefont).css('font-size', newFontSize);
+		return false;
+	  });
+	  
+	  //apply black and white effect
+	  $(".highcontrast").click(function(){
+		$(rebody).css('background', 'black');
+		$(rebody).css('color', 'white');	
+		$(label).css('background', 'black');
+		$(label).css('color', 'white');
+		$(resize).css('background','#808080' );
+		$(resize).css('color', 'white');
+		$(li).css('background','#808080' );
+		$(li).css('color', 'white');
+		$(list).css('background','#808080' );					
+		$(row1).css('background','#808080' );
+		$(row1).css('color','white' );
+		$(menu1).css('background','#808080' );
+		$(menu1).css('color', 'white');
+		return false;
+	  });
+
+			//apply default effect
+	  $(".default").click(function(){
+		$(rebody).css('background', '#ededeb');
+		$(rebody).css('color', 'black');	
+		$(label).css('background', 'transparent');
+		$(label).css('color', 'black');		 $(label).removeAttr('style');
+		/* $(resize).css('background','#808080' ); */
+		$(resize).css('color', 'white');	
+		$(li).css('background','#d8dde0' );
+		$(li).css('color', 'black');
+		$(list).css('background','#b9b9b8' );		
+		$(menu1).css('background','#ededeb' );
+		$(menu1).css('color', 'black');
+		$(row1).css('background','#e6e1ba' );
+		$(row1).css('color','black' );
+		return false;
+	  });
+	  
+	});
+
+</script>
+   
+
+<script>$('#datepicker').datepicker();</script>
+
+
+<script type="text/javascript">
+ 
+  $( document ).ready(function() {
+    var $affectedElements = $(".wrapper, #content, li, p, a, .container, #page"); // Can be extended, ex. $("div, p, span.someClass")
+
+ var counter_add=1;
+var counter_sub=1;
+// Storing the original size in a data attribute so size can be reset
+
+
+$affectedElements.each( function(){
+  var $this = $(this);
+  $this.data("orig-size", $this.css("font-size") );
+});
+
+
+$(".increase").click(function(){
+
+if(counter_add<3)
+{
+  changeFontSize(1);
+counter_add=counter_add+1;
+counter_sub=counter_sub-1;
+}
+})
+
+$(".decrease").click(function(){
+if(counter_sub<3)
+{
+  changeFontSize(-1);
+  counter_sub=counter_sub+1;
+counter_add=counter_add-1;
+}
+})
+
+$(".reset").click(function(){
+  $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , $this.data("orig-size") );
+        counter_add=1;
+      counter_sub=1;
+   });
+})
+
+function changeFontSize(direction){
+    $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , parseInt($this.css("font-size"))+direction );
+    });
+}
+});
+  </script>
+  
+  
+       
+   </body>
+</html>

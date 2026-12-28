@@ -1,0 +1,2951 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+        <title> Notifications </title>
+    
+    <!-- favicons Icons -->
+    <!-- <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png" />
+    <link rel="manifest" href="assets/images/favicons/site.webmanifest" /> -->
+    <meta name="description" content="Tamil Nadu Infrastructure Development Board" />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="/static/assets/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/animate/animate.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/animate/custom-animate.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/jarallax/jarallax.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/nouislider/nouislider.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/nouislider/nouislider.pips.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/odometer/odometer.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/swiper/swiper.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/icomoon-icons/style.css">
+    <link rel="stylesheet" href="/static/assets/vendors/tiny-slider/tiny-slider.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/reey-font/stylesheet.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/owl-carousel/owl.carousel.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/owl-carousel/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/twentytwenty/twentytwenty.css" />
+
+    <!-- template styles -->
+    <link rel="stylesheet" href="/static/assets/css/agriox.css" />
+
+    <!-- RTL CSS -->
+    <link rel="stylesheet" href="/static/assets/css/agriox-rtl.css">
+
+
+    
+
+
+    
+
+
+
+
+</head>
+
+<body>
+
+    
+    
+    <!-- <div class="preloader">
+        <img class="preloader__image" width="60" src="/static/assets/images/loader.png" alt="" />
+    </div>--> <!-- /.preloader -->
+    <div class="page-wrapper">
+
+        <header class="main-header main-header--one  clearfix">
+            <div class="main-header--one__wrapper">
+                <div class="main-header--one__top clearfix">
+                    <div class="auto-container">
+
+                        <div class="main-header--one__top-left">
+                            <div class="text">
+                                <p>Tamil Nadu Infrastructure Development Board</p>
+                                <p>தமிழ்நாடு உள்கட்டமைப்பு மேம்பாட்டு வாரியம்</p>
+                            </div>
+                            <div class="social-link clearfix">
+                                <ul>
+                                    <li><a id="btn-increase" title="Increase Font Size"> A <sup>+</sup></a></li>
+                                    <li><a id="btn-orig" title="Restore Default Font Size"> A </a></li>
+                                    <li><a id="btn-decrease" title="Decrease Font Size"> A<sup>-</sup></a></li>
+                                    <!-- <li><a href="#" onclick="javascript:callblack();" title="Dark Mode Icon"><i class="fa fa-adjust" title="Dark Mode"></i></a></li>
+                                    <li><a href="#" onclick="javascript:calloriginal();" title="Bright Mode Icon"><i class="fa fa-life-ring" title="Bright Mode"></i></a></li> -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="main-header--one__top-right clearfix">
+                            <ul>
+                                <!-- <li>
+                                    <div class="text">
+                                        <p><a class="thm-btn" href="#">தமிழ்</a></p>
+                                    </div>
+                                </li> -->
+                                <!-- <li>
+                                    <div class="icon">
+                                        <i class="fa fa-clock"></i>
+                                    </div>
+                                    <div class="text">
+                                        <p>Mon - Sat 8:00 - 6:30, Sunday - CLOSED</p>
+                                    </div>
+                                </li> -->
+                                <div class="contact-box">
+                                    <div class="text">
+                                        <p><a class="thm-btn" href="/en/accounts/login/">Login/Signup</a></p>
+                                        <a href=""></a>
+                                    </div>
+                                </div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-header--one__bottom clearfix">
+                    <div class="auto-container">
+                        <div class="main-header--one__bottom-inner">
+                            <nav class="main-menu main-menu--1">
+                                <div class="main-menu__inner">
+                                    <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
+
+                                    <div class="stricky-one-logo">
+                                        <div class="logo">
+                                            <a href="#">
+                                                <img class="dark-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                                <img class="light-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                                <!--<img class="light-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100">
+                                                <img class="dark-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100"> -->
+
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="main-header--one__bottom-left">
+                                        
+
+<ul class="main-menu__list">
+
+    <li class="">
+        
+        
+        <a href="/en/">Home</a>
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">About Us</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/about-tn/"><span>About TN</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/about-tnidb/"><span>About TNIDB</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/organizational-structure/"><span>Organizational  Structure</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/tnidb-projects/"><span>TNIDB Projects</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/legal-framework/"><span>Legal Framework</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/sectors/"><span>Sectors</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Funds</a>
+                    <ul>
+                        
+                            <li><a href="/en/about-us/funds/tnidf/">TNIDF</a></li>
+                        
+                            <li><a href="/en/about-us/funds/ppf/">PPF</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/annual-reports/"><span>Annual Reports</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/audit-reports/"><span>Audit Reports</span></a>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/notifications/">Notifications</a>
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">Resources</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/key-concepts/"><span>Key Concepts</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Reference Bid Documents</a>
+                    <ul>
+                        
+                            <li><a href="/en/knowledge-resources/rbd/rbd-library/">Library of Bid Document</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/rbd/template-rfp/">Template RFP for Consultant Selection</a></li>
+                        
+                            <li><a href="https://www.niti.gov.in/documents/model-agreements">Niti Ayog</a></li>
+                        
+                            <li><a href="https://www.pppinindia.gov.in/standardized-bidding-documents">PPP in India</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/ppp-toolkits/"><span>PPP Toolkits</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/template/"><span>Financial Analysis Template</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Submission Forms</a>
+                    <ul>
+                        
+                            <li><a href="/en/knowledge-resources/documents/ppff/">PPF</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/tnidf-tn/">TNIDF</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/project-concept-note/">Project Concept Note</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/feasibility-report/">DFR/DPR</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/bid-documents/">Bid Documents</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Project Pipeline</a>
+                    <ul>
+                        
+                            <li><a href="https://tnidb.tn.gov.in/media/filer_public/10/26/10265484-97e3-49a8-a73c-1d69959bf4b6/list_of_investment_ready_projects_as_on_31_march_2025.pdf">Investment Ready Projects as on 31st March 2025</a></li>
+                        
+                            <li><a href="https://tnidb.tn.gov.in/media/filer_public/1e/78/1e789a7e-72f9-4228-ba9c-c17848daa626/asset_monetization_pipeline_as_on_31st_march_2025.pdf">Asset Monetization Pipeline as on 31st March 2025</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">TNIDB Resources</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/ec/view/"><span>Empaneled Consultants</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="https://tnidb.tn.gov.in/media/filer_public/41/bd/41bd1787-d0a2-48a9-92df-8b21c1b10bfb/bp_no262_empanelment_of_legal_cum_audit_firms_dated_21012025.pdf"><span>Empanelled Audit/Legal Firms</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/tnidb-resources/handbook-for-practitioners/"><span>Handbook for Practitioners</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/tnidb-resources/tnidb-bid-document/"><span>TNIDB Bid Document</span></a>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/ccp/">CCP</a>
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/contact-us/">Contact Us</a>
+        
+    </li>
+
+</ul>
+
+
+                                    </div>
+                                    
+                                    <div class="stricky-one-logo">
+                                        <div class="logo">
+                                            <a href="#">
+                                                <img class="dark-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                                <img class="light-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </nav>
+
+                            <div class="main-header--one__bottom-middel">
+                                <div class="logo">
+                                    <a href="">
+                                        <img class="dark-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                       <!-- <img class="dark-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100"> -->
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="main-header--one__bottom-right clearfix">
+                                <!-- <div class="search-cart">
+                                    <a href="#" class="search search-toggler"><span
+                                            class="icon-magnifying-glass"></span></a>
+                                </div> -->
+                                <div class="logo">
+                                    <a href="">
+                                        <img class="dark-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <div class="stricky-header stricked-menu main-menu">
+            <div class="sticky-header__content">
+
+            </div><!-- /.sticky-header__content -->
+        </div><!-- /.stricky-header -->
+
+        
+        
+<section class="page-header clearfix landpic">
+    <div class="container">
+        <div class="page-header__inner text-center clearfix">
+            <ul class="thm-breadcrumb">
+                <li><a href="/">Home</a></li>
+                <li>Notification</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<section class="page-content mt-5 mb-5">
+    <div class="container mt-5 mb-5">
+       <div class="row mt-5 mb-5 box vision">
+          <div class="col-12 mt-3 mb-3">
+             <h2 style="text-align: center;">
+                Active Notification<br>
+                <a style="float:right;" href="/en/notifications/all_notifications/"><span class="thm-btn">View All Archived Notification</span></a>
+            </h2>
+          </div>
+          
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p></p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Finance Department</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>TNIDB </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Invitation of Applications for Recruitment of Professionals</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Dec. 31, 2027, 5:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p></p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/-Advertisement_-_TA-_Sector_Experts-__final.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              Job Description and Application Format
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="595"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           Job Description and Application Format
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>2026_TNSHA_743580_1</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Tamil Nadu State Highway Authority</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>Tamil Nadu State Highway Authority </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Construction of 4 Lane Highway from Valayakkaranai (Km 15.100) to Pazhaveri (Km 29.600) including Service Road on both sides of Proposed OCIC Section (Package 1) on HAM</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Feb. 24, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Feb. 25, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 21, 2027, 11 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>2026_TNSHA_743580_1</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_tnsha_743580_1-RFP_OCIC_Pkg_1.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="757"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_tnsha_743580_1-DCA_Pkg_1.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="758"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p> 2026_TNSHA_743682_1</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Tamil Nadu State Highway Authority</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>Tamil Nadu State Highway Authority </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Construction of 4 Lane Highway from Pazhaveri (Km 29) to Pulivoy (Km 43), for a length of 13.40 km, including Service Road on both sides of Proposed OCIC on HAM</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Feb. 24, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Feb. 25, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 21, 2027, 11 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p> 2026_TNSHA_743682_1</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_tnsha_743682_1-RFP_OCIC_Pkg_2.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="759"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_tnsha_743682_1-DCA_Pkg_2.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="760"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>2026_TNSHA_743682_1</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Tamil Nadu State Highway Authority</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>Tamil Nadu State Highway Authority </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Construction of Four Lane Highway from Pazhaveri (Km 29.600) to Pulivoy (Km 43.000), for a length of 13.40 km, including Service Road on both sides of Proposed OCIC on HAM</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Feb. 24, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Feb. 25, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 21, 2027, 11 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>2026_TNSHA_743682_1</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_tnsha_743682_1-RFP_OCIC_Pkg_2_Nh66Sx7.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="761"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_tnsha_743682_1-DCA_Pkg_2_q3yQOIP.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="762"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>A7/1241/2026</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Greater Chennai Corporation</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>Municipal Administration and Water Supply </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Selection of Concessionaire for Setting up 1000 TPD Waste Handling Facility comprising 700 TPD Compost Processing at Perungudi Dumpsite at Chennai under DBFOT model on PPP mode</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 28, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 29, 2027, 4 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">April 2, 2026, noon</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>A7/1241/2026</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/a712412026-RFP_-_Compost_project.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              Request for Proposal
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="536"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           Request for Proposal
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/a712412026-finaldcawastetocompost.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="573"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/a712412026-corrigendum1.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              Corrigendum  Date Extension 
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="642"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           Corrigendum  Date Extension 
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>A7/1231/2026</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Greater Chennai Corporation</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>Municipal Administration and Water Supply </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Selection of Concessionaire for Establishment of 2400 TPD WtE Facility including Scientific Landfill at Keerappakkam under DBFOT model on PPP mode</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 28, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Dec. 29, 2027, 4 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">April 2, 2026, 3 p.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>A7/1231/2026</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/a712312026-RFP_-_Keerapakkam_WtE.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              Request for Proposal
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="537"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           Request for Proposal
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/a712312026-wtedca.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="577"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/a712312026-corrigendum1_1.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              Corrigendum  Date Extension 
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="643"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           Corrigendum  Date Extension 
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>2026_MAWS_731300_1</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>MAWS||Tirunelveli City Municipal Corporation</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>MAWS||Tirunelveli City Municipal Corporation </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Development of a TTRO Plant on DBFOT model through PPP at Ramayanpatti, Tirunelveli </p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 13, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 13, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Dec. 18, 2026, 11 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>2026_MAWS_731300_1</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_maws_731300_1-Vol1_RFP_Tirunelveli.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="763"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_maws_731300_1-Vol2_DCA_Tirunelveli.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="764"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p> 2026_MAWS_731500_1</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>MAWS||Tiruchirappalli City Municipal Corporation</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>MAWS||Tiruchirappalli City Municipal Corporation </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Development design engineering procurement construction commissioning testing and O and M of a 5 MLD capacity TTRO Plant on DBFOT model through Public Private Partnership at Panjapur Tiruchirappalli</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 13, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 13, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Dec. 18, 2026, 3 p.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p> 2026_MAWS_731500_1</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_maws_731500_1-Volume1.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="765"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_maws_731500_1-Vol2_DCA_Trichy.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="766"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>E1/3824/2026 dated 10.09.2026</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Karur City Municipal Corporation</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>Directorate of Municipal Administration  </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Selection of a Concessionaire for establishment of 40 TPD MSW-based Bio-CNG Plant at Karur under PPP Mode on DBFOT Basis</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 7, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 8, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Sept. 16, 2026, 5:45 p.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>E1/3824/2026 dated 10.09.2026</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/e138242026-dated-10092026-BIDDocument.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="716"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/e138242026-dated-10092026-BioCNGConcessionAgreement.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="717"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>7377/2026/E1, dated 10.09.2026</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Vellore City Municipal Corporation </p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>Directorate of Municipal Administration  </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Selection of a Concessionaire for establishment of 80 TPD MSW-based Bio-CNG Plant at Vellore under PPP Mode on DBFOT Basis</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 7, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 8, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Sept. 16, 2026, 11:30 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>7377/2026/E1, dated 10.09.2026</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/73772026e1-dated-10092026-Tendernotice_2.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="718"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/73772026e1-dated-10092026-Tendernotice_3.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="719"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>E1-4556-2026</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Erode Municipal Corporation</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>MAWS </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Selection of a Concessionaire for establishment of 80 TPD Municipal Solid Waste-based Bio-CNG Plant at Erode under PPP Mode on DBFOT Basis</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 7, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 8, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Sept. 16, 2026, 11:30 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>E1-4556-2026</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/e1-4556-2026-CONDITIONS.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="722"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/e1-4556-2026-ConcessionAgreement.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="723"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>E3/3259/2024</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>NAGERCOIL CITY MUNICIPAL CORPORATION</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>MAWS </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Nagercoil City Municipal Corporation Selection of a Concessionaire for establishment of40TPD Municipal Solid Waste-based Bio-CNG Plant at Nagercoil under PPP Mode on DBFOT basis</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 7, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 8, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Sept. 16, 2026, 11:30 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>E3/3259/2024</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/e332592024-Bio-CNG-RFP-40-TPD.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RFP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="724"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RFP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/e332592024-Bio-CNG-Concession-Agreement-40-TPD.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="725"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>E1/5248/2026/BIOCNG</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Tirunelveli City Municipal Corporation</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>MAWS </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Selection of a Concessionaire for establishment of 50 TPD Municipal Solid Waste-based Bio-CNG Plant at Tirunelveli under PPP Mode on DBFOT Basis</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 7, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 8, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Sept. 16, 2026, 11:30 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>E1/5248/2026/BIOCNG</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/e152482026biocng-BioCNGRFP.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RFP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="726"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RFP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/e152482026biocng-BioCNGConcessionAgreement.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="727"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>2026_MAWS_702997_1</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>Tuticorin Municipal Corporation</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>Municipal Administration and Water Supply </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Selection of a Concessionaire for establishment of 50 TPD Municipal Solid Waste-based Bio-CNG Plant at Thoothukudi under PPP Mode on DBFOT Basis</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 7, 2027, 3 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 8, 2027, 3:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Sept. 16, 2026, 11:30 a.m.</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>2026_MAWS_702997_1</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_maws_702997_1-bid5.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RFP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="755"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RFP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_maws_702997_1-CA.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              DCA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="756"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           DCA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          <div class="col-xl-12 p-4 tender-box mb-4">
+             <div class="row mb-2">
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Reference No</h3>
+                      <p>2026_EB_672585_1</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Organisation Name</h3>
+                      <p>TNEB</p>
+                   </div>
+                </div>
+                <div class="col-xl-4 col-lg-4">
+                   <div class="features-two__single-title mb-2">
+                      <h3 class="tender-title">Department Name</h3>
+                      <p>TNGECL </p>
+                   </div>
+                </div>
+             </div>
+             <div>
+                <div class="features-two__single-title mb-2">
+                   <h3 class="tender-title">Title</h3>
+                   <p>Request for Proposal for Selection of Developer for 1000 MW/6000 MWh Velimalai PSP in Kanyakumari District under MoP TBCB</p>
+                   <p>&nbsp;</p>
+                </div>
+             </div>
+             <div class="row mb-2">
+               
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Last Date to Submit</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 7, 2027, 2 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                   <div class="row">
+                      <div class="col-md-2" style="margin: auto;"><i class="fa fa-calendar ng-star-inserted" style="font-size: 20px; color: red;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Date &amp; time of opening of Technical Bid</h6>
+                         <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">Jan. 8, 2027, 2:30 p.m.</b>
+                      </div>
+                   </div>
+                </div>
+                
+                
+                <div class="col-xl-4 col-lg-4">
+                  <div class="row">
+                     <div class="col-md-2" style="margin: auto;"><i class="fas fa-calendar-alt" style="font-size: 20px; color: blue;">&nbsp;</i></div>
+                     <div class="col-md-10">
+                        <h6>Pre Bid Meeting Date</h6>
+                        <b style="font-size: 14px; font-family: 'Open Sans',sans-serif;">April 24, 2026, noon</b>
+                     </div>
+                  </div>
+               </div>
+               
+             </div>
+             <!-- <div class="row">
+                
+                <div class="col-xl-12 col-lg-12">
+                   <div class="row mb-2">
+                      <div class="col-md-1"><i class="fa fa-map-marker" style="color: green; font-size: 20px;">&nbsp;</i></div>
+                      <div class="col-md-10">
+                         <h6>Pre Bid Meeting Venue</h6>
+                         <p>2026_EB_672585_1</p>
+                      </div>
+                   </div>
+                </div>
+             </div> -->
+             <div class="row">
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_eb_672585_1-RFP.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              RfP
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="623"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           RfP
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_eb_672585_1-ISA.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              ISA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="624"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           ISA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_eb_672585_1-PSPA.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              PSPA
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="625"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           PSPA
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_eb_672585_1-dateextn.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              Corrigendum  Date Extension
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="652"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           Corrigendum  Date Extension
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+                
+                <div class="col-xl-3 col-lg-3 mb-2">
+                    <div class="row">
+                     <a href="/media/tender_documents/2026_eb_672585_1-Corrigendum111126.pdf" style="color: #ffffff;" target="_blank">
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                              Corrigendum Date Extension
+                        </div>
+                     </a>
+                     <!-- <a           
+                        data-toggle="modal" 
+                        data-target="#userID" 
+                        data-id="731"
+                        class="passingID"
+                        style="color: #ffffff;" 
+                        target="_blank">   
+                        <div class="col-md-12 ten-doc thm-btn p-3" style="width: 90%!important">
+                           Corrigendum Date Extension
+                        </div>
+                     </a> -->
+                    </div>
+                 </div>
+                
+
+             </div>
+          </div>
+          
+          
+       </div>
+    </div>
+ </section>
+
+ <div class="modal" id="userID" tabindex="-1" role="dialog">
+   <div class="modal-dialog modal-dialog-centered" role="document">
+       <div class="modal-content">
+           <div class="modal-header">
+               <h5 class="modal-title">User Details</h5>
+               <button style="float:right;" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                   <span aria-hidden="true">&times;</span>
+               </button>
+           </div>
+           <div class="modal-body">
+               <form id="post_form" method="post" enctype="multipart/form-data">
+                  <input type="hidden" name="csrfmiddlewaretoken" value="stHeArqa091yeGrvabxFlHb3tvdhG8u9w5hFiWxT49vetzmtq3eLDrOXhND3DhnI">
+                  <div class="row">
+                     <div class="col-xl-6 col-lg-6">
+                        <div class="comment-form__input-box">
+                           <div class="comment-form__input-box">
+                              <input type="text" class="alphaNumeric" required placeholder="Name" id="name" name="name">
+                              
+                           </div>
+                        </div>
+                  </div>
+                  <div class="col-xl-6 col-lg-6">
+                        <div class="comment-form__input-box">
+                           <div class="comment-form__input-box">
+                              <input type="text" class="alphaNumeric" required placeholder="Designation" id="designation" name="designation">
+                              
+                           </div>
+                        </div>
+                  </div>
+                  <div class="col-xl-12 col-lg-12">
+                        <div class="comment-form__input-box">
+                           <div class="comment-form__input-box">
+                              <input type="text" class="alphaNumeric" required placeholder="Company" id="company" name="company">
+                              
+                           </div>
+                        </div>
+                     </div>
+                     <div class="col-xl-12 col-lg-12">
+                           <div class="comment-form__input-box">
+                              <div class="comment-form__input-box">
+                                 <input type="hidden" class="form-control" name="attachId" id="attachId" value="">
+                                 <input type="email" required placeholder="Email" id="email" name="email">
+                                 
+                              </div>
+                           </div>
+                     </div>
+                  </div>
+                  <div class="row">
+                     <div class="col-xl-12 col-lg-12">
+                        <div class="text-right">
+                           <input type="submit" class="btn btn-primary" name="update" value="Update">
+                            
+                           
+                        </div>
+                     </div>
+                  </div>
+               </form>
+           </div>
+       </div>
+   </div>
+</div>
+<script src="/static/assets/js/jq.min.js"></script>
+<script src="/static/assets/js/boots.min.js"></script>
+<script src="/static/assets/js/sweetalert.min.js"></script>
+<script language="JavaScript">
+   $(document).on("click", ".passingID", function () {
+     var ids = $(this).data('id');
+     $(".modal-body #attachId").val( ids );
+   });
+
+   $(document).ready(function() {
+      
+       $('#post_form').on('submit', function (evt) {
+           var myBookId = $(this).data('id');
+           
+           evt.preventDefault();
+           $.ajax({
+               data: $(this).serialize(),
+               type: $(this).attr('method'),
+               url: '/en/update-user-details/',
+               success: function(response) {
+                  //alert(response['success']);
+                  swal({
+                     text : "Data Successfully Added", 
+                     icon : "success"
+                   });
+
+                  var element = document.getElementById("userID");
+                  element.classList.remove("in");
+                  document.getElementById("userID").style.display = "none";
+                  $("body").removeClass("modal-open");
+                  $('.modal-backdrop').remove();
+                  var link = document.createElement("a");
+                  link.download = response['doc'];
+                  link.href = "/media/"+response['doc'];
+                  link.click();
+               },
+               failure: function(res){
+                  alert(res);
+               }
+           });
+           
+       });
+   });
+</script>
+
+
+
+       
+        <!--Start Footer One-->
+        <footer class="footer-one">
+            <div class="footer-one__top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="footer-one__top-wrapper">
+                                <div class="footer-one__bg"></div>
+                                <div class="row">
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.1s">
+                                        <div class="footer-widget__column footer-widget__about">
+                                            <div class="footer-widget__about-logo">
+                                                <a href="#"></a>
+                                            </div>
+                                            <p class="footer-widget__about-text">TNIDB, 3rd Floor, CMDA Tower II, No.1, Gandhi Irwin Bridge Road, Egmore, Chennai – 600008. </p>
+                                            <div class="footer-widget__about-contact-box">
+                                                
+                                                <p class="phone"><a><i
+                                                    class="fas fa-phone-square-alt"></i></a>
+                                                    <a href="tel:04428550155">Ph : 044 - 28550155 </a>
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550255">Ph : 044 - 28550255 </a> 
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550355">Ph : 044 - 28550355 </a>
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550455">Ph : 044 - 28550455 </a></p>
+                                                
+                                                <p class="text"><a href="mailto:soinfra.findpt@tn.gov.in,fininfracell@gmail.com">
+                                                    <i class="fa fa-envelope"></i>soinfra.findpt@tn.gov.in, &emsp;fininfracell@gmail.com</a>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.3s">
+                                        <div class="footer-widget__column footer-widget__news">
+                                            <h2 class="footer-widget__title">News</h2>
+                                            <ul class="footer-widget__news-list" id="newsId">
+                                                                      
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-2 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.5s">
+                                        <div class="footer-widget__column footer-widget__explore">
+                                            <h2 class="footer-widget__title">Explore</h2>
+                                            <ul class="footer-widget__explore-list">
+                                                <li class="footer-widget__explore-list-item"><a href="#">Home</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/about-us/about-tnidb/">About Us</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/projects/tnidb-projects/">Projects</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/notifications/">Notification</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="#">Resources</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/ccp/">CCP</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/contact-us/">Contact Us</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-4 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.7s">
+                                        <div class="footer-widget__column footer-widget__newletter">
+                                            <h2 class="footer-widget__title">Newletter</h2>
+                                            <p class="footer-widget__newletter-text">Sign up now to get daily latest
+                                                news & updates from us</p>
+                                            <form class="subscribe-form" action="#">
+                                                <input type="email" id="sub_mailid" name="email" placeholder="Email address">
+                                                <button onClick="javascript: updateMail();" type="button">Go</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!--Start Footer One Bottom-->
+            <div class="footer-one__bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <div class="footer-one__bottom-inner">
+                                <div class="footer-one__bottom-text">
+                                    <p>
+                                        &copy; Copyright 2022 by <a href="#">Tamil Nadu Infrastructure Development Board</a>
+                                        <br>Developed by <a href="https://xenovex.com/" target="_blank" style="color:#f1cf69;">Xenovex
+                                            Technologies</a>
+                                    </p>
+                                </div>
+                               
+                            </div>
+                        </div>
+			<div class="col-xl-6">
+                            <div class="footer-one__bottom-inner" style="float:right;">
+                                <div class="footer-one__bottom-text">
+                                    <div align='center'><p><span>Visitors Count</span> &nbsp;&nbsp;<img src="https://hits.sh/tnidb.tn.gov.in.svg?style=flat-square&label=Visitors&color=ffc107" 
+                 alt="Visitor Counter" style="border:0;"></p></div>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Footer One Bottom-->
+        </footer>
+        <!--End Footer One-->
+
+
+    </div><!-- /.page-wrapper -->
+
+
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <!-- /.mobile-nav__overlay -->
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+            <div class="logo-box">
+                <a href="#" aria-label="logo image"></a>
+            </div>
+            <!-- /.logo-box -->
+            <div class="mobile-nav__container"></div>
+            <!-- /.mobile-nav__container -->
+
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="icon-letter"></i>
+                    <a href="mailto:soinfra.findpt@tn.gov.in,fininfracell@gmail.com">soinfra.findpt@tn.gov.in, <br/>fininfracell@gmail.com</a>
+                </li>
+                <li>
+                    <i class="icon-phone-call"></i>
+                    <a href="tel:04428550155
+                    ,tel:04428550255
+                    ,tel:04428550355
+                    ,tel:04428550455">04428550155,<br>04428550255,<br>04428550355,<br>04428550455</a>
+                </li>
+            </ul>
+            <!--<div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-facebook-square"></a>
+                    <a href="#" class="fab fa-pinterest-p"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                </div>
+            </div>-->
+        </div>
+        <!-- /.mobile-nav__content -->
+    </div>
+    <!-- /.mobile-nav__wrapper -->
+
+
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <!-- /.search-popup__overlay -->
+        <div class="search-popup__content">
+            <form action="#">
+                <label for="search" class="sr-only">search here</label><!-- /.sr-only -->
+                <input type="text" id="search" placeholder="Search Here..." />
+                <button type="submit" aria-label="search submit" class="thm-btn2">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+        <!-- /.search-popup__content -->
+    </div>
+    <!-- /.search-popup -->
+
+
+    <div class="modal" id="myModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chat bot</h5>
+                    <button style="float:right;" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-3 col-sm-12 col-12 img_ipad" style="padding-left: 0px;">
+                            <img src="/static/assets/images/chatbot.png" class="img_ipad" style="width: 185px;">
+                        </div>
+                        <div class="col-xl-9 col-md-9 col-sm-12 col-12">
+                            <iframe id="chatFrame" class="bot" src="/static/assets/Chat-bot/index.html" title="tnsacsbot" style="height: 350px;border: none;"></iframe>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/assets/js/modal-jquery.min.js"></script>
+    <script src="/static/assets/js/modal-boots.min.js"></script>
+
+    <img 
+        src="/static/assets/images/300x300.gif" 
+        data-toggle="modal" 
+        data-target="#myModal" 
+        class="img-fluid pull-right bottomright click" 
+        style="height:auto;width: 120px;margin:10px;border: 4px solid #85be00;border-radius: 100px;" 
+        >
+
+    
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="icon-right-arrow-2"></i></a>
+    
+    <script src="/static/assets/vendors/jquery/jquery-3.5.1.min.js"></script>
+    <script src="/static/assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/assets/vendors/jarallax/jarallax.min.js"></script>
+    <script src="/static/assets/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
+    <script src="/static/assets/vendors/jquery-appear/jquery.appear.min.js"></script>
+    <script src="/static/assets/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
+    <script src="/static/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
+    <script src="/static/assets/vendors/jquery-validate/jquery.validate.min.js"></script>
+    <script src="/static/assets/vendors/nouislider/nouislider.min.js"></script>
+    <script src="/static/assets/vendors/odometer/odometer.min.js"></script>
+    <script src="/static/assets/vendors/swiper/swiper.min.js"></script>
+    <script src="/static/assets/vendors/tiny-slider/tiny-slider.min.js"></script>
+    <script src="/static/assets/vendors/wnumb/wNumb.min.js"></script>
+    <script src="/static/assets/vendors/wow/wow.js"></script>
+    <script src="/static/assets/vendors/isotope/isotope.js"></script>
+    <script src="/static/assets/vendors/countdown/countdown.min.js"></script>
+    <script src="/static/assets/vendors/owl-carousel/owl.carousel.min.js"></script>
+    <script src="/static/assets/vendors/twentytwenty/twentytwenty.js"></script>
+    <script src="/static/assets/vendors/twentytwenty/jquery.event.move.js"></script>
+    <script src="/static/assets/vendors/parallax/parallax.min.js"></script>
+    <script src="/static/assets/vendors/tilt.js/tilt.jquery.js"></script>
+
+
+    <script src="http://maps.google.com/maps/api/js?key=AIzaSyATY4Rxc8jNvDpsK8ZetC7JyN4PFVYGCGM"></script>
+
+    <!-- template js -->
+    <script src="/static/assets/js/agriox.js"></script>
+    <script src="/static/assets/js/custom.js"></script>
+    <link
+      rel="stylesheet"
+      href="/static/assets/css/dataTable.min.css"
+    />
+    <script
+      src="/static/assets/js/dataTable.min.js"
+    ></script>
+    <script>
+        $(document).ready( function () {
+            $(":input").attr("autocomplete","off");
+            $(this).scrollTop(0);
+            
+            if(document.getElementById("myTable")){
+                $('#myTable').DataTable();
+            }if(document.getElementById("myTable_next")){
+                document.getElementById("myTable_next").innerHTML = ">>";
+            }if(document.getElementById("myTable_previous")){
+                document.getElementById("myTable_previous").innerHTML = "<<";
+            }
+            $('.alphaNumeric').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^a-zA-Z0-9\\-`.+:,@/\" ]/g))    
+                    return false;  
+                    
+            });
+            $('.numberOnly').keypress(function (e) {    
+                var charCode = (e.which) ? e.which : event.keyCode    
+                if (String.fromCharCode(charCode).match(/[^0-9]/g))    
+                    return false;                        
+            });
+            $('.phoneNumber').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^0-9+-]/g))
+                    return false;
+            });
+            var alphaobjects = $(".alphaNumeric");
+            var numberobjects = $(".numberOnly");
+            var mobileobjects = $(".phoneNumber");
+
+            for (var obj of alphaobjects) {
+                $("<span class='red'>Allowed Characters : -`.+,@/</span>").insertAfter(obj);
+                obj.maxLength = "200";
+            }
+            for (var objec of numberobjects) {
+                $("<span class='red'>Numbers Only Allowed</span>").insertAfter(objec);
+                objec.maxLength = "32";
+            }
+            for (var objec of mobileobjects) {
+                $("<span class='red'>Allowed Characters : 0-9 -+</span>").insertAfter(objec);
+                objec.maxLength = "14";
+            }
+
+            $("#myModal .close").click(function(){
+                document.getElementById('chatFrame').contentWindow.location.reload(true);
+            });
+        } );
+    </script>
+
+    <script type="text/javascript">
+        var applied = localStorage.getItem("applied") == "true";
+        function callblack() {
+            applied = true;
+            localStorage.setItem("applied", applied);
+            $('body, .page-header, .page-content .container .row.box, .projects-details, .schemes-timeline .inner-content').css("background", "#000000");
+            $('body, .page-header, .timeline-content, .schemes-timeline .description, .main-menu .main-menu__list > li > a, .stricky-header .main-menu__list > li > a').css("color", "#ffffff");
+            $('.testimonials-one__single-client-info.farmerlog').css("background", "#fff");
+            $('.offer-one__item').css("background", "#403d3dd1!important")
+            $('.features-three__list li p, .contact-page-person span, .contact-page__contact-info-list ul li .title span').css("color", "#fff");
+            $('h1, h2, h3, h4, h5, h6, .contact-page-person p').css("color", "#f1b52d");
+            $('.home-services .services-one__single').css("border", "1px solid #fff");
+            $('.product-review__item .product-review__item__content p, .marquee #divTAReviews').css("color", "#000");
+            
+            
+        }
+        function calloriginal() {
+            applied = false;
+            localStorage.setItem("applied", applied);
+            localStorage.clear();
+            location.reload();
+        }
+        $(document).ready(function(){
+
+            var innerhtml = "";
+
+            $('#newsId').append(innerhtml);
+
+            $.ajax({
+                type:"GET",
+                url: "/en/news-data/",
+                success: function( data )
+                {
+                    $("#newObj").val(data['model_obj'])
+                    for(i=0; i< (data['model_obj'].length); i++){
+                        
+                        innerhtml = innerhtml + `<li class="footer-widget__news-list-item">
+                                                   
+                                                    <div class="footer-widget__news-list-item-title">
+                                                        <p>`+data['model_obj'][i][2]+`</p>
+                                                        <h5>
+                                                            <a href="`+data['model_obj'][i][3]+`">
+                                                                `+data['model_obj'][i][1]+`
+                                                            </a>
+                                                        </h5>
+                                                    </div>
+                                                </li>`;
+                    }
+                
+                    $('#newsId').append(innerhtml);
+                },
+                failure: function(data){
+                    alert(data);
+                }
+            });
+            
+            $('a[href$=".pdf"]').prop('target', '_blank');
+            $('a[href^="http://"]').attr('target', '_blank');
+            $('a[href^="https://"]').attr('target', '_blank');
+
+            if (applied == true) {
+                    $('body, .page-header, .page-content .container .row.box, .projects-details, .schemes-timeline .inner-content').css("background", "#000000");
+                    $('body, .page-header, .timeline-content, .schemes-timeline .description, .main-menu .main-menu__list > li > a, .stricky-header .main-menu__list > li > a').css("color", "#ffffff");
+                    $('.testimonials-one__single-client-info.farmerlog').css("background", "#fff");
+                    $('.offer-one__item').css("background", "#403d3dd1!important")
+                    $('.features-three__list li p, .contact-page-person span, .contact-page__contact-info-list ul li .title span').css("color", "#fff");
+                    $('h1, h2, h3, h4, h5, h6, .contact-page-person p').css("color", "#f1b52d");
+                    $('.home-services .services-one__single').css("border", "1px solid #fff");
+                    $('.product-review__item .product-review__item__content p, .marquee #divTAReviews').css("color", "#000");
+                   
+            } else {
+                localStorage.clear();
+            }
+            
+            $("#agri.services-details__content.ser-tab").addClass("active");
+            $(".service-tabs li a").click(function(e){
+                e.preventDefault();
+            });
+
+            $(".service-tabs li").click(function(){
+                var tabid = $(this).find("a").attr("href");
+                var currenttab_id = $(tabid+" .tabs .tabs-list li:first").find("a").attr("href");;
+                
+                $(".service-tabs li,.service-tab div.ser-tab").removeClass("current");
+                $(".ser-tab").hide();
+                $(tabid).show();
+                $(this).addClass("current");
+
+                $(".tabs-list li,.tabs div.tab").removeClass("active");
+                $(".tab").hide();
+                $(currenttab_id).show();
+                $(tabid+" .tabs-list li:first").addClass("active");
+                
+                
+                
+			});	
+            $(".tabs-list li a").click(function(e){
+                    e.preventDefault();
+            });
+
+            $(".tabs-list li").click(function(){
+                var tabiid = $(this).find("a").attr("href");
+                $(".tabs-list li,.tabs div.tab").removeClass("active");
+                $(".tab").hide();
+                $(tabiid).show();
+                
+                $(this).addClass("active");
+
+            });
+
+        });
+        function showModal(){
+           
+            $('#myModal').show();
+        }
+
+        function updateMail(){
+            var mailid = $('#sub_mailid').val();
+            
+            $.ajax({
+                type:"GET",
+                url: "/en/update/email/"+mailid+"/",
+                success: function( data )
+                {
+                    alert(data['success']);
+                    $('#sub_mailid').val('');
+                },
+                failure: function(data){
+                    alert(data);
+                }
+            });
+
+        }
+    </script>
+    
+
+</body>
+
+</html>

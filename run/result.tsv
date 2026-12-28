@@ -1,0 +1,72 @@
+labour_go	404	0	text/html; charset=UTF-8	https://labour.tn.gov.in/go.php	0.9	Not Found
+labour_im	200	54200	text/html; charset=UTF-8	https://labour.tn.gov.in/imGOS.php	1.5	
+labour_list	200	69653	text/html; charset=UTF-8	https://labour.tn.gov.in/labour	1.5	
+labour_policy	200	58245	text/html; charset=UTF-8	https://labour.tn.gov.in/policy.php	1.5	
+labour_legal	200	53923	text/html; charset=UTF-8	https://labour.tn.gov.in/legal-metrology.php	1.5	
+labour_leg	200	54008	text/html; charset=UTF-8	https://labour.tn.gov.in/labourlegislation.php	1.5	
+labour_press	200	57634	text/html; charset=UTF-8	https://labour.tn.gov.in/Press-Release.php	1.5	
+labour_rules	200	53034	text/html; charset=UTF-8	https://labour.tn.gov.in/special_rules.php	1.5	
+labour_eodb	200	59887	text/html; charset=UTF-8	https://labour.tn.gov.in/ease_doing_bussiness.php	1.5	
+labour_codes	200	60861	text/html; charset=UTF-8	https://labour.tn.gov.in/Labour_Codes.php	1.5	
+des_pub	200	53923	text/html; charset=UTF-8	https://des.tn.gov.in/en/node/346	1.7	
+des_glance	200	27664	text/html; charset=UTF-8	https://des.tn.gov.in/node/387	1.3	
+des_about	200	30193	text/html; charset=UTF-8	https://des.tn.gov.in/en/node/168	1.3	
+des_admin	200	28675	text/html; charset=UTF-8	https://des.tn.gov.in/en/node/322	1.4	
+tnpdcl_map	200	47434	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/sitemap/	1.3	
+tnpdcl_news	200	70525	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/archived-news/	1.3	
+tnpdcl_press	200	44618	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/press-release/	1.3	
+tnpdcl_proc	200	47559	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/departments/purchase/procurement-policy/	1.3	
+tnpdcl_brap	200	49571	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/bcrap/	1.3	
+tnpdcl_citizen	200	45833	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/citizen-centric-reforms/	1.3	
+tnpdcl_tariff	200	43665	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/billing-services/schedules-tariff/	1.3	
+tnpdcl_terms	200	43935	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/terms-use/	1.3	
+tnidb_list	200	42382	text/html; charset=utf-8	https://tnidb.tn.gov.in/en/projects/view/list/	2.0	
+tnidb_proj	200	58026	text/html; charset=utf-8	https://tnidb.tn.gov.in/en/projects/tnidb-projects/	1.4	
+tnidb_notif	200	134545	text/html; charset=utf-8	https://tnidb.tn.gov.in/en/notifications/	1.6	
+tnidb_ccp	200	107682	text/html; charset=utf-8	https://tnidb.tn.gov.in/en/ccp/	1.5	
+tnrdc_news	200	35953	text/html; charset=UTF-8	https://tnrdc.com/news-notifications/	0.9	
+tnrdc_about	200	38626	text/html; charset=UTF-8	https://tnrdc.com/about-us/	0.8	
+tnrdc_tender	200	34920	text/html; charset=UTF-8	https://tnrdc.com/online-tenders/	0.8	
+tnrdc_sitemap	404	0	text/html; charset=UTF-8	https://tnrdc.com/wp-sitemap-posts-page-1.xml	0.8	Not Found
+sipcot_orders	0	0		https://sipcotweb.tn.gov.in/Allotment_order	20.3	robots: <urlopen error timed out>
+sipcot_projects	0	0		https://sipcotweb.tn.gov.in/Projects	20.3	robots: <urlopen error timed out>
+tngcc	200	579074	text/html; charset=UTF-8	https://tngcc.tn.gov.in/notifications-circulars/	3.9	
+tngcc_projects	200	232129	text/html; charset=UTF-8	https://tngcc.tn.gov.in/projects/	2.5	
+forests	0	0		https://forests.tn.gov.in/pages/view/Important_Govt._Orders	20.2	robots: <urlopen error timed out>
+cmwssb	0	0		https://cmwssb.tn.gov.in/projects-list	20.3	robots: <urlopen error timed out>
+tniuscbe	0	0		https://www.tniuscbe.org/go_urbandev.php	20.1	robots: <urlopen error timed out>
+twb	0	0		https://tn.gov.in/tntwb/govt_orders.html	0.7	robots: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: certificate has expired (_ssl.c:1081)>
+scd	0	0		https://scd.tn.gov.in/act_and_rules.php	0.7	robots: <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.
+pnd	200	47450	text/html; charset=UTF-8	https://pndschemes.tn.gov.in/tanii-depart.php	1.5	
+tidco	200	89800	text/html; charset=UTF-8	https://tidco.com/	1.0	
+cmrl	200	209552	text/html; charset=UTF-8	https://chennaimetrorail.org/	2.3	
+gcc	200	156439	text/html;charset=UTF-8	https://chennaicorporation.gov.in/gcc/	1.4	
+tnhb	0	0		https://tnhb.tn.gov.in/	20.3	robots: <urlopen error timed out>
+tntrade	200	235676	text/html; charset=utf-8	https://investingintamilnadu.com/	1.2	
+elcot	0	0		https://elcot.in/	20.1	robots: <urlopen error timed out>
+tnega	0	0		https://www.tnega.tn.gov.in/	20.3	robots: <urlopen error timed out>
+tnsdma	0	0		https://tnsdma.tn.gov.in/	20.3	robots: <urlopen error timed out>
+agri	0	0		https://www.tnagrisnet.tn.gov.in/	20.3	robots: <urlopen error timed out>
+agrimark	0	0		https://www.agrimark.tn.gov.in/	21.4	robots: <urlopen error timed out>
+schools	0	0		https://dse.tn.gov.in/	20.3	robots: <urlopen error timed out>
+tnschools	200	8513	text/html	https://tnschools.gov.in/	0.0	
+transport	0	0		https://tnsta.gov.in/	20.3	robots: <urlopen error timed out>
+socialwelfare	403	0		https://www.tnsocialwelfare.tn.gov.in/	1.0	robots.txt refused
+dph	0	0		https://www.tndphpm.com/	40.2	robots: <urlopen error [Errno 101] Network is unreachable>
+tnmsc	0	0		https://tnmsc.tn.gov.in/	20.3	robots: <urlopen error timed out>
+fisheries	0	0		https://www.fisheries.tn.gov.in/	20.3	robots: <urlopen error timed out>
+msme	0	0		https://www.msmetamilnadu.tn.gov.in/	0.2	robots: <urlopen error [Errno -2] Name or service not known>
+sidco	0	0		https://www.tansidco.tn.gov.in/	20.3	robots: <urlopen error timed out>
+tnsdc	0	0		https://www.tnskill.tn.gov.in/	20.3	robots: <urlopen error timed out>
+tnreginet	0	0		https://tnreginet.gov.in/	20.3	robots: <urlopen error timed out>
+tnrd	403	0		https://tnrd.tn.gov.in/	1.5	robots.txt refused
+tourism	0	0		https://www.tamilnadutourism.tn.gov.in/	20.3	robots: <urlopen error timed out>
+tneb	200	35442	text/html; charset=utf-8	https://www.tnebltd.org/en/tneb/	1.1	
+tngecl	200	55125	text/html; charset=utf-8	https://www.tngecl.org/en/greenenergy/	1.3	
+tantransco	200	36462	text/html; charset=utf-8	https://www.tantransco.org/en/tantransco/	1.0	
+d_ranipet	200	159498	text/html; charset=UTF-8	https://ranipet.nic.in/list-of-welfare-act-rules-guidelines-gos/	3.1	
+d_tiruvallur	200	162542	text/html; charset=UTF-8	https://tiruvallur.nic.in/actsrules/	2.1	
+d_salem	200	199947	text/html; charset=UTF-8	https://salem.nic.in/	1.3	
+d_madurai	200	212883	text/html; charset=UTF-8	https://madurai.nic.in/	1.4	
+d_coimbatore	200	213167	text/html; charset=UTF-8	https://coimbatore.nic.in/	1.3	
+d_perambalur	200	131841	text/html; charset=UTF-8	https://perambalur.nic.in/ddro-guidelines-and-gosddawo/	1.4	

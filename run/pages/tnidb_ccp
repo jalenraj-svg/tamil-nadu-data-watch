@@ -1,0 +1,1550 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+        <title>CCP</title>
+    
+    <!-- favicons Icons -->
+    <!-- <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png" />
+    <link rel="manifest" href="assets/images/favicons/site.webmanifest" /> -->
+    <meta name="description" content="Tamil Nadu Infrastructure Development Board" />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="/static/assets/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/animate/animate.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/animate/custom-animate.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/jarallax/jarallax.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/nouislider/nouislider.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/nouislider/nouislider.pips.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/odometer/odometer.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/swiper/swiper.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/icomoon-icons/style.css">
+    <link rel="stylesheet" href="/static/assets/vendors/tiny-slider/tiny-slider.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/reey-font/stylesheet.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/owl-carousel/owl.carousel.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/owl-carousel/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/twentytwenty/twentytwenty.css" />
+
+    <!-- template styles -->
+    <link rel="stylesheet" href="/static/assets/css/agriox.css" />
+
+    <!-- RTL CSS -->
+    <link rel="stylesheet" href="/static/assets/css/agriox-rtl.css">
+
+
+    
+
+
+    
+
+
+
+
+</head>
+
+<body>
+
+    
+    
+    <!-- <div class="preloader">
+        <img class="preloader__image" width="60" src="/static/assets/images/loader.png" alt="" />
+    </div>--> <!-- /.preloader -->
+    <div class="page-wrapper">
+
+        <header class="main-header main-header--one  clearfix">
+            <div class="main-header--one__wrapper">
+                <div class="main-header--one__top clearfix">
+                    <div class="auto-container">
+
+                        <div class="main-header--one__top-left">
+                            <div class="text">
+                                <p>Tamil Nadu Infrastructure Development Board</p>
+                                <p>தமிழ்நாடு உள்கட்டமைப்பு மேம்பாட்டு வாரியம்</p>
+                            </div>
+                            <div class="social-link clearfix">
+                                <ul>
+                                    <li><a id="btn-increase" title="Increase Font Size"> A <sup>+</sup></a></li>
+                                    <li><a id="btn-orig" title="Restore Default Font Size"> A </a></li>
+                                    <li><a id="btn-decrease" title="Decrease Font Size"> A<sup>-</sup></a></li>
+                                    <!-- <li><a href="#" onclick="javascript:callblack();" title="Dark Mode Icon"><i class="fa fa-adjust" title="Dark Mode"></i></a></li>
+                                    <li><a href="#" onclick="javascript:calloriginal();" title="Bright Mode Icon"><i class="fa fa-life-ring" title="Bright Mode"></i></a></li> -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="main-header--one__top-right clearfix">
+                            <ul>
+                                <!-- <li>
+                                    <div class="text">
+                                        <p><a class="thm-btn" href="#">தமிழ்</a></p>
+                                    </div>
+                                </li> -->
+                                <!-- <li>
+                                    <div class="icon">
+                                        <i class="fa fa-clock"></i>
+                                    </div>
+                                    <div class="text">
+                                        <p>Mon - Sat 8:00 - 6:30, Sunday - CLOSED</p>
+                                    </div>
+                                </li> -->
+                                <div class="contact-box">
+                                    <div class="text">
+                                        <p><a class="thm-btn" href="/en/accounts/login/">Login/Signup</a></p>
+                                        <a href=""></a>
+                                    </div>
+                                </div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-header--one__bottom clearfix">
+                    <div class="auto-container">
+                        <div class="main-header--one__bottom-inner">
+                            <nav class="main-menu main-menu--1">
+                                <div class="main-menu__inner">
+                                    <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
+
+                                    <div class="stricky-one-logo">
+                                        <div class="logo">
+                                            <a href="#">
+                                                <img class="dark-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                                <img class="light-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                                <!--<img class="light-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100">
+                                                <img class="dark-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100"> -->
+
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="main-header--one__bottom-left">
+                                        
+
+<ul class="main-menu__list">
+
+    <li class="">
+        
+        
+        <a href="/en/">Home</a>
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">About Us</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/about-tn/"><span>About TN</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/about-tnidb/"><span>About TNIDB</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/organizational-structure/"><span>Organizational  Structure</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/tnidb-projects/"><span>TNIDB Projects</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/legal-framework/"><span>Legal Framework</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/sectors/"><span>Sectors</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Funds</a>
+                    <ul>
+                        
+                            <li><a href="/en/about-us/funds/tnidf/">TNIDF</a></li>
+                        
+                            <li><a href="/en/about-us/funds/ppf/">PPF</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/annual-reports/"><span>Annual Reports</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/audit-reports/"><span>Audit Reports</span></a>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/notifications/">Notifications</a>
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">Resources</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/key-concepts/"><span>Key Concepts</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Reference Bid Documents</a>
+                    <ul>
+                        
+                            <li><a href="/en/knowledge-resources/rbd/rbd-library/">Library of Bid Document</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/rbd/template-rfp/">Template RFP for Consultant Selection</a></li>
+                        
+                            <li><a href="https://www.niti.gov.in/documents/model-agreements">Niti Ayog</a></li>
+                        
+                            <li><a href="https://www.pppinindia.gov.in/standardized-bidding-documents">PPP in India</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/ppp-toolkits/"><span>PPP Toolkits</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/template/"><span>Financial Analysis Template</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Submission Forms</a>
+                    <ul>
+                        
+                            <li><a href="/en/knowledge-resources/documents/ppff/">PPF</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/tnidf-tn/">TNIDF</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/project-concept-note/">Project Concept Note</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/feasibility-report/">DFR/DPR</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/bid-documents/">Bid Documents</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Project Pipeline</a>
+                    <ul>
+                        
+                            <li><a href="https://tnidb.tn.gov.in/media/filer_public/10/26/10265484-97e3-49a8-a73c-1d69959bf4b6/list_of_investment_ready_projects_as_on_31_march_2025.pdf">Investment Ready Projects as on 31st March 2025</a></li>
+                        
+                            <li><a href="https://tnidb.tn.gov.in/media/filer_public/1e/78/1e789a7e-72f9-4228-ba9c-c17848daa626/asset_monetization_pipeline_as_on_31st_march_2025.pdf">Asset Monetization Pipeline as on 31st March 2025</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">TNIDB Resources</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/ec/view/"><span>Empaneled Consultants</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="https://tnidb.tn.gov.in/media/filer_public/41/bd/41bd1787-d0a2-48a9-92df-8b21c1b10bfb/bp_no262_empanelment_of_legal_cum_audit_firms_dated_21012025.pdf"><span>Empanelled Audit/Legal Firms</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/tnidb-resources/handbook-for-practitioners/"><span>Handbook for Practitioners</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/tnidb-resources/tnidb-bid-document/"><span>TNIDB Bid Document</span></a>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/ccp/">CCP</a>
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/contact-us/">Contact Us</a>
+        
+    </li>
+
+</ul>
+
+
+                                    </div>
+                                    
+                                    <div class="stricky-one-logo">
+                                        <div class="logo">
+                                            <a href="#">
+                                                <img class="dark-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                                <img class="light-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </nav>
+
+                            <div class="main-header--one__bottom-middel">
+                                <div class="logo">
+                                    <a href="">
+                                        <img class="dark-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                       <!-- <img class="dark-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100"> -->
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="main-header--one__bottom-right clearfix">
+                                <!-- <div class="search-cart">
+                                    <a href="#" class="search search-toggler"><span
+                                            class="icon-magnifying-glass"></span></a>
+                                </div> -->
+                                <div class="logo">
+                                    <a href="">
+                                        <img class="dark-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <div class="stricky-header stricked-menu main-menu">
+            <div class="sticky-header__content">
+
+            </div><!-- /.sticky-header__content -->
+        </div><!-- /.stricky-header -->
+
+        
+        
+            
+            <section class="page-header clearfix landpic">
+<div class="container">
+<div class="page-header__inner text-center clearfix">
+<ul class="thm-breadcrumb">
+	<li><a href="#">Home</a></li>
+	<li>CCP</li>
+</ul>
+
+<h2>Chennai City Partnership Project (CCP)</h2>
+
+
+</div>
+</div>
+</section><section class="faq-one faq-one--faq faq-set"><div class="container">
+
+<div class="row">
+    
+        
+
+<div class="col col-12 col-sm-12 col-md-12 col-lg-12 col-xl-12">
+    
+        <div class="faq-one__accordions"><div class="accrodion-grp" data-grp-name="faq-one-accrodion"><div class="accrodion wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1000ms"><div class="accrodion-title">
+<h4>About CCP</h4>
+</div>
+
+<div class="accrodion-content">
+<div class="inner mt-2 mb-4 about-two__content-box-list-single">
+<p><b>The Chennai City Partnership Project (CCP) </b>has been envisaged by the Government of Tamil Nadu (GoTN) in association with the International Bank of Reconstruction and Development (IBRD) or the World Bank, which brings both financing and knowledge of the bank to support the transformation of the Capital city of Chennai.</p>
+
+<p>The partnership is seen as a programmatic engagement that is multi-phased and commences with a multi-sectoral operation—<b>the Chennai Sustainable Urban Services Program (C-SUSP)</b>—focusing on the institutional and financial changes that can drive significant improvements in delivery <i><b>in select services such as Mobility, Water and limited Municipal services</b></i> but will be scaled up across other services in subsequent phases</p>
+
+<h5 class="mt-4 mb-3">Vision for Transformation</h5>
+
+<p>The<b> Chennai Sustainable Urban Services Program (C-SUSP) is a </b><i><b>Multi-Sector Programme</b></i>, financed by the World Bank under its Program for Results Financing (PforR) framework and additionally involves co-financing by the Asian Infrastructure Investment Bank (AIIB).</p>
+
+<p>CCP will seek to enhance resilience, quality and sustainability of selected urban services in the Greater Chennai metropolitan area. This programme seeks to consolidate different pieces of ongoing initiatives and efforts and tries to pivot towards <b>service delivery</b> and <b>reform</b> by providing more integrated efforts towards service delivery and reforms and institutions. The overall vision for the program is to bring a transformation in Chennai Metropolitan Area (CMA) by focusing on the physical infrastructure on one hand and at the same time undertaking complementary efforts towards enhancing the service delivery aspect of the physical infrastructure</p>
+
+<h5 class="mt-4 mb-3">Key Feature of the Program</h5>
+
+<p>The PforR approach places a more <b>direct emphasis on the results</b> by making them the basis for disbursement of funds. The <b>Disbursements linked indicators (DLIs)</b> are designed focusing on the physical infrastructure to be developed on the one hand and basing the disbursement of funds upon achieving pre-agreed indicators or targeted impact on the associated service delivery component of the physical infrastructure.</p>
+
+<h5 class="mt-4 mb-3">Scope</h5>
+
+<p>The PforR Program will support and strengthen the implementation of the first phase of the government program by focusing on a core set of service delivery improvements across the identified service sectors with US $701millionin financing over 5 years (2021-2026). The main implementing agencies (IAs) under the program are:</p>
+
+<ul>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p style="text-align: justify;">Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB)</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p style="text-align: justify;">Greater Chennai Corporation (GCC)</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p style="text-align: justify;">Metropolitan Transport Corporation (MTC)</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p style="text-align: justify;">Water Resource Department, Government of Tamil Nadu (WRD)</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p style="text-align: justify;">Chennai Unified Metropolitan Transport Authority (CUMTA)</p>
+	</li>
+</ul>
+
+<p>The overall responsibility of coordination and monitoring of the programme is tasked with the Tamil Nadu Infrastructure Development (TNIDB) under the Finance Department.</p>
+
+<h5 class="mt-4 mb-3">The PforR <b>Program boundaries</b> are defined as follows:</h5>
+
+<ol type="i">
+	<li>
+	<p><b>Services.</b> The Program covers all the identified service sectors under the Government program including (i) health; (ii) municipal SWM; (iii) urban mobility, with a focus on strengthening bus service delivery, municipal pedestrian infrastructure, and women’s safety in public spaces; and (iv) WRM and urban WSS. In each of these, the Program covers a subset of activities and investments supported under the government program. A key difference between the government program and PforR is that the latter prioritizes support for institutional changes and new models of service delivery, leaving some of the more traditional investment approaches to the broader government program.</p>
+	</li>
+	<li>
+	<p><b>Duration.</b> The Program will be implemented over 5 years (2021–26).</p>
+	</li>
+	<li>
+	<p><b>Financing support.</b> The total Program budget is US $701million, with US $ 150 million from IBRD, potential co-financing of US $150 million from the Asian Infrastructure Investment Bank (AIIB), and US $401 million as counterpart funding from GoTN and or the Implementing Agencies.</p>
+	</li>
+	<li>
+	<p><b>Geographical coverage.</b> The Program covers the CMA region. Among the ULBs, there is a special focus on GCC, as the largest and economically most important ULB in CMA.</p>
+	</li>
+</ol>
+</div>
+</div></div><div class="accrodion wow fadeInUp" data-wow-delay="100ms" data-wow-duration="1000ms"><div class="accrodion-title">
+<h4>RESULT AREAS AND DLIS</h4>
+</div>
+
+<div class="accrodion-content">
+<div class="inner mt-2 mb-4 about-two__content-box-list-single">
+<p>The objective of the Program is to strengthen institutions and improve quality and financial sustainability of selected urban services in the Chennai Metropolitan Area.</p>
+
+<p>The Program consists of the following activities:</p>
+
+<p><i><b>Results Area 1: Strengthening institutions</b></i></p>
+
+<ul>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Strengthening the human resource capacity of GCC through revision of its staffing norms and cadre structure, strengthening of its recruitment process, and enhancement of opportunities for women.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Operationalizing and strengthening the CUMTA as the key coordinating agency for urban mobility services across bus, metro, rail, road, and pedestrian services and infrastructure through the provision of the resources needed (such as staff, assistance to develop a strategic vision plan (i.e., the Comprehensive Mobility Plan) for its implementation, oversight and budgetary allocation.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Supporting the establishment of a water regulatory authority with powers to coordinate water resource planning and management as well as improve water security.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Enabling the adoption of an e-procurement system by GCC and CMWSSB, though the preparation of e-procurement roadmaps, contract management modules and public disclosure of contract awards.</p>
+	</li>
+</ul>
+
+<p><i><b>Results Area 2: Enhancing the quality of urban services</b></i></p>
+
+<ul>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Improving the quality of and access to public health services with a focus on comprehensive primary health care through provision of support to GCC in the development and implementation of a comprehensive strategy and operational plan, expansion of access to comprehensive primary health care services in UPHCs, the strengthening of disease surveillance systems and development of a comprehensive digital health system in GCC.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Strengthening the planning and management of municipal solid waste services and reducing waste generation through improved recycling and resource recovery from dry waste.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Supporting the integrated planning and delivery of safe streets, urban space and utility infrastructure lines including through the setting up of a gender lab.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Implementing performance-based contracts for the expansion and/or improvement in delivery of bus services in CMA and WSS services in GCC area.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Improving efficiency, quality, inclusiveness and sustainability of WSS services through measures that include bulk water metering, establishing baseline on non-revenue water, increasing water-supply connections and institutional strengthening of CMWSSB.</p>
+	</li>
+</ul>
+
+<p><i><b>Results Area 3: Improving financial sustainability of service agencies</b></i></p>
+
+<ul>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Strengthening GCC’s financial resource base to meet its service delivery expenditures in solid waste, public health and other key municipal services through the development and implementation of an action plan to enhance own-source revenue that includes improvements in administration of property tax and fees for services such as solid waste management and parking.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Improving O&amp;M cost recovery of WSS services delivered by CMWSSB through policy reforms for WSS services, adoption of energy efficiency measures and improvements in the billing, collection and financial management systems.</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>Improving revenues and establishing transparent viability gap funding mechanisms for MTC through improvements in its cost recovery ratio and non-fare revenue streams as well as adoption of a transparent approach by the government to deliver financing to cover service delivery costs.</p>
+	</li>
+</ul>
+
+<h5 class="mt-4 mb-3"><strong><em>DISBURSEMENT LINKED INDICATORS (DLIs)</em></strong></h5>
+
+<ul>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #1: Reduction in vacancy rates of Group A&amp;B cadre of GCC to enhance professional capability</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #2: Operationalization of CUMTA with enhanced capacity and control over sector budget allocation to oversee urban mobility in the metropolitan areas</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #3: Strengthened institutions for coordinated water management and security</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #4: Enhance efficiency and transparency of public procurement in GCC and CMWSSB</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #5: GCC's health system strengthened through improved access to services and quality of care</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #6: Performance-based contracts for bus service delivery to enhance quantity and quality of bus services</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #7: Improved operational efficiency in water supply</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #8: Improved access to water supply</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI #9: Percentage increase in GCC annual own-source-revenues</p>
+	</li>
+	<li>
+	<div class="icon" style="text-align: justify;"><i class="fa fa-check-circle"> </i></div>
+
+	<p>DLI # 10: Improved financial sustainability and operational efficiency of WSS services</p>
+	</li>
+</ul>
+</div>
+</div></div><div class="accrodion wow fadeInUp" data-wow-delay="100ms" data-wow-duration="1000ms"><div class="accrodion-title">
+<h4>PROGRAM INSTITUTIONAL FRAMEWORK</h4>
+</div>
+
+<div class="accrodion-content">
+<div class="inner mt-2 mb-4 about-two__content-box-list-single">
+<p style="text-align: justify;">The Program’s institutional framework comprises of a two-tiered government system comprising state level and local level institutions and will be aligned with existing accountability relationships. At the state level, TNIDB, reporting to the state’s Finance Department (FD), is the Program coordination agency.</p>
+
+<p style="text-align: justify;">A Program Management Unit (PMU) under TNIDB has been formed for this program, with CEO TNIDB designated as the ex-officio Program Director. TNIDB will be responsible for carrying out Program monitoring, coordination and reporting activities and will coordinate closely with the Independent Verification Agency (IVA) on achievement of DLIs by the sector agencies. To facilitate and support implementation, TNIDB will coordinate with the relevant line departments, that is, the Departments of Municipal Administration and Water Supply (MAWS), Urban Development and Housing, PWD, Transport, and Health.</p>
+
+<p style="text-align: justify;">The main implementing agencies (IAs) are CMWSSB, MTC, WRD, GCC and, after operationalization, the CUMTA. The IAs are responsible for implementing the Program activities in their respective sectors and achieving the required results. In each IA, a nodal officer is designated for Program implementation and necessary technical expertise will be mobilized to ensure timely implementation.</p>
+
+<p style="text-align: justify;">GoTN vide G.O.Ms. No 34 of the Finance (Infrastructure Cell) Department dated 02.02.2022 has constituted a Program Steering Committee (PSC) under the Chairmanship of the Chief Secretary for strategic oversight, policy direction and monitoring of the Program. The PSC has the following representation.</p>
+
+<table cellpadding="7" cellspacing="0" class="table table-responsive" style="font-size: 16px;">
+	<tbody>
+		<tr>
+			<td style="text-align: justify;">1.</td>
+			<td style="text-align: justify;">Chief Secretary to Government</td>
+			<td style="text-align: justify;">Chairman</td>
+		</tr>
+		<tr>
+			<td style="text-align: justify;">2.</td>
+			<td style="text-align: justify;">Additional Chief Secretary to Government/ Principal Secretary to Government, Finance Department</td>
+			<td style="text-align: justify;">Member</td>
+		</tr>
+		<tr>
+			<td style="text-align: justify;">3.</td>
+			<td style="text-align: justify;">Additional Chief Secretary / Principal Secretary/ Secretary to Government, Municipal Administration and Water Supply Department</td>
+			<td style="text-align: justify;">Member</td>
+		</tr>
+		<tr>
+			<td style="text-align: justify;">4.</td>
+			<td style="text-align: justify;">Additional Chief Secretary / Principal Secretary/ Secretary to Government, Transport Department</td>
+			<td style="text-align: justify;">Member</td>
+		</tr>
+		<tr>
+			<td style="text-align: justify;">5.</td>
+			<td style="text-align: justify;">Additional Chief Secretary / Principal Secretary/ Secretary to Government, Water Resources Department</td>
+			<td style="text-align: justify;">Member</td>
+		</tr>
+		<tr>
+			<td style="text-align: justify;">6.</td>
+			<td style="text-align: justify;">Additional Chief Secretary to Government/ Principal Secretary to Government, Health &amp; Family Welfare Department</td>
+			<td style="text-align: justify;">Member</td>
+		</tr>
+		<tr>
+			<td style="text-align: justify;">7.</td>
+			<td style="text-align: justify;">Chief Executive Officer, TNIDB/Program Director, Program Management Unit</td>
+			<td style="text-align: justify;">Member Secretary</td>
+		</tr>
+		<tr>
+			<td style="text-align: justify;">8.</td>
+			<td>
+			<p style="text-align: justify;">Heads of Implementing Agencies</p>
+
+			<ul>
+				<li style="text-align: justify;">Water Resources Department</li>
+				<li style="text-align: justify;">Greater Chennai Corporation</li>
+				<li style="text-align: justify;">Metropolitan Transport Corporation (Chennai division) Ltd.</li>
+				<li style="text-align: justify;">Chennai Metro Water Supply &amp; Sewerage Board</li>
+			</ul>
+			</td>
+			<td style="text-align: justify;">Member</td>
+		</tr>
+		<tr>
+			<td style="text-align: justify;">9.</td>
+			<td style="text-align: justify;">Nodal Officers from the Implementing Agencies concerned</td>
+			<td style="text-align: justify;">Nodal Officers</td>
+		</tr>
+	</tbody>
+</table>
+
+<p><img alt="" class="img-fluid" src="/static/assets/images/FlowChart.png"></p>
+</div>
+</div></div><div class="accrodion wow fadeInUp" data-wow-delay="100ms" data-wow-duration="1000ms"><div class="accrodion-title">
+<h4>IVA DASHBOARD</h4>
+</div>
+
+<div class="accrodion-content">
+<div class="inner mt-2 mb-4 about-two__content-box-list-single">
+<p style="text-align: justify;">Click on this link for CCP Dashboard - <a href="https://ccppiva.org/login"><strong>https://ccppiva.org/login</strong></a></p>
+</div>
+</div></div><div class="accrodion wow fadeInUp" data-wow-delay="100ms" data-wow-duration="1000ms"><div class="accrodion-title">
+<h4>COMPLETED PROCUREMENTS</h4>
+</div>
+
+<div class="accrodion-content">
+<div class="inner mt-2 mb-4 about-two__content-box-list-single">
+<table align="left" class="MsoTableGrid" style="width: 988px; border-collapse: collapse; border: none; margin-left: 9px; margin-right: 9px;" width="988">
+	<thead>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: 1px solid black; border-right: 1px solid black; border-left: 1px solid black;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><b><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">S No</span></span></b></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: 1px solid black; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><b><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Implementing Agency</span></span></b></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: 1px solid black; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><b><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Name of Procurement  </span></span></b></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: 1px solid black; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><b><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Nature of Work</span></span></b></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: 1px solid black; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><b><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Activity</span></span></b></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: 1px solid black; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><b><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Selected Agency</span></span></b></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: 1px solid black; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><b><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Contract Signing Date</span></span></b></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: 1px solid black; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><b><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Contract Value</span></span></b></span></span></span></p>
+			</td>
+		</tr>
+	</thead>
+	<tbody>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol>
+				<li style="margin-top: 8px; margin-bottom: 8px;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;" valign="top">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Project Management consultant for the work of “Designing, preparing detailed project report, cost estimate, and bid documents, assisting Chennai Metropolitan Water Supply and Sewerage Board in the bid process and bid evaluation, monitoring the implementation and assisting in the commissioning of work of Improvement of existing water distribution network in all the water distribution system in Areas-X and Area-XIII” </span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Consultancy</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">DLI-7.2</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/s Water Corporation of Odisha (WATCO)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">09.06.2023</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">4.5% of final approved DPR cost estimate</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="2">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Supply, Installation and Commissioning of Electromagnetic Flow meters with IoT Technology based data transfer facility and allied works in CMWSSB Water treatment plants, Water Distribution Stations, and filling stations including five years comprehensive Operation &amp; maintenance.</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Works</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">DLR 7.2</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/s KS Smart Solutions Private Limited in consortium with M/s Indexel Engineering Private Limited</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">24.11.2023</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">INR 44,92,52,739.04 (Including GST)</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="3">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Develop a robust baseline to measure the current levels of access to Water supply services – both quantity and quality – available to Households in the 15 areas in the Chennai city area that falls under the Jurisdiction of the Greater Chennai Corporation (GCC) and CMWSSB’s Operational and financial performance</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Consultancy</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">DLR 8.1</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/s DRA Consultants Limited in JV with M/s LinPico Sarl and M/s Steady-Taps Consulting (OPL) Pvt. Ltd. </span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">29.05.2023 (Date of Work Order)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">INR 4,24,73,362.50 (Inclusive of GST @ 18%)</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="4">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Chennai Unified Metropolitan Transport Authority (CUMTA)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Selection of Consultant for updating the Comprehensive Mobility Plan for Chennai Metropolitan Area (5904 sq. km)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Consultancy</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">DLR 2.2</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/s. Systra MVA Consulting (India) Pvt. Ltd.,</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">06.03.2023</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">INR  4,06,55,141</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="5">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Greater Chennai Corporation (GCC)/Gender Lab</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Safe stops- Inclusive bus stops- A study to study top 10 MTC bus routes used by women</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Consultancy</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">RA 1: Reduction in women feeling unsafe in buses and public spaces</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/S Ipsos Research Pvt. Ltd</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">LOA issued on 07.03.2024</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">INR 28, 11, 940</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="6">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Greater Chennai Corporation (GCC)/Gender Lab</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Empower space: Co-designing gender inclusive Urban Environments</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Consultancy</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">RA 1: Reduction in women feeling unsafe in buses and public spaces</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/S Design Co Lab</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">LOA issued on 07.03.2024</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">INR 13,59,360/-</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="7">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Greater Chennai Corporation (GCC)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Construction of Pedestrian Plaza along Khader Nawaz Khan (KNK) road in Division 111, Zone -IX under Mega Street Project</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Works</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">RA 3: Increased availability of pedestrian-friendly multi utility streets</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/s. JS and Sons</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">LOA issued on 20.07.2023</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">INR 14,84,60,400</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="8">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Greater Chennai Corporation (GCC)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Construction of Pedestrian Plaza along Monegar Choultry (MC) road in Division 51, Zone -V under Mega Street Project</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Works</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">RA 3: Increased availability of pedestrian-friendly multi utility streets</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">.M/s. Thomas Iyya Durai Infrastructure Pvt. Ltd.,</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">LOA issued on 01.09.2023</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">INR 22,03,74,010</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="9">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Metropolitan Transport Corporation (MTC)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Selection of Transaction Advisory (TA) for procuring 500 e-buses under GCC model</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Consultancy</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">DLR 6.2</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/s Delhi Integrated Multi-Modal Transit System Limited (DIMTS)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">06.11.2023</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Rs. 70,69,307 (Including GST)</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="10">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Metropolitan Transport Corporation (MTC)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Request for proposal for selection of an agency for conducting baseline and annual user satisfaction surveys on service level and quality of MTC bus services in Chennai Metropolitan Area </span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Consultancy</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;" valign="top">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">RA-2</span></span><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;"> Improvement in service delivery performance of MTC, disaggregated by gender and vulnerable groups</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M</span></span><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">/s IPSOS Research Private Ltd</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">04.03.2024</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Rs. 95,56,400 (Excluding GST)</span></span></span></span></span></p>
+			</td>
+		</tr>
+		<tr>
+			<td style="border-bottom: 1px solid black; width: 41px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: 1px solid black;">
+			<ol start="11">
+				<li align="center" style="margin-top: 8px; margin-bottom: 8px; text-align: center;"> </li>
+			</ol>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 102px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Metropolitan Transport Corporation (MTC)</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 310px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;" valign="top">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Request for proposal (RFP) for selection of a consulting firm to operate Program management unit (PMU) in Metropolitan Transport Corporation (Chennai) Ltd.</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 113px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Consultancy</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 104px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Program Management Unit</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 111px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">M/s </span></span>Deloitte<span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;"> Touche Tohmatsu India LLP</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 96px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p align="center" style="text-align: center; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">01.04.2024</span></span></span></span></span></p>
+			</td>
+			<td style="border-bottom: 1px solid black; width: 110px; padding: 0cm 7px 0cm 7px; border-top: none; border-right: 1px solid black; border-left: none;">
+			<p style="text-align: justify; margin-top: 4px; margin-bottom: 4px;"><span style="font-size: 10pt;"><span style="line-height: 115%;"><span style='font-family: "Times New Roman",serif;'><span lang="EN-US" style="font-size: 11.0pt;"><span style="line-height: 115%;">Rs. 6,08, 59,012.50 (Exclusive of GST) (For 4 years)</span></span></span></span></span></p>
+			</td>
+		</tr>
+	</tbody>
+</table>
+
+<p style="text-align: justify;"> </p>
+</div>
+</div></div></div></div>
+    
+</div>
+
+    
+</div>
+</div></section>
+            
+        
+
+
+       
+        <!--Start Footer One-->
+        <footer class="footer-one">
+            <div class="footer-one__top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="footer-one__top-wrapper">
+                                <div class="footer-one__bg"></div>
+                                <div class="row">
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.1s">
+                                        <div class="footer-widget__column footer-widget__about">
+                                            <div class="footer-widget__about-logo">
+                                                <a href="#"></a>
+                                            </div>
+                                            <p class="footer-widget__about-text">TNIDB, 3rd Floor, CMDA Tower II, No.1, Gandhi Irwin Bridge Road, Egmore, Chennai – 600008. </p>
+                                            <div class="footer-widget__about-contact-box">
+                                                
+                                                <p class="phone"><a><i
+                                                    class="fas fa-phone-square-alt"></i></a>
+                                                    <a href="tel:04428550155">Ph : 044 - 28550155 </a>
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550255">Ph : 044 - 28550255 </a> 
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550355">Ph : 044 - 28550355 </a>
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550455">Ph : 044 - 28550455 </a></p>
+                                                
+                                                <p class="text"><a href="mailto:soinfra.findpt@tn.gov.in,fininfracell@gmail.com">
+                                                    <i class="fa fa-envelope"></i>soinfra.findpt@tn.gov.in, &emsp;fininfracell@gmail.com</a>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.3s">
+                                        <div class="footer-widget__column footer-widget__news">
+                                            <h2 class="footer-widget__title">News</h2>
+                                            <ul class="footer-widget__news-list" id="newsId">
+                                                                      
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-2 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.5s">
+                                        <div class="footer-widget__column footer-widget__explore">
+                                            <h2 class="footer-widget__title">Explore</h2>
+                                            <ul class="footer-widget__explore-list">
+                                                <li class="footer-widget__explore-list-item"><a href="#">Home</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/about-us/about-tnidb/">About Us</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/projects/tnidb-projects/">Projects</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/notifications/">Notification</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="#">Resources</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/ccp/">CCP</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/contact-us/">Contact Us</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-4 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.7s">
+                                        <div class="footer-widget__column footer-widget__newletter">
+                                            <h2 class="footer-widget__title">Newletter</h2>
+                                            <p class="footer-widget__newletter-text">Sign up now to get daily latest
+                                                news & updates from us</p>
+                                            <form class="subscribe-form" action="#">
+                                                <input type="email" id="sub_mailid" name="email" placeholder="Email address">
+                                                <button onClick="javascript: updateMail();" type="button">Go</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!--Start Footer One Bottom-->
+            <div class="footer-one__bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <div class="footer-one__bottom-inner">
+                                <div class="footer-one__bottom-text">
+                                    <p>
+                                        &copy; Copyright 2022 by <a href="#">Tamil Nadu Infrastructure Development Board</a>
+                                        <br>Developed by <a href="https://xenovex.com/" target="_blank" style="color:#f1cf69;">Xenovex
+                                            Technologies</a>
+                                    </p>
+                                </div>
+                               
+                            </div>
+                        </div>
+			<div class="col-xl-6">
+                            <div class="footer-one__bottom-inner" style="float:right;">
+                                <div class="footer-one__bottom-text">
+                                    <div align='center'><p><span>Visitors Count</span> &nbsp;&nbsp;<img src="https://hits.sh/tnidb.tn.gov.in.svg?style=flat-square&label=Visitors&color=ffc107" 
+                 alt="Visitor Counter" style="border:0;"></p></div>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Footer One Bottom-->
+        </footer>
+        <!--End Footer One-->
+
+
+    </div><!-- /.page-wrapper -->
+
+
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <!-- /.mobile-nav__overlay -->
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+            <div class="logo-box">
+                <a href="#" aria-label="logo image"></a>
+            </div>
+            <!-- /.logo-box -->
+            <div class="mobile-nav__container"></div>
+            <!-- /.mobile-nav__container -->
+
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="icon-letter"></i>
+                    <a href="mailto:soinfra.findpt@tn.gov.in,fininfracell@gmail.com">soinfra.findpt@tn.gov.in, <br/>fininfracell@gmail.com</a>
+                </li>
+                <li>
+                    <i class="icon-phone-call"></i>
+                    <a href="tel:04428550155
+                    ,tel:04428550255
+                    ,tel:04428550355
+                    ,tel:04428550455">04428550155,<br>04428550255,<br>04428550355,<br>04428550455</a>
+                </li>
+            </ul>
+            <!--<div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-facebook-square"></a>
+                    <a href="#" class="fab fa-pinterest-p"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                </div>
+            </div>-->
+        </div>
+        <!-- /.mobile-nav__content -->
+    </div>
+    <!-- /.mobile-nav__wrapper -->
+
+
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <!-- /.search-popup__overlay -->
+        <div class="search-popup__content">
+            <form action="#">
+                <label for="search" class="sr-only">search here</label><!-- /.sr-only -->
+                <input type="text" id="search" placeholder="Search Here..." />
+                <button type="submit" aria-label="search submit" class="thm-btn2">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+        <!-- /.search-popup__content -->
+    </div>
+    <!-- /.search-popup -->
+
+
+    <div class="modal" id="myModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chat bot</h5>
+                    <button style="float:right;" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-3 col-sm-12 col-12 img_ipad" style="padding-left: 0px;">
+                            <img src="/static/assets/images/chatbot.png" class="img_ipad" style="width: 185px;">
+                        </div>
+                        <div class="col-xl-9 col-md-9 col-sm-12 col-12">
+                            <iframe id="chatFrame" class="bot" src="/static/assets/Chat-bot/index.html" title="tnsacsbot" style="height: 350px;border: none;"></iframe>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/assets/js/modal-jquery.min.js"></script>
+    <script src="/static/assets/js/modal-boots.min.js"></script>
+
+    <img 
+        src="/static/assets/images/300x300.gif" 
+        data-toggle="modal" 
+        data-target="#myModal" 
+        class="img-fluid pull-right bottomright click" 
+        style="height:auto;width: 120px;margin:10px;border: 4px solid #85be00;border-radius: 100px;" 
+        >
+
+    
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="icon-right-arrow-2"></i></a>
+    
+    <script src="/static/assets/vendors/jquery/jquery-3.5.1.min.js"></script>
+    <script src="/static/assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/assets/vendors/jarallax/jarallax.min.js"></script>
+    <script src="/static/assets/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
+    <script src="/static/assets/vendors/jquery-appear/jquery.appear.min.js"></script>
+    <script src="/static/assets/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
+    <script src="/static/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
+    <script src="/static/assets/vendors/jquery-validate/jquery.validate.min.js"></script>
+    <script src="/static/assets/vendors/nouislider/nouislider.min.js"></script>
+    <script src="/static/assets/vendors/odometer/odometer.min.js"></script>
+    <script src="/static/assets/vendors/swiper/swiper.min.js"></script>
+    <script src="/static/assets/vendors/tiny-slider/tiny-slider.min.js"></script>
+    <script src="/static/assets/vendors/wnumb/wNumb.min.js"></script>
+    <script src="/static/assets/vendors/wow/wow.js"></script>
+    <script src="/static/assets/vendors/isotope/isotope.js"></script>
+    <script src="/static/assets/vendors/countdown/countdown.min.js"></script>
+    <script src="/static/assets/vendors/owl-carousel/owl.carousel.min.js"></script>
+    <script src="/static/assets/vendors/twentytwenty/twentytwenty.js"></script>
+    <script src="/static/assets/vendors/twentytwenty/jquery.event.move.js"></script>
+    <script src="/static/assets/vendors/parallax/parallax.min.js"></script>
+    <script src="/static/assets/vendors/tilt.js/tilt.jquery.js"></script>
+
+
+    <script src="http://maps.google.com/maps/api/js?key=AIzaSyATY4Rxc8jNvDpsK8ZetC7JyN4PFVYGCGM"></script>
+
+    <!-- template js -->
+    <script src="/static/assets/js/agriox.js"></script>
+    <script src="/static/assets/js/custom.js"></script>
+    <link
+      rel="stylesheet"
+      href="/static/assets/css/dataTable.min.css"
+    />
+    <script
+      src="/static/assets/js/dataTable.min.js"
+    ></script>
+    <script>
+        $(document).ready( function () {
+            $(":input").attr("autocomplete","off");
+            $(this).scrollTop(0);
+            
+            if(document.getElementById("myTable")){
+                $('#myTable').DataTable();
+            }if(document.getElementById("myTable_next")){
+                document.getElementById("myTable_next").innerHTML = ">>";
+            }if(document.getElementById("myTable_previous")){
+                document.getElementById("myTable_previous").innerHTML = "<<";
+            }
+            $('.alphaNumeric').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^a-zA-Z0-9\\-`.+:,@/\" ]/g))    
+                    return false;  
+                    
+            });
+            $('.numberOnly').keypress(function (e) {    
+                var charCode = (e.which) ? e.which : event.keyCode    
+                if (String.fromCharCode(charCode).match(/[^0-9]/g))    
+                    return false;                        
+            });
+            $('.phoneNumber').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^0-9+-]/g))
+                    return false;
+            });
+            var alphaobjects = $(".alphaNumeric");
+            var numberobjects = $(".numberOnly");
+            var mobileobjects = $(".phoneNumber");
+
+            for (var obj of alphaobjects) {
+                $("<span class='red'>Allowed Characters : -`.+,@/</span>").insertAfter(obj);
+                obj.maxLength = "200";
+            }
+            for (var objec of numberobjects) {
+                $("<span class='red'>Numbers Only Allowed</span>").insertAfter(objec);
+                objec.maxLength = "32";
+            }
+            for (var objec of mobileobjects) {
+                $("<span class='red'>Allowed Characters : 0-9 -+</span>").insertAfter(objec);
+                objec.maxLength = "14";
+            }
+
+            $("#myModal .close").click(function(){
+                document.getElementById('chatFrame').contentWindow.location.reload(true);
+            });
+        } );
+    </script>
+
+    <script type="text/javascript">
+        var applied = localStorage.getItem("applied") == "true";
+        function callblack() {
+            applied = true;
+            localStorage.setItem("applied", applied);
+            $('body, .page-header, .page-content .container .row.box, .projects-details, .schemes-timeline .inner-content').css("background", "#000000");
+            $('body, .page-header, .timeline-content, .schemes-timeline .description, .main-menu .main-menu__list > li > a, .stricky-header .main-menu__list > li > a').css("color", "#ffffff");
+            $('.testimonials-one__single-client-info.farmerlog').css("background", "#fff");
+            $('.offer-one__item').css("background", "#403d3dd1!important")
+            $('.features-three__list li p, .contact-page-person span, .contact-page__contact-info-list ul li .title span').css("color", "#fff");
+            $('h1, h2, h3, h4, h5, h6, .contact-page-person p').css("color", "#f1b52d");
+            $('.home-services .services-one__single').css("border", "1px solid #fff");
+            $('.product-review__item .product-review__item__content p, .marquee #divTAReviews').css("color", "#000");
+            
+            
+        }
+        function calloriginal() {
+            applied = false;
+            localStorage.setItem("applied", applied);
+            localStorage.clear();
+            location.reload();
+        }
+        $(document).ready(function(){
+
+            var innerhtml = "";
+
+            $('#newsId').append(innerhtml);
+
+            $.ajax({
+                type:"GET",
+                url: "/en/news-data/",
+                success: function( data )
+                {
+                    $("#newObj").val(data['model_obj'])
+                    for(i=0; i< (data['model_obj'].length); i++){
+                        
+                        innerhtml = innerhtml + `<li class="footer-widget__news-list-item">
+                                                   
+                                                    <div class="footer-widget__news-list-item-title">
+                                                        <p>`+data['model_obj'][i][2]+`</p>
+                                                        <h5>
+                                                            <a href="`+data['model_obj'][i][3]+`">
+                                                                `+data['model_obj'][i][1]+`
+                                                            </a>
+                                                        </h5>
+                                                    </div>
+                                                </li>`;
+                    }
+                
+                    $('#newsId').append(innerhtml);
+                },
+                failure: function(data){
+                    alert(data);
+                }
+            });
+            
+            $('a[href$=".pdf"]').prop('target', '_blank');
+            $('a[href^="http://"]').attr('target', '_blank');
+            $('a[href^="https://"]').attr('target', '_blank');
+
+            if (applied == true) {
+                    $('body, .page-header, .page-content .container .row.box, .projects-details, .schemes-timeline .inner-content').css("background", "#000000");
+                    $('body, .page-header, .timeline-content, .schemes-timeline .description, .main-menu .main-menu__list > li > a, .stricky-header .main-menu__list > li > a').css("color", "#ffffff");
+                    $('.testimonials-one__single-client-info.farmerlog').css("background", "#fff");
+                    $('.offer-one__item').css("background", "#403d3dd1!important")
+                    $('.features-three__list li p, .contact-page-person span, .contact-page__contact-info-list ul li .title span').css("color", "#fff");
+                    $('h1, h2, h3, h4, h5, h6, .contact-page-person p').css("color", "#f1b52d");
+                    $('.home-services .services-one__single').css("border", "1px solid #fff");
+                    $('.product-review__item .product-review__item__content p, .marquee #divTAReviews').css("color", "#000");
+                   
+            } else {
+                localStorage.clear();
+            }
+            
+            $("#agri.services-details__content.ser-tab").addClass("active");
+            $(".service-tabs li a").click(function(e){
+                e.preventDefault();
+            });
+
+            $(".service-tabs li").click(function(){
+                var tabid = $(this).find("a").attr("href");
+                var currenttab_id = $(tabid+" .tabs .tabs-list li:first").find("a").attr("href");;
+                
+                $(".service-tabs li,.service-tab div.ser-tab").removeClass("current");
+                $(".ser-tab").hide();
+                $(tabid).show();
+                $(this).addClass("current");
+
+                $(".tabs-list li,.tabs div.tab").removeClass("active");
+                $(".tab").hide();
+                $(currenttab_id).show();
+                $(tabid+" .tabs-list li:first").addClass("active");
+                
+                
+                
+			});	
+            $(".tabs-list li a").click(function(e){
+                    e.preventDefault();
+            });
+
+            $(".tabs-list li").click(function(){
+                var tabiid = $(this).find("a").attr("href");
+                $(".tabs-list li,.tabs div.tab").removeClass("active");
+                $(".tab").hide();
+                $(tabiid).show();
+                
+                $(this).addClass("active");
+
+            });
+
+        });
+        function showModal(){
+           
+            $('#myModal').show();
+        }
+
+        function updateMail(){
+            var mailid = $('#sub_mailid').val();
+            
+            $.ajax({
+                type:"GET",
+                url: "/en/update/email/"+mailid+"/",
+                success: function( data )
+                {
+                    alert(data['success']);
+                    $('#sub_mailid').val('');
+                },
+                failure: function(data){
+                    alert(data);
+                }
+            });
+
+        }
+    </script>
+    
+
+</body>
+
+</html>
