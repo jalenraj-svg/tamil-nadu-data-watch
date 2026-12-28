@@ -551,10 +551,12 @@ async function recordRoutes(req,env,u){
   return null;
 }
 
-export default {async scheduled(event,env,ctx){if(event.cron==='* * * * *')return ctx.waitUntil(runQueue(env));const only={'30 18 * * *':['gos'],'34 18 * * *':['gazette'],'38 18 * * *':['historical','tenders']}[event.cron];
+export default {async scheduled(event,env,ctx){if(event.cron==='* * * * *')return ctx.waitUntil(env.SELF?env.SELF.fetch('https://internal/queue',{method:'POST'}).then(r=>{if(!r.ok)throw Error('Queue run failed: '+r.status)}):runQueue(env));const only={'30 18 * * *':['gos'],'34 18 * * *':['gazette'],'38 18 * * *':['historical','tenders']}[event.cron];
 ctx.waitUntil(only?refresh(env,only):topUpAwards(env))},async fetch(req,env,ctx){const u=new URL(req.url);try{
   // Outside ChatGPT Sites the caller header can be forged, so other hosts set DISABLE_MCP.
   if(u.pathname==='/mcp'&&req.method==='POST')return env.DISABLE_MCP==='1'?json({error:'Not found'},404):mcp(req,env);
+  // Only reachable through the SELF binding: public requests always carry the site's own host name.
+  if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):json({error:'Not found'},404);
   const special=await recordRoutes(req,env,u);if(special)return special;
   if(u.pathname==='/api/gos')return listPage(env,'gos');
   if(u.pathname==='/api/gazette')return listPage(env,'gazette');
