@@ -1,6 +1,10 @@
-// How complete and consistent the award data of the tender archive is. Reads its two bulk files (tenders.csv.gz, bids.csv.gz), never the
-// website or the database: node scripts/awards-quality.mjs <tenders.csv.gz> <bids.csv.gz> <folder> <date of the files>
+// How complete and consistent the award data of the tender archive is. Reads its two bulk files, only when they have changed since the last
+// check, and never the website's own database: node scripts/awards-quality.mjs [folder for the downloaded files]
+// Writes public/checks/awards.json (awards whose value is doubtful, numbers only) and awards-years.json (completeness by year of award).
 import fs from 'node:fs';
+import {createHash} from 'node:crypto';
+import {pipeline} from 'node:stream/promises';
+import {Readable} from 'node:stream';
 import zlib from 'node:zlib';
 import {pathToFileURL} from 'node:url';
 // Rows of a CSV file, with quoted commas and line breaks.
@@ -18,7 +22,8 @@ export const file=f=>fs.createReadStream(f).pipe(zlib.createGunzip());
 const num=v=>v!=null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v):null;
 // Why the award value of one tender does not fit its own other figures, or null. Estimate, accepted bid and award are compared, never mixed.
 // An accepted bid far below the award is normal: many bids quote a price for one piece. An award that agrees with the accepted bid is
-// not doubted because of an odd estimate; if it is tiny it is probably a price for one unit, which is counted but not called doubtful. est: estimate; award: value on the tender; bids: accepted bids as {quoted, awarded, currency}.
+// not doubted because of an odd estimate; only if it is also below ₹1,000 is it taken for a price for one unit.
+// est: estimate; award: value on the tender; bids: accepted bids as {quoted, awarded, currency}.
 export const REASONS=['zero','two_values','far_from_both','above_estimate','below_estimate','below_bid','unit_price'];
 export function judge({est,award,bids=[]}){
   const one=bids.length===1?bids[0]:null,a=award??one?.awarded??null;if(a==null)return null;if(a===0)return 'zero';
@@ -32,27 +37,34 @@ export function judge({est,award,bids=[]}){
 const DAY=/^\d{4}-\d\d-\d\d/,real=d=>DAY.test(d)&&new Date(d.slice(0,10)+'T00:00:00Z').toJSON()?.slice(0,10)===d.slice(0,10);
 // What is wrong with an award date, or null.
 export function dateProblem(awarded,closing,today){if(!awarded)return 'missing';if(!real(awarded)||awarded.slice(0,10)>today||awarded<'2007')return 'impossible';return real(closing)&&awarded.slice(0,10)<closing.slice(0,10)?'before_closing':null}
-export const COLUMNS=['awarded','value_on_tender','value_from_bid_only','several_accepted_no_total','no_value','one_accepted_bid','several_accepted_bids','bids_but_none_accepted','no_bid_listed','same_as_bid','differs_from_bid_under_1pct','differs_from_bid_1_to_25pct','differs_from_bid_more','award_10x_estimate_or_more','award_tenth_of_estimate_or_less','estimate_missing','date_missing','date_impossible','date_before_closing','looks_like_unit_price','value_doubtful'];
-const MOST=500;
-export async function check(tendersFile,bidsFile,{today,asOf}){
-  const bids=new Map(),total={tenders:0,bids:0,marked_awarded:0,accepted_bid_but_not_marked_awarded:0,cancelled:0,foreign_currency:0},years={},orgs={},both={},reasons=Object.fromEntries(REASONS.map(r=>[r,0])),listed=[],samples={},seen=new Set();
-  for await(const r of rows(file(bidsFile))){total.bids++;let x=bids.get(r.tender_id);if(!x)bids.set(r.tender_id,x=[]);if(/^accepted-aoc$/i.test(r.status))x.push({quoted:num(r.value_inr),awarded:num(r.awarded_value_inr),currency:r.currency})}
-  for await(const r of rows(file(tendersFile))){if(seen.has(r.tender_id))continue;seen.add(r.tender_id);total.tenders++;if(r.cancelled_at)total.cancelled++;
-    const all=bids.get(r.tender_id),acc=all||[];if(!r.award_stage&&!r.awarded_at){if(acc.length)total.accepted_bid_but_not_marked_awarded++;continue}total.marked_awarded++;
-    const T=num(r.award_value_inr),E=num(r.value_inr),one=acc.length===1?acc[0]:null,a=T??one?.awarded??null,q=one?.quoted>0&&a!=null?a/one.quoted:null,e=E>0&&a!=null?a/E:null,date=dateProblem(r.awarded_at,r.closing_at,today),kind=judge({est:E,award:T,bids:acc}),why=kind==='unit_price'?null:kind,foreign=acc.some(b=>b.currency&&b.currency!=='INR');if(foreign)total.foreign_currency++;
-    const hit={awarded:1,value_on_tender:T!=null,value_from_bid_only:T==null&&a!=null,several_accepted_no_total:T==null&&acc.length>1,no_value:a==null&&acc.length<2,one_accepted_bid:!!one,several_accepted_bids:acc.length>1,bids_but_none_accepted:!!all&&!acc.length,no_bid_listed:!all,
-      same_as_bid:q===1,differs_from_bid_under_1pct:q!=null&&q!==1&&Math.abs(q-1)<.01,differs_from_bid_1_to_25pct:q!=null&&Math.abs(q-1)>=.01&&Math.abs(q-1)<=.25,differs_from_bid_more:q!=null&&Math.abs(q-1)>.25,
-      award_10x_estimate_or_more:!foreign&&e!=null&&e>=10,award_tenth_of_estimate_or_less:!foreign&&e!=null&&e<=.1,estimate_missing:!(E>0),date_missing:date==='missing',date_impossible:date==='impossible',date_before_closing:date==='before_closing',looks_like_unit_price:kind==='unit_price',value_doubtful:!!why};
-    // The year of the award; without a usable award date, "unknown".
-    const y=date==='missing'||date==='impossible'?'unknown':r.awarded_at.slice(0,4),o=r.organisation.split('||')[0].trim()||'Not stated';
-    for(const m of [years[y]??=COLUMNS.map(()=>0),orgs[o]??=COLUMNS.map(()=>0)])COLUMNS.forEach((c,i)=>{if(hit[c])m[i]++});
-    const b=(both[o]??={})[y]??=[0,0,0];b[0]++;if(a!=null)b[1]++;if(why)b[2]++;
-    if(kind)reasons[kind]++;if(why){const far=a>0?Math.max(...[e,q].filter(x=>x>0).map(x=>Math.abs(Math.log10(x))),0):99;listed.push([r.tender_id,why,a,far]);(samples[why]??=[]).push([r.tender_id,'E',E,'Q',one?.quoted,'B',one?.awarded,'T',T,r.title.slice(0,60)].join(' '))}}
-  // The clearest cases first: no money at all, two award values, far from both other figures, then by distance.
-  const order=['zero','two_values','far_from_both'],rank=x=>{const i=order.indexOf(x[1]);return i<0?order.length:i};
-  listed.sort((x,y)=>rank(x)-rank(y)||y[3]-x[3]||(x[0]<y[0]?-1:1));const sorted=o=>Object.fromEntries(Object.entries(o).sort(([a],[b])=>a<b?-1:1)),sum=COLUMNS.map((_,i)=>Object.values(years).reduce((s,y)=>s+y[i],0));
-  return {summary:{source:'Reclaim Chennai tender archive (tenders.reclaimchennai.city), bulk files',as_of:asOf,checked:today,note:'Completeness and consistency of the archive’s records. It says nothing about the tenders themselves.',total,doubtful:{count:listed.length,listed:Math.min(MOST,listed.length)},reasons,columns:COLUMNS,all:sum,years:sorted(years),organisations:sorted(orgs),organisation_year_columns:['awarded','with_value','value_doubtful'],organisation_years:sorted(Object.fromEntries(Object.entries(both).map(([k,v])=>[k,sorted(v)])))},
-    doubtful:{source:'tenders.reclaimchennai.city',as_of:asOf,tenders:sorted(Object.fromEntries(listed.slice(0,MOST).map(([id,why,a])=>[id,[why,a]])))},samples}}
-if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const [t,b,out,asOf,sampleFile]=process.argv.slice(2);if(!asOf)throw Error('Use: node scripts/awards-quality.mjs <tenders.csv.gz> <bids.csv.gz> <folder> <date of the files> [samples file]');
-  const r=await check(t,b,{today:new Date(Date.now()+19800000).toISOString().slice(0,10),asOf});fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/summary.json',JSON.stringify(r.summary)+'\n');fs.writeFileSync(out+'/doubtful.json',JSON.stringify(r.doubtful).replace(/\],"/g,'],\n"')+'\n');
-  if(sampleFile)fs.writeFileSync(sampleFile,Object.entries(r.samples).map(([k,v])=>`## ${k} ${v.length}\n`+v.filter((_,i)=>i%Math.ceil(v.length/40)===0).join('\n')).join('\n')+'\n')}
+// One row for each year of award. "technical": the status of at least one bidder names the technical stage; later statuses replace earlier ones,
+// so the real share can be higher. "value": one value for the whole award; several accepted bids without a total have none.
+export const FIELDS=['awarded','bidders','technical','winner','value','date','doubtful'];
+export async function check(tenders,bidRows,{today,asOf}){
+  const bids=new Map(),years={},total=FIELDS.map(()=>0),lists=Object.fromEntries(REASONS.map(r=>[r,[]])),seen=new Set(),foreign=[];
+  for await(const r of bidRows){let x=bids.get(r.tender_id);if(!x)bids.set(r.tender_id,x={technical:false,accepted:[]});if(/technical/i.test(r.status))x.technical=true;
+    if(/^accepted-aoc$/i.test(r.status))x.accepted.push({quoted:num(r.value_inr),awarded:num(r.awarded_value_inr),currency:r.currency})}
+  for await(const r of tenders){if(!r.tender_id||seen.has(r.tender_id))continue;seen.add(r.tender_id);if(!r.award_stage&&!r.awarded_at)continue;
+    const b=bids.get(r.tender_id),accepted=b?.accepted||[],award=num(r.award_value_inr),value=award??(accepted.length===1?accepted[0].awarded:null),date=dateProblem(r.awarded_at,r.closing_at,today),why=judge({est:num(r.value_inr),award,bids:accepted});
+    if(why)lists[why].push(r.tender_id);if(accepted.some(x=>x.currency&&x.currency!=='INR'))foreign.push([r.tender_id,r.value_inr,r.award_value_inr,r.award_value_raw,JSON.stringify(accepted)].join(' '));
+    const y=date==='missing'||date==='impossible'?'unknown':r.awarded_at.slice(0,4),hit=[true,!!b,!!b?.technical,!!(r.awarded_to||accepted.length),value!=null,!date,!!why];
+    for(const m of [years[y]??=FIELDS.map(()=>0),total])hit.forEach((h,i)=>{if(h)m[i]++})}
+  for(const l of Object.values(lists))l.sort();
+  return {doubtful:{as_of:asOf,...lists},years:{as_of:asOf,checked:today,fields:FIELDS,total,years:Object.fromEntries(Object.entries(years).sort(([a],[b])=>a<b?-1:1))},foreign}}
+// The archive describes its files, with a checksum for each, in one small list. Unchanged checksums mean nothing is downloaded.
+const LIST='https://api.reclaim.city/tenders/v1/bulk',HOST='https://tenders.reclaimchennai.city/',AGENT={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records explorer)'};
+const sha=async f=>{const h=createHash('sha256');for await(const b of fs.createReadStream(f))h.update(b);return h.digest('hex')};
+export async function refresh(folder,out='public/checks'){
+  const res=await fetch(LIST,{headers:AGENT,signal:AbortSignal.timeout(60000)});if(!res.ok)throw Error('List of files: HTTP '+res.status);const list=await res.json();
+  const pick=t=>{const f=list.tables?.flatMap(x=>x.files||[]).find(f=>f.table===t&&f.format==='csv.gz');if(!f?.url?.startsWith(HOST)||!/^[0-9a-f]{64}$/.test(f.sha256))throw Error('No usable file for '+t);return f},files=[pick('tenders'),pick('bids')];
+  let old=null;try{old=JSON.parse(fs.readFileSync(out+'/awards-years.json','utf8'))}catch{}
+  if(old&&files.every(f=>old.files?.[f.table]===f.sha256))return 'unchanged';
+  fs.mkdirSync(folder,{recursive:true});for(const f of files){const to=folder+'/'+f.table+'.csv.gz';if(fs.existsSync(to)&&await sha(to)===f.sha256)continue;
+    const r=await fetch(f.url,{headers:AGENT,signal:AbortSignal.timeout(900000)});if(!r.ok)throw Error(f.table+': HTTP '+r.status);await pipeline(Readable.fromWeb(r.body),fs.createWriteStream(to));if(await sha(to)!==f.sha256)throw Error(f.table+': the download is not the file that the list describes')}
+  const day=ms=>new Date(ms+19800000).toISOString().slice(0,10),r=await check(rows(file(folder+'/tenders.csv.gz')),rows(file(folder+'/bids.csv.gz')),{today:day(Date.now()),asOf:day(Math.min(...files.map(f=>Date.parse(f.generated_at))))});
+  // A half-empty file must not replace a good check.
+  if(!r.years.total[0]||old&&r.years.total[0]<old.total[0]*.9)throw Error('Far fewer awards than before ('+r.years.total[0]+'); nothing was changed');
+  r.years.files=Object.fromEntries(files.map(f=>[f.table,f.sha256]));fs.mkdirSync(out,{recursive:true});
+  fs.writeFileSync(out+'/awards.json',JSON.stringify(r.doubtful).replace(/\],"/g,'],\n"')+'\n');fs.writeFileSync(out+'/awards-years.json',JSON.stringify(r.years).replace(/\],"/g,'],\n"')+'\n');return r}
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const r=await refresh(process.argv[2]||'bulk');console.log(r==='unchanged'?'The archive’s files have not changed':JSON.stringify(r.years.total));
+  if(process.argv[3]&&r!=='unchanged')fs.writeFileSync(process.argv[3],r.foreign.join('\n')+'\n')}
