@@ -1,0 +1,1264 @@
+{
+ "stop": "",
+ "seconds": 1070,
+ "stats": {
+  "2026": {
+   "listed": 530,
+   "files": 529,
+   "fetched": 529,
+   "bytes": 172024221,
+   "read_ms": 11656,
+   "fetch_ms": 464934,
+   "ocr": 1,
+   "left": 0,
+   "official": 468,
+   "partial": 60,
+   "conflict": 2,
+   "unread": 0
+  }
+ },
+ "rows": [
+  {
+   "id": "gazette-extra-2026-02-20-101-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 101 · Part II - Section 2",
+   "title": "Notification regarding the withdrawal of specific plot numbers from the control of the Tambaram Corporation for the purpose of allocating houses under the Regularization Scheme – 1998, under Section 118 (2) of the Tamil Nadu Town Panchayats Act.",
+   "go": "Notification No. II(2)/MAWS/94(p-1)/2026, Notification No. II(2)/MAWS/94(p-2)/2026, Notification No. II(2)/MAWS/94(p-3)/2026--G.O.Ms.No.55, Municipal Administration and Water Supply (MA-7), 20th February 2026.",
+   "date": "2026-02-20",
+   "issue": 101,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/101_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 5,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 2.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 101] CHENNAI, FRIDAY, FEBRUARY 20, 2026\nMaasi 8, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\n\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் வீட்டுமனை�ப்பட்டாா வழங்குவதற்கு ஏதுவாாக, தாாம்பரம்\nமாாநகராாட்சிக்குட்பட்டு குறிப்பிட்டுள்ள புல எண்களைை தாாம்பரம் மாாநகராாட்சியின் கட்டுப்பாாட்டிலிருந்து நீக்கம் செெய்தல்\n(withdrawal f"
+  },
+  {
+   "id": "gazette-extra-2026-02-23-104-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 104 · Part II - Section 2",
+   "title": "Grant of housing land patta under the one-time regularization scheme. Removal of lands classified as grove and government out-of-boundary land under the Tiruvannamalai Corporation from the control of the Tiruvannamalai Corporation. Notification of withdrawal under section 118 (2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/94(s)/2026.--G.O.Ms. No.58, Municipal Administration and Water Supply (MA.6) Department, 23rd February 2026.",
+   "date": "2026-02-23",
+   "issue": 104,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/104_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 104] CHENNAI, MONDAY, FEBRUARY 23, 2026\nMaasi 11, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் வீட்டுமனை�ப் பட்டாா வழங்குதல் திருவண்ணாாமலைை மாாநகராாட்சிக்குட்பட்ட\nஅரசு புறம்போ�ோக்கு குறிப்பு கலத்தில் தோ�ோப்பு மற்றும் அரசு புறம்போ�ோக்கு பாாட்டைை ஆகிய வகைைப்பாாடுடைைய நிலங்களைை\nதி"
+  },
+  {
+   "id": "gazette-extra-2026-02-23-105-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 105 · Part II - Section 2",
+   "title": "Grant of housing land patta under the one-time regularization scheme. Removal of lands under Tiruppur Corporation designated as Government out-of-bounds carriageway from the control of Tiruppur Corporation. Notification of withdrawal under section 118 (2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/94(t)/2026.--G.O.Ms. No.59, Municipal Administration and Water Supply (MA.6) Department, 23rd February 2026.",
+   "date": "2026-02-23",
+   "issue": 105,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/105_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 105] CHENNAI, MONDAY, FEBRUARY 23, 2026\nMaasi 11, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\n\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் வீட்டுமனை�ப் பட்டாா வழங்குதல் திருப்பூர் மாாநகராாட்சிக்குட்பட்ட\nஅரசு புறம்போ�ோக்கு வண்டிப்பாாதைை என குறிப்பிடப்பட்ட நிலங்களைை திருப்பூர் மாாநகராாட்சியின் கட்டுப்பாாட்டிலிருந்து\nநீக்க"
+  },
+  {
+   "id": "gazette-extra-2026-02-23-107-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 107 · Part II - Section 2",
+   "title": "Issue of house titles to 28 persons on carriageway classified lands under Kanchipuram Corporation under the One Time Regularization Scheme Withdrawal from the control of the Urban Local Bodies – Notification of withdrawal under Section 118 (2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/94(v)/2026.--G.O.Ms. No.65, Municipal Administration and Water Supply (MA.4) Department, 23rd February 2026.",
+   "date": "2026-02-23",
+   "issue": 107,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/107_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 107] CHENNAI, MONDAY, FEBRUARY 23, 2026\nMaasi 11, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் காாஞ்சிபுரம் மாாநகராாட்சிக்குட்பட்ட வண்டிப் பாாதைை வகைைப்பாாடு கொ�ொண்ட\nநிலங்களில், 28 நபர்களுக்கு வீட்டுமனை�ப்பட்டாா வழங்குதல் நகர்ப்புற உள்ளாாட்சி அமைைப்புகளின் கட்டுப்பாாட்டிலிருந்த"
+  },
+  {
+   "id": "gazette-extra-2026-02-23-116-PartIV-Section2-1",
+   "ref": "Extraordinary Gazette 116 · Part IV - Section 2",
+   "title": "ACTS [ENGLISH]",
+   "go": "Act No. 3 of 2026--The Tamil Nadu Repealing Act, 2026 -- Act No. 4 of 2026--The Tamil Nadu Repealing (Second) Act, 2026",
+   "date": "2026-02-23",
+   "issue": 116,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/116_Ex_IV_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 26,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 10.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 116] CHENNAI, MONDAY, FEBRUARY 23, 2026\nMaasi 11, Visuvaavasu, Thiruvalluvar Aandu-2057\n\nPart IV—Section 2\nTamil Nadu Acts and Ordinances\n\nCONTENTS\n\nACTS: Pages.\n\nNo. 3 of 2026.— The Tamil Nadu Repealing Act, 2026. .. .. .. .. 6-8\n\nNo. 4 of 2026.— The Tamil Nadu Repealing (Second) Act, 2026. .. .. .. 9 - 30\n\nIV-2—Ex. (116) [5]"
+  },
+  {
+   "id": "gazette-extra-2026-02-25-121-PartIV-Section2-1",
+   "ref": "Extraordinary Gazette 121 · Part IV - Section 2",
+   "title": "ACTS [ENGLISH]",
+   "go": "Act No. 5 of 2026--The Tamil Nadu Appropriation [No.2] Act, 2026 -- Act No. 6 of 2026--The Tamil Nadu Appropriation (Vote on Account) Act, 2026",
+   "date": "2026-02-25",
+   "issue": 121,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/121_Ex_IV_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 11,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs.4.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 121] CHENNAI, WEDNESDAY, FEBRUARY 25, 2026\nMaasi 13, Visuvaavasu, Thiruvalluvar Aandu-2057\n\nPart IV—Section 2\nTamil Nadu Acts and Ordinances\n\nCONTENTS Pages.\n\nACTS:\n\nNo.5 of 2026—The Tamil Nadu Appropriation [No.2] Act, 2026 .. .. .. 32-36\nNo.6 of 2026—TheTamil Nadu Appropriation (Vote on Account) Act, 2026 .. .. 37-41\n\n[31]\nIV-2—Ex. (121)"
+  },
+  {
+   "id": "gazette-extra-2026-02-27-130-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 130 · Part II - Section 2",
+   "title": "An order has been issued to restructure Vikravandi and Kanai Panchayat Unions in Villupuram district and to create a new Panchayat Union called Kanjanur – Notification is being issued under Section 15, Subsections (3) and (4) of the Final Order and the Tamil Nadu Panchayats Act 1994 (Tamil Nadu Panchayats Act 21/1994).",
+   "go": "Notification No. II(2)/RDPR/104(b-1)/2026, Notification No. II(2)/RDPR/104(b-2)/2026, Notification No. II(2)/RDPR/104(b-3)/2026,--G.O.Ms.No.58, Rural Development and Panchayat Raj [Para-2(1)], 27 February 2026.",
+   "date": "2026-02-27",
+   "issue": 130,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/130_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 8,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 3.20 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 130] CHENNAI, FRIDAY, FEBRUARY 27, 2026\nMaasi 15, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\n\nவிழுப்புரம் மாாவட்டம், விக்கிரவாாண்டி மற்றும் காாணை� ஊராாட்சி ஒன்றியங்களைை மறுசீரமைைப்பு செெய்து கஞ்சனூர் எனும் புதிய\nஊராாட்சி ஒன்றியத்தைை உருவாாக்கி ஆணை� வெ�ளியிடப்பட்டது – இறுதி ஆணை� மற்றும் தமிழ்நாாடு ஊராாட்சிகள் சட்டம் 1994\n(தமிழ்ந"
+  },
+  {
+   "id": "gazette-extra-2026-02-27-132-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 132 · Part II - Section 2",
+   "title": "Grant of Housing Patta under One Time Regularization Scheme – Removal of lands referred to as Government Outlying Road and Government Outlying Road under Erode Corporation from the control of Erode Corporation – Notification of withdrawal under Section 118 (2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/104(d)/2026.--G.O.Ms. No.72, Municipal Administration and Water Supply [MA-6], 27th February 2026.",
+   "date": "2026-02-27",
+   "issue": 132,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/132_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 132] CHENNAI, FRIDAY, FEBRUARY 27, 2026\nMaasi 15, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் வீட்டுமனை�ப் பட்டாா வழங்குதல் – ஈரோ�ோடு மாாநகராாட்சிக்குட்பட்ட\n‘அரசு புறம்போ�ோக்கு வண்டிப்பாாதைை’ மற்றும் ‘அரசு புறம்போ�ோக்கு சாாலைை’ என குறிப்பிடப்பட்ட நிலங்களைை ஈரோ�ோடு\nமாாநகராாட்சி"
+  },
+  {
+   "id": "gazette-extra-2026-02-27-136-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 136 · Part VI - Section 2",
+   "title": "Notification of the Thirupathur District Panchayat Inspector / District Collector.--Tirupathur District, Mathanur Panchayat Union, Venkatasamudram Panchayat Executive Officer/Head To remove them from the position of Chairman of Venkatasamudram Panchayat Board and issue a notification in accordance with Section 205 (11) of the Tamil Nadu Panchayats Act, 1994.",
+   "go": "Notification No. VI(2)/10(a)/2026.--(Roc. No. 31109791/2025/A2)",
+   "date": "2026-02-27",
+   "issue": 136,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/136_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 136] CHENNAI, FRIDAY, FEBRUARY 27, 2026\nMaasi 15, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\nதிருப்பத்தூர் மாாவட்டம் ஊராாட்சிகளின் ஆய்வாாளர் / மாாவட்ட ஆட்சியர் அவர்களின் அறிவிக்கைை\nதிருப்பத்தூர் மாாவட்டம், மாாதனூர் ஊராாட்சி ஒன்றியம், வெ�ங்கடசமுத்திரம் ஊராாட்சி செெயல் அலுவலர்/ தலைைவர்\nஅவர்களைை, தமிழ்நாாடு ஊராாட்சிகள் சட்டம்"
+  },
+  {
+   "id": "gazette-extra-2026-02-27-136-PartVI-Section2-2",
+   "ref": "Extraordinary Gazette 136 · Part VI - Section 2",
+   "title": "Notification of the Tirupathur District Panchayat Inspector / District Collector.--Tirupathur District, Mathanur Panchayat Union, Venkatasamudram Panchayat Executive Officer/Head To remove them from the position of Chairman of Venkatasamudram Panchayat Board and issue a notification in accordance with Section 205 (11) of the Tamil Nadu Panchayats Act, 1994.",
+   "go": "Notification No. VI(2)/10(a)/2026.--(Roc. No. 31109791/2025/A2)",
+   "date": "2026-02-27",
+   "issue": 136,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/136_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 136] CHENNAI, FRIDAY, FEBRUARY 27, 2026\nMaasi 15, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\nதிருப்பத்தூர் மாாவட்டம் ஊராாட்சிகளின் ஆய்வாாளர் / மாாவட்ட ஆட்சியர் அவர்களின் அறிவிக்கைை\nதிருப்பத்தூர் மாாவட்டம், மாாதனூர் ஊராாட்சி ஒன்றியம், வெ�ங்கடசமுத்திரம் ஊராாட்சி செெயல் அலுவலர்/ தலைைவர்\nஅவர்களைை, தமிழ்நாாடு ஊராாட்சிகள் சட்டம்"
+  },
+  {
+   "id": "gazette-extra-2026-02-27-137-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 137 · Part II - Section 2",
+   "title": "Provision of houses under a one-time regularization scheme – designated lands under the Greater Chennai Corporation – withdrawal from the control of the Urban Local Bodies – Notification regarding amendments to certain notifications issued in 1998 concerning the re-acquisition under Section 118(2) of the Tamil Nadu Urban Local Bodies Act.",
+   "go": "Notification No. II(2)/MAWS/104(f-1)/2026, Notification No. II(2)/MAWS/104(f-2)/2026, Notification No. II(2)/MAWS/104(f-3)/2026, Notification No. II(2)/MAWS/104(f-4)/2026, Notification No. II(2)/MAWS/104(f-5)/2026, Notification No. II(2)/MAWS/104(f-6)/2026, Notification No. II(2)/MAWS/104(f-7)/2026,",
+   "date": "2026-02-27",
+   "issue": 137,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/137_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 35,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 14.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 137] CHENNAI, FRIDAY, FEBRUARY 27, 2026\nMaasi 15, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் வீட்டுமனை�ப்பட்டாா வழங்குதல் – பெெருநகர செென்னை� மாாநகராாட்சிக்குட்பட்ட\nகுறிப்பிடப்பட்ட நிலங்கள் – நகர்ப்புற உள்ளாாட்சி அமைைப்புகளின் செெயற்பாாட்டிலிருந்து நீக்கம் செெய்தல் (withdraw"
+  },
+  {
+   "id": "gazette-extra-2026-03-03-143-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 143 · Part II - Section 2",
+   "title": "Withdrawal from the land classification for issuing free House Site Patta under the Special Regularisation Scheme Under the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/166(a-1)/2026.--G.O.Ms. No.79, Municipal Administration and Water Supply [MA.5-(1)], 4th March 2026. -- Notification No. II(2)/MAWS/166(a-2)/2026.--G.O.Ms. No.80, Municipal Administration and Water Supply [MA.5-(1)], 4th March 2026.",
+   "date": "2026-03-03",
+   "issue": 143,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/143_Ex_II_2_2026.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2026-03-04",
+   "notice": true,
+   "pages": 4,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 143] CHENNAI, WEDNESDAY, MARCH 4, 2026\nMaasi 20, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nWITHDRAWAL FROM THE LAND CLASSIFICATION FOR ISSUING FREE HOUSE SITE PATTA UNDER THE\nSPECIAL REGULARISATION SCHEME UNDER THE TAMIL NADU URBAN LOCAL BODIES ACT, 1998.\n[G.O.Ms. No.79, Municipal Administration and Water Supply [MA.5-(1)], 4th March 2026,\nமாாசி 20, விசுவாாவசு, திருவள்ளுவர் ஆண்டு-2057.]\nNo. II(2)/MAWS/166(a-1)/2026.\nIn exercise of the powers conferred by sub-section (2) of section 118 of the Tamil Nadu Urban Local Bodies Act,\n1998 (Tamil Nadu Act 9 of 1999), the Governor of Tamil Nadu hereby withdraws the land situated within the limits\nof 74.Periyakuppam Village, Tiruvallur Municipal Council, Tiruvallur Taluk, Tiruvallur District with the total extent, as\nmentioned in the Schedule below, be the same or a little more or less, from the control of Tiruvallur Municipal Council,\nwith effect on and from the date o"
+  },
+  {
+   "id": "gazette-extra-2026-03-11-156-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 156 · Part II - Section 2",
+   "title": "Issue of House Titles under One Time Regularization Scheme - Lands under Madurai Corporation - Removal of fields from the control of Urban Local Bodies - Notification of withdrawal of notifications published in the State Gazette under Section 118 (2) of the Tamil Nadu Urban Local Bodies Act, 1998, for specific fields only",
+   "go": "Notification No. II(2)/MAWS/220(a)/2026.--G.O.Ms. No.93, Municipal Administration and Drinking Water Supply (MA-4) Department, dated 11th March 2026.",
+   "date": "2026-03-11",
+   "issue": 156,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/156_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 156] CHENNAI, WEDNESDAY, MARCH 11, 2026\nMaasi 27, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் வீட்டுமனை�ப்பட்டாா திட்டத்தின் கீழ் வீட்டுமனை�ப்பட்டாா வழங்குதல்-மதுரைை மாாநகராாட்சிக்குட்பட்ட\nநிலங்கள்- நகர்ப்புற உள்ளாாட்சி அமைைப்புகள் கட்டுப்பாாட்டிலிருந்து புலங்களைை நீக்கம் செெய்தது - 1998 ஆம் ஆ"
+  },
+  {
+   "id": "gazette-extra-2026-03-11-157-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 157 · Part II - Section 2",
+   "title": "Issuance of House Site Pattas to individuals for lands situated within the limits of Avadi Corporation under the One-Time Regularization Scheme — Withdrawal from the control of Urban Local Bodies — Notifications regarding such withdrawal under Section 118(2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/220(b)/2026.--G.O.Ms.No.94, Municipal Administration and Water Supply (MA.4) Department, 11 March 2026.",
+   "date": "2026-03-11",
+   "issue": 157,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/157_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 157] CHENNAI, WEDNESDAY, MARCH 11, 2026\nMaasi 27, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் ஆவடி மாாநகராாட்சிக்குட்பட்ட நிலங்களில் ஒரு நபருக்கு வீட்டுமனை�ப்பட்டாா\nவழங்குதல் – நகர்ப்புற உள்ளாாட்சி அமைைப்புகளின் கட்டுப்பாாட்டிலிருந்து நீக்கம் செெய்தல் (withdrawal from the cont"
+  },
+  {
+   "id": "gazette-extra-2026-03-12-164-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 164 · Part II - Section 2",
+   "title": "Issuance of House Site Pattas under the One-Time Regularization Scheme – Removal of lands designated as Government Poramboke Vandi Paathai and Government Poramboke Salai situated within the limits of Erode Corporation from the control of Erode Corporation – Notification regarding the resumption of such lands under Section 118(2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/220(f)/2026.--G.O (Ms) No. 97, Municipal Administration and Drinking Water Supply (MAW) Department, dated 12th March 2026, 28th Visvavasu, Thiruvalluvar Year-2057.",
+   "date": "2026-03-12",
+   "issue": 164,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/164_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 164] CHENNAI, THURSDAY, MARCH 12, 2026\nMaasi 28, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\n\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் வீட்டுமனை�ப் பட்டாா வழங்குதல் – ஈரோ�ோடு மாாநகராாட்சிக்குட்பட்ட\n'அரசு புறம்போ�ோக்கு வண்டிப்பாாதைை' மற்றும் 'அரசு புறம்போ�ோக்கு சாாலைை' என குறிப்பிடப்பட்ட நிலங்களைை ஈரோ�ோடு மாாநகராாட்சி"
+  },
+  {
+   "id": "gazette-extra-2026-03-12-165-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 165 · Part II - Section 2",
+   "title": "Issuance of House Site Pattas under the One-Time Regularization Scheme — Notification regarding the withdrawal from the control of the Tiruppur Corporation—pursuant to Section 118(2) of the Tamil Nadu Urban Local Bodies Act, 1998—of lands situated within the limits of the Tiruppur Corporation that are classified as Arasu Poramboke (Tar Road), Ryot Punjai, Commissioner (Tiruppur Corporation), Layout Road, and Arasu Poramboke (Bhoosthithi Street).",
+   "go": "Notification No. II(2)/MAWS/220(g)/2026.--G.O.Ms. No.98, Municipal Administration and Water Supply [MA.6], 12th March 2026.",
+   "date": "2026-03-12",
+   "issue": 165,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/165_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 165] CHENNAI, THURSDAY, MARCH 12, 2026\nMaasi 28, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\n\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் வீட்டுமனை�ப் பட்டாா வழங்குதல் – திருப்பூர் மாாநகராாட்சிக்குட்பட்ட\nஅரசு புறம்போ�ோக்கு தாார்ரோ�ோடு, ரயத்து புஞ்சைை, ஆணை�யாாளர், திருப்பூர் மாாநகராாட்சி, லே�-அவுட்ரோ�ோடு, அரசு புறம்போ�ோக"
+  },
+  {
+   "id": "gazette-extra-2026-03-12-166-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 166 · Part II - Section 2",
+   "title": "Issuance of House Site Pattas under the one-Time Regularization Scheme – Removal of land classified as Ryotwari Municipal Residential (Rayathumanai Municipal Kudiyiruppu), situated within the limits of Cuddalore Corporation, from the control of Cuddalore Corporation – Notification regarding the resumption of such land under Section 118(2) of the Tamil Nadu Urban Local Bodies act, 1998.",
+   "go": "Notification No. II(2)/MAWS/220(h)/2026.--G.O.Ms. No. 99, Municipal Administration and Drinking Water Supply (M.N.6) Department, dated 11th March 2026.",
+   "date": "2026-03-12",
+   "issue": 166,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/166_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 4,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 166] CHENNAI, THURSDAY, MARCH 12, 2026\nMaasi 28, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\n\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் வீட்டுமனை�ப் பட்டாா வழங்குதல் – கடலூர் மாாநகராாட்சிக்குட்பட்ட “ரயத்துமனை�\nமுனிசிபல் குடியிருப்பு” என்று வகைைப்பாாடுடைைய நிலத்தினை� கடலூர் மாாநகராாட்சியின் கட்டுப்பாாட்டிலிருந்து நீக்க"
+  },
+  {
+   "id": "gazette-extra-2026-03-12-168-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 168 · Part II - Section 2",
+   "title": "Grant of house titles to 26 persons on lands classified as carriageways under Karur Corporation under the One Time Regularization Scheme – Withdrawal from the control of the Urban Local Bodies – Notification of withdrawal under Section 118 (2) of the Tamil Nadu Urban Local Bodies Act, 1998 is hereby issued.",
+   "go": "Notification No. II(2)/MAWS/220(i)/2026.--G.O. Ms No. 101, Municipal Administration and Drinking Water Supply (M.N.4) Department,12th March 2026.",
+   "date": "2026-03-12",
+   "issue": 168,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/168_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 168] CHENNAI, THURSDAY, MARCH 12, 2026\nMaasi 28, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\n\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் கரூர் மாாநகராாட்சிக்குட்பட்ட வண்டிப் பாாதைை வகைைப்பாாடு கொ�ொண்ட நிலங்களில்,\n26 நபர்களுக்கு வீட்டுமனை�ப்பட்டாா வழங்குதல் – நகர்ப்புற உள்ளாாட்சி அமைைப்புகளின் கட்டுப்பாாட்டிலிருந்து நீக"
+  },
+  {
+   "id": "gazette-extra-2026-03-13-174-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 174 · Part VI - Section 2",
+   "title": "Announcement regarding the removal of the Chairman of Sattur Panchayat Council under Arcot Panchayat Union, Ranipet District",
+   "go": "Notification No. VI(2)8(a)/2026.--(N.C.No.A2/1211/2024)",
+   "date": "2026-03-13",
+   "issue": 174,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/174_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 174] CHENNAI, FRIDAY, MARCH 13, 2026\nMaasi 29, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\nஇராாணிப்பே�ட்டைை மாாவட்டம், ஆற்காாடு ஊராாட்சி ஒன்றியத்திற்குட்பட்ட சாாத்தூர் ஊராாட்சி மன்ற தலைைவர்\nபதவி நீக்கம் குறித்த அறிவிப்பு\n\n(ந.க.எண்.அ2/1211/2024)\nNo. VI(2)8(a)/2026.\n\nஇரா�ணிப்பேேட்டைை மாாவட்டம், ஆற்காாடு ஊராாட்சி ஒன்றியம், சாா"
+  },
+  {
+   "id": "gazette-extra-2026-03-13-189-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 189 · Part II - Section 2",
+   "title": "A Government Order and Notification have been issued for the upgradation and restructuring of the administrative framework, whereby 18 Village Panchayats—drawn from the Thurinjapuran and Tiruvannamalai Panchayat Unions in the Tiruvannamalai District—have been merged with the Tiruvannamalai Municipality to constitute the Tiruvannamalai Municipal Corporation. Consequently, an Order and Notification are hereby issued, in accordance with Section 15, Sub-section (4)(i) of the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21/1994), for the restructuring of Rural Local Bodies through the exclusion of the said 18 Village Panchayats from the Thurinjapuran and Tiruvannamalai Panchayat Unions.",
+   "go": "Notification No. II(2)/RDPR/220(t-1)/2026, Notification No. II(2)/RDPR/220(t-2)/2026.--G.O. Ms No. 68, Rural Development and Panchayat [Para-2(1)] Department, 13th March 2026",
+   "date": "2026-03-13",
+   "issue": 189,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/189_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 189] CHENNAI, FRIDAY, MARCH 13, 2026\nMaasi 29, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\n\nதிருவண்ணாாமலைை மாாவட்டம், துரிஞ்சாாபுரம் மற்றும் திருவண்ணாாமலைை ஊராாட்சி ஒன்றியங்களிலிருந்து 18 கிராாம ஊராாட்சிகளைை\nதிருவண்ணாாமலைை நகராாட்சியுடன் இணை�த்து திருவண்ணாாமலைை மாாநகராாட்சியாாக தரம் உயர்த்தி மறுசீரமைைப்பு செெய்து\nஅரசாாணை� மற்று"
+  },
+  {
+   "id": "gazette-extra-2026-03-13-190-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 190 · Part II - Section 2",
+   "title": "A Government Order and Notification were issued to upgrade and restructure the Pudukkottai Municipality into the Pudukkottai Municipal Corporation by fully integrating 8 Village Panchayats—and partially integrating 3 Village Panchayats—from the Thiruvarankulam, Pudukkottai, Annavasal, and Arimalam Panchayat Unions within the Pudukkottai District. Consequently, an Order and Notification are hereby issued, in accordance with Section 15, Sub-section (4)(i) of the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21/1994), to restructure the Rural Local Bodies by removing—fully in the case of 8 Village Panchayats and partially in the case of 3 Village Panchayats—those entities situated within the Thiruvarankulam, Pudukkottai, Annavasal, and Arimalam Panchayat Unions.",
+   "go": "Notification No. II(2)/RDPR/220(u-1)/2026, Notification No. II(2)/RDPR/220(u-2)/2026, Notification No. II(2)/RDPR/220(u-3)/2026, Notification No. II(2)/RDPR/220(u-4)/2026.--G.O. Ms No. 69, Rural Development and Panchayat [Para-2(1)] Department, dated 13th March 2026",
+   "date": "2026-03-13",
+   "issue": 190,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/190_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 4,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 190] CHENNAI, FRIDAY, MARCH 13, 2026\nMaasi 29, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\n\nபுதுக்கோ�ோட்டைை மாாவட்டம், திருவரங்குளம், புதுக்கோ�ோட்டைை, அன்னவாாசல், மற்றும் அரிமளம் ஊராாட்சி ஒன்றியங்களிலிருந்து 8\nகிராாம ஊராாட்சிகளைை முழுமைையாாகவும் 3 கிராாம ஊராாட்சிகளைை பகுதியாாகவும் புதுக்கோ�ோட்டைை நகராாட்சியுடன் இணை�த்து\nபுதுக்க"
+  },
+  {
+   "id": "gazette-extra-2026-03-13-191-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 191 · Part II - Section 2",
+   "title": "A Government Order and Notification were issued for the upgradation and restructuring of Namakkal Municipality into the Namakkal Municipal Corporation, by integrating 12 Village Panchayats drawn from the Erumapatti, Mohanur, Puduchatram, and Namakkal Panchayat Unions within Namakkal District. Consequently, an Order and Notification are hereby issued—in accordance with Section 15, Sub-section (4)(i) of the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21/1994)—effecting the restructuring of Rural Local Bodies by excluding the said 12 Village Panchayats situated within the Erumapatti, Mohanur, Puduchatram, and Namakkal Panchayat Unions.",
+   "go": "Notificaton No. II(2)/RDPR/220(v-1)/2026, Notification No. II(2)/RDPR/ 220(v-2)/2026, Notification No. II(2)/RDPR/220(v-3)/2026, Notification No. II(2)/RDPR/220(v-4)/2026.--G.O. Ms. No. 70, Rural Development and Panchayat [Para-2(1)] Department, dated 13th March 2026.",
+   "date": "2026-03-13",
+   "issue": 191,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/191_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 4,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 191] CHENNAI, FRIDAY, MARCH 13, 2026\nMaasi 29, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\nநாாமக்கல் மாாவட்டம், எருமபட்டி, மோ�ோகனூர், புதுசத்திரம் மற்றும் நாாமக்கல் ஊராாட்சி ஒன்றியங்களிலிருந்து 12 கிராாம\nஊராாட்சிகளைை நாாமக்கல் நகராாட்சியுடன் இணை�த்து நாாமக்கல் மாாநகராாட்சியாாக தரம் உயர்த்தி மறுசீரமைைப்பு செெய்து\nஅரசாாணை� மற்றும"
+  },
+  {
+   "id": "gazette-extra-2026-03-13-192-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 192 · Part II - Section 2",
+   "title": "A Government Order and Notification were issued for the restructuring and upgradation of the Harur Town Panchayat—by merging with it two Village Panchayats situated within the Harur Panchayat Union in Dharmapuri District—into a new Municipal Council. Accordingly, an Order is hereby issued, and a Notification is published in accordance with Section 15, Sub-section (4)(i) of the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21/1994), for the restructuring of rural local bodies by excluding the two aforementioned Village Panchayats from the Harur Panchayat Union.",
+   "go": "Notification No. II(2)/RDPR/220(w)/2026,--G.O.Ms.No. 71, Rural Development and Panchayat [Para-2(1)] Department, dated 13th March 2026.",
+   "date": "2026-03-13",
+   "issue": 192,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/192_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 192] CHENNAI, FRIDAY, MARCH 13, 2026\nMaasi 29, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\nதருமபுரி மாாவட்டம், அரூர் ஊராாட்சி ஒன்றியத்திலுள்ள 2 கிராாம ஊராாட்சிகளைை அரூர் பே�ரூராாட்சியுடன் இணை�த்து\nபுதிய நகராாட்சி மன்றமாாக தரம் உயர்த்தி மறுசீரமைைப்பு செெய்து அரசாாணை� மற்றும் அறிவிக்கைை வெ�ளியிடப்பட்டது –\nஅரூர் ஊராாட்சி ஒன்றியத்த"
+  },
+  {
+   "id": "gazette-extra-2026-03-14-194-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 194 · Part II - Section 2",
+   "title": "Pudukkottai District – Notification regarding the establishment of Ponnamaravathi Town Panchayat as a Municipal Council",
+   "go": "Notification No.II(2)/MAWS/220(x)/2026.--G.O.Ms.No.111, Municipal Administration and Drinking Water Supply (MA-5(2)) Department, 13th March 2026.",
+   "date": "2026-03-14",
+   "issue": 194,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/194_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 194] CHENNAI, SATURDAY, MARCH 14, 2026\nMaasi 30, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nபுதுக்கோ�ோட்டைை மாாவட்டம் – பொ�ொன்னமராாவதி பேேரூராாட்சியினை� நகர்மன்றமாாக\nஅமைைத்துருவாாக்குதல் பற்றிய அறிவிக்கைை\n\n[அரசாாணை� (நிலைை) எண். 111, நகராாட்சி நிர்வாாகம் மற்றும் குடிநீர் வழங்கல் (ந.நி.5(2))த் துறைை,\n13 மாார்ச் 2026, மாாச"
+  },
+  {
+   "id": "gazette-extra-2026-03-14-196-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 196 · Part II - Section 2",
+   "title": "Notification regarding the establishment of Kandarvakottai Panchayat, Pudukkottai District as a Town Panchayat.",
+   "go": "Notification No. II(2)/MAWS/220(z)/2026.--G.O.Ms.No.115, Municipal Administration and Drinking Water Supply (B.R.2) Department, 14th March 2026.",
+   "date": "2026-03-14",
+   "issue": 196,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/196_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 196] CHENNAI, SATURDAY, MARCH 14, 2026\nMaasi 30, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nபுதுக்கோ�ோட்டைை மாாவட்டம், கந்தர்வக்கோ�ோட்டைை ஊராாட்சியைை பேேரூராாட்சியாாக அமைைத்துருவாாக்குதல் பற்றிய அறிவிக்கைை.\n\n[அரசாாணை� (நிலைை) எண். 115, நகராாட்சி நிர்வாாகம் மற்றும் குடிநீர் வழங்கல் (பேேரூ.2) துறைை,\n14 மாார்ச் 2026, மாாசி "
+  },
+  {
+   "id": "gazette-extra-2026-05-07-232-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 232 · Part VI - Section 2",
+   "title": "COLLECTORS AND LOCAL AUTHORITIES--Notification from the Inspector and District Collector of Chengalpattu District Panchayats-- Notification regarding the removal of Mr. A. Devan, the Panchayat President of Kadugupattu Panchayat, Latur Panchayat Union, Chengalpattu District, under Section 205(11) of the Tamil Nadu Panchayats Act, 1994. -- Notification regarding the removal of Mr. K. Mahesh, Vice President of the Panchayat Council of Kadugupattu Panchayat, Latur Panchayat Union, Chengalpattu District, under Section 206, Section 205(11) of the Tamil Nadu Panchayats Act, 1994",
+   "go": "Notification No. VI(2)/21(a-1)/2026--(L.C.No.1835/2023/A5.U.E(F).C.T.-5), Notification No. VI(2)/21(a-2)/2026.--(L.C.No.1854/2024/A5.U.E(F).C.T.-6)",
+   "date": "2026-05-07",
+   "issue": 232,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/232_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 232] CHENNAI, THURSDAY MAY 7, 2026\nChithirai 24, Parabhava, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\nசெெங்கல்பட்டு மாாவட்ட ஊராாட்சிகளின் ஆய்வாாளர் மற்றும்\nமாாவட்ட ஆட்சித்தலைைவரின் அறிவிக்கைை\nசெெங்கல்பட்டு மாாவட்டம், இலத்தூர் ஊராாட்சி ஒன்றியம், கடுகுப்பட்டு ஊராாட்சியின் ஊராாட்சி மன்றத் தலைைவர்\nதிரு.எ.தே�வன், என்பவரைை 1994-ம் ஆண்டு தமி"
+  },
+  {
+   "id": "gazette-extra-2026-06-05-272-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 272 · Part II - Section 2",
+   "title": "A Government Order and notification have been issued to upgrade and reconstitute the Kandarvakottai Village Panchayat—located within the Kandarvakottai Panchayat Union in Pudukkottai District—into a Town Panchayat; consequently, an order is issued to reconstitute the rural local bodies by excluding the Kandarvakottai Village Panchayat, and a notification is published in accordance with Section 15, Sub-section (4)(i) of the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994).",
+   "go": "Notification No. II(2)/RDPR/488(b)/2026.--G.O.Ms. No. 107, Rural Development and Panchayat [Para-2(1)] Department, 5th June 2026.",
+   "date": "2026-06-05",
+   "issue": 272,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/272_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 272] CHENNAI, FRIDAY, JUNE 5, 2026\nVaikasi 22, Parabhava, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\n\nபுதுக்கோ�ோட்டைை மாாவட்டம், கந்தர்வக்கோ�ோட்டைை ஊராாட்சி ஒன்றியத்திலுள்ள கந்தர்வக்கோ�ோட்டைை கிராாம ஊராாட்சியினை�\nபேேரூராாட்சியாாக தரம் உயர்த்தி மறுசீரமைைப்பு செெய்து அரசாாணை� மற்றும் அறிவிக்கைை வெ�ளியிடப்பட்டது – கந்தர்வக்கோ�ோட்டைை\nஊராாட்சி "
+  },
+  {
+   "id": "gazette-extra-2026-06-05-274-PartIV-Section2-1",
+   "ref": "Extraordinary Gazette 274 · Part IV - Section 2",
+   "title": "ACTS [ENGLISH]",
+   "go": "Act No. 7 of 2026.--The Tamil Nadu Agricultural Produce Marketing (Regulation) Amendment Act, 2026. -- Act No. 8 of 2026.--The Tamil Nadu Schools (Regulation of Collection of Fee) Amendment Act, 2026. -- Act No. 9 of 2026.--The Tamil Nadu Panchayats Amendment Act, 2026. -- Act No. 10 of 2026.--The T",
+   "date": "2026-06-05",
+   "issue": 274,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/274_Ex_IV_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "ocr",
+   "notice": null,
+   "pages": 12,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 4.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 274] CHENNAI, FRIDAY, JUNE 5, 2026\nVaikasi 22, Parabhava, Thiruvalluvar Aandu-2057\n\nPart IV—Section 2\nTamil Nadu Acts and Ordinances\n\nCONTENTS\n\nACTS: Pages.\n\nNo. 7 of 2026.— The Tamil Nadu Agricultural Produce Marketing (Regulation) Amendment Act, 2026. .. 45-46\n\nNo. 8 of 2026.— The Tamil Nadu Schools (Regulation of Collection of Fee) Amendment Act, 2026. 47-48\n\nNo. 9 of 2026.— The Tamil Nadu Panchayats Amendment Act, 2026. .. .. .. 49-50\n\nNo. 10 of 2026.— The Tamil Nadu Prevention of Begging Amendment Act, 2026"
+  },
+  {
+   "id": "gazette-extra-2026-01-23-29-PartIV-Section1TSup-1",
+   "ref": "Extraordinary Gazette 29 · Part IV - Section 1 T Sup",
+   "title": "Tamil Nadu Legislative Assembly Secretariat Bills (TAMIL)",
+   "go": "L.A.Bill No. 1 of 2026--The Tamil Nadu Repealing Act, 2026. -- L.A.Bill No. 2 of 2026--The Tamil Nadu Repealing (Second) Act, 2026. -- L.A.Bill No. 3 of 2026--The Tamil Nadu Special Area Development Authorities Act, 2026. -- L.A.Bill No. 4 of 2026--Tamil Nadu Appointment on preferential basis in the",
+   "date": "2026-01-23",
+   "issue": 29,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/29A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 32.00 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 29A] ªê¡¬ù, வெ�ள்ளிக்கிழமைை, ஜனவரி 23, 2026\nதைை 9, விசுவாாவசு, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nபொருளடக்்கம்\n\nபக்்கங்்கள்\n\nசட்்டமுன்்வடிவுகள்:\n\nஎண். 1/2026.—தமிழ்நாாடு நீக்கறவு செெய்தல் சட்டம் .. .. .. .. .. .. 2-4\n\nஎண். 2/2026.—தமிழ்நாாடு நீக்கறவு செெய்தல் (இரண்டாாம்) சட்டம் .. .. .. .. .. 5-24\n\nஎண். 3/2026.—தமிழ்நாாடு சிறப்புப் பகுதி மே�ம்பாாட்டு ஆணை�யச் சட்டம் .. .. .. .. 25-74\n\nஎண். 4/2026.—தமிழ்நாாடு தமிழ்வழியில் கல்வி பயின்றவர்களைை அரசின் கீழ்வரும் பணிகளில்\nமுன்னுரிமைையின் அடிப்படைையில் பணி நியமனம் செெய்தல் (த"
+  },
+  {
+   "id": "gazette-extra-2026-07-02-302-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 302 · Part VI - Section 2",
+   "title": "COLLECTORS AND LOCAL AUTHORITIES--Notifications by the Inspector of Panchayats and District Collector of Kancheepuram District--Notification regarding the removal from office of Mrs. R. Sumathi, President of Vaipur Panchayat, Kundrathur Panchayat Union, Kancheepuram District, under Section 205(11) of the Tamil Nadu Panchayats Act, 1994. -- Notification regarding the removal from office of Mr. R. Bharathiraja, Vice-President of the Vaipur Panchayat Council, Kundrathur Panchayat Union, Kancheepuram District, under Section 206(11) of the Tamil Nadu Panchayats Act, 1994. -- Notifications of the Kanchipuram District Panchayat Members and the District Collector--Notification regarding the removal from office of Mrs. K. Sarala, President of Venbakkam Panchayat, Walajabad Panchayat Union, Kancheepuram District, under Section 205(11) of the Tamil Nadu Panchayats Act, 1994. -- Notification regarding the removal from office of Mr. A.T. Arul, Vice-President of the Panchayat Council of Venbakkam Panchayat, Walajabad Panchayat Union, Kancheepuram District, under Section 206(11) of the Tamil Nadu Panchayats Act, 1994.",
+   "go": "Notification No. VI(2)/32(a-1)/2026.--ROC No.2504/2022/A6UI(O/T)(V) -- Notification No. VI(2)/32(a-2)/2026.--ROC No.2504/2022/A6UI(O/T)(V) -- Notification No. VI(2)/32(a-3)/2026.--ROC No.1080/2023/A6UI(O/D)(V) -- Notification No. VI(2)/32(a-4)/2026.--ROC No.1080/2023/A6UI(O/D)(V)",
+   "date": "2026-07-02",
+   "issue": 302,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/302_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 302] CHENNAI, THURSDAY, JULY 2, 2026\nAani 18, Parabhava, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\n\nகாாஞ்சிபுரம் மாாவட்ட ஊராாட்சிகளின் ஆய்வாாளர் மற்றும் மாாவட்ட ஆட்சித்தலைைவரின் அறிவிக்கைைகள்\nகாாஞ்சிபுரம் மாாவட்டம், குன்றத்தூர் ஊராாட்சி ஒன்றியம், வைைப்பூர் ஊராாட்சியின் ஊராாட்சி மன்றத் தலைைவர்\nதிருமதி.ஆர்.சுமதி என்பவரைை 1994-ம் ஆண்டு த"
+  },
+  {
+   "id": "gazette-extra-2026-01-24-32-PartIV-Section1TSup-1",
+   "ref": "Extraordinary Gazette 32 · Part IV - Section 1 T Sup",
+   "title": "Tamil Nadu Legislative Assembly Secretariat--Bills (TAMIL)",
+   "go": "Bill No. 6 of 2026--The Tamil Nadu Water Resources (Regulation, Management and Augmentaion) Act, 2026, Bill No. 7 of 2026--The Tamil Nadu Panchayats (Amendment) Act, 2026, Bill No. 8 of 2026--The Tamil Nadu Agricultural Produce Marketing (Regulation) Amendment Act, 2026, Bill No. 9 of 2026.--The Tam",
+   "date": "2026-01-24",
+   "issue": 32,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/32A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 47,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 19.20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 32A] ªê¡¬ù, சனிக்கிழமைை, ஜனவரி 24, 2026\nதைை 10, விசுவாாவசு, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nபொருளடக்்கம்\n\nபக்்கங்்கள்\n\nசட்்டமுன்்வடிவுகள்:\n\nஎண். 6/2026.—தமிழ்நாாடு நீர் வளங்கள் (ஒழுங்குமுறைைப்படுத்துதல் மே�லாாண்மைை மற்றும்\nபெெருக்கச்) சட்டம் .. .. .. .. .. .. .. .. ... 2-32\n\nஎண். 7/2026.—தமிழ்நாாடு ஊரா�ட்சிகள் (திருத்தச்) சட்டம் .. .. .. .. .. .. 33-36\nஎண். 8/2026.—தமிழ்நாாடு வே�ளாாண் விளைைபொ�ொருளைைச் சந்தைைப்படுத்துதல் (முறைைப்படுத்துதல்)\nசட்டம் .. .. .. .. .. .. .. .. .. .. 37-38\n\nஎண். 9/2026.—தமிழ்நாாடு பிச்சைைய"
+  },
+  {
+   "id": "gazette-extra-2026-07-28-330-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 330 · Part VI - Section 2",
+   "title": "Notification of the District Collector and Inspector of Panchayats, Tenkasi District--Notification of the removal of Mrs. V. Sivasankari, Chairperson of the Kalappakulam Panchayat Council, Sankarankovil Panchayat Union, Tenkasi District, under Section 205(11) of the Tamil Nadu Panchayats Act, 1994.",
+   "go": "Notification No. VI(2)/34(a)/2026.--(Letter No. COLRD/3224/2022-A6)",
+   "date": "2026-07-28",
+   "issue": 330,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/330_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 330] CHENNAI, TUESDAY, JULY 28, 2026\nAadi 12, Parabhava, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\n\nதெென்காாசி மாாவட்ட ஆட்சித்தலைைவர் மற்றும் ஊராாட்சிகளின் ஆய்வாாளரின் அறிவிக்கைை\nதெென்காாசி மாாவட்டம், சங்கரன்கோ�ோவில் ஊராாட்சி ஒன்றியம், களப்பாாகுளம் ஊராாட்சி மன்றத் தலைைவர்\nதிருமதி.வே�.சிவசங்கரி என்பவரைை தமிழ்நாாடு ஊராாட்சிகள் சட்டம் 19"
+  },
+  {
+   "id": "gazette-extra-2026-07-29-331-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 331 · Part VI - Section 2",
+   "title": "Notification of the Inspector of Panchayats/District Collector of Ranipet District--Notification of the removal of Mr. C. Padmanabhan, Chairman of the Panchayat Council of Ichiputhur, Arakkonam Panchayat Union, Ranipet District, from the post of Chairman of the Panchayat Council of Ichiputhur under Section 205(11) of the Tamil Nadu Panchayats Act, 1994",
+   "go": "Notification No. VI(2)/34(b)/2026.--(ROC.No.A2/1860/2024)",
+   "date": "2026-07-29",
+   "issue": 331,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/331_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 331] CHENNAI, WEDNESDAY, JULY 29, 2026\nAadi 13, Parabhava, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\n\nஇராாணிப்பே�ட்டைை மாாவட்டம் ஊராாட்சிகளின் ஆய்வாாளர்/மாாவட்ட ஆட்சித்தலைைவர் அவர்களின் அறிவிக்கைை\nஇராாணிப்பே�ட்டைை மாாவட்டம், அரக்கோ�ோணம் ஊராாட்சி ஒன்றியம், இச்சிப்புத்தூர் ஊராாட்சி மன்ற தலைைவர்\nதிரு.C.பத்மநாாபன் என்பவரைை தமிழ்நாாடு ஊராா"
+  },
+  {
+   "id": "gazette-extra-2026-08-07-343-PartIV-Section1-2",
+   "ref": "Extraordinary Gazette 343 · Part IV - Section 1",
+   "title": "Tamil Nadu Legislative Assembly Secretariat--L.A.Bills (Tamil)",
+   "go": "L.A.Bill No. 14 of 2027--A Bill further to amend the Tamil Nadu Value Added Tax Act, 2006.",
+   "date": "2026-08-07",
+   "issue": 343,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/343A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 4,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 343A] ªê¡¬ù, வெ�ள்ளிக்கிழமைை, ஆகஸ்ட் 7, 2026\nஆடி 22, பராாபவ, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2026-ஆம் ஆண்டு ஆகஸ்ட் திங்கள் 7-ஆம் நாாளன்று தமிழ்நாாடு சட்டமன்றப்\nபேேரவைையில் அறிமுகப்படுத்தப்பட்ட பின்வரும் சட்டமுன்வடிவு, நோ�ோக்க காாரண\nவிளக்கவுரைையுடன் சே�ர்த்து, தமிழ்நாாடு சட்டமன்றப் பேேரவைை விதிகளின் 130–ஆம்\nவிதியின் கீழ் பொ�ொதுத் தகவலுக்காாக வெ�ளியிடப்படுகின்றது.\n\nசட்டமன்றப் பே�ரவைை சட்டமுன்வடிவு எண். 14/2026\n2006-ஆம் ஆண்டு தமிழ்நாாடு மதிப்புக் கூட்டு வரிச் சட்டத்தைை\nமே�லும் திருத்தம் செெய்வதற்காானதொ�ொரு சட்ட முன்வடிவ"
+  },
+  {
+   "id": "gazette-extra-2026-08-11-345-PartIV-Section2-1",
+   "ref": "Extraordinary Gazette 345 · Part IV - Section 2",
+   "title": "ACT [ENGLISH]",
+   "go": "Act No. 12 of 2026.—The Tamil Nadu Appointment on preferential basis in the Services under the State of Persons Studied in Tamil Medium (Amendment and Validation) Act, 2026.",
+   "date": "2026-08-11",
+   "issue": 345,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/345_Ex_IV_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 345] CHENNAI, TUESDAY, AUGUST 11, 2026\nAadi 26, Parabhava, Thiruvalluvar Aandu-2057\n\nPart IV—Section 2\nTamil Nadu Acts and Ordinances\n\nThe following Act of the Tamil Nadu Legislative Assembly\nreceived the assent of the Governor on the 6th August 2026\nand is hereby published for general information:—\n\nACT No. 12 OF 2026.\n\nAn Act further to amend the Tamil Nadu Appointment on\npreferential basis in the Services under the State of Persons\nStudied in Tamil Medium Act, 2010.\nBe it enacted by the Legislative Assembly o"
+  },
+  {
+   "id": "gazette-extra-2026-08-31-363-PartII-Section1-1",
+   "ref": "Extraordinary Gazette 363 · Part II - Section 1",
+   "title": "An order is issued for the release of water from Mettur Dam, starting from 01.09.2026, to meet drinking water and irrigation needs for the year 2026-2027.",
+   "go": "Notification No. II(1)/WR/16(d)/2026.--G.O. (Ms.) No. 68, Water Resources (K1) Department, 31 August 2026.",
+   "date": "2026-08-31",
+   "issue": 363,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/363_Ex_II_1_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 363] CHENNAI, MONDAY, AUGUST 31, 2026\nAavani 14, Parabhava, Thiruvalluvar Aandu-2057\n\nPart II—Section 1\nNotifications or Orders of specific character or of particular interest to the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nWATER RESOURCES DEPARTMENT\n2026-2027-ஆம்‌‌ஆண்டு, குடிநீர்த் தே�வைை மற்றும் பாாசனத்திற்காாக, மே�ட்டூர்‌‌அணை�யிலிருந்து 01.09.2026 முதல் நீர் திறந்து\nவிடுதல்‌‌- ஆணை� வெ�ளியிடப்படுகிறது.\n\n[அரசாாணை� (நிலைை) எண். 68, நீர்வளத (கே�1)த் துறைை, 31 ஆகஸ்ட் 2026, ‌\nஆவணி 14,"
+  },
+  {
+   "id": "gazette-extra-2026-09-01-366-PartIV-Section1TSup-1",
+   "ref": "Extraordinary Gazette 366 · Part IV - Section 1 T Sup",
+   "title": "Tamil Nadu Legislative Assembly Secretariat -- L.A.Bills (Tamil)",
+   "go": "L.A.Bill No. 15 of 2026--Amend the Tamil Nadu Town and Country Planning (Amendment) Act, 2026. (Tamil)",
+   "date": "2026-09-01",
+   "issue": 366,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/366A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 366A] ªê¡¬ù, செெவ்வாாய்க்கிழமைை, செெப்டம்பர் 1, 2026\nஆவணி 15, பராாபவ, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2026-ஆம் ஆண்டு செெப்டம்பர் திங்கள் 1-ஆம் நாாளன்று தமிழ்நாாடு\nசட்டமன்றப் பேேரவைையில் அறிமுகப்படுத்தப்பட்ட பின்வரும் சட்டமுன்வடிவு, நோ�ோக்க\nகாாரண விளக்கவுரைையுடன் சே�ர்த்து, தமிழ்நாாடு சட்டமன்றப் பேேரவைை விதிகளின்\n130–ஆம் விதியின் கீழ் பொ�ொதுத் தகவலுக்காாக வெ�ளியிடப்படுகின்றது.\n\nசட்டமன்றப் பே�ரவைை சட்டமுன்வடிவு எண். 15/2026\n1971 ஆம் ஆண்டு தமிழ்நாாடு நகர் மற்றும் ஊரமைைப்புச் சட்டத்தைை\nமே�லும் திருத்தம் செெய்வதற்காானதொ�ொ"
+  },
+  {
+   "id": "gazette-extra-2026-09-02-370-PartIV-Section1-2",
+   "ref": "Extraordinary Gazette 370 · Part IV - Section 1",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 16 of 2026--This Act may be called the Tamil Nadu Business Facilitation (Amendment) Act, 2026. (TAMIL)",
+   "date": "2026-09-02",
+   "issue": 370,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/370A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 10,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 4.00 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 370A] ªê¡¬ù, புதன்கிழமைை, செெப்டம்பர் 2, 2026\nஆவணி 16, பராாபவ, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2026-ஆம் ஆண்டு செெப்டம்பர் திங்கள் 2-ஆம் நாாளன்று தமிழ்நாாடு\nசட்டமன்றப் பேேரவைையில் அறிமுகப்படுத்தப்பட்ட பின்வரும் சட்டமுன்வடிவு, நோ�ோக்க\nகாாரண விளக்கவுரைையுடன் சே�ர்த்து, தமிழ்நாாடு சட்டமன்றப் பேேரவைை விதிகளின்\n130–ஆம் விதியின் கீழ் பொ�ொதுத் தகவலுக்காாக வெ�ளியிடப்படுகின்றது.\n\nசட்டமன்றப் பே�ரவைை சட்டமுன்வடிவு எண். 16/2026\n2018 ஆம் ஆண்டு தமிழ்நாாடு வணிக எளிதாாக்குதல் சட்டத்தைை மே�லும்\nதிருத்தம் செெய்வதற்காானதொ�ொரு சட்டமுன்வட"
+  },
+  {
+   "id": "gazette-extra-2026-09-03-373-PartIV-Section1-2",
+   "ref": "Extraordinary Gazette 373 · Part IV - Section 1",
+   "title": "Tamil Nadu Legislative Assembly Secretariat--BILLS (TAMIL)",
+   "go": "L.A.Bill No. 17 of 2026.--This Act may be called the Tamil Nadu Fire and Rescue Services (Amendment) Act, 2026. (Tamil)",
+   "date": "2026-09-03",
+   "issue": 373,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/373A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 373A] ªê¡¬ù, வியாாழக்கிழமைை, செெப்டம்பர் 3, 2026\nஆவணி 17, பராாபவ, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2026-ஆம் ஆண்டு செெப்டம்பர் திங்கள் 3-ஆம் நாாளன்று தமிழ்நாாடு\nசட்டமன்றப் பேேரவைையில் அறிமுகப்படுத்தப்பட்ட பின்வரும் சட்டமுன்வடிவு, நோ�ோக்க\nகாாரண விளக்கவுரைையுடன் சே�ர்த்து, தமிழ்நாாடு சட்டமன்றப் பேேரவைை விதிகளின்\n130–ஆம் விதியின் கீழ் பொ�ொதுத் தகவலுக்காாக வெ�ளியிடப்படுகின்றது.\n\nசட்டமன்றப் பே�ரவைை சட்டமுன்வடிவு எண். 17/2026\n2025 ஆம் ஆண்டு தமிழ்நாாடு தீயணை�ப்பு மற்றும் மீட்புப் பணிகள்\nசட்டத்தைை திருத்தம் செெய்வதற்காானதொ�ொரு"
+  },
+  {
+   "id": "gazette-extra-2026-09-03-375-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 375 · Part VI - Section 2",
+   "title": "COLLECTORS AND LOCAL AUTHORITIES -- Notification regarding the removal from office of Mrs. R. Sumathi, President of Vaipur Panchayat, Kundrathur Panchayat Union, Kancheepuram District, under Section 205(11) of the Tamil Nadu Panchayats Act, 1994. -- Notification regarding the removal from office of Mr. R. Bharathiraja, Vice-President of Vaipur Panchayat, Kundrathur Panchayat Union, Kancheepuram District, under Section 206(11) of the Tamil Nadu Panchayats Act, 1994.",
+   "go": "Notification No. VI(2)/36(a-1)/2026.--Ref. No. 2504/2022/A6 -- Notification No. VI(2)/36/(a-2)/2026.--Ref. No. 2504/2022/A6",
+   "date": "2026-09-03",
+   "issue": 375,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/375_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 375] CHENNAI, THURSDAY, SEPTEMBER 3, 2026\nAavani 17, Parabhava, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\n\nஊராாட்சிகளின் ஆய்வாாளர் மற்றும் மாாவட்ட ஆட்சித்தலைைவரின் அறிவிக்கைைகள்\nகாாஞ்சிபுரம் மாாவட்டம், குன்றத்தூர் ஊராாட்சி ஒன்றியம், வைைப்பூர் ஊராாட்சியின் ஊராாட்சி மன்றத் தலைைவர்\nதிருமதி.ஆர்.சுமதி என்பவரைை 1994-ம் ஆண்டு தமிழ்நாாடு ஊராா"
+  },
+  {
+   "id": "gazette-extra-2026-09-07-376-PartIV-Section1-2",
+   "ref": "Extraordinary Gazette 376 · Part IV - Section 1",
+   "title": "Tamil Nadu Legislative Assembly Secretariat--BILLS (TAMIL)",
+   "go": "L.A.Bill No. 18 of 2026.--This Act may be called the Tamil Nadu Payment of Salaries (Amendment) Act, 2026. (Tamil)",
+   "date": "2026-09-07",
+   "issue": 376,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/376A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 5,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 2.40 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 376A] ªê¡¬ù, திங்கட்கிழமைை, செெப்டம்பர் 7, 2026\nஆவணி 21, பராாபவ, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2026-ஆம் ஆண்டு செெப்டம்பர் திங்கள் 7-ஆம் நாாளன்று தமிழ்நாாடு சட்டமன்றப்\nபேேரவைையில் அறிமுகப்படுத்தப்பட்ட பின்வரும் சட்டமுன்வடிவு, நோ�ோக்க காாரண\nவிளக்கவுரைையுடன் சே�ர்த்து, தமிழ்நாாடு சட்டமன்றப் பேேரவைை விதிகளின் 130–ஆம்\nவிதியின் கீழ் பொ�ொதுத் தகவலுக்காாக வெ�ளியிடப்படுகின்றது.\n\nசட்டமன்றப் பே�ரவைை சட்டமுன்வடிவு எண். 18/2026\n1951 ஆம் ஆண்டு தமிழ்நாாடு சம்பளங்கள் வழங்கல் சட்டத்தினை�\nமே�லும் திருத்தம் செெய்வதற்காானதொ�ொரு சட்ட ம"
+  },
+  {
+   "id": "gazette-extra-2026-09-07-378-PartIV-Section1-1",
+   "ref": "Extraordinary Gazette 378 · Part IV - Section 1",
+   "title": "Tamil Nadu Legislative Assembly Secretariat--BILLS (TAMIL)",
+   "go": "L.A.Bill No. 20 of 2026.--This Act may be called the Tamil Nadu Value Added Tax (Second Amendment) Act, 2026. (Tamil)",
+   "date": "2026-09-07",
+   "issue": 378,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/378A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 4,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 378A] ªê¡¬ù, திங்கட்கிழமைை, செெப்டம்பர் 7, 2026\nஆவணி 21, பராாபவ, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2026-ஆம் ஆண்டு செெப்டம்பர் திங்கள் 7-ஆம் நாாளன்று தமிழ்நாாடு\nசட்டமன்றப் பேேரவைையில் அறிமுகப்படுத்தப்பட்ட பின்வரும் சட்டமுன்வடிவு, நோ�ோக்க\nகாாரண விளக்கவுரைையுடன் சே�ர்த்து, தமிழ்நாாடு சட்டமன்றப் பேேரவைை விதிகளின்\n130–ஆம் விதியின் கீழ் பொ�ொதுத் தகவலுக்காாக வெ�ளியிடப்படுகின்றது.\n\nசட்டமன்றப் பே�ரவைை சட்டமுன்வடிவு எண். 20/2026\n\n2006-ஆம் ஆண்டு தமிழ்நாாடு மதிப்புக் கூட்டு வரிச் சட்டத்தினை�\nமே�லும் திருத்தம் செெய்வதற்காானதொ�ொரு ச"
+  },
+  {
+   "id": "gazette-extra-2026-09-08-382-PartIV-Section1-2",
+   "ref": "Extraordinary Gazette 382 · Part IV - Section 1",
+   "title": "Tamil Nadu Legislative Assembly Secretariat -- BILLS (TAMIL)",
+   "go": "Bill No. 21 of 2026.--The Tamil Nadu Public Service Commission (Additional Functions) Amendment Act, 2026. -- Bill No. 22 of 2026.--The Tamil Nadu Goods and Services Tax (Amendment) Act, 2026. -- Bill No. 23 of 2026.--The Tamil Nadu Goods and Services Tax (Second Amendment) Act, 2026. -- Bill No. 24",
+   "date": "2026-09-08",
+   "issue": 382,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/382A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 27,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 11.20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 382A] ªê¡¬ù, செெவ்வாாய்க்கிழமைை, செெப்டம்பர் 8, 2026\nஆவணி 22, பராாபவ, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nபொ�ாருளடக்கம்\n\nபக்கங்கள்\n\nசட்டமுன்வடிவுகள்:\n\nஎண். 21/2026.—தமிழ்நாாடு தனியாார் பல்கலைைக்கழகங்கள் சட்டங்கள் (திருத்தச்) சட்டம் .. .. 2-5\nஎண். 22/2026.—தமிழ்நாாடு வே�ளாாண் விளைைபொ�ொருளைைச் சந்தைைப்படுத்துதல் (முறைைப்படுத்துதல்)\nஇரண்டாாம் திருத்தச் சட்டம் .. .. .. .. .. .. .. 7-10\nஎண். 23/2026.—தமிழ்நாாடு அரசுப் பணியாாளர் தே�ர்வாாணை�ய (கூடுதல் செெயற்பணிகள்) திருத்தச்\nசட்டம் .. .. .. .. .. .. .. .. .. .. 11-12\n\nஎண். 24"
+  },
+  {
+   "id": "gazette-extra-2026-09-09-389-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 389 · Part II - Section 2",
+   "title": "Tambaram Corporation - Under Section 52 of the Tamil Nadu Urban Local Bodies Act, 1998, Shri. Jayapradeep, 40th Ward Member and Chairman of Zonal Committee, Zone 3 - Removed from post - Honourable Madras High Court Writ Petition No.11859/2025 - Cancellation of the Order of Removal - Orders are issued.",
+   "go": "Notification No. II(2)/MAWS/693(a)/2026.--G.O.(Ms) No. 169, Municipal Administration and Water Supply (Election), 9 September 2026.",
+   "date": "2026-09-09",
+   "issue": 389,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/389_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 389] CHENNAI, WEDNESDAY, SEPTEMBER 9, 2026\nAavani 23, Parabhava, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nதாாம்பரம் மாாநகராாட்சி - 1998 ஆம் ஆண்டு தமிழ்நாாடு நகர்ப்புர உள்ளாாட்சி அமைைப்புகள் சட்டத்தின் பிரிவு 52-ன்கீழ்\nதிரு.ச.ஜெ�யபிரதீப், 40-வது வாார்டு உறுப்பினர் மற்றும் மண்டலம் 3, மண்டலக்குழுத் தலைைவர் - பதவி நீக்கம்\nசெெய்யப்பட்டத"
+  },
+  {
+   "id": "gazette-extra-2026-02-02-43-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 43 · Part II - Section 2",
+   "title": "An order has been issued to create two new panchayat, Kundha and Pandhalur, by splitting the Udagamandalam and Koodalur panchayat in the Nilgiris district, and a notification is issued under Section 15, Sub-sections (3) and (4) of the Tamil Nadu Panchayats Act, 1994.",
+   "go": "Notification No. II(2)/RDPR/28(f-1)/2026, Notification No. II(2)/RDPR/28(f-2)/2026, Notification No. II(2)/RDPR/28(f-3)/2026, Notification No. II(2)/RDPR/28(f-4)/2026--G.O. (Ms) No.19, Rural Development and Panchayat [Para-2(1)] Department, 2 February 2026.",
+   "date": "2026-02-02",
+   "issue": 43,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/43_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 6,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 2.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 43] CHENNAI, MONDAY, FEBRUARY 2, 2026\nThai 19, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\nநீலகிரி மாாவட்டம், உதகமண்டலம் மற்றும் கூடலூர் ஊராாட்சி ஒன்றியங்களைை பிரித்து குந்தாா மற்றும் பந்தலூர் என இரண்டு புதிய\nஊராாட்சி ஒன்றியங்கள் உருவாாக்கி ஆணை� வெ�ளியிடப்பட்டது இறுதி ஆணை� மற்றும் தமிழ்நாாடு ஊராாட்சிகள் சட்டம் 1994\n(தமிழ்நாாடு ஊ"
+  },
+  {
+   "id": "gazette-extra-2026-10-27-463-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 463 · Part VI - Section 2",
+   "title": "COLLECTOR AND LOCAL AUTHORITY, VILLUPURAM DISTRICT. -- Notification regarding the removal from office of the President of Thaiyur Village Panchayat, Vallam Panchayat Union.",
+   "go": "Notification regarding the removal from office of the President of Thaiyur Village Panchayat, Vallam Panchayat Union.",
+   "date": "2026-10-27",
+   "issue": 463,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/463_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 463] CHENNAI, TUESDAY, OCTOBER 27, 2026\nAippasi 10, Parabhava, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nஊராாட்சிகளின் ஆய்வாாளர் / மாாவட்ட ஆட்சித்தலைைவர், விழுப்புரம் மாாவட்டம்.\nவல்லம் ஊராாட்சி ஒன்றியம், தைையூர் ஊராாட்சி மன்றத் தலைைவரைை பதவி நீக்கம் செெய்தல் பற்றிய அறிவிக்கைை\n(ந.க.அ2/4215/2025/உ.இ(ஊ&த))\nNo. VI(2)/39(a)/2026.\n\nதமிழ்நாாடு ஊராாட்சிகள் சட்டம் 1994, பிரிவ"
+  },
+  {
+   "id": "gazette-extra-2026-02-03-46-PartIII-Section1(a)-1",
+   "ref": "Extraordinary Gazette 46 · Part III-Section 1(a)",
+   "title": "Amendments to the Tamil Nadu Lifts and Escalators Rules, 1997.",
+   "go": "Notification No. SRO A-2(b)/2026.--G.O.Ms.No.13, Energy (D2), 3rd Feburary 2026.",
+   "date": "2026-02-03",
+   "issue": 46,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/46_Ex_III_1a_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "missing",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 41.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 46] CHENNAI, TUESDAY, FEBURARY 3, 2026\nThai 20, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart III—Section 1(a)\nGeneral Statutory Rules, Notifications, Orders, Regulations, etc.,\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nENERGY DEPARTMENT\nAMENDMENTS TO THE TAMIL NADU LIFTS AND ESCALATORS RULES, 1997.\n[G.O.Ms.No.13, Energy (D2), 3rd Feburary 2026, தைை 20, விசுவாாவசு, திருவள்ளுவர் ஆண்டு-2057.]\n\nNo. SRO A-2(b)/2026.\nIn exercise of the powers conferred by sub-section (1) of section 22 of the Tam"
+  },
+  {
+   "id": "gazette-extra-2026-02-03-47-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 47 · Part VI - Section 2",
+   "title": "COLLECTORS AND LOCAL AUTHORITIES--Notification of the Inspector and District Collector of Chengalpattu District Panchayats--Notification of the removal of the Chairman of the Panchayat Council of Thirukkazhukundram Panchayat Union, Chengalpattu District, under Section 205 (11) of the Tamil Nadu Panchayats Act, 1994.",
+   "go": "Notification. No. VI(2)/3(a)/2026.--(N.K.No.1854/2024/A5-U.E(U).S.W-5)",
+   "date": "2026-02-03",
+   "issue": 47,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/47_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 47] CHENNAI, TUESDAY, FEBRUARY 3, 2026\nThai 20, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\nசெெங்கல்பட்டு மாாவட்ட ஊராாட்சிகளின் ஆய்வாாளர் மற்றும் மாாவட்ட ஆட்சித்தலைைவரின் அறிவிக்கைை\nசெெங்கல்பட்டு மாாவட்டம், திருக்கழுக்குன்றம் ஊராாட்சி ஒன்றியம், எடைையூர் ஊராாட்சியின் ஊராாட்சி மன்றத் தலைைவரைை\n1994-ம் ஆண்டு தமிழ்நாாடு ஊராாட்சி"
+  },
+  {
+   "id": "gazette-extra-2026-11-13-489-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 489 · Part VI - Section 2",
+   "title": "COLLECTORS AND LOCAL AUTHORITIES, Chengalpattu. -- Notification regarding the removal of the Village Inspector/District Collector, Alapakkam Panchayat President, Kattankolathur Panchayat Union, Chengalpattu District",
+   "go": "Notification No. VI(2)/49(a)/2026.--(L.No.A5/266/2022/ U.E(U.M.).S.W).",
+   "date": "2026-11-13",
+   "issue": 489,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/489_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 489] CHENNAI, FRIDAY, NOVEMBER 13, 2026\nAippasi 27, Parabhava, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\n\nஊராாட்களின் ஆய்வாாளர்/ மாாவட்ட ஆட்சித்தலைைவர், செெங்கல்பட்டு மாாவட்டம் காாட்டாாங்கொ�ொளத்தூர் ஊராாட்சி ஒன்றியம்,\nஆலப்பாாக்கம் ஊராாட்சி மன்றத் தலைைவரைை பதவி நீக்கம் செெய்தல் பற்றிய அறிவிக்கைை\n(ந.க.எண்.அ5/266/2022/ உ.இ(ஊமத).செெ.வ)\nNo"
+  },
+  {
+   "id": "gazette-extra-2026-02-03-48-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 48 · Part VI - Section 2",
+   "title": "COLLECTORS AND LOCAL AUTHORITIES--Notification of the Inspector and District Collector of Chengalpattu District Panchayats--Notification of the removal of the Chairman of the Panchayat Council of Thirukkazhukundram anchayat Union, Chengalpattu District, under Section 205 (11) of the Tamil Nadu Panchayats Act, 1994",
+   "go": "Notification.No. VI(2)/3(b)/2026.-- (N.K.No.1854/2024/A5-U.E(U).S.W-5)",
+   "date": "2026-02-03",
+   "issue": 48,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/48_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 48] CHENNAI, TUESDAY, FEBRUARY 3, 2026\nThai 20, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\nசெெங்கல்பட்டு மாாவட்ட ஊராாட்சிகளின் ஆய்வாாளர் மற்றும் மாாவட்ட ஆட்சித்தலைைவரின் அறிவிக்கைை\nசெெங்கல்பட்டு மாாவட்டம், திருக்கழுக்குன்றம் ஊராாட்சி ஒன்றியம், எடைையூர் ஊராாட்சியின் ஊராாட்சி மன்ற துணை�த்\nதலைைவரைை 1994-ம் ஆண்டு தமிழ்நாாடு ஊர"
+  },
+  {
+   "id": "gazette-extra-2026-11-23-498-PartII-Section1-1",
+   "ref": "Extraordinary Gazette 498 · Part II - Section 1",
+   "title": "LEGISLATIVE ASSEMBLY SECRETARIAT--Demise of Honourable Thiru. V.S. Babu, Member of the Tamil Nadu Legislative Assembly. -- Vacation of Seat in Tamil Nadu Legislative Assembly",
+   "go": "Notification No. II(1)/LAS/23(l-1)/2026,--Notification No. II(1)/LAS/23(l-2)/2026.--L.No. 10776/2026-1, Tamil Nadu Legislative Assembly Secretariat, (Bills-III), 21st November 2026",
+   "date": "2026-11-23",
+   "issue": 498,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/498_Ex_II_1_2026.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2026-11-21",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 498] CHENNAI, SATURDAY, NOVEMBER 21, 2026\nKarthigai 5, Parabhava, Thiruvalluvar Aandu–2057\n\nPart II—Section 1\nNotifications or Orders of specific character or of particular interest to the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY THE LEGISLATIVE ASSEMBLY SECRETARIAT\n\nLEGISLATIVE ASSEMBLY SECRETARIAT\nDEMISE OF HONOURABLE THIRU. V.S. BABU, MEMBER OF THE TAMIL NADU LEGISLATIVE ASSEMBLY.\n[Letter No. 10776/2026-1, Tamil Nadu Legislative Assembly Secretariat, (Bills-III), 21st November 2026,\nKarthigai 5, Parabhava, Thiruvalluvar Aandu-2057.]\nNo. II(1)/LAS/23(l-1)/2026.\n\n\"The Hon. Speaker has learnt with deep regret the demise of Thiru. V.S. BABU, a Member of the\nTamil Nadu Legislative Assembly on 19th November, 2026\".\n\nVACATION OF SEAT IN TAMIL NADU LEGISLATIVE ASSEMBLY\n[Letter No. 10776/2026-1, Tamil Nadu Legislative Assembly Secretariat, (Bills-III), 21st November 2026,\nKarthigai 5, Parabhava, Thiruvalluvar Aandu-2057.]\n\nNo. II(1)/LAS/23(l-2)/2026.\n\n\"A vacancy has occurred among the Members of the Tamil Nadu Legislative Assembly, consequent\non the demise of Thiru. V.S. BABU, a Member e"
+  },
+  {
+   "id": "gazette-extra-2026-02-03-49-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 49 · Part II - Section 2",
+   "title": "Notifications regarding the allocation of house sites to 03 persons on lands classified as vehicle path lands under Kanchipuram Municipality under a one-time regularization scheme – withdrawal from the control of the Urban Local Bodies – and subsequent recovery under Section 118(2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/28(i)/2026.--G.O.Ms.No. 17, Municipality Administration and Water Supply (M.A.4), 3rd February 2026.",
+   "date": "2026-02-03",
+   "issue": 49,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/49_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 49] CHENNAI, TUESDAY, FEBRUARY 3, 2026\nThai 20, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் காாஞ்சிபுரம் மாாநகராாட்சிக்குட்பட்ட வண்டிப் பாாதைை வகைைப்பாாடு கொ�ொண்ட\nநிலங்களில், 03 நபர்களுக்கு வீட்டுமனை�ப்பட்டாா வழங்குதல் – நகர்ப்புற உள்ளாாட்சி அமைைப்புகளின் கட்டுப்பாாட்டிலிருந்த"
+  },
+  {
+   "id": "gazette-extra-2026-12-01-511-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 511 · Part II - Section 2",
+   "title": "Usilampatti Municipality - Under Section-52(1) of the Tamil Nadu Urban Local Bodies Act, 1998, Mrs. K. Shakuntala, Usilampatti Municipal Council Chairman/11th Ward Member - Dismissed - Honourable Madras High Court, Madurai Branch Appeal Case No. WA (MD) No. 176/2026 Judgment Date 14.08.2026 - Further action as per order - Cancellation of the order of dismissal - Orders are published",
+   "go": "Notification No. II(2)/MAWS/930(d)/2026.--G.O. Ms. No. 213, Municipal Administration and Drinking Water Supply (N.S. 5(2)) Department, 1 December 2026.",
+   "date": "2026-12-01",
+   "issue": 511,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/511_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 511] CHENNAI, TUESDAY, DECEMBER 1, 2026\nKarthigai 15, Parabhava, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\n\nஉசிலம்பட்டி நகராாட்சி - 1998 ஆம் ஆண்டு தமிழ்நாாடு நகர்ப்புர உள்ளாாட்சி அமைைப்புகள் சட்டத்தின் பிரிவு-52(1)-இன் கீழ்\nதிருமதி.க.சகுந்தலாா, உசிலம்பட்டி நகர்மன்ற தலைைவர்/ 11-ஆவது வாார்டு உறுப்பினர் - பதவி நீக்கம் செெய்யப்பட்டது –\n"
+  },
+  {
+   "id": "gazette-extra-2026-02-04-53-PartVI-Section2-1",
+   "ref": "Extraordinary Gazette 53 · Part VI - Section 2",
+   "title": "COLLECTORS AND LOCAL AUTHORITIES--Notification regarding Ranipet district, Inspector of Panchayats / District Collectors.",
+   "go": "Notification No. VI(2)/4(a)/2026.--(Ref.No.A2/586/2024)",
+   "date": "2026-02-04",
+   "issue": 53,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/53_Ex_VI_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 53] CHENNAI, WEDNESDAY, FEBRUARY 4, 2026\nThai 21, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\nஇராாணிப்பே�ட்டைை மாாவட்டம், ஊராாட்சிகளின் ஆய்வாாளர் / மாாவட்ட ஆட்சித்தலைைவர் அவர்களின் அறிவிக்கைை\n\n(ந.க.எண்.அ2/586/2024)\nNo. VI(2)/4(a)/2026.\nஇரா�ணிப்பேேட்டைை மாாவட்டம், வாாலாாஜாா ஊராாட்சி ஒன்றியம், நவ்லாாக் ஊராாட்சி மன்ற தலைைவர் த"
+  },
+  {
+   "id": "gazette-extra-2026-02-13-70-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 70 · Part II - Section 2",
+   "title": "An order has been issued to restructure the Panchayat Unions of Tellar and Peranamallur in Tiruvannamalai District and create a new Panchayat Union called Malaiyur – Final Order and Notification under Section 15, Sub-sections (3) and (4) of the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Panchayats Act 21/1994) – is hereby issued.",
+   "go": "Notification No. II(2)/RDPR/55(a-1)/2026, Notification No. II(2)/RDPR/55(a-2)/2026. Notification No. II(2)/RDPR/55(a-3)/2026.--G.O.Ms.No.37, Rural Development and Panchayat [Para-2(1), 13th February 2026",
+   "date": "2026-02-13",
+   "issue": 70,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/70_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 6,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 2.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 70] CHENNAI, FRIDAY, FEBRUARY 13, 2026\nMaasi 1, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\nதிருவண்ணாாமலைை மாாவட்டம், தெெள்ளாார் மற்றும் பெெரணமல்லூர் ஊராாட்சி ஒன்றியங்களைை மறுசீரமைைப்பு செெய்து மழைையூர்\nஎனும் புதிய ஊராாட்சி ஒன்றியத்தைை உருவாாக்கி ஆணை� வெ�ளியிடப்பட்டது – இறுதி ஆணை� மற்றும் தமிழ்நாாடு\nஊராாட்சிகள் சட்டம் 1994 (தமிழ"
+  },
+  {
+   "id": "gazette-extra-2026-02-13-71-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 71 · Part II - Section 2",
+   "title": "An order has been issued to divide the Vanur Panchayat Union in Villupuram District and form a new Panchayat Union called Klianur – Final Order and Notification is hereby issued under Section 15, Sub-sections (3) and (4) of the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Panchayats Act 21/1994).",
+   "go": "Notification No. II(2)/RDPR/55(b-1)/2026, Notification No.II(2)/RDPR/55(b-2)/2026.--G.O.Ms.No.38, Rural Development and Panchayat [Para-2(1), 13th February 2026.",
+   "date": "2026-02-13",
+   "issue": 71,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/71_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 5,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 2.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo.71] CHENNAI, FRIDAY, FEBRUARY 13, 2026\nMaasi 1, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\nவிழுப்புரம் மாாவட்டம், வாானூர் ஊராாட்சி ஒன்றியத்தைை பிரித்து கிளியனூர் எனும் புதிய ஊராாட்சி ஒன்றியத்தைை உருவாாக்கி\nஆணை� வெ�ளியிடப்பட்டது – இறுதி ஆணை� மற்றும் தமிழ்நாாடு ஊராாட்சிகள் சட்டம் 1994 (தமிழ்நாாடு ஊராாட்சிகள்\nசட்டம் 21/1994) பிரிவு"
+  },
+  {
+   "id": "gazette-extra-2026-01-09-7-PartVI-Section1-1",
+   "ref": "Extraordinary Gazette 7 · Part VI - Section 1",
+   "title": "Proceedings of the Commissioner of the Hindu Religious and Charitable Endowments Department, Chennai.",
+   "go": "Notification No. VI(1)/7(b)/2026.--ROC No. 1649589/2025/R.1/Date 06.01.2026.",
+   "date": "2026-01-09",
+   "issue": 7,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/7_Ex_VI_1_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 7] CHENNAI, FRIDAY, JANUARY 9, 2026\nMargazhi 25, Visuvaavasu, Thiruvalluvar Aandu–2056\n\nPart VI—Section 1\nNotifications of interest to the General Public\nissued by Heads of Departments, Etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nஇந்து சமய அறநிலைையத்துறைை\nசெென்னை�-34, இந்து சமய அறநிலைையத்துறைை ஆணை�யரின் செெயல்முறைை நடவடிக்கைைகள்\nமுன்னிலைை: திரு.பி.என்.ஸ்ரீதர், இ.ஆ.ப.,\nஆணை�யர்\n(ந.க.எண்.1649589/2025/ஆர்.1/நாாள்.06.01.2026)\n\nNo. VI(1)/7(b)/2026.\nஆதீனகர்த்தர்,\nதருமபுரம் ஆதீனம்,\nதருமபுரம். --- விண்ணப்பதாாரர்\nத"
+  },
+  {
+   "id": "gazette-extra-2026-02-20-87-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 87 · Part II - Section 2",
+   "title": "An order has been issued to divide and restructure the Rishivanthiyam Panchayat Union in Kallakurichi District and form a new Panchayat Union called Vanapuram Panchayat Union. The final order and notification are hereby issued under Section 15, Sub-sections (3) and (4) of the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Panchayats Act 21/1994).",
+   "go": "Notification No. II(2)/RDPR/94(d-1)/2026., Notification No. II(2)/RDPR/94(d-2)/2026.--G.O.Ms. No.46, Rural Development and Panchayat [PR-2(1)] Department), 20th February 2026.",
+   "date": "2026-02-20",
+   "issue": 87,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/87_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 6,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 2.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 87] CHENNAI, FRIDAY, FEBRUARY 20, 2026\nMaasi 8, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nRURAL DEVELOPMENT AND PANCHAYAT RAJ DEPARTMENT\n\nகள்ளக்குறிச்சி மாாவட்டம், ரிஷிவந்தியம் ஊராாட்சி ஒன்றியத்தைைப் பிரித்து மற்றும் மறுசீரமைைப்பு செெய்து வாாணாாபுரம் ஊராாட்சி\nஒன்றியம் என்ற புதிய ஊராாட்சி ஒன்றியத்தைை உருவாாக்கி ஆணை� வெ�ளியிடப்பட்டது, இறுதி ஆணை� மற்றும் தமிழ்நாாடு\nஊராாட்சிகள"
+  },
+  {
+   "id": "gazette-extra-2026-02-20-88-PartIV-Section1TSup-1",
+   "ref": "Extraordinary Gazette 88 · Part IV - Section 1 T Sup",
+   "title": "Tamil Nadu Legislative Assembly Secretariat--Bills (TAMIL)",
+   "go": "L.A.Bill No. 11 of 2026.--The Tamil Nadu Fiscal Responsibility (Amendment) Act, 2026. -- L.A.Bill No. 12 of 2026.--The Tamil Nadu Appropriation (No.2) Act, 2026. -- L.A.Bill No. 13 of 2026.--The Tamil Nadu Appropriation (Vote on Account) Act, 2026.",
+   "date": "2026-02-20",
+   "issue": 88,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/88A_Ex_IV_1_T_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 16,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 6.40 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 88A] ªê¡¬ù, வெ�ள்ளிக்கிழமைை, பிப்ரவரி 20, 2026\nமாாசி 8, விசுவாாவசு, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nபொ�ாருளடக்கம்\n\nபக்கங்கள்\n\nசட்டமுன்வடிவுகள்:\n\nஎண். 11/2026.—தமிழ்நாாடு நிதிநிலைை நிருவாாக பொ�ொறுப்புடைைமைை (திருத்தச்) சட்டம் .. .. .. 2-4\n\nஎண். 12/2026.—தமிழ்நாாடு நிதி ஒதுக்கச் (எண். 2) சட்டம் .. .. .. .. .. 5-10\n\nஎண். 13/2026.—தமிழ்நாாடு நிதி ஒதுக்கச் (முன்னளி மாானிய வாாக்களிப்பு) சட்டம் .. .. .. 11-16\n\nDTP—Ex-IV-1 (88A) [1]"
+  },
+  {
+   "id": "gazette-extra-2026-01-09-8-PartVI-Section1-1",
+   "ref": "Extraordinary Gazette 8 · Part VI - Section 1",
+   "title": "Proceedings of the Commissioner of the Hindu Religious and Charitable Endowments Department, Chennai.",
+   "go": "Notification No. VI(1)/7(c)/2026.--ROC No. 1941454/2025/R1/Date 06.01.2026.",
+   "date": "2026-01-09",
+   "issue": 8,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/8_Ex_VI_1_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 3,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 8] CHENNAI, FRIDAY, JANUARY 9, 2026\nMargazhi 25, Visuvaavasu, Thiruvalluvar Aandu–2056\n\nPart VI—Section 1\nNotifications of interest to the General Public\nissued by Heads of Departments, Etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nஇந்து சமய அறநிலைையத்துறைை\nசெென்னை�-34, இந்து சமய அறநிலைையத்துறைை ஆணை�யரின் செெயல்முறைை நடவடிக்கைைகள்\nமுன்னிலைை: திரு. பி. என். ஸ்ரீதர், இ.ஆ.ப.,\nஆணை�யர்\n(ந.க.எண்.1941454/2025/ஆர்1/நாாள். 06.01.2026)\n\nNo. VI(1)/7(c)/2026.\nசெெயல் அலுவலர்,\nஅருள்மிகு சுந்தரேேஸ்வரசுவாாமி திருக்கோ�ோயில்"
+  },
+  {
+   "id": "gazette-extra-2026-02-20-98-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 98 · Part II - Section 2",
+   "title": "Notification regarding the allocation of house sites to 6 individuals on lands under the Avadi Municipality under a regularization scheme – withdrawal from the control of Urban Local Bodies – and recovery under Section 118 (2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/94(m)/2026.--G.O.Ms.No.56, Municipal Administration and Water Supply (MA-4), 20th February 2026.",
+   "date": "2026-02-20",
+   "issue": 98,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/98_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 98] CHENNAI, FRIDAY, FEBRUARY 20, 2026\nMaasi 8, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் ஆவடி மாாநகராாட்சிக்குட்பட்ட நிலங்களில், 06 நபர்களுக்கு வீட்டுமனை�ப்பட்டாா\nவழங்குதல் – நகர்ப்புற உள்ளாாட்சி அமைைப்புகளின் கட்டுப்பாாட்டிலிருந்து நீக்கம் செெய்தல் (withdrawal from the con"
+  },
+  {
+   "id": "gazette-extra-2026-02-20-99-PartII-Section2-1",
+   "ref": "Extraordinary Gazette 99 · Part II - Section 2",
+   "title": "Notifications regarding the allocation of house sites to 8 individuals on lands under the Avadi Municipality under a regularization scheme – withdrawal from the control of Urban Local Bodies – and recovery under Section 118 (2) of the Tamil Nadu Urban Local Bodies Act, 1998.",
+   "go": "Notification No. II(2)/MAWS/94(n)/2026.--G.O.Ms.No.56, Municipal Administration and Water Supply (MA-4), 20th February 2026.",
+   "date": "2026-02-20",
+   "issue": 99,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/99_Ex_II_2_2026.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 99] CHENNAI, FRIDAY, FEBRUARY 20, 2026\nMaasi 8, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் ஆவடி மாாநகராாட்சிக்குட்பட்ட நிலங்களில், 08 நபர்களுக்கு வீட்டுமனை�ப்பட்டாா\nவழங்குதல் – நகர்ப்புற உள்ளாாட்சி அமைைப்புகளின் கட்டுப்பாாட்டிலிருந்து நீக்கம் செெய்தல் (withdrawal from the con"
+  }
+ ]
+}

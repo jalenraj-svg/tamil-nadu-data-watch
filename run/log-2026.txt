@@ -1,0 +1,1 @@
+2026 {"listed":530,"files":529,"fetched":529,"bytes":172024221,"read_ms":11656,"fetch_ms":464934,"ocr":1,"left":0,"official":468,"partial":60,"conflict":2,"unread":0} 
