@@ -2,7 +2,7 @@
 // Dates of assuming office, checked on 28 December 2026 against several published lists (data/administrations.md).
 // A term runs to the day before the next begins. The first day of a term saw both governments, so records dated that day are not attributed.
 const TERMS=[['1952-04-10','inc'],['1967-03-06','dmk'],['1976-01-31','pr'],['1977-06-30','aiadmk'],['1980-02-17','pr'],['1980-06-09','aiadmk'],['1988-01-30','pr'],['1989-01-27','dmk'],['1991-01-30','pr'],['1991-06-24','aiadmk'],['1996-05-13','dmk'],['2001-05-14','aiadmk'],['2006-05-13','dmk'],['2011-05-16','aiadmk'],['2021-05-07','dmk'],['2026-05-10','tvk']].map(([from,party],i,all)=>({party,from,next:all[i+1]?.[0]||null,id:party+'-'+from.slice(0,4)}));
-const PARTIES={tvk:['TVK','தவெக (TVK)'],dmk:['DMK','திமுக (DMK)'],aiadmk:['AIADMK','அதிமுக (AIADMK)'],inc:['Indian National Congress (INC)','இந்திய தேசிய காங்கிரஸ் (INC)'],pr:['President’s Rule','குடியரசுத் தலைவர் ஆட்சி']};
+const PARTIES={tvk:['TVK','தவெக (TVK)'],dmk:['DMK','திமுக (DMK)'],aiadmk:['AIADMK (ADMK)','அதிமுக (AIADMK)'],inc:['Indian National Congress (INC)','இந்திய தேசிய காங்கிரஸ் (INC)'],pr:['President’s Rule','குடியரசுத் தலைவர் ஆட்சி']};
 function inOffice(date){const d=String(date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const t=TERMS.findLast(x=>x.from<=d);if(!t)return null;return t.from===d&&t!==TERMS[0]?{change:true,term:t}:{term:t}}
 const termYears=t=>t.from.slice(0,4)+'–'+(t.next?t.next.slice(0,4):'');
 const termName=(t,ta,years=true)=>PARTIES[t.party][ta?1:0]+(years?' '+termYears(t):'');
@@ -39,7 +39,7 @@ const cardDate=(d,ta)=>/^\d{4}-\d{2}-\d{2}/.test(d||'')?Number(d.slice(8,10))+' 
 function infographic(r,ta=false,art=''){
   const tender=!!r.tender_id,awardedNow=tender&&r.status==='awarded',topic=topicOf(r),font='Inter,"Noto Sans Tamil","Noto Sans",system-ui,"Nirmala UI",Latha,sans-serif';
   const put=(lines,x,y,size,weight,color,lead=1.36)=>lines.map((l,i)=>'<text x="'+x+'" y="'+Math.round(y+i*size*lead)+'" font-size="'+size+'" font-weight="'+weight+'" fill="'+color+'">'+svgText(l)+'</text>').join('');
-  const type=tender?({awarded:['CONTRACT AWARD','ஒப்பந்த முடிவு'],cancelled:['TENDER CANCELLED','ஒப்பந்தப்புள்ளி ரத்து']}[r.status]||['TENDER','ஒப்பந்தப்புள்ளி']):r.gazette?['GAZETTE','அரசிதழ்']:r.recordType==='letter'?['GOVERNMENT LETTER','அரசுக் கடிதம்']:['GOVERNMENT ORDER','அரசாணை'];
+  const type=tender?({awarded:['CONTRACT AWARD','ஒப்பந்த முடிவு'],cancelled:['TENDER CANCELLED','ஒப்பந்தப்புள்ளி ரத்து']}[r.status]||['TENDER','ஒப்பந்தப்புள்ளி']):r.gazette?['GAZETTE','அரசிதழ்']:r.documentRecord?['OFFICIAL DOCUMENT','அதிகாரப்பூர்வ ஆவணம்']:r.recordType==='letter'?['GOVERNMENT LETTER','அரசுக் கடிதம்']:['GOVERNMENT ORDER','அரசாணை'];
   const name=(ta&&r.titleTa)||r.short_name||r.shortTitle||r.title||r.ref,title=wrapText(name,948,6,54,34),by=r.departmentTa&&ta?r.departmentTa:r.department||r.organisation||'';
   const money=awardedNow?r.award_amount:tender?r.value_inr:r.amount,moneyLabel=awardedNow?['Awarded value','வழங்கப்பட்ட ஒப்பந்தத் தொகை']:tender?['Tender estimate','ஒப்பந்த மதிப்பீடு']:['Amount stated in the order','ஆணையில் குறிப்பிட்ட தொகை'];
   const date=r.date||r.published_at,facts=[[tender?['Tender invited','ஏலம் கோரியது']:r.gazette?['Gazette date','அரசிதழ் தேதி']:['Order date','ஆணை தேதி'],cardDate(date,ta)],[['In office that day','அன்று ஆட்சியில்'],date?officeText(date,ta):null]];
