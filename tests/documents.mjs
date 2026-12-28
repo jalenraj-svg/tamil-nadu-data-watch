@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {redact,alreadyRead,fileFor,checkDue,compareFile,main,readPdf,findCandidates,garbled} from '../scripts/read-documents.mjs';
+import {redact,alreadyRead,fileFor,checkDue,compareFile,main,readPdf,findCandidates,garbled,tidy} from '../scripts/read-documents.mjs';
 assert.equal(redact('Call 98765 43210 or a.b@tn.gov.in'),'Call [phone removed] or [email removed]');
 assert.equal(redact('Rs.9876543210/- and Rs.2,00,00,00,000'),'Rs.9876543210/- and Rs.2,00,00,00,000','amounts stay');
 assert.equal(redact('ID 1234 5678 9012'),'ID [number removed]');
@@ -40,6 +40,7 @@ assert.equal(compareFile({size:5,modified:'a'},{size:5,modified:'a'}),'same');as
     fs.rmSync('data/documents',{recursive:true});got.length=0;await main(3,0,1);assert.deepEqual(got,[],'no document is started late');down=true;await main(15,Date.now(),1);assert.equal(got.length,9,'three documents without an answer end the run')
   }finally{process.chdir(home);process.env.PATH=PATH;console.log=log;globalThis.fetch=real;fs.rmSync(dir,{recursive:true,force:true})}
 }
+assert.equal(tidy('அரசாணை (நிலை) எண்\u200c.10  நாள்\u200c'),'அரசாணை (நிலை) எண்.10 நாள்');
 // Old Tamil fonts give letters without meaning; ordinary English, Tamil and tables of figures are left as they are.
 assert.ok(garbled('jäœehL muR ntshªik cHt® eyªJiw muR mu¢ò mbkhŸ gâòl« '.repeat(8)));assert.ok(garbled('\uFFFD\uFFFD\uFFFD நிலை'));
 for(const t of ['ABSTRACT The Government of Tamil Nadu in the Finance Department orders sanction to the works for the year '.repeat(4),'தமிழ்நாடு அரசு சுருக்கம் நகராட்சி நிர்வாகம் '.repeat(8),'1 Madurai 12.50\n2 Salem 13.00','G.O. 5'])assert.ok(!garbled(t),t);

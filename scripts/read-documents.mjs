@@ -14,7 +14,8 @@ const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',DIR='data/doc
 const RUN_TIME=20*60000,DOC_TIME=6*60000,STEP_TIME=90000;
 // The site does not publish personal contact or identity details, so the saved text drops them too.
 export function redact(text){return text.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,'[email removed]').replace(/(?<![\d,.])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\d,])/g,'[phone removed]').replace(/(?<!\d)\d{4}[ -]\d{4}[ -]\d{4}(?!\d)/g,'[number removed]').replace(/\b[A-Z]{5}\d{4}[A-Z]\b/g,'[number removed]')}
-export const tidy=t=>redact(t.replace(/\f/g,'').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim());
+// Text recognition puts invisible joiners into Tamil words ("எண்\u200c.10"); they carry no meaning and would hide the word from a search.
+export const tidy=t=>redact(t.replace(/[\f\u200B-\u200D\uFEFF]/g,'').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim());
 export const fileFor=id=>path.join(DIR,id.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,100)+'.json');
 export const alreadyRead=(saved,record,rev)=>!!saved&&saved.source===record.source&&saved.rev===rev;
 // The file behind an unchanged link is asked for its size and date at most once a week. A figure the server does not give decides nothing.
