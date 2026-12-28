@@ -1,0 +1,10 @@
+wb_meta.json	https://datacatalogapi.worldbank.org/dexapps/fone/api/metadata?assetId=DS00005
+wb_test.json	https://datacatalogapi.worldbank.org/dexapps/fone/api/apiservice?datasetId=DS00005&resourceId=RS00005&top=5&type=json&filter=borrower_country%3D%27India%27
+wb_projects.json	https://search.worldbank.org/api/v2/projects?format=json&countrycode_exact=IN&qterm=%22Tamil%20Nadu%22&rows=200&fl=id,project_name,status,boardapprovaldate,closingdate,url
+zenodo1.json	https://zenodo.org/api/records?size=25&type=dataset&q=%22Tamil%20Nadu%22%20AND%20%28government%20OR%20tender%20OR%20procurement%20OR%20gazette%20OR%20budget%29
+zenodo2.json	https://zenodo.org/api/records?size=25&q=%22Tamil%20Nadu%22%20AND%20%28%22government%20orders%22%20OR%20%22e-procurement%22%20OR%20tenders%20OR%20%22state%20budget%22%29
+dataverse.json	https://dataverse.harvard.edu/api/search?type=dataset&per_page=50&q=%22Tamil%20Nadu%22
+github1.json	https://api.github.com/search/repositories?per_page=50&q=tamilnadu%20government%20data%20in%3Aname%2Cdescription%2Creadme
+github2.json	https://api.github.com/search/repositories?per_page=50&q=%22tamil%20nadu%22%20%28tender%20OR%20gazette%20OR%20budget%20OR%20procurement%29%20in%3Aname%2Cdescription
+hf.json	https://huggingface.co/api/datasets?limit=50&full=true&search=tamil%20nadu
+hf2.json	https://huggingface.co/api/datasets?limit=50&full=true&search=tamilnadu

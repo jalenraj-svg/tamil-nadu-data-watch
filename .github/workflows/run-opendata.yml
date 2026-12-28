@@ -1,0 +1,19 @@
+name: Run opendata
+# Temporary and never merged. A few polite requests to public data catalogues; results stay on this branch.
+on:
+  push:
+    branches: ["claude/run-opendata"]
+    paths: ["urls.tsv"]
+permissions:
+  contents: write
+concurrency: run-opendata
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 -I run.py
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out; git commit -qm "Results [skip ci]"; git push -q
