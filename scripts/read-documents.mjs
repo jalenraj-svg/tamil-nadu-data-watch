@@ -27,19 +27,33 @@ const run=async(cmd,args)=>(await promisify(execFile)(cmd,args.map(String),{enco
 export const withText=({text,...rest},add)=>({...rest,...add,text});
 // Several pages at once, one processor each, which is faster than one page on all of them. "have" holds pages read on an earlier night.
 // A page that cannot be read is named as such and does not stop the others. Pages left when the time is up are read next time.
-export async function readPdf(file,work,have=[],until=Infinity,workers=os.availableParallelism(),most=MAX_PAGES){
+// With "enough", pages are read one after another only until it says so: most facts of an order stand on its first page.
+export async function readPdf(file,work,have=[],until=Infinity,workers=os.availableParallelism(),most=MAX_PAGES,enough=null){
   const total=+(await run('pdfinfo',[file])).match(/Pages:\s+(\d+)/)[1],pages=have.filter(p=>p.method!=='failed'),known=new Set(pages.map(p=>p.page)),todo=[];
   for(let n=1;n<=Math.min(total,most);n++)if(!known.has(n))todo.push(n);
-  await Promise.all(Array.from({length:Math.min(workers,todo.length)},async()=>{for(let n;Date.now()<until&&(n=todo.shift());)pages.push(await readPage(file,work,n))}));
+  await Promise.all(Array.from({length:enough?1:Math.min(workers,todo.length)},async()=>{for(let n;!(enough&&pages.length&&enough(pages))&&Date.now()<until&&(n=todo.shift());)pages.push(await readPage(file,work,n))}));
   return {total,pages:pages.sort((a,b)=>a.page-b.page),more:todo.length};
 }
+const solid=t=>t.replace(/\s/g,'').length,wordsIn=t=>(t.match(/[A-Za-z]{3,}|[\u0B80-\u0BFF]{3,}/g)||[]).length;
+// A text layer in an old Tamil font comes out as Latin letters without meaning. Real text has Tamil letters or common English words.
+export function garbled(t){const tamil=(t.match(/[\u0B80-\u0BFF]/g)||[]).length,odd=(t.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length,latin=(t.match(/[A-Za-z]/g)||[]).length;
+  return odd>solid(t)*.05||latin>=200&&tamil<latin*.05&&(t.match(/\b(?:the|of|and|to|for|in|no|dated?|government|department|orders?)\b/gi)||[]).length<5}
+// An order's number at the beginning of a line, in English or Tamil. Used only to choose between two readings of one page.
+const HEAD=/^[^\p{L}\p{N}\n]*(?:G\s?\.?\s?[O0]|அரசாணை)[^\n]{0,30}\d/imu;
+async function recognise(file,base,n,dpi,layout){
+  await run('pdftoppm',['-r',dpi,'-gray','-singlefile','-f',n,'-l',n,file,base]);
+  return tidy(await run('tesseract',[base+'.pgm','stdout','-l','eng+tam','--psm',layout]))}
 async function readPage(file,work,n){
   const base=path.join(work,'p'+n);let method='text';
   try{
-    let text=tidy(await run('pdftotext',['-layout','-f',n,'-l',n,file,'-']));
-    if(text.replace(/\s/g,'').length<60){method='ocr';await run('pdftoppm',['-r','300','-gray','-png','-singlefile','-f',n,'-l',n,file,base]);text=tidy(await run('tesseract',[base+'.png','stdout','-l','eng+tam','--psm','4']))}
+    const layer=async how=>tidy(await run('pdftotext',[how,'-f',n,'-l',n,file,'-']));let text=await layer('-layout');
+    if(solid(text)<60||garbled(text)){method='ocr';text=await recognise(file,base,n,300,4);
+      // Few words: the page may lie on its side or stand in columns. Then the direction and the layout are found out first.
+      if(wordsIn(text)<25)try{const again=await recognise(file,base,n,300,1);if(wordsIn(again)>wordsIn(text))text=again}catch{}}
+    // Columns side by side can push the number into the middle of a line; read in the file's own order it begins one.
+    else if(n===1&&!HEAD.test(text)){const raw=await layer('-raw');if(HEAD.test(raw)&&solid(raw)>=solid(text)*.9)text=raw}
     return {page:n,method,text};
-  }catch{return {page:n,method:'failed',text:''}}finally{fs.rmSync(base+'.png',{force:true})}
+  }catch{return {page:n,method:'failed',text:''}}finally{fs.rmSync(base+'.pgm',{force:true})}
 }
 // Figures, order numbers and dates exactly as they stand on a page, for a person to check. The site never shows them.
 // Nothing is worked out: an amount that cannot be read safely, or whose unit is garbled, has no value, and none is called the total.
