@@ -1,160 +1,1391 @@
-<!DOCTYPE html>
-<html lang="hi" data-critters-container>
-
-<head>
-  <meta charset="UTF-8">
-  <base href="/">
-  <title>India Code</title>
-  <meta name="viewport" content="width=device-width,minimum-scale=1">
-  <meta http-equiv="cache-control" content="no-store">
-  <script>
-    // When this DSpace instance is embedded inside another DSpace frontend's iframe,
-    // report every URL change to the parent window via postMessage so the parent can log it.
-    (function () {
-      if (window.parent === window) {
-        return; // Not inside an iframe; do nothing on the parent site.
+{
+  "id" : null,
+  "scope" : null,
+  "query" : "tamil nadu",
+  "appliedFilters" : null,
+  "sort" : null,
+  "configuration" : null,
+  "type" : "discover",
+  "_links" : {
+    "self" : {
+      "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item"
+    }
+  },
+  "_embedded" : {
+    "searchResult" : {
+      "_embedded" : {
+        "objects" : [ {
+          "hitHighlights" : {
+            "dc.title" : [ "The <em>Tamil</em> <em>Nadu</em> Repealing Act, 2021" ]
+          },
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "17353d01-d580-45a3-982f-22893e6c39ab",
+              "uuid" : "17353d01-d580-45a3-982f-22893e6c39ab",
+              "name" : "The Tamil Nadu Repealing Act, 2021",
+              "handle" : "123456789/596843",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-07-11T03:11:56Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "2021",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.enact_date" : [ {
+                  "value" : "2021-10-04",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.entry_date" : [ {
+                  "value" : "2024-10-29",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2021-10-04",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_TN_85_145_00027_00027_1730194110515",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "24",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "ACT",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_id" : [ {
+                  "value" : "145",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_name" : [ {
+                  "value" : "Law Department, Government of Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.givenid" : [ {
+                  "value" : "202124",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "85",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "NO MINISTRY",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.no_of_chapter" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.no_of_section" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.repealed" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "33",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://test1.indiacode.nic.in/handle/123456789/596843",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "The Tamil Nadu Repealing Act, 2021",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title.long_title" : [ {
+                  "value" : "An Act to repeal certain enactments.",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-08-11T18:24:18.490123Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/17353d01-d580-45a3-982f-22893e6c39ab"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : null,
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "dcbd2970-fc32-408b-a88d-ed4482ab595a",
+              "uuid" : "dcbd2970-fc32-408b-a88d-ed4482ab595a",
+              "name" : "Definitions",
+              "handle" : "123456789/598658",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-07-11T03:19:25Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "2010",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_TN_85_213_00008_00008_1682063462824",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_name" : [ {
+                  "value" : "Tamil Nadu Laws (Special Provisions) Act, 2010",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "7",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_repealed" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "SECTION",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_id" : [ {
+                  "value" : "213",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_name" : [ {
+                  "value" : "Housing and Urban Development Department, Government of Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.id" : [ {
+                  "value" : "99027",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "85",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "NO MINISTRY",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.order_number" : [ {
+                  "value" : "2",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_from" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_number" : [ {
+                  "value" : "4",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_to" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.repealed" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_id" : [ {
+                  "value" : "99027",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_number" : [ {
+                  "value" : "2",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_page_note" : [ {
+                  "value" : "(1) In this Act, unless the context otherwise requires, — (a) \"building rules, regulations and bye-laws\" means rules, regulations and bye-laws made under the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919) (Tamil Nadu Act 1 of 1891), the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920) and the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994) as the case may be, relating to buildings; (b) \"Chennai Metropolitan Planning Area\" means the Chennai Metropolitan Planning Area, specified under clause (23-a) of section 2 of the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (c) \"detailed development plan\" means a detailed development plan approved under the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972), in respect of any area covered under the Chennai Metropolitan Planning Area; (d) \"Development Control Rules\" means the Development Control Rules for Chennai Metropolitan Planning Area; (e) \"Government\" means the State Government; (f) \"local authority\" means the Chennai City Municipal Corporation established under the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919) or Municipalities or Town Panchayats (within Chennai Metropolitan Planning Area) established under the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920) or Panchayat Unions or Village Panchayats (within Chennai Metropolitan Planning Area) established under the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994) or the Chennai Metropolitan Development Authority constituted under the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972), legally entitled to exercise control in respect of the areas under their respective jurisdictions; (g) \"Master Plan\" means the Master Plan for Chennai Metropolitan Planning Area, published under the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (h) \"public street\" means public street as defined in clause (37) of section 2 of the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (i) \"punitive action\" means action taken by local authority within Chennai Metropolitan Planning Area under the relevant law against unauthorized development and shall include demolition, whether in pursuance of court orders or otherwise; (j) \"relevant law\" means in case of— (i) the Chennai Metropolitan Development Authority, the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (ii) the Chennai City Municipal Corporation, the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919); (iii) the Municipalities and Town Panchayats, the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920); and (iv) the Panchayat Unions and Village Panchayats, the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994); (k) \"unauthorized development\" means use of any land or any building or construction of any building carried out,- (i) in deviation from any planning permission or building permit; or (ii) without obtaining any planning permission or building permit; or (iii) in contravention of the land use zoning under the Master Plan or any approved detailed development plan; or (iv) in contravention of the Development Control Rules for Chennai Metropolitan Planning Area, building rules, regulations, bye-laws applicable to areas within the Chennai Metropolitan Planning Area; and includes unauthorized occupation by hawkers and street vendors in the public street and by the people in the slum area. (2) The words and expressions used but not defined herein shall have the meanings respectively assigned to them in the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972), the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919), the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920) and the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994).",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "33",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://test1.indiacode.nic.in/handle/123456789/598658",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "Definitions",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-07-11T03:19:25.173476Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/dcbd2970-fc32-408b-a88d-ed4482ab595a"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : null,
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "67d2e4b4-418c-4447-8ffb-a7409b84e45e",
+              "uuid" : "67d2e4b4-418c-4447-8ffb-a7409b84e45e",
+              "name" : "Definitions",
+              "handle" : "123456789/598630",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-07-11T03:19:22Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "2007",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_TN_85_213_00009_00009_1686812621655",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_name" : [ {
+                  "value" : "Tamil Nadu Laws (Special Provisions) Act, 2007",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "39",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_repealed" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "SECTION",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_id" : [ {
+                  "value" : "213",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_name" : [ {
+                  "value" : "Housing and Urban Development Department, Government of Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.id" : [ {
+                  "value" : "98999",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "85",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "NO MINISTRY",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.order_number" : [ {
+                  "value" : "2",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_from" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_number" : [ {
+                  "value" : "3",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_to" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.repealed" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_id" : [ {
+                  "value" : "98999",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_number" : [ {
+                  "value" : "2",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_page_note" : [ {
+                  "value" : "(1) In this Act, unless the context otherwise requires,- (a) \"building rules, regulations and bye-laws\" means rules, regulations and bye-laws made under the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919), the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920) and the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994), as the case may be, relating to buildings; (b) \"Chennai Metropolitan Planning Area\" means the Chennai Metropolitan Planning Area specified under clause (23-a) of section 2 of the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (c) \"detailed development plan\" means a detailed development plan approved under the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972), in respect of any area covered under the Chennai Metropolitan Planning Area; (d) \"Development Control Rules\" means the Development Control Rules for Chennai Metropolitan Planning Area; (e) \"Government\" means the State Government; (f) \"local authority\" means the Chennai City Municipal Corporation established under the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919) or Municipalities or Town Panchayats (within Chennai Metropolitan Planning Area) established under the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920) or Panchayat Unions or Village Panchayats (within Chennai Metropolitan Planning Area) established under the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994) or the Chennai Metropolitan Development Authority constituted under the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972), legally entitled to exercise control in respect of the areas under their respective jurisdictions; (g) \"Master Plan\" means the Master Plan for Chennai Metropolitan Planning Area, published under the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (h) \"public street\" means public street as defined in clause (37) of section 2 of the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (i) \"punitive action\" means action taken by local authority within Chennai Metropolitan Planning Area under the relevant law against unauthorised development and shall include demolition, whether in pursuance of Court orders or otherwise; (j) \"relevant law\" means in case of- (i) the Chennai Metropolitan Development Authority, the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (ii) the Chennai City Municipal Corporation, the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919); (iii) the Municipalities and Town Panchayats, the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920); and (iv) the Panchayat Unions and Village Panchayats, the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994); (k) \"unauthorised development\" means use of any land or any building or construction of any building carried out,- (i) in deviation from any planning permission or building permit; or (ii) without obtaining any planning permission or building permit; or (iii) in contravention of the land use zoning under the Master Plan or any approved detailed development plan; or (iv) in contravention of the Development Control Rules for Chennai Metropolitan Planning Area, building rules, regulations, bye-laws applicable to areas within the Chennai Metropolitan Planning Area; and includes unauthorised occupation by hawkers and street vendors in the public street and by the people in the slum area; (2) The words and expressions used, but not defined herein shall have the meanings, respectively, assigned to them in the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972), the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919), the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920) and the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994).",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "33",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://test1.indiacode.nic.in/handle/123456789/598630",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "Definitions",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-07-11T03:19:22.269498Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/67d2e4b4-418c-4447-8ffb-a7409b84e45e"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : {
+            "dc.title" : [ "<em>Tamil</em> <em>Nadu</em> Payment of Salaries Act" ]
+          },
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "9f3f258f-0d34-41bd-97e5-fdf2ddda4486",
+              "uuid" : "9f3f258f-0d34-41bd-97e5-fdf2ddda4486",
+              "name" : "Tamil Nadu Payment of Salaries Act",
+              "handle" : "123456789/597171",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-07-11T03:13:41Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "1951",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.enact_date" : [ {
+                  "value" : "2026-04-22",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.entry_date" : [ {
+                  "value" : "2023-11-18",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.issued" : [ {
+                  "value" : "2026-04-22",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.last_modified" : [ {
+                  "value" : "2026-06-04",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_TN_85_781_00001_00001_1700312200365",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "20",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "ACT",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_id" : [ {
+                  "value" : "781",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_name" : [ {
+                  "value" : "Legislative Assembly Secretariat, Government of Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.givenid" : [ {
+                  "value" : "195120",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "85",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "NO MINISTRY",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.no_of_chapter" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.no_of_section" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.refact" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.repealed" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "33",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://test1.indiacode.nic.in/handle/123456789/597171",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "Tamil Nadu Payment of Salaries Act",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title.regional" : [ {
+                  "value" : "null",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-07-15T02:07:31.537316Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/9f3f258f-0d34-41bd-97e5-fdf2ddda4486"
+                }
+              }
+            }
+          }
+        }, {
+          "hitHighlights" : null,
+          "type" : "discover",
+          "_links" : {
+            "indexableObject" : {
+              "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88"
+            }
+          },
+          "_embedded" : {
+            "indexableObject" : {
+              "id" : "86902543-5b14-46ee-8d0c-a14e11d60d88",
+              "uuid" : "86902543-5b14-46ee-8d0c-a14e11d60d88",
+              "name" : "Definitions",
+              "handle" : "123456789/598651",
+              "metadata" : {
+                "dc.date.accessioned" : [ {
+                  "value" : "2026-07-11T03:19:24Z",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.date.act_year" : [ {
+                  "value" : "2010",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_id" : [ {
+                  "value" : "AC_TN_85_213_00011_00011_1687237736345",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_name" : [ {
+                  "value" : "Tamil Nadu Laws (Special Provisions) No. 2 Act, 2010",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_number" : [ {
+                  "value" : "45",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.act_repealed" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.collection" : [ {
+                  "value" : "SECTION",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_id" : [ {
+                  "value" : "213",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.department_name" : [ {
+                  "value" : "Housing and Urban Development Department, Government of Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.id" : [ {
+                  "value" : "99020",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_id" : [ {
+                  "value" : "85",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.ministry_name" : [ {
+                  "value" : "NO MINISTRY",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.order_number" : [ {
+                  "value" : "2",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_from" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_number" : [ {
+                  "value" : "2",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.page_to" : [ {
+                  "value" : "0",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.repealed" : [ {
+                  "value" : "false",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_id" : [ {
+                  "value" : "99020",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_number" : [ {
+                  "value" : "2",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.section_page_note" : [ {
+                  "value" : "(1) In this Act, unless the context otherwise requires,— (a) “building rules, regulations and bye-laws” means rules, regulations and bye-laws made under the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919), the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920) and the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994) as the case may be, relating to buildings; (b) “Chennai Metropolitan Planning Area” means the Chennai Metropolitan Planning Area, specified under clause (23-a) of section 2 of the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (c) “detailed development plan” means a detailed development plan approved under the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972), in respect of any area covered under the Chennai Metropolitan Planning Area; (d) “Development Control Rules” means the Development Control Rules for Chennai Metropolitan Planning Area; (e) “Government” means the State Government; (f) “local authority” means the Chennai City Municipal Corporation established under the Chennai City Municipal Corporation Act, 1919 or Municipalities or Town Panchayats (within Chennai Metropolitan Planning Area) established under the Tamil Nadu District Municipalities Act, 1920 or Panchayat Unions or Village Panchayats (within Chennai Metropolitan Planning Area) established under the Tamil Nadu Panchayats Act, 1994 or the Chennai Metropolitan Development Authority constituted under the Tamil Nadu Town and Country Planning Act, 1971, legally entitled to exercise control in respect of the areas under their respective jurisdictions; (g) “Master Plan” means the Master Plan for Chennai Metropolitan Planning Area, published under the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (h) “public street” means public street as defined in clause (37), of section 2 of the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972); (i) “punitive action” means action taken by local authority within Chennai Metropolitan Planning Area under the relevant law against unauthorized development and shall include demolition, whether in pursuance of court orders or otherwise; (j) “relevant law” means in case of— (i) the Chennai Metropolitan Development Authority, the Tamil Nadu Town and Country Planning Act, 1971; (Tamil Nadu Act 35 of 1972) (ii) the Chennai City Municipal Corporation, the Chennai City Municipal Corporation Act, 1919; (Tamil Nadu Act IV of 1919) (iii) the Municipalities and Town Panchayats, the Tamil Nadu District Municipalities Act, 1920 (Tamil Nadu Act V of 1920); and (iv) the Panchayat Unions and Village Panchayats, the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994); (k) “unauthorized development” means use of any land or any building or construction of any building carried out,— (i) in deviation from any planning permission or building permit; or (ii) without obtaining any planning permission or building permit; or (iii) in contravention of the land use zoning under the Master Plan or any approved detailed development plan; or (iv) in contravention of the Development Control Rules for Chennai Metropolitan Planning Area, building rules, regulations, bye-laws applicable to areas within the Chennai Metropolitan Planning Area; and includes unauthorized occupation by hawkers and street vendors in the public street and by the people in the slum area. (2) The words and expressions used but not defined herein shall have the meanings respectively assigned to them in the Tamil Nadu Town and Country Planning Act, 1971 (Tamil Nadu Act 35 of 1972), the Chennai City Municipal Corporation Act, 1919 (Tamil Nadu Act IV of 1919), the Tamil Nadu District Municipalities Act, 1920(Tamil Nadu Act V of 1920) and the Tamil Nadu Panchayats Act, 1994 (Tamil Nadu Act 21 of 1994).",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_id" : [ {
+                  "value" : "33",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.state_name" : [ {
+                  "value" : "Tamil Nadu",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.identifier.uri" : [ {
+                  "value" : "http://test1.indiacode.nic.in/handle/123456789/598651",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "dc.title" : [ {
+                  "value" : "Definitions",
+                  "language" : null,
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ],
+                "keyword_count" : [ {
+                  "value" : "1",
+                  "language" : "",
+                  "authority" : null,
+                  "confidence" : -1,
+                  "place" : 0
+                } ]
+              },
+              "inArchive" : true,
+              "discoverable" : true,
+              "withdrawn" : false,
+              "lastModified" : "2026-07-11T03:19:24.435982Z",
+              "entityType" : null,
+              "type" : "item",
+              "_links" : {
+                "accessStatus" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/accessStatus"
+                },
+                "bundles" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/bundles"
+                },
+                "identifiers" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/identifiers"
+                },
+                "mappedCollections" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/mappedCollections"
+                },
+                "owningCollection" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/owningCollection"
+                },
+                "relationships" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/relationships"
+                },
+                "version" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/version"
+                },
+                "templateItemOf" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/templateItemOf"
+                },
+                "thumbnail" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/thumbnail"
+                },
+                "submitter" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88/submitter"
+                },
+                "self" : {
+                  "href" : "https://indiacode.gov.in/server/api/core/items/86902543-5b14-46ee-8d0c-a14e11d60d88"
+                }
+              }
+            }
+          }
+        } ]
+      },
+      "page" : {
+        "number" : 0,
+        "size" : 5,
+        "totalPages" : 566,
+        "totalElements" : 2829
+      },
+      "_links" : {
+        "next" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%20nadu&dsoType=item&page=1&size=5"
+        },
+        "last" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%20nadu&dsoType=item&page=565&size=5"
+        },
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%20nadu&dsoType=item&size=5"
+        }
       }
-
-      var parentWindow = window.parent;
-      var parentOrigin = '*';
-      try {
-        if (document.referrer) {
-          parentOrigin = new URL(document.referrer).origin;
+    },
+    "facets" : [ {
+      "name" : "dateIssued",
+      "facetType" : "date",
+      "facetLimit" : 12,
+      "minValue" : "0002-11-30",
+      "maxValue" : "9668-11-25",
+      "openByDefault" : true,
+      "page" : {
+        "number" : 0,
+        "size" : 12
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/dateIssued?query=tamil%20nadu&dsoType=item&size=12"
         }
-      } catch (e) {
-        parentOrigin = '*';
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "1460 - 2189",
+          "count" : 1683,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.dateIssued=%5B1460%20TO%202189%5D,equals"
+            }
+          }
+        } ]
       }
-
-      function notifyParent(url) {
-        var target = parentWindow;
-        var origin = parentOrigin;
-        if (target && typeof target.postMessage === 'function') {
-          target.postMessage(
-            { type: 'iframe-url-change', url: url },
-            origin
-          );
+    }, {
+      "name" : "identifier_collection",
+      "facetType" : "text",
+      "facetLimit" : 10,
+      "openByDefault" : true,
+      "page" : {
+        "number" : 0,
+        "size" : 10
+      },
+      "_links" : {
+        "next" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/identifier_collection?query=tamil%20nadu&dsoType=item&page=1&size=10"
+        },
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/identifier_collection?query=tamil%20nadu&dsoType=item&size=10"
         }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "SECTION",
+          "count" : 1105,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=SECTION,equals"
+            }
+          }
+        }, {
+          "label" : "ACT",
+          "count" : 556,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=ACT,equals"
+            }
+          }
+        }, {
+          "label" : "NOTIFICATION",
+          "count" : 457,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=NOTIFICATION,equals"
+            }
+          }
+        }, {
+          "label" : "RULE",
+          "count" : 417,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=RULE,equals"
+            }
+          }
+        }, {
+          "label" : "REGULATION",
+          "count" : 63,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=REGULATION,equals"
+            }
+          }
+        }, {
+          "label" : "ACT_AMENDMENT",
+          "count" : 62,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=ACT_AMENDMENT,equals"
+            }
+          }
+        }, {
+          "label" : "ORDER",
+          "count" : 41,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=ORDER,equals"
+            }
+          }
+        }, {
+          "label" : "SCHEDULE",
+          "count" : 33,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=SCHEDULE,equals"
+            }
+          }
+        }, {
+          "label" : "CIRCULAR",
+          "count" : 19,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=CIRCULAR,equals"
+            }
+          }
+        }, {
+          "label" : "STATUTE",
+          "count" : 13,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.identifier_collection=STATUTE,equals"
+            }
+          }
+        } ]
       }
-
-      function notifyCurrentUrl() {
-        // Defer reading location.href so Angular Router and the browser have finished updating it.
-        setTimeout(function () {
-          notifyParent(location.href);
-        }, 0);
+    }, {
+      "name" : "itemtype",
+      "facetType" : "text",
+      "facetLimit" : 5,
+      "openByDefault" : true,
+      "page" : {
+        "number" : 0,
+        "size" : 5
+      },
+      "_links" : {
+        "self" : {
+          "href" : "https://indiacode.gov.in/server/api/discover/facets/itemtype?query=tamil%20nadu&dsoType=item&size=5"
+        }
+      },
+      "_embedded" : {
+        "values" : [ {
+          "label" : "Developmental",
+          "count" : 24,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.itemtype=Developmental,equals"
+            }
+          }
+        }, {
+          "label" : "Economic",
+          "count" : 11,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.itemtype=Economic,equals"
+            }
+          }
+        }, {
+          "label" : "Historical",
+          "count" : 11,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.itemtype=Historical,equals"
+            }
+          }
+        }, {
+          "label" : "Social",
+          "count" : 4,
+          "authorityKey" : null,
+          "type" : "discover",
+          "_links" : {
+            "search" : {
+              "href" : "https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%2520nadu&dsoType=item&f.itemtype=Social,equals"
+            }
+          }
+        } ]
       }
-
-      var originalPushState = history.pushState;
-      history.pushState = function () {
-        originalPushState.apply(this, arguments);
-        notifyCurrentUrl();
-      };
-
-      var originalReplaceState = history.replaceState;
-      history.replaceState = function () {
-        originalReplaceState.apply(this, arguments);
-        notifyCurrentUrl();
-      };
-
-      window.addEventListener('popstate', function () {
-        notifyCurrentUrl();
-      });
-
-      window.addEventListener('hashchange', function () {
-        notifyCurrentUrl();
-      });
-
-      // Respond when the parent explicitly asks for the current URL (handles race on initial load).
-      window.addEventListener('message', function (event) {
-        if (event.data && event.data.type === 'request-url') {
-          // Capture the real parent window/origin from the request event so all future
-          // notifications go to the right place regardless of document.referrer.
-          parentWindow = event.source;
-          parentOrigin = event.origin || parentOrigin;
-          notifyParent(location.href);
-        }
-      });
-
-      // Re-report URL after a BFCache restore so the parent does not lose it.
-      window.addEventListener('pageshow', function () {
-        notifyParent(location.href);
-      });
-
-      function getAnchor(target) {
-        return target && target.closest ? target.closest('a[href]') : null;
-      }
-
-      function navigateAnchorInFrame(event) {
-        var anchor = getAnchor(event.target);
-        if (!anchor) {
-          return;
-        }
-
-        event.preventDefault();
-        event.stopImmediatePropagation();
-        location.assign(anchor.href);
-      }
-
-      document.addEventListener('click', function (event) {
-        var anchor = getAnchor(event.target);
-        if (!anchor) {
-          return;
-        }
-
-        if (anchor.target && anchor.target.toLowerCase() === '_blank') {
-          anchor.target = '_self';
-        }
-
-        if (event.ctrlKey || event.metaKey || event.shiftKey) {
-          navigateAnchorInFrame(event);
-        }
-      }, true);
-
-      document.addEventListener('auxclick', function (event) {
-        if (event.button === 1) {
-          navigateAnchorInFrame(event);
-        }
-      }, true);
-
-      document.addEventListener('submit', function (event) {
-        var form = event.target;
-        if (form && form.target && form.target.toLowerCase() === '_blank') {
-          form.target = '_self';
-        }
-      }, true);
-
-      window.open = function (url) {
-        if (url) {
-          location.assign(String(url));
-        }
-        return window;
-      };
-
-      document.addEventListener('contextmenu', function (event) {
-        event.preventDefault();
-      }, true);
-
-      document.addEventListener('keydown', function (event) {
-        var key = String(event.key || '').toLowerCase();
-        var blocked = event.key === 'F12'
-          || ((event.ctrlKey || event.metaKey) && event.shiftKey && (key === 'i' || key === 'j' || key === 'c'))
-          || ((event.ctrlKey || event.metaKey) && key === 'u');
-
-        if (blocked) {
-          event.preventDefault();
-          event.stopImmediatePropagation();
-        }
-      }, true);
-
-      // Report the initial URL as soon as the iframe loads.
-      notifyParent(location.href);
-    })();
-  </script>
-<style>*,:before,:after{--tw-border-spacing-x:0;--tw-border-spacing-y:0;--tw-translate-x:0;--tw-translate-y:0;--tw-rotate:0;--tw-skew-x:0;--tw-skew-y:0;--tw-scale-x:1;--tw-scale-y:1;--tw-pan-x: ;--tw-pan-y: ;--tw-pinch-zoom: ;--tw-scroll-snap-strictness:proximity;--tw-gradient-from-position: ;--tw-gradient-via-position: ;--tw-gradient-to-position: ;--tw-ordinal: ;--tw-slashed-zero: ;--tw-numeric-figure: ;--tw-numeric-spacing: ;--tw-numeric-fraction: ;--tw-ring-inset: ;--tw-ring-offset-width:0px;--tw-ring-offset-color:#fff;--tw-ring-color:rgb(59 130 246 / .5);--tw-ring-offset-shadow:0 0 #0000;--tw-ring-shadow:0 0 #0000;--tw-shadow:0 0 #0000;--tw-shadow-colored:0 0 #0000;--tw-blur: ;--tw-brightness: ;--tw-contrast: ;--tw-grayscale: ;--tw-hue-rotate: ;--tw-invert: ;--tw-saturate: ;--tw-sepia: ;--tw-drop-shadow: ;--tw-backdrop-blur: ;--tw-backdrop-brightness: ;--tw-backdrop-contrast: ;--tw-backdrop-grayscale: ;--tw-backdrop-hue-rotate: ;--tw-backdrop-invert: ;--tw-backdrop-opacity: ;--tw-backdrop-saturate: ;--tw-backdrop-sepia: ;--tw-contain-size: ;--tw-contain-layout: ;--tw-contain-paint: ;--tw-contain-style: }*,:before,:after{box-sizing:border-box;border-width:0;border-style:solid;border-color:#e5e7eb}:before,:after{--tw-content:""}html{line-height:1.5;-webkit-text-size-adjust:100%;tab-size:4;font-family:ui-sans-serif,system-ui,sans-serif,"Apple Color Emoji","Segoe UI Emoji",Segoe UI Symbol,"Noto Color Emoji";font-feature-settings:normal;font-variation-settings:normal;-webkit-tap-highlight-color:transparent}body{margin:0;line-height:inherit}</style><link rel="stylesheet" href="styles.01da79f15ada7896.css" media="print" onload="this.media='all'"><noscript><link rel="stylesheet" href="styles.01da79f15ada7896.css"></noscript></head>
-
-<body>
-  <ds-app></ds-app>
-<script src="runtime.90432c342dc5db09.js" type="module"></script><script src="polyfills.5941495919f25b2b.js" type="module"></script><script src="styles.6f731cfba23591cc.js" defer></script><script src="main.3b934241d68362cb.js" type="module"></script></body>
-
-<!-- do not include client bundle, it is injected with Zone already loaded -->
-
-</html>
+    } ]
+  }
+}

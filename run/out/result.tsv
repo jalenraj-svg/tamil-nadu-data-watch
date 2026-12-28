@@ -18,3 +18,9 @@ prs-10.html	200	60388	text/html; charset=UTF-8	https://prsindia.org/acts/states?
 prs-11.html	200	60325	text/html; charset=UTF-8	https://prsindia.org/acts/states?state=Tamil+Nadu&page=11&per-page=50	
 prs-12.html	200	59369	text/html; charset=UTF-8	https://prsindia.org/acts/states?state=Tamil+Nadu&page=12&per-page=50	
 prs-13.html	200	56947	text/html; charset=UTF-8	https://prsindia.org/acts/states?state=Tamil+Nadu&page=13&per-page=50	
+ic-robots	500	148	text/html; charset=utf-8	https://indiacode.gov.in/robots.txt	
+ic-config	200	16261	application/json; charset=UTF-8	https://indiacode.gov.in/assets/config.json	
+ic-root	200	6818	text/html; charset=UTF-8	https://indiacode.gov.in/	
+ic-main	200	3524348	application/javascript; charset=UTF-8	https://indiacode.gov.in/main.3b934241d68362cb.js	
+ic-api	200	8774	application/hal+json;charset=UTF-8	https://indiacode.gov.in/server/api	
+ic-search	200	65182	application/hal+json;charset=UTF-8	https://indiacode.gov.in/server/api/discover/search/objects?query=tamil%20nadu&dsoType=item&size=5	
