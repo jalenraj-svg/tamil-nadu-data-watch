@@ -1268,11 +1268,19 @@ const figuresIn=s=>[...String(s??'').matchAll(/\d[\d,]*(?:\.\d+)?/g)].map(m=>Num
 const moneyIn=s=>[...String(s??'').matchAll(new RegExp(MONEY.source,'gi'))].map(m=>rupees(m[1],m[2])).filter(v=>v!=null);
 // Lists of addressees and forwarding notes say nothing about the order.
 function orderText(pages){let left=READ_TEXT,out='';for(const p of pages){if(!p.text)continue;const text=p.text.replace(/\n\s*(?:\(\s*BY ORDER OF THE GOVERNOR|To\s*[:,]?\s*\n|பெறுநர்)[\s\S]*$/i,'').trim(),words=text.match(/[\p{L}\p{M}]{3,}/gu)||[];if(words.length<12||words.length<text.split(/\s+/).length*.25)continue;out+='[page '+p.page+'] '+text.slice(0,left)+'\n';left-=text.length;if(left<200)break}return out}
+// The kind of approval is a fact too: "administrative" or "financial" sanction is said only when the document itself uses those words, in either language.
+const APPROVALS=[[/administrative/i,/நிர்வாக/,/administrative (?:(?:and|&) financial )?(?:sanction|approval)|நிர்வாக\S* (?:(?:மற்றும் )?நிதி\S* )?(?:அனுமதி|ஒப்புதல்|ஒப்பளிப்பு)/i],[/financial/i,/நிதி/,/financial (?:(?:and|&) administrative )?(?:sanction|approval)|நிதி\S* (?:அனுமதி|ஒப்புதல்|ஒப்பளிப்பு)/i]];
+function approvalStated(status,text){const t=text.replace(/\s+/g,' ');return APPROVALS.every(([en,ta,said])=>!en.test(status[0])&&!ta.test(status[1])||said.test(t))}
+// Tamil that slipped into the English line, and commas left at its end, are cut off.
+const englishOnly=s=>s.replace(/\s*(?:[,;:(–—][^,;:(–—]*)?[\u0b80-\u0bff][\s\S]*$/,'').replace(/[\s,;:]+$/,'');
+// Raised when the rules above change: what was read before is put right with them, without asking the model again.
+const STORY_RULES='-2';
+function settleStory(s,pages){const text=pages.map(p=>p.text||'').join('\n'),{status,...rest}=s,title=[englishOnly(s.title[0]),s.title[1]];return title[0]?{...rest,title,...(status&&approvalStated(status,text)?{status}:{})}:null}
 const PRAISE=/\b(historic|landmark|visionary|dream|proud|revolution\w*|milestone|golden|world[- ]class|great(?:er|est)?|boost\w*)\b/i;
 // The proposal compared with the document. Returns what is proved, and what a second reading should correct.
 function checkStory(raw,pages,record){
   const text=pages.map(p=>p.text||'').join('\n'),whole=flat(text),money=moneyIn(text),wrong=[],near=(a,b)=>Math.abs(a-b)<=Math.max(.011,Math.abs(b)*1e-6);
-  const pair=(x,most)=>Array.isArray(x)&&typeof x[0]==='string'&&x[0].trim()&&x[0].length<=most&&typeof x[1]==='string'&&/[\u0b80-\u0bff]/.test(x[1])&&x[1].length<=most*2&&!/[<>]/.test(x[0]+x[1])?[x[0].trim(),x[1].trim()]:null;
+  const pair=(x,most)=>Array.isArray(x)&&typeof x[0]==='string'&&(x=[englishOnly(x[0].trim()),x[1]])[0]&&x[0].length<=most&&typeof x[1]==='string'&&/[\u0b80-\u0bff]/.test(x[1])&&x[1].length<=most*2&&!/[<>]/.test(x[0]+x[1])?[x[0].trim(),x[1].trim()]:null;
   // The page is taken from the text, not from the model.
   const place=(q,p)=>{const f=flat(q);if(f.length<2)return null;const has=n=>pages.find(x=>x.page===n&&flat(x.text).includes(f));return has(+p)?+p:pages.find(x=>flat(x.text).includes(f))?.page??null};
   const same=(a,b)=>{const x=figuresIn(a),y=figuresIn(b);return x.every(v=>y.some(w=>near(v,w)))},plain=x=>x&&!(PRAISE.test(x[0])&&!whole.includes(flat(x[0].match(PRAISE)[0])));
@@ -1302,7 +1310,7 @@ function checkStory(raw,pages,record){
   // The amount already checked for this record must not be contradicted.
   if(record?.amount!=null&&numbers.some(n=>n.rs)&&!money.some(m=>near(m,record.amount)))wrong.push('The amount of this record is not in the text.');
   if(!title)wrong.push('The title needs English and Tamil, at most 8 words, with figures only from the text.');
-  return {story:title&&numbers.length+points.length>=3?{title,...(subtitle?{subtitle}:{}),...(status?{status}:{}),numbers:numbers.slice(0,4),tables:tables.slice(0,2),points}:null,wrong}}
+  return {story:title&&numbers.length+points.length>=3?{title,...(subtitle?{subtitle}:{}),...(status&&approvalStated(status,text)?{status}:{}),numbers:numbers.slice(0,4),tables:tables.slice(0,2),points}:null,wrong}}
 async function askReader(env,messages){const r=await env.AI.run(READER,{messages,max_tokens:4000,temperature:.1,response_format:{type:'json_object'},chat_template_kwargs:{enable_thinking:false}}),text=str(r?.choices?.[0]?.message?.content??r?.response).replace(/^```(?:json)?|```$/g,'').trim();let raw=null;try{raw=JSON.parse(text)}catch{}return {raw,text,units:Number(r?.usage?.neurons)||60}}
 // One order: read, checked, and read once more only when something did not hold.
 async function readOrder(env,pages,record){
@@ -1316,11 +1324,11 @@ JOBS.read=async function(env,j){
   const old=j.note?JSON.parse(j.note):{},day=new Date().toISOString().slice(0,10),note={day,units:old.day===day?old.units:0,made:old.made||0,none:old.none||0};
   if(!env.AI||note.units>=READ_UNITS)return {bytes:1000,same:true,due:later(3600000)};
   const list=JSON.parse(await readAsset(env,'/read/index.json')||'[]');if(!list.length)return {bytes:1000,same:true,due:later(3600000)};
-  const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash' ORDER BY v.key LIMIT 2").bind(JSON.stringify(list)).all();
+  const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash'||'"+STORY_RULES+"' ORDER BY v.key LIMIT 2").bind(JSON.stringify(list)).all();
   if(!results.length)return {bytes:20000,same:true,due:later(3600000)};
-  let writes=0;for(const r of results){const item=list[r.k],doc=JSON.parse(await readAsset(env,'/read/'+item.file)||'null'),base=shape(r,false,false);let s={story:null,units:0,why:'the record or its link has changed'};
-    if(doc&&doc.id===r.id&&doc.source===r.source)s=await readOrder(env,doc.pages,base);note.units+=s.units;s.story?note.made++:note.none++;
-    const kept={of:item.hash,on:todayIST(),rev:base.rev,...(s.story?{by:READER_NAME,ocr:doc.pages.some(p=>p.method==='ocr'),...s.story}:{none:s.why})};
+  let writes=0;for(const r of results){const item=list[r.k],doc=JSON.parse(await readAsset(env,'/read/'+item.file)||'null'),base=shape(r,false,false);const old=r.extra?JSON.parse(r.extra).story:null;let s={story:null,units:0,why:'the record or its link has changed'};
+    if(doc&&doc.id===r.id&&doc.source===r.source)s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,base);note.units+=s.units;if(!old)s.story?note.made++:note.none++;
+    const kept={...(s.story?{by:READER_NAME,ocr:doc.pages.some(p=>p.method==='ocr'),...s.story}:{none:s.why}),of:item.hash+STORY_RULES,on:todayIST(),rev:base.rev};
     writes+=written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.story',json(?1)) WHERE n=?2").bind(JSON.stringify(kept),r.n).run());if(note.units>=READ_UNITS)break}
   note.units=Math.round(note.units);return {bytes:50000,listed:list.length,stored:note.made,writes,note,due:note.units>=READ_UNITS?later(3600000):later(0)}};
 // The queue's memory, one row called "writes": rows written today ("by" kind, with "got", the records these added), the jobs to do next, sources that need a rest, and when a job last ran.
