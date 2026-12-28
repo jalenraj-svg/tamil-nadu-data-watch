@@ -1,0 +1,11 @@
+2025 {"listed":878,"due":878,"fetched":0,"bytes":0,"ocr":0,"left":0,"official":802,"partial":71,"conflict":5,"unread":0} 
+2023 {"listed":689,"due":673,"fetched":24,"bytes":0,"ocr":0,"left":0,"official":576,"partial":49,"conflict":14,"unread":34} 
+2021 {"listed":838,"due":835,"fetched":11,"bytes":0,"ocr":1,"left":0,"official":772,"partial":43,"conflict":3,"unread":17} 
+2019 {"listed":705,"due":704,"fetched":16,"bytes":0,"ocr":0,"left":0,"official":656,"partial":24,"conflict":7,"unread":17} 
+2017 {"listed":778,"due":777,"fetched":11,"bytes":0,"ocr":2,"left":0,"official":703,"partial":44,"conflict":8,"unread":22} 
+2015 {"listed":312,"due":311,"fetched":146,"bytes":0,"ocr":0,"left":0,"official":116,"partial":19,"conflict":0,"unread":176} 
+2013 {"listed":665,"due":655,"fetched":6,"bytes":138090,"ocr":3,"left":0,"official":579,"partial":61,"conflict":9,"unread":6} 
+2011 {"listed":798,"due":798,"fetched":12,"bytes":34921,"ocr":9,"left":0,"official":697,"partial":82,"conflict":1,"unread":18} 
+2009 {"listed":493,"due":491,"fetched":0,"bytes":0,"ocr":7,"left":0,"official":443,"partial":48,"conflict":0,"unread":0} 
+All years: {"official":5344,"partial":441,"conflict":47,"unread":290}
+exit 0
