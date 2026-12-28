@@ -1,0 +1,22 @@
+name: Source probe
+# Temporary and never merged. One polite request to each public source, to see which ones a runner can reach. Samples stay on this branch.
+on:
+  push:
+    branches: ["claude/source-probe"]
+    paths: ["probe/urls.txt"]
+permissions:
+  contents: write
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - run: |
+          mkdir -p probe/pages; : > probe/result.tsv
+          one(){ n=$1; u=$2; r=$(curl -sS -L -m 40 --max-filesize 8000000 -A 'TamilNaduDataWatch/1.0 (public-interest records explorer)' -o "probe/pages/$n" -w '%{http_code}\t%{time_total}\t%{size_download}\t%{content_type}\t%{url_effective}' "$u" 2>"/tmp/$n.err"); printf '%s\t%s\t%s\n' "$n" "$r" "$(tr '\n' ' ' < /tmp/$n.err | cut -c1-120)" >> probe/result.tsv; h=$(echo "$u" | cut -d/ -f1-3); curl -sS -L -m 20 "$h/robots.txt" -o "probe/pages/$n.robots" 2>/dev/null || true; }
+          export -f one
+          xargs -P 8 -n 2 bash -c 'one "$0" "$1"' < probe/urls.txt || true
+          find probe/pages -size +400k -exec truncate -s 400k {} +
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add probe; git commit -qm "Probe results"; git push -q
