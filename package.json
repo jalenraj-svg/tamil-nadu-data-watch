@@ -7,6 +7,9 @@
     "assemble": "node scripts/assemble.mjs",
     "build": "bash scripts/build.sh",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node tests/run.mjs"
+    "test": "node tests/run.mjs",
+    "claim": "node scripts/claim.mjs claim",
+    "release": "node scripts/claim.mjs release",
+    "claims": "node scripts/claim.mjs list"
   }
 }

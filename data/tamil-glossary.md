@@ -3,21 +3,23 @@
 Checked on 28 December 2026. The names are used in `src/ui/base.js` (`DEPT_TA`) and `src/ui/filters.js` (`ORG_NAMES`); `npm test` fails when this list and the interface differ.
 
 - **confirmed**: the page named in the row was opened and has the Tamil name or term.
-- **not confirmed**: no such page could be opened. The wording stays as it was. A search result may show an official page with the same or other words, but a search result is not proof, so nothing was changed because of it.
+- **not confirmed**: no page with exactly these words could be opened. Where a page is named, it was opened and the last column says how it differs. The wording stays as it was. A search result may show an official page with the same or other words, but a search result is not proof, so nothing was changed because of it.
+
+The Gazette and Stationery and Printing pages were read through a fetch service that may give a copy saved a day or two earlier. The extracted text of the PDFs repeats some vowel signs; that is a fault of the extraction.
 
 Most of tn.gov.in could not be opened from the cloud on that day. To confirm a row, open the page in a normal browser, compare it letter by letter, and put its full address in the row. Start with the rows marked DIFFERENT: the official wording there is probably not ours.
 
 | | Confirmed | Not confirmed |
 |---|---|---|
-| Tender organisations | 4 | 13 |
-| Departments | 1 | 38 |
-| Procurement terms | 3 | 10 |
+| Tender organisations | 5 | 12 |
+| Departments | 7 | 32 |
+| Procurement terms | 4 | 9 |
 
 ## Tender organisations
 
 | English or archive name | Tamil on this site | Official page used | Result | What was seen |
 |---|---|---|---|---|
-| MAWS | நகராட்சி நிர்வாகம் மற்றும் குடிநீர் வழங்கல் துறை (MAWS) | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: (ம) in place of மற்றும் |
+| MAWS | நகராட்சி நிர்வாகம் மற்றும் குடிநீர் வழங்கல் துறை (MAWS) | https://www.stationeryprinting.tn.gov.in/extraordinary/2024/429_Ex_II_2_2024.pdf | not confirmed | Opened on 28 December 2026. DIFFERENT SPELLING: https://www.stationeryprinting.tn.gov.in/extraordinary/2024/429_Ex_II_2_2024.pdf (December 2024) has நகராட்சி நிருவாகம் in every Tamil order heading. A search result for tn.gov.in has நிர்வாகம். Not changed: the present list could not be opened |
 | PWD | பொதுப்பணித் துறை (PWD) | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: பொதுப்பணி துறை |
 | PWD - WB / MDB Tenders | பொதுப்பணித் துறை (PWD): உலக வங்கி, வளர்ச்சி வங்கி ஒப்பந்தப்புள்ளிகள் | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: பொதுப்பணி துறை |
 | TWAD | தமிழ்நாடு குடிநீர் வடிகால் வாரியம் (TWAD) | not opened | not confirmed | Search result for spc.tn.gov.in (land use division page): same words; the Highways site also writes குடிநீர் வழங்கல் மற்றும் வடிகால் வாரியம் |
@@ -28,8 +30,8 @@ Most of tn.gov.in could not be opened from the cloud on that day. To confirm a r
 | ELCOT | தமிழ்நாடு மின்னணு நிறுவனம் (ELCOT) | not opened | not confirmed | Search result for elcot.in/ta/about-us: same words |
 | ELCOT - World Bank / MDB Tenders | தமிழ்நாடு மின்னணு நிறுவனம் (ELCOT): உலக வங்கி, வளர்ச்சி வங்கி ஒப்பந்தப்புள்ளிகள் | not opened | not confirmed | Search result for elcot.in/ta/about-us: same words |
 | TNCSC | தமிழ்நாடு நுகர்பொருள் வாணிபக் கழகம் (TNCSC) | none found | not confirmed | |
-| TN Cements Corporation | தமிழ்நாடு சிமெண்ட்ஸ் கழகம் (TN Cements Corporation) | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept/16: DIFFERENT: தமிழ்நாடு சிமெண்ட்ஸ் நிறுவனம் in the order lists; another list there has சிமெண்ட் கழகம் |
-| TAMPCOL | தமிழ்நாடு மருத்துவத் தாவரப் பண்ணைகள் மற்றும் மூலிகை மருந்துக் கழகம் (TAMPCOL) | none found | not confirmed | |
+| TN Cements Corporation | தமிழ்நாடு சிமெண்ட்ஸ் நிறுவனம் (TN Cements Corporation) | https://tancem.in/about.php | confirmed | Opened on 28 December 2026. Corrected: the address block of the corporation’s own Tamil page has நிறுவனம், where this site had கழகம். The running text of the same page has the spelled-out English name, தமிழ்நாடு சிமெண்ட்ஸ் கார்ப்பரேஷன் லிமிடெட் |
+| TAMPCOL | தமிழ்நாடு மருத்துவத் தாவரப் பண்ணைகள் மற்றும் மூலிகை மருந்துக் கழகம் (TAMPCOL) | https://imhd.tn.gov.in/tampcol-2/ | not confirmed | Opened on 28 December 2026. The page gives the corporation’s name in English only |
 | Project Director - TNRSP | தமிழ்நாடு சாலை மேம்பாட்டுத் திட்டம்: திட்ட இயக்குநர் (TNRSP) | not opened | not confirmed | Search result for www.tnhighways.tn.gov.in/ta/organisation-ta/heads-ta: same words |
 | DGP OFFICE | காவல்துறைத் தலைமை இயக்குநர் அலுவலகம் (DGP OFFICE) | not opened | not confirmed | Search result for eservices.tnpolice.gov.in: the post is written காவல்துறை தலைமை இயக்குநர்; the word for office was not seen |
 | NIC TNSU | தேசிய தகவலியல் மையம், தமிழ்நாடு மாநிலப் பிரிவு (NIC TNSU) | not opened | not confirmed | Search result for eservices.tn.gov.in: தேசிய தகவலியல் மையம் is the same; the words for the state unit were not seen |
@@ -42,36 +44,36 @@ Every other organisation is shown in English, exactly as the tender archive give
 | English or archive name | Tamil on this site | Official page used | Result | What was seen |
 |---|---|---|---|---|
 | Social Justice | சமூக நீதித் துறை | none found | not confirmed | |
-| Agriculture - Farmers Welfare | வேளாண்மை - உழவர் நலத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: same words |
+| Agriculture - Farmers Welfare | வேளாண்மை - உழவர் நலத் துறை | https://karur.nic.in/ta/department/%E0%AE%B5%E0%AF%87%E0%AE%B3%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%AE%E0%AF%88-%E0%AE%AE%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%89%E0%AE%B4%E0%AE%B5%E0%AE%B0%E0%AF%8D-%E0%AE%A8/page/2/ | not confirmed | Opened on 28 December 2026. The Karur district administration has வேளாண்மை மற்றும் உழவர் நலத்துறை. Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: same words as ours, so nothing was changed |
 | Animal Husbandry, Dairying, Fisheries and Fishermen Welfare | கால்நடை பராமரிப்பு, பால்வளம், மீன்வளம் மற்றும் மீனவர் நலத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept: நலத்துறை as one word |
 | BC, MBC & Minorities Welfare | பிற்படுத்தப்பட்டோர், மிகப் பிற்படுத்தப்பட்டோர் மற்றும் சிறுபான்மையினர் நலத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: மிகப்பிற்படுத்தப்பட்டோர் and நலத்துறை as one word |
-| Co-operation, Food and Consumer Protection | கூட்டுறவு, உணவு மற்றும் நுகர்வோர் பாதுகாப்புத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept: கூட்டுறவு,உணவு (ம) நுகர்வோர் பாதுகாப்பு துறை |
+| Co-operation, Food and Consumer Protection | கூட்டுறவு, உணவு மற்றும் நுகர்வோர் பாதுகாப்புத் துறை | https://karur.nic.in/ta/department/%E0%AE%B5%E0%AF%87%E0%AE%B3%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%AE%E0%AF%88-%E0%AE%AE%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%89%E0%AE%B4%E0%AE%B5%E0%AE%B0%E0%AF%8D-%E0%AE%A8/page/2/ | not confirmed | Opened on 28 December 2026. Same letters, but the ending is joined: பாதுகாப்புத்துறை (Karur district administration, menu) |
 | Commercial Taxes and Registration | வணிகவரி மற்றும் பதிவுத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: பதிவுத்துறை as one word |
 | Energy | எரிசக்தித் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept: எரிசக்தி |
 | Environment, Climate Change and Forests | சுற்றுச்சூழல், காலநிலை மாற்றம் மற்றும் வனத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept: வனத்துறை as one word |
-| Finance | நிதித் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: same words |
+| Finance | நிதித் துறை | https://www.stationeryprinting.tn.gov.in/extraordinary/2026/538_Ex_II_1_2026.pdf | confirmed | Opened on 28 December 2026. In the text of the Tamil order No. 891, with a case ending: நிதித் துறையின் |
 | Handlooms, Handicrafts, Textiles and Khadi | கைத்தறி, கைத்திறன், துணிநூல் மற்றும் கதர்த் துறை | not opened | not confirmed | Search result for www.tn.gov.in/rti/rti_tamil/govt_orders.htm: கதர்த்துறை as one word |
-| Health and Family Welfare | மக்கள் நல்வாழ்வு மற்றும் குடும்ப நலத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: DIFFERENT: மருத்துவம் - மக்கள் நல்வாழ்வுத் துறை |
+| Health and Family Welfare | மருத்துவம் – மக்கள் நல்வாழ்வுத் துறை | https://karur.nic.in/ta/department/%E0%AE%AE%E0%AE%B0%E0%AF%81%E0%AE%A4%E0%AF%8D%E0%AE%A4%E0%AF%81%E0%AE%B5%E0%AE%AE%E0%AF%8D-%E0%AE%AE%E0%AE%95%E0%AF%8D%E0%AE%95%E0%AE%B3%E0%AF%8D-%E0%AE%A8%E0%AE%B2%E0%AF%8D%E0%AE%B5/page/3/ | confirmed | Opened on 28 December 2026. Corrected: this site had மக்கள் நல்வாழ்வு மற்றும் குடும்ப நலத் துறை. Page heading on the Karur district administration’s site; the department’s own site did not open. Search results for tn.gov.in show the same words, and மற்றும் in place of the dash in the 2023 telephone directory |
 | Higher Education | உயர்கல்வித் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept: உயர்கல்வி துறை |
 | Highways and Minor Ports | நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: same words |
 | Home, Prohibition and Excise | உள், மதுவிலக்கு மற்றும் ஆயத்தீர்வைத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept: உள், மதுவிலக்கு (ம) ஆயத்தீர்வை துறை |
 | Housing and Urban Development | வீட்டுவசதி மற்றும் நகர்ப்புற வளர்ச்சித் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: வீட்டு வசதி as two words |
 | Industries, Investment Promotion & Commerce | தொழில், முதலீட்டு ஊக்குவிப்பு மற்றும் வர்த்தகத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: same words |
 | Artificial Intelligence, Information Technology and Digital Services | செயற்கை நுண்ணறிவு, தகவல் தொழில்நுட்பம் மற்றும் டிஜிட்டல் சேவைகள் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept: older name without artificial intelligence: தகவல் தொழில்நுட்பவியல் மற்றும் டிஜிட்டல் சேவைகள் துறை |
-| Labour Welfare and Skill Development | தொழிலாளர் நலன் மற்றும் திறன் மேம்பாட்டுத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: same words |
+| Labour Welfare and Skill Development | தொழிலாளர் நலன் மற்றும் திறன் மேம்பாட்டுத் துறை | https://stationeryprinting.tn.gov.in/extraordinary/2026/356_Ex_II_2_2026.pdf | confirmed | Opened on 28 December 2026. Page 2, in the Tamil notification, with a case ending: துறையின் |
 | Law | சட்டத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/go_view/dept: சட்டத்துறை as one word |
-| Municipal Administration and Water Supply | நகராட்சி நிர்வாகம் மற்றும் குடிநீர் வழங்கல் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: (ம) in place of மற்றும்; the full word is used in the orders listed there |
+| Municipal Administration and Water Supply | நகராட்சி நிர்வாகம் மற்றும் குடிநீர் வழங்கல் துறை | https://www.stationeryprinting.tn.gov.in/extraordinary/2024/429_Ex_II_2_2024.pdf | not confirmed | Opened on 28 December 2026. DIFFERENT SPELLING: https://www.stationeryprinting.tn.gov.in/extraordinary/2024/429_Ex_II_2_2024.pdf (December 2024) has நகராட்சி நிருவாகம் in every Tamil order heading. A search result for tn.gov.in has நிர்வாகம். Not changed: the present list could not be opened |
 | Human Resources Management | மனிதவள மேலாண்மைத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: மனித வள as two words |
 | Planning and Development | திட்டமிடல் மற்றும் வளர்ச்சித் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: DIFFERENT: திட்டம்,வளர்ச்சி மற்றும் சிறப்பு முயற்சிகள் துறை |
 | Public | பொதுத் துறை | https://www.stationeryprinting.tn.gov.in/extraordinary/2026/437_Ex_II_1_2026.pdf | confirmed | The heading and the order number of this Gazette issue |
-| Revenue and Disaster Management | வருவாய் மற்றும் பேரிடர் மேலாண்மைத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: same words |
+| Revenue and Disaster Management | வருவாய் மற்றும் பேரிடர் மேலாண்மைத் துறை | https://www.stationeryprinting.tn.gov.in/extraordinary/2026/538_Ex_II_1_2026.pdf | confirmed | Opened on 28 December 2026. Heading of the Tamil order No. 891 in this Gazette issue |
 | Rural Development and Panchayat Raj | ஊரக வளர்ச்சி மற்றும் ஊராட்சித் துறை | not opened | not confirmed | Search result for ungaludanstalin.tn.gov.in: same words |
 | School Education | பள்ளிக் கல்வித் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: பள்ளிக் கல்வி துறை |
 | Micro, Small and Medium Enterprises | குறு, சிறு மற்றும் நடுத்தரத் தொழில் நிறுவனங்கள் துறை | not opened | not confirmed | Search result for www.tn.gov.in/ta/department/29: same words |
-| Social Welfare and Women Empowerment | சமூக நலன் மற்றும் மகளிர் உரிமைத் துறை | none found | not confirmed | |
-| Tamil Development and Information | தமிழ் வளர்ச்சி மற்றும் செய்தித் துறை | none found | not confirmed | |
+| Social Welfare and Women Empowerment | சமூக நலன் மற்றும் மகளிர் உரிமைத் துறை | https://karur.nic.in/ta/department/%E0%AE%B5%E0%AF%87%E0%AE%B3%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%AE%E0%AF%88-%E0%AE%AE%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%89%E0%AE%B4%E0%AE%B5%E0%AE%B0%E0%AF%8D-%E0%AE%A8/page/2/ | confirmed | Opened on 28 December 2026. Department menu of the Karur district administration’s site. Search results for tn.gov.in show சமூகநலம் in place of சமூக நலன் |
+| Tamil Development and Information | தமிழ் வளர்ச்சி மற்றும் செய்தித் துறை | https://www.stationeryprinting.tn.gov.in/Stat_Print_Ann_2026_27.pdf | confirmed | Opened on 28 December 2026. Cover of the 2026-27 announcements under Demand 30 |
 | Tourism, Culture and Special Initiatives | சுற்றுலா, பண்பாடு மற்றும் சிறப்பு முயற்சிகள் துறை | none found | not confirmed | |
-| Transport | போக்குவரத்துத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: போக்குவரத்த துறை, which looks like a typing mistake there |
+| Transport | போக்குவரத்துத் துறை | https://karur.nic.in/ta/department/%E0%AE%B5%E0%AF%87%E0%AE%B3%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%AE%E0%AF%88-%E0%AE%AE%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%89%E0%AE%B4%E0%AE%B5%E0%AE%B0%E0%AF%8D-%E0%AE%A8/page/2/ | not confirmed | Opened on 28 December 2026. Same letters, but the ending is joined: போக்குவரத்துத்துறை (Karur district administration, list) |
 | Youth Welfare and Sports Development | இளைஞர் நலன் மற்றும் விளையாட்டு மேம்பாட்டுத் துறை | none found | not confirmed | |
 | Welfare of Differently Abled Persons | மாற்றுத்திறனாளிகள் நலத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: மாற்றுத் திறனாளிகள் as two words |
 | Public (Elections) | பொது (தேர்தல்கள்) துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: same words |
@@ -79,7 +81,7 @@ Every other organisation is shown in English, exactly as the tender archive give
 | Public Works | பொதுப்பணித் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: பொதுப்பணி துறை |
 | Water Resources | நீர்வளத் துறை | not opened | not confirmed | Search result for www.tn.gov.in/kyg_template_tn/godept_list.php: நீர்வளத்துறை as one word |
 | Natural Resources | இயற்கை வளங்கள் துறை | none found | not confirmed | |
-| Hindu Religious and Charitable Endowments | இந்து சமய அறநிலையத் துறை | none found | not confirmed | |
+| Hindu Religious and Charitable Endowments | இந்து சமய அறநிலையத் துறை | https://karur.nic.in/ta/department/%E0%AE%B5%E0%AF%87%E0%AE%B3%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%AE%E0%AF%88-%E0%AE%AE%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%89%E0%AE%B4%E0%AE%B5%E0%AE%B0%E0%AF%8D-%E0%AE%A8/page/2/ | not confirmed | Opened on 28 December 2026. Same letters, but the ending is joined: அறநிலையத்துறை (Karur district administration, menu) |
 
 ## Procurement terms
 
@@ -97,4 +99,4 @@ Every other organisation is shown in English, exactly as the tender archive give
 | Bid, bidder | ஏலம், ஏலதாரர் | none found | not confirmed |  |
 | Government order (D series) | அரசாணை (D) | none found | not confirmed | The series letter is left as the official list gives it; no Tamil form is shown |
 | Policy note | கொள்கை விளக்கக் குறிப்பு | not opened | not confirmed | Search results for it.tn.gov.in and textbookcorp.tn.gov.in use the same words; cmwssb.tn.gov.in has the shorter கொள்கை குறிப்பு |
-| Gazette | அரசிதழ் | none found | not confirmed | The Tamil name is not printed in the Gazette issue that was opened |
+| Gazette | அரசிதழ் | https://www.stationeryprinting.tn.gov.in/tamil_about.html | confirmed | Opened on 28 December 2026. தமிழ்நாடு அரசிதழ் in the menu and text of the Stationery and Printing Department’s Tamil page |
