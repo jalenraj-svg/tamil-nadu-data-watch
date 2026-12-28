@@ -242,5 +242,220 @@
     "page": 2
    }
   ]
+ },
+ "go-hud-4d-48-2026": {
+  "short": "7,328 houses in 228 cities under PMAY (Urban) 2.0",
+  "titleTa": "228 நகரங்களில் 7,328 வீடுகள் – பிரதமரின் வீட்டுவசதித் திட்டம் (நகர்ப்புறம்) 2.0",
+  "summary": "Administrative sanction for 248 beneficiary-led housing projects with 7,328 houses in 228 cities, at a project cost of ₹476.32 crore. The first instalment of ₹73.28 crore is released.",
+  "summaryTa": "228 நகரங்களில் 7,328 வீடுகள் கொண்ட 248 பயனாளி வழி வீடு கட்டும் திட்டங்களுக்கு ₹476.32 கோடி திட்ட மதிப்பில் நிர்வாக அனுமதி. முதல் தவணையாக ₹73.28 கோடி விடுவிக்கப்படுகிறது.",
+  "doc": {
+   "pages": 25,
+   "read": 25,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "248 projects with 7,328 houses in 228 cities, built by the beneficiaries themselves with assistance",
+    "ta": "உதவித்தொகையுடன் பயனாளிகளே கட்டும் 7,328 வீடுகள் கொண்ட 248 திட்டங்கள், 228 நகரங்களில்",
+    "page": 3
+   },
+   {
+    "k": "amount",
+    "en": "₹476.32 crore project cost, administrative sanction",
+    "ta": "₹476.32 கோடி திட்ட மதிப்பு, நிர்வாக அனுமதி",
+    "page": 3
+   },
+   {
+    "k": "funding",
+    "en": "Of the project cost: Government of India ₹109.92 crore, Government of Tamil Nadu ₹73.28 crore, beneficiaries ₹293.12 crore",
+    "ta": "திட்ட மதிப்பில்: இந்திய அரசு ₹109.92 கோடி, தமிழ்நாடு அரசு ₹73.28 கோடி, பயனாளிகள் ₹293.12 கோடி",
+    "page": 2
+   },
+   {
+    "k": "status",
+    "en": "First instalment released: ₹73.28 crore, made up of ₹43.968 crore from the Government of India and ₹29.312 crore from the State",
+    "ta": "முதல் தவணை விடுவிப்பு: ₹73.28 கோடி. இதில் இந்திய அரசு ₹43.968 கோடி, மாநில அரசு ₹29.312 கோடி",
+    "page": 3
+   },
+   {
+    "k": "beneficiaries",
+    "en": "Assistance of ₹2.50 lakh for each house, paid in 4 instalments",
+    "ta": "ஒரு வீட்டிற்கு ₹2.50 லட்சம் உதவித்தொகை, 4 தவணைகளில்",
+    "page": 1
+   },
+   {
+    "k": "implementation",
+    "en": "Tamil Nadu Urban Habitat Development Board in corporations and municipalities; Directorate of Town Panchayats in town panchayats",
+    "ta": "மாநகராட்சிகள் மற்றும் நகராட்சிகளில் தமிழ்நாடு நகர்ப்புற வாழ்விட மேம்பாட்டு வாரியம்; பேரூராட்சிகளில் பேரூராட்சிகள் இயக்குநரகம்",
+    "page": 1
+   }
+  ]
+ },
+ "go-short-term-training-rs-50-crore": {
+  "short": "₹50 crore for short-term skill training",
+  "titleTa": "குறுகிய காலத் திறன் பயிற்சிக்கு ₹50 கோடி",
+  "summary": "₹50 crore is sanctioned to the Tamil Nadu Skill Development Corporation for 2026–27, for completed and ongoing batches of short-term training.",
+  "summaryTa": "நிறைவடைந்த மற்றும் நடைபெற்று வரும் குறுகிய காலப் பயிற்சிகளுக்காக, 2026–27 ஆம் ஆண்டுக்குத் தமிழ்நாடு திறன் மேம்பாட்டுக் கழகத்திற்கு ₹50 கோடி அனுமதிக்கப்பட்டுள்ளது.",
+  "doc": {
+   "pages": 3,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Payments for completed and ongoing batches of short-term training under Vetri Thiran Payirchi Thittam",
+    "ta": "வெற்றித் திறன் பயிற்சித் திட்டத்தின் கீழ் நிறைவடைந்த மற்றும் நடைபெற்று வரும் குறுகிய காலப் பயிற்சிகளுக்கான தொகை",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "₹50 crore sanctioned for 2026–27",
+    "ta": "2026–27 ஆம் ஆண்டுக்கு ₹50 கோடி அனுமதி",
+    "page": 2
+   },
+   {
+    "k": "funding",
+    "en": "General head ₹39 crore, development action plan for Scheduled Castes ₹10.50 crore, for Scheduled Tribes ₹0.50 crore",
+    "ta": "பொதுத் தலைப்பு ₹39 கோடி, ஆதிதிராவிடர் மேம்பாட்டுச் செயல்திட்டம் ₹10.50 கோடி, பழங்குடியினர் மேம்பாட்டுச் செயல்திட்டம் ₹0.50 கோடி",
+    "page": 2
+   },
+   {
+    "k": "condition",
+    "en": "Any further release this year depends on how this grant is used and what is still pending.",
+    "ta": "இந்த மானியம் பயன்படுத்தப்பட்ட விதம், மீதமுள்ள நிலுவை ஆகியவற்றைப் பொறுத்தே இந்த ஆண்டில் அடுத்த தொகை விடுவிக்கப்படும்.",
+    "page": 2
+   },
+   {
+    "k": "implementation",
+    "en": "The amount goes to the Corporation’s Public Deposit account, not paid in cash.",
+    "ta": "தொகை ரொக்கமாக வழங்கப்படாது; கழகத்தின் பொது வைப்புக் கணக்கில் வரவு வைக்கப்படும்.",
+    "page": 3
+   }
+  ]
+ },
+ "go-msme-a-40-ms-2026": {
+  "short": "₹37.50 crore for the SC/ST Startup Fund",
+  "titleTa": "ஆதிதிராவிடர் / பழங்குடியினர் புத்தொழில் நிதிக்கு ₹37.50 கோடி",
+  "summary": "₹37.50 crore is sanctioned and released to the Tamil Nadu SC/ST Startup Fund held by TANSIM for 2026–27.",
+  "summaryTa": "டான்சிம் (TANSIM) நிறுவனத்தில் உள்ள தமிழ்நாடு ஆதிதிராவிடர் / பழங்குடியினர் புத்தொழில் நிதிக்கு 2026–27 ஆம் ஆண்டுக்காக ₹37.50 கோடி அனுமதிக்கப்பட்டு விடுவிக்கப்படுகிறது.",
+  "doc": {
+   "pages": 3,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Support for startups promoted by SC/ST entrepreneurs of Tamil Nadu",
+    "ta": "தமிழ்நாட்டைச் சேர்ந்த ஆதிதிராவிடர் / பழங்குடியின தொழில்முனைவோரின் புத்தொழில் நிறுவனங்களுக்கு ஆதரவு",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "₹37.50 crore sanctioned and released for 2026–27",
+    "ta": "2026–27 ஆம் ஆண்டுக்கு ₹37.50 கோடி அனுமதிக்கப்பட்டு விடுவிப்பு",
+    "page": 2
+   },
+   {
+    "k": "funding",
+    "en": "₹50 crore is allocated in the revised budget estimate for 2026–27; a balance of ₹12.50 crore is not yet released.",
+    "ta": "2026–27 திருத்த வரவு செலவுத் திட்ட மதிப்பீட்டில் ₹50 கோடி ஒதுக்கீடு; மீதமுள்ள ₹12.50 கோடி இன்னும் விடுவிக்கப்படவில்லை.",
+    "page": 2
+   },
+   {
+    "k": "condition",
+    "en": "TANSIM is to send utilisation certificates for earlier funds, and with its proposal for the balance.",
+    "ta": "முன்பு பெற்ற நிதிக்கான பயன்பாட்டுச் சான்றிதழ்களை டான்சிம் அனுப்ப வேண்டும்; மீதித் தொகைக்கான முன்மொழிவுடனும் அவற்றை இணைக்க வேண்டும்.",
+    "page": 2
+   },
+   {
+    "k": "implementation",
+    "en": "The Industries Commissioner and Director of Industries and Commerce is to draw the amount and pass it to TANSIM.",
+    "ta": "தொழில் ஆணையர் மற்றும் தொழில் வணிக இயக்குநர் தொகையைப் பெற்று டான்சிம் நிறுவனத்திற்கு வழங்குவார்.",
+    "page": 3
+   }
+  ]
+ },
+ "go-schedu-e-226-2026": {
+  "short": "Sports Plus centres in 50 government schools",
+  "titleTa": "50 அரசுப் பள்ளிகளில் விளையாட்டுச் சிறப்பு மையங்கள்",
+  "summary": "Administrative and financial sanction of ₹5,96,62,000 for sports grounds and facilities at Sports Plus centres in 50 government high and higher secondary schools.",
+  "summaryTa": "50 அரசு உயர்நிலை மற்றும் மேல்நிலைப் பள்ளிகளில் விளையாட்டுச் சிறப்பு மையங்களுக்கான மைதானங்கள் மற்றும் வசதிகளுக்கு ₹5,96,62,000 நிர்வாக மற்றும் நிதி அனுமதி.",
+  "doc": {
+   "pages": 5,
+   "read": 5,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Develop sports grounds and install facilities in 50 government high and higher secondary schools",
+    "ta": "50 அரசு உயர்நிலை மற்றும் மேல்நிலைப் பள்ளிகளில் விளையாட்டு மைதானங்களை மேம்படுத்தி வசதிகளை அமைத்தல்",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "₹5,96,62,000 administrative and financial sanction",
+    "ta": "₹5,96,62,000 நிர்வாக மற்றும் நிதி அனுமதி",
+    "page": 2
+   },
+   {
+    "k": "beneficiaries",
+    "en": "Students with sporting potential, identified through school, block, district and State competitions",
+    "ta": "பள்ளி, வட்டார, மாவட்ட மற்றும் மாநிலப் போட்டிகள் மூலம் கண்டறியப்படும் விளையாட்டுத் திறன் கொண்ட மாணவர்கள்",
+    "page": 2
+   },
+   {
+    "k": "implementation",
+    "en": "Training with qualified coaches and physical education teachers; each centre is reviewed periodically.",
+    "ta": "தகுதி பெற்ற பயிற்சியாளர்கள் மற்றும் உடற்கல்வி ஆசிரியர்களுடன் பயிற்சி; ஒவ்வொரு மையமும் அவ்வப்போது மதிப்பாய்வு செய்யப்படும்.",
+    "page": 2
+   }
+  ]
+ },
+ "go-rd-e-ms-197-2026": {
+  "short": "Office expenses added to the MLA constituency fund rules",
+  "titleTa": "சட்டமன்ற உறுப்பினர் தொகுதி மேம்பாட்டு நிதி விதிகளில் அலுவலகச் செலவுகள் சேர்ப்பு",
+  "summary": "The guidelines of the MLA constituency development scheme (2026–27 to 2030–31) are amended: each MLA may claim up to ₹2 lakh a month for administrative and office expenses.",
+  "summaryTa": "சட்டமன்ற உறுப்பினர் தொகுதி மேம்பாட்டுத் திட்டத்தின் (2026–27 முதல் 2030–31 வரை) வழிகாட்டுதல்கள் திருத்தப்படுகின்றன: ஒவ்வொரு உறுப்பினரும் நிர்வாக மற்றும் அலுவலகச் செலவுகளுக்கு மாதம் ₹2 லட்சம் வரை கோரலாம்.",
+  "doc": {
+   "pages": 4,
+   "read": 4,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Adds “Grievance Redressal and Facilitation” to the list of permitted works, so that MLAs can maintain an office for the public",
+    "ta": "மக்களுக்கான அலுவலகத்தை உறுப்பினர்கள் பராமரிக்க, அனுமதிக்கப்பட்ட பணிகளின் பட்டியலில் “குறைதீர்ப்பு மற்றும் உதவி” சேர்க்கப்படுகிறது",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "Up to ₹2 lakh a month for each MLA",
+    "ta": "ஒவ்வொரு சட்டமன்ற உறுப்பினருக்கும் மாதம் ₹2 லட்சம் வரை",
+    "page": 3
+   },
+   {
+    "k": "condition",
+    "en": "Reimbursed on the MLA’s own certificate of the expenditure",
+    "ta": "செலவு குறித்து உறுப்பினர் தாமே அளிக்கும் சான்றிதழின் அடிப்படையில் தொகை திரும்ப வழங்கப்படும்",
+    "page": 3
+   },
+   {
+    "k": "funding",
+    "en": "An order of 21 July 2026 released ₹828.36 crore for the scheme in 2026–27, at ₹3.54 crore for each constituency.",
+    "ta": "21 ஜூலை 2026 ஆணைப்படி 2026–27 ஆம் ஆண்டுக்குத் திட்டத்திற்கு ₹828.36 கோடி விடுவிக்கப்பட்டது; ஒரு தொகுதிக்கு ₹3.54 கோடி.",
+    "page": 1
+   },
+   {
+    "k": "timeline",
+    "en": "The scheme covers 2026–27 to 2030–31.",
+    "ta": "திட்டக் காலம் 2026–27 முதல் 2030–31 வரை.",
+    "page": 1
+   }
+  ]
  }
 }
