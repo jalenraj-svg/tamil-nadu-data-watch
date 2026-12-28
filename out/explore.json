@@ -1,0 +1,794 @@
+{
+ "bid_status": {
+  "Accepted-AOC": 251639,
+  "Admitted-Fee/PreQual/Technical/Finance": 232107,
+  "Admitted-Finance": 180936,
+  "Rejected-Finance": 163152,
+  "Rejected-AOC": 152249,
+  "Accepted-Technical": 118016,
+  "Rejected-Technical": 81563,
+  "Accepted-Finance": 69204,
+  "Not Admitted-Fee/PreQual/Technical": 44560,
+  "Not Admitted-Fee/PreQual/Technical/Finance": 21318,
+  "Admitted-Fee/PreQual/Technical": 19455,
+  "Not Admitted-Finance": 3493,
+  "Admitted-Technical": 2722,
+  "Not Admitted-PreQual/Technical": 51,
+  "Not Admitted-Fee": 41,
+  "Admitted-PreQual/Technical": 11,
+  "Not Admitted-Technical": 8,
+  "Not Admitted-PreQual": 5,
+  "": 3
+ },
+ "currency": {
+  "": 1088889,
+  "INR": 251602,
+  "USD": 35,
+  "EUR": 6,
+  "JPY": 1
+ },
+ "rank": {
+  "0": 2510,
+  "1": 56542,
+  "2": 41195,
+  "3": 11242,
+  "4": 4028,
+  "5": 1961,
+  "6": 1116,
+  "7": 683,
+  "8": 340,
+  "9": 223,
+  "": 572288,
+  "L1": 265215,
+  "L2": 229541,
+  "L3": 57042,
+  "L4": 23904,
+  "L5": 12694,
+  "H1": 10958,
+  "L6": 7418,
+  "H2": 6533,
+  "L7": 4572,
+  "10+": 4298,
+  "L8": 2828,
+  "L9": 1855,
+  "l1": 1510,
+  "H3": 1459,
+  "l2": 1343,
+  "I": 1158,
+  "No Rank": 1066,
+  "II": 812,
+  "H4": 731,
+  "L 1": 714,
+  "L 2": 583,
+  "L": 575,
+  "R1": 532,
+  "R2": 522,
+  "L-1": 494,
+  "L-2": 476,
+  "H5": 424,
+  "h1": 415,
+  "L 3": 310,
+  "NOT LOWEST": 305,
+  "LOWEST": 302,
+  "III": 279,
+  "H": 246,
+  "H6": 242,
+  "L 4": 195,
+  "accepted": 187,
+  "l3": 185,
+  "H7": 172,
+  "h2": 146,
+  "H8": 124,
+  "IV": 121,
+  "2nd": 120,
+  "1st": 119,
+  "NA": 113,
+  "L 5": 111,
+  "H1,H2": 106,
+  "-": 103,
+  "Not L1": 98,
+  "H9": 97,
+  "Finance": 96,
+  "LI": 83,
+  "na": 83,
+  "H10": 80,
+  "l4": 76,
+  "L 6": 69,
+  "H15": 64,
+  "H16": 64,
+  "H11": 63,
+  "Not H1": 62
+ },
+ "bid_values": {
+  "other,noQ,noA": 574226,
+  "other,Q,noA": 509916,
+  "acc,Q,A": 249520,
+  "other,Q0,noA": 4744,
+  "acc,Q,A0": 935,
+  "acc,noQ,A": 721,
+  "acc,Q0,A": 251,
+  "acc,Q0,A0": 206,
+  "other,Q,A": 7,
+  "acc,noQ,A0": 3,
+  "acc,Q,noA": 3,
+  "other,noQ,A": 1
+ },
+ "rawsamples": [
+  [ "2016_RDTN_59064_7", true, "22,81,171.02", 2281171.02, "2,281,171.02", 2281171.02, "L1", "INR"
+  ],
+  [ "2018_EB_107063_1", true, "79.65", 79.65, "299,484", 299484, "1", "INR"
+  ],
+  [ "2018_TNCSF_96350_1", true, "1,78,525.00", 178525, "4,700", 4700, "2", "INR"
+  ],
+  [ "2018_TNPHC_86550_1", true, "1,14,13,141.60", 11413141.6, "11,413,141.6", 11413141.6, "L1", "INR"
+  ],
+  [ "2019_DoTE_118614_1", true, "1,59,300.00", 159300, "159,300", 159300, "L1", "INR"
+  ],
+  [ "2019_EB_119926_1", true, "9,204.00", 9204, "3,405,480", 3405480, "L1", "INR"
+  ],
+  [ "2019_EB_138974_1", true, "82.86", 82.86, "248,430", 248430, "L1", "INR"
+  ],
+  [ "2019_HWAY_137178_1", true, "56195861.000", 56195861, "53,425,169", 53425169, "1", "INR"
+  ],
+  [ "2019_RDTN_121059_1", true, "1,23,79,949.09", 12379949.09, "12,379,949.09", 12379949.09, "L1", "INR"
+  ],
+  [ "2020_DoTE_155980_1", true, "2,19,825.00", 219825, "219,825", 219825, "1", "INR"
+  ],
+  [ "2020_DoTE_156460_2", true, "33,500.00", 33500, "33,500", 33500, "1", "INR"
+  ],
+  [ "2020_EB_185048_1", true, "740.00", 740, "420,000", 420000, "Li", "INR"
+  ],
+  [ "2021_DoTE_209777_1", true, "9,83,471.00", 983471, "641,920", 641920, "2", "INR"
+  ],
+  [ "2021_EB_212242_1", true, "83,308.00", 83308, "70,198.2", 70198.2, "L3", "INR"
+  ],
+  [ "2021_HWAY_218241_1", true, "53678798.000", 53678798, "51,150,930", 51150930, "L1", "INR"
+  ],
+  [ "2021_TNVAS_208576_1", true, "14,17,250.00", 1417250, "1,417,250", 1417250, "1", "INR"
+  ],
+  [ "2022_HWAY_262941_1", true, "59327010.000", 59327010, "57,584,639", 57584639, "L1", "INR"
+  ],
+  [ "2022_MSME_222165_1", true, "89,91,100.86", 8991100.86, "5,192,918.04", 5192918.04, "L2", "INR"
+  ],
+  [ "2022_RDTN_254798_1", true, "7,64,639.82", 764639.82, "902,274.99", 902274.99, "L1", "INR"
+  ],
+  [ "2022_TNPL_262353_1", true, "514650.00", 514650, "503,905", 503905, "L1", "INR"
+  ],
+  [ "2023_CoC_283139_1", true, "4,13,236.89", 413236.89, "413,236.89", 413236.89, "L1", "INR"
+  ],
+  [ "2023_CoC_286254_1", true, "2,05,857.92", 205857.92, "205,857.92", 205857.92, "L1", "INR"
+  ],
+  [ "2023_CoC_360897_1", true, "8,22,631.16", 822631.16, "822,631.16", 822631.16, "L1", "INR"
+  ],
+  [ "2023_CoC_363445_1", true, "6,02,384.28", 602384.28, "602,384.28", 602384.28, "1", "INR"
+  ],
+  [ "2023_DTP_299079_2", true, "17,12,79,196.00", 171279196, "171,279,196", 171279196, "L1", "INR"
+  ]
+ ],
+ "bids": 1340533,
+ "bid_tenders": 512014,
+ "stage": {
+  "": 556874,
+  "AOC": 213896
+ },
+ "award_fields": {
+  "-,-,-,-,bids,-": 273777,
+  "-,-,-,-,nobid,-": 208143,
+  "stage,at,-,-,acc1,-": 177921,
+  "-,-,-,-,nobid,cancelled": 45896,
+  "stage,at,to,val,acc1,-": 24528,
+  "-,-,-,-,acc1,-": 19114,
+  "-,-,-,-,bids,cancelled": 9566,
+  "stage,at,-,-,acc+,-": 6588,
+  "stage,at,-,-,nobid,-": 4219,
+  "stage,at,to,val,nobid,-": 498,
+  "-,-,-,-,acc+,-": 378,
+  "stage,at,to,val,acc+,-": 88,
+  "stage,at,-,-,bids,-": 42,
+  "stage,at,to,val,bids,-": 7,
+  "stage,-,-,-,acc1,-": 5
+ },
+ "portal": {
+  "scraped": 766791,
+  "csv": 3217,
+  "cppp": 762
+ },
+ "date_len": {
+  "0": 19497,
+  "19": 213891
+ },
+ "award_year": {
+  "2016": 850,
+  "2017": 1489,
+  "2018": 3633,
+  "2019": 3640,
+  "2020": 4956,
+  "2021": 3851,
+  "2022": 8145,
+  "2023": 23081,
+  "2024": 49542,
+  "2025": 67427,
+  "2026": 47277,
+  "": 19497
+ },
+ "pub_year": {
+  "2013": 3,
+  "2014": 49,
+  "2015": 235,
+  "2016": 777,
+  "2017": 2349,
+  "2018": 4076,
+  "2019": 4772,
+  "2020": 5069,
+  "2021": 3897,
+  "2022": 10232,
+  "2023": 32369,
+  "2024": 51700,
+  "2025": 72598,
+  "2026": 45235,
+  "": 27
+ },
+ "tender_type": {
+  "Open Tender": 208626,
+  "Limited": 23492,
+  "Open Limited": 725,
+  "Global Tenders": 224,
+  "Single": 155,
+  "Auction": 148,
+  "": 14,
+  "Closed Limited": 4
+ },
+ "raws": {
+  "": 208267,
+  "9,9.9": 16648,
+  "9,9,9.9": 8445,
+  "9.9": 27,
+  "9,9,9,9.9": 1
+ },
+ "est_raw": {
+  "9": 39,
+  "9,9,9": 134200,
+  "": 66735,
+  "9,9,9,9": 24068,
+  "9,9": 3801,
+  "9.9": 3458,
+  "NA": 939,
+  "9,9,9,9,9": 148
+ },
+ "close_before_pub": {
+  "false": 228997,
+  "true": 4362
+ },
+ "A_vs_Q": {
+  "same": 145003,
+  "25%": 42994,
+  "1%": 21914,
+  "log0.0": 1898,
+  "log3.0": 1334,
+  "log2.5": 1272,
+  "log3.5": 893,
+  "log1.0": 796,
+  "log1.5": 662,
+  "log0.5": 637,
+  "log2.0": 618,
+  "log-0.5": 613,
+  "log4.0": 611,
+  "log4.5": 390,
+  "log-1.0": 279,
+  "log5.0": 192,
+  "log5.5": 110,
+  "log6.0": 86,
+  "log-2.0": 82,
+  "log-1.5": 78,
+  "log6.5": 56,
+  "logzero": 50,
+  "log7.0": 40,
+  "log-2.5": 30,
+  "log-3.0": 21,
+  "log-6.0": 14,
+  "log7.5": 10,
+  "log-3.5": 9,
+  "log-5.5": 9,
+  "log8.0": 6,
+  "log-5.0": 5,
+  "log-4.0": 5,
+  "log-7.0": 4,
+  "log8.5": 4,
+  "log-7.5": 2,
+  "log-6.5": 2,
+  "log-4.5": 1
+ },
+ "A_vs_E": {
+  "0.0": 152025,
+  "-0.5": 1430,
+  "-1.0": 699,
+  "0.5": 400,
+  "-1.5": 303,
+  "1.0": 301,
+  "2.0": 295,
+  "-2.0": 285,
+  "-2.5": 223,
+  "-3.0": 179,
+  "-5.0": 148,
+  "-3.5": 112,
+  "-4.5": 103,
+  "-4.0": 100,
+  "-5.5": 44,
+  "zero": 40,
+  "-6.5": 28,
+  "-6.0": 25,
+  "1.5": 24,
+  "2.5": 16,
+  "3.0": 9,
+  "-7.0": 8,
+  "4.0": 8,
+  "3.5": 7,
+  "4.5": 5,
+  "-7.5": 3,
+  "-10.0": 1,
+  "-8.0": 1,
+  "-8.5": 1
+ },
+ "Q_vs_E": {
+  "0.0": 147596,
+  "-0.5": 1320,
+  "-2.5": 915,
+  "-3.0": 882,
+  "-1.0": 843,
+  "-3.5": 706,
+  "-2.0": 611,
+  "-1.5": 576,
+  "-4.0": 455,
+  "0.5": 350,
+  "-4.5": 295,
+  "1.0": 289,
+  "2.0": 276,
+  "-5.0": 176,
+  "-5.5": 65,
+  "-6.5": 54,
+  "-7.0": 34,
+  "-6.0": 33,
+  "1.5": 24,
+  "2.5": 13,
+  "3.0": 12,
+  "4.0": 8,
+  "3.5": 7,
+  "4.5": 6,
+  "-7.5": 6,
+  "-8.0": 3,
+  "-8.5": 2,
+  "-10.0": 1,
+  "-9.0": 1
+ },
+ "A_size": {
+  "6.0": 66917,
+  "5.5": 54379,
+  "6.5": 35726,
+  "7.0": 24443,
+  "5.0": 15472,
+  "7.5": 10989,
+  "4.5": 5064,
+  "8.0": 4468,
+  "4.0": 1224,
+  "8.5": 1050,
+  "3.0": 452,
+  "3.5": 442,
+  "9.0": 394,
+  "1.5": 288,
+  "2.0": 176,
+  "1.0": 169,
+  "2.5": 160,
+  "9.5": 111,
+  "0.5": 63,
+  "zero": 58,
+  "0.0": 57,
+  "10.0": 26,
+  "10.5": 8,
+  "-0.5": 8,
+  "-1.0": 6,
+  "-2.0": 5,
+  "-1.5": 2,
+  "11.0": 1
+ },
+ "A/E|A/Q": {
+  "0.0|0.0": 147068,
+  "-0.5|0.0": 1071,
+  "0.0|2.5": 659,
+  "0.0|3.0": 656,
+  "-1.0|0.0": 533,
+  "0.0|3.5": 514,
+  "0.0|2.0": 335,
+  "0.0|4.0": 317,
+  "0.0|1.5": 284,
+  "0.0|1.0": 276,
+  "-1.5|0.0": 274,
+  "2.0|0.0": 268,
+  "0.5|0.0": 264,
+  "0.0|0.5": 249,
+  "-2.0|0.0": 238,
+  "1.0|0.0": 212,
+  "-2.5|0.0": 210,
+  "-3.0|0.0": 170,
+  "0.0|4.5": 135,
+  "-0.5|-0.5": 133,
+  "-5.0|0.0": 127,
+  "-3.5|0.0": 109,
+  "-4.5|0.0": 100,
+  "-4.0|0.0": 94,
+  "-1.0|-1.0": 89,
+  "0.0|-0.5": 84,
+  "0.5|0.5": 81,
+  "1.0|1.0": 67,
+  "0.0|-1.0": 64,
+  "0.0|5.0": 50,
+  "-0.5|3.0": 47,
+  "-0.5|3.5": 43,
+  "-5.5|0.0": 38,
+  "zero|zero": 37,
+  "-0.5|2.5": 33,
+  "0.0|7.0": 30,
+  "0.0|6.5": 29,
+  "-2.0|-2.0": 25,
+  "-6.5|0.0": 25,
+  "-1.0|-0.5": 21,
+  "-0.5|4.0": 20,
+  "0.0|5.5": 20,
+  "-6.0|0.0": 18,
+  "0.5|3.0": 17,
+  "1.5|0.0": 17,
+  "-0.5|2.0": 16,
+  "-0.5|1.5": 13,
+  "-0.5|0.5": 13,
+  "2.5|0.0": 13,
+  "2.0|2.0": 13,
+  "-1.0|2.5": 12,
+  "-0.5|1.0": 10,
+  "0.0|6.0": 10,
+  "-1.0|1.5": 9,
+  "3.0|0.0": 9,
+  "0.5|1.0": 9,
+  "-2.0|-1.5": 9,
+  "-0.5|4.5": 8,
+  "-1.5|-1.5": 8,
+  "4.0|0.0": 8,
+  "0.5|2.5": 7,
+  "-1.0|1.0": 7,
+  "0.0|-2.0": 7,
+  "3.5|0.0": 7,
+  "-5.0|-2.0": 7,
+  "-1.0|3.5": 6,
+  "-1.0|2.0": 6,
+  "0.0|-1.5": 6,
+  "-1.5|2.5": 5,
+  "0.5|1.5": 5
+ },
+ "award_before_close": {
+  "false": 213344,
+  "true": 531
+ },
+ "award_before_pub": {
+  "false": 209619,
+  "true": 4246
+ },
+ "far": [
+  [ "2014_AU_36510_1", 30000000, "3,00,00,000", 2047500, 22522500, null, "", "Open Tender", "Electronics Equipment", "Supply and Installation of CNC Machines at approximate cost of Rs. 3,0"
+  ],
+  [ "2017_EB_72846_1", 300000, "3,00,000", 12.8, 133725, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of LT Shackle Insulator (shells only) for IPDS"
+  ],
+  [ "2017_EB_74108_1", 120000, "1,20,000", 67.26, 133511, null, "", "Open Tender", "Miscellaneous Goods", "G.I Clamp for 100 mm. PVC. Pipe."
+  ],
+  [ "2017_EB_75408_1", 300000, "3,00,000", 348.1, 174050, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of STAYSET COMPLETE"
+  ],
+  [ "2017_EB_76614_1", 300000, "3,00,000", 152.22, 239346, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of Back Clamp 8.0M and 7.5M Psc Pole for DDUGJY scheme"
+  ],
+  [ "2017_EB_77491_1", 300000, "3,00,000", 168.27, 299517, null, "", "Limited", "Electrical Goods/Equipments", "Supply of LT Single Phase angle Cross Arm"
+  ],
+  [ "2017_EB_78027_1", 300000, "3,00,000", 3001.92, 297190, null, "", "Open Tender", "Electrical Goods/Equipments", "9 Mtr PSC Pole structure clamp to UEDC (For IPDS)"
+  ],
+  [ "2017_EB_78506_1", 300000, "3,00,000", 74.9, 299608, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of M.S. Stay Clamp (ord) for 7.5 m PSC Pole for O and M Works"
+  ],
+  [ "2017_EB_79541_1", 75000, "75,000", 77.53, 77530, null, "", "Open Tender", "Electrical Goods/Equipments", "SUPPLY OF M.S.BOLTS and NUTS 14 x5 /8 to UEDC (For IPDS)"
+  ],
+  [ "2017_EB_80198_1", 300000, "3,00,000", 449.4, 298851, null, "", "Open Tender", "Miscellaneous Goods", "Supply of Rain Coat"
+  ],
+  [ "2017_EB_81921_1", 300000, "3,00,000", 637.2, 299484, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of T.C. Fuse Wire 18 SWG."
+  ],
+  [ "2017_EB_83527_1", 300000, "3,00,000", 79.7, 244520, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of MS Back clamp for 9mt PSC (300KG) for DDUGJY"
+  ],
+  [ "2018_EB_101127_1", 300000, "3,00,000", 388, 232050, null, "", "Open Tender", "Electrical Goods/Equipments", "supply of M.S. stay clamp for RSJ pole and M.S. Stay clamp for 9.0m PS"
+  ],
+  [ "2018_EB_106368_1", 300000, "3,00,000", 457, 296593, null, "", "Open Tender", "Electrical Goods/Equipments", "supply of LT three phase Angle cross arm"
+  ],
+  [ "2018_EB_108163_1", 0, "0.00", 12.84, 299970, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of LT shackle insulator"
+  ],
+  [ "2018_EB_113776_1", 90000, "90,000", 120.96, 77108, null, "", "Open Tender", "Miscellaneous Goods", "Supply of HT Yellow Empire Tape Roll 600 Rolls"
+  ],
+  [ "2018_EB_84237_1", 260000, "2,60,000", 1333.4, 190676, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of four and half feetV X arm as per sketch and specification fo"
+  ],
+  [ "2018_EB_85771_1", 300000, "3,00,000", 261.96, 299291, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of Various size of M.S Bolt and Nuts for IPDS"
+  ],
+  [ "2018_EB_86858_1", 300000, "3,00,000", 14.71, 299130, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of LT Pin Insulators"
+  ],
+  [ "2018_EB_88035_1", 300000, "3,00,000", 453, 572064, null, "", "Open Tender", "Electrical Goods/Equipments", "supply of Earth pit Coller"
+  ],
+  [ "2018_EB_89499_1", 300000, "3,00,000", 1593, 298879, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of 11KV Fixed contacts and moving contacts"
+  ],
+  [ "2018_EB_91303_1", 300000, "3,00,000", 14809, 296180, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of Structure Materials complete toPollachi Division as per spec"
+  ],
+  [ "2018_EB_94605_1", 2950000, "29,50,000", 46.98, 2349000, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of 11KV PIN INSULATORSAS PER SPECFICATION"
+  ],
+  [ "2018_EB_98564_1", 300000, "3,00,000", 416.54, 281165, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of STAY SET COMPLETE to Pollachi Division as per specifications"
+  ],
+  [ "2019_EB_116677_1", 937510, "9,37,510", 64310, 900340, null, "", "Open Tender", "Electrical Goods/Equipments", "110V DC Indoor Control and Relay Panel for Twin Feeder Breakers"
+  ],
+  [ "2019_EB_118419_1", 1000000, "10,00,000", 996.16, 999512, null, "", "Open Tender", "Electrical Goods/Equipments", "LT Open Type Fuse Unit (W/O Insulator )"
+  ],
+  [ "2019_EB_119940_1", 0, "0.00", 1970, 1457300, null, "", "Open Tender", "Electrical Works", "Cable Laying Work in Lakshmipuram Section of Perambur Division"
+  ],
+  [ "2019_EB_121055_1", 1000000, "10,00,000", 15.01, 449580, null, "", "Open Tender", "Electrical Goods/Equipments", "Procurement of LT Shackle Insulators as per sketch and specification 2"
+  ],
+  [ "2019_EB_125222_1", 0, "0.00", 400, 415000, null, "", "Open Tender", "Electrical Goods/Equipments", "Dindigul EDC- Supply of rain coat with hood and pouch"
+  ],
+  [ "2019_EB_130469_1", 1000000, "10,00,000", 252.4, 996987.9, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of various size of M.S Bolt and Nuts for normal works."
+  ],
+  [ "2019_EB_136172_1", 492810, "4,92,810", 16.61, 511980, null, "", "Open Tender", "Miscellaneous Works", "Mettur Workshops Circle Providing Good quality Tea of 125 ml per cup f"
+  ],
+  [ "2019_EB_149060_1", 500000, "5,00,000", 66.37, 414875, null, "", "Open Tender", "Electrical Goods/Equipments", "M.S.Bolts And Nuts 2.5 inch"
+  ],
+  [ "2020_EB_151977_1", 1000000, "10,00,000", 143, 999953, null, "", "Open Tender", "Miscellaneous Goods", "Supply of 11 KV Polymer Pin Insulator"
+  ],
+  [ "2020_EB_158576_1", 120000, "1,20,000", 114.34, 168525, null, "", "Open Tender", "Electrical Goods/Equipments", "Good quality Cotton Belt Rope as per Specification"
+  ],
+  [ "2020_EB_171338_1", 2568624, "25,68,624", 228615.22, 2742971, null, "", "Open Tender", "Manpower Supply", "CE/D/VPM/OTE NO 14/2020-21 PROVISION OF LABOUR CONTRACT FOR MAINTENANC"
+  ],
+  [ "2020_EB_178807_1", 490860, "4,90,860", 884, 135606, null, "", "Open Tender", "Electrical Goods/Equipments", "Enq No-48-II/20-21"
+  ],
+  [ "2020_EB_189657_1", null, "", 153.39, 746350, null, "", "Open Tender", "Electrical Goods/Equipments", "Stay Clamp for 8 mtre 140Kg PSC pole"
+  ],
+  [ "2021_EB_190403_1", null, "", 85.55, 849600, null, "", "Open Tender", "Electrical Goods/Equipments", "Enq.no.118-II/20-21,MS Bolt and nut 4-1/2 x 5/8th with full threaded"
+  ],
+  [ "2021_EB_202958_1", null, "", 1333.4, 994083, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of 11KV Moving Contact"
+  ],
+  [ "2021_TNMSC_212942_1", null, "", 3151680, 6700, null, "", "Open Tender", "Medical Equipments/Waste", "ONLINE TENDER FOR SUPPLY OF AND INSTALLATION OF MAGNAVISION LAMP"
+  ],
+  [ "2022_EB_227347_1", null, "", 1532000, 344700000, null, "", "Open Tender", "Electrical Goods/Equipments", "Procurement of 33 KV 1X630 sqmm XLPE cable"
+  ],
+  [ "2022_EB_256412_1", null, "", 96760.5, 1000000, null, "", "Open Tender", "Electrical and Maintenance Works", "Spec.no.51-II/22-23,Erection, Maintenance and Dismantling of electrica"
+  ],
+  [ "2022_RDTN_255151_1", 1500000, "15,00,000", 15000, 1498500, null, "", "Open Tender", "Civil Works", "Thanjavur District Thiruvaiyaru Block - Infrastructure Development in "
+  ],
+  [ "2022_TNMSC_244695_1", null, "", 1512000, 20984998, null, "", "Open Tender", "Medical Equipments/Waste", "ONLINE TENDER FOR SUPPLY AND INSTALLATION OF POWER INJECTOR TO CATH LA"
+  ],
+  [ "2023_CoC_316606_1", 4500000, "45,00,000", 4950000, 628250, null, "", "Limited", "Civil Works", "Attending patch work, repairs to existing footpath, centre median, str"
+  ],
+  [ "2023_DTP_292816_1", 2050000, "20,50,000", 1688687, 12222, null, "", "Open Tender", "Civil Works", "SBM (U)2.0"
+  ],
+  [ "2023_DTP_360058_7", null, "", 6000, 1100000, null, "", "Open Tender", "Civil Works", "Genaral Fund 2023-2024"
+  ],
+  [ "2023_EB_278568_1", 500000, "5,00,000", 105035, 500000, null, "", "Open Tender", "Electrical and Maintenance Works", "for Execution of contract for Extension of supply works and Other work"
+  ],
+  [ "2023_EB_330442_1", null, "", 4948.92, 220070, null, "", "Open Tender", "Miscellaneous Goods", "Nylon reinforced Neoprene Rubber Diaphragm"
+  ],
+  [ "2023_EB_360392_1", null, "", 289, 1156058, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of Rubber Gloves"
+  ],
+  [ "2023_EB_370019_1", null, "", 785, 407954, null, "", "Limited", "Miscellaneous Works", "LT 139"
+  ],
+  [ "2023_EB_376589_1", null, "", 32247.04, 1062000, null, "", "Open Tender", "Electrical and Maintenance Works", "WC for Erection dismantling maintenance Works in respect of AEE/Colleg"
+  ],
+  [ "2023_EB_386539_1", 500000, "5,00,000", 23.35, 462200, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of LT Pin Insulator"
+  ],
+  [ "2023_EB_395137_1", 600000, "6,00,000", 293.82, 587640, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of bolt and nut of various sizes"
+  ],
+  [ "2023_EB_400343_1", null, "", 2225.5, 525218, null, "", "Open Tender", "Miscellaneous Goods", "Supply of 150 Watts High Bay LED Light Fitting 200 Nos"
+  ],
+  [ "2023_MAWS_396351_1", null, "", 1, 376270, null, "", "Open Tender", "Civil Works - Others", "SUPPLY AND ERECTION OF 9M MINI HIGH MAST SYSTEM WITH 6 NOS OF 100 W LE"
+  ],
+  [ "2023_SACS_385070_1", null, "", 65395600, 6137880, null, "", "Open Tender", "Vehicles/Vehicle Spares", "Procurement of Mobile ICTC Vehicle"
+  ],
+  [ "2023_TCSC_316143_1", null, "", 3590, 1008000, null, "", "Open Tender", "Food Products", "DISPOSAL OF BY-PRODUCTS OF BOILED RICE PRODUCED AND TO BE PRODUCED DUR"
+  ],
+  [ "2023_TNCEM_400695_1", null, "", 422.1, 4851000, null, "", "Open Tender", "Miscellaneous Services", "DFA from NTPL to ALGM"
+  ],
+  [ "2023_TNPL_322021_2", null, "", 57800, 1023060, null, "", "Open Tender", "Miscellaneous Goods", "PROCUREMENT OF MS PLATE THICK 6MM THICK"
+  ],
+  [ "2023_TNPL_402454_1", null, "", 2400, 62212500, null, "", "Open Tender", "Miscellaneous Goods", "E Tender for PROCUREMENT OF CEMENT GRADE LIMESTONE-76-78 PERCENTAGE Ca"
+  ],
+  [ "2024_CWDA_458382_1", null, "", 4080000, 37314196, null, "", "Limited", "Consultancy", "Hiring of community service Providers (CSP) agency for delivering comm"
+  ],
+  [ "2024_CoC_480196_1", 30, "30", 834114.3, 834114.3, 834114.3, "834,114.30", "Limited", "Civil Works", "DESILTING OF STORM WATER DRAINS CONSTRUCTING SILT CATCH PIT AT VARIOUS"
+  ],
+  [ "2024_DTP_419381_1", 3300, "3,300", 3130252, 271266.14, null, "", "Open Tender", "Civil Works", "School Improvement scheme 2023-24 Providing Bore well with Water Suppl"
+  ],
+  [ "2024_DTP_457577_1", 2000000, "20,00,000", 10000, 1350000, null, "", "Open Tender", "Civil Works", "Thanjavur District -Providing Park Improvement Works At Premier highte"
+  ],
+  [ "2024_DTP_509093_1", null, "", 26534.89, 265324.89, null, "", "Open Tender", "Civil Works", "Construction of Culverts at Ward 12 Ward 14 and Ward 15 in Veerapandi "
+  ],
+  [ "2024_EB_408255_1", null, "", 900, 420000, null, "", "Open Tender", "Hiring of Vehicles", "Spec.no.35-II/23-24,Vehicle Contract towards hiring of Vehicle to Exec"
+  ],
+  [ "2024_EB_420758_1", null, "", 821822.8, 81922.55, null, "", "Open Tender", "Electrical Works", "SE/TEDC/TTN/OT-WC-005/2023-24 DT.07.02.2024"
+  ],
+  [ "2024_EB_438032_1", null, "", 46702.45, 708000, null, "", "Open Tender", "Electrical and Maintenance Works", "WC for Erection Dismant Maintenance works inAEE/T.Nagar South(T.Nagar/"
+  ],
+  [ "2024_EB_452804_1", 1000000, "10,00,000", 6782.68, 1000000, null, "", "Open Tender", "Miscellaneous Works", "Execution of works such as loading, unloading and stacking of material"
+  ],
+  [ "2024_EB_454861_2", null, "", 65100, 69136200, null, "", "Open Tender", "Electrical Goods/Equipments", "M107/2024-25"
+  ],
+  [ "2024_EB_456988_1", 420000, "4,20,000", 988, 0, null, "", "Open Tender", "Maintenance Works", "Hiring of 1 No diesel driven vehicle for the official use of Exe Engin"
+  ],
+  [ "2024_EB_460935_1", null, "", 52600, 1862040, null, "", "Open Tender", "Manpower Supply", "Annual Maintenance Contract for RF Network in Chennai North EDC"
+  ],
+  [ "2024_EB_466748_1", 900000, "9,00,000", 90523, 900000, null, "", "Open Tender", "Electrical and Maintenance Works", "Dindigul EDC- - Running Contract for Various Distribution Works in res"
+  ],
+  [ "2024_EB_474684_1", 200000, "2,00,000", 2596, 220660, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of Bluetooth Transmitter"
+  ],
+  [ "2024_EB_483502_1", null, "", 894, 419992, null, "", "Open Tender", "Miscellaneous Works", "OT 65/24-25"
+  ],
+  [ "2024_EB_492329_1", 300000, "3,00,000", 341.02, 279636.4, null, "", "Open Tender", "Electrical Goods/Equipments", "E-tender for procurement of LT Bushing End Clamp 120 sq.mm"
+  ],
+  [ "2024_EB_497562_1", 420000, "4,20,000", 960, 420000, null, "", "Open Tender", "Hiring of Vehicles", "Hiring of Petrol or Diesel Driven VehicleXYLO or Equivalent FOR THE OF"
+  ],
+  [ "2024_EB_502962_1", 340000, "3,40,000", 33.93, 339250, null, "", "Open Tender", "Miscellaneous Goods", "Supply of Aluminium Knob"
+  ],
+  [ "2024_EB_512185_1", 500000, "5,00,000", 67660, 500000, null, "", "Open Tender", "Electrical Works", "Rate Contract for Erection of HT and LT line , Structure work for Agl,"
+  ],
+  [ "2024_MAWS_423065_3", 600000, "6,00,000", 55799.8, 557800, null, "", "Open Tender", "Civil Works", "Tiruppur Corporation_Dismantling and Re construction of urinals at Pal"
+  ],
+  [ "2024_MAWS_468645_2", 580000, "5,80,000", 5800, 580000, null, "", "Open Tender", "Civil Works", "Construction of Toilet Building (Boys) at KVK School Ward No.10 in Kan"
+  ],
+  [ "2024_POLIS_470757_1", 42500000, "4,25,00,000", 1587800.92, 41282823.92, null, "", "Open Tender", "Supply, Erection and Commissioning", "Replacement of more than 10 years old Road Traffic signal."
+  ],
+  [ "2024_RDTN_514907_1", 107900, "1,07,900", 10610588.89, 10610588.89, null, "", "Open Tender", "Civil Works - Roads", "Improvement of Amirithi-Jamunamarathur road to Oorankollakottai Km 0/0"
+  ],
+  [ "2024_TCMPF_430634_1", null, "", 605.36, 1525507, null, "", "Limited", "Manpower Supply", "ENGAGEMENT OF AGENCY FOR PROVIDING MANPOWER FOR MULTIPURPOSE SERVICES "
+  ],
+  [ "2024_TNCEM_454038_1", null, "", 10.62, 2090000, null, "", "Open Tender", "Miscellaneous Goods", "PP Woven bags ACW"
+  ],
+  [ "2024_TNMSC_468834_1", null, "", 15820642.99, 102500, null, "", "Open Tender", "Medical Equipments/Waste", "ONLINE TENDER FOR FIXING RATE CONTRACT FOR SUPPLY AND INSTALLATION OF "
+  ],
+  [ "2024_TNPL_430625_2", null, "", 2150, 329810, null, "", "Open Tender", "Miscellaneous Goods", "PROCUREMENT OF ROLLER CHAIN ON F.O.R MOHANUR OFFSITE BASIS"
+  ],
+  [ "2024_TNPL_456407_1", null, "", 16500, 92606400, null, "", "Open Tender", "Chemicals", "Procurement of Filler Grade Precipitated Calcium Carbonate (In Jumbo B"
+  ],
+  [ "2024_TNPL_481984_1", null, "", 107900, 31270000, null, "", "Open Tender", "Chemicals", "Procurement of Sodium Soap Imported / Indigenous required for Deinking"
+  ],
+  [ "2024_TNPL_499726_1", null, "", 9000, 1008000, null, "", "Open Tender", "Shipping/ Transportation/ Vehicle", "Transportation of Core pipes in Crates from TNPL at Mayanur Unit to TN"
+  ],
+  [ "2024_TNSTC_424705_1", null, "", 37.48, 450000, null, "", "Open Tender", "Hiring of Vehicles", "Engaging of Heavy Commercial Vehicle"
+  ],
+  [ "2024_TNVAS_468098_1", 1000000, "10,00,000", 42.29, 845800, null, "", "Open Tender", "Animal Feed Ingredients", "feed ingredients"
+  ],
+  [ "2025_CoC_533137_1", 97000000, "9,70,00,000", 7376730000, 100000000, null, "", "Open Tender", "Miscellaneous Works", "desilting of storm water drain using High Power Suction cum jetting ma"
+  ],
+  [ "2025_CoC_609212_1", 2000000, "20,00,000", 8208.9, 1641780, null, "", "Open Tender", "Machinery and Machining Tools", "PHVCDCNOM7/347/2025"
+  ],
+  [ "2025_DTP_532476_1", 540000, "5,40,000", 1755879, 412354.8, null, "", "Open Tender", "Civil Works", "Namakkal DT - Kalappanaickenpatty TP - 2024-25 15th SFC 2nd Ins Tied -"
+  ],
+  [ "2025_DTP_604301_1", 100000, "1,00,000", 1084524.75, 83141.75, null, "", "Open Tender", "Civil Works", "general fund 25-26 Maintenance (Patch work) of CC Roads at Muthaliyar "
+  ],
+  [ "2025_EB_519117_1", null, "", 1585, 684000, null, "", "Open Tender", "Hiring of Vehicles", "Providing one no diesel driven Van 13 seater on hire basis"
+  ],
+  [ "2025_EB_526879_1", null, "", 471.53, 565834, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of Stay Set Complete 1000 Sets."
+  ],
+  [ "2025_EB_532859_1", null, "", 800, 480000, null, "", "Open Tender", "Hiring of Vehicles", "091/24-25 hire vehicle for the use of AEE Rural Ramnad"
+  ],
+  [ "2025_EB_547263_1", null, "", 62000, 620000, null, "", "Open Tender", "Miscellaneous Goods", "Supply of Mill separator body liners for XRP 803 Mills _10 Sets _One s"
+  ],
+  [ "2025_EB_558398_2", 600000, "6,00,000", 20100, 600000, null, "", "Open Tender", "Hiring of Vehicles", "Hiring of one No. Diesel driven TATA SUMO (or) equivalent Vehicle for "
+  ],
+  [ "2025_EB_565025_1", null, "", 92.62, 463100, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of MS washer 5/8"
+  ],
+  [ "2025_EB_575004_1", null, "NA", 48710.4, 13395360, null, "", "Open Tender", "Electrical Goods/Equipments", "PROCUREMENT OF 220 SETS OF 22 KV STANDALONE STRUCTURE MATERIAL COMPLET"
+  ],
+  [ "2025_EB_586850_1", 1900000, "19,00,000", 459, 2347625, null, "", "Open Tender", "Electrical Goods/Equipments", "LT Three Phase Channel Cross arm"
+  ],
+  [ "2025_EB_596426_1", 480000, "4,80,000", 950, 480000, null, "", "Open Tender", "Miscellaneous Works", "HIRING OF VEHICLE FOR THE OFFICIAL USE OF Executive Engineer/ Ondipudu"
+  ],
+  [ "2025_EB_601649_1", 400000, "4,00,000", 14661.02, 432500, null, "", "Open Tender", "Electronics Equipment", "supply of printer"
+  ],
+  [ "2025_EB_610188_1", 1020000, "10,20,000", 177.09, 885472, null, "", "Open Tender", "Electrical Goods/Equipments", "procurement of LT Single Phase Angle Cross Arm."
+  ],
+  [ "2025_EB_616525_1", null, "", 900, 480000, null, "", "Open Tender", "Hiring of Vehicles", "Hiring Vehicle for Executive Engineer South Salem."
+  ],
+  [ "2025_EB_623034_1", 1500000, "15,00,000", 17600, 1947000, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of 22 KV gang operated Air Breaker switches with composite poly"
+  ],
+  [ "2025_EB_628139_1", 90000, "90,000", 82.2, 82199, null, "", "Open Tender", "Electrical Goods/Equipments", "Procurement of Back clamp for 8m PSC pole 1000nos"
+  ],
+  [ "2025_EB_633985_1", null, "", 257500, 2426080, null, "", "Open Tender", "Miscellaneous Goods", "Supply of Hastelloy C276 seals for vertical hot air gate for ZGM 133 G"
+  ],
+  [ "2025_MAWS_561410_1", null, "", 449664, 1, null, "", "Open Tender", "Civil Works", "Providing Water Supply Arrangements in Anganwadi Buildings at T.Elaman"
+  ],
+  [ "2025_PSC_618872_1", 210084000, "21,00,84,000", 1347000, 246501000, null, "", "Global Tenders", "Shipping/ Transportation/ Vehicle", "Chartering of ship"
+  ],
+  [ "2025_RDTN_570868_1", 45000, "45,000", 4383939.94, 4383939.94, null, "", "Open Tender", "Civil Works - Buildings", "01/RMD/15TH CFC Health Grant 2025-2026"
+  ],
+  [ "2025_RDTN_617095_1", 630000, "6,30,000", 518889, 51889, null, "", "Open Tender", "Civil Works - Roads", "Tippampatti to Kollupalayam road Kovilpalayam - Moolanur road Alamaram"
+  ],
+  [ "2025_SETC_624673_1", null, "", 72718, 2000000, null, "", "Open Tender", "Miscellaneous Services", "LETTING OUT 3600 SQFT LAND AT SETC TINDIVANAM SUB DEPOT."
+  ],
+  [ "2025_TCMPF_616500_1", null, "", 19.89, 60739650, null, "", "Open Tender", "Miscellaneous Services", "Labour contract work for prepac and other related activities by deploy"
+  ],
+  [ "2025_TNCEM_636111_1", null, "", 690.9, 82800000, null, "", "Open Tender", "Miscellaneous Services", "Transportation of clinker from ACW to ALGM"
+  ],
+  [ "2025_TNMSC_627178_1", null, "", 1365596.74, 147000, null, "", "Open Tender", "Medical Equipments/Waste", "ONLINE TENDER FOR FIXING RATE CONTRACT FOR SUPPLY AND INSTALLATION OF "
+  ],
+  [ "2025_TNPL_533024_1", null, "", 139.5, 1646100, null, "", "Open Tender", "Chemicals", "PROCUREMENT OF LOW DENSITY POLYETHYLENE GRANULES FOR FINISHING HOUSE O"
+  ],
+  [ "2025_TNPL_555465_1", null, "", 138.75, 261960, null, "", "Open Tender", "Chemicals", "PROCUREMENT OF VACCUM PUMP WATER ANTISCALANT FOR BOARD MACHINE CCK OF "
+  ],
+  [ "2025_TNPL_575076_1", null, "", 3300, 33000, null, "", "Open Tender", "Miscellaneous Services", "Testing and Certification of Safety Valves in O2 and N2 Vessels at O2 "
+  ],
+  [ "2025_TNPL_593006_1", null, "", 772, 8968000, null, "", "Open Tender", "Shipping/ Transportation/ Vehicle", "Transportation of Dry Fly Ash from NTPL, Tuticorin to TNPL Cement Plan"
+  ],
+  [ "2025_TNPL_611151_1", null, "", 4075, 1442550, null, "", "Open Tender", "Miscellaneous Goods", "Procurement of CRYOGENIC TREATED FULGHUM CHIPPER FLY KNIVES"
+  ],
+  [ "2025_TNPL_624949_1", null, "", 41132.34, 21500380, null, "", "Global Tenders", "Miscellaneous Goods", "PROCUREMENT OF BCTMP HARD WOOD 80 HIGH YIELD PULP LOW TENSILE for Unit"
+  ],
+  [ "2025_TNSTC_520457_1", null, "", 4244962, 48615292, null, "", "Open Tender", "Miscellaneous Services", "LICENSING THE RIGHTS FOR DISPLAY OF ADVERTISEMENT ON CITY/TOWN BUSES"
+  ],
+  [ "2026_ARCL_674183_1", null, "", 5120, 6266880, null, "", "Open Tender", "Crop Products", "Tender Notice for Inviting E-Tender cum E-Auction for Right to do Slau"
+  ],
+  [ "2026_DAHVS_716466_1", null, "", 29.34, 300000, null, "", "Open Tender", "Miscellaneous Goods", "Vaccine Packaging material"
+  ],
+  [ "2026_DTP_639940_1", 1234000, "12,34,000", 3071.25, 1121006, null, "", "Open Tender", "Hotel/ Catering", "SELECTION OF A CATERING AGENCY FOR PROVIDING FOOD TO THE SANITARY WORK"
+  ],
+  [ "2026_EB_641214_1", null, "", 20500, 1209500, null, "", "Open Tender", "Electrical Goods/Equipments", "Supply of 22KV 200A AB switch Horizontal type with 22kv post type insu"
+  ],
+  [ "2026_EB_649656_1", null, "", 254197.4, 861686, null, "", "Limited", "Manpower Supply", "Entrusting Typing works for 4 Nos Service Contract works for 10 (Ten) "
+  ],
+  [ "2026_EB_663264_1", 600000, "6,00,000", 837, 600000, null, "", "Open Tender", "Miscellaneous Works", "Dindigul EDC - Hiring of one no. Diesel /Petrol driven Van/Jeep such a"
+  ],
+  [ "2026_EB_683381_1", null, "", 40614, 12556224, null, "", "Open Tender", "Miscellaneous Services", "Providing round the clock essential monitoring of activities in Electr"
+  ],
+  [ "2026_EB_690722_1", null, "", 860, 600000, null, "", "Open Tender", "Miscellaneous Works", "ET-06 EE O GOBI HIRING VEHICLE"
+  ],
+  [ "2026_EB_695814_1", null, "", 875, 480000, null, "", "Open Tender", "Hiring of Vehicles", "Provision of 1 No. Diesel Driven Hire Vehicle TATA SEDAN/TATA SUMO/SUM"
+  ],
+  [ "2026_EB_711257_1", null, "", 4.85, 693947, null, "", "Open Tender", "Miscellaneous Works", "E SEZ STPP - Out sourcing of 2 Nos. Computer Operator / Data Entry Ope"
+  ],
+  [ "2026_POLIS_700765_1", null, "", 540332.33, 3241994, null, "", "Open Tender", "Housekeeping/ Cleaning", "HOUSE KEEPING FOR SIX MONTHS"
+  ],
+  [ "2026_RDTN_639288_1", 1100, "1,100", 80606.33, 80606.33, null, "", "Open Tender", "Civil Works", "Package No. 34 - Implementation of 3 Works at Melathur Panchayat"
+  ],
+  [ "2026_RDTN_667693_1", 2000, "2,000", 190478.15, 190478.15, null, "", "Open Tender", "Civil Works", "Providing Water supply,Pressed tiles and Electrification Arrangement t"
+  ],
+  [ "2026_TCMPF_680500_1", null, "", 0.1, 10000000, null, "", "Open Tender", "Maintenance Works", "OPERATION AND MAINTENANCE OF PREPACK MACHINES"
+  ],
+  [ "2026_TNCSF_684505_1", null, "", 2199.67, 100000, null, "", "Open Tender", "Miscellaneous Works", "Labour Contractor Work for Boiler Ash Removal"
+  ],
+  [ "2026_TNPL_646410_1", null, "", 7.44, 1356386.4, null, "", "Open Tender", "Chemicals", "Procurement of Liquid Defoamer (Size Press) for Paper Machine 1 and 3"
+  ],
+  [ "2026_TNPL_671849_1", null, "", 416.5, 1965880, null, "", "Open Tender", "Chemicals", "Procurement of Antiscalant for Pulpmill Fibre line Infinity SL 4615 (S"
+  ],
+  [ "2026_TNPL_675959_1", null, "", 32550, 2050650, null, "", "Limited", "Chemicals", "PROCUREMENT OF SULPHURIC ACID FOR UNIT I"
+  ],
+  [ "2026_TNPL_681008_1", null, "", 170, 1003000, null, "", "Single", "Chemicals", "PROCUREMENT OF SLUDGE CLEANING CHEMICAL FOR PULP MILL OF TNPL UNIT II"
+  ],
+  [ "2026_TNPL_693328_1", null, "", 50, 1569750, null, "", "Open Tender", "Miscellaneous Goods", "Procurement of American A4 AA4 10 Ream Plain Neutral Laminated Carton "
+  ],
+  [ "2026_TNPL_702793_1", null, "", 79, 1185000, null, "", "Open Tender", "Condemned scrap material", "Sale of Used Oil in Barrels Form TNPL Unit 2 on one time Contract / As"
+  ],
+  [ "2026_TNSTC_649489_1", null, "", 9990, 180000, null, "", "Open Tender", "Miscellaneous Works", "WORK CONTRACT FOR SCAVENGING WORK AT WATRAP BRANCH VIRUTHUNAGAR REGION"
+  ]
+ ],
+ "T_vs_B": {
+  "same": 23430,
+  "log0.0": 1050,
+  "log-0.5": 18,
+  "log1.0": 6,
+  "log-1.0": 5,
+  "log-1.5": 4,
+  "log0.5": 4,
+  "log5.5": 3,
+  "log6.0": 3,
+  "log-2.5": 2,
+  "logInfinity": 1,
+  "log7.0": 1,
+  "log-3.5": 1
+ },
+ "multi_T": {
+  "one": 81,
+  "other": 7
+ },
+ "tenders": 770770,
+ "farCount": 8447
+}
