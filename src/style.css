@@ -76,3 +76,7 @@ a.outline{display:inline-block;margin:0 4px 6px 0}.recordrow a.view{margin:0}
 .priority li small{display:block;font-weight:500;color:var(--muted);margin-top:3px}.why{font-size:12px;color:var(--muted);margin:4px 0 0;font-weight:500}
 #art figure{margin:0 0 18px}#art img{width:100%;height:auto;max-height:340px;object-fit:cover;border-radius:20px;display:block}#art figcaption{font-size:12px;color:var(--muted);margin-top:5px}
 .preview img{width:100%;height:auto;display:block}#recordData{display:none}
+
+.docfacts{margin:0;display:grid;gap:2px}.docfacts>div{padding:10px 0;border-bottom:1px solid #edf0ee}.docfacts dt{font-size:12px;color:var(--muted)}.docfacts dd{margin:2px 0 0;font-size:15px;overflow-wrap:anywhere}.docfacts .page{white-space:nowrap;font-size:12px;text-decoration:underline}
+.panel h3{font-size:15px;margin:14px 0 4px}.c-documents{background:#e8edf1;color:#3c4c57}body[data-view=documents]{--tint:#e8edf1;--strong:#3c4c57}
+.correction-form label,.correction-form input,.correction-form textarea{min-width:0;width:100%}.correction-form button{white-space:normal}
