@@ -183,7 +183,7 @@ function linkCopies(env,copies,at){if(!copies.length)return [];const b=JSON.stri
 async function recheckRecords(env,after=0,size=500){
   const {results}=await env.DB.prepare("SELECT n,id,grp,kind,ref,dept,title,date,amount,amb,go_key,go_ref,ukey,source,origin,archive,same_as FROM records WHERE n>? AND grp IN ('o','g') ORDER BY n LIMIT ?").bind(after,size).all(),fixed=[],keys=[],copies=[];
   for(const r of results){if(isThird(r))continue;const a=cleanGO({title:r.title}),year=r.date.slice(0,4),order=r.grp==='o',cut=str(r.go_ref).length>=299&&r.go_key?.slice(-4)<=year,now={ // a citation is stored up to 300 characters; a key read from the whole text is kept
-      kind:order&&r.kind==='letter'&&isOrder(r.ref)?'go':r.kind,amount:a.amount??null,amb:a.amountAmbiguous?1:null,go_key:order?r.kind==='cited'?r.go_key:goKey(r.ref,year):cut?r.go_key:citedKey(r.go_ref,year)};
+      kind:order&&r.kind==='letter'&&isOrder(r.ref)?'go':r.kind,amount:a.amount??null,amb:a.amountAmbiguous?1:null,go_key:order?r.kind==='cited'?r.go_key:goKey(r.ref,year):r.kind==='part'?partKey(r.go_ref,year):cut?r.go_key:citedKey(r.go_ref,year)};
     if(Object.keys(now).some(k=>(r[k]??null)!==now[k]))fixed.push({n:r.n,key:now.go_key!==(r.go_key??null)?1:0,...now});
     if(order&&!r.same_as&&now.go_key!==r.go_key){r.ukey=orderKey({...r,...now});keys.push([r.n,r.ukey])}
     Object.assign(r,now)}
