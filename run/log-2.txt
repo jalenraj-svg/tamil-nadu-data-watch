@@ -1,9 +1,0 @@
-2010 {"listed":636,"files":17,"fetched":0,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":22,"partial":1,"conflict":1,"unread":0} 
-2012 {"listed":686,"files":17,"fetched":0,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":18,"partial":13,"conflict":0,"unread":0} 
-2014 {"listed":471,"files":17,"fetched":3,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":21,"partial":0,"conflict":0,"unread":3} 
-2016 {"listed":447,"files":17,"fetched":1,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":19,"partial":1,"conflict":0,"unread":1} 
-2018 {"listed":766,"files":17,"fetched":0,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":27,"partial":0,"conflict":0,"unread":0} 
-2020 {"listed":902,"files":17,"fetched":2,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":13,"partial":1,"conflict":2,"unread":2} 
-2022 {"listed":1028,"files":17,"fetched":0,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":25,"partial":0,"conflict":0,"unread":0} 
-2024 {"listed":510,"files":17,"fetched":0,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":17,"partial":0,"conflict":0,"unread":0} 
-2026 {"listed":530,"files":17,"fetched":0,"bytes":0,"read_ms":0,"fetch_ms":0,"ocr":0,"left":0,"official":15,"partial":2,"conflict":0,"unread":0} 

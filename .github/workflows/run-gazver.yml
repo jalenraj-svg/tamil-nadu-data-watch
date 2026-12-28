@@ -22,13 +22,14 @@ jobs:
       - uses: actions/cache/restore@v5
         with: { path: /tmp/texts, key: "gaz-${{ matrix.half }}-${{ github.run_id }}", restore-keys: "gaz-${{ matrix.half }}-" }
       - run: |
-          mkdir -p run/out /tmp/texts
-          read -r years args < <(sed -n '${{ matrix.half }}p' run/plan.txt)
-          node scripts/check-gazette.mjs "$years" $args --gap=2000 --texts=/tmp/texts --out=run/out --why=run/why-${{ matrix.half }}.json > run/log-${{ matrix.half }}.txt 2>&1 || echo "exit $?" >> run/log-${{ matrix.half }}.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          for year in $(sed -n '${{ matrix.half }}p' run/plan.txt); do
+            code=0; timeout 60m node scripts/check-gazette.mjs "$year" --gap=2000 --minutes=55 --texts=/tmp/texts --out=run/out --why=run/why-$year.json > run/log-$year.txt 2>&1 || code=$?
+            [ $code = 0 ] || echo "exit $code" >> run/log-$year.txt
+            git add run; git commit -qm "Results $year"
+            for i in 1 2 3 4 5; do git pull -q --rebase origin claude/run-gazver && git push -q origin HEAD:claude/run-gazver && break; sleep 5; done
+            [ $code != 3 ] || break
+          done
       - uses: actions/cache/save@v5
         if: always()
         with: { path: /tmp/texts, key: "gaz-${{ matrix.half }}-${{ github.run_id }}" }
-      - run: |
-          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add run; git commit -qm "Results ${{ matrix.half }}"
-          for i in 1 2 3 4 5; do git pull -q --rebase origin claude/run-gazver && git push -q origin HEAD:claude/run-gazver && break; sleep 5; done
