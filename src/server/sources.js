@@ -37,6 +37,14 @@ const SITE_PARSERS={
   dte(html,url){const rows=html.split(/<tr\b/i).slice(1).filter(x=>/uploads\/gos\//.test(x)),out=[],seen=new Set();let skipped=0;for(const x of rows){const cells=x.split(/<td\b[^>]*>/i).slice(1).map(plain),file=x.match(/id\s*=\s*['"]([^'"]+\.pdf)['"]/i)?.[1],source=allowedLink(unentity(file),url),title=cells[2]||'',num=cells[1]||'';
     const full=docName(source).match(/(\d{1,2})[.\-_ ](\d{1,2})[.\-_ ]((?:19|20)\d{2})/),year=cells[3]?.match(/\b(19|20)\d{2}\b/)?.[0],date=full&&+full[2]<=12&&+full[1]<=31?full[3]+'-'+full[2].padStart(2,'0')+'-'+full[1].padStart(2,'0'):year;
     if(!source||!date||!/\d/.test(num)||title.length<6||/click to view/i.test(title)||seen.has(source)){skipped++;continue}seen.add(source);out.push(listRow({id:'go-dte-'+slug(docName(source)),ref:num,dept:'Technical Education (Directorate)',title,date,source,origin:'dte'},url))}return {records:out,listed:rows.length,skipped}},
+  // Municipal Administration: orders and circulars together. The "Date" column is often the day of upload (an order of 2006 is listed under 2021),
+  // so an order is kept only when its own number states the full date. Circulars, entries without a subject and orders about one named employee are left out.
+  cma(html,url){const rows=parseRows(html,url).filter(c=>c.length>=4&&/^(g\s*\.?\s*o\b|அரசாணை)/i.test(c[1].text)),out=[],seen=new Set();let skipped=0;for(const c of rows){
+    const m=c[1].text.match(/^(.*?\d)[\s,]*(?:dated|date|dt|நாள்)?[\s.:]*((\d{2})[.\/-](\d{2})[.\/-]((?:19|20)\d{2}))(.*)$/i),source=c[3].links[0],title=c[3].text,ref=m?.[1].trim();
+    const subject=title.replace(/g\W{0,3}o\b[^\p{L}]*(\(?ms\)?)?[^\p{L}]*(no)?[^\p{L}]*(dt|dated)?[^\p{L}]*/iu,'');
+    if(!m||+m[3]>31||+m[4]>12||!source||subject.length<12||/^\W*(thiru|tmt|selvi)\b/i.test(m[6])||seen.has(source)){skipped++;continue}
+    seen.add(source);const date=isoDMY(m[2]);out.push(listRow({id:'go-cma-'+slug(docName(source))+'-'+date,kind:'go',ref,dept:/\bmaws\b|municipal administration (and|&) water/i.test(c[1].text+' '+title)?DEPTS[21]:'Not stated',title,date,source,origin:'cma'},url))}
+    return {records:out,listed:rows.length,skipped}},
   acts(html,url){const out=[],seen=new Set();let year=null,listed=0,skipped=0;for(const m of html.matchAll(/<p class='Day'>\s*((?:19|20)\d{2})\s*<|<a[^>]*href\s*=\s*['"]([^'"]*act_notification[^'"]*\.pdf)['"][^>]*>([\s\S]*?)<\/a>/gi)){if(m[1]){year=m[1];continue}listed++;const source=allowedLink(unentity(m[2]),url),title=plain(m[3]);if(!year||!source||!title||seen.has(source)){skipped++;continue}seen.add(source);out.push({id:'act-'+slug(docName(source)),grp:'d',kind:'act',ref:'Act or notification, '+year,dept:'Not stated',title,date:year,source,archive:url,origin:'portal'})}return {records:out,listed,skipped}}
 };
 // What a policy document is, from its own title; the file name is asked only when the title does not say.

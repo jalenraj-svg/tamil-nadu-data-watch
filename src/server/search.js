@@ -40,6 +40,8 @@ Tiruvarur|tiruvarur|thiruvarur|திருவாரூர
 Vellore|vellore|north arcot|வேலூர
 Villupuram|villupuram|viluppuram|vilupuram|விழுப்புர
 Virudhunagar|virudhunagar|virudunagar|விருதுநகர`.split('\n').map(l=>l.split('|'));
+// Other places whose name contains a district's name. Chinna Salem is a town in Kallakurichi district.
+const NOT_DISTRICT={Salem:['chinna salem']};
 const isTamil=w=>/[\u0b80-\u0bff]/.test(w);
 const findDistrict=w=>{const x=str(w).toLowerCase();return DISTRICTS.find(d=>d.some((s,i)=>i&&isTamil(s)?x.startsWith(s):s.toLowerCase()===x))};
 // One word or phrase for the index. A star matches any ending; Tamil words always may continue, because endings are joined to them.
@@ -59,7 +61,7 @@ async function searchRecords(env,p){
   const q=str(p.get('q')).slice(0,150),place=p.get('district')?findDistrict(p.get('district')):null,sector=p.get('sector')?Object.hasOwn(SECTORS,p.get('sector'))&&SECTORS[p.get('sector')].map(x=>x.split('|')):null,grp={orders:'o',gazette:'g',documents:'d'}[p.get('group')],kind=p.get('kind'),f=ftsQuery(q);
   if((q&&!f.match)||(p.get('district')&&!place)||sector===false)return {count:0,results:[],groups:{}};
   // District and sector are looked up in the same index as the words. A district counts only when the subject names it.
-  const match=[f.match&&'('+f.match+')',place&&'({title} : '+anyOf(place.slice(1))+')',sector&&'({title} : '+anyOf(sector[0])+' OR {dept} : '+anyOf(sector[1])+')'].filter(Boolean).join(' AND ');
+  const match=[f.match&&'('+f.match+')',place&&'({title} : ('+anyOf(place.slice(1))+(NOT_DISTRICT[place[0]]?' NOT '+anyOf(NOT_DISTRICT[place[0]]):'')+'))',sector&&'({title} : '+anyOf(sector[0])+' OR {dept} : '+anyOf(sector[1])+')'].filter(Boolean).join(' AND ');
   if(match){from='records_fts f JOIN records r ON r.n=f.rowid';where.push('records_fts MATCH '+bind(match))}
   where.push('r.same_as IS NULL');
   const scope=where.slice(),scopeArgs=args.slice();

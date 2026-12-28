@@ -108,6 +108,7 @@ A second, private database (`tndw-private-backup`) holds a copy of the reports. 
 | stationeryprinting.tn.gov.in | Extraordinary and Ordinary Gazette since 2008 | Ordinary issues are recorded per issue, not per notice |
 | tnpcb.gov.in | Pollution Control Board orders | |
 | dte.tn.gov.in | Technical Education orders | Many give only a year |
+| tnurbantree.tn.gov.in | Municipal Administration orders | The listed date is often the upload date; only dates in the order number are used |
 | api.reclaim.city | Tenders and awards since 2010 | Independent public archive; always credited |
 
 Not usable at present: Land Administration (faulty certificate), Medical Recruitment Board and Tamil Nadu Archives (page not found), Rural Development (blocks automated access). Do not work around a block.
@@ -209,6 +210,7 @@ GitHub Issues is the only task list.
 - The tender archive sometimes gives an old tender a recent publication date. Those are marked "Date inconsistent".
 - Scanned PDFs are read by text recognition, which can misread figures.
 - Policy notes, budgets and charters use a parser that has not yet met real lists.
+- The district filter goes by place names in the subject, so an order that names no district is not found by it.
 - Some Acts have no department, and some are listed twice by the government under different years.
 
 Improvements are in the issues.

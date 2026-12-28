@@ -43,3 +43,14 @@ const u=vm.createContext({});vm.runInContext(shared()+src.match(/const govYear=.
 assert.equal(u.u.govYear('dmk-2021','2021',false),true);assert.equal(u.u.govYear('dmk-2021','2021',true),false);assert.equal(u.u.govYear('dmk-2021','2020',false),false);assert.equal(u.u.govYear('dmk-2021','2026',true),false);assert.equal(u.u.govYear('tvk','2026',false),true);assert.equal(u.u.govYear('','1970',true),true);
 const orgs=JSON.parse(fs.readFileSync('data/tender-departments.json')).organisations;for(const [k,v] of Object.entries(u.u.ORG_NAMES)){assert.ok(orgs.includes(k),k);assert.match(v[1],/[\u0b80-\u0bff]/)}assert.equal(u.u.orgName('Unknown Body'),'Unknown Body');
 console.log('Search and filter checks passed');
+// Chinna Salem is a town in Kallakurichi district, not Salem.
+{const farm=add('Rabbit units at Chinna salem farm'),city=add('New bus stand in Salem');const got=await ids('district=Salem&limit=50');assert.ok(got.includes(city)&&!got.includes(farm))}
+// One tender listed twice by the archive is shown once.
+{const old=c.fetch;c.fetch=async()=>Response.json({count:3,results:[{tender_id:'X_1',title:'a'},{tender_id:'X_1',title:'a'},{tender_id:'X_2',title:'b'}]});vm.runInContext('globalThis.tl=tenderList',c);assert.equal((await c.tl(new URLSearchParams('q=a'))).results.length,2);c.fetch=old}
+// An order from a list that names no department is recognised, whichever list comes first; the entry with the department is the main one.
+{vm.runInContext('globalThis.store=storeRecords',c);const row=(id,dept,title,date='2018-05-23')=>({id,grp:'o',kind:'go',ref:'G.O.(Ms) No.51',dept,title,date,source:'https://x.tn.gov.in/'+id+'.pdf',archive:'a',origin:id[0]==='u'?'cma':'portal',go_key:'ms-51-2018'});
+const same=id=>db.prepare('SELECT same_as s FROM records WHERE id=?').get(id)?.s,put=async r=>JSON.parse(JSON.stringify(await c.store(env,[r]))),W='Municipal Administration and Water Supply',T='Water Supply Improvement Scheme to Madurai Corporation – Sanction';
+assert.equal((await put(row('u1','Not stated',T))).added,1);assert.equal((await put(row('p1',W,'AMRUT – '+T+' accorded'))).added,1);assert.equal(same('u1'),'p1');assert.equal(same('p1'),null);
+assert.equal(db.prepare("SELECT count(*) n FROM record_sources WHERE record_id='p1'").get().n,1);assert.equal((await put(row('u1','Not stated',T))).unchanged,1);
+assert.equal((await put(row('u2','Not stated',T))).duplicates,1);assert.equal((await put(row('u3','Not stated','Transfer of village officers in the northern region'))).added,1);assert.equal(same('u3'),null);
+assert.equal((await put(row('p2','Finance','Transfer of godown lease rent'))).added,1);assert.equal(same('u3'),null);assert.equal((await put(row('u4','Not stated',T,'2018-05-24'))).added,1)}
