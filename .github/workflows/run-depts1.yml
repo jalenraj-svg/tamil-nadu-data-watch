@@ -1,0 +1,20 @@
+name: Department sites, part 1
+# Temporary and never merged. Polite reading of public lists on department sites; results stay on this branch.
+on:
+  push:
+    branches: ["claude/run-depts1"]
+    paths: ["run/urls.tsv"]
+permissions:
+  contents: write
+concurrency: run-depts1
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - run: python3 run/fetch.py
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add run; git commit -qm "Results"; git push -q
