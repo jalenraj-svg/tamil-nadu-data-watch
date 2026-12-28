@@ -7,6 +7,8 @@ For PDFs it uses pdftotext and pdftoppm (Poppler) and tesseract (languages eng a
   python tndw.py work facts 10                take 10 orders to read; each is reserved for 3 hours
   python tndw.py work sites 1                 take one official site to collect from
   python tndw.py text <task or PDF address>   download one PDF politely and write its text to work/<name>.json
+  python tndw.py known <site>                 list what the website already has from this official site (work/known-<site>.json)
+  python tndw.py new <file.json>              keep only the records or addresses the website does not have (writes <file>.new.json)
   python tndw.py send-facts <file.json>       send the plan written into that file
   python tndw.py send-records <file.json>     send a list of records (any number; sent 200 at a time)
   python tndw.py done <task> "note"           finish a task that has nothing more to give
@@ -46,6 +48,28 @@ def turn(host):
     except OSError: wait = 0
     if wait > 0: time.sleep(wait)
     return folder, lock
+
+def key(url):
+    """One spelling of an address, the same as the website uses."""
+    p = urllib.parse.urlsplit(url); path = re.sub(r'\s+', ' ', urllib.parse.unquote(p.path)).rstrip('/')
+    return re.sub(r'^www\.', '', (p.netloc or '').lower()) + path + ('?' + p.query if p.query else '')
+
+KNOWN = {}
+def known(host):
+    host = re.sub(r'^www\.', '', host.lower()); path = os.path.join(WORK, 'known-' + host + '.json')
+    if host not in KNOWN:
+        try: fresh = time.time() - os.path.getmtime(path) < 6 * 3600
+        except OSError: fresh = False
+        if not fresh: save(path, api('GET', 'known?host=' + urllib.parse.quote(host)))
+        KNOWN[host] = set(json.load(open(path, encoding='utf-8'))['links'])
+    return KNOWN[host]
+
+def only_new(rows):
+    out = []
+    for r in rows:
+        url = r if isinstance(r, str) else r.get('source', ''); host = urllib.parse.urlsplit(url).hostname or ''
+        if not re.search(r'(^|\.)(gov\.in|nic\.in)$', host) or key(url) not in known(host): out.append(r)
+    return out
 
 RULES = {}
 def allowed(url):
@@ -93,7 +117,7 @@ def pages_of(body):
 def tasks(): 
     try: return json.load(open(os.path.join(WORK, 'tasks.json'), encoding='utf-8'))
     except (OSError, ValueError): return {}
-def save(path, x): os.makedirs(WORK, exist_ok=True); open(path, 'w', encoding='utf-8').write(json.dumps(x, ensure_ascii=False, indent=1))
+def save(path, x): os.makedirs(os.path.dirname(path) or '.', exist_ok=True); open(path, 'w', encoding='utf-8').write(json.dumps(x, ensure_ascii=False, indent=1))
 def show(x): print(json.dumps(x, ensure_ascii=False, indent=1))
 
 def main(a):
@@ -103,6 +127,10 @@ def main(a):
         got = api('GET', 'work?kind=%s&limit=%s' % (a[1], a[2] if len(a) > 2 else '10'))
         for t in got['tasks']: save(os.path.join(WORK, 'task-' + hashlib.sha256(t['task'].encode()).hexdigest()[:12] + '.json'), t)
         show(got)
+    elif a[0] == 'known': print(len(known(a[1])), 'documents of this site are already on the website')
+    elif a[0] == 'new':
+        d = json.load(open(a[1], encoding='utf-8')); rows = d['records'] if isinstance(d, dict) else d; left = only_new(rows); target = re.sub(r'\.json$', '', a[1]) + '.new.json'
+        save(target, left); print(f'{len(rows) - len(left)} already known, {len(left)} new: {target}')
     elif a[0] == 'text':
         t = {'source': a[1]}
         if not a[1].startswith('http'): t = json.load(open(os.path.join(WORK, 'task-' + hashlib.sha256(a[1].encode()).hexdigest()[:12] + '.json'), encoding='utf-8'))
@@ -111,10 +139,10 @@ def main(a):
     elif a[0] == 'send-facts':
         d = json.load(open(a[1], encoding='utf-8')); show(api('POST', 'facts', {k: d.get(k) for k in ('id', 'source', 'model', 'plan', 'pages')}))
     elif a[0] == 'send-records':
-        d = json.load(open(a[1], encoding='utf-8')); rows = d['records'] if isinstance(d, dict) else d; total = {'received': 0, 'added': 0, 'updated': 0, 'already_known': 0}; refused = []
+        d = json.load(open(a[1], encoding='utf-8')); every = d['records'] if isinstance(d, dict) else d; rows = only_new(every); total = {'not_sent_already_known': len(every) - len(rows), 'received': 0, 'added': 0, 'updated': 0, 'already_known': 0}; refused = []
         for i in range(0, len(rows), 200):
             r = api('POST', 'records', {'records': rows[i:i + 200]}); refused += [{**x, 'index': x['index'] + i} for x in r['refused']]
-            for k in total: total[k] += r[k]
+            for k in ('received', 'added', 'updated', 'already_known'): total[k] += r[k]
             time.sleep(1)
         show({**total, 'refused': refused[:50], 'refused_total': len(refused)})
     elif a[0] == 'done': show(api('POST', 'done', {'task': a[1], 'note': ' '.join(a[2:])}))

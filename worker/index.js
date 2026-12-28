@@ -1689,6 +1689,12 @@ async function partnerRoutes(req,env,u){
     // The claim decides: of two requests at the same moment only one gets a task.
     const got=[];for(const t of found){const c=await env.DB.prepare('INSERT INTO partner_tasks(task,until,tries) VALUES(?1,?2,1) ON CONFLICT(task) DO UPDATE SET until=?2,done_at=NULL,tries=tries+1 WHERE until<?3 OR done_at<?4').bind(t.task,until,now,later(-30*DAY)).run();if(written(c))got.push(t)}
     await count();return json({until,tasks:got},200,0)}
+  // Addresses already stored for one official site, so that nothing known is opened, read or sent again.
+  if(req.method==='GET'&&what==='known'){
+    const host=str(u.searchParams.get('host')).toLowerCase().replace(/^www\./,'');if(!/^[a-z0-9.-]{4,80}$/.test(host)||!/(^|\.)(gov|nic)\.in$/.test(host))return no('host must be an official site, e.g. tnhb.tn.gov.in',400);
+    const like=s=>"("+s+" LIKE 'https://'||?1||'/%' OR "+s+" LIKE 'https://www.'||?1||'/%' OR "+s+" LIKE 'http://'||?1||'/%' OR "+s+" LIKE 'http://www.'||?1||'/%')";
+    const {results}=await env.DB.prepare('SELECT source s,ref r FROM records WHERE '+like('source')+' UNION SELECT source,ref FROM record_sources WHERE '+like('source')+' LIMIT 60000').bind(host).all();await count();
+    return json({host,count:results.length,links:[...new Set(results.map(x=>linkKey(x.s)).filter(Boolean))]},200,0)}
   if(req.method!=='POST')return no('Unknown request.',404);
   const raw=await smallBody(req,900000);if(raw===null)return no('At most 900 KB in one request.',413);let d;try{d=JSON.parse(raw)}catch{}if(!d||typeof d!=='object')return no('The body must be one JSON object.',400);
   if(what==='records'){
