@@ -89,6 +89,8 @@ for(const bad of ['{"error":"x"}','[]']){c.fetch=async()=>({ok:true,text:async()
 // The glossary covers every name the interface translates, says "confirmed" only with a page, and agrees with the interface.
 const glossary=fs.readFileSync('data/tamil-glossary.md','utf8').split('\n').filter(l=>l.startsWith('| ')).map(l=>l.split('|').slice(1,-1).map(x=>x.trim())),rows=new Map(glossary.map(x=>[x[0],x])),names=vm.runInNewContext(read('ui/base.js').match(/const DEPT_TA=\{[^}]*\}/)[0]+';'+read('ui/filters.js').match(/const ORG_NAMES=\{.*?\};/)[0]+'({DEPT_TA,ORG_NAMES})');
 for(const [k,v] of [...Object.entries(names.DEPT_TA),...Object.entries(names.ORG_NAMES).map(([k,v])=>[k,v[1]])])assert.equal(rows.get(k)?.[1],v,k+' in data/tamil-glossary.md');
+// Two names corrected on 29 December 2026 after the official department list.
+assert.equal(names.DEPT_TA['Planning and Development'],'திட்டம் மற்றும் வளர்ச்சித் துறை');assert.match(names.DEPT_TA['Artificial Intelligence, Information Technology and Digital Services'],/^செயற்கை நுண்ணறிவு, தகவல் தொழில்நுட்பவியல் மற்றும் டிஜிட்டல் சேவைகள்/);
 for(const x of glossary)if(x[3]==='confirmed')assert.match(x[2],/^https:\/\/[^ ]+$/,x[0]+' needs the page that confirms it');
 // Official text is escaped.
 h=await draw('en',{...order,title:'<img src=x onerror=1>',goReference:'<b>x</b>'});assert.ok(!/<img src=x|<b>x/.test(h));
