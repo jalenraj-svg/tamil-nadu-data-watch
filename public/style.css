@@ -117,6 +117,7 @@ details.sourcecard{margin:0 0 12px;padding:8px 20px}
 #sourceRegister h3{font-size:16px;margin:18px 0 2px}#sourceRegister ul{list-style:none;margin:0;padding:0}#sourceRegister li{margin:0;padding:10px 0;border-top:1px solid #edf0ee}#sourceRegister h4{margin:0;font-size:15px;line-height:1.4;overflow-wrap:anywhere}#sourceRegister h4 a{margin:0}#sourceRegister .keyfacts{margin:0}#sourceRegister .keyfacts>div{border:0;padding:3px 0}#sourceRegister dd{font-size:14px}
 /* Phones: the topic picture stays beside the title of a tall record, and the chosen filter has room to be read */
 @media(max-width:680px){.recordrow .topic{align-self:start}.filters input,.filters select{font-weight:500}.filters select{padding-left:8px;padding-right:2px}}
+summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 /* Search filters. Wide screens show all of them; a phone shows the first few and folds the rest. */
 .actions{display:flex;gap:8px;align-items:center}#more{display:none}
 #filterNote{margin:0 0 12px;font-size:13px;color:#486250;background:#edf4ee;padding:10px 12px;border-radius:12px}

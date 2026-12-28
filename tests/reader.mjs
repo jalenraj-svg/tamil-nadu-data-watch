@@ -24,6 +24,7 @@ assert.ok(!only({points:[...plan().points,{k:'what',x:ta('Benefits 500 villages'
 assert.equal(t.checkStory(plan({title:ta('Approval for 99 projects')}),pages,{}).story,null);
 // Parts that make no stated total are not shown, and the model is told why.
 {const x=plain(t.checkStory(plan({tables:[{t:ta('Who pays'),kind:'funding',rows:[{n:ta('State'),crore:9.45,p:2,q:'State share of Rs.9.45 crore'},{n:ta('State again'),crore:9.45,p:2,q:'State share of Rs.9.45 crore'}]}]}),pages,{amount:105000000}));assert.equal(x.story.tables.length,0);assert.match(x.wrong[0],/18\.900 crore/)}
+assert.equal(only({title:['Approval for 20 projects, தமிழ் விவரம்','தமிழ் விவரம்']},'title')[0],'Approval for 20 projects');assert.equal(t.checkStory(plan({title:['தமிழ் விவரம்','தமிழ் விவரம்']}),pages,{}).story,null);
 assert.ok(!t.orderText(pages).includes('Accountant General'));
 // One reading when all holds, a second one when not; a reply that is no JSON gives nothing.
 const env=(...replies)=>{const asked=[];return {asked,AI:{run:async(m,x)=>{asked.push(x);return {choices:[{message:{content:replies.shift()}}],usage:{neurons:40}}}}}};
