@@ -5,7 +5,9 @@ import os from 'node:os';
 import vm from 'node:vm';
 import zlib from 'node:zlib';
 import {shared} from '../scripts/assemble.mjs';
+import {createHash} from 'node:crypto';
 import {csv,summarise,PROBLEMS} from '../scripts/tender-summary.mjs';
+import {refresh,entry} from '../scripts/refresh-tenders.mjs';
 const all=async it=>{const l=[];for await(const x of it)l.push(x);return l};
 { // Quotes, commas and line breaks inside a field; a damaged line is counted, not guessed.
   const f=os.tmpdir()+'/tndw-'+process.pid+'.csv.gz';fs.writeFileSync(f,zlib.gzipSync('a,b\r\n"x ""q"", 1","l1\nl2"\r\n3,\r\n4\r\n5,"தமிழ்"'));
@@ -30,7 +32,7 @@ assert.equal(S.problems.noPublished,S.undated.all);assert.deepEqual(Object.keys(
 // The page: both languages, credit, status, reconciliation; silent when the file cannot be read.
 const els={},el=q=>els[q]??={dataset:{},hidden:true,innerHTML:'',querySelector:x=>el(q+' '+x)};let fail=false,asked=[];
 const c=vm.createContext({console,setTimeout,clearTimeout,URL,location:{origin:'https://site.test'},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:el,querySelectorAll:()=>[],documentElement:{}},fetch:async u=>{asked.push(u);if(fail)throw Error('offline');return {ok:true,text:async()=>read(u.split('/').pop())}}});
-vm.runInContext(shared()+['base','filters','browse','coverage'].map(f=>fs.readFileSync('src/ui/'+f+'.js','utf8').replace(/^\$\(.*$/gm,'')).join('')+";globalThis.ui={loadTenderSummary,tenderOrgRows,tenderOrgPicker,problems:TENDER_PROBLEMS,set:(l,p)=>{lang=l;currentPage=p}}",c);
+vm.runInContext(shared()+['base','filters','browse','coverage'].map(f=>fs.readFileSync('src/ui/'+f+'.js','utf8').replace(/^\$\(.*$/gm,'')).join('')+";globalThis.ui={loadTenderSummary,tenderOrgRows,tenderOrgPicker,tenderOrgLink,problems:TENDER_PROBLEMS,set:(l,p)=>{lang=l;currentPage=p}}",c);
 const ui=c.ui,plain=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),n=x=>x.toLocaleString('en-IN'),box=el('#tenderSummary');
 assert.deepEqual([...ui.problems.map(p=>p[0])],PROBLEMS);for(const p of ui.problems)assert.ok(p.length===3&&/[\u0b80-\u0bff]/.test(p[2]),p[0]);
 ui.set('en','home');await ui.loadTenderSummary(null);assert.ok(box.hidden,'nothing is drawn on another page');
@@ -40,5 +42,19 @@ assert.ok(!/undefined|NaN|null/.test(h));assert.ok(!asked.some(u=>u.includes('or
 const part=el('#tenderOrgs');part.open=true;part.querySelector('div select').value='PWD';await part.ontoggle();assert.ok(asked.at(-1).includes('organisations'));const t=el('#tenderOrgs div div').innerHTML;assert.ok(t.includes('<th scope="row">Total</th>')&&!/undefined|NaN/.test(t));
 const org=ui.tenderOrgRows(O,'PWD');assert.equal(org.at(-1).all,O.list.PWD.reduce((a,r)=>a+r[1],0));assert.ok(!ui.tenderOrgPicker(O).includes('undefined'));
 ui.set('ta','coverage');await ui.loadTenderSummary({all:763936,awarded:213865});h=plain(box.innerHTML);assert.match(h,/மூன்றாம் தரப்பு/);assert.ok(!/\b(the|not|and|from|of|with)\b/i.test(h),h.match(/.{30}\b(the|not|and|from|of|with)\b.{30}/i)?.[0]);
+ui.set('en','coverage');await ui.loadTenderSummary({all:S.totals.all-S.undated.all,awarded:S.totals.awarded-S.undated.awarded});assert.match(box.innerHTML,/comes from the same file/);assert.ok(!box.innerHTML.includes('asked from the archive'));
+assert.match(ui.tenderOrgLink('PWD'),/\?view=tenders&amp;org=PWD"/);assert.equal(ui.tenderOrgLink('TEST ORG'),'');
 fail=true;box.hidden=true;await ui.loadTenderSummary(null);assert.ok(box.hidden);
-console.log('PASS yearly tender counts: rules, saved files and page');
+
+{ // The weekly renewal: nothing is fetched while the hash is the same; a damaged, shrunken or differently built file changes nothing.
+  const out=fs.mkdtempSync(os.tmpdir()+'/tndw-'),make=(n,at)=>{const h=Object.keys(row({})),body=zlib.gzipSync([h.join(),...Array.from({length:n},(_,i)=>Object.values(row({tender_id:'2025_A_'+i+'_1',value_raw:'100000',emd_raw:'1000'})).join())].join('\r\n')+'\r\n');
+    return {body,m:{tables:[{table:'tenders',files:[{format:'csv.gz',url:'https://tenders.reclaimchennai.city/bulk/v1/tenders.csv.gz',rows:n,bytes:body.length,sha256:createHash('sha256').update(body).digest('hex'),generated_at:at}]}]}}};
+  let now=make(100,'2026-12-26T08:25:10+00:00'),asked=[];const ask=async u=>{asked.push(u);return u.endsWith('.gz')?new Response(now.body):Response.json(now.m)},saved=()=>fs.readFileSync(out+'/summary.json','utf8');
+  assert.equal(await refresh(out,ask),'renewed: 100 tenders');assert.equal(asked.length,2);assert.equal(JSON.parse(saved()).made,'2026-12-26T13:55:10');const first=saved();
+  asked=[];assert.equal(await refresh(out,ask),'unchanged');assert.equal(asked.length,1);
+  now=make(50,'2027-01-02T08:25:10+00:00');await assert.rejects(refresh(out,ask),/all fell from 100 to 50/);
+  now=make(120,'2027-01-02T08:25:10+00:00');now.m.tables[0].files[0].rows=121;await assert.rejects(refresh(out,ask),/121 rows, 120/);
+  now=make(120,'2027-01-02T08:25:10+00:00');now.body=now.body.subarray(0,-5);await assert.rejects(refresh(out,ask),/published hash/);assert.equal(saved(),first);
+  now=make(120,'2027-01-02T08:25:10+00:00');now.m.tables[0].files[0].url='https://example.org/x.csv.gz';assert.throws(()=>entry(now.m),/changed its form/);
+  now=make(120,'2027-01-02T08:25:10+00:00');assert.equal(await refresh(out,ask),'renewed: 120 tenders');fs.rmSync(out,{recursive:true})}
+console.log('PASS yearly tender counts: rules, saved files, page and weekly renewal');
