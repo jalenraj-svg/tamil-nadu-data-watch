@@ -1,6 +1,8 @@
-// Compares Extraordinary Gazette records with their own PDFs, straight from the Gazette's site. Fixed rules, no AI, no database, no Worker time
-// apart from the list itself. One PDF may hold several records; it is fetched once.
-// node scripts/check-gazette.mjs <year[,year]> [--part=1/2] [--sample=20] [--minutes=50] [--gap=1000] [--out=dir] [--texts=dir] [--why=file]
+// Compares Extraordinary Gazette entries with their own PDFs, straight from the Gazette's site. Fixed rules, no AI, no database, no Worker time
+// apart from the list itself. One PDF may hold several entries; it is fetched once. Results are static files, public/checks/gazette/YYYY.txt.
+// node scripts/check-gazette.mjs <new | year[,year]> [--files=150] [--minutes=15] [--gap=1000] [--static=dir] [--texts=dir] [--why=file]
+// Only entries that are new or changed are read; a document that could not be read is tried again after 14 days. "new" is this year and one earlier
+// year in turn, so corrected lists and repaired links are found too. After a change of the rules, delete a year's file to compare it again.
 import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
@@ -11,45 +13,57 @@ import {pathToFileURL} from 'node:url';
 import {checkDocument,rules} from './check-documents.mjs';
 import {tidy} from './read-documents.mjs';
 const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',HOST='https://stationeryprinting.tn.gov.in/',AGENT='TamilNaduDataWatch/1.0 (public-interest records explorer)';
-const MOST_PAGES=60,OCR_PAGES=2,MOST_BYTES=40e6,sleep=ms=>new Promise(ok=>setTimeout(ok,ms)),hash=s=>createHash('sha256').update(s).digest('hex');
+const MOST_PAGES=60,OCR_PAGES=2,MOST_BYTES=40e6,FIRST=2009,AGAIN=14,sleep=ms=>new Promise(ok=>setTimeout(ok,ms)),hash=s=>createHash('sha256').update(s).digest('hex');
 const run=async(cmd,args)=>(await promisify(execFile)(cmd,args.map(String),{encoding:'utf8',maxBuffer:64e6,timeout:60000,killSignal:'SIGKILL',env:{...process.env,OMP_THREAD_LIMIT:'1'}})).stdout;
 export async function listYear(year){
   const out=[];for(let after=0;;){
-    const r=await fetch(`${SITE}/api/records?group=gazette&kind=extraordinary&from=${year}-01-02&to=${year}-12-31&export=1&limit=500&after=${after}`,{headers:{'User-Agent':AGENT},signal:AbortSignal.timeout(60000)});
+    const r=await fetch(`${SITE}/api/records?group=gazette&kind=extraordinary&from=${year}-01-01&to=${year}-12-31&export=1&limit=500&after=${after}`,{headers:{'User-Agent':AGENT},signal:AbortSignal.timeout(60000)});
     if(!r.ok)throw Error('List HTTP '+r.status);const x=await r.json();out.push(...x.results);if(x.results.length<500||!(x.after>after))return out;after=x.after}}
-// The whole text layer in one step. Only a file without one goes through text recognition, and then only its first pages.
+// The whole text layer in one step. Only a file without one, or with letters that mean nothing outside its own font, goes through text recognition, and then only its first pages.
+const legible=text=>/gazette|chennai|அரசிதழ்|சென்னை|ÜóCî›|ªê¡¬ù/i.test(text);
 export async function readGazette(file,work){
   const text=await run('pdftotext',['-layout','-l',MOST_PAGES,file,'-']),pages=text.split('\f').slice(0,-1).map((t,i)=>({page:i+1,method:'text',text:tidy(t)}));
   if(!pages.length)throw Error('no pages');
-  for(const p of pages.slice(0,OCR_PAGES))if(p.text.replace(/\s/g,'').length<60){const base=path.join(work,'p'+p.page);await run('pdftoppm',['-r','300','-gray','-png','-singlefile','-f',p.page,'-l',p.page,file,base]);p.method='ocr';p.text=tidy(await run('tesseract',[base+'.png','stdout','-l','eng+tam','--psm','4']))}
+  const bad=!legible(pages[0].text);for(const p of pages.slice(0,OCR_PAGES))if(bad||p.text.replace(/\s/g,'').length<60){const base=path.join(work,'p'+p.page);await run('pdftoppm',['-r','300','-gray','-png','-singlefile','-f',p.page,'-l',p.page,file,base]);p.method='ocr';p.text=tidy(await run('tesseract',[base+'.png','stdout','-l','eng+tam','--psm','4']))}
   return pages.filter(p=>p.text)}
-const squeeze=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
-// For the measurement only: whether the notification number that the list gives stands in the document.
-function notice(r,pages){const m=(r.goReference||'').match(/Notification\s*No\.?\s*([IVX]+[^\s.]*?\/(?:19|20)\d\d)/i);return !m||!pages?null:squeeze(pages.map(p=>p.text).join(' ')).includes(squeeze(m[1]))}
+// One line for each entry; src/server/gazette-checks.js reads them.
+const LETTER={ok:'o',differs:'d',missing:'m',none:'n'},FACTS=['ref','date','amount','subject'],plain=v=>String(v??'').replace(/[|\s]+/g,' ').trim();
+export const lineOf=(id,key,on,c)=>[id,key,on,...(c.s==='unread'?['-',plain(c.why)||'not legible']:[c.m==='ocr'?'o':'t',FACTS.map(k=>LETTER[c.f[k]]).join(''),...(c.docDate||c.docRef?[c.docDate||'']:[]),...(c.docRef?[plain(c.docRef)]:[])])].join('|');
+export function stateOf(line){const f=line.split('|')[4]||'';return !/^[odmn]{4}$/.test(f)?'unread':f.includes('d')?'conflict':f.includes('m')?'partial':'official'}
+const linesOf=file=>{try{return new Map(fs.readFileSync(file,'utf8').split('\n').filter(Boolean).map(l=>[l.slice(0,l.indexOf('|')),l]))}catch{return new Map()}};
+const write=(file,text)=>{let old=null;try{old=fs.readFileSync(file,'utf8')}catch{}if(old!==text)fs.writeFileSync(file,text)};
+export function writeIndex(dir){const years={},total={official:0,partial:0,conflict:0,unread:0};
+  for(const f of fs.readdirSync(dir).filter(f=>/^\d{4}\.txt$/.test(f)).sort()){const n=years[f.slice(0,4)]={official:0,partial:0,conflict:0,unread:0};for(const l of linesOf(path.join(dir,f)).values()){const s=stateOf(l);n[s]++;total[s]++}}
+  write(path.join(dir,'index.json'),JSON.stringify({total,years})+'\n');return total}
+export function yearsFor(word,today){if(word!=='new')return word.split(',');const y=+today.slice(0,4),older=y-FIRST;return [String(y),...(older?[String(y-1-Math.floor(Date.parse(today)/864e5)%older)]:[])]}
+const daysBetween=(a,b)=>(Date.parse(b)-Date.parse(a))/864e5;
 export async function main(argv,began=Date.now()){
-  const opt=Object.fromEntries(argv.slice(1).map(a=>a.replace(/^--/,'').split('='))),[part,parts]=(opt.part||'1/1').split('/').map(Number),until=began+(+opt.minutes||50)*60000,gap=Math.max(1000,+opt.gap||1000),t=rules(),today=new Date(Date.now()+19800000).toISOString().slice(0,10),stats={},whys=[];
-  let next=0,bad=0,stop='';
-  for(const year of argv[0].split(',')){
-    const list=await listYear(year),bySource=new Map();for(const r of list)if(r.source?.startsWith(HOST)&&/\.pdf$/i.test(r.source))bySource.set(r.source,[...bySource.get(r.source)||[],r]);
-    let sources=[...bySource.keys()].sort().filter(s=>parseInt(hash(s).slice(0,8),16)%parts===part-1);if(+opt.sample){const step=Math.max(1,sources.length/+opt.sample);sources=Array.from({length:Math.min(+opt.sample,sources.length)},(_,i)=>sources[Math.floor(i*step)])}
-    const rows=[],n={listed:list.length,files:sources.length,fetched:0,bytes:0,read_ms:0,fetch_ms:0,ocr:0,left:0,official:0,partial:0,conflict:0,unread:0};stats[year]=n;
-    for(const source of sources){
-      if(stop||Date.now()>until){n.left++;continue}
-      const saved=opt.texts&&path.join(opt.texts,hash(source).slice(0,24)+'.json');let pages=null,why='';try{pages=JSON.parse(fs.readFileSync(saved,'utf8'))}catch{}
-      if(!pages){const work=fs.mkdtempSync(path.join(os.tmpdir(),'gaz-'));
+  const opt=Object.fromEntries(argv.slice(1).map(a=>a.replace(/^--/,'').split('='))),dir=opt.static||'public/checks/gazette',until=began+(+opt.minutes||15)*60000,gap=Math.max(1000,+opt.gap||1000),t=rules(),today=new Date(Date.now()+19800000).toISOString().slice(0,10),stats={},whys=[];
+  let next=0,bad=0,stop='',files=+opt.files||150;fs.mkdirSync(dir,{recursive:true});
+  for(const year of yearsFor(argv[0]||'new',today)){
+    const file=path.join(dir,year+'.txt'),lines=linesOf(file),list=await listYear(year),bySource=new Map(),n={listed:list.length,due:0,fetched:0,bytes:0,ocr:0,left:0,official:0,partial:0,conflict:0,unread:0};stats[year]=n;
+    for(const r of list){if(!r.source?.startsWith(HOST)||!/\.pdf$/i.test(r.source))continue;r.key=t.gazetteKey(r);
+      const old=lines.get(r.id)?.split('|');if(old?.[1]===r.key&&(stateOf(old.join('|'))!=='unread'||daysBetween(old[2],today)<AGAIN))continue;n.due++;bySource.set(r.source,[...bySource.get(r.source)||[],r])}
+    for(const source of [...bySource.keys()].sort()){
+      if(stop||Date.now()>until||files<=0){n.left++;continue}
+      const saved=opt.texts&&path.join(opt.texts,hash(source).slice(0,24)+'.json');let pages=null,why='';try{pages=JSON.parse(fs.readFileSync(saved,'utf8'));if(pages[0].method==='text'&&!legible(pages[0].text))pages=null}catch{}
+      if(!pages){files--;const work=fs.mkdtempSync(path.join(os.tmpdir(),'gaz-'));
         try{
-          await sleep(Math.max(0,next-Date.now()));next=Date.now()+gap;const t0=Date.now();
+          await sleep(Math.max(0,next-Date.now()));next=Date.now()+gap;
           const pdf=await fetch(source,{headers:{'User-Agent':AGENT},signal:AbortSignal.timeout(60000)});n.fetched++;
           if([401,403,429].includes(pdf.status)){stop='refused with HTTP '+pdf.status;throw Error('HTTP '+pdf.status)}
           if(pdf.status>=500)bad++;else bad=0;if(!pdf.ok)throw Error('HTTP '+pdf.status);if(+pdf.headers.get('content-length')>MOST_BYTES){await pdf.body.cancel();throw Error('too large')}
-          const body=Buffer.from(await pdf.arrayBuffer()),t1=Date.now();n.fetch_ms+=t1-t0;n.bytes+=body.length;if(body.subarray(0,1024).indexOf('%PDF-')<0)throw Error('not a PDF');
-          const file=path.join(work,'d.pdf');fs.writeFileSync(file,body);pages=await readGazette(file,work);n.read_ms+=Date.now()-t1;if(saved){fs.mkdirSync(opt.texts,{recursive:true});fs.writeFileSync(saved,JSON.stringify(pages))}
+          const body=Buffer.from(await pdf.arrayBuffer());n.bytes+=body.length;if(body.subarray(0,1024).indexOf('%PDF-')<0)throw Error('not a PDF');
+          const local=path.join(work,'d.pdf');fs.writeFileSync(local,body);pages=await readGazette(local,work);if(saved){fs.mkdirSync(opt.texts,{recursive:true});fs.writeFileSync(saved,JSON.stringify(pages))}
         }catch(e){why=String(e.cause?.code||e.message).slice(0,60);if(!/^HTTP|PDF|large|pages/.test(why))bad++;if(bad>=5)stop='five failures in a row'}finally{fs.rmSync(work,{recursive:true,force:true})}}
+      // Without an answer from the site nothing is known about the document: it stays due.
+      if(!pages&&(stop||/^HTTP 5/.test(why)||!/^HTTP|PDF|large|pages/.test(why))){n.left++;continue}
       if(pages?.some(p=>p.method==='ocr'))n.ocr++;
-      for(const r of bySource.get(source)){const c=pages?checkDocument(r,pages,t):{s:'unread',why};n[c.s]++;rows.push({id:r.id,rev:r.rev,on:today,...c});
-        if(opt.why&&c.s!=='official')whys.push({id:r.id,ref:r.ref,title:r.title,go:r.goReference,date:r.date,issue:r.issueNumber,source,...c,notice:notice(r,pages),pages:pages?.length,top:pages?.[0]?.text.slice(0,c.s==='conflict'?1300:700)})}}
-    if(opt.out){fs.mkdirSync(opt.out,{recursive:true});fs.writeFileSync(path.join(opt.out,year+'-'+part+'.json'),'[\n'+rows.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n')}
+      for(const r of bySource.get(source)){const c=pages?checkDocument(r,pages,t):{s:'unread',why};n[c.s]++;lines.set(r.id,lineOf(r.id,r.key,today,c));
+        if(opt.why&&c.s!=='official')whys.push({id:r.id,ref:r.ref,title:r.title,go:r.goReference,date:r.date,issue:r.issueNumber,source,...c,pages:pages?.length,top:pages?.[0]?.text.slice(0,1300)})}}
+    write(file,[...lines].sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]+'\n').join(''));
     console.log(year,JSON.stringify(n),stop)}
+  console.log('All years:',JSON.stringify(writeIndex(dir)));
   if(opt.why)fs.writeFileSync(opt.why,JSON.stringify({stop,seconds:Math.round((Date.now()-began)/1000),stats,rows:whys},null,1));
   // A refusal or a site that is down: the workflow asks it nothing more today.
   if(stop)process.exitCode=3;return stats}

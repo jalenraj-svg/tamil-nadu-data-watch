@@ -23,13 +23,11 @@ jobs:
         with: { path: /tmp/texts, key: "gaz-${{ matrix.half }}-${{ github.run_id }}", restore-keys: "gaz-${{ matrix.half }}-" }
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          for year in $(sed -n '${{ matrix.half }}p' run/plan.txt); do
-            code=0; timeout 60m node scripts/check-gazette.mjs "$year" --gap=2000 --minutes=55 --texts=/tmp/texts --out=run/out --why=run/why-$year.json > run/log-$year.txt 2>&1 || code=$?
-            [ $code = 0 ] || echo "exit $code" >> run/log-$year.txt
-            git add run; git commit -qm "Results $year"
-            for i in 1 2 3 4 5; do git pull -q --rebase origin claude/run-gazver && git push -q origin HEAD:claude/run-gazver && break; sleep 5; done
-            [ $code != 3 ] || break
-          done
+          code=0; timeout 100m node scripts/check-gazette.mjs "$(sed -n '${{ matrix.half }}p' run/plan.txt | tr ' ' ',')" --gap=2000 --minutes=90 --files=1200 --texts=/tmp/texts --static=run/static-${{ matrix.half }} --why=run/why2-${{ matrix.half }}.json > run/log2-${{ matrix.half }}.txt 2>&1 || code=$?
+          echo "exit $code" >> run/log2-${{ matrix.half }}.txt
+          if [ ${{ matrix.half }} = 2 ]; then curl -s -m 60 -A 'TamilNaduDataWatch/1.0 (public-interest records explorer)' 'https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAxNQ%3D%3D' | grep -o 'extraordinary/2015/[^"'"'"' >]*' | sort -u > run/list-2015.txt || true; fi
+          git add run; git commit -qm "Results, half ${{ matrix.half }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin claude/run-gazver && git push -q origin HEAD:claude/run-gazver && break; sleep 5; done
       - uses: actions/cache/save@v5
         if: always()
         with: { path: /tmp/texts, key: "gaz-${{ matrix.half }}-${{ github.run_id }}" }

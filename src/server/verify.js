@@ -32,7 +32,7 @@ function withDocument(v,x,rev,ref,date){const c=x.check;if(!c||c.rev!==rev||c.s=
   return {...v,status:v.status==='conflict'?'conflict':s,facts:f,checkedAt:c.on,method:c.m,...(c.docRef?{documentRef:c.docRef}:{}),...(c.docDate?{documentDate:c.docDate}:{}),...(settled?{listRef:ref}:{})}}
 // Official records whose documents should be compared next, prepared once a day for the Documents workflow: priority announcements, then the
 // largest amounts, orders before the Gazette, newest first. A document that could not be read is tried again after 3, 6, 12 … days.
-const CHECKABLE="r.kind IN ('go','letter','extraordinary') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
+const CHECKABLE="r.kind IN ('go','letter') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
 async function documentsToCheck(env,most=150){
   const first=((await readCache(env,'priority'))?.data?.results||[]).map(r=>r.id),today=todayIST();
   const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=json_extract(r.extra,'$.check.on')) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most*2).all();
