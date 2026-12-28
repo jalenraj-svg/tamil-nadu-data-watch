@@ -1,2 +1,2 @@
-ba619c8794baa74674e4faa6a005c7dcad626faa20885f895d294d0632a9fe6b  bids.csv.gz
-2cad741b4575107cf7af04b3fcf95649d03030f76fa731c4ae386e2bada86ee5  tenders.csv.gz
+[213896,209179,38333,209635,203046,213360,753]
+The archive’s files have not changed
