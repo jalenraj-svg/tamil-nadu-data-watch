@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {redact,alreadyRead,fileFor,checkDue,compareFile,main,readPdf,findCandidates,garbled,tidy} from '../scripts/read-documents.mjs';
+import {redact,alreadyRead,fileFor,checkDue,compareFile,main,readPdf,findCandidates,garbled,tidy,fetchPdf} from '../scripts/read-documents.mjs';
 assert.equal(redact('Call 98765 43210 or a.b@tn.gov.in'),'Call [phone removed] or [email removed]');
 assert.equal(redact('Rs.9876543210/- and Rs.2,00,00,00,000'),'Rs.9876543210/- and Rs.2,00,00,00,000','amounts stay');
 assert.equal(redact('ID 1234 5678 9012'),'ID [number removed]');
@@ -44,6 +44,11 @@ assert.equal(tidy('அரசாணை (நிலை) எண்\u200c.10  நா�
 // Old Tamil fonts give letters without meaning; ordinary English, Tamil and tables of figures are left as they are.
 assert.ok(garbled('jäœehL muR ntshªik cHt® eyªJiw muR mu¢ò mbkhŸ gâòl« '.repeat(8)));assert.ok(garbled('\uFFFD\uFFFD\uFFFD நிலை'));
 for(const t of ['ABSTRACT The Government of Tamil Nadu in the Finance Department orders sanction to the works for the year '.repeat(4),'தமிழ்நாடு அரசு சுருக்கம் நகராட்சி நிர்வாகம் '.repeat(8),'1 Madurai 12.50\n2 Salem 13.00','G.O. 5'])assert.ok(!garbled(t),t);
+{ // A file too large for one answer comes in parts; without parts, or when it changes meanwhile, it stays refused.
+  const real=globalThis.fetch,big=Buffer.alloc(30e6,7);let asked=[],stamp=()=>'a',parts=true;
+  globalThis.fetch=async(u,o)=>{const m=/bytes=(\d+)-(\d+)/.exec(o.headers.range||'');asked.push(o.headers.range);if(!m||!parts)return new Response('{}',{status:413});return new Response(big.subarray(+m[1],+m[2]+1),{status:206,headers:{'x-source-size':String(big.length),'x-source-modified':stamp()}})};
+  try{let r=await fetchPdf('x');assert.equal(r.status,200);assert.ok(Buffer.from(await r.arrayBuffer()).equals(big));assert.equal(asked.length,4);let n=0;stamp=()=>String(n++);assert.equal((await fetchPdf('x')).status,413);parts=false;asked=[];assert.equal((await fetchPdf('x')).status,413);assert.equal(asked.length,2)}finally{globalThis.fetch=real}
+}
 { // Candidates are only what stands on the page, with its page, and never a conclusion.
   const {default:vm}=await import('node:vm'),{default:fs}=await import('node:fs'),ctx=vm.createContext({});vm.runInContext(fs.readFileSync('src/server/amounts.js','utf8')+';globalThis.s={MONEY,rupees}',ctx);const find=t=>findCandidates([{page:7,method:'ocr',text:t}],ctx.s);
   let c=find('G.0.(4D) No.46 Dated 23.12.2026 total cost of Rs.148.102 crore, Rs.12,34, crore\nநாள் 31.02.2026 and date: 05-01-2025. Table 45 1234');assert.deepEqual(c.numbers,[{text:'G.0.(4D) No.46',page:7,method:'ocr'}]);assert.deepEqual(c.dates.map(d=>d.value),['2026-12-23','2025-01-05'],'an impossible date is left out');

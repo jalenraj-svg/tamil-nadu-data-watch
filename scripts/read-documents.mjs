@@ -23,6 +23,14 @@ export const checkDue=(saved,today)=>Date.parse(today)-Date.parse(saved.checked_
 export const fileFacts=h=>({size:+h.get('x-source-size')||null,modified:h.get('x-source-modified')||null});
 // 'same', 'changed', or 'unknown' when nothing can be compared.
 export function compareFile(saved,now){const pairs=[[saved.size,now.size],[saved.modified,now.modified]].filter(([a,b])=>a&&b);return !now.size&&!now.modified?'unknown':!pairs.length||pairs.some(([a,b])=>a!==b)?'changed':'same'}
+// The site passes on files up to 15 MB at once. A larger one, up to 60 MB, is put together from parts; without parts the refusal (413) stands.
+const PART=14e6,LARGEST=60e6;
+export async function fetchPdf(url,ms=60000){
+  const get=range=>fetch(url,{headers:range?{range}:{},signal:AbortSignal.timeout(ms)}),whole=await get();if(whole.status!==413)return whole;
+  const parts=[];let at=0,stamp;
+  for(;;){const p=await get('bytes='+at+'-'+(at+PART-1)),{size,modified}=fileFacts(p.headers);if(p.status!==206||!size||size>LARGEST||at&&modified!==stamp)return whole;
+    stamp=modified;const b=Buffer.from(await p.arrayBuffer());parts.push(b);at+=b.length;if(!b.length)return whole;if(at>=size)return new Response(Buffer.concat(parts),{headers:p.headers})}
+}
 const run=async(cmd,args)=>(await promisify(execFile)(cmd,args.map(String),{encoding:'utf8',maxBuffer:64e6,timeout:STEP_TIME,killSignal:'SIGKILL',env:{...process.env,OMP_THREAD_LIMIT:'1'}})).stdout;
 // New facts go before the text, so the head of a saved file stays readable.
 export const withText=({text,...rest},add)=>({...rest,...add,text});
@@ -84,7 +92,7 @@ export async function main(limit,began=Date.now(),wait=20000){
     if(fetched>=limit||silent>=3||Date.now()-began>RUN_TIME){tally.left++;continue}
     fetched++;const work=fs.mkdtempSync(path.join(os.tmpdir(),'doc-'));
     try{
-      let pdf;silent++;for(let t=0;t<3;t++){if(t)await new Promise(ok=>setTimeout(ok,wait*t));try{pdf=await fetch(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf',{signal:AbortSignal.timeout(60000)});if(pdf.status<500)break}catch(e){if(t===2)throw e}}if(pdf?.status<500)silent=0;if(!pdf?.ok){if(!silent)fetched--;throw Error('HTTP '+pdf?.status)} // refused at once: another document takes its place
+      let pdf;silent++;for(let t=0;t<3;t++){if(t)await new Promise(ok=>setTimeout(ok,wait*t));try{pdf=await fetchPdf(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf');if(pdf.status<500)break}catch(e){if(t===2)throw e}}if(pdf?.status<500)silent=0;if(!pdf?.ok){if(!silent)fetched--;throw Error('HTTP '+pdf?.status)} // refused at once: another document takes its place
      
       const body=Buffer.from(await pdf.arrayBuffer());if(body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
       const sha256=createHash('sha256').update(body).digest('hex'),facts={size:body.length,modified:fileFacts(pdf.headers).modified};
