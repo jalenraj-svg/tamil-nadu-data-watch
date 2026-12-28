@@ -1,6 +1,6 @@
 // The queue's memory, one row called "writes": rows written today ("by" kind, with "got", the records these added), the jobs to do next, sources that need a rest, and when a job last ran.
 // Choosing the next jobs means reading every waiting one, so the choice is kept for some minutes instead of made each minute.
-const PLAN_FOR=600000,PLAN_SIZE=200,RUN_LISTS=6,RUN_BYTES=3e6,ALWAYS=['tcount','depts','links','site'],RUNNING='running';
+const PLAN_FOR=600000,PLAN_SIZE=200,RUN_LISTS=6,RUN_BYTES=3e6,ALWAYS=['depts','links','site'],RUNNING='running';
 // While all wait, order lists get half of the backfill's row writes, files from the import inbox a third and open tenders a sixth.
 // What one does not need goes to the others. Imported files belong to the backfill whatever priority they ask for.
 const SHARE={go:3,import:2,watch:1};
@@ -8,7 +8,7 @@ const SHARE={go:3,import:2,watch:1};
 const DAY_STOP=1200000;
 const isBackfill=j=>j.kind==='import'||j.prio>0&&!ALWAYS.includes(j.kind),line=j=>j.kind==='import'?1:j.prio;
 // Lists that come from one server share its bad days.
-const SERVER_OF={go:'portal',docs:'portal',depts:'portal',circular:'portal',extraordinary:'gazette',ordinary:'gazette',watch:'archive',tcount:'archive',outcome:'archive'},serverOf=name=>SERVER_OF[name.split(':')[0]]||name;
+const SERVER_OF={go:'portal',docs:'portal',depts:'portal',circular:'portal',extraordinary:'gazette',ordinary:'gazette',watch:'archive',outcome:'archive'},serverOf=name=>SERVER_OF[name.split(':')[0]]||name;
 // The backfill's allowance grows through the day, from a tenth at 05:30 IST (when Cloudflare's counter starts again) to all of it at about 20:00.
 // The rest of the free limit, 15,000 rows, stays for the nightly update.
 const allowance=(at=Date.now())=>Math.round(WRITE_BUDGET*Math.min(1,.1+at%DAY/(16*3600000)));

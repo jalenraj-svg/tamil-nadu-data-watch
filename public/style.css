@@ -50,7 +50,7 @@ body>footer{background:#fffaf1}
 .hero{background:linear-gradient(90deg,#0c4745f5 0,#0f4f4de0 38%,#0f4f4d66 60%,#0f4f4d00 78%),url(/hero.webp) right center/cover #0f4f4d}
 .heroaside .asidecaption{bottom:14px;left:auto;right:16px;background:#fffaf0e6;padding:5px 12px;border-radius:20px;color:#0f4f4d}
 @media(max-width:680px){.hero{background:linear-gradient(180deg,#0f4f4d 0,#0a5f69 100%)}.heroaside{height:auto;aspect-ratio:900/577;margin-top:16px;background:url(/hero-mobile.webp) center/cover;-webkit-mask-image:linear-gradient(180deg,transparent,#000 24%);mask-image:linear-gradient(180deg,transparent,#000 24%)}.stat-art{width:64px;height:58px}}
-.stat{grid-template-columns:minmax(0,1fr) auto}.stat>*{min-width:0;overflow-wrap:anywhere}@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.stat strong{font-size:23px}}
+.stat{grid-template-columns:minmax(0,1fr) auto}.stat>*{min-width:0;overflow-wrap:anywhere}.stat strong{overflow-wrap:normal;white-space:nowrap}@media(min-width:1001px) and (max-width:1300px){.stat strong{font-size:25px}.stat-art{width:62px;height:54px}}@media(max-width:1000px){.stats{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:680px){.stat strong{font-size:23px}}
 
 /* Links, unified search, deadlines, downloads and coverage */
 .skip{position:absolute;left:-999px;top:0;background:#fff;padding:10px 16px;z-index:200}.skip:focus{left:8px;top:8px}
