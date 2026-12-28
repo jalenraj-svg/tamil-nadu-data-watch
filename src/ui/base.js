@@ -5,7 +5,7 @@ const esc=x=>String(x??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'
 const href=x=>{try{const u=new URL(x);return /^https:$/.test(u.protocol)?esc(u.href):'#'}catch{return '#'}};
 const missing=()=>tr('Not publicly available','பொதுவில் கிடைக்கவில்லை');
 let home=null,recent=[],currentPage='home',page=0,pageSize=20,shown=[],resultTotal=0,currentRecord=null,currentKind=null,sequence=0;
-const fmt=n=>{if(n==null||n===''||!Number.isFinite(Number(n)))return missing();n=Number(n);if(n>=1e7)return '₹'+(n/1e7).toLocaleString('en-IN',{maximumFractionDigits:3})+' '+tr('crore','கோடி');if(n>=1e5)return '₹'+(n/1e5).toLocaleString('en-IN',{maximumFractionDigits:2})+' '+tr('lakh','லட்சம்');return '₹'+n.toLocaleString('en-IN')};
+const fmt=n=>{if(n==null||n===''||!Number.isFinite(Number(n)))return missing();n=Number(n);if(n>=1e7)return '₹'+(n/1e7).toLocaleString('en-IN',{maximumFractionDigits:4})+' '+tr('crore','கோடி');if(n>=1e5)return '₹'+(n/1e5).toLocaleString('en-IN',{maximumFractionDigits:2})+' '+tr('lakh','லட்சம்');return '₹'+n.toLocaleString('en-IN')};
 const exact=n=>n==null||n===''?missing():'₹'+Number(n).toLocaleString('en-IN',{maximumFractionDigits:2});
 const niceDate=s=>{if(!s)return missing();if(/^\d{4}-\d{2}-\d{2}/.test(s)){let d=new Date(s.slice(0,10)+'T00:00:00Z');return d.toLocaleDateString(lang==='ta'?'ta-IN':'en-IN',{timeZone:'UTC',day:'numeric',month:'short',year:'numeric'})}return s};
 const theme=r=>topicOf(r)[1];

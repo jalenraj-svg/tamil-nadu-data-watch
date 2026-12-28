@@ -31,7 +31,16 @@ assert.deepEqual(datesIn('31.02.2026 and 22nd December 2026').map(x=>x.v),['2026
  const r=rec({title:'New water supply project',amount:null}),grant='The Government hereby accords administrative and financial sanction for a sum of Rs.1,48,10,000/- (Rupees One Crore Forty Eight Lakh Ten Thousand only) for the project.';
  const found=checkDocument(r,[page(header+grant)],t,1);assert.equal(found.financial.status,'found');assert.equal(found.financial.value,14810000);assert.equal(found.financial.page,1);assert.equal(found.f.amount,'ok');
  assert.equal(checkDocument({...r,ref:'G.O.(Ms) No.999'},[page(header+grant)],t,1).financial.status,'review');
- assert.equal(checkDocument({...r,amountAmbiguous:true},[page(header+grant)],t,1).financial,undefined);
+ assert.equal(checkDocument({...r,amountAmbiguous:true},[page(header+grant)],t,1).financial.status,'review');
+ const multi='Crop loan interest incentive – Administrative Sanction of Rs.1050.2583 crore for three years – Financial Sanction of Rs.701.4925 crore – Orders issued';
+ const subject=t.subjectFinancial(multi);assert.equal(subject.primary.value,7014925000);assert.equal(subject.items[0].value,10502583000);
+ assert.equal(t.subjectFinancial('Scheme at an estimated cost of Rs.6000 Crore – Financial Sanction for Rs.2,283 Crore – Orders Issued').primary.value,22830000000);
+ assert.equal(t.subjectFinancial('Administrative sanction of Rs.100 crore – Financial sanction of Rs.20 crore – Financial sanction of Rs.30 crore'),null);
+ assert.equal(t.subjectFinancial('Administrative sanction of Rs.100 crore – Rs.20 crore'),null);
+ assert.equal(t.subjectFinancial('Previous administrative sanction of Rs.100 crore – Financial sanction of Rs.20 crore'),null);
+ const dual='The Government hereby accords administrative sanction for the total claim of Rs.1050.2583 crore (One Thousand Fifty Crore Twenty Five Lakh Eighty Three Thousand only) and financial sanction is accorded for a sum of Rs.701.4925 crore (Rupees Seven Hundred One Crore Forty Nine Lakh Twenty Five Thousand only).';
+ const identified=checkDocument({...r,amountAmbiguous:true,title:multi},[page(header.replace('New water supply project',multi)+'\n'+dual,1,'ocr')],t,1);
+ assert.equal(identified.financial.status,'found');assert.equal(identified.financial.value,7014925000);assert.equal(identified.financial.items.length,2);
  for(const [text,expected] of [
    ['The Director requested administrative sanction for a sum of Rs.5 crore.','not_found'],
    ['In the Government Order read above, the Government accorded administrative sanction for a sum of Rs.5 crore.','not_found'],
@@ -89,6 +98,19 @@ db.exec("UPDATE records SET extra=json_set(extra,'$.check.next','2020-01-01','$.
  assert.ok((await list()).some(x=>x.id==='small'));
  put({id:'small',rev:base.rev,on:today,s:'partial',f:{...good,amount:'none'},m:'text',financial:{status:'partial',pagesChecked:2,pagesTotal:10}});await job({hash:'partial'});
  g=await w.getRecord(env,'small');assert.equal(g.amount,null);assert.equal(g.documentAmount.status,'partial');
+}
+// Multi-amount official subjects: show the specific financial sanction, keep the
+// administrative authority beside it, and never store a guessed total.
+{
+ const title='Crop loan interest incentive – Administrative Sanction of Rs.1050.2583 crore – Financial Sanction of Rs.701.4925 crore – Orders issued';
+ add('multi',{title,amount:null});db.exec("UPDATE records SET amb=1 WHERE id='multi'");
+ const p=await w.getRecord(env,'multi');assert.equal(p.amount,7014925000);assert.equal(p.amountKind,'financial-sanction');assert.equal(p.amountBreakdown.source,'source_subject');assert.equal(p.amountAmbiguous,undefined);
+ const q=(await list()).find(x=>x.id==='multi');assert.equal(q.amount,undefined);assert.equal(q.amountAmbiguous,true);
+ const financial={status:'found',kind:'financial-sanction',type:'financial',value:7014925000,page:2,method:'text',items:[{kind:'financial-sanction',value:7014925000,page:2,method:'text'},{kind:'administrative-sanction',value:10502583000,page:2,method:'text'}],pagesChecked:3,pagesTotal:3};
+ put({id:'multi',rev:q.rev,on:today,s:'official',f:good,m:'text',financial});await job({hash:'multi'});
+ const verified=await w.getRecord(env,'multi');assert.equal(verified.amountBreakdown.source,'official_pdf');assert.equal(verified.documentAmount.page,2);assert.equal(db.prepare("SELECT amount FROM records WHERE id='multi'").get().amount,null);assert.ok(!(await list()).some(x=>x.id==='multi'));
+ put({id:'multi',rev:q.rev,on:today,s:'conflict',f:{...good,amount:'differs'},m:'text',financial:{status:'review'}});await job({hash:'multi-conflict'});
+ const conflict=await w.getRecord(env,'multi');assert.equal(conflict.amount,null);assert.equal(conflict.amountAmbiguous,true);
 }
 // The list is wrong and a person has read the document: its number is shown, with the list's own beside it.
 put({id:'one',rev:one.rev,on:today,s:'conflict',f:{...good,ref:'differs'},m:'ocr',docRef:'G.O.(D) No.656'});await job({hash:'q'});let g=await w.getRecord(env,'one');assert.equal(g.verification.status,'conflict');assert.equal(g.ref,'G.O.(Ms).No.656');

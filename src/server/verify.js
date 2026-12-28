@@ -35,24 +35,27 @@ function withDocument(v,x,rev,ref,date){const c=x.check;if(!c||c.rev!==rev||c.s=
 // sanction found after matching the document's identity can fill a missing single amount.
 function checkedFinancial(r,x,rev){
   const c=x.check,f=c?.financial;
-  if(r.kind!=='go'||r.amount!=null||r.amb||!officialLink(r.source)||!c||c.rev!==rev||c.s==='unread'||!f)return null;
+  if(r.kind!=='go'||r.amount!=null||!officialLink(r.source)||!c||c.rev!==rev||c.s==='unread'||!f)return null;
   const pages={pagesChecked:f.pagesChecked,pagesTotal:f.pagesTotal};
   if(f.status==='found'&&c.f?.ref==='ok'&&c.f?.date==='ok'&&c.f?.subject==='ok'&&c.f?.amount==='ok'&&
     c.s!=='conflict'&&Number.isSafeInteger(f.value)&&f.value>0&&Number.isInteger(f.page)&&f.page>0&&
-    (!f.pagesTotal||f.page<=f.pagesTotal)&&['text','ocr'].includes(f.method)&&f.kind==='sanction'){
-    return {status:'found',value:f.value,page:f.page,method:f.method,kind:f.kind,type:f.type,evidence:str(f.evidence).slice(0,100),...pages};
+    (!f.pagesTotal||f.page<=f.pagesTotal)&&['text','ocr'].includes(f.method)&&['sanction','financial-sanction'].includes(f.kind)){
+    const items=f.items;
+    if(r.amb&&(!Array.isArray(items)||items.length<1||items.length>2||f.kind!=='financial-sanction'))return {status:'review',...pages};
+    if(items&&(!Array.isArray(items)||items.length<1||items.length>2||!items.every(a=>['financial-sanction','administrative-sanction'].includes(a.kind)&&Number.isSafeInteger(a.value)&&a.value>0&&Number.isInteger(a.page)&&a.page>0&&(!f.pagesTotal||a.page<=f.pagesTotal)&&['text','ocr'].includes(a.method))||!items.some(a=>a.kind===f.kind&&a.value===f.value&&a.page===f.page)||new Set(items.map(a=>a.kind)).size!==items.length||items.length===1&&subjectFinancial(r.title)?.primary.value!==f.value))return {status:'review',...pages};
+    return {status:'found',value:f.value,page:f.page,method:f.method,kind:f.kind,type:f.type,evidence:str(f.evidence).slice(0,100),...(items?{items}:{}),...pages};
   }
   return {status:['not_found','partial','review'].includes(f.status)?f.status:'review',...pages};
 }
 // Priority announcements first, then orders missing a single amount (newest first), then the existing
 // comparison queue. A legacy comparison without financial extraction is eligible for one new pass.
-const MISSING_FINANCIAL="r.kind='go' AND r.amount IS NULL AND coalesce(r.amb,0)=0";
+const MISSING_FINANCIAL="r.kind='go' AND r.amount IS NULL";
 // A document that could not be read is tried again after 3, 6, 12 … days.
 const CHECKABLE="r.kind IN ('go','letter','extraordinary') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
 async function documentsToCheck(env,most=150){
   const first=((await readCache(env,'priority'))?.data?.results||[]).map(r=>r.id),today=todayIST();
   const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=json_extract(r.extra,'$.check.on') OR ("+MISSING_FINANCIAL+" AND json_extract(r.extra,'$.check.s')<>'unread' AND json_extract(r.extra,'$.check.financial') IS NULL)) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,("+MISSING_FINANCIAL+") DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most*2).all();
-  return results.filter(r=>officialLink(r.source)).map(r=>({s:shape(r,false,false),x:r.extra?JSON.parse(r.extra).check:null})).filter(({s,x})=>!x||x.s==='unread'||x.rev!==s.rev||s.recordType==='go'&&s.amount==null&&!s.amountAmbiguous&&!x.financial).slice(0,most)
+  return results.filter(r=>officialLink(r.source)).map(r=>({s:shape(r,false,false),x:r.extra?JSON.parse(r.extra).check:null})).filter(({s,x})=>!x||x.s==='unread'||x.rev!==s.rev||s.recordType==='go'&&s.amount==null&&!x.financial).slice(0,most)
     .map(({s})=>Object.fromEntries(['id','ref','title','date','amount','amountAmbiguous','recordType','edition','issueNumber','source','rev'].filter(k=>s[k]!=null).map(k=>[k,k==='ref'?s.verification.listRef||s.ref:s[k]])));
 }
 // Stores new comparisons, one write for each record whose result changed.

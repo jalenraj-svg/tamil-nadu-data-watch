@@ -55,7 +55,12 @@ function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.
   // The number printed in the document, when a person has read it there and the official list shows another one.
   out.verification=withDocument(out.verification,x,out.rev,r.ref,r.date);
   if(includeFinancial){const f=checkedFinancial(r,x,out.rev);
-    if(f){out.documentAmount=f;if(f.status==='found'){out.indexAmount=null;out.amount=f.value;out.amountKind=f.kind;out.rev=revision(out)}}
-    else if(r.kind==='go'&&r.amount==null&&!r.amb&&officialLink(r.source)&&/\.pdf(?:$|[?#])/i.test(r.source))out.documentAmount={status:'pending'};
+    if(f){out.documentAmount=f;if(f.status==='found'){out.indexAmount=null;out.amount=f.value;out.amountKind=f.kind;delete out.amountAmbiguous;if(f.items){const listed=subjectFinancial(r.title),items=f.items.map(a=>({...a,source:'official_pdf'}));for(const a of listed?.items||[])if(!items.some(b=>a.kind===b.kind))items.push({...a,source:'source_subject'});out.amountBreakdown={source:items.some(a=>a.source==='source_subject')?'mixed':'official_pdf',items}};out.rev=revision(out)}}
+    else if(r.kind==='go'&&r.amount==null&&officialLink(r.source)&&/\.pdf(?:$|[?#])/i.test(r.source))out.documentAmount={status:'pending'};
+    // Until the PDF has been verified, explicitly labelled subject figures remain list-sourced.
+    // A positive PDF conflict never gets overridden by this fallback; an inconclusive read leaves list-only figures labelled as such.
+    if(r.kind==='go'&&r.amb&&out.amount==null&&officialLink(r.source)){
+      const a=subjectFinancial(r.title);if(a&&out.verification.status!=='conflict'){out.indexAmount=null;out.amount=a.primary.value;out.amountKind=a.primary.kind;delete out.amountAmbiguous;out.amountBreakdown={source:'source_subject',items:a.items};out.rev=revision(out)}
+    }
   }
   if(out.verification.listRef)out.ref=x.docRef;return out}

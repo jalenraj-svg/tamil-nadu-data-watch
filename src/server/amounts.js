@@ -40,6 +40,24 @@ function kindOfAmount(title,a){
   if(last?.[5]){if(has(1)||/releas/i.test(after))return undefined;return later?.[1]?'revised':has(4)||next||later?'sanction':undefined}
   return next||/நிதி ஒப்பளிப்பு/.test(after)?'sanction':undefined;
 }
+// Distinguish explicitly labelled amounts in the official subject. Never choose the largest,
+ // add approvals to funding, or select a figure from an unlabelled list of amounts.
+function subjectFinancial(title){
+  const hits=[...title.matchAll(MONEY)],facts=[];
+  if(hits.length<2||hits.length>12||/\b(?:revised|additional|previous|earlier|already|withdraw|cancel|reimburse|balance|reduction|amendment|instead of|from time to time)\b/i.test(title))return null;
+  for(let i=0;i<hits.length;i++){
+    const m=hits[i],value=rupees(m[1],m[2]),before=title.slice(i?hits[i-1].index+hits[i-1][0].length:0,m.index),after=title.slice(m.index+m[0].length);
+    if(!Number.isSafeInteger(value)||value<=0||EACH.test(after)||RATE.test(before)||/^\s*(?:to|or|plus|and)\s+(?:Rs|₹|ரூ)/i.test(after))return null;
+    const tag=before.match(/\b(financial\s+sanction|administrative\s+sanction|estimated\s+(?:project\s+)?cost|release\s+of\s+funds)\s*(?:[-–—:]\s*)?(?:(?:of|for|at)\s+)?(?:a\s+)?(?:(?:total\s+)?(?:sum|amount|claim)\s+of\s+)?$/i)?.[1]?.toLowerCase();
+    const kind=tag?.startsWith('financial')?'financial-sanction':tag?.startsWith('administrative')?'administrative-sanction':tag?.startsWith('estimated')?'estimate':tag?'release':null;
+    if(!kind||/\b(?:proposal|proposed|requested|subject to|up to|ceiling|limit)\b/i.test(before.split(/[-–—]/).at(-1)))return null;
+    if(facts.some(f=>f.kind===kind&&f.value!==value))return null;
+    if(!facts.some(f=>f.kind===kind))facts.push({kind,value});
+  }
+  const primary=facts.find(f=>f.kind==='financial-sanction');
+  // A distinct financial sanction is the relevant funding authority, not actual spending.
+  return primary&&facts.length>1?{primary,items:facts}:null;
+}
 function cleanGO(g){const d={...g,title:unentity(g.title),summary:unentity(g.summary),department:unentity(g.department)},a=statedAmount(d.title);if(a?.many){d.amount=null;d.amountAmbiguous=true}else if(a){d.amount=a.v;const k=kindOfAmount(d.title,a);if(k)d.amountKind=k}return d}
 function awardInfo(r){const a=r.award||{},b=(r.bids||[]).filter(x=>/^Accepted-AOC$/i.test(str(x.status))),one=b.length===1?b[0]:{};let date=str(r.awarded_at||a.awarded_at)||null;const closing=str(r.closing_at).match(/^\d{4}-\d\d-\d\d.*/)?.[0],day=date?.slice(0,10);
  // A real calendar day, not in the future, and not before the tender closed.
