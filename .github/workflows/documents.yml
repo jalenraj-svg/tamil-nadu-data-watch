@@ -1,5 +1,5 @@
 name: Documents
-# Reads the PDFs of up to five priority announcements after the midnight refresh. No AI, no secrets.
+# Reads the PDFs of up to 15 documents: priority announcements, then the largest recent sanctions, after the midnight refresh. No AI, no secrets.
 on:
   schedule:
     - cron: "23 20 * * *" # 01:53 IST

@@ -56,6 +56,6 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   const p=JSON.parse(one(x,"SELECT body b FROM source_cache WHERE name='priority'").b),all=[...p.results,...p.sanctions];assert.equal(new Set(all.map(r=>r.source)).size,all.length);assert.deepEqual(p.sanctions.map(r=>r.amount),[...p.sanctions.map(r=>r.amount)].sort((a,b)=>b-a));assert.equal(all.length,3);
 }
 { // The verification job runs only where that part exists.
-  const none=await w.JOBS.verify({});if(!/function runVerify/.test(server())){assert.equal(none.same,true);const v=await load(';let left=1;async function runVerify(env,n){return {checked:left?n:(0),changed:left--,writes:4,bytes:9}}'),r=await v.JOBS.verify({});assert.deepEqual([r.listed,r.writes,r.bytes],[20,4,9])}
+  if(!/function runVerify/.test(server())){const none=await w.JOBS.verify({});assert.equal(none.same,true);const v=await load(';let left=1;async function runVerify(env,n){return {checked:left?n:(0),changed:left--,writes:4,bytes:9}}'),r=await v.JOBS.verify({});assert.deepEqual([r.listed,r.writes,r.bytes],[20,4,9])}
 }
 globalThis.Date=RealDate;globalThis.fetch=realFetch;console.log('Queue checks passed');

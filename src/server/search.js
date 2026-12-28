@@ -55,7 +55,7 @@ function ftsQuery(q){const words=str(q).toLowerCase().split(/[^\p{L}\p{M}\p{N}]+
 const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 // Exact totals above this would mean reading every match; the site then shows "50,000+".
 const COUNT_CAP=50000;
-const GROUPS={o:['go','letter','cited'],g:['extraordinary','ordinary'],d:['act','policy','budget','charter','document']};
+const GROUPS={o:['go','letter','cited'],g:['extraordinary','ordinary','part'],d:['act','policy','budget','charter','document']};
 async function searchRecords(env,p){
   const where=[],args=[],bind=v=>{args.push(v);return '?'+args.length};let from='records r';
   const q=str(p.get('q')).slice(0,150),place=p.get('district')?findDistrict(p.get('district')):null,sector=p.get('sector')?Object.hasOwn(SECTORS,p.get('sector'))&&SECTORS[p.get('sector')].map(x=>x.split('|')):null,grp={orders:'o',gazette:'g',documents:'d'}[p.get('group')],kind=p.get('kind'),f=ftsQuery(q);

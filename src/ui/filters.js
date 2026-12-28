@@ -37,8 +37,8 @@ function dateRange(){const y=$('#year').value,m=$('#month').value;if(!y)return [
 const FIELDS={q:'query',gov:'gov',dept:'department',org:'org',bidder:'bidder',status:'status',month:'month',year:'year',kind:'kind',district:'district',sector:'sector'};
 function listUrl(view){const p=new URLSearchParams({view});for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=el.value.trim(),hidden=el.closest('.field,label').hidden;if(v&&!hidden&&!(k==='status'&&view==='awards'))p.set(k,v)}if(view==='deadlines')p.set('show',showMode||'open');if(page)p.set('page',page+1);return '/?'+p}
 // Kinds inside one collection, by the names already used on the records.
-const KINDS={gos:['go','letter','cited'],gazette:['extraordinary','ordinary'],documents:['act','policy','budget','charter']};
-const kindLabel=k=>k==='extraordinary'?tr('Extraordinary Gazette','சிறப்பு அரசிதழ்'):k==='ordinary'?tr('Ordinary Gazette','வழக்கமான அரசிதழ்'):statusText({recordType:k,documentRecord:KINDS.documents.includes(k)});
+const KINDS={gos:['go','letter','cited'],gazette:['extraordinary','ordinary','part'],documents:['act','policy','budget','charter']};
+const kindLabel=k=>k==='extraordinary'?tr('Extraordinary Gazette','சிறப்பு அரசிதழ்'):k==='ordinary'?tr('Ordinary Gazette','வழக்கமான அரசிதழ்'):k==='part'?tr('Part of an ordinary issue','வழக்கமான அரசிதழின் பகுதி'):statusText({recordType:k,documentRecord:KINDS.documents.includes(k)});
 function fillChoices(view){const fill=(id,all,list)=>{const s=$('#'+id),v=s.value;s.innerHTML='<option value="">'+all+'</option>'+list.map(([x,n])=>'<option value="'+x+'">'+esc(n)+'</option>').join('');s.value=v;if(s.selectedIndex<0)s.value=''};
   fill('kind',tr('All kinds','அனைத்து வகைகள்'),(KINDS[view]||[]).map(k=>[k,kindLabel(k)]));fill('district',tr('All districts','அனைத்து மாவட்டங்கள்'),DISTRICT_NAMES.map(([en,ta])=>[en,tr(en,ta)]).sort((a,b)=>a[1].replace(/^The /,'').localeCompare(b[1].replace(/^The /,''),lang)));fill('sector',tr('All sectors','அனைத்துப் பிரிவுகள்'),TOPICS.filter(x=>x[0]!=='public').map(x=>[x[0],tr(x[3],x[4])]))}
 // Filters in use: field, its label and the value shown. Hidden fields do not count.

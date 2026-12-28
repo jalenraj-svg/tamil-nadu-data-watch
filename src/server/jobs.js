@@ -96,4 +96,4 @@ const JOBS={
     return {bytes:300000,writes,listed:d.results.length,stored:d.results.length,note:end?null:next,due:end?later(days*DAY):new Date().toISOString()};
   }
 };
-JOBS.extraordinary=JOBS.ordinary=JOBS.gazette;
+JOBS.extraordinary=JOBS.ordinary=JOBS.gazette;JOBS.parts=readIssueParts;
