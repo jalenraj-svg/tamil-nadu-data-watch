@@ -1,0 +1,992 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  
+  <meta name="viewport" content="initial-scale=1">
+  
+  <meta name="google-site-verification" content="6_MGPX36Ec_jP8kfNw4PV9y7WRgrGz8q11k8KWNUJu0" /> 
+  <META NAME="GOOGLEBOT" CONTENT="INDEX, FOLLOW">
+
+   <link rel="icon" href="/gcc/images/logo.png" type="images" sizes="64x64">
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css"
+    integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+  <link rel="stylesheet" href="https://pro.fontawesome.com/releases/v5.10.0/css/all.css"
+    integrity="sha384-AYmEC3Yw5cVb3ZcuHtOA93w35dYTsvhLPVnYs9eStHfGJvOvKxVfELGroGkvsg+p" crossorigin="anonymous" />
+
+
+  
+
+  <link href="/gcc/css/jquery.hislide.min.css" type="text/css" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.1/css/bootstrap.min.css"
+    integrity="sha384-VCmXjywReHh4PwowAiWNagnWcLhlEJLA5buUprzK8rxFgeH0kww/aWY76TfkUoSX" crossorigin="anonymous">
+
+  
+
+  <link href="/gcc/css/jquery.hislide.min.css" type="text/css" rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+    rel="stylesheet">
+
+  <link
+    href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+    rel="stylesheet">
+
+  <link href="https://fonts.googleapis.com/css2?family=Mukta+Malar:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.gstatic.com">
+  <link
+    href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,600;0,700;0,800;0,900;1,100;1,300;1,400;1,700&display=swap"
+    rel="stylesheet">
+
+  <link href="/gcc/css/stylesheet.css" type="text/css" rel="stylesheet">
+  <link href="/gcc/css/jquery-confirm.min.css" type="text/css" rel="stylesheet">
+  <link href="/gcc/js/rgblind/rgblind.css" type="text/css" rel="stylesheet">
+  <link href="/gcc/js/rgblind/rgblind-inject.css" type="text/css" rel="stylesheet">
+  <link href="/gcc/css/jquery.dataTables.css" type="text/css" rel="stylesheet">
+  <link href="/gcc/css/tabstyleSheet.css" type="text/css" rel="stylesheet">
+  <link href="/gcc/css/mobileStyleSheet.css" type="text/css" rel="stylesheet">
+
+  <title>Welcome to Greater Chennai Corporation</title>
+
+</head>
+
+<div class="topbar">
+	<nav class=" theme-container navbar navbar-expand-sm bg-white navbar-dark fixed-top">
+		<ul class="navbar-nav  social-icons mobile-social-align">
+			<li class="nav-item">
+				<a class="nav-link" target="_blank" href="https://twitter.com/chennaicorp?lang=en">
+					<img class="social-icon" src="/gcc/images/Twitter.png" />
+				</a>
+			</li>
+			<li class="nav-item">
+				<a class="nav-link" target="_blank" href="https://www.facebook.com/GreaterChennaiCorporation/">
+					<img class="social-icon" src="/gcc/images/facebook.png" />
+				</a>
+			</li>
+			<!-- <li class="nav-item">
+				<a class="nav-link" target="_blank" href="https://t.me/ChennaiCorp">
+					<img class="social-icon" src="/gcc/images/telegram.png" />
+				</a> -->
+			</li>
+			<li class="nav-item">
+				<a class="nav-link" target="_blank" href="https://www.instagram.com/chennaicorp/?hl=en">
+					<img class="social-icon" src="/gcc/images/insta.png" />
+				</a>
+			</li>
+		</ul>
+		<ul class="navbar-nav feedback home-top-nav">
+			<li class="nav-item">
+				
+				<a class="nav-link" href="https://chennaicorporation.gov.in/new_site/feedback/" id="topBar-feedback">Feedback</a>
+			</li>
+		</ul>
+
+
+
+<ul class="navbar-nav mr-auto complaint home-top-nav">
+	<li class="nav-item">
+		<a class="nav-link" href="#" id="topBar-complaintNumber">COMPLAINT NUMBER - 1913</a>
+	</li>
+</ul>
+<ul class="navbar-nav site-map home-top-nav">
+	<li class="nav-item">
+		<a class="nav-link" href="/gcc/site-map" id="topBar-siteMap">Site map</a>
+	</li>
+</ul>
+<ul class="navbar-nav wheelchair ">
+	<li class="nav-item">
+		<a class="nav-link help-modal" href="javascript:void(0)" data-toggle="modal"
+		data-target="#siteAccessibilityModal">
+		<i class="fa fa-wheelchair" aria-hidden="true"></i>
+	</a>
+</li>
+</ul>
+
+
+
+<ul class="navbar-nav font-size home-top-nav">
+	<li class="nav-item">
+		<a class="nav-link small-alphapet zoomout">
+			A
+		</a>
+	</li>
+	<li class="nav-item">
+		<a class="nav-link active badge normalize medium-alphapet" href="javascript:void(0)">
+			A
+		</a>
+	</li>
+	<li class="nav-item">
+		<a class="nav-link large-alphapet zoomin">
+			A
+		</a>
+	</li>
+</ul>
+<ul class="navbar-nav theme-moon home-top-nav">
+	<li class="nav-item">
+		<a id="protanopia" class="nav-link">
+			<button type="button" class="protanopiaa" title="Protanopia"><i class="fa fa-moon"
+				aria-hidden="true"></i></button>
+				
+			</a>
+		</li>
+	</ul>
+
+	<ul class="navbar-nav theme-moon home-top-nav">
+		<li class="nav-item">
+			<a id="normal-color" class="nav-link">
+				<button class="default" title="Default"><i class="fa fa-moon"
+					aria-hidden="true"></i></button>
+				</a>
+			</li>
+		</ul>
+
+		<ul class="navbar-nav theme-moon home-top-nav">
+			<li class="nav-item">
+				<a id="deuteranopia" class="nav-link">
+					<button class="deuteranopiaa" title="Deuteranopia"><i class="fa fa-moon"
+						aria-hidden="true"></i></button>
+					</a>
+				</li>
+			</ul>
+
+			<ul class="navbar-nav language tamil-mobile-btn home-top-nav">
+				<li class="nav-item">
+					<a id="toggleLanguage" class="nav-link btn btn-primary language-btn">
+						தமிழ்
+					</a>
+				</li>
+			</ul>
+
+			<ul class="navbar-nav login-register home-top-nav ">
+				<li class="nav-item">
+					<a class="nav-link btn login-register-btn btn-default"
+					href="#" target="_blank" type="button"
+					id="topBar-login" style="font-size: 11px">Login
+					<span class="caret"></span>
+				</a>
+			</li>
+		</ul>
+		<button onclick="openNav()" class="navbar-toggler mobile-top-bar setting-icon custom-toggle hamburger-menu" type="button"  style="font-size: 20px;">
+			<span class="fas fa-cog top-fa-bar" style="color: #375d6f"></span>
+		</button>
+
+	</nav>
+</div>
+
+
+
+<div class="modal fade" id="exampleModalLong" tabindex="-1" role="dialog" aria-labelledby="exampleModalLongTitle"
+aria-hidden="true">
+<div class="modal-dialog" role="document">
+	<div class="modal-content">
+		<div class="modal-header">
+			<h5 class="modal-title" id="exampleModalLongTitle">Modal title</h5>
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+		<div class="modal-body">
+			...
+		</div>
+		<div class="modal-footer">
+			<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+			<button type="button" class="btn btn-primary">Save changes</button>
+		</div>
+	</div>
+</div>
+</div>
+
+<div class="modal fade" id="siteAccessibilityModal" tabindex="-1" role="dialog"
+aria-labelledby="siteAccessibilityModalTitle" aria-hidden="true">
+<div class="modal-dialog modal-lg" role="document">
+	<div class="modal-content" style="padding: 15px;">
+		<div class="modal-header">
+			<h5 class="modal-title" id="siteAccessibilityModalTitle">For More Accessibility Options</h5>
+			<button type="button" class="close" data-dismiss="modal" aria-label="Close">
+				<span aria-hidden="true">&times;</span>
+			</button>
+		</div>
+		<div class="modal-body">
+			<h4>Assistive Technologies</h4>
+			<p>Assistive Technologies are meant to cater to the needs of people with various impairments like
+				Visual,
+				Hearing, Mobility, and Learning impairment. An assistive technology helps differently abled
+				people in
+				rendering or viewing a webpage. Screen Readers are assistive devices that convert text into
+				synthesized
+				speech to facilitate visually impaired users to listen to and comprehend the content on a
+				webpage.
+				Following URL can be visited to get more information about assistive technologies and screen
+				readers:
+			</p>
+			<div class="tool-box">
+				<ul>
+					<li><a href="http://www.freedomscientific.com" target="_blank">http://www.freedomscientific.com</a></li>
+					<li><a href="http://www.gwmicro.com" target="_blank">http://www.gwmicro.com</a></li>
+					<li><a href="http://www.spectronicsinoz.com" target="_blank">http://www.spectronicsinoz.com</a></li>
+				</ul>
+			</div>
+			<h4>Screen Reader Access</h4>
+			<p>The Guidelines for Indian Government Websites website complies with World Wide Web Consortium
+				(W3C) Web Content Accessibility Guidelines (WCAG) 2.0 level AA. This will enable people with
+				visual impairments access the website using assistive technologies, such as screen readers. The
+				information of the website is accessible with different screen readers, such as JAWS, NVDA,
+				SAFA, Supernova and Window-Eyes.
+
+				Following table lists the information about different screen readers:
+
+				Information related to the various screen readers
+			</p>
+			<div class="scroll-table">
+				<table>
+					<tbody>
+						<tr>
+							<th>Screen Reader</th>
+							<th>Website</th>
+							<th>Free / Commercial</th>
+						</tr>
+						<tr>
+							<td>Non Visual Desktop Access (NVDA)</td>
+							<td><a href="http://www.nvda-project.org/" target="_blank"
+								title="External website that opens in a new window">http://www.nvda-project.org/</a>
+							</td>
+							<td>Free</td>
+						</tr>
+						<tr>
+							<td>System Access To Go</td>
+							<td><a href="http://www.satogo.com/" target="_blank"
+								title="External website that opens in a new window">http://www.satogo.com/</a>
+							</td>
+							<td>Free</td>
+						</tr>
+						<tr>
+							<td>Hal</td>
+							<td><a href="http://www.yourdolphin.co.uk/productdetail.asp?id=5" target="_blank"
+								title="External website that opens in a new window">http://www.yourdolphin.co.uk/productdetail.asp?id=5</a>
+							</td>
+							<td>Commercial</td>
+						</tr>
+						<tr>
+							<td>JAWS</td>
+							<td><a href="http://www.freedomscientific.com/jaws-hq.asp" target="_blank"
+								title="External website that opens in a new window">http://www.freedomscientific.com/jaws-hq.asp</a>
+							</td>
+							<td>Commercial</td>
+						</tr>
+						<tr>
+							<td>Supernova</td>
+							<td><a href="http://www.yourdolphin.co.uk/productdetail.asp?id=1" target="_blank"
+								title="External website that opens in a new window">http://www.yourdolphin.co.uk/productdetail.asp?id=1</a>
+							</td>
+							<td>Commercial</td>
+						</tr>
+						<tr>
+							<td>Window-Eyes</td>
+							<td><a href="http://www.gwmicro.com/Window-Eyes/" target="_blank"
+								title="External website that opens in a new window">http://www.gwmicro.com/Window-Eyes/</a>
+							</td>
+							<td>Commercial</td>
+						</tr>
+					</tbody>
+				</table>
+			</div>
+		</div>
+		<div class="modal-footer">
+			<button type="button" class="btn btn-secondary" data-dismiss="modal">Close</button>
+			
+		</div>
+	</div>
+</div>
+</div>
+
+
+
+
+<nav id="navbar"
+    class="theme-container navbar main-menu navbar-expand-xl navbar-white fixed-top home-mobile-nav pl-0 mobile-top-bar-v">
+    <div class="navbar-container mx-auto">
+      <div class="navbar-container-left d-flex align-items-center">
+        <a class="navbar-brand" href="/gcc">
+          <img id="site-logo"
+            src="/gcc/images/270-2709575_greater-chennai-corporation-dr-greater-chennai-corporation-logo.png">
+        </a>
+        <h6 id="logo-txt" class="logo-text ml-1">GREATER<br>
+          CHENNAI<br>
+          CORPORATION</h6>
+        <img class="mobile-thiruvalluvar-img mx-2" src="/gcc/images/Thiruvalluvar 1.png">
+        <h6 class="mobile-tamil-font">
+          அகர முதல எழுத்தெல்லாம் ஆதி<br>
+          பகவன் முதற்றே உலகு
+        </h6>
+      </div>
+      <div class="navbar-container-right">
+        <button class="navbar-toggler2 custom-toggle mobile-search magnifying-glass-mobile" type="button" style="font-size: 20px;">      
+        </button>
+        <button onclick="myFunction()" class="navbar-toggler custom-toggle hamburger-menu" type="button"  style="font-size: 20px;">
+          <span class="fas fa-bars"></span>
+        </button>
+        <div class="navbar-collapse" id="navbarsupported">
+          <ul class="navbar-nav navbar-ul" id="navbar-main">
+            <li class="nav-item navigation navigationn">
+              <a class="nav-link" href="/gcc/" id="navMenu-home">Home</a>
+            </li>
+            <li class="nav-item navigation navigationn">
+              <a class="nav-link" href="/gcc/about-GCC/" id="navMenu-aboutGcc">About GCC</a>
+            </li>
+            <li class="nav-item navigation navigationn">
+              <a class="nav-link" href="/gcc/who-is-who" id="navMenu-whoIsWho">Who's Who</a>
+            </li>
+            <li class="nav-item navigation navigationn">
+              <a class="nav-link" href="/gcc/council/about-council/" id="navMenu-council">Council</a>
+            </li>
+            <li class="nav-item navigation navigationn">
+              <a class="nav-link" href="/gcc/department" id="navMenu-departments">Departments</a>
+            </li>
+            <li class="nav-item navigation navigationn">
+              <a class="nav-link" href="/gcc/online-services" id="navMenu-services">Online Services</a>
+            </li>
+			<!--<li class="nav-item navigation navigationn">
+              <a class="nav-link" href="/gcc/department/zonal-details/"
+                id="navMenu-zones">Zones</a>
+            </li>-->
+            <li class="nav-item navigation navigationn">
+              <a class="nav-link" href="/gcc/tender" id="navMenu-tender">Tenders</a>
+            </li>
+          </ul>
+
+          <div class="gcse-search">
+            <ul id="navbar-ul" class="navbar-nav search">
+              <li class="nav-item">
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+	    <span id="lastModified" style="font-size:11px;color:#ffffffde;padding-right: 15px;"></span>
+  </nav>
+
+  <script async src="https://cse.google.com/cse.js?cx=5632055cd240cfc0e"></script>
+
+<div id="gcc-mobile-nav" class="mobile-nav">
+	<div class="mobile-nav-header theme-container">
+		<img class="mobile-site-logo" src="/gcc/images/270-2709575_greater-chennai-corporation-dr-greater-chennai-corporation-logo.png">
+		<a href="javascript:void(0)" class="closebtn" onclick="closeNav()">&times;</a>
+	</div>
+	<div class="mobile-nav-list">
+		<ul class="mobile-nav-list-items">
+			<li>
+				<a class="active" href="/gcc/" id="banner-mobNavHome">Home</a>
+			</li>
+			<li>
+				<a class="nav-link" href="/gcc/about-GCC" id="banner-mobNavaboutGcc">About GCC</a>
+			</li>
+			<li>
+			<a class="nav-link" href="/gcc/who-is-who" id="banner-mobNavWhoIsWho">Who is Who</a>
+			</li>
+			<li>
+			<a class="nav-link" href="/gcc/council/about-council" id="banner-mobNavCouncil">Council</a>
+			</li>
+			<li>
+			<a class="nav-link" href="/gcc/department/" id="banner-MobNavDepartments">Departments</a>
+			</li>
+			<li>
+			<a class="nav-link" href="/gcc/online-services/" id="banner-mobNavServices">Online Services</a>
+			</li>
+			<li>
+			<a class="nav-link" href="/gcc/department/zonal-details/" id="banner-mobNavZones">Zones</a>
+			</li>
+			<li>
+			<a class="nav-link" href="/gcc/tender" id="banner-mobNavTender">Tenders</a>
+			</li>
+			<div class="parent-search">
+              <div class="gcse-search"></div>
+          </div>
+		</ul>
+	</div>
+</div>
+
+  <script async src="https://cse.google.com/cse.js?cx=5632055cd240cfc0e"></script>
+
+
+<div id="mySidenav" class="sidenav">
+   <div class="mobile-nav-header theme-container">
+      <img class="mobile-site-logo" src="/gcc/images/270-2709575_greater-chennai-corporation-dr-greater-chennai-corporation-logo.png">
+   </div>
+   <a href="javascript:void(0)" class="closebtn" onclick="closeNavtop()">&times;</a> 
+   <ul class="mobile-nav-list-items top-bar-mobile-menu">
+      <!-- <li>
+         <a id="toggleLanguage" class="nav-link">தமிழ் </a></li>         
+         <li>
+            <a class="nav-link"
+            href="http://117.232.67.132/cocmis_new/" target="_blank" type="button"
+            id="topBar-login" style="font-size: 11px">Login
+            <span class="caret"></span>
+         </a>
+      </li>
+ -->
+      <li>
+         <a class="nav-link" href="https://chennaicorporation.gov.in/new_site/feedback/" id="topBar-feedback">Feedback</a>
+      </li>
+      <li>
+         <a class="nav-link" href="#help" data-reveal-id="helpModal">Help<i class="far fa-question-circle"></i></a>
+      </li>
+      <li>
+         <a class="nav-link" href="#" id="topBar-complaintNumber">COMPLAINT NUMBER - 1913</a>
+      </li>
+      <li>
+         <a class="nav-link" href="/gcc/site-map"  id="topBar-siteMap">Site map</a>
+      </li>
+      <li>
+         <a href="#">
+            <i class="fa fa-wheelchair" aria-hidden="true"></i>
+         </a>
+      </li>
+      <li class="nav-item">
+      <a class="nav-link small-alphapet zoomout">
+         A
+      </a>
+   </li>
+   <li class="nav-item">
+      <a class="nav-link active badge normalize medium-alphapet" href="javascript:void(0)">
+         A
+      </a>
+   </li>
+   <li class="nav-item">
+      <a class="nav-link large-alphapet zoomin">
+         A
+      </a>
+   </li>
+   <li class="nav-item">
+      <a id="protanopia" class="nav-link">
+         <button type="button" class="protanopiaa" title="Protanopia"><i class="fa fa-moon"
+            aria-hidden="true"></i></button>
+            
+         </a>
+      </li>
+      <li class="nav-item">
+         <a id="normal-color" class="nav-link">
+            <button class="default" title="Default"><i class="fa fa-moon"
+               aria-hidden="true"></i></button>
+            </a>
+         </li>
+         <li class="nav-item">
+            <a id="deuteranopia" class="nav-link">
+               <button class="deuteranopiaa" title="Deuteranopia"><i class="fa fa-moon"
+                  aria-hidden="true"></i></button>
+               </a>
+            </li>
+   </ul>
+
+</div>
+<script>
+   function closeNavtop() {
+      document.getElementById("mySidenav").style.width = "0";
+   }
+</script> 
+<style type="text/css">
+   .sidenav {
+      height: 100%;
+      width: 0;
+      position: fixed;
+      z-index: 9999;
+      top: 0;
+      right:  0;
+      background-color: #fff;
+      overflow-x: hidden;
+      transition: 0.5s;
+      padding-top: 0px;
+   }
+   .sidenav a {
+      padding: 8px 8px 8px 32px;
+      text-decoration: none;
+      font-size: 25px;
+      color: #000;
+      display: block;
+      transition: 0.3s;
+   }
+   .sidenav a:hover {
+      color: #f1f1f1;
+   }
+   .sidenav .closebtn {
+      position: absolute;
+      top: 0;
+      right: 0px;
+      font-size: 36px;
+      margin-left: 50px;
+      color: #fff!important;
+   }
+   @media screen and (max-height: 450px) {
+      .sidenav {padding-top: 15px;}
+      .sidenav a {font-size: 18px;}
+   }
+</style>
+
+
+<body id="body">
+<div class="theme-container">
+  <div class="council-page-banner">
+    <div class="container">
+
+    </div>
+  </div>
+  <div class="council-image">
+    <img class="council-banner-image" src="/gcc/images/Group 416.png">
+  </div>
+
+  <div class="council-page council-responsive-bc">
+    <div class="page-breadcrumb BC-common-1 council-bc-responsive">
+      <div class="title-breadcrumb BC-title-council BC-Common council-bc-responsive">
+        <nav aria-label="breadcrumb" class="council-bc">
+          <ol class="breadcrumb BC_Council">
+            <li class="breadcrumb-item active about-chennai-active-BC" aria-current="page">
+              <a href="../about-council/" id="breadCrumb-aboutCouncil">About Council</a>
+            </li>
+             <li class="breadcrumb-item" aria-current="page">
+              <a href="../council-resolution/" id="breadCrumb-councilResolution"> Council Resolution </a>
+            </li>
+	 <li class="breadcrumb-item" aria-current="page">
+              <a href="../council-proceedings/" id="breadCrumb-councilResolution"> Council Proceedings </a>
+          </li>
+	<li class="breadcrumb-item" aria-current="page">
+              <a href="../council-address/" id="breadCrumb-councilAddress"> Councillor’s Detail</a>
+            </li>
+			 <li class="breadcrumb-item" aria-current="page">
+              <a href="../council-brief/" id="breadCrumb-councilBrief"> Council Brief</a>
+            </li>
+					  
+          </ol>
+        </nav>
+      </div>
+    </div>
+  </div>
+  <div class="page-council-services">
+    <div class="container container-width maxCard">
+      <h5 class="elect" id="breadCrumb-council">About Council</h5>
+      <div class="line-height">
+      </div>
+      <div class="row">
+        <div class="col-lg-12 right">
+          <div class="council-content">
+            <ul class="whatsNew-box-line">
+              <li>
+                <h3 id="departmentTile-councilDepartments">Council</h3>
+              </li>
+              <p>Sir Josiah Child, one of Directors of the East India  Company was responsible for the formation of the Corporation on the model of  the Dutch Government in the East Indies.   On 29th September 1688, the Corporation was Inaugurated with  powers to decide petty cases, levy rates upon the inhabitants for building of  schools, a Town Hall and a Jail.  Mr.  Nathaniel Higginson was nominated as First Mayor with 12 alter men and sixty  burgesses.<br>
+                <p>The  Parliamentary Act of 1792 gave the Company. the power to levy the municipal  taxes, in the City and the Acts of 1836, 1841, 1856, 1863, 1867, 1878, 1884,  1892, 1904 and 1919 introduced many changes in the Constitution and powers of  the Corporation.  The Amendment Acts of  1936, 1947, 1956, 1958, 1962, 1968 and 1973 gradually increased the number of  divisions to 150 and in 2011, increased as 200 divisions and provided various  statutory Committees.<br></p>
+				<p>
+                The  Office of the Corporation was functioning in a building in ErrabaluChetty  Street.  It was only in 1913 that the  Corporation moved its offices to lits present imposing building, the Ripon  Buildings, named after Lord Ripon, the Viceroy, who introduced local  self-government in India in the last quarter of the nineteenth Century.<br></p>
+                <p>Till  1974 the responsibility for planning of the city was vested with the Municipal  Corporation.  After the formation of the  Madras Metropolitan Development Authority in August, 1974, under the Town and  Country Planning Act, 1972 the task of Planning for the  City and the greater Metropolitan area has  been taken over by the said Authority.<br></p>
+                <p>The  Council ceased to function under elected body with effect from 01.12.1973  and  a Special Officer was appointed by  the Government of Tamil Nadu to exercise the powers and functions of the  Council and the Standing Committees.  The  executives authority was then vested with the Commissioner who is assisted by  Deputy Commissioners various Heads of Departments and 10 Circle Officers.<br></p>
+                <p>After a  long spell of 23 years, the Council was formed again, during October 1996 with  a directly elected Mayor and 155 Councillors.   The tenure of office of Mayor and Councillors is 5 years.   Now, the Chennai City Corporation limit has  been extended vide G.O.Ms.No.256, Dt.26.12.2009 the area 174 Sq.Km. has been  extended to 426 Sq.K, and consisting the 200 wards by including 42 Local bodies  adjoining the City of Chennai.  Further the  Government has announced the Corporation of Chennai “Greater Chennai  Corporation”  vide G.O.Ms.No.152,  Dt.26.10.2015 and now it is called as “Greater Chennai Corporation”<br></p>
+                <p>The  population of  Chennai Corporation as per  2011 census is 66.72 lakhs, for Administrative convenience, Greater Chennai  Corporation has been transformed with 15 Zones,  having 200 Divisions.  These Zones are organized in to  3 Regions,  namely Regional Deputy Commissioner Office  (North), Regional Deputy Commissioner Office (Central), and Regional Deputy  Commissioner Office (South).</p></p>
+			  
+			 <li>
+                <h3 id="departmentTile-councilDepartments"><strong>Functions of Council Department</strong> </h3></li>
+			    <p>Council is a body consisting of Mayor, Deputy Mayor  and elected councilors of Chennai City.   The Greater Chennai Corporation Council consists of Mayor and 200 Ward  Councillors one among the councillor will be elected Deputy Mayor who will act  in the absence of the Mayor.</p>
+              <li>
+                <h3 id="Council-council91"> Mayor</h3>
+              </li>
+              <p>The elected Mayor will assume office for  a period of 5 years.  The Mayor is the  Presiding Officer in the Council Meeting. The Mayor will assume office for period of 5  years.</p>
+              <p>The  Mayor shall have full access to peruse all records, of the Corporation and may  obtain reports from the Commissioner, on any matter connected with the  administration of the Corporation.  The  Mayor will act as an intermediary between the Government and the  Commissioner.  The Mayor shall be the  ex-officio member of every Standing Committee, ward Committee and Joint  Committees constituted under the provisions of the Act, but shall not be  eligible to be elected as the Chairman of any Committee. </p>
+              <p class="step-content" id="Council-council92">&nbsp;</p>
+			  
+                <li>
+                <h3 id="departmentTile-councilDepartments"> Deputy Mayor</h3></li>
+              </li>
+              <p class="step-content" id="Council-council94">Deputy Mayor is elected from one among the Councillors, who tenure will be 5 years. Deputy Mayor will attend the meeting along with Mayor. When the office of the Mayor is vacant or if the Mayor is continuously absent from the city or is incapacitated shall devolve on the Deputy Mayor.  The Mayor may, by an order in writing delegate any of his functions to the Deputy Mayor.</p>
+              <li>
+                <h3 id="Council-council95"> Ward Committee</h3>
+                <p class="step-content" id="Council-council96">The Greater Chennai Corporation consists of 15 Zones, Each Zone have a Ward Committee,  the Councillors of respective zones shall be the members, among them one councillor will be elected as Chairman of Ward Committee.  The tenure of the Members as well as Chairman of all the Committees shall be 5 years from the date of election.  The Ward Committee shall pass resolution and send to Council meeting for approval.</p>
+              <li>
+                <h3 id="Council-council97"> Standing Committee</h3>
+              </li>
+              <p class="step-content" id="Council-council98">As per the C.C.M.C. Act (1919) 6 standing Committees were constituted for efficient performance and functions of the Corporation.</p>
+              <p class="step-content" id="Council-council99">All these Committees are functioning at Head Office, Ripon Buildings.</p>
+              <li>
+                <h3 id="Council-council97">The Standing Committees are:</h3></li>
+			   <BR>As  per the C.C.M.C. Act (1919) 6 standing Committees were constituted for  efficient performance and functions of the Corporation.<br>
+              All  these Committees are functioning at Head Office, Ripon Buildings. <br></P>
+              The Standing Committees are;<br><br>
+               
+				<p>Taxation  and Finance Committee</br></p>
+				<p>Works  Committee</br></p>
+				<p>Health  and Family Welfare Committee</br></p>
+				<p>Town  Planning Committee</br></p>
+				<p>Education  (Parks and Play fields) Committee.</br></p>
+				<p>Accounts  and Audit Committee.</br></p>
+               
+                <p>Every Standing  Committee shall consist of 15 members, They are elected by the Councillors in meeting  specially convened for that purpose and the Chairman of each Standing Committee  shall be elected from among the members of such Committee. The Standing  Committee is convened a meeting every month, and pass Resolution and send to  Council for Approval.</p>
+                <li>
+                  <h3 id="Council-council108"> Appointment Commitee</h3>
+                </li>
+                <p class="step-content" id="Council-council109">Hon’ble Mayor is the Chairman of Appointment Committee, two elected Councillors and Commissioner are members of this Committee.  This Committee is convened every month and deals with all Establishment and Administration matters of Greater Chennai Corporation.</p>
+                <li>
+                  <h3 id="Council-council110">Council Meeting </h3>
+                </li>
+                <p class="step-content" id="Council-council111">Every month the Council Meeting is being convened and conducted by Hon’ble Mayor as per Chennai City Municipal Act, schedule-II, para (3) of C.C.M.C.Act 1919.  The Council Department is arranging to convene the meeting conducted by the Hon’ble Mayor.</p>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  
+
+<div class="home-bottom-banner">
+  <div class="row ">
+    <div class="col-lg-6 col-6 left-banner-img">
+
+    </div>
+    <div class="col-lg-6 col-6 right-banner-img">
+    </div>
+  </div>
+</div>
+
+<div class="home-other-services">
+  <div class="container">
+    <div class="row ">
+      <div class="col-lg-2">
+      </div>
+      <div class="col-lg-2 col-sm-3 col-6">
+        <a href="https://cscl.co.in/">
+          <img src="/gcc/images/chennai-smart.png" />
+        </a>
+      </div>
+      <div class="col-lg-2 col-sm-3 col-6">
+        <a href="https://www.nvsp.in/">
+          <img src="/gcc/images/VOTERS.png" />
+        </a>
+      </div>
+      
+      <div class="col-lg-2 col-sm-3 col-6">
+        <a href="https://play.google.com/store/apps/details?id=com.ceedeev.grivenancev2"> 
+          <img src="/gcc/images/GOOGLE PLAY.png" />
+        </a>
+      </div>
+      <div class="col-lg-2 col-sm-3 col-6">
+        <a href="https://apps.apple.com/in/app/namma-chennai-gcc/id1346676062">
+          <img src="/gcc/images/APP STORE.png" />
+        </a>
+      </div>
+	   <div class="col-lg-2 col-sm-3 col-6">
+       <!-- <a href="https://play.google.com/store/apps/details?id=com.ceedeev.grivenancev2">  -->
+          <img src="/gcc/images/international_year_of_cooperatives.png" />
+        </a>
+      </div>
+      <div class="col-lg-2  col-6">
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<footer class="page-footer font-small cyan darken-3 footer-container">
+  <img class="footer-left-img" src="/gcc/images/footer-silhouette-left.png">
+  <div class="container">
+    <div class="row footer-line" style="line-height: 2">
+      <div class="footer-column">
+
+        <a class="footer-link" href="/gcc/" id="footerTitle-home"> Home</a>
+
+        <a class="footer-link " href="/gcc/about-GCC" id="footerTitle-aboutGCC"> About GCC</a>
+        <a class="footer-link " href="/gcc/department/" id="footerTitle-departments"> Departments</a>
+        <a class="footer-link " href="/gcc/complaints/" id="footerTitle-complaints"> Complaints</a>
+        <a class="footer-link " href="/gcc/tender/" id="footerTitle-weeklyBulletin"> Tender Bulletin</a>
+        <a class="footer-link " href="/gcc/online-services/town-planning/Licensed-surveyor"  id="footerTitle-licensedSurveyors"> Licensed Surveyors</a>
+        <a class="footer-link " href="/gcc/online-services/town-planning/Licensed-surveyor"  id="footerTitle-architectlist"> Architect list</a>
+    	<a class="footer-link " href="/gcc/common/privacy-policy/"  id="footerTitle-privacy"> Privacy Policy</a>
+        <a class="footer-link site-map" href="/gcc/site-map/"  id="footerTitle-siteMap"> Site Map</a>
+		<img src="/gcc/images/w3c_black_white.png" style="height:3%; width: 2%;"/>
+
+      </div>
+    </div>
+    <div class="row footer-text" style="line-height: 2 ;text-align: center;display: block;">
+      <span>"Bribe giving and receiving is an offence"      </span>    </div>
+    <div id="tamilContent-font" class="row footer-web-phone-address" style="line-height: 2 ;text-align: center;display: block;">
+	  <span class="contact-us" id="footerTitle-contact">Contact Us:</span>
+      <a class="footer-link " href="#"> The complaints about corruption may be sent to the Directorate of Vigilance an Anti-corruption,No.293,MKN Road, Alandur, Chennai - 600 016.</a>
+      <a class="phone-number Pnumber" href="#" >Phone: +91-44-2232 1090 / 2232 1085 / 2231 0989 / 2234 2142 Mobile: 94981 80936 (Whatsapp) Fax: 91-44-2232 1005 E-mail: dvac@nic.in </a> <br>
+	   <a class="footer-link " href="#" > Website Information Manager : Programmer, IT Cell, 3rd Floor, Muthamizh Arignar Kalaignar Mu.Karunanithi Maaligai, Greater Chennai Corporation.</a>
+    <!-- <a class="phone-number Pnumber" href="#" id="footerTitle-phonenumber"> Phone No. 25303604 </a> -->   </div>
+	<div class=""row footer-suit-browser" style="text-align:center; line-height: 2">
+		<span class="suitable_browser" id="footerTitle-suitableBrowser">This site best viewed at least 1024 x 768 resolution in "Google chrome, Mozilla firefox and Microsoft edge."</span>
+	</div>
+    <div id="show" style="text-align: center;"></div>
+
+  </div>
+  <img class="footer-right-img" src="/gcc/images/footer-silhouette-right.png">
+  <a href="javascript:" id="return-to-top"><i class="fas fa-arrow-up"></i></a>
+</footer>
+
+<script src="https://code.jquery.com/jquery-3.5.1.js" integrity="sha256-QWo7LDvxbWT2tbbQ97B53yJnYU3WhH/C8ycbRAkjPDc=" crossorigin="anonymous"></script>
+<script src="https://stackpath.bootstrapcdn.com/bootstrap/4.3.1/js/bootstrap.min.js" integrity="sha384-JjSmVgyd0p3pXB1rRibZUAYoIIy6OrQ6VrjIEaFf/nJGzIxFDsf4x0xIM+B07jRM" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.14.7/umd/popper.min.js" integrity="sha384-UO2eT0CpHqdSJQ6hJty5KVphtPhzWj9WO1clHTMGa3JDZwrnQq4sF86dIHNDz0W1" crossorigin="anonymous"></script>
+
+<script src="/gcc/js/js.cookie.min.js"></script>
+
+<script src="/gcc/js/jquery.hislide.min.js"></script>
+<script src="/gcc/js/jquery-confirm.min.js"></script>
+<script src="/gcc/js/validate.js"></script>
+<script src="/gcc/js/forms.js"></script>
+<script src="/gcc/js/rgblind/rgblind.js"></script>
+<script src="/gcc/js/colorToggle.js"></script>
+
+
+ <script src="/gcc/js/fontsize.js"></script>
+ <script src="/gcc/js/jquery.dataTables.js"></script>
+
+<script type="text/javascript">
+var gaJsHost = (("https:" == document.location.protocol) ? "https://ssl." : "http://www.");
+document.write(unescape("%3Cscript src='" + gaJsHost + "google-analytics.com/ga.js' type='text/javascript'%3E%3C/script%3E"));
+</script>
+
+<script>
+
+// $(window).scroll(function() {
+//     if ($(this).scrollTop()) {
+//         $('#topBtn').fadeIn();
+//     } else {
+//         $('#topBtn').fadeOut();
+//     }
+// });
+
+// $("#topBtn").click(function () {
+//    //1 second of animation time
+//    //html works for FFX but not Chrome
+//    //body works for Chrome but not FFX
+//    //This strange selector seems to work universally
+//    $("html, body").animate({scrollTop: 0}, 500);
+// });
+$(window).scroll(function() {
+    if ($(this).scrollTop() >= 50) {        // If page is scrolled more than 50px
+        $('#return-to-top').fadeIn(200);    // Fade in the arrow
+    } else {
+        $('#return-to-top').fadeOut(200);   // Else fade out the arrow
+    }
+});
+$('#return-to-top').click(function() {      // When arrow is clicked
+    $('body,html').animate({
+        scrollTop : 0                       // Scroll to top of body
+    }, 500);
+});
+</script>
+
+
+<script>
+
+  $(".normalize").click(function(){
+    Cookies.remove('fontsize');
+    window.location= window.location.href;
+  });
+   $('body').FontSize({
+      increaseTimes: 1, 
+      reduceTimes: 1,
+  });
+  window.onscroll = function() {
+    scrollFunction()
+  };
+
+  function myFunction() {
+    document.getElementById("gcc-mobile-nav").style.width = "250px";
+  }
+  function openNav() {
+    document.getElementById("mySidenav").style.width = "250px";
+  }
+ 
+  function closeNav() {
+    document.getElementById("gcc-mobile-nav").style.width = "0";
+  }
+  
+   
+
+
+  $('.slide').hiSlide();
+
+
+  function toggleFontSize(size) {
+    // size may be regular, large, larger
+    switch (size) {
+      case 'regular':
+        document.getElementById("navMeau-home").style.fontSize = "0.90rem";
+        break;
+      case 'large':
+        document.getElementById("body").style.fontSize = "0.95em";
+        break;
+      case 'larger':
+        document.getElementById("body").style.fontSize = "1.00em";
+        break;
+      default:
+        // code block
+    }
+  }
+
+  // When the user scrolls down 80px from the top of the document, resize the navbar's padding and the logo's font size
+  window.onscroll = function() {
+    scrollFunction()
+  };
+
+  function scrollFunction(x) {
+    if (document.body.scrollTop > 80 || document.documentElement.scrollTop > 80) {
+      $(".main-menu").addClass("fixed-top-scroll");
+      document.getElementById("site-logo").style.width = "40px";
+      document.getElementById("navbar").style.backgroundColor = "#15455d";
+      document.getElementById("logo-txt").style.marginBottom = "0px";
+      document.getElementById("navbar").style.paddingLeft = "9.3em";
+      // document.getElementById("navbar-ul").style.marginLeft = "3.5em";
+
+
+    } else {
+      $(".main-menu").removeClass("fixed-top-scroll");
+      document.getElementById("site-logo").style.width = "60px";
+      document.getElementById("navbar").style.backgroundColor = "transparent";
+      document.getElementById("navbar").style.boxShadow = "none";
+      document.getElementById("navbar").style.boxShadow = "none";
+      document.getElementById("navbar").style.paddingLeft = "8.5em";
+      // document.getElementById("navbar-ul").style.marginLeft = "2.80em";
+    }
+  }
+
+  $(window).scroll(function() {
+    var scroll = $(window).scrollTop();
+
+    //>=, not <=
+    if (scroll >= 80) {
+      //clearHeader, not clearheader - caps H
+      $(".navigation").addClass("darkHeader");
+    }
+  });
+
+  function changemysize(myvalue) {
+
+    var size = parseInt($('body').css("font-size"));
+    size+myvalue;
+    $('body').css("font-size", size);
+  }
+</script>
+
+
+<script type="text/javascript">
+     
+      var xmlHttpPoll=null;
+      function openWindow(){
+        var el = document.forms[0].elements;
+        var quID;
+        var anID;
+        var popUpWin=0;
+        quID=document.frmpoll.pollId.value;
+        var coun=document.frmpoll.polloptCount.value;
+        for(var i=0;i<eval(coun);i++){
+          if(document.frmpoll.pollradio[i].checked==true){
+            anID=document.frmpoll.pollradio[i].value;
+            anID=eval(anID);
+            break;
+          }
+        }
+
+
+        if(window.location.href.indexOf("https://chennaicorporation.gov.in") > -1){
+          var url='https://chennaicorporation.gov.in/online-civic-services/pollEdit.do?do=saveVote&ansID='+anID+'&queID='+quID+'';
+        } 
+        if(window.location.href.indexOf("http://chennaicorporation.gov.in") > -1){
+          var url='https://chennaicorporation.gov.in/online-civic-services/pollEdit.do?do=saveVote&ansID='+anID+'&queID='+quID+'';
+        }
+
+        if(popUpWin)
+        {
+          if(!popUpWin.closed) popUpWin.close();
+        }
+        open(url,'popUpWin','toolbar=no,address=no,location=no,directories=no,status=no,menub ar=no,scrollbar=no,resizable=no,copyhistory=yes,width=500,height=300,left=20, top=20,screenX=20,screenY=20');
+      }
+      function GetXmlHttpObjectPoll()
+      {
+        var objXMLHttp=null;
+        if (window.XMLHttpRequest)
+        {
+objXMLHttp=new XMLHttpRequest()//Non IE
+}
+else if (window.ActiveXObject)
+{
+objXMLHttp=new ActiveXObject("Microsoft.XMLHTTP") //IE
+}
+return objXMLHttp ;
+}
+
+function setUpCallFunctionsPoll()//calling object
+{
+
+  xmlHttpPoll=GetXmlHttpObjectPoll(); 
+
+
+  if(window.location.href.indexOf("https://chennaicorporation.gov.in/gcc") > -1){
+    var urlNew='https://chennaicorporation.gov.in/online-civic-services/pollEdit.do?do=loadPoll';
+  }
+  if(window.location.href.indexOf("https://chennaicorporation.gov.in/gcc") > -1){
+    var urlNew='https://chennaicorporation.gov.in/online-civic-services/pollEdit.do?do=loadPoll';
+  }
+
+
+xmlHttpPoll.onreadystatechange=getPollresults;    //Function Name to Callto Process the response Text    
+xmlHttpPoll.open("GET",urlNew,true);
+xmlHttpPoll.send(null);
+
+}
+
+function getPollresults()
+{
+  console.log("getPollresults ");
+  if(xmlHttpPoll.readyState == 4) 
+  {
+    var divisiontext = xmlHttpPoll.responseText;  
+    var divisionarray=divisiontext.split("#######");
+//document.write(divisiontext);        
+console.log("getPollresults "+divisiontext);
+// alert(divisiontext);
+
+if (document.getElementById('pollSection')==null)
+{
+}
+else
+{
+  document.getElementById('pollSection').innerHTML =divisionarray[0];
+}
+
+document.getElementById('show').innerHTML ="No of Visitors : 7951980" ;
+//document.getElementById('show').innerHTML ="No of Visitors : " + divisionarray[1];
+//addComboboxoptions(divisionarray,document.projectmonitorForm.divisionCode,'Division');
+}                  
+
+}
+</script>
+
+
+<script>
+  setUpCallFunctionsPoll();
+</script>
+
+
+
+<script type="text/javascript">
+    $(window).bind('resize', function () {
+        var h = window.innerHeight;
+        var tc = $('body').outerHeight();
+        var margintop = h-tc;
+        if(margintop>0){
+        $('.home-other-services').css('margin-top', margintop + 'px');  
+        }
+        
+    }).trigger('resize');
+
+    </script>
+  <script src="../../js/department-language-toggler.js"></script>
+  <script src="../../js/languageToggle.js"></script>
+</body>

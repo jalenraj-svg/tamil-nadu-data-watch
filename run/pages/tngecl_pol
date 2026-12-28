@@ -1,0 +1,1082 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta name="description" content="">
+  <meta name="author" content="">
+  <meta content="text/html; charset=UTF-8; X-Content-Type-Options=nosniff" http-equiv="Content-Type" />
+  <!--<title>Policies - TNEB</title>-->
+
+<!-- Favicons -->
+<link href="/static/greenenergy/assets/img/tangedco_icon.png" rel="icon">
+<link rel="stylesheet" href="https://cdn.ckeditor.com/ckeditor5/31.1.0/classic/ckeditor5.min.css">
+
+
+<!-- Vendor CSS Files -->
+
+<link href="/static/greenenergy/assets/vendor/vendor/bootstrap/css/bootstrap.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/vendor/bootstrap/css/bootstrap-icons.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/vendor/icofont/icofont.min.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/vendor/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/vendor/ionicons/css/ionicons.min.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/vendor/animate.css/animate.min.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/vendor/venobox/venobox.css" rel="stylesheet">
+
+  <link href="/static/greenenergy/assets/vendor/vendor/owl.carousel/assets/owl.carousel.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/vendor/aos/aos.css" rel="stylesheet">
+<!-- Template Main CSS File -->
+<link href="/static/greenenergy/assets/css/jquery.bsPhotoGallery.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/css/card.css" rel="stylesheet">
+
+<link href="/static/greenenergy/assets/vendor/css/style1.css" rel="stylesheet">
+<link href="/static/greenenergy/assets/vendor/css/drip.css" rel="stylesheet">
+
+
+
+ <style>
+    .marquee {
+    height: 100px;
+    overflow: hidden;
+    position: relative; 
+	padding:10px;
+  }
+
+  .marquee span {
+    float: none !important;
+    width: 50%;
+	color:black;
+	padding:5px;
+}
+  
+  .marquee div {
+    display: block;
+    width: max-content;
+   
+  
+    position: absolute;
+    overflow: hidden;
+  text-align:center;
+    animation: marquee 40s linear infinite;
+  }
+  
+  .marquee span {
+    float: left;
+    width: 50%;
+  }
+  .marquee__content:hover {
+         animation-play-state: paused !important;
+ }
+  
+  @keyframes marquee {
+    0% { left: 0; }
+    100% { left: -300%; }
+  }
+
+  .time-size{
+    width: 40px;
+    height: 40px;
+  }
+  .footer-img-size{
+    width: 80px;
+  }
+  .bs-example {
+      margin: 20px;
+    }
+
+    .accordion .fa {
+      margin-right: 0.5rem;
+    }
+	
+	#myVideo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+@keyframes slideIn {
+  from { transform: translateX(-100%); }
+  to { transform: translateX(0); }
+}
+
+#myVideo {
+  animation: slideIn 2s ease-in-out forwards;
+}
+
+ </style>
+  
+
+  
+
+  
+
+</head>
+
+<body>
+
+  
+  
+  <div id="cover-spin"></div>
+  <header id="top-header" class="">
+    <div class="container-fluid">
+
+      <div class="row justify-content-center">
+       <div class="col-xl-6 d-flex pull-left">
+
+          <nav class="nav-menu  d-lg-block">
+            <ul>
+
+               <li style="color:#fffb4b !important;"> 
+
+
+
+<li class="nav-item lang active choosen">
+	<!--<a class="nav-link" href="/en/greenenergy/documents/policies/" title="Change to language: English">English</a>-->
+    <a id="en" class="mr-2 lang-but" href="/en/greenenergy/documents/policies/">English </a>
+</li>
+
+<li class="nav-item lang">
+	<!--<a class="nav-link" href="/ta/greenenergy/tdocuments/tpolicies/" title="Change to language: தமிழ்">தமிழ்</a>-->
+    <a id="ta" class="mr-2 lang-but" href="/ta/greenenergy/tdocuments/tpolicies/">தமிழ் </a>
+</li>
+
+</li>
+              <li class="d-none d-lg-block ">
+                <a href="#main_con" title="Main Skip" style="margin-right: 10px;color:#fffb4b !important;">Skip to Main Content</a>
+              </li>
+              <li>
+                <a href="/en/greenenergy/screen-reader/" style="color:#fffb4b !important;" title="Screen Reader" >Screen Reader Access</a>
+              </li>
+                
+            </ul>
+
+          </nav><!-- .nav-menu -->
+        </div>
+      <div class="col-xl-6">
+
+          <nav class="nav-menu  d-none d-lg-block header-social-link pull-right">
+
+            <ul>
+              <li><a class="icon-hover increase header-top-li" title="Increase Font Size" href="">A+</a></li>
+              <li><a class="icon-hover resetMe header-top-li" title="Reset Font Size" href="">A</a></li>
+              <li><a class="icon-hover decrease header-top-li" title="Decrease Font Size" href="">A-</a></li>
+              <li><a class="icon-hover header-top-li callblack" title="High Contrast" href="#" onclick="javascript:callblack();"><i
+                    class="fa fa-adjust">&nbsp;</i></a></li>
+              <li><a class="icon-hover header-top-li calloriginal" title="Normal Contrast" href="#" onclick="javascript:calloriginal();"><i
+                    class="fa fa-support">&nbsp;</i></a></li>
+           
+            </ul>
+          </nav><!-- .nav-menu -->
+         <!-- <nav class="nav-menu  d-none d-lg-block header-social-link pull-right">
+            <ul>
+	<li><a href="http://tneb.tnebnet.org/">Employee Login</a></li>
+</ul>
+            </nav>-->
+        </div>
+      </div>
+
+    </div>
+  </header>
+<section id="header" class="fixed-top">
+  <header id="logo">
+    <div class="container">
+      <div class="row">
+        <div class="col-12 text-center">
+        
+	
+   <img alt="" src="/static/greenenergy/assets/img/logo/egelogo.png" class="img-fluid"  />
+ 
+      </div>
+    </div>
+    </div>
+  </header>
+  <header id="menu-header" class="fixed-top d-none d-lg-block" >
+     <div class="fluid-container d-flex justify-content-center align-items-center">
+      <div class="row justify-content-center">
+        <div class="col-xl-12 d-flex align-items-center centered-menu">
+
+          <nav class="nav-menu d-none d-lg-block">
+            <ul>
+              
+
+<li class="child ">
+   
+   
+    <a class="" href="/en/greenenergy/">
+      Home
+    </a>
+  
+  
+
+</li>
+
+<li class="child  drop-down">
+   
+   <a class="" href="#">About Us</a>
+   <ul>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/about-us/tn-glance/">TN at a glance</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/about-us/tngecl-profile/">Profile</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/about-us/vision/">Vision</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/about-us/tngeclbod/">Board of Directors</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/about-us/organization-structure/">Organizational Structure</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/about-us/financials/">Financials</a>
+		
+         
+      </li>
+      
+      <li class="child  drop-down">
+         
+         <a class="" href="#">Corporate social responsibility (CSR)</a>
+         <ul>
+            
+            <li class="child ">
+               
+               <a class="" href="/static/greenenergy/assets/files/linkpdf/csrpolicy/csrpolicy.pdf">CSR Policy</a>
+               
+            </li>
+            
+            <li class="child ">
+               
+               <a class="" href="/static/greenenergy/assets/files/linkpdf/csrpolicy/CSRProject.pdf">CSR Projects</a>
+               
+            </li>
+            
+            <li class="child ">
+               
+               <a class="" href="/static/greenenergy/assets/files/linkpdf/csrpolicy/CSRCommitte.pdf">CSR Committe</a>
+               
+            </li>
+            
+         </ul>
+         
+      </li>
+      
+   </ul>
+   
+
+</li>
+
+<li class="child ">
+   
+   
+    <a class="" href="/en/greenenergy/generation/">
+      Generation
+    </a>
+  
+  
+
+</li>
+
+<li class="child  drop-down">
+   
+   <a class="" href="#">Renewable Energy Resources</a>
+   <ul>
+      
+      <li class="child  drop-down">
+         
+         <a class="" href="#">Hydro Generation</a>
+         <ul>
+            
+            <li class="child ">
+               
+               <a class="" href="/en/greenenergy/trenew/hydro-generation/hydro-stations/">Hydro Stations</a>
+               
+            </li>
+            
+            <li class="child ">
+               
+               <a class="" href="/en/greenenergy/renew/hydro-generation/hydro-projects/">Hydro Projects</a>
+               
+            </li>
+            
+            <li class="child ">
+               
+               <a class="" href="/en/greenenergy/trenew/hydro-generation/drip/">Dam Rehabilitation and Improvement Project</a>
+               
+            </li>
+            
+         </ul>
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/trenew/solar-generation/">Solar Generation</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/trenew/wind-generation/">Wind Generation</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/trenew/biomasscogen-generation/">Biomass,Cogen Generation</a>
+		
+         
+      </li>
+      
+   </ul>
+   
+
+</li>
+
+<li class="child ">
+   
+   
+    <a class="" href="/en/greenenergy/online-services/">
+      Online Services
+    </a>
+  
+  
+
+</li>
+
+<li class="child  drop-down">
+   
+   <a class="" href="#">Roof Top Solar</a>
+   <ul>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/static/greenenergy/assets/files/pmsuryaghar/annuxure1.pdf">Policies Adopted</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/static/greenenergy/assets/files/pmsuryaghar/annuxure2.pdf">PM Surya Ghar Muft Bijili Yojana</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/static/greenenergy/assets/files/pmsuryaghar/annuxure3.pdf">Subsidy Structure</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/static/greenenergy/assets/files/pmsuryaghar/pmsuryagharflowchart.pdf">How to apply in PM Surya Ghar and avail subsidy</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/static/greenenergy/assets/files/pmsuryaghar/annuxure5.pdf">Contact Information</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/static/greenenergy/assets/files/pmsuryaghar/annuxure6.pdf">Vendor Empanelment</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="https://pmsuryaghar.gov.in/#/registered-vendors">Approved Empaneled Vendor List</a>
+		
+         
+      </li>
+      
+      <li class="child ">
+         
+		
+		
+			<a class="" href="/static/greenenergy/assets/files/pmsuryaghar/sop.pdf">SOP for PM Surya Ghar Scheme</a>
+		
+         
+      </li>
+      
+   </ul>
+   
+
+</li>
+
+<li class="child ancestor  drop-down">
+   
+   <a class="" href="#">Documents</a>
+   <ul>
+      
+      <li class="child active selected ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/documents/policies/">Policies</a>
+		
+         
+      </li>
+      
+      <li class="child sibling ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/documents/circulars-notifications/">Circulars &amp; Notifications</a>
+		
+         
+      </li>
+      
+      <li class="child sibling ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/documents/photo-gallery/">Photo Gallery</a>
+		
+         
+      </li>
+      
+      <li class="child sibling ">
+         
+		
+		
+			<a class="" href="/en/greenenergy/documents/press-release/">Press Release</a>
+		
+         
+      </li>
+      
+   </ul>
+   
+
+</li>
+
+<li class="child ">
+   
+   
+    <a class="" href="https://rts.tngecl.org">
+      Rooftop Solar Explorer
+      <img src="/static/tangedco/assets/img/newblink/new.gif" width="20" height="20"/>
+    </a>
+   
+  
+
+</li>
+
+<li class="child ">
+   
+   
+    <a class="" href="https://relp.tngecl.org">
+      TNRELD
+      <img src="/static/tangedco/assets/img/newblink/new.gif" width="20" height="20"/>
+    </a>
+   
+  
+
+</li>
+
+<li class="child ">
+   
+   
+    <a class="" href="/en/greenenergy/right-information/">
+      RTI
+    </a>
+  
+  
+
+</li>
+
+<li class="child ">
+   
+   
+    <a class="" href="https://www.tngecl.org/static/greenenergy/evrevolution.html">
+      EV Brand Contest
+    </a>
+  
+  
+
+</li>
+
+			  
+            </ul>
+          </nav><!-- .nav-menu -->
+		<!--  <span style="color:black !important;"><strong>Dec. 28, 2026, 11:55 p.m.</strong></span>-->
+        </div>
+      </div>
+
+    </div>
+  </header>
+  </section>
+  <script src="/static/greenenergy/assets/vendor/vendor/jquery/jquery.min.js"></script>
+
+<div id="main_con">
+  
+
+	
+<div id="bread" class="" style="margin-top: 55px;"><div class="container-fluid"><ol class="breadcrumb"><li class="breadcrumb-item active">Policies</li></ol></div></div>
+
+<section id="featured-services" class="home-bg"><div class="container"><header class="section-header mt-3"><h3>Policies</h3></header><div class="row counters"><div class="col-lg-4 col-12 text-center d-flex"></div><div class="col-lg-4 col-12 text-center d-flex card-Center"><a class="new-menu" href="/static/greenenergy/assets/files/linkpdf/plicies/TNPSPPolicyGO8205092024.pdf"><span class="a-text">Tamil Nadu Pumped Storage Projects (PSP) Policy - 2024</span></a></div><div class="col-lg-4 col-12 text-center d-flex"></div></div></div></section>
+
+
+</div>
+
+ 
+  <div class="marquee">
+    <div class="marquee__content">
+    <h5><img alt="Save-energy1" class="img-fluid" height="100" src="/static/greenenergy/assets/img/slider/mquote1.png" width="100"> <span class="mar-text">Future-proof your wallet: Smart energy choices save money today and tomorrow</span>  <img alt="Save-energy2" class="img-fluid" height="100" src="/static/greenenergy/assets/img/slider/mquote2.png" width="100"> <span class="mar-text">Think Green, Drive Clean: Electric vehicles, the path to cleaner air.  </span> <img alt="Save-energy1" class="img-fluid" height="100" src="/static/greenenergy/assets/img/slider/mquote3.png" width="100"> <span class="mar-text">Use electricity wisely, it's not magic, it's a resource</span>  <img alt="Save-energy3" class="img-fluid" height="100" src="/static/greenenergy/assets/img/slider/mquote4.png" width="100"> <span class="mar-text">Stars Align, Bills Decline - Use star rated appliances for a better future. </span>   <img alt="Save-energy4" class="img-fluid" height="100" src="/static/greenenergy/assets/img/slider/mquote5.png" width="100"> <span class="mar-text">Be a champion for Change - Every watt saved makes a difference.</span> </h5>
+    
+    </div>
+    </div>
+	
+	       
+	
+  <h2 class="logo-heading">Explore Our Trusted Websites</h2>
+    <div class="useful-links">
+	
+        <a href="https://www.tnebltd.org/">
+            <img src="/static/greenenergy/assets/img/logo/tneb.png" alt="TNEB">
+            <span>TNEB</span>
+        </a>
+        <a href="https://www.tnpdcl.org/">
+            <img src="/static/greenenergy/assets/img/logo/tnpdcl.png" alt="TNPDCL">
+            <span>TNPDCL</span>
+        </a>
+        <a href="https://www.tantransco.org//">
+            <img src="/static/greenenergy/assets/img/logo/tantransco.png" alt="TANTRANSCO">
+            <span>TANTRANSCO</span>
+        </a>
+		   <a href="https://www.tnpgcl.org/en/generation/">
+            <img src="/static/greenenergy/assets/img/logo/tnpgcl.png" alt="TNPGCL">
+            <span>TNPGCL</span>
+        </a>
+        <a href="https://app1.tangedco.org/dsmenergy/">
+            <img src="/static/greenenergy/assets/img/logo/tnpdcl.png" alt="TNSDA">
+            <span>TNSDA</span>
+        </a>
+    </div>
+ 
+	
+  
+  <!-- Footer 
+  <footer id="footer">
+    <div class="footer-top">
+    
+
+<div class="container">
+    
+        
+    
+</div>
+
+  </div>-->
+  
+  
+
+         
+<footer class="footer">
+    <div class="container-fluid">
+  	     
+
+	   <p>
+        
+              <a href="https://www.tngecl.org/en/greenenergy/disclaimer/">Disclaimer</a> <span class="big-pipe">|</span> 
+            <a href="https://www.tngecl.org/en/greenenergy/privacy-policy/">Privacy Policy</a> <span class="big-pipe">|</span> 
+			<a href="https://www.tngecl.org/en/greenenergy/mobile-app-policy/">Mobile App Policy</a> <span class="big-pipe">|</span> 
+            <a href="https://www.tngecl.org/en/greenenergy/terms-use/">Terms of Use</a> <span class="big-pipe">|</span> 
+            
+              <!-- ?? W3C w3_XHTML  Validation Image with Link -->
+                <a href="https://validator.w3.org/check?uri=https://www.tngecl.org">
+                    <img src="/static/tnpdcl/assets/img/w3_XHTML_13.png" alt="W3C Validation" class="w3c-logo">
+                </a><span class="big-pipe">|</span> 
+             
+                         
+                          <!-- ?? W3C _ css  Validation Image with Link -->
+                <a href="https://jigsaw.w3.org/css-validator/validator?uri=https://www.tngecl.org">
+                    <img src="/static/tnpdcl/assets/img/w3-css1.png" alt="W3C Validation" class="w3c-logo">
+                </a><span class="big-pipe">|</span>  
+          
+            
+                   
+                          <!-- ?? W3C _ WAI Validation Image with Link -->
+                <a href="https://www.w3.org/WAI/WCAG2AA-Conformance">
+                    <img src="/static/tnpdcl/assets/img/wcag2AA2.png" alt="W3C Validation" class="w3c-logo">
+                </a>
+              
+             <span class="big-pipe">|</span> 
+            <a href="https://www.tngecl.org/en/greenenergy/reach-us/contact-information/">Contact Us</a> 
+              
+              
+              
+              
+              
+              
+              
+        </p>
+    </div>
+    
+    
+   
+		<social-media class="social-media">
+    <div class="social-media-item social-icon">
+      <a href="https://www.facebook.com/TANGEDCOOffcl" ><img src="/static/greenenergy/assets/img/icons/footer/Facbook.gif" alt="Facebook" /></a>
+    </div>
+    <div class="social-media-item social-icon">
+      <a href="https://www.youtube.com/channel/UCrxNwnwxRy3EYOzy3iXsiUw" > <img src="/static/greenenergy/assets/img/icons/footer/youtube.gif" alt="Youtube" /></a>
+    </div>
+    <div class="social-media-item social-icon">
+      <a href="https://x.com/TANGEDCO_Offcl">  <img src="/static/greenenergy/assets/img/icons/footer/twitter.gif" alt="twitter" /></a>
+    </div>
+    <div class="social-media-item social-icon">
+      <a href="https://www.instagram.com/tangedco_official/"> <img src="/static/greenenergy/assets/img/icons/footer/instagram.gif" alt="Instagram" /></a>
+    </div>
+    <div class="social-media-item social-icon">
+      <span>Visitors:</span> <span id="hitcount" style="color: #fff000;"></span>
+    </div>
+    <div class="social-media-item">
+     <span>Last Updated on :</span><span style="color: #fff000;"> Dec. 28, 2026, 4:34 p.m.</span>
+    </div>
+  </social-media>
+		
+        
+     <p style="color:white">Content owned and updated by TNGECL. Copyright © TNGECL. All rights reserved.</p>
+    
+</footer>
+
+  
+
+
+  <a href="#" title="back-to-top" class="back-to-top"><i class="fa fa-chevron-up">&nbsp;</i></a>
+  
+
+ 
+  <script src="/static/greenenergy/assets/vendor/vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
+  <script src="/static/greenenergy/assets/vendor/vendor/jquery.easing/jquery.easing.min.js"></script>
+  <script src="/static/greenenergy/assets/vendor/vendor/php-email-form/validate.js"></script>
+  <script src="/static/greenenergy/assets/vendor/vendor/waypoints/jquery.waypoints.min.js"></script>
+  <script src="/static/greenenergy/assets/vendor/vendor/counterup/counterup.min.js"></script>
+  <script src="/static/greenenergy/assets/vendor/vendor/isotope-layout/isotope.pkgd.min.js"></script>
+  <script src="/static/greenenergy/assets/vendor/vendor/venobox/venobox.min.js"></script>
+
+    <script src="/static/greenenergy/assets/vendor/vendor/owl.carousel/owl.carousel.js"></script>
+  <script src="/static/greenenergy/assets/vendor/vendor/aos/aos.js"></script>
+
+  <!-- Template Main JS File -->
+  <script src="/static/greenenergy/assets/vendor/js/main.js"></script>
+  <script src="/static/greenenergy/assets/external/jquery/jquery.bsPhotoGallery.js"></script>
+
+
+  <script src="/static/djangocms_text_ckeditor/ckeditor/build-config.js"></script>
+  <script src="/static/djangocms_text_ckeditor/ckeditor/config.js"></script>
+  <script src="/static/djangocms_text_ckeditor/ckeditor/ckeditor.js"></script>
+  <script src="/static/djangocms_text_ckeditor/ckeditor/styles.js"></script>
+
+<script src="/static/greenenergy/assets/vendor/purecounter/purecounter_vanilla.js"></script>
+
+ <script>
+
+  $(document).ready(function() {
+      
+      if (window.location.href.indexOf("/en/") == -1) {
+          var script = "<title>Policies - த.நா.ப.எ.க</title>";
+          $('head').append(script);
+      } else {
+          var script = "<title>Policies - TNGECL</title>";
+          $('head').append(script);
+      }
+
+      $('a[href$=".pdf"]').prop('target', '_blank');
+      $('a[href^="http://"]').attr('target', '_blank');
+      $('a[href^="https://"]').attr('target', '_blank');
+
+      $(".owl-carousel").owlCarousel({
+          items: 6,
+          autoPlay: 3000,
+      });
+
+      if ($('#bread').length) {
+          $("#home, #about .maintitle").css("margin-top", "22px");
+      } else {
+          $("#home, #about .maintitle").css("margin-top", "70px");
+      }
+
+      if ($("#header").height() > 50) {
+          var height_fix = $("#header").height() + 10 + "px";
+          $("#bread").css("margin-top", height_fix);
+      } else {
+          $("#bread").css("margin-top", "60px");
+      }
+
+      if (window.location.href.indexOf("/ta/")) {
+          $("#home").css("margin-top", "22px");
+      }
+
+      if (window.location.href.indexOf("/en/")) {
+          if ($('#bread').length) {
+              $("#home").css("margin-top", "22px");
+          } else {
+              $("#home").css("margin-top", "70px");
+          }
+       $.ajax({
+        async: true,
+        dataType: "json",
+        url: '/en/greenenergy/current-news/',
+        success: function(response, textStatus) {
+            
+            $('#last_updated').append(response['last_updated']);
+       
+		   $("#hitcount").append("<span>"+response['hit_count']+"</span>");
+            
+            for(i=0; i<response['news_list'].length; i++){
+              $('#ticker01').append('<li>'+response['news_list'][i]['content'] +
+              "<a target='_blank' href=/media/"+response['news_list'][i]['file_path']+"> Read More</a></li>");
+              
+          }
+          
+        }
+      });
+      }
+
+      if (screen.width < ($('table').width() + 50)) {
+          $('table').addClass('table-responsive')
+      }
+
+      $('#about ul li a, #featured-services .container-fluid .box ul li a').each(function() {
+          var href_val = $(this).attr('href').toLowerCase();;
+          if (href_val.length > 4 && href_val.indexOf('.pdf') == href_val.length - 4) {
+
+              $(this).prepend('<i class="fa fa-file-pdf-o">&emsp;</i>');
+              $(this).css('line-height', '30px');
+          } else {
+
+              $(this).prepend('<i class="fa fa-link">&emsp;</i>');
+              $(this).css('line-height', '30px');
+          }
+      });
+
+      $(".more-detail").css("display", "none");
+
+      if (applied == true) {
+          $('#top-header, body, #header, #footer, #intro .carousel-fade, .terms-bg').css("background", "#000000");
+          $('#footer .footer-top').css("background", "#302d2d");
+          $('.nav-menu .drop-down ul a, #bottom-footer').css("color", "#000000");
+          $('body').css("color", "#fff");
+          $('.maintitle h3, #home h2, #about a, #about h5, #about h4, #about h6, #sitemap ul li a, .panel ul li a').css("color", "#ffff00");
+          $('.remain-det, #featured-services .box-bg').css("border-bottom", "20px solid #000000");
+      } else {
+          localStorage.clear();
+      }
+
+      $('.panel .panel-title a').prepend('<i class="fa fa-plus">&emsp;</i>');
+      $(".collapse.show").each(function() {
+          $(this).prev(".panel-title").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      });
+
+      // Toggle plus minus icon on show hide of collapse element
+      $(".collapse").on('show.bs.collapse', function() {
+          $(this).prev(".panel-title").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+      }).on('hide.bs.collapse', function() {
+          $(this).prev(".panel-title").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+      });
+
+      $('ul.first').bsPhotoGallery({
+          "classes": "col-xl-3 col-lg-2 col-md-4 col-sm-4",
+          "hasModal": true,
+          "shortText": false
+      });
+
+      var increase_click = 0;
+      var decrese_click = 0;
+      var originalSize = $('div').css('font-size');
+
+    // reset        
+      $(".resetMe").click(function () {
+        decrese_click = 0;
+        increase_click = 0;
+        $('div').css('font-size', originalSize);
+        $('#header .nav-menu a').css('font-size', "13px");
+        $('.maintitle h3, #about h3, .section-title h2').css('font-size', "1.75rem");
+      });
+
+
+ // Increase Font Size          
+      $(".increase").click(function () {
+
+
+        if (decrese_click > 0) {
+          decrese_click = decrese_click - 1;
+        }
+        var currentSize = $('div').css('font-size');
+        var nav_font = $('#header .nav-menu a').css('font-size');
+        var title_font = $('.maintitle h3, #about h3, .section-title h2').css('font-size');
+
+        var fontSize = parseInt(currentSize);
+        fontSize = fontSize + 1 + "px";
+
+        if (increase_click >= 0 && increase_click < 2) {
+          increase_click = increase_click + 1;
+          $('div').css('font-size', fontSize);
+          $('#header .nav-menu a').css('font-size', (parseInt(nav_font) + 1 + "px"));
+          $('.maintitle h3, #about h3, .section-title h2').css('font-size', (parseInt(title_font) + 1 + "px"));
+        }
+        return false;
+      });
+
+       // Decrease Font Size       
+      $(".decrease").click(function () {
+
+
+        if (increase_click > 0) {
+          increase_click = increase_click - 1;
+        }
+
+        var currentSize = $('div').css('font-size');
+        var nav_font = $('#header .nav-menu a').css('font-size');
+        var title_font = $('.maintitle h3, #about h3, .section-title h2').css('font-size');
+
+        var fontSize = parseInt(currentSize);
+        fontSize = fontSize - 1 + "px";
+        if (decrese_click >= 0 && decrese_click < 2) {
+          decrese_click = decrese_click + 1;
+          $('div').css('font-size', fontSize);
+          $('#header .nav-menu a').css('font-size', (parseInt(nav_font) - 1 + "px"));
+          $('.maintitle h3, #about h3, .section-title h2').css('font-size', (parseInt(title_font) - 1 + "px"));
+        }
+        return false;
+      });
+
+      var block = false;
+
+      // Add minus icon for collapse element which is open by default
+      $(".collapse.show").each(function() {
+          $(this).prev(".card-header").find(".fa").addClass("fa-minus").removeClass("fa-plus");
+      });
+
+      // Toggle plus minus icon on show hide of collapse element
+      $(".collapse").on('show.bs.collapse', function() {
+          $(this).prev(".card-header").find(".fa").removeClass("fa-plus").addClass("fa-minus");
+      }).on('hide.bs.collapse', function() {
+          $(this).prev(".card-header").find(".fa").removeClass("fa-minus").addClass("fa-plus");
+      });
+  });
+
+
+  var applied = localStorage.getItem("applied") == "true";
+  var original_color, replace_color;
+  
+  function callblack() {
+    applied = true;
+    localStorage.setItem("applied", applied);
+    $('#top-header, body, #header, #footer, #intro .carousel-fade, .terms-bg').css("background", "#000000");
+    $('#footer .footer-top').css("background", "#302d2d");
+    $('.nav-menu .drop-down ul a, #bottom-footer').css("color", "#000000");
+    $('body').css("color", "#fff");
+    $('.maintitle h3, #home h2, #about a, #about h5, #about h4, #about h6, #sitemap ul li a, .panel ul li a').css("color", "#ffff00");
+    $('.remain-det, #featured-services .box-bg').css("border-bottom", "20px solid #000000");
+  }
+  
+  function calloriginal() {
+    applied = false;
+    localStorage.setItem("applied", applied);
+    localStorage.clear();
+    location.reload();
+  }
+
+  $("#more-det").click(function () { 
+    if($(this).text().indexOf("More") != -1){
+      $(".more-detail").css("display", "block");
+      $(this).text("Less..")
+    }
+    else{
+      $(".more-detail").css("display", "none");
+      $(this).text("More..")
+    }
+  });
+
+  /*document.onreadystatechange = function() { 
+    if (document.readyState !== "complete") { 
+        document.querySelector( "body").style.visibility = "hidden"; 
+        document.querySelector("#cover-spin").style.visibility = "visible"; 
+    } else { 
+        document.querySelector("#cover-spin").style.display = "none"; 
+        document.querySelector("body").style.visibility = "visible"; 
+    } 
+  };*/
+
+
+  $(function() {
+      $("#ticker01").bootstrapNews({
+          newsPerPage: 2,
+          autoplay: true,
+          pauseOnHover: true,
+          navigation: false,
+          direction: 'up',
+          newsTickerInterval: 10000,
+          onToDo: function() {
+              //console.log(this);
+          }
+      });
+  });
+
+  $('.venobox').venobox({
+      numeratio: true,
+      border: '20px'
+  });
+
+  $('.venoboxframe').venobox({
+      border: '6px',
+      overlayColor: 'rgba(255,255,255,0.85)',
+      titlePosition: 'bottom',
+      titleColor: '#333',
+      titleBackground: 'transparent',
+      closeColor: '#333',
+      closeBackground: 'transparent',
+      spinner: 'wave'
+  });
+
+  $('.venoboxvid').venobox({
+      bgcolor: '#5b1647',
+      spinner: 'cube-grid',
+
+  });
+
+  $('.venoboxinline').venobox({
+      numeratio: true,
+      framewidth: '400px',
+      frameheight: 'auto',
+      border: '10px',
+      bgcolor: '#f46f00',
+      titleattr: 'data-title',
+      infinigall: true,
+
+  })
+
+  function confirmDelete(news_id) {
+      if (confirm("Are you sure you want to Delete the record")) {
+          $.ajax({
+              async: true,
+              dataType: "json",
+              url: '/en/tnpdcl/ajaxdelete/' + news_id + '/all_json_delete/',
+              success: function(response, textStatus) {
+                  if (response['success'] == "Success") {
+                      window.location.reload();
+                  }
+              }
+          });
+
+      } else {
+          return false;
+      }
+  }
+
+  /*******************************
+  * ACCORDION WITH TOGGLE ICONS
+  *******************************/
+  function toggleIcon(e) {
+      $(e.target)
+          .prev('.panel-heading')
+          .find(".more-less")
+          .toggleClass('glyphicon-plus glyphicon-minus');
+  }
+  $('.panel-group').on('hidden.bs.collapse', toggleIcon);
+  $('.panel-group').on('shown.bs.collapse', toggleIcon);
+    function toggleTable(tableId) {
+            const tables = document.querySelectorAll('.table-container');
+            tables.forEach(table => {
+                if (table.id === tableId) {
+                    table.classList.toggle('active');
+                } else {
+                    table.classList.remove('active');
+                }
+            });
+        }
+</script>
+
+<script>
+  (function(i,s,o,g,r,a,m){i['GoogleAnalyticsObject']=r;i[r]=i[r]||function(){
+  (i[r].q=i[r].q||[]).push(arguments)},i[r].l=1*new Date();a=s.createElement(o),
+  m=s.getElementsByTagName(o)[0];a.async=1;a.src=g;m.parentNode.insertBefore(a,m)
+  })(window,document,'script','https://www.google-analytics.com/analytics.js','ga');
+
+  ga('create', 'UA-110973348-1', 'auto');
+  ga('send', 'pageview');
+</script>
+
+
+  
+
+</body>
+</html>

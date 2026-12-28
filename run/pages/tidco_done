@@ -1,0 +1,911 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="content-type" content="text/html; charset=UTF-8"/>
+<meta name="description" content="TIDCO"/>
+<meta name="keywords" content="TIDCO"/>
+<title>TIDCO</title>
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+
+<!-- Stylesheets -->
+
+<!--<link href="https://cdn.jsdelivr.net/npm/bootstrap/dist/css/bootstrap.min.css" rel="stylesheet">-->
+
+<link href="css/bootstrap.min.css" rel="stylesheet">
+
+<link href="css/style.css" rel="stylesheet">
+<link href="css/responsive.css" rel="stylesheet">
+<link rel="shortcut icon" type="image/x-icon" href="images/favicon.png">
+<link rel="stylesheet" href="inc/custom-slider/css/nivo-slider.css"/>   
+<link rel="stylesheet" href="inc/custom-slider/css/preview.css"/>
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=UA-29592794-1"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'UA-29592794-1');
+</script>
+
+
+<!-- Google tag (gtag.js) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-NTVG5REEGV"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+
+  gtag('config', 'G-NTVG5REEGV');
+</script>
+
+
+<style>
+.wrapper {
+  width:960px;
+  margin:150px auto;
+}
+
+.demof ul {
+padding: 0;
+list-style: none;
+}
+.demof li {
+padding: 20px;
+border-bottom: 1px dashed #606060;
+    display: flex;
+}
+.demof li.odd {
+background: #fafafa;
+}
+.demof li:after {
+content: '';
+display: block;
+clear: both;
+}
+.demof img {
+float: left;
+margin: 5px 15px 0 0;
+    height: 15px;
+}
+.demof a {
+font-family: Arial, sans-serif;
+    font-size: 15px;
+/*font-weight: bold;*/
+/*color: #000;*/
+word-break:break-word;
+}
+.demof p {
+margin: 0px 0 0;
+    font-size: 14px;
+}
+</style>
+<!-- Responsive -->
+<meta http-equiv="X-UA-Compatible" content="IE=edge">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+<meta http-equiv="X-Frame-Options" content="SAMEORIGIN">
+
+<script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js"></script>
+</head>
+
+<body>
+    
+<!-- Wrapper Start ======= -->
+<div class="page-wrapper"> 
+  <!-- Preloader start -->
+  <div class="preloader"></div>
+  <!-- Preloader End --> 
+  
+  <!-- HEADER SECTION START ================================================== -->
+  <header class="main-header header-style-one"> 
+    <!--****** Top Bar Start ****** -->
+    <div class="header-top">
+      <div class="auto-container clearfix">
+        <div class="top-left">
+          <div class="text">
+              
+
+             
+              
+              <span style="color:#0062af">Choose Font Size : 
+                
+<button id="btn-decrease" style="cursor: pointer;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+    background-color: #06d8e3;
+    color: #000;">A-</button>
+<button id="btn-orig" style="cursor: pointer;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+    background-color: #06d8e3;
+    color: #000;">A</button>
+<button id="btn-increase" style="cursor: pointer;
+    border-radius: 50%;
+    height: 20px;
+    width: 20px;
+    margin-top: -10px;
+    margin-bottom: -10px;
+    background-color: #06d8e3;
+    color: #000;">A+</button>
+          
+          </span> | 
+          
+          <span style="color:#94c4d8"><a href="reader.php">Screen Reader Access <img src="images/screen.png" style="margin:-10px 0" alt="readericon"></a> <h1 hidden>.</h1></span>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;
+         
+          
+          <!--<span><a href="#">Events</a></span> <span class="divider">|</span> <span><a href="#"> FAQ's </a></span><span class="divider">|</span> <span><a href="#"> RTI </a></span><span class="divider">|</span> <!--<span><a href="#"> Policy Note </a></span><span class="divider">|</span> -><span><a href="#"> Contact Us</a></span>--></div>
+        </div>
+        <div class="top-right3 clearfix">
+          <div class="text"><span><a href="#">English Version</a></span><span class="divider">|</span><span><a href="tamil/index.php">தமிழ் வடிவம்</a></span>    </div>
+        </div>
+        <!--<div class="top-right clearfix">
+          <ul class="contact-info">
+            <li> <span style="color:#ffdc80; font-weight:bold; margin-right:10px;">Latest News:</span>
+              <marquee style="width:75%" onmouseover="this.stop();" onmouseout="this.start();">
+              land Allotment land Allotment land Allotment – Apply Now
+              </marquee>
+            </li>
+          </ul>
+        </div>-->
+      </div>
+    </div>
+    <!--****** Top Bar End ****** --> 
+    
+    <!-- *******Ceneter Bar(Logo, Images) Start ******* -->
+    <div class="header-upper">
+      <div class="auto-container">
+        <div class="clearfix">
+          <div class="pull-left logo-outer">
+
+            <div class="logo"><a href="index.php"><img src="images/tidco-logo.png" style="border-radius: 10%;width:17%;margin-top: -18px;" alt="Tidco-logo"> <img src="images/TamilNadu_Logo.jpg" alt="" title="" class="tnlogo" alt="logo"></a></div>
+          </div>
+          <div class="pull-right upper-right clearfix"> 
+            
+            <!--Info Box-->
+            <div class="upper-column info-box">
+              <div style="margin-right: -20px;">
+                  
+                  <!--<img class="kalai" src="images/kalaingar100 Logo.png" style="border-radius: 10%;max-width:40%" alt="former-cm">-->
+                  
+                  <img src="images/karunanidhi-m-1310.jpg" style="border-radius: 10%; alt="former-cm">
+              
+              </div>
+            </div>
+            
+            <!--Info Box--->
+            <!-- <div class="upper-column info-box btn-box"> <a href="admission-form.html" class="theme-btn btn-style-one"><span class="btn-title">Admission Enquiry</span></a> </div> -->
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- ******* Ceneter Bar End ******* --> 
+    
+    <!--***** Menu Bar Start ***** -->
+    <div class="header-lower">
+      <div class="auto-container">
+        <div class="main-box clearfix"> 
+          <!--Nav Box-->
+          <div class="nav-outer clearfix"> 
+            <!--Mobile Navigation Toggler-->
+            <div class="mobile-nav-toggler"><span class="icon flaticon-menu"></span></div>
+            
+            <!-- Main Menu -->
+            <nav class="main-menu navbar-expand-md navbar-light">
+              <div class="collapse navbar-collapse clearfix" id="navbarSupportedContent">
+                <ul class="navigation clearfix">
+                  <li class="current"><a href="index.php">Home</a></li>
+                  <li class="dropdown"><a href="#">About Tidco <i class="fa fa-caret-down"></i></a>
+                    <ul>
+                      <li><a href="whoweare.php">Who Are We</a></li>
+                      <li><a href="boardofdirector.php">Board of Directors</a></li>
+                      <li><a href="committee.php">Board Committee</a></li>
+                      <li><a href="projectofficers.php">Project Officers</a></li>
+                      <!--<li><a href="#">Public Disclosure</a></li>-->
+                    </ul>
+                  </li>
+                  <li class="dropdown"><a href="#">Joint Venture<i class="fa fa-caret-down"></i></a>
+                    <ul>
+                      <li><a href="ongoingprojects.php">Ongoing Projects</a></li>
+                      <li><a href="implementedprojects.php">Implemented Projects </a></li>
+                    </ul>
+                  </li>
+                  <li><a href="industrialcorridors.php">Industrial Corridors</a></li>
+                  <li class="dropdown"><a href="#">Policies <i class="fa fa-caret-down"></i></a>
+                    <ul>
+                      <li><a href="actandpolicy.php">Act & Policies </a></li>
+                      <li><a href="rbipolicy.php">RBI Policy</a></li>
+                      <li><a href="reports.php">Reports & Documents</a></li>
+                      <!--<li><a href="#">Free Bicycles </a></li> -->
+                    </ul>
+                  </li>
+                  <li><a href="gallery.php">Gallery</a></li>
+                  <li><a href="tender.php">Tenders</a></li>
+                   <li><a href="https://careers.tidco.com">Careers</a></li>
+                   <!--<li><a href="careers.php">Careers</a></li>-->
+                  <li><a href="contactus.php">Contact Us</a></li>
+                </ul>
+              </div>
+            </nav>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!--***** Menu Bar End ***** --> 
+    
+    <!-- ***** Sticky Header Start *****  -->
+    <div class="sticky-header">
+      <div class="auto-container clearfix"> 
+        <!--Logo-->
+        <!--<div class="logo pull-left" style="margin-left: 30%;"> <a href="index.html" title=""><img src="images/TamilNadu_Logo.jpg" alt="" title=""></a> </div>-->
+        <!--Right Col-->
+        <div class="pull-right"> 
+          <!-- Main Menu -->
+          <nav class="main-menu">
+            <div class="navbar-collapse show collapse clearfix">
+              <ul class="navigation clearfix">
+              </ul>
+            </div>
+          </nav>
+          <!-- Main Menu End--> 
+        </div>
+      </div>
+    </div>
+    <!-- ***** Sticky Header End *****  --> 
+    
+    <!-- ***** Mobile Menu Start *****-->
+    <div class="mobile-menu">
+      <div class="menu-backdrop"></div>
+      <div class="close-btn"><span class="icon flaticon-close-1"></span></div>
+      <nav class="menu-box">
+        <div class="nav-logo"><a href="index.php"><img src="images/nav-logo.png" title="" alt="cm"></a></div>
+        <ul class="navigation clearfix">
+        </ul>
+      </nav>
+    </div>
+    <!-- ***** Mobile Menu Start *****--> 
+  </header>
+  <!-- HEADER SECTION END ================================================== --> 
+   
+  <!-- INNER HEADER SECTION START ================================================== -->
+  <section class="page-title" style="background-image:url(images/inner/inner-header.jpg);">
+    <div class="auto-container">
+      <h1>Implemented Projects <span style="font-size:14px; color:#afb9dc;"></span></h1>
+      <div class="text">Tamil Nadu Industrial Development Corporation Limited</div>
+    </div>
+    <!--Page Info-->
+    <div class="page-info">
+      <div class="auto-container clearfix">
+        <ul class="bread-crumb">
+          <li><a href="index.php">Home</a></li>
+          <li>Implemented Projects</li>
+        </ul>
+      </div>
+    </div>
+    <!--End Page Info--> 
+  </section>
+  <!-- INNER HEADER SECTION END ================================================== --> 
+  
+  <!-- CONTENT SECTION START =========================================--> 
+  
+  <!-- News Section Two -->
+  <section class="news-section-two">
+    <div class="bg-pattern"></div>
+    <div class="auto-container">
+      <div class="inner-column">
+        <div class="sec-title"> <span class="title">TIDCO</span>
+          <h2>Implemented Projects</h2>
+        </div>
+        <div class="row"> 
+          
+          <!-- **** Box One **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;margin-left:auto;margin-right:auto;">
+            <div class="inner-column"><a href="https://www.titancompany.in/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/titan_industries-slider3.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content" style="text-align:center;">
+                    <h4 style="font-size: 17px;">Titan Industries</h4>
+                    <!-- <div class="text">Principal Secretary to Government</div>--> </div> 
+                </div>
+              </div></a>
+            </div>
+          </div>
+          
+          <!-- **** Box Two **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;margin-left:auto;margin-right:auto;">
+            <div class="inner-column"><a href="https://www.tidelpark.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/tidel-it-park-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content" style="text-align:center;">
+                    <h4 style="font-size: 17px;">TIDEL Park, Chennai</h4>
+                    <!-- <div class="text">Director</div>--> </div> 
+                </div>
+              </div></a>
+            </div>
+          </div>
+          
+          <!-- **** Box Three **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;margin-left:auto;margin-right:auto;">
+            <div class="inner-column"><a href="https://www.ticelbiopark.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/ticel-bio-park-1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content" style="text-align:center;">
+                    <h4 style="font-size: 17px;">TICEL Biopark, Chennai</h4>
+                    <!--<div class="text">Commissioner</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+          
+          <!-- **** Box Four **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://www.tidelparkcoimbatore.in/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/tidel-park-coimbatore-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">TIDEL Park, Coimbatore</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+          
+          <!-- **** Box Five **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://www.mahindraworldcity.com/chennai/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/mahindra-world-city-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">Mahindra World City, Chengalpattu</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+          
+          <!-- **** Box Six **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://www.capitaland.com/en/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/ascendas_it_park.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">Ascendas IT Park, Chennai</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+          
+          <!-- **** Box Seven **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="http://chennaitradecentre.org/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/chennai-trade-centre-img6.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">TNTPO (Chennai Trade Centre)</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+          
+          <!-- **** Box Eight **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="http://tanflora.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/tanflora_img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">TANFLORA Infrastructure Park</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+          
+          <!-- **** Box Nine **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="http://tnrdc.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/tnrdc-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 16px;">Tamil Nadu Road Development Company</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box ten **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="http://spic.in/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/spic.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">SPIC</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 11 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://www.tanfac.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/tanfac-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">TANFAC Industries</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 12 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://www.jsw.in/steel/salem-works-overview">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/jsw-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">JSW Steel</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 13 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://www.lntshipbuilding.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/lt-shipping-img5.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">L&T Shipbuilding</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 14 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://www.natcopharma.co.in/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/natco-pharma-limited-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">NATCO Pharma</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 15 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://tnpetro.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/tn-petroproducts-img5.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">Tamil Nadu Petroproducts</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 16 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="gmr.php">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/gmr-krishnagiri-img.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">GMR Krishnagiri SIR</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 17 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="ticel3.php">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/ticel-bio-park-iii-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">TICEL Bio Park – III, Coimbatore</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 18 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="tril.php">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/tril-infopark-img1.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">TRIL Infopark, Chennai</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 19 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="https://www.indianoillng.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/liquified-natural-gas-import-terminal-img.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">Indian Oil LNG Terminal</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+          <!-- **** Box 20 **** -->
+          <div class="col-lg-4 col-md-4 col-sm-12" style="margin-bottom:50px;">
+            <div class="inner-column"><a href="http://manalipetro.com/">
+              <div class="news-block-three wow fadeInRight">
+                <div class="inner-box">
+                  <div class="image-box">
+                    <figure class="image"><img src="images/facilities/manali-petrochemical.jpg" alt=""></figure>
+                  </div>
+                  <div class="lower-content">
+                    <h4 style="font-size: 17px;">Manali Petrochemicals</h4>
+                    <!--<div class="text">Baseline the procedure and samepage your department. Golden goose. Social currency. Those options are already baked in with this model run it up the flagpole.</div>--> </div>
+                </div>
+              </div></a>
+            </div>
+          </div>
+
+
+
+
+
+
+          <!-- **** Box End **** --> 
+          
+        </div>
+      </div>
+    </div>
+  </section>
+  <!-- CONTENT SECTION END =========================================--> 
+  
+
+<!-- FOOTER SECTION START ===================================-->
+<footer class="main-footer"> 
+  <!--Widgets Section Start -->
+  <div class="widgets-section" >
+    <div class="auto-container">
+      <div class="row"> 
+        <!--Column 1 Start -->
+        <div class="big-column col-xl-6 col-lg-12 col-md-12 col-sm-12">
+          <div class="row">
+            <div class="footer-column col-xl-8 col-lg-6 col-md-6 col-sm-12">
+              <div class="footer-widget about-widget" style="padding-right: 17px;">
+                <div class="logo"> <a href="index.html"><img src="images/jupiter-logo.png" alt="premarilogo" /></a><br> </div>
+                <div class="text">
+                  <p style="padding-top: 10px;">Tamilnadu Industrial Development Corporation Limited is a premier industrial development agency of the Government of Tamil Nadu, established in 1965. </p><p>TIDCO endeavours to achieve a balanced and continual industrial growth by promoting medium and large industries in the State through Joint Ventures. TIDCO is also the Nodal Agency for the development of various industrial corridor projects in Tamil Nadu.</p>
+                </div>
+                <ul class="social-icon-two">
+                  <li class="title" style="color:#000;">Follow Us:</li>
+                  <li><a href="https://www.facebook.com/profile.php?id=61556721285375" target="_blank">.<i class="fab fa-facebook-f"></i></a></li>
+                  <li><a href="https://x.com/TIDCO_1965/" target="_blank">.<i class="fab fa-twitter"></i></a></li>
+                  <!-- <li><a href="https://skype.com" target="_blank">.<i class="fab fa-skype"></i></a></li> -->
+                  <li><a href="https://www.linkedin.com/company/tidco.com/" target="_blank">.<i class="fab fa-linkedin-in"></i></a></li>
+                  <li><a href="https://www.instagram.com/tidco_/" target="_blank">.<i class="fab fa-instagram"></i></a></li> 
+                </ul>
+              </div>
+            </div>
+            
+            <!-- Column 2 Start -->
+            <div class="footer-column col-xl-4 col-lg-6 col-md-6 col-sm-12">
+              <div class="footer-widget about-widget">
+                <h2 class="widget-title">Organisations</h2>
+                <ul class="user-links">
+                  <li><a href="https://tidco.com/whoweare.php">Who Are We</a></li>
+                  <li><a href="https://tidco.com/boardofdirector.php">Board of Directors </a></li>
+                  <li><a href="https://tidco.com/projectofficers.php">Project Officers</a></li>
+                  <li><a href="https://tidco.com/ongoingprojects.php">Ongoing Projects</a></li>
+                  <li><a href="https://tidco.com/implementedprojects.php">Implemented Projects  </a></li>
+                  <!-- <li><a href="#">Commissions</a></li> -->
+                  <li><a href="https://tidco.com/industrialcorridors.php">Industrial Corridor</a></li>
+                  <!--<li><a href="#">Welfare Boards</a></li>
+                   <li><a href="facilities.html">Facilities</a></li> -->
+                </ul>
+              </div>
+            </div>
+            <!-- Column--> 
+          </div>
+        </div>
+        <!-- Column 2 End --> 
+        
+        <!-- Column 3 Start -->
+        <div class="big-column col-xl-6 col-lg-12 col-md-12 col-sm-12">
+          <div class="row"> 
+            <!--Footer Column-->
+            <div class="footer-column col-lg-4 col-md-4 col-sm-12"> 
+              <!--Footer Column-->
+              <div class="footer-widget recent-posts">
+                <h2 class="widget-title">Useful Links</h2>
+                <ul class="user-links">
+                  <li><a href="https://tidco.com/reports.php">Terms & Condition</a></li>
+                  <!-- <li><a href="https://tidco.com/reports.php">Privacy Policy</a></li> -->
+                  <li><a href="https://tidco.com/rbipolicy.php">RBI Policy</a></li>
+                  <li><a href="https://tidco.com/tender.php">Tenders</a></li>
+                  <li><a href="https://tidco.com/gallery.php">Gallery</a></li>
+                  <li><a href="https://careers.tidco.com/index.php">Careers</a></li>
+                  <li><a href="https://tidco.com/contactus.php">Contact Us</a></li>
+                  <!--<li><a href="#">TAMCO</a></li>
+                   <li><a href="#">Downloads</a></li> -->
+                  <!-- <li><a href="placements.html">Placements</a></li> -->
+                </ul>
+              </div>
+            </div>
+            <!-- Column 3 End --> 
+            
+            <!-- Column 4 Start -->
+            <div class="footer-column col-lg-8 col-md-8 col-sm-12"> 
+              <!--Footer Column-->
+              <div class="footer-widget contact-widget">
+                <h2 class="widget-title">Contact Us</h2>
+                <!--Footer Column-->
+                <div class="widget-content">
+                  <ul class="contact-list">
+                    <li> <span class="icon flaticon-classroom"></span><span class="head2"> Tamilnadu Industrial Development Corporation Limited</span>
+                      <div class="text">19-A, Rukmani Lakshmipathy Road,<br> Egmore, <br>Chennai-600 008, <br>Tamil Nadu, India.<br>U65993TN1965SGC005327</div>
+                    </li>
+                    <!--<li> <span class="icon flaticon-worldwide"></span>
+                        <div class="text">13005 Greenville Avenue<br>
+                          California, TX 70240</div>
+                      </li>-->
+                    <li> <span class="icon flaticon-mails"></span>
+                      <div class="text"><a href="tel:+91 9876543210">044 - 28554479, 28554480</a><br>
+                        <a href="/cdn-cgi/l/email-protection#3b52555d547b59584c5815555258155255"><span class="__cf_email__" data-cfemail="721b1c141d32061b16111d5c111d1f">[email&#160;protected]</span></a><br>
+                        <a href="#">www.tidco.com</a></div>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+            <!-- Column 4 End --> 
+            
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Widgets Section End --> 
+  
+  <!--Foot Bottom Start -->
+  <div class="footer-bottom"> 
+    <!-- Scroll To Top -->
+    <div class="scroll-to-top scroll-to-target" data-target="html"><span class="fa fa-angle-up"></span></div>
+    <div class="auto-container">
+      <div class="inner-container clearfix">
+        <div class="copyright-text" >
+          <p>© Copyright 2022, TIDCO All Rights Reserved - Developed By : <a href="https://shakthitech.in"> Shakthi Tech</a></p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!--Foot Bottom End --> 
+</footer>
+<!-- FOOTER SECTION END ===================================-->
+
+<!-- Wrapper End ==== --> 
+<!-- <script src="js/jquery.js"></script>  -->
+<!--<script-->
+<!--  src="https://code.jquery.com/jquery-3.7.1.min.js"-->
+<!--  integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo="-->
+<!--  crossorigin="anonymous"></script>-->
+<!--<script src="https://cdn.jsdelivr.net/npm/jquery/dist/jquery.min.js"></script>-->
+
+
+<script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script src="js/new/custmqj.min.js"></script>
+
+<script src="js/popper.min.js"></script> 
+
+
+<script src="js/jquery.fancybox.js"></script> 
+<script src="js/owl.js"></script> 
+<script src="js/wow.js"></script> 
+<script src="js/appear.js"></script> 
+<script src="js/scrollbar.js"></script><script src="js/script.js"></script>
+
+ 
+<!--<script src="js/jquery.min.js"></script>-->
+<script src="inc/custom-slider/js/jquery.nivo.slider.js"></script>    
+<script src="inc/custom-slider/home.js"></script>
+<script src="js/jquery.easy-ticker.js"></script>
+<!--<script src="js/slick.js"></script>-->
+<script>
+    $(function(){
+      $('.demo1').easyTicker({
+        direction: 'up',
+        easing: 'swing',
+        speed: 'slow',
+                interval: 4000,
+          visible: 4,
+          mousePause: 1,
+          controls: {
+            up:'',
+            down:'',
+            toggle:'',
+            playText:'Play',
+            stopText:'Stop'
+          }
+      });
+    });
+    
+
+    $('.popup').hide();
+
+$('#helloworld').mouseenter(function(e) {
+    e.stopPropagation();
+    $('.popup').fadeIn(100);
+});
+$('#helloworld').mouseleave(function(e) {
+    e.stopPropagation();
+    $('.popup').fadeOut(100);
+});
+
+  $( document ).ready(function() {
+    var $affectedElements = $(".wrapper, #content, li, p, a, .container, #page"); // Can be extended, ex. $("div, p, span.someClass")
+
+ var counter_add=1;
+var counter_sub=1;
+// Storing the original size in a data attribute so size can be reset
+
+
+$affectedElements.each( function(){
+  var $this = $(this);
+  $this.data("orig-size", $this.css("font-size") );
+});
+
+
+$(".increase").click(function(){
+
+if(counter_add<3)
+{
+  changeFontSize(1);
+counter_add=counter_add+1;
+counter_sub=counter_sub-1;
+}
+})
+
+$(".decrease").click(function(){
+if(counter_sub<3)
+{
+  changeFontSize(-1);
+  counter_sub=counter_sub+1;
+counter_add=counter_add-1;
+}
+})
+
+$(".reset").click(function(){
+  $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , $this.data("orig-size") );
+        counter_add=1;
+      counter_sub=1;
+   });
+})
+
+function changeFontSize(direction){
+    $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , parseInt($this.css("font-size"))+direction );
+    });
+}
+});
+</script>
+
+
+<script type="text/javascript">
+        var $affectedElements = $("div, p, span.title, li, a, h2, strong"); // Can be extended, ex. $("div, p, span.someClass")
+
+// Storing the original size in a data attribute so size can be reset
+$affectedElements.each( function(){
+  var $this = $(this);
+  $this.data("orig-size", $this.css("font-size") );
+});
+
+$("#btn-increase").click(function(){
+  changeFontSize(1);
+})
+
+$("#btn-decrease").click(function(){
+  changeFontSize(-1);
+})
+
+$("#btn-orig").click(function(){
+  $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , $this.data("orig-size") );
+   });
+})
+
+function changeFontSize(direction){
+    $affectedElements.each( function(){
+        var $this = $(this);
+        $this.css( "font-size" , parseInt($this.css("font-size"))+direction );
+    });
+}
+</script> 
+
+ 
+<script type="module" src="https://static.cloudflareinsights.com/beacon.min.js/vce701823e78c4301a35b7e07294d87301792088814092" integrity="sha512-UKNk8GbxkABxKcXYuLkO16EleLGUkcvJWtpSNmExE0Too3ZaFAxTscNWEc1OdAv5/BikHawapSCaiD2XCmp+Bw==" data-cf-beacon='{"version":"2024.11.0","token":"b175461bfe36496181766cbc25bece67","r":1,"spa":2}' crossorigin="anonymous"></script>
+</body>
+
+</html>
