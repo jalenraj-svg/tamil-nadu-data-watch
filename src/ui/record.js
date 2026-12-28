@@ -34,9 +34,12 @@ function keyFacts(r){
   const tender=isTender(r),rows=[],add=(label,html)=>rows.push('<div><dt>'+esc(label)+'</dt><dd>'+html+'</dd></div>'),plain=(label,v)=>v&&add(label,esc(v)),
     money=(label,n)=>add(label,'<strong>'+esc(fmt(n))+'</strong>'+(n>=1e5?' <small>'+esc(exact(n))+'</small>':'')),read=(r.facts||[]).filter(f=>f.k==='amount');
   if(awarded(r)){plain(tr('Awarded to','ஒப்பந்தம் பெற்றவர்'),awardWinner(r));if(r.award_amount==null)plain(tr('Awarded value','ஒப்பந்தத் தொகை'),awardAmount(r));else money(tr('Awarded value','ஒப்பந்தத் தொகை'),r.award_amount);plain(tr('Award date','ஒப்பந்த முடிவுத் தேதி'),r.award_date?niceDate(r.award_date):missing())}
-  if(value(r)!=null)money(amountLabel(r),value(r));
+  if(value(r)!=null){
+    if(r.documentAmount?.status==='found'){const f=r.documentAmount;add(amountLabel(r),'<strong>'+esc(fmt(value(r)))+'</strong> '+pageLink(r,f)+'<small>'+esc(f.method==='ocr'?tr('Read from scan; digits and words or repeated figures agree. Check the original.','ஸ்கேன் செய்த ஆவணத்திலிருந்து படிக்கப்பட்டது; எண்களும் சொற்களும் அல்லது மீண்டும் வரும் தொகைகளும் பொருந்துகின்றன. அசலைச் சரிபார்க்கவும்.'):tr('Read from the official PDF, not the subject.','தலைப்பிலிருந்து அல்ல; அதிகாரப்பூர்வ PDF-இலிருந்து எடுக்கப்பட்டது.'))+'</small>')}
+    else money(amountLabel(r),value(r));
+  }
   else if(read.length)add(tr('Amount in the document','ஆவணத்தில் உள்ள தொகை'),read.map(f=>'<strong>'+esc(tr(f.en,f.ta||f.en))+'</strong> '+pageLink(r,f)).join('<br>'));
-  else if(tender||r.amountAmbiguous||!r.gazette&&!r.documentRecord)add(amountLabel(r),'<span class="muted">'+esc(displayValue(r))+'</span>');
+  else if(tender||r.amountAmbiguous||!r.gazette&&!r.documentRecord){const f=r.documentAmount;add(amountLabel(r),'<span class="muted">'+esc(displayValue(r))+'</span>'+(f?.pagesChecked?'<small>'+esc(tr(f.pagesChecked+' of '+(f.pagesTotal||'?')+' PDF pages read; no amount inferred.','PDF-இல் '+(f.pagesTotal||'?')+' பக்கங்களில் '+f.pagesChecked+' படிக்கப்பட்டன; தொகை ஊகிக்கப்படவில்லை.'))+'</small>':''));}
   if(tender&&!awarded(r)&&r.status!=='cancelled')plain(tr('Bid deadline','ஏலக் கடைசித் தேதி'),dateTime(r.closing_at)+(r.closing_at?' · '+closesIn(r.closing_at):''));
   plain(sourceDateLabel(r),r.documentRecord?recordDate(r):dateOf(r)&&niceDate(dateOf(r)));
   if(hasDept(r))plain(t('department'),dept(r));

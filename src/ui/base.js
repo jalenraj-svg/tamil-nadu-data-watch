@@ -23,7 +23,10 @@ const rid=r=>r.id||r.tender_id;
 const isTender=r=>!!r.tender_id;
 const title=r=>(lang==='ta'?r.titleTa:'')||r.short_name||r.shortTitle||r.title||r.ref;
 const value=r=>isTender(r)?r.value_inr:r.amount;
-const displayValue=r=>r.amountAmbiguous?tr('Multiple amounts — see order','பல தொகைகள் — ஆணையைக் காண்க'):value(r)==null&&!isTender(r)?tr('Not stated in the subject','தலைப்பில் குறிப்பிடப்படவில்லை'):fmt(value(r));
+// Missing from the subject is not the same as missing from the official document.
+const documentAmountStatus=r=>({pending:tr('PDF verification pending','PDF சரிபார்ப்பு நிலுவையில் உள்ளது'),partial:tr('PDF partly checked','PDF பகுதியளவு சரிபார்க்கப்பட்டது'),not_found:tr('No sanction located in PDF','PDF-இல் நிதி அனுமதித் தொகை கண்டறியப்படவில்லை'),review:tr('Amount needs PDF review','தொகையை PDF-இல் சரிபார்க்க வேண்டும்')})[r.documentAmount?.status];
+const displayValue=r=>r.amountAmbiguous?tr('Multiple amounts — see order','பல தொகைகள் — ஆணையைக் காண்க'):value(r)==null&&!isTender(r)?documentAmountStatus(r)||tr('Not stated in the subject','தலைப்பில் குறிப்பிடப்படவில்லை'):fmt(value(r));
+const documentAmountPage=r=>r.documentAmount?.status==='found'?tr('PDF p. '+r.documentAmount.page,'PDF பக். '+r.documentAmount.page):'';
 const bidValue=b=>b.quoted_value_inr??b.bid_value_inr??b.value_inr??b.quoted_value;
 const awardDate=r=>r.award_date?niceDate(r.award_date):tr('Award date unknown','ஒப்பந்த முடிவுத் தேதி தெரியவில்லை');
 const awarded=r=>isTender(r)&&r.status==='awarded';
