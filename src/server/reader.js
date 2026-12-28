@@ -23,8 +23,8 @@ function approvalStated(status,text){const t=text.replace(/\s+/g,' ');return APP
 // Tamil that slipped into the English line, and commas left at its end, are cut off.
 const englishOnly=s=>s.replace(/\s*(?:[,;:(–—][^,;:(–—]*)?[\u0b80-\u0bff][\s\S]*$/,'').replace(/[\s,;:]+$/,'');
 // Raised when the rules above change: what was read before is put right with them, without asking the model again.
-const STORY_RULES='-2';
-function settleStory(s,pages){const text=pages.map(p=>p.text||'').join('\n'),{status,...rest}=s,title=[englishOnly(s.title[0]),s.title[1]];return title[0]?{...rest,title,...(status&&approvalStated(status,text)?{status}:{})}:null}
+const STORY_RULES='-3';
+function settleStory(s,pages){const text=pages.map(p=>p.text||'').join('\n'),{status:said,...rest}=s,clean=x=>[englishOnly(x[0]),x[1]],title=clean(s.title),status=said&&clean(said);return title[0]?{...rest,title,...(status?.[0]&&approvalStated(status,text)?{status}:{})}:null}
 const PRAISE=/\b(historic|landmark|visionary|dream|proud|revolution\w*|milestone|golden|world[- ]class|great(?:er|est)?|boost\w*)\b/i;
 // The proposal compared with the document. Returns what is proved, and what a second reading should correct.
 function checkStory(raw,pages,record){
