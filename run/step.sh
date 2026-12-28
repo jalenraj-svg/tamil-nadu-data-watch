@@ -1,10 +1,3 @@
-cd run/out; rm -f ic-*
-get(){ r=$(curl -sS -L -m 60 -A 'TamilNaduDataWatch/1.0 (public-interest records explorer)' -o "$1" -w '%{http_code}\t%{size_download}\t%{content_type}\t%{url_effective}' "$2" 2>err); printf '%s\t%s\t%s\n' "$1" "$r" "$(tr '\n' ' ' <err)" >> result.tsv; }
-B=https://indiacode.gov.in
-get ic-robots $B/robots.txt; sleep 2
-get ic-config $B/assets/config.json; sleep 2
-get ic-root $B/; sleep 2
-get ic-main "$B/$(grep -o 'main\.[a-z0-9]*\.js' ic-root | head -1)"; sleep 2
-get ic-api $B/server/api; sleep 2
-get ic-search "$B/server/api/discover/search/objects?query=tamil%20nadu&dsoType=item&size=5"; sleep 2
-grep -oiE '.{0,200}(/server/api|rest:\{|"rest"|copyright|terms of use|terms-and|policy|baseUrl|\.gov\.in|\.nic\.in).{0,200}' ic-main | head -120 > ic-main-hits; ls -l ic-main > ic-main-size; rm -f ic-main err
+sudo apt-get install -y -q poppler-utils >/dev/null 2>&1
+cd run/out; rm -f ic-*; : > sample.txt; : > sample.tsv
+while IFS= read -r u; do r=$(curl -sS -L -m 60 --max-filesize 20000000 -A 'TamilNaduDataWatch/1.0 (public-interest records explorer)' -o /tmp/x.pdf -w '%{http_code} %{size_download}' "https://prsindia.org${u// /%20}" 2>&1); echo "$r $u" >> sample.tsv; { echo "=== $u"; pdftotext -l 2 -layout /tmp/x.pdf - 2>&1 | tr -s ' \n' | head -c 900; echo; } >> sample.txt; rm -f /tmp/x.pdf; sleep 10; done < ../sample-urls
