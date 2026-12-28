@@ -119,7 +119,7 @@ ctx.waitUntil(only?refresh(env,only):topUpAwards(env))},async fetch(req,env,ctx)
   if(u.pathname==='/api/gos')return listPage(env,'gos');
   if(u.pathname==='/api/gazette')return listPage(env,'gazette');
   if(u.pathname==='/api/tenders')return json(await tenderSearch(env,safeTenderParams(u)));
-  if(u.pathname.startsWith('/api/tender/')){let id=decodeURIComponent(u.pathname.slice(12));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return json({error:'Invalid tender ID'},400);try{let d=await (await fetchSource(TENDER_API+'/tenders/'+id)).json();return json({...d,...awardInfo(d),mode:'live archive'})}catch{let t=SEED.tenders.find(t=>t.tender_id===id);return t?json({...t,...awardInfo(t),bids:t.bids||[],award:null,mode:'independently captured snapshot'}):json({error:'Tender detail unavailable. Check official portal and try again.'},503)}}
+  if(u.pathname.startsWith('/api/tender/')){let id=decodeURIComponent(u.pathname.slice(12));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return json({error:'Invalid tender ID'},400);try{let d=await (await fetchSource(TENDER_API+'/tenders/'+id)).json();const h=await deadlineHistory(env,id);return json({...d,...awardInfo(d),mode:'live archive',...(h?{deadline_history:h}:{})})}catch{let t=SEED.tenders.find(t=>t.tender_id===id);return t?json({...t,...awardInfo(t),bids:t.bids||[],award:null,mode:'independently captured snapshot'}):json({error:'Tender detail unavailable. Check official portal and try again.'},503)}}
   if(u.pathname==='/api/status'){let a=await readCache(env,'last_attempt');return json({lastAttempt:a?.updated||null,sources:a?.data||{},planned:'Daily at 00:00 IST',automaticSocialPublishing:false,comparisonsEnabled:false,seedAsOf:'2026-12-28'})}
   if(u.pathname==='/api/corrections'&&req.method==='POST'){
     if(req.headers.get('origin')!==u.origin)return json({error:'Please submit from this website.'},403);
@@ -133,8 +133,6 @@ ctx.waitUntil(only?refresh(env,only):topUpAwards(env))},async fetch(req,env,ctx)
     const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO correction_submissions(id,created_at,record_ref,description,evidence_url) VALUES(?,?,?,?,?)').bind(id,new Date().toISOString(),record,description,evidence||null).run();return json({id,status:'pending'},201)
   }
   if(u.pathname==='/api/refresh'&&req.method==='POST'){let old=await readCache(env,'last_attempt');if(old?.data?.collectorVersion===COLLECTOR_VERSION&&Date.now()-Date.parse(old.updated)<1800000)return json({throttled:true,...old.data});return json(await refresh(env))}
-  if(u.pathname==='/app.js')return new Response(APP,{headers:{'content-type':'text/javascript; charset=utf-8'}});
-  if(u.pathname==='/style.css')return new Response(STYLE,{headers:{'content-type':'text/css; charset=utf-8'}});
   if(u.pathname==='/favicon.ico')return new Response(null,{status:204});
   return new Response(PAGE,{headers:{'content-type':'text/html; charset=utf-8','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'}});
 }catch(e){return json({error:'Service temporarily unavailable',detail:str(e.message).slice(0,150)},503)}}}

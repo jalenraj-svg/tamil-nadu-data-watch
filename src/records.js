@@ -3,7 +3,7 @@ const GO_PORTAL='https://www.tn.gov.in/go.php',GO_DEPTS='https://www.tn.gov.in/g
 const DEPTS={1:'Social Justice',2:'Agriculture - Farmers Welfare',3:'Animal Husbandry, Dairying, Fisheries and Fishermen Welfare',4:'BC, MBC & Minorities Welfare',5:'Co-operation, Food and Consumer Protection',6:'Commercial Taxes and Registration',7:'Energy',8:'Environment, Climate Change and Forests',9:'Finance',10:'Handlooms, Handicrafts, Textiles and Khadi',11:'Health and Family Welfare',12:'Higher Education',13:'Highways and Minor Ports',14:'Home, Prohibition and Excise',15:'Housing and Urban Development',16:'Industries, Investment Promotion & Commerce',17:'Artificial Intelligence, Information Technology and Digital Services',18:'Labour Welfare and Skill Development',19:'Law',21:'Municipal Administration and Water Supply',22:'Human Resources Management',23:'Planning and Development',24:'Public',26:'Revenue and Disaster Management',27:'Rural Development and Panchayat Raj',28:'School Education',29:'Micro, Small and Medium Enterprises',30:'Social Welfare and Women Empowerment',31:'Tamil Development and Information',32:'Tourism, Culture and Special Initiatives',33:'Transport',34:'Youth Welfare and Sports Development',35:'Welfare of Differently Abled Persons',38:'Public (Elections)',41:'Special Programme Implementation',42:'Public Works',44:'Water Resources',45:'Natural Resources',46:'Hindu Religious and Charitable Endowments'};
 const GAZETTE_FIRST_YEAR=2008,TENDER_FIRST_YEAR=2010,WATCH_PAGES=100;
 // The free plan allows 100,000 row writes a day. Backfill stops at this many so that nightly updates always fit.
-const WRITE_BUDGET=70000;
+const WRITE_BUDGET=80000;
 const slug=s=>str(s).toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');
 const plain=s=>unentity(str(s).replace(/<[^>]*>/g,' ')).replace(/\s+/g,' ').trim();
 const deptName=s=>str(s).replace(/\s+/g,' ').replace(/\s*,\s*/g,', ').replace(/\s+(Department|Dept\.?)\.?$/i,'').trim()||'Not stated';
@@ -164,19 +164,21 @@ async function searchRecords(env,p){
   if(grp)where.push('r.grp='+bind(grp));if(/^[a-z]{2,15}$/.test(kind||''))where.push('r.kind='+bind(kind));
   if(p.get('dept'))where.push('r.dept='+bind(p.get('dept').slice(0,150)));
   if(isDate(p.get('from')))where.push('r.date>='+bind(p.get('from')));if(isDate(p.get('to')))where.push('r.date<='+bind(p.get('to')));
-  const filtered=where.length?' WHERE '+where.join(' AND '):'',simple=grp&&where.length===1;
-  const exporting=p.get('export')==='1',limit=Math.max(1,Math.min(exporting?500:50,Number(p.get('limit'))||20)),offset=Math.max(0,Math.min(100000,Math.floor(Number(p.get('offset'))||0)));
-  const countArgs=args.slice();
+  const exporting=p.get('export')==='1',after=Math.max(0,Math.floor(Number(p.get('after'))||0)),countWhere=where.slice(),countArgs=args.slice();
+  // Downloads continue from the last record's number, which avoids rereading earlier pages.
+  if(exporting)where.push('r.n>'+bind(after));
+  const filtered=where.length?' WHERE '+where.join(' AND '):'',simple=grp&&countWhere.length===1;
+  const limit=Math.max(1,Math.min(exporting?500:50,Number(p.get('limit'))||20)),offset=Math.max(0,Math.min(100000,Math.floor(Number(p.get('offset'))||0)));
   const best=f.numbers.length&&!exporting?"(' '||replace(replace(replace(r.ref,'.',' '),')',' '),'/',' ')||' ' LIKE "+bind('% '+f.numbers[0]+' %')+') DESC,':'';
-  const list=env.DB.prepare('SELECT r.* FROM '+from+filtered+' ORDER BY '+best+'r.date DESC,r.n LIMIT '+limit+' OFFSET '+offset).bind(...args);
+  const list=env.DB.prepare('SELECT r.* FROM '+from+filtered+(exporting?' ORDER BY r.n LIMIT '+limit:' ORDER BY '+best+'r.date DESC,r.n LIMIT '+limit+' OFFSET '+offset)).bind(...args);
   let count=null,groups;const saved=simple?(await readCache(env,'home'))?.data:null;
   const statements=[list];
   if(saved)count=Object.entries(saved.years).filter(([k])=>(grp==='g')===['extraordinary','ordinary'].includes(k)).reduce((n,[,v])=>n+v.count,0);
-  else if(p.get('count')!=='0')statements.push(env.DB.prepare('SELECT count(*) c FROM '+from+filtered).bind(...countArgs));
+  else if(!after)statements.push(env.DB.prepare('SELECT count(*) c FROM '+from+(countWhere.length?' WHERE '+countWhere.join(' AND '):'')).bind(...countArgs));
   if(f.match&&p.get('groups')==='1')statements.push(env.DB.prepare('SELECT r.grp,count(*) c FROM '+from+' WHERE '+scope.join(' AND ')+' GROUP BY 1').bind(...scopeArgs));
-  const rs=await env.DB.batch(statements);if(statements.length>1&&count===null&&p.get('count')!=='0')count=rs[1].results[0].c;
+  const rs=await env.DB.batch(statements);if(!saved&&!after)count=rs[1].results[0].c;
   if(p.get('groups')==='1'&&f.match)groups=Object.fromEntries(rs.at(-1).results.map(g=>[g.grp==='g'?'gazette':'orders',g.c]));
-  return {count,results:rs[0].results.map(shape),...(groups?{groups}:{})};
+  return {count,...(exporting?{after:rs[0].results.at(-1)?.n||after}:{}),results:rs[0].results.map(shape),...(groups?{groups}:{})};
 }
 const significant=s=>new Set(str(s).toLowerCase().split(/[^a-z]+/).filter(w=>w.length>3&&!['department','welfare','development','management'].includes(w)));
 const sameDept=(a,b)=>{const x=significant(a),y=significant(b);for(const w of x)if(y.has(w))return true;return false};
@@ -219,6 +221,7 @@ async function deadlines(env,p){
   const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+' LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,min(done_at) f FROM jobs WHERE kind='watch'")]);
   return {count:total.results[0].c,updated:last.results[0].d,watchingSince:last.results[0].f,results:list.results.map(t=>({tender_id:t.tender_id,title:t.title,organisation:t.org,value_inr:t.value,published_at:t.published_at,closing_at:t.closing_at,first_closing_at:t.first_closing_at,deadline_changed_at:t.changed_at,notices:t.notices,status:'live'}))};
 }
+async function deadlineHistory(env,id){try{const w=await env.DB.prepare('SELECT first_closing_at,closing_at,changed_at FROM tender_watch WHERE tender_id=? AND changed_at IS NOT NULL').bind(id).first();return w?{first:w.first_closing_at,current:w.closing_at,noticed:w.changed_at}:null}catch{return null}}
 // Routes for this module; null lets the main handler continue.
 async function recordRoutes(req,env,u){
   const path=u.pathname;
@@ -231,7 +234,7 @@ async function recordRoutes(req,env,u){
   const sm=path.match(/^\/sitemap-(\d{1,3})\.xml$/);if(sm)return sitemap(env,u.origin,Number(sm[1]));
   const old=path==='/'&&u.searchParams.get('record');
   if(old)return Response.redirect(u.origin+'/record/'+(u.searchParams.get('type')==='tender'?'tender/':'')+encodeURIComponent(old),302);
-  if(path.startsWith('/record/tender/')){const id=decodeURIComponent(path.slice(15));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return recordPage(u.origin,path,null,'tender',404);let r=null;try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();r={...r,...awardInfo(r),mode:'live archive'}}catch{}return recordPage(u.origin,path,r,'tender')}
+  if(path.startsWith('/record/tender/')){const id=decodeURIComponent(path.slice(15));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return recordPage(u.origin,path,null,'tender',404);let r=null;try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();const h=await deadlineHistory(env,id);r={...r,...awardInfo(r),mode:'live archive',...(h?{deadline_history:h}:{})}}catch{}return recordPage(u.origin,path,r,'tender')}
   if(path.startsWith('/record/')){const r=await getRecord(env,decodeURIComponent(path.slice(8)));return recordPage(u.origin,r?'/record/'+encodeURIComponent(r.id):path,r,r?.gazette?'gazette':'go',r?200:404)}
   return null;
 }
