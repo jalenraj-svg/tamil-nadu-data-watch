@@ -1,0 +1,1 @@
+2025 {"listed":878,"files":877,"fetched":877,"bytes":271156397,"read_ms":24669,"fetch_ms":711721,"ocr":0,"left":0,"official":801,"partial":71,"conflict":6,"unread":0} 
