@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_ist": "2026-12-28T19:01:34+05:30",
+ "generated_ist": "2026-12-28T19:08:13+05:30",
  "report_status": "complete",
  "daily_limit": 5,
  "instructions": "See automation/README.md. Topic illustrations first: each one serves thousands of records.",
@@ -207,23 +207,6 @@
     "max_kb": 300
    },
    "priority": 12,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:public",
-   "kind": "topic",
-   "topic": "public",
-   "title_en": "Public administration",
-   "title_ta": "பொது நிர்வாகம்",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about public administration in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/public.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 13,
    "readiness": "ready"
   }
  ],
