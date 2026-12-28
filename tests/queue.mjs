@@ -32,7 +32,17 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
 { // Fair share: what one side does not need goes to the other, and urgent lists are never held back by it.
   const g={kind:'go',prio:1},t={kind:'watch',prio:1},d={kind:'docs',prio:4},n={kind:'go',prio:0};
   assert.equal(w.takeNext([g,t],{go:300,watch:90}),t);assert.equal(w.takeNext([t,g],{go:300,watch:110}),g);assert.equal(w.takeNext([g,d],{go:9e9}),g);assert.equal(w.takeNext([n,t],{go:9e9}),n);
+  const f={kind:'import',prio:2},f0={kind:'import',prio:0};assert.equal(w.takeNext([g,t,f],{go:300,import:190,watch:110}),f);assert.equal(w.takeNext([g,t,f],{go:300,import:210,watch:110}),g);assert.equal(w.takeNext([f0,g],{import:300}),g,'a file cannot jump the line by its priority');
   const night=RealDate.parse('2026-12-29T18:31:00Z'),b=85000/SCALE;assert.equal(w.allowance(RealDate.parse('2026-12-29T00:00:00Z')),b/10);assert.equal(w.allowance(night),b,'all of it is allowed before midnight in India, and no more');
+}
+{ // Imported files share the day with orders and tenders, stop with the backfill, and never touch the nightly reserve. Nothing runs above the day's last limit.
+  const x=open();clock=RealDate.parse('2026-12-29T14:30:00Z');const kinds=[];for(let i=0;i<70;i++){job(x,'go:'+i+':2020','go',String(i),2020,1);job(x,'watch:'+i,'watch',String(i),null,1)}for(let i=0;i<8;i++)job(x,'import:'+i,'import',String(i),null,2);
+  w.JOBS.import=async()=>({bytes:10,writes:200,listed:60,stored:60,due:'9999'});for(let i=0;i<3;i++,clock+=60000)kinds.push(...await w.runQueue(x.env));assert.deepEqual([...new Set(kinds.map(n=>n.split(':')[0]))].sort(),['go','import','watch']);
+  const only=async n=>{x.db.exec("UPDATE jobs SET due='9999'");x.db.exec("UPDATE jobs SET due='2026-01-01',prio=0 WHERE name IN ('import:7','go:69:2020')");x.db.prepare("UPDATE source_cache SET body=? WHERE name='writes'").run(JSON.stringify({day:'2026-12-29',n}));clock+=60000;return w.runQueue(x.env)};
+  assert.deepEqual(await only(85000/SCALE+1),['go:69:2020']);assert.deepEqual(await only(97001),[]);
+}
+{ // Two runs that reach one list together: one of them reads it.
+  const x=open();job(x,'go:3:2024','go','3',2024,1);calls=[];const both=await Promise.all([w.runQueue(x.env),w.runQueue(x.env)]);assert.equal(calls.filter(c=>c==='/go.php').length,1,JSON.stringify(both));assert.equal(one(x,'SELECT count(*) c FROM records').c,29);
 }
 { // A server that does not answer rests for longer and longer; the others go on. It is asked once after each rest.
   const x=open();clock=RealDate.parse('2026-12-30T06:00:00Z');for(let i=0;i<16;i++)job(x,'go:'+i+':2024','go',String(i),2024,1);for(let i=0;i<6;i++)job(x,'watch:'+i,'watch',String(i),null,1);

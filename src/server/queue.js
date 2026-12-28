@@ -1,16 +1,20 @@
 // The queue's memory, one row called "writes": rows written today, the jobs to do next, sources that need a rest, and when a job last ran.
 // Choosing the next jobs means reading every waiting one, so the choice is kept for some minutes instead of made each minute.
 const PLAN_FOR=600000,PLAN_SIZE=200,RUN_LISTS=6,ALWAYS=['tcount','depts','links','site'],RUNNING='running';
-// While both wait, order lists get three quarters of the backfill's row writes and open tenders one quarter. What one does not need goes to the other.
-const SHARE={go:3,watch:1};
+// While all wait, order lists get half of the backfill's row writes, files from the import inbox a third and open tenders a sixth.
+// What one does not need goes to the others. Imported files belong to the backfill whatever priority they ask for.
+const SHARE={go:3,import:2,watch:1};
+// Nothing is collected beyond this many writes, so that readers' correction reports and saved searches always have room below the free limit.
+const DAY_STOP=97000;
+const isBackfill=j=>j.kind==='import'||j.prio>0&&!ALWAYS.includes(j.kind),line=j=>j.kind==='import'?1:j.prio;
 // Lists that come from one server share its bad days.
 const SERVER_OF={go:'portal',docs:'portal',depts:'portal',circular:'portal',extraordinary:'gazette',ordinary:'gazette',watch:'archive',tcount:'archive',outcome:'archive'},serverOf=name=>SERVER_OF[name.split(':')[0]]||name;
 // The backfill's allowance grows through the day, from a tenth at 05:30 IST (when Cloudflare's counter starts again) to all of it at about 20:00.
 // The rest of the free limit, 15,000 rows, stays for the nightly update.
 const allowance=(at=Date.now())=>Math.round(WRITE_BUDGET*Math.min(1,.1+at%DAY/(16*3600000)));
 const backoff=tries=>later(Math.min(DAY,180000*2**tries));
-// Next in line; between orders and tenders of equal priority, the one further below its share.
-function takeNext(list,by){let at=0;const first=list[0];if(first.prio>0&&SHARE[first.kind])for(const k in SHARE){const i=list.findIndex(j=>j.kind===k&&j.prio===first.prio);if(i>=0&&(by[k]||0)/SHARE[k]<(by[list[at].kind]||0)/SHARE[list[at].kind])at=i}return list.splice(at,1)[0]}
+// Next in line; between orders, imported files and tenders of equal priority, the one further below its share.
+function takeNext(list,by){let at=0;const first=list[0];if(line(first)>0&&SHARE[first.kind])for(const k in SHARE){const i=list.findIndex(j=>j.kind===k&&line(j)===line(first));if(i>=0&&(by[k]||0)/SHARE[k]<(by[list[at].kind]||0)/SHARE[list[at].kind])at=i}return list.splice(at,1)[0]}
 // Every minute: a few due jobs, limited by number and page size so that each run stays within the free allowance.
 async function runQueue(env){
   const now=new Date().toISOString(),day=now.slice(0,10),state=(await readCache(env,'writes'))?.data||{},same=state.day===day,used=same?state.n:0,by=same&&state.by||{},rest=state.rest||{},paused=used>WRITE_BUDGET||(state.size||0)>STORAGE_LIMIT,most=allowance();
@@ -18,7 +22,7 @@ async function runQueue(env){
   // An empty plan is looked at again each minute, which costs nothing when nothing is due. While the backfill is paused, much is due but may not run.
   // Lists never read come before those read once, the newest year first, for every department alike.
   if(!(state.planAt>later(-PLAN_FOR))||paused!==!!state.paused||!plan.length&&!paused){chosen=true;
-    plan=(await env.DB.prepare('SELECT name FROM (SELECT name,prio,year,row_number() OVER (PARTITION BY kind ORDER BY prio,done_at IS NOT NULL,year DESC,CAST(part AS INTEGER),name) k FROM jobs WHERE due<=?1'+(paused?" AND (prio=0 OR kind IN ('"+ALWAYS.join("','")+"'))":'')+') WHERE k<=60 ORDER BY prio,k,year DESC LIMIT '+PLAN_SIZE).bind(now).all()).results.map(r=>r.name);
+    plan=(await env.DB.prepare('SELECT name FROM (SELECT name,kind,prio,year,row_number() OVER (PARTITION BY kind ORDER BY prio,done_at IS NOT NULL,year DESC,CAST(part AS INTEGER),name) k FROM jobs WHERE due<=?1'+(paused?" AND kind<>'import' AND (prio=0 OR kind IN ('"+ALWAYS.join("','")+"'))":'')+') WHERE k<=60 ORDER BY CASE kind WHEN \'import\' THEN 1 ELSE prio END,k,year DESC LIMIT '+PLAN_SIZE).bind(now).all()).results.map(r=>r.name);
     if(!plan.length&&!paused&&!await env.DB.prepare('SELECT 1 FROM jobs LIMIT 1').first()){await seedJobs(env);return ['seeded']}}
   // The date is checked again here: a job that is done has a later one. Lists of a resting server are chosen again after its rest.
   const awake=n=>!(rest[serverOf(n)]?.until>now),next=plan.filter(awake).slice(0,30),order=new Map(next.map((n,i)=>[n,i]));
@@ -30,12 +34,13 @@ async function runQueue(env){
     const j=takeNext(list,by),server=serverOf(j.name);
     // One unanswered request is enough for this run: the time goes to the other servers.
     if(down.has(server))continue;
-    if(j.prio>0&&!ALWAYS.includes(j.kind)&&(used+writes>most||size>STORAGE_LIMIT))continue;
+    if(used+writes>DAY_STOP||isBackfill(j)&&(used+writes>most||size>STORAGE_LIMIT))continue;
     waiting.delete(j.name);
     // Marked before the reading starts. A mark still there means that run was cut off (or is not finished): the list waits and the others go on.
     if(j.error===RUNNING){await save('due=?,error=?',backoff(Math.max(0,j.tries-1)),'The last reading was cut off',j.name);report.push(j.name+' cut off');continue}
     if(!JOBS[j.kind]){await save('due=?,tries=0','9999',j.name);continue}
-    ran++;const before=writes;await save('tries=tries+1,error=?',RUNNING,j.name);
+    // The mark is also the claim: when two runs reach one list together, only the first changes the row and reads it.
+    const before=writes,claim=await env.DB.prepare('UPDATE jobs SET tries=tries+1,error=?1 WHERE name=?2 AND error IS NOT ?1').bind(RUNNING,j.name).run();if(!written(claim))continue;writes+=written(claim);ran++;
     try{const r=await JOBS[j.kind](env,j);bytes+=r.bytes;writes+=r.writes||0;const due=r.due||(j.kind==='depts'?later(7*DAY):j.kind==='watch'?nextNight(15):nextDue(j.year));if(r.same)tally.pages_unchanged++;else if(r.stats){tally.pages_read++;for(const k of ['added','updated','unchanged','duplicates'])tally[k]+=r.stats[k]}
       await (r.same?save('due=?,tries=0,error=NULL,done_at=?',due,now,j.name):save('due=?,tries=0,error=NULL,done_at=?,listed=?,stored=?,hash=?,note=?',due,now,r.listed,r.stored,r.hash||null,r.note?JSON.stringify(r.note):null,j.name));delete rest[server];if(due<=new Date().toISOString())waiting.add(j.name);report.push(j.name)} // asks to go on at once
     catch(e){bytes+=50000;await save('due=?,error=?',backoff(j.tries),str(e.message).slice(0,150)||'Failed',j.name);report.push(j.name+' failed');
