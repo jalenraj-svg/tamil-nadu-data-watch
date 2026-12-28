@@ -1,7 +1,8 @@
 // Verification statuses and the queue that compares third-party facts with official documents.
-// official: an official list says so. pending: only a third party says so. partial: the official document opens but its facts are not compared yet,
-// or a third party adds a fact that the official list lacks. conflict: sources differ. unavailable: the official document could not be reached.
-const VSTATES=['official','pending','partial','conflict','unavailable'],LARGE_AMOUNT=1e9,GIVE_UP=4,NEVER='9999';
+// listed: an official list says so, the document itself is not compared yet. official: number, date, amount and subject were found in the official document.
+// pending: only a third party says so. partial: some facts are confirmed, the others are not. conflict: sources, or the list and its document, differ.
+// unavailable: the official document could not be reached. A link that opens is noted, but it never changes a status by itself.
+const VSTATES=['listed','official','pending','partial','conflict','unavailable'],LARGE_AMOUNT=1e9,GIVE_UP=4,NEVER='9999';
 const noSchema=e=>/no such (table|column)/i.test(e.message);
 // One spelling for the many forms of one address: http or https, www, capitals in the host, a closing slash, %20.
 function linkKey(url){try{const u=new URL(url);let p=u.pathname;try{p=decodeURIComponent(p)}catch{}return u.host.replace(/^www\./,'')+p.replace(/\s+/g,' ').replace(/\/+$/,'')+u.search}catch{return null}}
@@ -19,11 +20,30 @@ function noted(main,notes){const all=notes.map(([,x])=>compareFacts(main,x)),of=
 // The answer for one record or tender. q is its row in the queue, when known. fields: the facts that differ, or are not confirmed yet.
 function verification(r,q=null){
   if(r.verification)return r.verification;
-  const third=!!r.tender_id||isThird(r),status=VSTATES.includes(r.vstate)&&!(third&&r.vstate==='official')?r.vstate:third?'pending':'official',out={status};
-  if(q?.checked_at)out.checkedAt=q.checked_at;
+  const third=!!r.tender_id||isThird(r),status=['partial','conflict','unavailable'].includes(r.vstate)?r.vstate:third?'pending':'listed',out={status};
+  if(q?.checked_at)out.linkOpenedAt=q.checked_at;
   if(q&&(status==='conflict'||status==='partial')){const notes=notesOf(q),n=noted(r,notes);if(n?.status===status){out.fields=n.fields;out.values=notes.flatMap(([origin,x])=>n.fields.filter(k=>x[k]!=null).map(field=>({field,value:x[field],origin})))}}
   return out;
 }
+// Adds the comparison with the document (scripts/check-documents.mjs), when it was made for the record as it stands now.
+// "docRef" in the reviewed notes means that a person read the number in the original: the list's number is then the known mistake, not an open question.
+function withDocument(v,x,rev,ref,date){const c=x.check;if(!c||c.rev!==rev||c.s==='unread')return v;
+  const settled=x.docRef&&c.f.ref==='differs'&&goKey(x.docRef,date.slice(0,4))===goKey(c.docRef,date.slice(0,4)),f=settled?{...c.f,ref:'ok'}:c.f,all=Object.values(f),s=all.includes('differs')?'conflict':all.every(k=>k==='ok'||k==='none')?'official':'partial';
+  return {...v,status:v.status==='conflict'?'conflict':s,facts:f,checkedAt:c.on,method:c.m,...(c.docRef?{documentRef:c.docRef}:{}),...(c.docDate?{documentDate:c.docDate}:{}),...(settled?{listRef:ref}:{})}}
+// Official records whose documents should be compared next, prepared once a day for the Documents workflow: priority announcements, then the
+// largest amounts, orders before the Gazette, newest first. A document that could not be read is tried again after 3, 6, 12 … days.
+const CHECKABLE="r.kind IN ('go','letter','extraordinary') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
+async function documentsToCheck(env,most=150){
+  const first=((await readCache(env,'priority'))?.data?.results||[]).map(r=>r.id),today=todayIST();
+  const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=json_extract(r.extra,'$.check.on')) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most*2).all();
+  return results.filter(r=>officialLink(r.source)).map(r=>({s:shape(r),x:r.extra?JSON.parse(r.extra).check:null})).filter(({s,x})=>!x||x.s==='unread'||x.rev!==s.rev).slice(0,most)
+    .map(({s})=>Object.fromEntries(['id','ref','title','date','amount','recordType','edition','issueNumber','source','rev'].filter(k=>s[k]!=null).map(k=>[k,k==='ref'?s.verification.listRef||s.ref:s[k]])));
+}
+// Stores new comparisons, one write for each record whose result changed.
+async function storeChecks(env,rows){
+  if(!rows.length)return 0;const old=new Map((await env.DB.prepare("SELECT id,json_extract(extra,'$.check.tries') t,json_extract(extra,'$.check.on') d FROM records WHERE id IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(rows.map(r=>r.id))).all()).results.map(r=>[r.id,r]));
+  const list=rows.filter(r=>old.has(r.id)&&!(r.s==='unread'&&old.get(r.id).d===r.on)).map(({id,...c})=>{if(c.s==='unread'){c.tries=(old.get(id).t||0)+1;c.next=nextDay(c.on,Math.min(60,3*2**(c.tries-1)))}return {id,c}});
+  return written(await env.DB.prepare("UPDATE records SET extra=j.x FROM (SELECT r.n,json_set(coalesce(r.extra,'{}'),'$.check',json(v.value->'c')) x FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id') j WHERE records.n=j.n AND records.extra IS NOT j.x").bind(JSON.stringify(list)).run())}
 // The same with the date of the last check and the differing facts, for a record's own page.
 async function verificationOf(env,r){let q=null;try{q=await env.DB.prepare('SELECT checked_at,result FROM verify_queue WHERE record_id=?').bind(r.id).first()}catch(e){if(!noSchema(e))throw e}return verification(r,q)}
 // 0 priority announcements, 1 large amounts and conflicts, 2 awards, 3 the rest. The party in office is never an input.
@@ -66,7 +86,7 @@ async function runVerify(env,limit=20){
   const states=[],finish=(r,link)=>{
     const third=isThird(r),n=noted(r,notesOf(r)),bad=link==='gone'||link==='failed',tries=bad?r.tries+1:0,gap=bad?Math.min(30,2**r.tries):Math.min(360,Math.max(30,r.checked_at?2*(Date.now()-Date.parse(r.checked_at))/DAY:0));
     // An official fact stays official while its site is merely slow; only a document that is clearly gone, several times, changes that.
-    const lost=bad&&tries>=GIVE_UP&&(third||link==='gone'),v=n?.status==='conflict'?'conflict':lost?'unavailable':bad?(r.vstate==='conflict'?null:r.vstate):n?.status||(third&&link==='ok'?'partial':null);
+    const lost=bad&&tries>=GIVE_UP&&(third||link==='gone'),v=n?.status==='conflict'?'conflict':lost?'unavailable':bad?(r.vstate==='conflict'?null:r.vstate):n?.status||null;
     if((v??null)!==(r.vstate??null)){states.push({id:r.id,v:v??null,force:1});done.changed++}
     ends.push({id:r.id,due:later(gap*DAY),tries,link,...(bad?{}:{at:now})})};
   await Promise.all(Array.from({length:4},async()=>{for(let r;r=queue.shift();){

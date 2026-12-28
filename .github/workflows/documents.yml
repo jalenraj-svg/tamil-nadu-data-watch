@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/read-documents.mjs", "scripts/publish-tested.sh", ".github/workflows/documents.yml"]
+    paths: ["scripts/read-documents.mjs", "scripts/check-documents.mjs", "scripts/publish-tested.sh", ".github/workflows/documents.yml"]
 permissions:
   contents: write
   actions: write # starts the checks that main requires
@@ -14,7 +14,7 @@ concurrency: documents
 jobs:
   read:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 65
     steps:
       - uses: actions/checkout@v7
         with: { fetch-depth: 0 }
@@ -22,9 +22,12 @@ jobs:
         with: { node-version: 22 }
       - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-tam
       - run: node scripts/read-documents.mjs
+      # Compares up to 120 records with their own PDFs. A failure here must not lose the text saved above.
+      - run: node scripts/check-documents.mjs
+        continue-on-error: true
       - name: Save new text
         run: |
-          git add data/documents
+          git add data/documents public/checks
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

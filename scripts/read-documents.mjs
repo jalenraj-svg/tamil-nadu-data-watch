@@ -27,9 +27,9 @@ const run=async(cmd,args)=>(await promisify(execFile)(cmd,args.map(String),{enco
 export const withText=({text,...rest},add)=>({...rest,...add,text});
 // Several pages at once, one processor each, which is faster than one page on all of them. "have" holds pages read on an earlier night.
 // A page that cannot be read is named as such and does not stop the others. Pages left when the time is up are read next time.
-export async function readPdf(file,work,have=[],until=Infinity,workers=os.availableParallelism()){
+export async function readPdf(file,work,have=[],until=Infinity,workers=os.availableParallelism(),most=MAX_PAGES){
   const total=+(await run('pdfinfo',[file])).match(/Pages:\s+(\d+)/)[1],pages=have.filter(p=>p.method!=='failed'),known=new Set(pages.map(p=>p.page)),todo=[];
-  for(let n=1;n<=Math.min(total,MAX_PAGES);n++)if(!known.has(n))todo.push(n);
+  for(let n=1;n<=Math.min(total,most);n++)if(!known.has(n))todo.push(n);
   await Promise.all(Array.from({length:Math.min(workers,todo.length)},async()=>{for(let n;Date.now()<until&&(n=todo.shift());)pages.push(await readPage(file,work,n))}));
   return {total,pages:pages.sort((a,b)=>a.page-b.page),more:todo.length};
 }

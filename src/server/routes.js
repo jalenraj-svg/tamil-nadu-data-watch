@@ -1,6 +1,6 @@
 // Documents waiting to be read, for the text-extraction workflow: the priority list only.
 async function priorityDocument(env,id,method='GET'){
-  const d=(await readCache(env,'priority'))?.data,r=[...(d?.results||[]),...(d?.sanctions||[])].find(x=>x.id===id);if(!r)return json({error:'Only documents on the priority list are available here.'},404);
+  const d=(await readCache(env,'priority'))?.data,r=[...(d?.results||[]),...(d?.sanctions||[])].find(x=>x.id===id)||((await readCache(env,'to_check'))?.data?.results||[]).find(x=>x.id===id);if(!r)return json({error:'Only documents on the priority list are available here.'},404);
   if(!allowedLink(r.source))return json({error:'Not an official address.'},404);
   const f=await fetch(r.source,{method,headers:{'User-Agent':AGENT},signal:AbortSignal.timeout(25000)});if(!f.ok)return json({error:'Source HTTP '+f.status},502);
   // A redirect may not lead away from the official sites, and an error page is not a document.
@@ -22,6 +22,7 @@ async function recordRoutes(req,env,u){
   if(card){const id=decodePath(card[2]);let r=null;if(card[1]){if(/^[a-zA-Z0-9_-]{1,100}$/.test(id))try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();r={...r,...awardInfo(r)}}catch{}}else r=await getRecord(env,id,false);
     if(!r)return json({error:'Record not found.'},404);const tag='"'+revision(r)+(u.searchParams.get('lang')==='ta'?'t':'e')+'"',headers={'content-type':'image/svg+xml; charset=utf-8','cache-control':'public, max-age=86400','etag':tag,'x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src data:"};
     return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta'),{headers})}
+  if(path==='/api/documents-to-check')return storedJson(env,'to_check',300);
   if(path==='/api/sources')return json(sourceList(),200,3600);
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
   if(path==='/api/deadlines')return json(await deadlines(env,u.searchParams),200,300);
