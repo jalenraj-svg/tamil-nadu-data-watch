@@ -331,7 +331,7 @@ async function route(){
   if(m){if(embedded){const x=JSON.parse(embedded.textContent);embedded.remove();embedded=null;currentRecord=x.record;currentKind=x.kind;choose('detail',false);return renderDetail()}return detail(decodeURIComponent(m[2]),m[1]?'tender':'go',false)}
   if(p.get('record'))return detail(p.get('record'),p.get('type')||'go',false);
   const view=[...browseViews,'coverage','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';
-  if(browseViews.includes(view)){await loadHome();clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);
+  if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view))await loadHome();clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);
     for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=p.get(k)||'';if(id==='department'&&v&&![...el.options].some(o=>o.value===v))el.add(new Option(deptLabel(v),v));el.value=v}
     page=Math.max(0,(Number(p.get('page'))||1)-1);searching=!!(p.get('q')||p.get('dept')||p.get('org')||p.get('gov'));return choose(view,false,true)}
   choose(view,false)}
