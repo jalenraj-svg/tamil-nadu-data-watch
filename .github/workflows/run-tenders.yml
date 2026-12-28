@@ -1,0 +1,32 @@
+name: Tender summaries
+# Temporary and never merged. Reads the archive's own bulk file once and keeps it in the runner's cache, so that later runs do not ask again.
+on:
+  push:
+    branches: ["claude/run-tenders"]
+    paths: ["run/**", ".github/workflows/run-tenders.yml"]
+permissions:
+  contents: write
+concurrency: run-tenders
+jobs:
+  summary:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v4
+        with: { node-version: 24 }
+      - id: file
+        uses: actions/cache@v4
+        with: { path: bulk, key: reclaim-tenders-1 }
+      - if: steps.file.outputs.cache-hit != 'true'
+        run: |
+          mkdir -p bulk; UA='TamilNaduDataWatch/1.0 (public-interest records explorer)'; H=https://tenders.reclaimchennai.city
+          curl -sS -L -m 30 -A "$UA" -o bulk/robots.txt -w '%{http_code} robots\n' $H/robots.txt > bulk/log.txt 2>&1; sleep 1
+          curl -sS -L -m 60 -A "$UA" -o bulk/manifest.json -w '%{http_code} manifest\n' https://api.reclaim.city/tenders/v1/bulk >> bulk/log.txt 2>&1; sleep 1
+          curl -sS -L -f -m 900 -A "$UA" -o bulk/tenders.csv.gz -w '%{http_code} %{size_download} %{time_total}s\n' $H/bulk/v1/tenders.csv.gz >> bulk/log.txt 2>&1
+          sha256sum bulk/tenders.csv.gz >> bulk/log.txt
+      - run: |
+          cp bulk/robots.txt bulk/manifest.json bulk/log.txt run/ || true
+          sh run/steps.sh > run/out.txt 2>&1 || echo FAILED >> run/out.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add run; git commit -qm "Results"; git push -q
