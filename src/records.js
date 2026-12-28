@@ -156,7 +156,9 @@ async function buildCoverage(env,working=false){
   const variants={o:{},g:{}},totals={o:{},g:{}};for(const d of rawDepts){const name=canonDept(d.dept);(variants[d.grp][name]??=[]).push(d.dept);totals[d.grp][name]=(totals[d.grp][name]||0)+d.c}
   await writeCache(env,'deptmap',variants);
   const depts=['o','g'].flatMap(grp=>Object.entries(totals[grp]).filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,150).map(([dept,c])=>({grp,dept,c})));
-  const data={working,years,depts,latest:{orders:latestO.map(shape),gazette:latestG.map(shape)},watch:watch[0],
+  // Newest open tenders from the copy refreshed every three hours, so the home page never waits for the archive.
+  const copy=await readCache(env,'tenders'),nowIST=new Date(Date.now()+19800000).toISOString().slice(0,19),newest=(copy?.data?.results||[]).filter(t=>t.closing_at>nowIST&&!(t.published_at&&t.closing_at<t.published_at)).slice(0,3).map(t=>({tender_id:t.tender_id,title:str(t.title).slice(0,400),short_name:t.short_name||undefined,organisation:t.organisation,status:'live',value_inr:t.value_inr??null,published_at:t.published_at,closing_at:t.closing_at}));
+  const data={working,years,depts,latest:{orders:latestO.map(shape),gazette:latestG.map(shape),tenders:newest,tendersAt:copy?.updated||null},watch:watch[0],
     gazette:jobs.filter(j=>j.kind==='extraordinary'||j.kind==='ordinary').map(j=>({edition:j.kind,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     orders:jobs.filter(j=>j.kind==='go').map(j=>({dept:j.label,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     tenders:jobs.filter(j=>j.kind==='tcount').map(j=>({year:j.year,count:j.listed,checked:j.done_at,...(j.note?JSON.parse(j.note):{})})),

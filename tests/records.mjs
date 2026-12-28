@@ -51,6 +51,9 @@ assert.equal(sql.prepare("SELECT listed||'/'||stored x FROM jobs WHERE name='ext
 // Spellings of one department are filtered and shown as one.
 sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin) VALUES('t1','g','extraordinary','X','FINANCE DEPARTMENT (Salaries)','a','2020-01-01','s','a','gazette'),('t2','g','extraordinary','X','FINANCE','b','2020-01-02','s','a','gazette')");sql.exec("DELETE FROM source_cache WHERE name='coverage'");sql.exec("UPDATE jobs SET due='2999'");await tick();
 const fin=await search('group=gazette&dept=Finance');assert.equal(fin.count,2);assert.equal(fin.results[0].department,'Finance');
+// The home page carries its own newest tenders; closed ones are left out.
+sql.prepare("INSERT INTO source_cache VALUES('tenders',?,?) ON CONFLICT(name) DO UPDATE SET body=excluded.body").run(JSON.stringify({results:[{tender_id:'OLD',title:'x',closing_at:'2020-01-01T10:00:00'},{tender_id:'NEW',title:'y',closing_at:'2999-01-01T10:00:00',published_at:'2026-12-01'}]}),'2026-12-28T00:00:00Z');sql.exec("DELETE FROM source_cache WHERE name='coverage'");await tick();
+assert.deepEqual((await (await get('/api/home')).json()).latest.tenders.map(x=>x.tender_id),['NEW']);
 // Failures and empty lists keep earlier records; corrections update in place; nothing is deleted.
 const before=count();failGazette=true;ctax=[];sql.exec("UPDATE jobs SET due='2000-01-01',hash=NULL WHERE kind IN ('extraordinary','go')");for(let i=0;i<150;i++)await tick();
 assert.equal(count(),before);assert.match(sql.prepare("SELECT error FROM jobs WHERE name='extraordinary:2026'").get().error,/500/);assert.match(sql.prepare("SELECT error FROM jobs WHERE name='go:6:2026'").get().error,/empty/);
