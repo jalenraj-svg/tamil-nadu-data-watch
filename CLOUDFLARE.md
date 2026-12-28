@@ -2,11 +2,14 @@
 
 `wrangler.jsonc` runs the same Worker without ChatGPT Sites: a D1 database (`DB`) and a daily refresh at 00:00 IST.
 
-1. `npx wrangler login`
-2. `npx wrangler d1 create tamil-nadu-data-watch`, then put the printed ID in `wrangler.jsonc` as `database_id`.
-3. `npx wrangler d1 migrations apply DB --remote`
-4. `node scripts/assemble.mjs && npx wrangler deploy`
-5. Open the site, use **Check sources now**, and compare the counts in `/api/status` with the official lists.
+Address: https://tamil-nadu-data-watch.tndatawatch.workers.dev
+
+The D1 database exists and its tables are created. Cloudflare Workers Builds is linked to this repository, so a merge to `main` deploys the site.
+
+- Build command: `npm run build`
+- Deploy command: `npx wrangler deploy`
+- `worker/index.js` is committed. After changing `src/`, run `node scripts/assemble.mjs` before committing.
+- New migrations need `npx wrangler d1 migrations apply DB --remote`; the default build token cannot change D1.
 
 Local run: `npx wrangler d1 migrations apply DB --local`, then `npx wrangler dev --local --test-scheduled`.
 
