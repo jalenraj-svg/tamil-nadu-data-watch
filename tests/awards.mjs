@@ -39,4 +39,11 @@ assert.ok((await draw('en',award('foreign',49500,{currency:'USD'}))).includes('4
 let h=await draw('en',{...award('zero',0),award_amount:9e5,award_doubt:undefined});assert.ok(!h.includes('Doubtful')&&h.includes('₹9 lakh'));
 // The infographic and the caption never state it.
 for(const ta of [false,true])assert.ok(!u.ui.infographic(award('unit_price',7531),ta).includes('7,531'));assert.ok(!u.ui.caption(award('unit_price',7531)).includes('7,531'));
+assert.ok(u.ui.caption(award('unit_price',7531)).includes('Doubtful'));
+{const archive={tender_id:'2024_A_1_1',title:'Supply of clamps',status:'awarded',value_inr:1e6,bids:[{bidder:'Firm A',status:'Accepted-AOC',value_inr:75.8,awarded_value_inr:7531}]};s.fetch=async()=>Response.json(archive);
+  asset['/checks/awards.json']=JSON.stringify({as_of:'2026-12-21',unit_price:['2024_A_1_1']});s.t.reset();const none={prepare:()=>({bind(){return this},first:async()=>null,all:async()=>({results:[]}),run:async()=>({results:[]})})},get=p=>s.worker.fetch(new Request('https://site.test'+p),{...env,DB:none},{waitUntil(){}});
+  const t=await (await get('/api/tender/2024_A_1_1')).json();assert.equal(t.award_amount,null);assert.equal(t.award_doubt.value,7531);assert.equal(t.bids[0].awarded_inr,7531,'the bid stays as printed');
+  const svg=await (await get('/card/tender/2024_A_1_1.svg')).text();assert.ok(svg.includes('Supply of clamps')&&!svg.includes('7,531'));const page=await get('/record/tender/2024_A_1_1');assert.equal(page.status,200);assert.ok(!(await page.text()).includes('7,531'))}
+// The coverage page shows every year, rounded down.
+{const box=el('#awardYears');u.fetch=async()=>({ok:true,text:async()=>JSON.stringify(years),json:async()=>years});for(const l of ['en','ta']){vm.runInContext("lang='"+l+"';currentPage='coverage'",u);await vm.runInContext('loadAwardYears()',u);assert.equal(box.hidden,false);assert.equal(box.innerHTML.match(/<tr>/g).length,Object.keys(years.years).length+2);assert.ok(!/NaN|undefined/.test(box.innerHTML))}}
 console.log('Award checks passed');
