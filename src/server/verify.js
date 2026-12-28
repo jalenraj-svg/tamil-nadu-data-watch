@@ -50,8 +50,8 @@ function checkedFinancial(r,x,rev){
 // Priority announcements first, then orders missing a single amount (newest first), then the existing
 // comparison queue. A legacy comparison without financial extraction is eligible for one new pass.
 const MISSING_FINANCIAL="r.kind='go' AND r.amount IS NULL";
-// A document that could not be read is tried again after 3, 6, 12 … days.
-const CHECKABLE="r.kind IN ('go','letter','extraordinary') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
+// Extraordinary Gazette entries are compared by scripts/check-gazette.mjs instead. A document that could not be read is tried again after 3, 6, 12 … days.
+const CHECKABLE="r.kind IN ('go','letter') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
 async function documentsToCheck(env,most=150){
   const first=((await readCache(env,'priority'))?.data?.results||[]).map(r=>r.id),today=todayIST();
   const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=json_extract(r.extra,'$.check.on') OR ("+MISSING_FINANCIAL+" AND json_extract(r.extra,'$.check.s')<>'unread' AND json_extract(r.extra,'$.check.financial') IS NULL)) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,("+MISSING_FINANCIAL+") DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most*2).all();

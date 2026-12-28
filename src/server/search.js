@@ -91,5 +91,5 @@ async function searchRecords(env,p){
   const rs=await env.DB.batch(statements);if(!saved&&!after)count=rs[1].results[0].c;const capped=count>COUNT_CAP;if(capped)count=COUNT_CAP;
   if(p.get('groups')==='1'&&match)groups=Object.fromEntries(rs.at(-1).results.map(g=>[{g:'gazette',o:'orders',d:'documents'}[g.grp],g.c]));
   const end=rs[0].results.at(-1);
-  return {count,...(capped?{more:true}:{}),...(end&&!exporting&&rs[0].results.length===limit?{cursor:(rank?end.rank_+'.':'')+end.date+'.'+end.n}:{}),...(exporting?{after:rs[0].results.at(-1)?.n||after}:{}),results:rs[0].results.map(r=>shape(r)),...(groups?{groups}:{})};
+  return {count,...(capped?{more:true}:{}),...(end&&!exporting&&rs[0].results.length===limit?{cursor:(rank?end.rank_+'.':'')+end.date+'.'+end.n}:{}),...(exporting?{after:rs[0].results.at(-1)?.n||after}:{}),results:await withGazetteChecks(env,rs[0].results.map(r=>shape(r))),...(groups?{groups}:{})};
 }
