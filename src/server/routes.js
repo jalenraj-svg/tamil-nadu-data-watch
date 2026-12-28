@@ -20,7 +20,7 @@ async function recordRoutes(req,env,u){
   // Infographic drawn on request from the record's fields. Nothing is generated ahead or stored for each record.
   const card=path.match(/^\/card\/(tender\/)?(.+)\.svg$/);
   if(card){const id=decodePath(card[2]);let r=null;if(card[1]){if(/^[a-zA-Z0-9_-]{1,100}$/.test(id))try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();r={...r,...awardInfo(r)}}catch{}}else r=await getRecord(env,id,false);
-    if(!r)return json({error:'Record not found.'},404);const tag='"'+revision(r)+(r.amountKind||'')+(u.searchParams.get('lang')==='ta'?'t':'e')+'"',headers={'content-type':'image/svg+xml; charset=utf-8','cache-control':'public, max-age=86400','etag':tag,'x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src data:"};
+    if(!r)return json({error:'Record not found.'},404);const tag='"'+'cm-v1-'+revision(r)+(r.amountKind||'')+(infographicOfficeDay(r)||'')+(u.searchParams.get('lang')==='ta'?'t':'e')+'"',headers={'content-type':'image/svg+xml; charset=utf-8','cache-control':'public, max-age=86400','etag':tag,'x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src data:"};
     return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta'),{headers})}
   if(path==='/api/documents-to-check')return storedJson(env,'to_check',300);
   if(path==='/api/sources')return json(sourceList(),200,3600);
