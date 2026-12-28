@@ -22,8 +22,13 @@ function canonDept(raw){let out=canonCache.get(raw);if(out)return out;let s=str(
 const docName=u=>{try{return decodeURIComponent(new URL(u).pathname.split('/').pop()).toLowerCase().replace(/\.pdf$/,'').trim()}catch{return ''}};
 const goPage=(dept,year)=>GO_PORTAL+'?dep_id='+btoa(String(dept))+'&year='+btoa(String(year));
 // "G.O.(Ms) No.164" of 2026 becomes ms-164-2026. Used only to suggest related records, together with the department.
-function goKey(ref,year){const m=str(ref).toLowerCase().replace(/[^a-z0-9]/g,'').match(/^g[o0](ms|rt|[1-4]?d|p)?(?:no)?(\d+)/);return m&&year?(m[1]||'x')+'-'+Number(m[2])+'-'+year:null}
-function citedKey(text,fallbackYear){const m=str(text).match(/G\.?\s*[O0]\.?\s*\(?\s*(Ms|Rt|[1-4]?D|P)\.?\s*\)?\.?\s*(?:No)?s?\.?\s*(\d+)/i);if(!m)return null;const y=str(text).match(/\b(?:19|20)\d\d\b/g);return m[1].toLowerCase()+'-'+Number(m[2])+'-'+(y?y.at(-1):fallbackYear)}
+const SERIES='(m[^a-z0-9]?s|r[^a-z0-9]?t|[1-4]?[^a-z0-9]?d|p)',GO_REF=new RegExp('^[^a-z0-9]*g[^a-z0-9]*[o0][^a-z0-9]*(?:n[o0][^a-z0-9]*)?'+SERIES+'?[^a-z0-9]*(?:n[o0]s?[^a-z0-9]*)?(\\d+)','i'),CITED=new RegExp('(?<![a-z])G[^a-z0-9]{0,2}[O0][^a-z0-9]{0,3}(?:No[^a-z0-9]{0,2})?'+SERIES+'[^a-z0-9]{0,4}(?:N[o0]s?)?[^a-z0-9]{0,3}(\\d+)','i');
+// Tamil lists write G.O.(Ms) as அரசாணை (நிலை) or (நி), and G.O.(D) as (டி). Other Tamil series are left without a key.
+const TAMIL_REF=/^அரசாணை[\s(]*(நிலை|நி|[1-4]?டி)[\s).]*எண்[\s.:]*(\d+)/;
+const isOrder=ref=>/^(?:g\.?\s*[o0]|அரசாணை)/i.test(str(ref)),seriesKey=s=>s?s.toLowerCase().replace(/[^a-z0-9]/g,''):'x';
+function goKey(ref,year){if(!year)return null;const t=str(ref).match(TAMIL_REF),m=t?[0,t[1].startsWith('நி')?'ms':t[1].replace('டி','d'),t[2]]:str(ref).match(GO_REF);return m?seriesKey(m[1])+'-'+Number(m[2])+'-'+year:null}
+// The year is the latest one the citation gives that is not after the Gazette itself: a Thiruvalluvar year (2054 for 2023) is not a date.
+function citedKey(text,fallbackYear){const m=str(text).match(CITED);if(!m)return null;const y=str(text).match(/\b(?:19|20)\d\d\b/g)?.filter(x=>x<=fallbackYear);return seriesKey(m[1])+'-'+Number(m[2])+'-'+(y?.at(-1)||fallbackYear)}
 // One department and year on the official portal. Entries are blocks, not table rows.
 function parseGoPage(html,dept,year){
   const archive=goPage(dept,year),blocks=html.split('row go-list').slice(1),out=[],seen=new Map();let skipped=0,repeated=0;
@@ -33,7 +38,7 @@ function parseGoPage(html,dept,year){
     if(!date||!/^(19|20)/.test(date)||!ref||!title){skipped++;continue}
     const alt=slug(ref)+'-'+date;let id='go-'+(slug(docName(link))||dept+'-'+alt);const prior=seen.get(id);
     if(prior){if(prior.has(alt)){repeated++;continue}prior.add(alt);id+='-'+alt}else seen.set(id,new Set([alt]));
-    const a=cleanGO({title,summary:'',department:''}),letter=!/^g\.?\s*[o0]/i.test(ref);
+    const a=cleanGO({title,summary:'',department:''}),letter=!isOrder(ref);
     out.push({id,alt,grp:'o',kind:letter?'letter':'go',ref,dept:DEPTS[dept]||deptName(dept),title,date,amount:a.amount??null,amb:a.amountAmbiguous?1:null,source:link||archive,archive,origin:'portal',go_key:goKey(ref,date.slice(0,4))});
   }
   const years=[...new Set([...html.matchAll(/year=([A-Za-z0-9+/]+={0,2})/g)].map(m=>{try{return atob(m[1])}catch{return ''}}).filter(y=>/^(19|20)\d\d$/.test(y)))].map(Number);
