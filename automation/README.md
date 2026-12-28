@@ -5,7 +5,8 @@ Two assistants work on this project. They never do each other's work.
 | Time (IST) | Who | Does |
 |---|---|---|
 | 00:04 | The website itself | Reads new official records, backs up correction reports and checks its own data (no AI) |
-| about 01:53 | GitHub | Reads the PDFs of up to five priority announcements into `data/documents/` (no AI) |
+| 01:53, 06:23, 10:11, 20:41 | GitHub | Reads priority PDFs into `data/documents/` and compares records with their own PDFs (no AI) |
+| Sunday 02:41 | GitHub | Renews tender counts and award checks when the archive has changed (no AI) |
 | about 03:52 | Claude | Data, code, tests, releases, then writes the two handover files |
 | 05:00 | ChatGPT | Shared illustrations, templates and at most five requested pictures |
 

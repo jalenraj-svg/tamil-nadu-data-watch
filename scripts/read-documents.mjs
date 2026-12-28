@@ -14,7 +14,8 @@ const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',DIR='data/doc
 const RUN_TIME=20*60000,DOC_TIME=6*60000,STEP_TIME=90000;
 // The site does not publish personal contact or identity details, so the saved text drops them too.
 export function redact(text){return text.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,'[email removed]').replace(/(?<![\d,.])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\d,])/g,'[phone removed]').replace(/(?<!\d)\d{4}[ -]\d{4}[ -]\d{4}(?!\d)/g,'[number removed]').replace(/\b[A-Z]{5}\d{4}[A-Z]\b/g,'[number removed]')}
-export const tidy=t=>redact(t.replace(/\f/g,'').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim());
+// Text recognition puts invisible joiners into Tamil words ("எண்\u200c.10"); they carry no meaning and would hide the word from a search.
+export const tidy=t=>redact(t.replace(/[\f\u200B-\u200D\uFEFF]/g,'').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim());
 export const fileFor=id=>path.join(DIR,id.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,100)+'.json');
 export const alreadyRead=(saved,record,rev)=>!!saved&&saved.source===record.source&&saved.rev===rev;
 // The file behind an unchanged link is asked for its size and date at most once a week. A figure the server does not give decides nothing.
@@ -22,24 +23,46 @@ export const checkDue=(saved,today)=>Date.parse(today)-Date.parse(saved.checked_
 export const fileFacts=h=>({size:+h.get('x-source-size')||null,modified:h.get('x-source-modified')||null});
 // 'same', 'changed', or 'unknown' when nothing can be compared.
 export function compareFile(saved,now){const pairs=[[saved.size,now.size],[saved.modified,now.modified]].filter(([a,b])=>a&&b);return !now.size&&!now.modified?'unknown':!pairs.length||pairs.some(([a,b])=>a!==b)?'changed':'same'}
+// The site passes on files up to 15 MB at once. A larger one, up to 60 MB, is put together from parts; without parts the refusal (413) stands.
+const PART=14e6,LARGEST=60e6;
+export async function fetchPdf(url,ms=60000){
+  const get=range=>fetch(url,{headers:range?{range}:{},signal:AbortSignal.timeout(ms)}),whole=await get();if(whole.status!==413)return whole;
+  const parts=[];let at=0,stamp;
+  for(;;){const p=await get('bytes='+at+'-'+(at+PART-1)),{size,modified}=fileFacts(p.headers);if(p.status!==206||!size||size>LARGEST||at&&modified!==stamp)return whole;
+    stamp=modified;const b=Buffer.from(await p.arrayBuffer());parts.push(b);at+=b.length;if(!b.length)return whole;if(at>=size)return new Response(Buffer.concat(parts),{headers:p.headers})}
+}
 const run=async(cmd,args)=>(await promisify(execFile)(cmd,args.map(String),{encoding:'utf8',maxBuffer:64e6,timeout:STEP_TIME,killSignal:'SIGKILL',env:{...process.env,OMP_THREAD_LIMIT:'1'}})).stdout;
 // New facts go before the text, so the head of a saved file stays readable.
 export const withText=({text,...rest},add)=>({...rest,...add,text});
 // Several pages at once, one processor each, which is faster than one page on all of them. "have" holds pages read on an earlier night.
 // A page that cannot be read is named as such and does not stop the others. Pages left when the time is up are read next time.
-export async function readPdf(file,work,have=[],until=Infinity,workers=os.availableParallelism(),most=MAX_PAGES){
+// With "enough", pages are read one after another only until it says so: most facts of an order stand on its first page.
+export async function readPdf(file,work,have=[],until=Infinity,workers=os.availableParallelism(),most=MAX_PAGES,enough=null){
   const total=+(await run('pdfinfo',[file])).match(/Pages:\s+(\d+)/)[1],pages=have.filter(p=>p.method!=='failed'),known=new Set(pages.map(p=>p.page)),todo=[];
   for(let n=1;n<=Math.min(total,most);n++)if(!known.has(n))todo.push(n);
-  await Promise.all(Array.from({length:Math.min(workers,todo.length)},async()=>{for(let n;Date.now()<until&&(n=todo.shift());)pages.push(await readPage(file,work,n))}));
+  await Promise.all(Array.from({length:enough?1:Math.min(workers,todo.length)},async()=>{for(let n;!(enough&&pages.length&&enough(pages))&&Date.now()<until&&(n=todo.shift());)pages.push(await readPage(file,work,n))}));
   return {total,pages:pages.sort((a,b)=>a.page-b.page),more:todo.length};
 }
+const solid=t=>t.replace(/\s/g,'').length,wordsIn=t=>(t.match(/[A-Za-z]{3,}|[\u0B80-\u0BFF]{3,}/g)||[]).length;
+// A text layer in an old Tamil font comes out as Latin letters without meaning. Real text has Tamil letters or common English words.
+export function garbled(t){const tamil=(t.match(/[\u0B80-\u0BFF]/g)||[]).length,odd=(t.match(/[\uFFFD\uE000-\uF8FF]/g)||[]).length,latin=(t.match(/[A-Za-z]/g)||[]).length;
+  return odd>solid(t)*.05||latin>=200&&tamil<latin*.05&&(t.match(/\b(?:the|of|and|to|for|in|no|dated?|government|department|orders?)\b/gi)||[]).length<5}
+// An order's number at the beginning of a line, in English or Tamil. Used only to choose between two readings of one page.
+const HEAD=/^[^\p{L}\p{N}\n]*(?:G\s?\.?\s?[O0]|அரசாணை)[^\n]{0,30}\d/imu;
+async function recognise(file,base,n,dpi,layout){
+  await run('pdftoppm',['-r',dpi,'-gray','-singlefile','-f',n,'-l',n,file,base]);
+  return tidy(await run('tesseract',[base+'.pgm','stdout','-l','eng+tam','--psm',layout]))}
 async function readPage(file,work,n){
   const base=path.join(work,'p'+n);let method='text';
   try{
-    let text=tidy(await run('pdftotext',['-layout','-f',n,'-l',n,file,'-']));
-    if(text.replace(/\s/g,'').length<60){method='ocr';await run('pdftoppm',['-r','300','-gray','-png','-singlefile','-f',n,'-l',n,file,base]);text=tidy(await run('tesseract',[base+'.png','stdout','-l','eng+tam','--psm','4']))}
+    const layer=async how=>tidy(await run('pdftotext',[how,'-f',n,'-l',n,file,'-']));let text=await layer('-layout');
+    if(solid(text)<60||garbled(text)){method='ocr';text=await recognise(file,base,n,300,4);
+      // Few words: the page may lie on its side or stand in columns. Then the direction and the layout are found out first.
+      if(wordsIn(text)<25)try{const again=await recognise(file,base,n,300,1);if(wordsIn(again)>wordsIn(text))text=again}catch{}}
+    // Columns side by side can push the number into the middle of a line; read in the file's own order it begins one.
+    else if(n===1&&!HEAD.test(text)){const raw=await layer('-raw');if(HEAD.test(raw)&&solid(raw)>=solid(text)*.9)text=raw}
     return {page:n,method,text};
-  }catch{return {page:n,method:'failed',text:''}}finally{fs.rmSync(base+'.png',{force:true})}
+  }catch{return {page:n,method:'failed',text:''}}finally{fs.rmSync(base+'.pgm',{force:true})}
 }
 // Figures, order numbers and dates exactly as they stand on a page, for a person to check. The site never shows them.
 // Nothing is worked out: an amount that cannot be read safely, or whose unit is garbled, has no value, and none is called the total.
@@ -69,7 +92,7 @@ export async function main(limit,began=Date.now(),wait=20000){
     if(fetched>=limit||silent>=3||Date.now()-began>RUN_TIME){tally.left++;continue}
     fetched++;const work=fs.mkdtempSync(path.join(os.tmpdir(),'doc-'));
     try{
-      let pdf;silent++;for(let t=0;t<3;t++){if(t)await new Promise(ok=>setTimeout(ok,wait*t));try{pdf=await fetch(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf',{signal:AbortSignal.timeout(60000)});if(pdf.status<500)break}catch(e){if(t===2)throw e}}if(pdf?.status<500)silent=0;if(!pdf?.ok){if(!silent)fetched--;throw Error('HTTP '+pdf?.status)} // refused at once: another document takes its place
+      let pdf;silent++;for(let t=0;t<3;t++){if(t)await new Promise(ok=>setTimeout(ok,wait*t));try{pdf=await fetchPdf(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf');if(pdf.status<500)break}catch(e){if(t===2)throw e}}if(pdf?.status<500)silent=0;if(!pdf?.ok){if(!silent)fetched--;throw Error('HTTP '+pdf?.status)} // refused at once: another document takes its place
      
       const body=Buffer.from(await pdf.arrayBuffer());if(body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
       const sha256=createHash('sha256').update(body).digest('hex'),facts={size:body.length,modified:fileFacts(pdf.headers).modified};
