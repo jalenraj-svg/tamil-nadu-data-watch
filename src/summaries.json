@@ -1,1 +1,26 @@
-{}
+{
+ "gazette-extra-2026-12-22-538-PartII-Section1-1": {
+  "short": "24 districts declared drought-affected; ₹1,000 crore initial allocation",
+  "titleTa": "24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிப்பு; முதற்கட்டமாக ₹1,000 கோடி ஒதுக்கீடு",
+  "summary": "After deficit rainfall in the 2026 northeast monsoon, 24 districts are declared affected by drought in a first phase, with an initial allocation of ₹1,000 crore sanctioned.",
+  "summaryTa": "2026 வடகிழக்குப் பருவமழை குறைவாகப் பெய்ததைத் தொடர்ந்து, முதற்கட்டமாக 24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிக்கப்பட்டு, தொடக்க ஒதுக்கீடாக ₹1,000 கோடிக்கு அனுமதி அளிக்கப்பட்டுள்ளது.",
+  "metric": "24 districts (first phase)",
+  "metricTa": "24 மாவட்டங்கள் (முதற்கட்டம்)"
+ },
+ "go-maws-e-696-2026": {
+  "short": "125 road works in 125 town panchayats",
+  "titleTa": "125 பேரூராட்சிகளில் 125 சாலைப் பணிகள்",
+  "summary": "Administrative sanction to improve and strengthen 125 roads in 125 town panchayats across 28 districts, at a stated cost of ₹200 crore for 2026–27 under a NABARD scheme (RIDF-XXXII).",
+  "summaryTa": "நபார்டு திட்டத்தின் (RIDF-XXXII) கீழ் 2026–27 ஆம் ஆண்டுக்கு ₹200 கோடி மதிப்பில், 28 மாவட்டங்களில் உள்ள 125 பேரூராட்சிகளில் 125 சாலைகளை மேம்படுத்தி வலுப்படுத்த நிர்வாக அனுமதி.",
+  "metric": "125 works, 28 districts",
+  "metricTa": "125 பணிகள், 28 மாவட்டங்கள்"
+ },
+ "go-hfw-e-459-ms-2026": {
+  "short": "Newborn screening for seven rare genetic diseases",
+  "titleTa": "ஏழு அரிய மரபணு நோய்களுக்குப் பச்சிளம் குழந்தைகள் பரிசோதனைத் திட்டம்",
+  "summary": "Permission to run a comprehensive newborn screening programme for seven rare genetic diseases, for babies delivered in all government health institutions, on a hub-and-spoke model.",
+  "summaryTa": "அனைத்து அரசு மருத்துவ நிலையங்களிலும் பிறக்கும் குழந்தைகளுக்கு, ஏழு அரிய மரபணு நோய்களைக் கண்டறியும் விரிவான பரிசோதனைத் திட்டத்தைச் செயல்படுத்த அனுமதி.",
+  "metric": "Seven diseases",
+  "metricTa": "ஏழு நோய்கள்"
+ }
+}

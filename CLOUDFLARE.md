@@ -18,3 +18,5 @@ Local run: `npx wrangler d1 migrations apply DB --local`, then `npx wrangler dev
 - The Workers Free plan allows 10 ms of CPU time per run. The refresh therefore runs as separate jobs (orders 00:00, Gazette 00:04, other sources 00:08 IST), and the long lists are stored ready to serve. Check Workers metrics if records stop loading.
 - Correction requests in the ChatGPT-hosted database are private and are not moved by these steps.
 - Keep the original site running until counts, search and one midnight refresh are verified here.
+
+Branch builds always show as failed in Cloudflare: previews are off because they would share the live database. Only the build of `main` matters; pull requests are tested by the *Checks* workflow.
