@@ -53,3 +53,7 @@ Politically neutral. Never invent facts. Estimates, awarded amounts and spending
 ## AI use
 
 No model runs per record. Summaries are built from fields by fixed templates. Reviewed wording for a few important records go in `public/notes/YYYY-MM.json` (`titleTa`, `summary`, `summaryTa`, and `facts` with page numbers); the site imports only what changed, and pictures for at most five a day.
+
+## Weekly: new sources (Mondays)
+
+Look for public sources that are not yet in `data/source-research.md`, official first. For each, note the date, address, licence or terms, robots rules, limits, what it adds and the overlap. Build a collector only when the terms allow reuse and the real format has been seen. The queue asks the pages listed in `REACH` (`src/server/inbox.js`) once a month and keeps the start of each answer in `source_cache` as `reach:<name>`: read that instead of asking the site again. Hand records in through the inbox (COLLABORATION.md, 12a).

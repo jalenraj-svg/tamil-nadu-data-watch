@@ -122,7 +122,7 @@ Not usable at present: Land Administration (faulty certificate), Medical Recruit
 | every minute | A few due lists are read | Cloudflare |
 | 00:01 onwards | This year's lists become due again | Cloudflare |
 | 00:04 | New lists opened, corrections backed up, health checked | Cloudflare |
-| about 01:53 | PDFs of up to 15 documents a night (priority announcements, then the largest recent sanctions) are read (no AI) | GitHub |
+| about 01:53 | Up to 15 PDFs are read in full and up to 120 records are compared with their own PDFs (no AI) | GitHub |
 | 03:52 | Data checks, improvements, tests, report | Alen's Claude |
 | 05:00 | Illustrations | ChatGPT |
 | every 3 hours | Recent awards, newest tenders and front-page searches are prepared | Cloudflare |
@@ -204,6 +204,13 @@ GitHub Issues is the only task list.
 - The source files are joined in the order given in `scripts/assemble.mjs`, so a name used in one file must not be declared again in another.
 - Two people should not work on the same source file at the same time. Name the files you will change when you claim.
 - Avoid 03:45–05:30 IST for merging: the nightly run and the pictures are being published.
+
+## 12a. Collecting in parallel
+
+1. **Claim first.** `npm run claim -- <source>-<year or part> "<your name>'s Claude"`. GitHub accepts only one claim for a task, whoever asks, so nobody collects the same thing twice. Finish with `npm run release -- <task>`. A claim older than six hours may be taken over. `npm run claims` lists them.
+2. **Collect with scripts, not by reading.** Use bulk files, APIs and tables. Respect licences, robots rules and rate limits; stop at a refusal.
+3. **Hand in through the inbox.** Nobody writes to the database. `node scripts/inbox.mjs <source id> rows.json <name>` checks the rows, drops repeats and adds `public/import/<source>/<name>.json`. After the merge the queue stores them in small steps within the daily allowance and through the same duplicate checks. The source must be in the register (`src/server/registry.js` or a `src/server/site-*.js` file).
+4. **What runs where** (measured 28 December 2026): GitHub runners reach the Gazette, Technical Education, Labour, Statistics, Municipal Administration, TNIDB, TNRDC and the tender archive in 1 to 10 seconds. The main portal, its PDFs and about 20 department sites do not answer them; only the Worker near Mumbai reaches the portal.
 
 ## 13. Known issues
 
