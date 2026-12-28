@@ -2,7 +2,7 @@ const TENDER_API='https://api.reclaim.city/tenders/v1';
 const GAZETTE='https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAyNg%3D%3D';
 const ORDINARY='https://stationeryprinting.tn.gov.in/Gazette_Publications_2008.php?id=MjAyNg%3D%3D';
 // The archive is one shared server: the same broad search has taken 2 s and 32 s. Hence the saved copies below.
-const SEARCH_TIMEOUT=25000, SLOW_SEARCH=48000, DETAIL_TIMEOUT=6000, MAX_LOOKUPS=40, SAVED_AWARDS=100, RECENT_DAYS=210, SEARCH_FRESH=3600000;
+const SEARCH_TIMEOUT=25000, SLOW_SEARCH=48000, RECENT_MONTHS=3, DETAIL_TIMEOUT=6000, MAX_LOOKUPS=40, SAVED_AWARDS=100, RECENT_DAYS=210, SEARCH_FRESH=3600000;
 const json=(body,status=200)=>new Response(JSON.stringify(body),{status,headers:{'content-type':'application/json; charset=utf-8','cache-control':'no-store','x-content-type-options':'nosniff'}});
 const str=x=>String(x??'').trim();
 function unentity(value){const v=str(value);return !v.includes('&')?v:v.replace(/&#(x[0-9a-f]+|[0-9]+);/gi,(_,n)=>{try{return String.fromCodePoint(n[0].toLowerCase()==='x'?parseInt(n.slice(1),16):parseInt(n,10))}catch{return _}}).replace(/&(?:amp|quot|apos|lt|gt|nbsp);/g,x=>({'&amp;':'&','&quot;':'"','&apos;':"'",'&lt;':'<','&gt;':'>','&nbsp;':' '})[x])}
@@ -59,9 +59,17 @@ async function tenderSearch(env,p,ctx){
   if(saved){const age=Date.now()-Date.parse(saved.updated);if(age<SEARCH_FRESH)return {...saved.data,mode:'saved copy',updated:saved.updated};
     // Up to a day old: answer now and renew the copy for the next visitor.
     if(ctx&&age<86400000){ctx.waitUntil(tenderList(p).then(d=>d.results.some(r=>r.award_detail_unavailable)?null:saveSearch(env,key,{count:d.count,results:d.results})).catch(()=>{}));return {...saved.data,mode:'saved copy',updated:saved.updated}}}
-  // Very common words can take the archive longer than a visitor should wait: that search finishes behind the scenes for the next attempt.
-  try{const run=tenderList(p,ctx?SLOW_SEARCH:SEARCH_TIMEOUT).then(async d=>{if(!d.results.some(r=>r.award_detail_unavailable))await saveSearch(env,key,{count:d.count,results:d.results});return d});
-    const settled=run.catch(()=>{});if(ctx)ctx.waitUntil(settled);let timer;const d=await Promise.race([run,new Promise((_,no)=>{timer=setTimeout(()=>no(Error('The archive is slow for this search')),SEARCH_TIMEOUT-5000)})]).finally(()=>clearTimeout(timer));return {...d,mode:'live archive',...(recentOnly?{scope:'recent'}:{})}}
+  // Very common words ("road") can take the archive longer than a visitor should wait. The full search then goes on behind the scenes,
+  // and the last few months, which the archive answers quickly, are shown with a clear note.
+  const narrow=ctx&&!awards&&p.get('q')&&!p.get('published_from')?new URLSearchParams(p):null;if(narrow)narrow.set('published_from',daysAgo(RECENT_MONTHS*30));
+  const recentSaved=narrow?await readCache(env,searchKey(narrow)):null,ready=recentSaved&&Date.now()-Date.parse(recentSaved.updated)<86400000;
+  try{const store=(q,k)=>async d=>{if(!d.results.some(r=>r.award_detail_unavailable))await saveSearch(env,k,{count:d.count,results:d.results});return d};
+    const run=tenderList(p,ctx?SLOW_SEARCH:SEARCH_TIMEOUT).then(store(p,key)),settled=run.catch(()=>{});if(ctx)ctx.waitUntil(settled);
+    const timers=[],after=(ms,f)=>new Promise((ok,no)=>{timers.push(setTimeout(()=>Promise.resolve().then(f).then(ok,no),ms))}),slow=()=>{throw Error('The archive is slow for this search')};
+    const choices=[run.then(d=>({...d,mode:'live archive',...(recentOnly?{scope:'recent'}:{})})),after(SEARCH_TIMEOUT-5000,slow)];
+    if(narrow)choices.push(after(ready?1500:6000,async()=>{let d=ready?recentSaved.data:null,updated=recentSaved?.updated;if(!d)try{d=await tenderList(narrow,SEARCH_TIMEOUT-7000).then(store(narrow,searchKey(narrow)));updated=null}catch{return new Promise(()=>{})}
+      return {...d,since:narrow.get('published_from'),scope:'recent',mode:updated?'saved copy':'live archive',...(updated?{updated}:{}),warning:'Showing only tenders listed since '+narrow.get('published_from')+', because the archive is slow for this common word. Choose a year or a department to see older ones.'}}));
+    try{return await Promise.race(choices)}finally{timers.forEach(clearTimeout)}}
   catch(e){if(saved)return {...saved.data,mode:'saved copy',updated:saved.updated};
     const old=await readCache(env,'tenders'),recent=awards?await readCache(env,'awards_recent'):null;
     if(old&&!awards&&!['q','bidder','status','org','published_from','category','value_min','value_max'].some(k=>p.get(k))&&p.get('published_to')===todayIST()&&!offset)return {...old.data,mode:'saved copy',updated:old.updated};

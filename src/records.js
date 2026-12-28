@@ -206,7 +206,10 @@ async function runQueue(env){
   }
   if(tally.pages_read||tally.pages_unchanged)await env.DB.prepare('INSERT INTO daily(day,added,updated,unchanged,duplicates,pages_unchanged,pages_read) VALUES(?1,?2,?3,?4,?5,?6,?7) ON CONFLICT(day) DO UPDATE SET added=added+?2,updated=updated+?3,unchanged=unchanged+?4,duplicates=duplicates+?5,pages_unchanged=pages_unchanged+?6,pages_read=pages_read+?7').bind(todayIST(),tally.added,tally.updated,tally.unchanged,tally.duplicates,tally.pages_unchanged,tally.pages_read).run();
   if(writes)await budget(env,writes);
-  if(!ran||new Date().getUTCMinutes()%15===0){const c=await readCache(env,'coverage');if(!c||Date.now()-Date.parse(c.updated)>(ran?14*60000:6*3600000)||(!ran&&c.data.working))await buildCoverage(env,ran>0)}
+  const minute=new Date().getUTCMinutes();
+  // Counts are rebuilt every quarter of an hour during a long load, and once more within five minutes of its end.
+  if(ran?minute%15===0:minute%5===0){const c=await readCache(env,'coverage'),age=c?Date.now()-Date.parse(c.updated):Infinity;
+    if(ran?age>14*60000:age>6*3600000||c.data.working||(await env.DB.prepare('SELECT max(done_at) d FROM jobs').first()).d>c.updated)await buildCoverage(env,ran>0)}
   return report;
 }
 // Counts, department lists and latest entries, prepared once so that visits need no counting.
