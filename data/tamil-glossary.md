@@ -7,12 +7,12 @@ Checked on 28 and 29 December 2026. The names are used in `src/ui/base.js` (`DEP
 
 The Gazette and Stationery and Printing pages were read through a fetch service that may give a copy saved a day or two earlier. The extracted text of the PDFs repeats some vowel signs; that is a fault of the extraction.
 
-Most of tn.gov.in could not be opened from the cloud on 28 December. On 29 December it answered from an ordinary connection. "The department list" below is the Tamil list at https://www.tn.gov.in/kyg_template_tn/godept_list.php; it often shortens மற்றும் to (ம), which is counted as the same word. To confirm a row, open the page in a normal browser, compare it letter by letter, and put its full address in the row. Start with the rows marked DIFFERENT: the official wording there is probably not ours.
+Most of tn.gov.in could not be opened from the cloud on 28 December. On 29 December it answered from an ordinary connection. "The department list" below is the Tamil list at https://www.tn.gov.in/kyg_template_tn/godept_list.php; it often shortens மற்றும் to (ம), which is counted as the same word. To confirm a row, open the page in a normal browser, compare it letter by letter, and put its full address in the row.
 
 | | Confirmed | Not confirmed |
 |---|---|---|
 | Tender organisations | 10 | 7 |
-| Departments | 20 | 19 |
+| Departments | 22 | 17 |
 | Procurement terms | 4 | 9 |
 
 ## Tender organisations
@@ -59,12 +59,12 @@ Every other organisation is shown in English, exactly as the tender archive give
 | Home, Prohibition and Excise | உள், மதுவிலக்கு மற்றும் ஆயத்தீர்வைத் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. The department list has உள், மதுவிலக்கு (ம) ஆயத்தீர்வை துறை: one letter (த்) fewer at the joint |
 | Housing and Urban Development | வீட்டுவசதி மற்றும் நகர்ப்புற வளர்ச்சித் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. Same letters; only the spacing differs: வீட்டு வசதி as two words in the department list |
 | Industries, Investment Promotion & Commerce | தொழில், முதலீட்டு ஊக்குவிப்பு மற்றும் வர்த்தகத் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | confirmed | Opened on 29 December 2026. Same words in the department list |
-| Artificial Intelligence, Information Technology and Digital Services | செயற்கை நுண்ணறிவு, தகவல் தொழில்நுட்பம் மற்றும் டிஜிட்டல் சேவைகள் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. DIFFERENT: the department list has செயற்கை நுண்ணறிவு, தகவல் தொழில்நுட்பவியல் மற்றும் டிஜிட்டல் சேவைகள் |
+| Artificial Intelligence, Information Technology and Digital Services | செயற்கை நுண்ணறிவு, தகவல் தொழில்நுட்பவியல் மற்றும் டிஜிட்டல் சேவைகள் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | confirmed | Opened on 29 December 2026. Corrected: this site had தொழில்நுட்பம் where the department list has தொழில்நுட்பவியல். The list leaves out the last word, துறை |
 | Labour Welfare and Skill Development | தொழிலாளர் நலன் மற்றும் திறன் மேம்பாட்டுத் துறை | https://stationeryprinting.tn.gov.in/extraordinary/2026/356_Ex_II_2_2026.pdf | confirmed | Opened on 28 December 2026. Page 2, in the Tamil notification, with a case ending: துறையின் |
 | Law | சட்டத் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. Same letters; only the spacing differs: சட்டத்துறை as one word in the department list |
 | Municipal Administration and Water Supply | நகராட்சி நிர்வாகம் மற்றும் குடிநீர் வழங்கல் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | confirmed | Opened on 29 December 2026. The department list has நகராட்சி நிர்வாகம் (ம) குடிநீர் வழங்கல் துறை. The spelling நிருவாகம் is used on https://www.tn.gov.in/rti/rti_tamil/govt_orders.htm and in the Gazette of December 2024 (https://www.stationeryprinting.tn.gov.in/extraordinary/2024/429_Ex_II_2_2024.pdf) |
 | Human Resources Management | மனிதவள மேலாண்மைத் துறை | https://www.tn.gov.in/rti/rti_tamil/govt_orders.htm | confirmed | Opened on 29 December 2026. Same words. The department list has மனித வள as two words |
-| Planning and Development | திட்டமிடல் மற்றும் வளர்ச்சித் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. DIFFERENT: the department list has திட்டம் மற்றும் வளர்ச்சித் துறை |
+| Planning and Development | திட்டம் மற்றும் வளர்ச்சித் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | confirmed | Opened on 29 December 2026. Corrected: this site had திட்டமிடல் where the department list has திட்டம் |
 | Public | பொதுத் துறை | https://www.stationeryprinting.tn.gov.in/extraordinary/2026/437_Ex_II_1_2026.pdf | confirmed | The heading and the order number of this Gazette issue |
 | Revenue and Disaster Management | வருவாய் மற்றும் பேரிடர் மேலாண்மைத் துறை | https://www.stationeryprinting.tn.gov.in/extraordinary/2026/538_Ex_II_1_2026.pdf | confirmed | Opened on 28 December 2026. Heading of the Tamil order No. 891 in this Gazette issue |
 | Rural Development and Panchayat Raj | ஊரக வளர்ச்சி மற்றும் ஊராட்சித் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | confirmed | Opened on 29 December 2026. Same words in the department list |
