@@ -85,6 +85,20 @@ const all=[];let cur='';for(let i=0;i<60;i++){const x=await search('group=orders
 assert.equal(new Set(all).size,all.length);assert.equal(all.length,count("grp='o' AND same_as IS NULL"));
 // Government filter: whole terms, changeover day excluded, every party handled by the same rule.
 assert.equal((await search('group=orders&gov=tvk&limit=1')).count,count("grp='o' AND same_as IS NULL AND date>'2026-05-10'"));assert.equal((await search('group=orders&gov=dmk&limit=1')).count,count("grp='o' AND same_as IS NULL AND ((date>'2021-05-07' AND date<'2026-05-10') OR (date>'2006-05-13' AND date<'2011-05-16'))"));assert.equal((await search('group=orders&gov=nobody')).count,0);
+// Tamil search words, as readers type them, also look for the English word of official subjects; the last line has older words that must keep theirs.
+{const {default:vm}=await import('node:vm'),c=vm.createContext({str:x=>String(x??'')});vm.runInContext(fs.readFileSync('src/server/search.js','utf8')+';globalThis.t={ftsQuery,englishQuery}',c);
+  const words=`வருவாய்த்துறை:revenue|காவல்துறை:police|தொழிலாளர்கள்:labour|கைத்தறித்துறை:handloom|நெசவாளர்கள்:weaver|கதர்:khadi|சுற்றுலாத்துறை:tourism|விளையாட்டுத்:sports|இளைஞர்கள்:youth|கூட்டுறவுச்:co-operative
+பேரிடர்:disaster|நிவாரணம்:relief|மதுவிலக்கு:prohibition|அறநிலையத்துறை:endowment|உள்ளாட்சிகள்:local bodies|ஊரகம்:rural|நகர்ப்புறம்:urban|பேரூராட்சிகள்:town panchayat|நீதிமன்றம்:court|சிறைச்சாலை:prison
+பல்கலைக்கழகம்:university|ஆசிரியர்கள்:teacher|செவிலியர்கள்:nurse|ஓட்டுநர்கள்:driver|ரயில்வே:railway|இரயில்வே:railway|கால்வாய்கள்:canal|பாசனம்:irrigation|கழிவுநீர்:sewerage|சந்தைகள்:market
+மாற்றுத்திறனாளிகள்:differently abled|ஆதிதிராவிடர்:adi dravidar|பிற்படுத்தப்பட்டோர்:backward|சிறுபான்மையினர்:minorities|காப்பீடு:insurance|காப்பீட்டுத்:insurance|கடன்கள்:loan|திருமணம்:marriage|எடுப்பு:acquisition|கையகப்படுத்துதல்:acquisition
+புறம்போக்கு:poramboke|கனிமம்:mineral|விதைகள்:seed|பயிர்கள்:crop|தோட்டக்கலைத்துறை:horticulture|மழை:rain|சூரிய:solar|நியமனம்:appointment|விடுமுறை:holiday|ஒப்பந்தப்புள்ளிகள்:tender
+அரசிதழ்:gazette|திரைப்படம்:film|ஆணையர்:commission|சட்டமன்றம்:legislative|சட்டப்பேரவை:legislative assembly|மின்னணு:electronic|பால்வளம்:dairy|திட்டமிடல்:planning|நிலுவை:arrears|நிலக்கரி:coal
+நிலையம்:station
+நிலம்:land|பாலம்:bridge|ஆணை:order|சட்டம்:act|திட்டம்:scheme|மின்சாரம்:electric|நிதி:fund|ஊராட்சி:panchayat|நகராட்சி:municipal|குடிநீர்:water|சுகாதாரம்:health`.split(/[|\n]/).map(x=>x.split(':'));assert.equal(words.length,72);
+  for(const [ta,en] of words){assert.ok(c.t.ftsQuery(ta).match.endsWith(' OR "'+en+'"*)'),ta+': '+c.t.ftsQuery(ta).match);assert.equal(c.t.englishQuery(ta),en)}
+  const n=count("id LIKE 'word%'");['Repairs to police station buildings','Co-operative societies elections','Pension for Differently Abled persons'].forEach((x,i)=>sql.prepare("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin) VALUES(?,'o','go',?,'Finance',?,'2019-01-02','s','a','portal')").run('word'+i,'G.O.(Ms) No.920'+i,x));
+  for(const [i,q] of ['காவல் நிலையம்','கூட்டுறவு','மாற்றுத்திறனாளிகள்'].entries())assert.ok((await search('q='+encodeURIComponent(q))).results.some(r=>r.id==='word'+i),q);
+  sql.exec("DELETE FROM records WHERE id LIKE 'word%'");assert.equal(count("id LIKE 'word%'"),n)}
 // Infographic, priority list and documents offered for reading.
 const card=await get('/card/'+id+'.svg?lang=ta');assert.equal(card.headers.get('content-type').split(';')[0],'image/svg+xml');assert.match(await card.text(),/^<svg/);assert.equal((await get('/card/'+id+'.svg?lang=ta',{headers:{'if-none-match':card.headers.get('etag')}})).status,304);
 {sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin,amount) VALUES('card1','o','go','G.O.(Ms) No.9101','Finance','Sanction of Rs.5 crore - Orders','2019-01-02','s','a','portal',50000000)");const at='/card/card1.svg?lang=en',tag=(await get(at)).headers.get('etag');assert.match(tag,/sanction/);assert.equal((await get(at,{headers:{'if-none-match':tag.replace('sanction','')}})).status,200,'a copy saved with another amount label is drawn again');sql.exec("DELETE FROM records WHERE id='card1'")}
