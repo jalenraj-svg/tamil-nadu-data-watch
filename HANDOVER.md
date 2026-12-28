@@ -1,3 +1,18 @@
+# Current architecture (28 December 2026)
+
+Read this section first; the older notes below are history.
+
+- `src/server.js` – requests, tender archive search, the older list collectors. `src/records.js` – records database, collection queue, record pages, search, sitemaps. `src/shared.js` – rules used by Worker and browser: government terms, topics, priority points, revision hash, infographic. `src/app.js`, `src/index.html`, `src/style.css` – interface. `node scripts/assemble.mjs` builds `worker/index.js` and the static `public/app.js` and `public/style.css`; commit the results.
+- Hosting: Cloudflare Worker, D1 and static assets, free plan. Merging to `main` deploys. The Worker runs near Mumbai (`placement`).
+- **Queue** (`jobs` table): every minute a few due jobs run. Each job is one official list: a department and year of orders, a Gazette year, a tender count, or 100 live tenders. A job stores a content hash, so unchanged pages cost no writes. Failures retry later with growing gaps. Current-year lists are read every night, last year's weekly, older ones monthly. Backfill pauses at 80,000 row writes a day and at 420 MB.
+- **Records** (`records` table): one row for each order, letter or Gazette entry, with stable IDs from the official file name. Rows are inserted or corrected, never deleted. `added_at` and `changed_at` give the night's changes. `aliases` keeps old links working. `records_fts` is the search index.
+- **Tenders** are not copied. About 7.6 lakh stay in the Reclaim Chennai archive and are searched through its API; only yearly counts and the open tenders (`tender_watch`, for changed deadlines) are kept.
+- **Saved pages** (`source_cache`): `home`, `coverage`, `priority`, `checkpoint:YYYY-MM-DD` (counts at the start of each day), `writes` (today's row writes).
+- **Scale**: orders and Gazette use about 5–6 row writes and roughly 1 KB each. Lists page by position, counts are capped and pictures are drawn on request, so page cost does not grow with the database. Around 3–4 lakh stored records fit one free database; beyond that, split by year into a second D1 database (the free plan allows ten) and search both.
+- **Government labels** come only from `TERMS` in `src/shared.js` (sources in `data/administrations.md`). When a government changes, add one line there.
+- Migrations are applied through the Cloudflare API and recorded in `d1_migrations`; add, never drop.
+- Nightly work and the image handover: `automation/README.md`.
+
 # Tamil Nadu Data Watch — v6 maintainer handover
 
 **Freeze date:** 28 December 2026 (IST). This repository exports the deployed v6 application source and public data for Claude (or another maintainer). It is not a migration of the live hosting environment. The original Site stays published and its existing daily refresh stays enabled. Do not assume a GitHub commit automatically deploys to that Site.
