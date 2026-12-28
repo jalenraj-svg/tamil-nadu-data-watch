@@ -22,17 +22,17 @@ function recordPage(origin,path,r,kind,status=200,picture=null){
     put(/(<meta name="description" content=")[^"]*(")/,about);put(/(<meta property="og:title" content=")[^"]*(")/,heading);put(/(<meta property="og:description" content=")[^"]*(")/,about);put(/(<meta property="og:url" content=")[^"]*(")/,url);if(picture){put(/(<meta property="og:image" content=")[^"]*(")/,origin+picture.path);put(/(<meta property="og:image:width" content=")[^"]*(")/,picture.width);put(/(<meta property="og:image:height" content=")[^"]*(")/,picture.height);put(/(<meta property="og:image:alt" content=")[^"]*(")/,picture.alt_en||heading)}
     html=html.replace('property="og:type" content="website"','property="og:type" content="article"');
     if(namesPerson(r))html=html.replace('<meta name="description"','<meta name="robots" content="noindex"><meta name="description"');
-    const source=tender?(r.page_url||'https://tntenders.gov.in/'):r.source;
+    const source=tender?(/^https:\/\//i.test(r.page_url||'')?r.page_url:'https://tntenders.gov.in/'):r.source;
     html=html.replace('<section id="home">','<section id="home" hidden>').replace('<section id="detail" hidden></section>',()=>'<section id="detail"><h1 class="detailtitle">'+attr(name)+'</h1><p>'+attr([type,ref,by,date].filter(Boolean).join(' · '))+'</p><p><a href="'+attr(source)+'" rel="noopener">Original source</a></p></section><script type="application/json" id="recordData">'+JSON.stringify({kind,record:r}).replace(/</g,'\\u003c')+'</script>');
   }
-  return new Response(html,{status,headers:{'content-type':'text/html; charset=utf-8','cache-control':r?'public, max-age=600':'no-store','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin'}});
+  return new Response(html,{status,headers:{...PAGE_HEADERS,'cache-control':r?'public, max-age=600':'no-store'}});
 }
 // Shared pictures: public/images/index.json maps topics and records to files. Read at most every ten minutes.
 let imageIndex=null,imageIndexAt=0;
 async function images(env,origin){if(imageIndex&&Date.now()-imageIndexAt<600000)return imageIndex;try{const r=await env.ASSETS.fetch(new Request(origin+'/images/index.json'));if(r.ok){imageIndex=await r.json();imageIndexAt=Date.now()}}catch{}return imageIndex||{topics:{},records:{}}}
 // Link previews need a PNG, JPEG or WebP; drawings are used on the page itself.
 async function previewImage(env,origin,r){const list=await images(env,origin),own=list.records?.[r.id||r.tender_id],topic=list.topics?.[topicOf(r)[0]],ok=x=>x?.path&&/\.(png|jpe?g|webp)$/i.test(x.path)&&x.width>=600;return ok(own)&&own.rev===(r.rev||revision(r))?own:ok(topic)?topic:null}
-const SITEMAP_SIZE=5000,xml=body=>new Response('<?xml version="1.0" encoding="UTF-8"?>'+body,{headers:{'content-type':'application/xml; charset=utf-8','cache-control':'public, max-age=21600'}});
+const SITEMAP_SIZE=5000,xml=body=>new Response('<?xml version="1.0" encoding="UTF-8"?>'+body,{headers:{'content-type':'application/xml; charset=utf-8','cache-control':'public, max-age=21600','x-content-type-options':'nosniff'}});
 async function sitemap(env,origin,part){
   if(!part){const top=(await env.DB.prepare('SELECT max(n) m FROM records').first())?.m||0,pages=Math.ceil(top/SITEMAP_SIZE);return xml('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Array.from({length:pages},(_,i)=>'<sitemap><loc>'+origin+'/sitemap-'+(i+1)+'.xml</loc></sitemap>').join('')+'</sitemapindex>')}
   const {results}=await env.DB.prepare('SELECT id FROM records WHERE n>? AND n<=? AND same_as IS NULL').bind((part-1)*SITEMAP_SIZE,part*SITEMAP_SIZE).all();
@@ -40,12 +40,12 @@ async function sitemap(env,origin,part){
 }
 async function deadlines(env,p){
   const mode=p.get('mode')==='changed'?'changed':'closing',now=new Date(Date.now()+19800000).toISOString().slice(0,19),where=[],args=[];
-  if(mode==='closing'){args.push(now);where.push('closing_at>?1');const days=Number(p.get('days'));if(days>0&&days<=90){args.push(new Date(Date.now()+19800000+days*DAY).toISOString().slice(0,19));where.push('closing_at<=?'+args.length)}}else where.push('changed_at IS NOT NULL');
+  if(mode==='closing'){args.push(now);where.push('closing_at>?1');const days=whole(p.get('days'),0,90,0);if(days){args.push(new Date(Date.now()+19800000+days*DAY).toISOString().slice(0,19));where.push('closing_at<=?'+args.length)}}else where.push('changed_at IS NOT NULL');
   if(p.get('org')){args.push(p.get('org').slice(0,150));where.push('org=?'+args.length)}
   const q=str(p.get('q')).slice(0,100);if(q){args.push('%'+q.replace(/[%_]/g,' ')+'%');where.push('(title LIKE ?'+args.length+' OR tender_id LIKE ?'+args.length+')')}
   if(p.get('notices')==='1')where.push('notices>0');
-  const limit=Math.max(1,Math.min(50,Number(p.get('limit'))||20)),offset=Math.max(0,Math.min(20000,Number(p.get('offset'))||0)),w=' WHERE '+where.join(' AND ');
-  const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+' LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,min(done_at) f FROM jobs WHERE kind='watch'")]);
+  const limit=whole(p.get('limit'),1,50,20),offset=whole(p.get('offset'),0,20000,0),w=' WHERE '+where.join(' AND ');
+  const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+' LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,min(done_at) f FROM jobs WHERE name>='watch:' AND name<'watch;'")]);
   return {count:total.results[0].c,updated:last.results[0].d,watchingSince:last.results[0].f,results:list.results.map(t=>({tender_id:t.tender_id,title:t.title,organisation:t.org,value_inr:t.value,published_at:t.published_at,closing_at:t.closing_at,first_closing_at:t.first_closing_at,deadline_changed_at:t.changed_at,notices:t.notices,status:'live'}))};
 }
 async function deadlineHistory(env,id){try{const w=await env.DB.prepare('SELECT first_closing_at,closing_at,changed_at FROM tender_watch WHERE tender_id=? AND changed_at IS NOT NULL').bind(id).first();return w?{first:w.first_closing_at,current:w.closing_at,noticed:w.changed_at}:null}catch{return null}}
