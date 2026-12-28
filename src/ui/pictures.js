@@ -2,10 +2,10 @@ async function copyText(value){try{await navigator.clipboard.writeText(value);to
 // Pictures: a shared topic illustration or one made for this record, plus the infographic drawn from the record's fields.
 // The list is read before a record page is drawn, so that room is kept only for a picture that exists.
 let imageList=null,pictures=null;const imagesReady=()=>imageList??=fetch('/images/index.json').then(r=>r.ok?r.json():{}).catch(()=>({})).then(x=>pictures=x);
-const pictureOf=r=>{const own=pictures?.records?.[rid(r)],pic=own?.path&&(!own.rev||own.rev===(r.rev||revision(r)))?own:pictures?.topics?.[topicOf(r)[0]];return pic?.path?pic:null};
+const pictureOf=r=>cardIllustration(pictures,r);
 const cardSvg=(r,art)=>infographic({...r,...(r.documentRecord?{date:null}:{}),...(hasDept(r)?{}:{department:''}),departmentTa:DEPT_TA[r.department]},lang==='ta',art);
 async function artFor(r){const x=cardIllustration(await imagesReady(),r);if(!x?.path)return '';try{const res=await fetch(x.path);if(!res.ok)return '';const b=await res.blob();if(b.size>400000||!/^image\/(?:png|jpeg|webp)$/.test(b.type))return '';return await new Promise(f=>{const q=new FileReader();q.onload=()=>f(q.result);q.onerror=()=>f('');q.readAsDataURL(b)})}catch{return ''}}
-async function cardPng(r){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardSvg(r,await artFor(r)));await img.decode();const c=document.createElement('canvas');c.width=1080;c.height=1350;c.getContext('2d').drawImage(img,0,0,1080,1350);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('No image')),'image/png'))}
+async function cardPng(r){const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardSvg(r,await artFor(r)));await img.decode();const c=document.createElement('canvas');c.width=1080;c.height=img.naturalHeight||1350;c.getContext('2d').drawImage(img,0,0,1080,c.height);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('No image')),'image/png'))}
 async function showPictures(r){
   const box=$('#infographic');box.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardSvg(r,''));
   const list=await imagesReady(),topic=cardIllustration(list,r),pic=pictureOf(r);if(currentRecord!==r)return;
