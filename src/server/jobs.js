@@ -26,6 +26,12 @@ const JOBS={
     const old=(await readCache(env,'links'))?.data?.broken||[],broken=[...new Set([...bad,...old])].slice(0,100);await writeCache(env,'links',{checked:results.length,ok,unknown,broken_today:bad.length,broken});
     return {bytes:400000,listed:results.length,stored:ok,writes:1,due:nextNight(25)};
   },
+  // Third-party facts compared with official documents, 20 at a time, once that part of the site exists.
+  async verify(env){
+    if(typeof runVerify!=='function')return {bytes:1000,same:true,due:later(DAY)};
+    try{const r=await runVerify(env,20);return {bytes:r.bytes||0,writes:r.writes||0,listed:r.checked,stored:r.changed,due:later(r.checked?0:1800000)}}
+    catch(e){if(/no such (table|column)/i.test(e.message))return {bytes:1000,same:true,due:later(DAY)};throw e}
+  },
   async site(env,j){
     const url=SITES[j.part],html=await (await fetchSource(url,15000)).text(),from=Math.max(0,html.search(/<table/i)),hash=await digest(html.slice(from));if(hash===j.hash)return {bytes:html.length,same:true,due:later(7*DAY)};
     const p=SITE_PARSERS[j.part](html,url);if(!p.records.length)throw Error('No entries found; earlier records kept');const s=await storeRecords(env,p.records);
@@ -47,7 +53,9 @@ const JOBS={
     if(hash===j.hash)return {bytes:html.length,same:true};
     const p=parseGoPage(html,j.part,j.year),stats=await storeRecords(env,p.records);let writes=stats.writes;
     const known=p.years.filter(y=>y!==j.year&&y<=thisYear());if(known.length)writes+=await addJobs(env,known.map(y=>['go:'+j.part+':'+y,'go',j.part,j.label,y,1,new Date().toISOString()]));
-    return {bytes:html.length*1.5,stats,writes,listed:p.listed,stored:p.records.length,hash,note:p.skipped||p.repeated?{skipped:p.skipped,repeated:p.repeated}:null};
+    // An empty page that links to no year may be a changed layout: it is not called an empty list.
+    const note={...(p.skipped||p.repeated?{skipped:p.skipped,repeated:p.repeated}:{}),...(p.listed||p.years.length?{}:{unconfirmed:true})};
+    return {bytes:html.length*1.5,stats,writes,listed:p.listed,stored:p.records.length,hash,note:Object.keys(note).length?note:null};
   },
   async gazette(env,j){
     const extra=j.kind==='extraordinary',url=yearUrl(extra?GAZETTE:ORDINARY,j.year),html=await (await fetchSource(url,20000)).text(),hash=await digest(html);

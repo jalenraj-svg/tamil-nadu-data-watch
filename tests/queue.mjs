@@ -1,0 +1,61 @@
+// The collection queue over simulated days: order, fair share, steady use, failures, cut-off runs, and what the coverage page is told.
+// Row writes are counted the way D1 does (a row plus each index entry), with a tenth of the real limit.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {server,shared} from '../scripts/assemble.mjs';
+const SCALE=+process.env.SCALE||10,LISTS=Math.round(476/SCALE),PAGES=Math.round(80/SCALE),source='const PAGE="";\n'+shared()+server().replace('WRITE_BUDGET=85000','WRITE_BUDGET='+85000/SCALE)+'\nexport {runQueue,buildCoverage,JOBS,takeNext,allowance}';
+const load=(extra='')=>import('data:text/javascript;base64,'+Buffer.from(source+extra).toString('base64'));
+const w=await load(),RealDate=Date,realFetch=globalThis.fetch;let clock=RealDate.parse('2026-12-28T23:50:00Z');
+globalThis.Date=class extends RealDate{constructor(...a){a.length?super(...a):super(clock)}static now(){return clock}};
+const cost=q=>/INTO records\(/.test(q)?7:/INTO (tender_watch|jobs)\b/.test(q)||/UPDATE jobs SET due/.test(q)?2:1;
+const open=()=>{const db=new DatabaseSync(':memory:');for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+f,'utf8'));let total=0;
+  const stmt=(q,a=[])=>({bind:(...x)=>stmt(q,x),async run(){const s=db.prepare(q);if(/^\s*(SELECT|WITH)/i.test(q))return {results:s.all(...a),meta:{rows_written:0}};const n=Number(s.run(...a).changes)*cost(q);total+=n;return {results:[],meta:{rows_written:n}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});
+  return {db,total:()=>total,env:{DB:{prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}}}}};
+const job=(x,name,kind,part,year,prio,more={})=>x.db.prepare('INSERT INTO jobs(name,kind,part,label,year,prio,due,done_at,stored,listed,tries,error) VALUES(?,?,?,?,?,?,?,?,?,?,?,?)').run(name,kind,part,'D'+part,year,prio,'2026-12-01',more.done??null,more.stored??null,more.listed??null,more.tries??0,more.error??null);
+const mind=x=>JSON.parse(x.db.prepare("SELECT body b FROM source_cache WHERE name='writes'").get()?.b||'{}'),one=(x,q,...a)=>x.db.prepare(q).get(...a);
+const orders=(d,y,n)=>Array.from({length:n},(_,i)=>`<div class="row go-list"><b>${String(i%28+1).padStart(2,'0')}-0${i%9+1}-${y}</b><h4 class="event-name"><a href='https://cms.tn.gov.in/d${d}_${y}_${i}.pdf'>G.O.(Ms) No.${i+1}</a></h4><p class="event-detail">Scheme number ${i} of department ${d} for the year</p></div>`).join('');
+let calls=[],portal=()=>true;
+globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathname==='/go.php'){const d=atob(x.searchParams.get('dep_id')),y=atob(x.searchParams.get('year'));if(!portal(d,y))throw Error('The operation was aborted due to timeout');return new Response(d==='empty'?"<a href='go.php?year="+x.searchParams.get('year')+"'>":orders(d,y,29))}
+  const o=+x.searchParams.get('offset');return Response.json({count:8000,results:Array.from({length:100},(_,i)=>({tender_id:'T_'+(o+i),title:'Work',closing_at:'2027-02-01T10:00:00',published_at:'2026-12-01'}))})};
+{ // The whole backfill from ten minutes before the reset, minute by minute.
+  const x=open(),read=[],used=[];for(let i=0;i<LISTS;i++)job(x,'go:'+(i%40+1)+':'+(2025-Math.floor(i/40)),'go',String(i%40+1),2025-Math.floor(i/40),1);for(let i=0;i<PAGES;i++)job(x,'watch:'+(i+20),'watch',String(i+20),null,1);
+  x.db.prepare("INSERT INTO source_cache VALUES('writes',?,'x')").run(JSON.stringify({day:'2026-12-28',n:90718/SCALE,paused:true}));
+  let minute=0,most=0,first=null,before=x.total(),half=null;const left=()=>one(x,'SELECT count(*) c FROM jobs WHERE done_at IS NULL').c;
+  for(;left()&&minute<4320;minute++,clock+=60000){const t=x.total(),r=await w.runQueue(x.env);read.push(...r);if(r.length&&first===null)first=minute;assert.ok(r.length<=6);if(minute>=10)used.push(x.total()-t);if(minute>=11)most=Math.max(most,mind(x).n);if(half===null&&minute>200){half=mind(x).by}}
+  assert.ok(first>=10&&first<=11,'nothing before the reset, and work within a minute after it');assert.equal(left(),0);assert.ok(most<=85000/SCALE+300,'the nightly reserve stays free');
+  const go=read.filter(n=>n.startsWith('go:')).map(n=>+n.split(':')[2]);assert.deepEqual(go,[...go].sort((a,b)=>b-a),'newest missing year first');assert.equal(new Set(go.map((y,i)=>read.filter(n=>n.startsWith('go:'))[i])).size,go.length,'each order list once');
+  assert.ok(half.go>1.5*half.watch&&half.watch>0,'orders and tenders both move');
+  const hours=[];for(let h=0;h<4;h++)hours.push(used.slice(60+h*60,120+h*60).reduce((a,b)=>a+b,0));if(SCALE===10)assert.ok(Math.min(...hours)>0&&Math.max(...hours)<85000/SCALE/8,'steady through the day '+hours);
+  const total=x.total()-before,real=mind(x);if(process.env.SCALE)console.log({lists:LISTS,pages:PAGES,minutes:minute,days:minute/1440,writes:total,orders:one(x,'SELECT count(*) c FROM records').c,hours,real:real.by});
+}
+{ // Fair share: what one side does not need goes to the other, and urgent lists are never held back by it.
+  const g={kind:'go',prio:1},t={kind:'watch',prio:1},d={kind:'docs',prio:4},n={kind:'go',prio:0};
+  assert.equal(w.takeNext([g,t],{go:300,watch:90}),t);assert.equal(w.takeNext([t,g],{go:300,watch:110}),g);assert.equal(w.takeNext([g,d],{go:9e9}),g);assert.equal(w.takeNext([n,t],{go:9e9}),n);
+  const night=RealDate.parse('2026-12-29T18:31:00Z'),b=85000/SCALE;assert.equal(w.allowance(RealDate.parse('2026-12-29T00:00:00Z')),b/10);assert.equal(w.allowance(night),b,'all of it is allowed before midnight in India, and no more');
+}
+{ // A server that does not answer rests for longer and longer; the others go on. It is asked once after each rest.
+  const x=open();clock=RealDate.parse('2026-12-30T06:00:00Z');for(let i=0;i<16;i++)job(x,'go:'+i+':2024','go',String(i),2024,1);for(let i=0;i<6;i++)job(x,'watch:'+i,'watch',String(i),null,1);
+  portal=()=>false;calls=[];const asked=[];for(let i=0;i<130;i++,clock+=60000){const n=calls.length;await w.runQueue(x.env);if(calls.slice(n).includes('/go.php'))asked.push(i)}
+  assert.equal(one(x,"SELECT count(*) c FROM jobs WHERE kind='watch' AND done_at IS NOT NULL").c,6);const gaps=asked.slice(1).map((m,i)=>m-asked[i]);assert.ok(asked.length<=8,'asked at '+asked);assert.deepEqual(gaps,[...gaps].sort((a,b)=>a-b),'growing gaps '+gaps);
+  portal=()=>true;for(let i=0;i<130;i++,clock+=60000)await w.runQueue(x.env);assert.equal(one(x,"SELECT count(*) c FROM jobs WHERE done_at IS NULL").c,0,'everything is read once the server answers');assert.deepEqual(mind(x).rest,{});
+}
+{ // One list that always fails does not hold up its neighbours. A run that was cut off is noticed, and its list waits.
+  const x=open();portal=d=>d!=='1';for(let i=1;i<=9;i++)job(x,'go:'+i+':2024','go',String(i),2024,1);job(x,'go:cut:2025','go','cut',2025,1,{tries:3,error:'running'});
+  let r=await w.runQueue(x.env);assert.ok(r.includes('go:cut:2025 cut off'));const cut=one(x,"SELECT * FROM jobs WHERE part='cut'");assert.match(cut.error,/cut off/);assert.equal(RealDate.parse(cut.due)-clock,12*60000);
+  for(let i=0;i<6;i++,clock+=60000)await w.runQueue(x.env);assert.equal(one(x,"SELECT count(*) c FROM jobs WHERE done_at IS NULL AND part NOT IN ('1','cut')").c,0);assert.match(one(x,"SELECT error e FROM jobs WHERE part='1'").e,/timeout/);portal=()=>true;
+}
+{ // An unchanged list costs its two marks (three writes in D1), one line in the day's counts and one for the queue's memory.
+  const x=open();job(x,'go:5:2025','go','5',2025,1);await w.runQueue(x.env);x.db.exec("UPDATE jobs SET due='2026-01-01'");const t=x.total(),coverage="SELECT count(*) c FROM source_cache";one(x,coverage);
+  clock=RealDate.parse('2026-12-30T12:16:00Z');x.db.exec("UPDATE source_cache SET body=json_set(body,'$.plan',json('[]'),'$.planAt','2026') WHERE name='writes'");await w.runQueue(x.env);assert.equal(x.total()-t,5);assert.equal(one(x,'SELECT unchanged_pages p FROM (SELECT pages_unchanged unchanged_pages FROM daily ORDER BY day DESC LIMIT 1)').p,1);
+}
+{ // What the coverage page is told about each list.
+  const x=open();job(x,'go:empty:2024','go','empty',2024,1);await w.runQueue(x.env);job(x,'go:1:2024','go','1',2024,1,{done:'2026-12-01',listed:7,stored:7});job(x,'go:2:2024','go','2',2024,1,{done:'2026-12-01',listed:3,stored:3,error:'Source HTTP 500'});job(x,'go:3:2024','go','3',2024,1);job(x,'go:4:2024','go','4',2024,1,{error:'running',tries:1});job(x,'go:5:2024','go','5',2024,1,{error:'timeout'});
+  const add=x.db.prepare("INSERT INTO records(id,grp,kind,ref,dept,title,date,amount,source,archive,origin) VALUES(?,'o','go',?,'Finance',?,?,?,?,'a','portal')"),day=new Date(clock-5*86400000).toISOString().slice(0,10);for(let i=0;i<3;i++)add.run('s'+i,'G.O. '+i,'Office building - Sanction of Rs.'+(i+2)+' crore - Orders',day,(i+2)*1e7,'https://x.tn.gov.in/'+i+'.pdf');
+  const c=await w.buildCoverage(x.env),by=Object.fromEntries(c.orders.map(o=>[o.dept,o.state]));assert.deepEqual(by,{Dempty:'empty',D1:'read',D2:'failing',D3:'unread',D4:'unread',D5:'failing'});assert.deepEqual(c.lists,{total:6,read:1,empty:1,failing:2,unread:2,everRead:3,percent:50});assert.equal(c.failing,2);
+  const p=JSON.parse(one(x,"SELECT body b FROM source_cache WHERE name='priority'").b),all=[...p.results,...p.sanctions];assert.equal(new Set(all.map(r=>r.source)).size,all.length);assert.deepEqual(p.sanctions.map(r=>r.amount),[...p.sanctions.map(r=>r.amount)].sort((a,b)=>b-a));assert.equal(all.length,3);
+}
+{ // The verification job runs only where that part exists.
+  const none=await w.JOBS.verify({});if(!/function runVerify/.test(server())){assert.equal(none.same,true);const v=await load(';let left=1;async function runVerify(env,n){return {checked:left?n:(0),changed:left--,writes:4,bytes:9}}'),r=await v.JOBS.verify({});assert.deepEqual([r.listed,r.writes,r.bytes],[20,4,9])}
+}
+globalThis.Date=RealDate;globalThis.fetch=realFetch;console.log('Queue checks passed');

@@ -12,8 +12,8 @@ async function health(env,backup){
     env.DB.prepare("SELECT count(*) total,coalesce(sum(status='pending'),0) unresolved,coalesce(sum(created_at>?),0) new_24h FROM correction_submissions").bind(day),
     env.DB.prepare("SELECT count(*) c FROM (SELECT 1 FROM records WHERE grp='o' AND same_as IS NULL AND go_key IS NOT NULL AND go_key NOT LIKE 'x-%' GROUP BY dept,go_key,date,title HAVING count(*)>1)"),
     env.DB.prepare('SELECT count(*) c FROM records WHERE same_as IS NOT NULL'),
-    env.DB.prepare("SELECT kind,count(*) lists,sum(done_at IS NOT NULL) read_ok,sum(error IS NOT NULL) failing,sum(done_at IS NOT NULL AND listed IS NOT NULL AND listed>coalesce(stored,0)) partly FROM jobs GROUP BY 1"),
-    env.DB.prepare('SELECT name,error,tries FROM jobs WHERE error IS NOT NULL ORDER BY tries DESC LIMIT 20'),
+    env.DB.prepare("SELECT kind,count(*) lists,sum(done_at IS NOT NULL) read_ok,sum(error IS NOT NULL AND error<>'"+RUNNING+"') failing,sum(done_at IS NOT NULL AND listed IS NOT NULL AND listed>coalesce(stored,0)) partly FROM jobs GROUP BY 1"),
+    env.DB.prepare("SELECT name,error,tries FROM jobs WHERE error IS NOT NULL AND error<>'"+RUNNING+"' ORDER BY tries DESC LIMIT 20"),
     env.DB.prepare('SELECT * FROM daily ORDER BY day DESC LIMIT 3')]);
   const r=q.map(x=>x.results),links=(await readCache(env,'links'))?.data||null,data={corrections:r[0][0],backup,possible_duplicates:r[1][0].c,linked_duplicates:r[2][0].c,jobs:r[3],failing:r[4],daily:r[5],links:links&&{checked:links.checked,ok:links.ok,unknown:links.unknown,broken:links.broken.length,broken_ids:links.broken.slice(0,20)},storage_bytes:q.at(-1).meta?.size_after||null};
   await writeCache(env,'health',data);return data;
