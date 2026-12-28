@@ -1,0 +1,568 @@
+
+
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+   <head>
+      <meta charset="utf-8">
+      <meta http-equiv="X-UA-Compatible" content="IE=edge">
+      <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+      <meta name="format-detection" content="telephone=no" />
+      <meta name="keywords" content="ministry, department">
+      <meta name="description" content="Ministry/Department">
+      <meta name="author" content="National Informatics Center">
+      <link rel="apple-touch-icon" href="assets/images/favicon/apple-touch-icon.png">
+      <link rel="icon" href="assets/images/tnlogos.png">
+      <title>Stationery and Printing Department</title>
+      <link href="assets/css/base.css" rel="stylesheet" media="all">
+      <link href="assets/css/base-responsive.css" rel="stylesheet" media="all">
+      <link href="assets/css/grid.css" rel="stylesheet" media="all">
+      <link href="assets/css/font.css" rel="stylesheet" media="all">
+      <link href="assets/css/font-awesome.min.css" rel="stylesheet" media="all">
+      <link href="assets/css/flexslider.css" rel="stylesheet" media="all">
+      <link href="assets/css/megamenu.css" rel="stylesheet" media="all" />
+      <link href="assets/css/print.css" rel="stylesheet" media="print" />
+      <link href="assets/css/megamenu.css" rel="stylesheet" media="all" />
+      <link href="theme/css/site.css" rel="stylesheet" media="all">
+      <link href="theme/css/site-responsive.css" rel="stylesheet" media="all">
+      <link href="theme/css/ma5gallery.css" rel="stylesheet" type="text/css">
+      <link href="theme/css/print.css" rel="stylesheet" type="text/css" media="print">
+    
+      <noscript>
+         <link href="theme/css/no-js.css" type="text/css" rel="stylesheet">
+      </noscript>
+<style>
+.scroll-left ul:hover{ animation-play-state: paused;}
+</style>   
+</head>
+   <body>
+      <div id="fb-root"></div>
+      <header>
+         <div class="region region-header-top">
+            <div id="block-cmf-content-header-region-block" class="block block-cmf-content first last odd">
+               <noscript class="no_scr">"JavaScript is a standard programming language that is included to provide interactive features, Kindly enable Javascript in your browser. For details visit help page"
+               </noscript>
+               <div class="wrapper common-wrapper">
+                  <div class="container common-container four_content top-header">
+                     <div class="common-left clearfix">
+                        <ul>
+                           <li class="gov-india"><span class="responsive_go_hindi" lang="hi"><a target="_blank" href="" title=""></a></span><span class="li_eng responsive_go_eng"><a target="_blank" href="" title="Government of Tamilnadu,External Link that opens in a new window">Government of Tamilnadu</a></span></li>
+                           <li class="ministry">
+                              <a href="#" target="_blank" title=""><span class="responsive_minis_hi" lang="hi"></span></a>
+                              <a href="#" target="_blank" title="Stationery and Printing Department"><span class="li_eng responsive_minis_eng">Stationery and Printing Department</span></a>
+                           </li>
+                        </ul>
+                     </div>
+
+                     <div class="common-right clearfix">
+                        <ul id="header-nav">
+                           <li class="ico-skip cf"><a href="#skipCont" title="">Skip to main content</a>
+                           </li>
+
+                           <li class="ico-site-search cf">
+                              <a href="javascript:void(0);" id="toggleSearch" title="Site Search">
+                                 <img class="top" src="assets/images/ico-site-search.png" alt="Site Search" />
+                              </a>
+                              <div class="search-drop both-search">
+                                 <div class="google-find">
+                                    <form method="get" action="https://www.google.com/search" target="_blank">
+                                       <label for="search_key_g" class="notdisplay">Search</label>
+                                       <input type="text" name="q" value="" id="search_key_g"/> 
+                                       <input type="submit" value="Search" class="submit" /> 
+                                       <div>
+                                          <input type="radio" name="sitesearch" value="" id="the_web"/> 
+                                          <label for="the_web">The Web</label> 
+                                          <input type="radio" name="sitesearch" value="india.gov.in" checked id="the_domain"/> <label for="the_domain"> INDIA.GOV.IN</label>
+                                       </div>
+                                    </form>
+                                 </div>
+                                 <div class="find">
+                                    <form name="searchForm" action="home.php">
+                                       <label for="search_key" class="notdisplay">Search</label>
+                                       <input type="text" name="search_key" id="search_key" onKeyUp="autoComplete()" autocomplete="off" required />
+                                       <input type="submit" value="Search" class="bttn-search"/>
+                                    </form>
+                                    <div id="auto_suggesion"></div>
+                                 </div>
+                              </div>
+                           </li>
+                           <li class="ico-accessibility cf">
+                              <a href="javascript:void(0);" id="toggleAccessibility" title="Accessibility Dropdown">
+                              <img class="top" src="assets/images/ico-accessibility.png" alt="Accessibility Dropdown" />
+                              </a>
+                              <ul>
+                                 <li> <a onClick="set_font_size(&#39;increase&#39;)" title="Increase font size" href="javascript:void(0);">A<sup>+</sup></a> </li>
+                                 <li> <a onClick="set_font_size()" title="Reset font size" href="javascript:void(0);">A<sup>&nbsp;</sup></a> </li>
+                                 <li> <a onClick="set_font_size(&#39;decrease&#39;)" title="Decrease font size" href="javascript:void(0);">A<sup>-</sup></a> </li>
+                                 <li> <a href="javascript:void(0);" class="high-contrast dark" title="High Contrast">A</a> </li>
+                                 <li> <a href="javascript:void(0);" class="high-contrast light" title="Normal Contrast" style="display: none;">A</a> </li>
+                              </ul>
+                           </li>
+                           <li class="ico-social cf">
+                              <a href="javascript:void(0);" id="toggleSocial" title="Social Medias">
+                              <img class="top" src="assets/images/ico-social.png" alt="Social Medias" /></a>
+                              <ul>
+                                 <li><a target="_blank" title="External Link that opens in a new window" href="https://www.facebook.com/"><img alt="Facebook Page" src="assets/images/ico-facebook.png"></a></li>
+                                 <li><a target="_blank" title="External Link that opens in a new window" href="https://www.twitter.com/"><img alt="Twitter Page" src="assets/images/ico-twitter.png"></a></li>
+                                 <li><a target="_blank" title="External Link that opens in a new window" href="https://www.youtube.com/"><img alt="youtube Page" src="assets/images/ico-youtube.png"></a></li>
+                              </ul>
+                           </li>                
+                              <label><span style="display: none;">Language</span>
+                                 <select title="Select Language" id="selectbox" name="" onchange="javascript:location.href=this.value;">
+                                    <option value="home.php" selected>English</option>
+                                    <option value="tamil_home.php">Tamil</option>
+                                 </select>
+                                 
+                                    <script type="text/javascript">
+                                    window.onload = function(){
+                                       location.href=document.getElementById("selectbox").value;
+                                    }       
+                                    </script>
+                             
+                              </label>
+                          
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+            </div>
+            <p id="scroll" style="display: none;"><span></span></p>
+         </div>
+
+         <section class="wrapper header-wrapper">
+            <div class="container common-container four_content header-container">
+               <h1 class="logo">                 
+                  <img src="assets/images/tnlogos.png"  >
+                  <span class="department-title">
+                     <em><a href="home.php" title="Stationery and Printing Department" rel="Stationery and Printing Department" class="header__logo"><span>Stationery and Printing Department</span></a></em>
+                     <em><a href="home.php" title="Stationery and Printing Department" rel="Stationery and Printing Department" class="header__logo" id="logo"><span style="font-size: 70%;">Government of Tamil Nadu</span></a></em>
+                  </span>
+               </h1>
+               <div class="header-right clearfix">
+                  <div class="right-content clearfix">
+                     <div class="float-element">
+                        
+                     </div>
+                  </div>
+               </div>
+            </div>
+         </section>
+         <b>
+
+
+
+<section class="wrapper megamenu-wraper">
+            <h2 style="display: none;" >Megamenu</h2>
+            <div class="container common-container four_content header-nav">
+               <p class="showhide" id="showhide"><em></em><em></em><em></em></p>
+               
+			   
+			   <nav class="main-menu clearfix main-menu1" id="main_menu">
+                  <ul class="nav-menu">
+                     <li> <a href="home.php" class="home"><span>Home</span><i class="fa fa-home"></i></a> </li>
+                     <li class="nav-item">
+                     <a href="about.html">About Us</a>   
+                     </li>
+
+                     <li class="nav-item">
+					      <a href="orgn_chart.pdf" target=_blank>Organisation Chart</a>
+                     </li>
+                     
+                     <li>
+                     <a href="servicetopublic.html">Service to Public</a> 
+                     </li>
+
+                     <li>
+                     <a href="servicetogovernment.html">Service to Government</a>
+                     </li>
+
+                     <li class="nav-item">
+                     <a href="gazette.php">Gazettes</a>   
+                     </li>
+
+                     <li class="nav-item">
+					      <a href="forms.html">Forms</a>
+					      </li>
+
+                     <li class="nav-item">
+					      <a href="contacts.html">Contacts</a>
+                     </li>
+					 
+					      <li class="nav-item">
+					      <a href="links.html">Links</a>
+					      </li>
+
+                     <li class="nav-item">	
+                     <a href="search_gazette.php">Search</a>
+                     </li>
+
+<!--                      <li>
+                     <a href="homepage_userlogin.php">Login</a>
+                     </li>
+      -->               
+                  </ul>
+               
+               <nav class="main-menu clearfix" id="overflow_menu">
+                  <ul class="nav-menu clearfix">
+                  </ul>
+               </nav>
+            </div>
+         </section>
+         <!-- <section class="wrapper megamenu-wraper">
+            <h2 style="display: none;" >Megamenu</h2>
+            <div class="container common-container four_content header-nav">
+               <p class="showhide" id="showhide"><em></em><em></em><em></em></p>
+               
+			   
+			   <nav class="main-menu clearfix main-menu1" id="main_menu">
+                  <ul class="nav-menu">
+                     <li> <a href="home.php" class="home"><span>Home</span><i class="fa fa-home"></i></a> </li>
+                     <li class="nav-item">
+                     <a href="about.html">About Us</a>   
+                     </li>
+
+                     <li class="nav-item">
+					      <a href="https://www.stationeryprinting.tn.gov.in/orgn_chart.pdf">Organisation Chart</a>
+                     </li>
+                     
+                     <li>
+                     <a href="servicetopublic.html">Service to Public</a> 
+                     </li>
+
+                     <li>
+                     <a href="servicetogovernment.html">Service to Government</a>
+                     </li>
+
+                     <li class="nav-item">
+                     <a href="gazette.php">Gazettes</a>   
+                     </li>
+
+                     <li class="nav-item">
+					      <a href="forms.html">Forms</a>
+					      </li>
+
+                     <li class="nav-item">
+					      <a href="contacts.html">Contacts</a>
+                     </li>
+					 
+					      <li class="nav-item">
+					      <a href="links.html">Links</a>
+					      </li>
+
+                     <li class="nav-item">	
+                     <a href="search_gazette.php">Search</a>
+                     </li>
+<!-- 
+                     <li>
+                      <a href="homepage_userlogin.php">Login</a> 
+                     </li> --> 
+                     
+                  </ul>
+               
+               <nav class="main-menu clearfix" id="overflow_menu">
+                  <ul class="nav-menu clearfix">
+                  </ul>
+               </nav>
+            </div>
+         </section> 
+      </header>
+    
+      <div class="wrapper banner-wrapper">
+         <div id="flexSlider" class="flexslider">
+            <ul class="slides">
+               <li><img src="photos/main/mainpic.png" alt="Stationery and Printing Department" title="Stationery and Printing Department" width="100%" height="100%"></li>
+               <li><img id="banner1" src="photos/main/slide1.jpg" alt="Stationery and Printing Department" title="Stationery and Printing Department"></li>
+               <li><img src="photos/main/slide2.jpg" alt="Stationery and Printing Department" title="Stationery and Printing Department" width="100%" height="100%"></li>
+               <li> <img src="photos/main/slide3.jpg" alt="Stationery and Printing Department" title="Stationery and Printing Department" width="100%" height="100%"></li>
+               <li> <img src="photos/main/slide4.jpg" alt="Stationery and Printing Department" title="Stationery and Printing Department" width="100%" height="100%"></li> 
+               <li> <img src="photos/main/mainph8.png" alt="Stationery and Printing Department" title="Stationery and Printing Department" width="100%" height="100%"></li>             
+            </ul>
+         </div>
+      </div>
+      <div class="wrapper" id="skipCont"></div>
+
+      <section id="fontSize" class="wrapper body-wrapper ">
+         <h2 style="display: none;">Body</h2>
+         <div class="bg-wrapper top-bg-wrapper gray-bg padding-top-bott">
+            <div class="container common-container four_content body-container top-body-container padding-top-bott2">
+               <div class="minister clearfix">
+                  <div class="minister-box clearfix">
+                     <div class="minister-sub1 d-flex flex-wrap align-content-center">
+			<div class="minister-image">
+<!--<img src="/images/blank-img.jpg" alt="Hon’ble Chief Minister of Tamilnadu" title="Hon’ble Chief Minister of Tamilnadu">
+                           <h4>Hon’ble Chief Minister of Tamilnadu</h4>
+                           <h3></h3>
+			</div>-->
+
+
+<img src="theme/images/tn_cm.jpg" alt="Hon’ble Chief Minister of Tamilnadu" title="Hon’ble Chief Minister of Tamilnadu">
+                           <h2>Thiru C. Joseph Vijay</h2>
+                           <h3>Hon’ble Chief Minister of <br>Tamil Nadu</h3>
+			</div><br><br>
+               <div class="minister-image">
+<!-- <img src="/images/blank-img.jpg" alt="Hon’ble Minister" title="Hon’ble Minister"> -->
+ <img src="theme/images/minister_img.png" alt="Hon’ble Minister" title="Hon’ble Minister">
+</div>
+                        <div class="min-info">
+                           <h2>Thiru Rajmohan</h2>
+                           <h3>Hon’ble Minister</h3>
+                        </div>
+                     </div>
+                  </div>
+               </div>
+               <div class="left-block">
+                  <h3><em>Welcome to Stationery and Printing Department</em></h3><br>
+				  
+                  <p align="justify">This department of Stationery and Printing not only supplies various forms, Registers, Typewriters and Duplicators but is also involved in maintaining good public contact. It caters to the needs of the public starting from the printing and distribution of birth certificate forms down to the death certificate forms. Its efficient functioning ensures the timely dispatch of education, employment and community certificates, as well as the forms and registers relating to the Ration cards and Agricultural census. This department has various wings like Technical Wing, Accounts Wing, Administrative Wing, Stationery Stores and Publication Wing and headed by the Commissioner who is assisted by a Joint Director, General Manager, Chief Accounts Officer, Deputy Director (Stationery) and Assistant Director. The Central Press at Chennai and its 6 Branch Presses are adopting new methods to keep pace with the modern developments and are taking all efforts towards modernization. Stationery and Printing department is exemplarily rendering its services to the Government for the past 194 years.
+                  </p>
+                  
+                 
+               </div>
+            </div>
+         </div>
+         <div class="wrapper home-banner">
+		  
+            <div class="container common-container four_content banner-container">
+               <div class="left-block">
+                  <div class="left-col-2">                    
+                  <div class="slide-content-header">
+                     <h2>What's new <img src="assets/images/new.gif"> </h2><p class="text-slide pause" onclick="changeClass()">  </p>
+                  </div>                  
+                  
+				         <div class="scroll-text scroll-left">
+                     <ul class="list">
+                     <li><i class="fa fa-arrow-right"></i>
+                     <div class="content">
+						   <font color="white">FOR NAME CHANGE ENQUIRY PLEASE CONTACT: 044-28544414, 28520038, 28520039, 28520040</font>
+						   </div>
+                     </li>
+                     <li><i class="fa fa-arrow-right"></i>
+                     <div class="content">
+						    <a href="https://www.stationeryprinting.tn.gov.in/pdf/DVAC.pdf"><font color="white">Message from Director of Vigilance and Anti Corruption</a></font>
+						   </div>
+                     </li>
+                     <li><i class="fa fa-arrow-right"></i>
+                     <div class="content">
+						   <a href="tenders.php"><font color="white">Tenders</a></font>
+						   </div>
+                     </li>
+						  <li><i class="fa fa-arrow-right"></i>
+                     <div class="content">
+						   <a href="archives.php"><font color="white">Archives</a></font>
+						   </div>
+                     </li>
+                     <li><i class="fa fa-arrow-right"></i>
+                     <div class="content">
+						   <a href="deptmanual.php"><font color="white">Department Manuals</a></font>
+						   </div>
+                     </li>
+                     <li><i class="fa fa-arrow-right"></i>
+                     <div class="content">
+						   <a href="dap_details.php"><font color="white">Details of Differently Abled Persons</a></font>
+						   </div>
+                     </li>
+                     </ul>
+                  </div>
+                  <div class="view-footer">
+                  <a href="#" title="Know More About What's new"><span>More <i class="fa fa-arrow-right"></i></span></a>
+                  </div>
+                  </div>
+
+                  <div class="left-col-2"> 
+                  <div class="slide-content-header">
+                  <h2> Gazettes <img src="assets/images/new.gif"> </h2><p class="text-slide1 pause" onclick="changeClass1()"> </p>
+                  </div>  
+
+                  <div class="scroll-text-1 scroll-left">
+                  <ul class="list">
+                  <li><i class="fa fa-arrow-right"></i>
+                  <div class="content">
+                            <font color="white">
+                            <a href=gazette/2026/51_VI_4_2026.pdf target='_blank' style='color:#FFFFFF;'>2026-Change of  Names--Notices</a>                               <br>
+                               <br>
+                               <a href=gazette/2026/50_I_2026.pdf target='_blank' style='color:#FFFFFF;'>2026-STATIONERY AND PRINTING DEPARTMENT--Notifications were published in Extraordinary issues of the Tamil Nadu Government Gazetteduring the week ending 5th December 2026.--Notice regarding Parts and Sections of the Gazette are not published in this week. -- PUBLIC DEPARTMENT (Special-A)--Courts and Judges - District Judge - Deputation of Thiru M.Selvam, District Judge of Tamil Nadu State Judicial Service, functioning as District Judge, Tirupathur, to the Puducherry Judicial Service, for being posted in the Union Territory of Puducherry as Chief Judge, Puducherry - Orders - Issued.</a>                               <br>
+                               <br>
+                               <a href=gazette/2026/50_III_2_2026.pdf target='_blank' style='color:#FFFFFF;'>2026-Southern Railway, Egmore--INDIAN RAILWAYS--Proforma 10-02--Introduction of AC 25 kV Traction--Warning to Road Users
+</a>                               <br>
+                               <br>
+                               <a href=gazette/2026/50_VI_1_2026.pdf target='_blank' style='color:#FFFFFF;'>2026-GENERAL NOTIFICATIONS--Town and Country Planning, Chennai--Confirmation of variation to the Approved Karapettai Detailed Development Plan No. 3 of Kancheepuram Local Planning Area -- Town and Country Planning, Chennai--Confirmation of variation to the Approved Karapettai Detailed Development Plan No. 3 of Kancheepuram Local Planning Area -- Chennai Metropolitan Development Authority--Variation to the Approved Second Master Plan for Chennai Metropolitan Area 2026 of Chennai Metropolitan Development Authority for Chennai Metropolitan Area--Ayanavaram Village, Chennai District. -- Chennai Metropolitan Development Authority--Melagaram Village, Thiruvallur District. -- Chennai Metropolitan Development Authority--Kodambakkam Village, Chennai District. -- Thiruthuraipoondi Local Planning Authority--Variation to the Approved Master Plan for the Thiruthuraipoondi Local Planning Area -- Hosur New Town Development Authority--Variation to the New Town Development Plan of the Hosur New Town Development Area -- Coimbatore Local Planning Authority--Variation to the Approved Coimbatore Master Plan for the Local Planning Area -- Dindigul Local Planning Area--Variations to Modified Master Plan for Dindigul Local Planning Area -- JUDICIAL NOTIFICATIONS--Metropolitan Magistrate Courts in Chennai--Holidays for the Year 2027 for the Metropolitan Magistrate Courts in Chennai -- GENERAL NOTIFICATION--Hosur New Town Development Authority, Krishnagiri.--Variation to the New Town Development Plan of the Hosur New Town Development Area--Errata to Notification</a>                               <br>
+                               <br>
+                               <a href=gazette/2026/50_VI_4_2026.pdf target='_blank' style='color:#FFFFFF;'>2026-Change of  Names--Notices</a>                               <br>
+                               <br>
+                                                          </font>
+						   </div>
+                        </li>
+                     </ul>
+                  </div>
+                  <div class="view-footer"><a href="gazette.php?id=2026" title="Know More About Gazettes"><span> More <i class="fa fa-arrow-right"></i></span></a></div>
+                  </div>                  
+                  <div class="left-col-2"> 
+                     <div class="slide-content-header">
+                        <h2>Extraordinary Gazettes <img src="assets/images/new.gif"> </h2><p class="text-slide2 pause" onclick="changeClass2()"> </p>
+                     </div>  
+                  <div class="scroll-text-2 scroll-left">
+                     <ul class="list">
+                        <li><i class="fa fa-arrow-right"></i>
+                           <div class="content">
+                              <a href='extraordinary/2026/538_Ex_II_1_2026.pdf' target='_blank' style='color:#FFFFFF;'>538-Disaster Management – Deficit Rainfall During Northeast Monsoon 2026 – Declaration of 24 Districts in the State of Tamil Nadu as affected by Drought - in the First Phase – Sanction of an initial allocation of Rs.1000 Crores - orders – issued.</a>                               <br>
+                               <br>
+                               <a href='extraordinary/2026/534_Ex_III_1b_2026.pdf' target='_blank' style='color:#FFFFFF;'>534-HOME DEPARTMENT (Courts-I) -- Amendments to the Tamil Nadu State Judicial Service (Cadre and Recruitment) Rules, 2007.</a>                               <br>
+                               <br>
+                               <a href='extraordinary/2026/531_Ex_II_2_2026.pdf' target='_blank' style='color:#FFFFFF;'>531-SOCIAL WELFARE AND WOMEN EMPOWERMENT DEPARTMENT--Direction of Hon’ble Supreme Court of India Recognised Welfare institutions/Organisations in accordance with the Explanation of the Immoral Traffic (Prevention) Act,1956 (Central Act 104 of 1956)</a>                               <br>
+                               <br>
+                               <a href='extraordinary/2026/527_Ex_II_1_2026.pdf' target='_blank' style='color:#FFFFFF;'>527-LEGISLATIVE ASSEMBLY SECRETARIAT -- DISQUALIFICATION PETITION DATED 13.05.2026</a>                               <br>
+                               <br>
+                               <a href='extraordinary/2026/522_Ex_II_2_2026.pdf' target='_blank' style='color:#FFFFFF;'>522-Disqualification of 7th ward member V.Sathanur village panchayat, Vikravandi Panchayat Union, Villupuram district under the Tamil Nadu panchayats act, 1994.</a>                               <br>
+                               <br>
+                                                           <font color="white">
+                            </font>
+						   </div>
+                        </li>
+                        <li><i class="fa fa-arrow-right"></i>
+                           <div class="content">
+                            <font color="white">
+                            </font>						    
+						   </div>
+                        </li>
+                        <li><i class="fa fa-arrow-right"></i>
+                           <div class="content">
+                           <font color="white">
+                           </font>					  
+						   </div>
+                        </li>
+                        <li><i class="fa fa-arrow-right"></i>
+                           <div class="content">
+                           <font color="white">
+                           </font>
+						   </div>
+                        </li>
+                     </ul>
+                  </div>
+                  <div class="view-footer"><a href="extra_ordinary_lists.php?id=2026" title="Know More About Extraordinary Gazettes"><span> More <i class="fa fa-arrow-right"></i></span></a></div>
+                  </div>
+               </div>
+            </div>
+         </div>
+
+
+         
+         <div class="wrapper home-btm-slider">
+            <div class="container common-container four_content gallery-container">
+               <div class="gallery-area clearfix">
+                  <div class="gallery-heading">
+                     <h3>Photo Gallery</h3>
+                    
+                  </div>
+                  <div class="gallery-holder">
+                     <div id="galleryCarousel" class="flexslider">
+                        <ul class="slides">
+                          <!--  <li data-thumb="photos/main/main3.jpg" data-thumb-alt="slider1">
+                           <img src="photos/gallery/gallery1.jpg" alt="gallery1" />
+                           </li>
+                           <li data-thumb="photos/main/main5.jpg" data-thumb-alt="slider2">
+                           <img src="photos/gallery/gallery2.jpg" alt="gallery2" />
+                           </li>-->
+                           <li data-thumb="photos/main/main7.jpg" data-thumb-alt="slider3">
+                           <img src="photos/gallery/gallery3.jpg" alt="gallery3" />
+                           </li>
+                        </ul>
+                     </div>
+                  </div>
+               </div>
+               
+			
+		
+			   
+            </div>
+         </div>
+      </section>
+      <section class="wrapper carousel-wrapper">
+         <h2 style="display: none;">Carousel</h2>
+         <div class="container common-container four_content carousel-container">
+            <div id="flexCarousel" class="flexslider carousel">
+               <ul class="slides">
+	<!-- 		   
+                  <li class style="width: 200px;float:left;display:block"><a target="_blank" href="https://www.indiacode.nic.in/" title="India code, External Link that opens in a new window"><img src="assets/images/carousel/indian_code.png" alt="India code"></a></li>
+                  <li class style="width: 200px;float:left;display:block"><a target="_blank" href="https://www.nvsp.in/" title="National Voters Service Portal, External Link that opens in a new window"> <img src="assets/images/carousel/nvsp.png"  alt="National Voters Service Portal"></a></li>
+                  <li class style="width: 200px;float:left;display:block"><a target="_blank" href="https://pgportal.gov.in/" title="CPGRAMS, External Link that opens in a new window"><img src="assets/images/carousel/cpgrams.png" alt="CPGRAMS"></a></li>
+             -->     <li class style="width: 200px;float:left;display:block"><a target="_blank" href="https://egazette.nic.in/(S(dq5ka3iiekzjzrvq2evffegn))/Default.aspx" title="e-gazette, External Link that opens in a new window"><img src="assets/images/carousel/e-gazette.png" alt="e-gazette"></a></li>
+				      <li class style="width: 200px;float:left;display:block"><a target="_blank" href="https://www.india.gov.in/" title="National Portal of India, External Link that opens in a new window"><img src="assets/images/carousel/indiagov.png"  alt="National Portal of India"></a></li>
+                <!--  <li class style="width: 200px;float:left;display:block"><a target="_blank" href="https://tn.data.gov.in/" title="Open Government Data, External Link that opens in a new window" ><img src="assets/images/carousel/tndata.png" alt="Open Government Data"></a></li>
+		-->		  
+                  
+               </ul>
+            </div>
+         </div>
+      </section>
+     
+      <footer class="wrapper footer-wrapper">
+         <div class="footer-top-wrapper">
+            <div class="container common-container four_content footer-top-container">
+               <ul>
+			      
+                  <li><a href="about.html">About us</a></li>
+                  <li><a href="https://www.stationeryprinting.tn.gov.in/orgn_chart.pdf">Organisation chart </a></li>
+                  <li><a href="servicetopublic.html">Service to Public</a></li>
+                  <li><a href="servicetogovernment.html">Service to Government </a></li>
+                  <li><a href="gazette.php">Gazettes</a></li>
+                  <li><a href="forms.html">Forms</a></li>
+                  <li><a href="contacts.html">Contacts</a></li>
+                  <li><a href="links.html">Links</a></li>
+				      <li><a href="feedback.html">Feedback</a></li>
+				 
+               </ul>
+            </div>
+         </div>
+         <div class="footer-bottom-wrapper">
+            <div class="container common-container four_content footer-bottom-container">
+               <div class="footer-content clearfix">
+                  <div class="copyright-content"> 
+                     
+                     <span>Designed, Developed and maintained by <br><a target="_blank" title="NIC, External Link that opens in a new window" href="https://www.nic.in/"><strong>National Informatics Centre</strong></a><strong> (NIC)</strong></span>
+					
+					 <h4>Email: webadmin@tn.nic.in</h4>
+					 
+					 <h5><a href="https://www.stationeryprinting.tn.gov.in/portalpolicies.pdf">Web Portal Policies</a></h5>
+					 
+                     <span class="last-updated">Last Updated: <span id="lastupdated"></span></span>
+                  </div>
+
+                  <div class="logo-cmf"> <a target="_blank" title="External link that opens in new tab, cmf" href="https://cmf.gov.in/"><img alt="cmf logo" src="assets/images/cmf-logo.png"></a> </div>
+               </div>
+            </div>
+         </div>
+      </footer>
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/1.11.1/jquery.min.js" integrity="sha512-nhY06wKras39lb9lRO76J4397CH1XpRSLfLJSftTeo3+q2vP7PaebILH9TqH+GRpnOhfAGjuYMVmVTOZJ+682w==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+     
+      <script src="https://code.jquery.com/jquery-migrate-1.4.1.min.js"></script>
+     
+      <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.6.0/jquery.min.js" integrity="sha512-894YE6QWD5I59HgZOGReFYm4dnWc1Qt5NtvYSaNcOP+u1T9qYdvdihz0PPSiiqn/+/3e7Jo4EaG7TubfWGUrMQ==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+     
+      <script src="https://code.jquery.com/jquery-migrate-3.4.0.min.js"></script>
+
+      <script src="assets/js/jquery-accessibleMegaMenu.js"></script>
+      <script src="assets/js/framework.js"></script>
+      <script src="assets/js/jquery.flexslider.js"></script>
+      <script src="assets/js/font-size.js"></script>
+      <script src="assets/js/swithcer.js"></script>
+      <script src="theme/js/ma5gallery.js"></script>
+      <script src="assets/js/megamenu.js"></script>
+      <script src="theme/js/easyResponsiveTabs.js"></script>
+      <script src="theme/js/custom.js"></script>
+    
+
+      <script>
+         var d = new Date();
+         var months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+         document.getElementById("lastupdated").innerHTML = months[d.getMonth()]+" "+ d.getDate()+", "+d.getFullYear();
+      </script>
+      
+      <script>
+         $(document).ready(function() {
+
+         });
+      </script>
+   </body>
+</html>

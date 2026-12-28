@@ -1,0 +1,1722 @@
+
+
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    
+        <title>Home</title>
+    
+    <!-- favicons Icons -->
+    <!-- <link rel="apple-touch-icon" sizes="180x180" href="assets/images/favicons/apple-touch-icon.png" />
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/images/favicons/favicon-32x32.png" />
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/images/favicons/favicon-16x16.png" />
+    <link rel="manifest" href="assets/images/favicons/site.webmanifest" /> -->
+    <meta name="description" content="Tamil Nadu Infrastructure Development Board" />
+
+    <!-- fonts -->
+    <link rel="preconnect" href="https://fonts.gstatic.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Averia+Sans+Libre:ital,wght@0,300;0,400;0,700;1,300;1,400;1,700&family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&family=Shadows+Into+Light&display=swap"
+        rel="stylesheet">
+
+
+
+    <link rel="stylesheet" href="/static/assets/vendors/bootstrap/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/animate/animate.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/animate/custom-animate.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/fontawesome/css/all.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/jarallax/jarallax.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/nouislider/nouislider.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/nouislider/nouislider.pips.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/odometer/odometer.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/swiper/swiper.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/icomoon-icons/style.css">
+    <link rel="stylesheet" href="/static/assets/vendors/tiny-slider/tiny-slider.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/reey-font/stylesheet.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/owl-carousel/owl.carousel.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/owl-carousel/owl.theme.default.min.css" />
+    <link rel="stylesheet" href="/static/assets/vendors/twentytwenty/twentytwenty.css" />
+
+    <!-- template styles -->
+    <link rel="stylesheet" href="/static/assets/css/agriox.css" />
+
+    <!-- RTL CSS -->
+    <link rel="stylesheet" href="/static/assets/css/agriox-rtl.css">
+
+
+    
+
+
+    
+
+
+
+
+</head>
+
+<body>
+
+    
+    
+    <!-- <div class="preloader">
+        <img class="preloader__image" width="60" src="/static/assets/images/loader.png" alt="" />
+    </div>--> <!-- /.preloader -->
+    <div class="page-wrapper">
+
+        <header class="main-header main-header--one  clearfix">
+            <div class="main-header--one__wrapper">
+                <div class="main-header--one__top clearfix">
+                    <div class="auto-container">
+
+                        <div class="main-header--one__top-left">
+                            <div class="text">
+                                <p>Tamil Nadu Infrastructure Development Board</p>
+                                <p>தமிழ்நாடு உள்கட்டமைப்பு மேம்பாட்டு வாரியம்</p>
+                            </div>
+                            <div class="social-link clearfix">
+                                <ul>
+                                    <li><a id="btn-increase" title="Increase Font Size"> A <sup>+</sup></a></li>
+                                    <li><a id="btn-orig" title="Restore Default Font Size"> A </a></li>
+                                    <li><a id="btn-decrease" title="Decrease Font Size"> A<sup>-</sup></a></li>
+                                    <!-- <li><a href="#" onclick="javascript:callblack();" title="Dark Mode Icon"><i class="fa fa-adjust" title="Dark Mode"></i></a></li>
+                                    <li><a href="#" onclick="javascript:calloriginal();" title="Bright Mode Icon"><i class="fa fa-life-ring" title="Bright Mode"></i></a></li> -->
+                                </ul>
+                            </div>
+                        </div>
+
+                        <div class="main-header--one__top-right clearfix">
+                            <ul>
+                                <!-- <li>
+                                    <div class="text">
+                                        <p><a class="thm-btn" href="#">தமிழ்</a></p>
+                                    </div>
+                                </li> -->
+                                <!-- <li>
+                                    <div class="icon">
+                                        <i class="fa fa-clock"></i>
+                                    </div>
+                                    <div class="text">
+                                        <p>Mon - Sat 8:00 - 6:30, Sunday - CLOSED</p>
+                                    </div>
+                                </li> -->
+                                <div class="contact-box">
+                                    <div class="text">
+                                        <p><a class="thm-btn" href="/en/accounts/login/">Login/Signup</a></p>
+                                        <a href=""></a>
+                                    </div>
+                                </div>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="main-header--one__bottom clearfix">
+                    <div class="auto-container">
+                        <div class="main-header--one__bottom-inner">
+                            <nav class="main-menu main-menu--1">
+                                <div class="main-menu__inner">
+                                    <a href="#" class="mobile-nav__toggler"><i class="fa fa-bars"></i></a>
+
+                                    <div class="stricky-one-logo">
+                                        <div class="logo">
+                                            <a href="#">
+                                                <img class="dark-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                                <img class="light-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                                <!--<img class="light-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100">
+                                                <img class="dark-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100"> -->
+
+                                            </a>
+                                        </div>
+                                    </div>
+                                    
+                                    <div class="main-header--one__bottom-left">
+                                        
+
+<ul class="main-menu__list">
+
+    <li class="">
+        
+        
+        <a href="/en/">Home</a>
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">About Us</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/about-tn/"><span>About TN</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/about-tnidb/"><span>About TNIDB</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/organizational-structure/"><span>Organizational  Structure</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/tnidb-projects/"><span>TNIDB Projects</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/legal-framework/"><span>Legal Framework</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/sectors/"><span>Sectors</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Funds</a>
+                    <ul>
+                        
+                            <li><a href="/en/about-us/funds/tnidf/">TNIDF</a></li>
+                        
+                            <li><a href="/en/about-us/funds/ppf/">PPF</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/annual-reports/"><span>Annual Reports</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/about-us/audit-reports/"><span>Audit Reports</span></a>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/notifications/">Notifications</a>
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">Resources</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/key-concepts/"><span>Key Concepts</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Reference Bid Documents</a>
+                    <ul>
+                        
+                            <li><a href="/en/knowledge-resources/rbd/rbd-library/">Library of Bid Document</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/rbd/template-rfp/">Template RFP for Consultant Selection</a></li>
+                        
+                            <li><a href="https://www.niti.gov.in/documents/model-agreements">Niti Ayog</a></li>
+                        
+                            <li><a href="https://www.pppinindia.gov.in/standardized-bidding-documents">PPP in India</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/ppp-toolkits/"><span>PPP Toolkits</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/knowledge-resources/template/"><span>Financial Analysis Template</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Submission Forms</a>
+                    <ul>
+                        
+                            <li><a href="/en/knowledge-resources/documents/ppff/">PPF</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/tnidf-tn/">TNIDF</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/project-concept-note/">Project Concept Note</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/feasibility-report/">DFR/DPR</a></li>
+                        
+                            <li><a href="/en/knowledge-resources/documents/bid-documents/">Bid Documents</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="#">Project Pipeline</a>
+                    <ul>
+                        
+                            <li><a href="https://tnidb.tn.gov.in/media/filer_public/10/26/10265484-97e3-49a8-a73c-1d69959bf4b6/list_of_investment_ready_projects_as_on_31_march_2025.pdf">Investment Ready Projects as on 31st March 2025</a></li>
+                        
+                            <li><a href="https://tnidb.tn.gov.in/media/filer_public/1e/78/1e789a7e-72f9-4228-ba9c-c17848daa626/asset_monetization_pipeline_as_on_31st_march_2025.pdf">Asset Monetization Pipeline as on 31st March 2025</a></li>
+                        
+                    </ul>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class=" dropdown ">
+        
+        
+        <a href="#">TNIDB Resources</a>
+        <ul>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/ec/view/"><span>Empaneled Consultants</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="https://tnidb.tn.gov.in/media/filer_public/41/bd/41bd1787-d0a2-48a9-92df-8b21c1b10bfb/bp_no262_empanelment_of_legal_cum_audit_firms_dated_21012025.pdf"><span>Empanelled Audit/Legal Firms</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/tnidb-resources/handbook-for-practitioners/"><span>Handbook for Practitioners</span></a>
+                    
+
+                </li>
+            
+                <li class="dropdown">
+                    
+                    <a href="/en/tnidb-resources/tnidb-bid-document/"><span>TNIDB Bid Document</span></a>
+                    
+
+                </li>
+            
+        </ul>
+       
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/ccp/">CCP</a>
+        
+    </li>
+
+    <li class="">
+        
+        
+        <a href="/en/contact-us/">Contact Us</a>
+        
+    </li>
+
+</ul>
+
+
+                                    </div>
+                                    
+                                    <div class="stricky-one-logo">
+                                        <div class="logo">
+                                            <a href="#">
+                                                <img class="dark-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                                <img class="light-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                            </a>
+                                        </div>
+                                    </div>
+                                </div>
+                            </nav>
+
+                            <div class="main-header--one__bottom-middel">
+                                <div class="logo">
+                                    <a href="">
+                                        <img class="dark-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/logo/tnlogo.png" alt="" width="100" height="100">
+                                       <!-- <img class="dark-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/CM-img.png" alt="" width="100" height="100"> -->
+                                    </a>
+                                </div>
+                            </div>
+                            
+                            <div class="main-header--one__bottom-right clearfix">
+                                <!-- <div class="search-cart">
+                                    <a href="#" class="search search-toggler"><span
+                                            class="icon-magnifying-glass"></span></a>
+                                </div> -->
+                                <div class="logo">
+                                    <a href="">
+                                        <img class="dark-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                        <img class="light-logo" src="/static/assets/images/100x100.jpg" alt="" width="100" height="100">
+                                    </a>
+                                </div>
+                                
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </header>
+
+
+        <div class="stricky-header stricked-menu main-menu">
+            <div class="sticky-header__content">
+
+            </div><!-- /.sticky-header__content -->
+        </div><!-- /.stricky-header -->
+
+        
+         <!--Main Slider Start-->
+         <section class="main-slider main-slider-one main-slider-one--two d-none">
+            <div class="swiper-container thm-swiper__slider" data-swiper-options='{"slidesPerView": 1, "loop": true, "effect": "fade", "pagination": {
+            "el": "#main-slider-pagination",
+            "type": "bullets",
+            "clickable": true
+            },
+            "navigation": {
+            "nextEl": "#main-slider__swiper-button-next",
+            "prevEl": "#main-slider__swiper-button-prev"
+            },
+            "autoplay": {
+            "delay": 7000
+            }}'>
+
+                <div class="swiper-wrapper">
+                    <!--Start Single Swiper Slide-->
+                    
+                    <div class="swiper-slide">
+                        <div class="image-layer"
+                            style="background-image: url(/media/slider/-1_Inaugration_Final.png);background-size: 100% 100%;"></div>
+                        <div class="image-layer-overlay"></div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="main-slider-inner text-center">
+                                        <div class="main-slider__content">
+                                            
+                                            <h2 class="main-slider__title"></h2>
+                                        </div>
+                                        <div class="main-slider__button-box">
+                                            <!-- <a href="#" class="thm-btn">Discover more</a> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Swiper Slide-->
+                    
+                    <div class="swiper-slide">
+                        <div class="image-layer"
+                            style="background-image: url(/media/slider/-3_Road_Final.png);background-size: 100% 100%;"></div>
+                        <div class="image-layer-overlay"></div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="main-slider-inner text-center">
+                                        <div class="main-slider__content">
+                                            
+                                            <h2 class="main-slider__title"></h2>
+                                        </div>
+                                        <div class="main-slider__button-box">
+                                            <!-- <a href="#" class="thm-btn">Discover more</a> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Swiper Slide-->
+                    
+                    <div class="swiper-slide">
+                        <div class="image-layer"
+                            style="background-image: url(/media/slider/-4_Water_Supply_Final.png);background-size: 100% 100%;"></div>
+                        <div class="image-layer-overlay"></div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="main-slider-inner text-center">
+                                        <div class="main-slider__content">
+                                            
+                                            <h2 class="main-slider__title"></h2>
+                                        </div>
+                                        <div class="main-slider__button-box">
+                                            <!-- <a href="#" class="thm-btn">Discover more</a> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Swiper Slide-->
+                    
+                    <div class="swiper-slide">
+                        <div class="image-layer"
+                            style="background-image: url(/media/slider/-5_Bus_Stand_Final.png);background-size: 100% 100%;"></div>
+                        <div class="image-layer-overlay"></div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="main-slider-inner text-center">
+                                        <div class="main-slider__content">
+                                            
+                                            <h2 class="main-slider__title"></h2>
+                                        </div>
+                                        <div class="main-slider__button-box">
+                                            <!-- <a href="#" class="thm-btn">Discover more</a> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Swiper Slide-->
+                    
+                    <div class="swiper-slide">
+                        <div class="image-layer"
+                            style="background-image: url(/media/slider/-6_slider_final_irhfhZo.jpg);background-size: 100% 100%;"></div>
+                        <div class="image-layer-overlay"></div>
+                        <div class="container">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <div class="main-slider-inner text-center">
+                                        <div class="main-slider__content">
+                                            
+                                            <h2 class="main-slider__title"></h2>
+                                        </div>
+                                        <div class="main-slider__button-box">
+                                            <!-- <a href="#" class="thm-btn">Discover more</a> -->
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <!--End Single Swiper Slide-->
+                    
+                    
+                </div>
+                <!-- If we need navigation buttons -->
+                <div class="swiper-pagination" id="main-slider-pagination"></div>
+
+                <div class="main-slider__nav">
+                    <div class="swiper-button-prev" id="main-slider__swiper-button-next">
+                        <span class="icon-right-arrow-2"></span>
+                    </div>
+                    <div class="swiper-button-next" id="main-slider__swiper-button-prev">
+                        <span class="icon-right-arrow-2"></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!--Main Slider End-->
+        
+        
+            
+            <section class="main-slider main-slider-one main-slider-one--two d-none"><div class="swiper-container thm-swiper__slider" data-swiper-options="{&quot;slidesPerView&quot;: 1, &quot;loop&quot;: true, &quot;effect&quot;: &quot;fade&quot;, &quot;pagination&quot;: {             &quot;el&quot;: &quot;#main-slider-pagination&quot;,             &quot;type&quot;: &quot;bullets&quot;,             &quot;clickable&quot;: true             },             &quot;navigation&quot;: {             &quot;nextEl&quot;: &quot;#main-slider__swiper-button-next&quot;,             &quot;prevEl&quot;: &quot;#main-slider__swiper-button-prev&quot;             },             &quot;autoplay&quot;: {             &quot;delay&quot;: 7000             }}"><div class="swiper-wrapper"><div class="swiper-slide"><div class="image-layer image-layer1"></div><div class="image-layer-overlay"></div><div class="container"><div class="row"><div class="col-lg-12"><div class="main-slider-inner text-center"><div class="main-slider__content">
+<h2 class="main-slider__title">Tamil Nadu Infrastructure<br>
+Development Board</h2>
+</div></div></div></div></div></div><div class="swiper-slide"><div class="image-layer image-layer2"></div><div class="image-layer-overlay"></div><div class="container"><div class="row"><div class="col-lg-12"><div class="main-slider-inner text-center"><div class="main-slider__content"> 
+<h2 class="main-slider__title">Tamil Nadu Infrastructure<br>
+Development Board</h2>
+</div>
+
+<div class="main-slider__button-box"><a class="thm-btn" href="../en/about-us/about-tnidb/">Discover more</a></div></div></div></div></div></div><div class="swiper-slide"><div class="image-layer image-layer3"></div><div class="image-layer-overlay"></div><div class="container"><div class="row"><div class="col-lg-12"><div class="main-slider-inner text-center"><div class="main-slider__content"> 
+<h2 class="main-slider__title">Tamil Nadu Infrastructure<br>
+Development Board</h2>
+</div>
+
+<div class="main-slider__button-box"><a class="thm-btn" href="../en/about-us/about-tnidb/">Discover more</a></div></div></div></div></div></div><div class="swiper-slide"><div class="image-layer image-layer4"></div><div class="image-layer-overlay"></div><div class="container"><div class="row"><div class="col-lg-12"><div class="main-slider-inner text-center"><div class="main-slider__content"> 
+<h2 class="main-slider__title">Tamil Nadu Infrastructure<br>
+Development Board</h2>
+</div>
+
+<div class="main-slider__button-box"><a class="thm-btn" href="../en/about-us/about-tnidb/">Discover more</a></div></div></div></div></div></div><div class="swiper-slide"><div class="image-layer image-layer5"></div><div class="image-layer-overlay"></div><div class="container"><div class="row"><div class="col-lg-12"><div class="main-slider-inner text-center"><div class="main-slider__content"> 
+<h2 class="main-slider__title">Tamil Nadu Infrastructure<br>
+Development Board</h2>
+</div>
+
+<div class="main-slider__button-box"><a class="thm-btn" href="../en/about-us/about-tnidb/">Discover more</a></div></div></div></div></div></div></div><div class="swiper-pagination" id="main-slider-pagination"></div>
+
+                <div class="main-slider__nav">
+                    <div class="swiper-button-prev" id="main-slider__swiper-button-next">
+                        <span class="icon-right-arrow-2"></span>
+                    </div>
+                    <div class="swiper-button-next" id="main-slider__swiper-button-prev">
+                        <span class="icon-right-arrow-2"></span>
+                    </div>
+                </div></div></section><div class="features-two"><div class="container"><div class="row"><div class="col-md-6">
+    <div class="features-two__single">
+        <div class="row">
+            <div class="col-2 text-center">
+                <img alt="" class="img-fluid" src="/media/filer_public_thumbnails/filer_public/ca/78/ca785cbf-0fbb-4fff-9124-a2a8fb0ffbd6/icon.png__70.0x70.0_subsampling-2.png">
+            </div>
+
+            <div class="col-10 my-auto">
+                <div class="features-two__single-title">
+                    <h3>
+                        <a href="/static/assets/images/TNIDB-1.5.jpeg" target="_blank">
+                            TAMIL NADU TOWARDS $1.5 TRILLION
+                        </a>
+                    </h3>
+                </div>
+            </div>
+        </div>
+    </div>
+</div><div class="col-md-1 text-center d-none"> </div>
+
+<div class="col-md-6 d-none">
+<div class="features-two__single">
+<div class="row">
+<div class="col-2 text-center"><img alt="Tamil Nadu Towards $1.5 Trillion" class="img-fluid" src="/media/filer_public_thumbnails/filer_public/ca/78/ca785cbf-0fbb-4fff-9124-a2a8fb0ffbd6/icon.png__70.0x70.0_subsampling-2.png"></div>
+
+<div class="col-10 my-auto">
+<div class="features-two__single-title">
+<h3><br>
+<a href="https://tnidb.tn.gov.in/media/news/PPP POLICY.pdf" target="_blank"> </a></h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-6">
+<div class="features-two__single">
+<div class="row">
+<div class="col-2  text-center"><img alt="" class="img-fluid" src="/media/filer_public_thumbnails/filer_public/6e/bb/6ebb2565-b29e-45ac-a033-8988ee700b26/ppp-icon.png__70.0x70.0_subsampling-2.png"></div>
+
+<div class="col-10 my-auto">
+<div class="features-two__single-title">
+<h3><a href="/media/filer_public/ac/fd/acfdddc2-4487-43ae-87b3-bc1bb06b8ce3/tnidb_ppp_policy.pdf" target="_blank">
+    
+        PPP POLICY
+    
+    
+</a>
+
+
+<br>
+<a href="https://tnidb.tn.gov.in/media/news/PPP POLICY.pdf" target="_blank"> </a></h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+<div class="col-md-4 d-none">
+<div class="features-two__single">
+<div class="row">
+<div class="col-2  text-center"><img alt="" class="img-fluid" src="/static/assets/images/Icons/TNIDB-ACT01.png"></div>
+
+<div class="col-10 my-auto">
+<div class="features-two__single-title">
+<h3><a href="https://tnidb.tn.gov.in//media/filer_public/62/69/6269ea39-0b3e-4058-b942-0ad00617d9ca/public_notice_scan_velimalai_08052025.pdf">PUBLIC NOTIFICATION </a><br>
+<a href="https://tnidb.tn.gov.in//media/filer_public/62/69/6269ea39-0b3e-4058-b942-0ad00617d9ca/public_notice_scan_velimalai_08052025.pdf" target="_blank"> </a></h3>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+<div class="col-md-1 text-center d-none"> </div><div class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="features-two__single"><div class="features-two__single-top">
+<div class="icon"><img alt="" height="70" src="/static/assets/images/Icons/TNIDB-ACT01.png" width="70"></div>
+
+<div class="count-box"> </div>
+</div>
+
+<div class="features-two__single-title">
+<h3><a href="#">TNIDB</a></h3>
+
+<p> <br>
+Established under<br>
+TNID Act<br>
+2012</p>
+</div></div></div><div class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="features-two__single"><div class="features-two__single-top">
+<div class="icon"><img alt="" height="70" src="/static/assets/images/Icons/Infrastructure01.png" width="70"></div>
+
+<div class="count-box"> </div>
+</div>
+
+<div class="features-two__single-title">
+<h3><a href="#">Infrastructure Projects</a></h3>
+
+<p>Nodal Agency for Infrastructure</p>
+
+<p>Projects Development</p>
+</div></div></div><div class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="features-two__single"><div class="features-two__single-top">
+<div class="icon"><img alt="" height="70" src="/static/assets/images/Icons/Financial-Support01.png" width="70"></div>
+
+<div class="count-box"> </div>
+</div>
+
+<div class="features-two__single-title">
+<h3><a href="https://tnidb.xenovex.com/en/about-us/funds/tnidf/">Financial<br>
+Support</a></h3>
+
+<p>TNIDF to financially support Infrastructure Projects </p>
+</div></div></div><div class="col-xl-3 col-lg-6 col-md-6 wow fadeInLeft" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="features-two__single"><div class="features-two__single-top">
+<div class="icon"><img alt="" height="70" src="/static/assets/images/Icons/Studies01.png" width="70"></div>
+
+<div class="count-box"> </div>
+</div>
+
+<div class="features-two__single-title">
+<h3><a href="https://tnidb.xenovex.com/en/about-us/funds/ppf/">Technical &amp; Feasibility Studies</a></h3>
+
+<p>PPF to<br>
+conduct Technical &amp; Feasibility Studies </p>
+</div></div></div></div></div></div><section class="story-one"><div class="auto-container"><div class="row"><div class="col-xl-6 d-flex"><div class="story-one__img d-none"><img alt="" height="725" src="/static/assets/images/Img.jpg"></div>
+
+<div class="carousel slide" data-bs-ride="carousel" id="imageCarousel">
+<div class="carousel-inner">
+<div class="carousel-item active"><img alt="Image 1" class="d-block w-100" height="725" src="https://tnidb.tn.gov.in/media/filer_public/00/0d/000dde18-5732-4fc9-8052-83db9ae3afb7/imgpic1.png"></div>
+
+<div class="carousel-item"><img alt="Image 2" class="d-block w-100" height="725" src="https://tnidb.tn.gov.in/media/filer_public/e0/58/e0589e82-24d1-42f6-af0a-5a4138a53ade/imgpic2.png"></div>
+
+<div class="carousel-item"><img alt="Image 3" class="d-block w-100" height="725" src="https://tnidb.tn.gov.in/media/filer_public/9e/fc/9efc91fc-17db-49ec-94de-b58cef29d8b4/imgpic3.png"></div>
+
+<div class="carousel-item"><img alt="Image 4" class="d-block w-100" height="725" src="https://tnidb.tn.gov.in/media/filer_public/12/1a/121aadc6-b63e-4a66-b8dd-05e38b72f94e/imgpic4.png"></div>
+
+<div class="carousel-item"><img alt="Image 5" class="d-block w-100" height="725" src="https://tnidb.tn.gov.in/media/filer_public/3c/d9/3cd910dd-6995-493c-81a8-7ed6b3f8e898/imgpic5.png"></div>
+</div>
+<button class="carousel-control-prev" data-bs-slide="prev" data-bs-target="#imageCarousel" type="button"><span class="visually-hidden">Previous</span></button><button class="carousel-control-next" data-bs-slide="next" data-bs-target="#imageCarousel" type="button"><span class="visually-hidden">Next</span></button></div></div><div class="col-xl-6 d-flex"><div class="story-one__counters"><div class="story-one__bg"><img alt="" src="/static/assets/images/backgrounds/story-v1-bg.png"></div>
+
+<div class="sec-title">
+<div class="icon"><img alt="" src="assets/images/resources/sec-title-icon1.png"></div>
+
+<h2 class="sec-title__title">About TNIDB</h2>
+</div>
+
+<p class="story-one__counters-text" style="text-align: justify;">Tamil Nadu Infrastructure Development Board (TNIDB), set up under the Tamil Nadu Infrastructure Development Act (TNID Act) 2012, is the nodal agency for infrastructure development in the State of Tamil Nadu. TNIDB plays a critical role in infrastructure development in the State by facilitating project development in a seamless, efficient and transparent manner. The TNID Act along with the Rules and Regulations thereof provides TNIDB with the necessary administrative authority and lay down a clear framework of processes and procedures to:</p>
+
+<ul>
+	<li class="story-one__counters-text" style="text-align: justify;"> - Create an enabling and facilitative environment</li>
+	<li class="story-one__counters-text" style="text-align: justify;"> - Identify, prioritise and implement infrastructure projects</li>
+	<li class="story-one__counters-text" style="text-align: justify;"> - Enable private sector participation where feasible</li>
+</ul>
+
+<p>.</p>
+
+<p class="story-one__counters-text" style="text-align: justify;"> </p></div></div></div></div></section><section class="about-two d-none"><div class="container about-two__bg"><span><img src="/static/assets/images/backgrounds/about-v2-bg.png" alt=""></span></div><div class="container"><div class="row"><div class="col-xl-6 col-lg-6"><div class="about-two__img-box clearfix">
+<div class="about-two__img-box__shape"> </div>
+
+<div class="about-two__img-box-img1">
+<div class="about-two__img-box-img1-inner"><img alt="" height="611" src="/static/assets/images/Projects/Human-Development.jpg" width="370"></div>
+</div>
+
+<div class="about-two__img-box-img2">
+<div class="about-two__img-box-img2__shape"> </div>
+
+<div class="about-two__img-box-img2-inner"><img alt="" src="/static/assets/images/Projects/Industrial-and-commercial.jpg"></div>
+</div>
+</div></div><div class="col-xl-6 col-lg-6"><div class="about-two__content-box"><div class="sec-title">
+<div class="icon"> </div>
+<span class="sec-title__tagline">get to know about us</span>
+
+<h2 class="sec-title__title">TNIDB Activities</h2>
+</div>
+
+<p>The Board is a multi-faceted organisation constituted to act as a</p><div class="about-two__content-box-list"><div class="row"><div class="col-xl-6 col-lg-6 col-md-6"><div class="about-two__content-box-list-single">
+<ul>
+	<li>
+	<div class="icon"><i class="fa fa-check-circle"> </i></div>
+
+	<div class="text">
+	<p>Catalyst for project development</p>
+	</div>
+	</li>
+	<li>
+	<div class="icon"><i class="fa fa-check-circle"> </i></div>
+
+	<div class="text">
+	<p>Project facilitator</p>
+	</div>
+	</li>
+	<li>
+	<div class="icon"><i class="fa fa-check-circle"> </i></div>
+
+	<div class="text">
+	<p>Policy driver</p>
+	</div>
+	</li>
+	
+</ul>
+</div></div><div class="col-xl-6 col-lg-6 col-md-6"><div class="about-two__content-box-list-single">
+<ul>
+	<li>
+	<div class="icon"><i class="fa fa-check-circle"> </i></div>
+
+	<div class="text">
+	<p>Project monitoring agency</p>
+	</div>
+	</li>
+	<li>
+	<div class="icon"><i class="fa fa-check-circle"> </i></div>
+
+	<div class="text">
+	<p>Management of state support to projects</p>
+	</div>
+	</li>
+</ul>
+</div></div></div></div></div></div></div></div></section><section class="features-three"><div class="container"><div class="row"><div class="col-xl-6"><div class="features-three__image clearfix"><img alt="" height="746" src="/static/assets/images/Sliders/Slider01.jpg" width="946">
+<div class="features-three__image__caption">
+<h3>TamilNadu Infrastructure Development</h3>
+</div>
+</div></div><div class="col-xl-6"><div class="features-three__content"><div class="sec-title text-left">
+<div class="icon"><img alt="" src="assets/images/resources/sec-title-icon1.png"></div>
+
+<h2 class="sec-title__title"> </h2>
+</div>
+
+<ul class="list-unstyled features-three__list">
+	<li><i class="fa fa-check"> </i>
+
+	<div class="features-three__list__content">
+	<h3>Projects</h3>
+
+	<p>Solution for small and large businesses volup accusantium doloremque laudantium.</p>
+	</div>
+	</li>
+	<li><i class="fa fa-check"> </i>
+	<div class="features-three__list__content">
+	<h3>100% Satisfaction</h3>
+
+	<p>Solution for small and large businesses volup accusantium doloremque laudantium.</p>
+	</div>
+	</li>
+	<li><i class="fa fa-check"> </i>
+	<div class="features-three__list__content">
+	<h3>Data &amp; Research</h3>
+
+	<p>Solution for small and large businesses volup accusantium doloremque laudantium.</p>
+	</div>
+	</li>
+</ul></div></div></div></div></section><div class="faq-one faq-one__dark"><div class="faq-one__shape"><div class="container"><div class="row"><div class="col-xl-6 col-lg-6"><div class="faq-one__content"><div class="sec-title"><div class="icon">
+                                    <img src="assets/images/resources/sec-title-icon2.png" alt="">
+                                </div>
+                                <span class="sec-title__tagline">Recently completed work</span>
+                                <h2 class="sec-title__title">How Can We Help?</h2></div><div class="faq-one__inner-content"><div class="row"><div class="col-xl-6 col-lg-6 col-md-6"><div class="faq-one__inner-content-left">
+                                            <img src="assets/images/resources/faq-1-1.png" alt="">
+                                            <p>Voluptate velit essect quis<br> tempor orci. Suspendisse<br> that potenti
+                                                faucibus.</p>
+                                        </div></div><div class="col-xl-6 col-lg-6 col-md-6"><div class="faq-one__inner-content-list"><ul>
+                                                <li>
+                                                    <div class="icon">
+                                                        <i class="fa fa-check-circle"> </i>
+                                                    </div>
+                                                    <div class="text">
+                                                        <p>Refresing to get such touch</p>
+                                                    </div>
+                                                </li>
+
+                                                <li>
+                                                    <div class="icon">
+                                                        <i class="fa fa-check-circle"> </i>
+                                                    </div>
+                                                    <div class="text">
+                                                        <p>Duis aute irure dolor in</p>
+                                                    </div>
+                                                </li>
+
+                                                <li>
+                                                    <div class="icon">
+                                                        <i class="fa fa-check-circle"> </i>
+                                                    </div>
+                                                    <div class="text">
+                                                        <p>Reprehenderit in voluptate</p>
+                                                    </div>
+                                                </li>
+
+                                                <li>
+                                                    <div class="icon">
+                                                        <i class="fa fa-check-circle"> </i>
+                                                    </div>
+                                                    <div class="text">
+                                                        <p>Velit esse cillum dolore eu</p>
+                                                    </div>
+                                                </li>
+
+                                                <li>
+                                                    <div class="icon">
+                                                        <i class="fa fa-check-circle"> </i>
+                                                    </div>
+                                                    <div class="text">
+                                                        <p>Fugiat nulla pariatur</p>
+                                                    </div>
+                                                </li>
+                                            </ul></div></div></div></div><div class="faq-one__btn">
+                                <a href="#" class="thm-btn">learn more</a>
+                            </div></div></div><div class="col-xl-6 col-lg-6"><div class="faq-one__accordions"><div class="accrodion-grp" data-grp-name="faq-one-accrodion"><div class="accrodion active wow fadeInUp" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1000ms&quot;"><div class="accrodion-title">
+                                        <h4>Company Provides a Full Range of Services?</h4>
+                                    </div>
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p>Suspendisse finibus urna mauris, vitae consequat quam vel. Vestibulum leo
+                                                ligula, vitae commodo nisl. Lorem ipsum is simply free text available in
+                                                the market adipisi cing elit.</p>
+                                        </div>
+                                    </div></div><div class="accrodion wow fadeInUp" data-wow-delay="&quot;100ms&quot;" data-wow-duration="&quot;1000ms&quot;"><div class="accrodion-title">
+                                        <h4>Home Improvement Works are Expensive?</h4>
+                                    </div>
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p>Suspendisse finibus urna mauris, vitae consequat quam vel. Vestibulum leo
+                                                ligula, vitae commodo nisl. Lorem ipsum is simply free text available in
+                                                the market adipisi cing elit.</p>
+                                        </div>
+                                    </div></div><div class="accrodion wow fadeInUp" data-wow-delay="&quot;100ms&quot;" data-wow-duration="&quot;1000ms&quot;"><div class="accrodion-title">
+                                        <h4>Home Improvement Works are Expensive?</h4>
+                                    </div>
+                                    <div class="accrodion-content">
+                                        <div class="inner">
+                                            <p>Suspendisse finibus urna mauris, vitae consequat quam vel. Vestibulum leo
+                                                ligula, vitae commodo nisl. Lorem ipsum is simply free text available in
+                                                the market adipisi cing elit.</p>
+                                        </div>
+                                    </div></div></div></div></div></div></div></div></div><section class="projects-one projects-one--two"><div class="container"><div class="sec-title text-center"><h2 class="sec-title__title">TNIDB Sectors</h2></div><div class="row"><div class="col-xl-12"><div class="projects-two__carousel owl-carousel owl-theme owl-dot-type1"><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Agriculture-Infrastructure.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Agriculture Infrastructure</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;200ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Minerals.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Development of Minor Minerals</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;400ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Water-Supply.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Water Supply Systems</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Education-Department.jpg">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Education related Infrastructure</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;200ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Fisheries.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Fisheries</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;400ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Gas-and-Gas-Works.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Gas and Gas Works</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Health.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Health Infrastructure</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;200ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Housing.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Housing</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;400ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Industrial-Estate.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Industrial Estates including Industrial Parks and Special Economic Zones</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Industrial-Technology.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Information and Communication Technology</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;200ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Inland-Waterways.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Inland Waterways other than National Waterways</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;400ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Irrigation.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Irrigation including Dams, Irrigation Structures, Canals</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Land-Reclamation.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Land Reclamation Projects</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;200ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Port.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Ports (other than major ports) and Harbours thereof</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;400ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Power-Generation.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Power Generation, Transmission and Distribution Systems</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Roads.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Roads, Bridges including Rail over and under Bridges and By-passes</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;200ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Solid-Waste-Management.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Solid Waste Management</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;400ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Sports.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Sports &amp; Recreation Infrastructure</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Tourism.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Tourism and Hospitality Projects</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;200ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Transport.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="about-us/sectors/">Urban Transportation System, Bus terminals, multi level parking facilities</a></h3>
+</div>
+</div></div><div class="projects-one__single wow fadeInUp" data-wow-delay="&quot;400ms&quot;" data-wow-duration="&quot;1500ms&quot;"><div class="projects-one__single-img"><img alt="" height="441" src="/static/assets/images/sectors/Sectors/new/Waste-Water.jpg" width="370">
+<div class="overlay-content">
+<p>SECTORS</p>
+
+<h3><a href="projects-details.html">Waste Water, Sewerage treatment systems</a></h3>
+</div>
+</div></div></div></div></div></div></section><section class="features-one features-one--services clearfix d-none"><div class="container"><div class="row"><div class="sec-title text-center">
+<div class="icon"><img alt="" src=""></div>
+<span class="sec-title__tagline"> </span>
+
+<h2 class="sec-title__title">TNIDB Sectors</h2>
+</div><div class="col-xl-4 col-lg-4 wow fadeInUp animated visibleform"><div class="features-one__single"><div class="features-one__single-img"><img alt="" height="489" src="/static/assets/images/out (2)/7. Health Infrastructure.jpg">
+<div class="features-one__single-title text-center">
+<h3><a>Health<br>
+Infrastructure</a></h3>
+</div>
+</div></div></div><div class="col-xl-4 col-lg-4 wow fadeInUp animated visibleform"><div class="features-one__single"><div class="features-one__single-img"><img alt="" height="489" src="/static/assets/images/out (2)/Minerals.jpg">
+<div class="features-one__single-title text-center">
+<h3><a>Development of<br>
+Minor Minerals</a></h3>
+</div>
+</div></div></div><div class="col-xl-4 col-lg-4 wow fadeInUp animated visibleform"><div class="features-one__single style2 text-center"><div class="features-one__single-bg sector-image"></div><div class="features-one__single-img"><img alt="" height="195" src="/static/assets/images/Projects/Industrial-and-commercial.jpg" width="195"></div>
+
+<div class="features-one__single-title text-center">
+<h3><a href="#">TNIDB<br>
+Sectors</a></h3>
+</div>
+
+<div class="button"><a class="thm-btn" href="../en/about-us/sectors/">Discover More</a></div></div></div></div></div></section><div class="meet-farmers-one d-none"><div class="container"><div class="sec-title text-center"><div class="icon"><img alt="" src="assets/images/resources/sec-title-icon1.png"></div>
+
+<h2 class="sec-title__title">Meet Our Leadership</h2></div><div class="row"><div class="col-xl-3 col-lg-6 wow fadeInLeft" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1000ms&quot;"><div class="meet-farmers-one__single"><div class="meet-farmers-one__single-img"><img alt="" src="/static/assets/images/Officials-270x331/Chairman,-TNIDB.jpg"></div>
+
+<div class="meet-farmers-one__single-title text-center">
+<p>Chairman, TNIDB</p>
+
+<h2><a href="">Thiru. M. K. Stalin,<br>
+Hon'ble Chief Minister</a></h2>
+
+<p> </p>
+</div></div></div><div class="col-xl-3 col-lg-6 wow fadeInLeft" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1000ms&quot;"><div class="meet-farmers-one__single"><div class="meet-farmers-one__single-img"><img alt="" src="/static/assets/images/Officials-270x331/Vice-Chairman,-TNIDB.jpg"></div>
+
+<div class="meet-farmers-one__single-title text-center">
+<p>Vice Chairman, TNIDB</p>
+
+<h2><a href="">Dr. P. T. R. Palanivel Thiaga Rajan,<br>
+Hon'ble Minister for Finance and HRM</a></h2>
+
+<p> </p>
+</div></div></div><div class="col-xl-3 col-lg-6 wow fadeInLeft" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1000ms&quot;"><div class="meet-farmers-one__single"><div class="meet-farmers-one__single-img"><img alt="" src="/static/assets/images/Officials-270x331/Member-Secretary,-TNIDB.jpg"></div>
+
+<div class="meet-farmers-one__single-title text-center">
+<p>Member Secretary, TNIDB</p>
+
+<h2><a href="">Thiru. N.Muruganandam, IAS,<br>
+ACS, Finance</a></h2>
+
+<p> </p>
+</div></div></div><div class="col-xl-3 col-lg-6 wow fadeInLeft" data-wow-delay="&quot;0ms&quot;" data-wow-duration="&quot;1000ms&quot;"><div class="meet-farmers-one__single"><div class="meet-farmers-one__single-img"><img alt="" src="/static/assets/images/Officials-270x331/CEO,-TNIDB.jpg"></div>
+
+<div class="meet-farmers-one__single-title text-center">
+<p>CEO, TNIDB</p>
+
+<h2><a href="">Thiru. Prashant M. Wadnere, IAS,<br>
+ADS, Finance</a></h2>
+
+<p> </p>
+</div></div></div></div></div></div>
+            
+        
+
+
+       
+        <section class="blog-two">
+            <div class="container">
+                <div class="row">
+                   
+                    <div class="col-xl-4">
+                        <div class="blog-two__left">
+                            <div class="blog-two__left-bg"></div>
+                            <div class="sec-title">
+                                
+                                <!-- <span class="sec-title__tagline">from the blog</span> -->
+                                <h2 class="sec-title__title">Latest News &amp;<br> Articles</h2>
+                            </div>
+                            <p class="blog-two__left-text">We are committed to providing <br> all necessary support
+                                to the<br> infrastructure project implementing<br>agencies</p>
+                                <!-- <p class="blog-two__left-text">&nbsp;<br> &nbsp;<br> &nbsp;<br>&nbsp;</p> -->
+                            <div class="blog-two__carousel__custom-nav">
+                                <a href="#" class="left-btn"><span class="icon-right-arrow-2"></span></a>
+                                <a href="#" class="right-btn"><span class="icon-right-arrow-2"></span></a>
+                            </div>
+                        </div>
+                    </div>
+                   
+                    <div class="col-xl-8">
+                        <div class="container blog-two__right">
+                            <div class="blog-two__carousel owl-carousel owl-theme">
+                                
+                                <div class="blog-one__single">
+                                    <div class="blog-one__single-img">
+                                        <img src="/media/news/tamil-nadu-invites-bids-for-15-mw-solar-15-mw45mwh-bess-project-at-thiruvarur-Solar_pZ8tVKx.jpg" alt="" />
+                                        <div class="date-box">
+                                            <span>Nov. 20, 2025</span>
+                                        </div>
+                                        <div class="overlay-icon">
+                                            <a href="#"><span class="icon-plus"></span></a>
+                                        </div>
+                                    </div>
+
+                                    <div class="blog-one__single-content">
+                                        
+                                        <h2><a href="https://www.mercomindia.com/tngecl-invites-bids-for-15-mw-solar-with-45-mwh-bess-project-in-thiruvarur">Tamil Nadu invites Bids for 15 MW Solar, 15 MW/45MWh BESS Project at Thiruvarur</a></h2>
+                                    </div>
+                                </div>
+                                
+                                <div class="blog-one__single">
+                                    <div class="blog-one__single-img">
+                                        <img src="/media/news/tamil-nadu-invites-bids-for-15-mw-solar-15-mw45mwh-bess-project-at-karur-Solar__BESS.jpg" alt="" />
+                                        <div class="date-box">
+                                            <span>Nov. 20, 2025</span>
+                                        </div>
+                                        <div class="overlay-icon">
+                                            <a href="#"><span class="icon-plus"></span></a>
+                                        </div>
+                                    </div>
+
+                                    <div class="blog-one__single-content">
+                                        
+                                        <h2><a href="https://www.mercomindia.com/tamil-nadu-15-mw-solar-45-mwh-bess-project-karur">Tamil Nadu invites Bids for 15 MW Solar, 15 MW/45MWh BESS Project at Karur</a></h2>
+                                    </div>
+                                </div>
+                                
+                                <div class="blog-one__single">
+                                    <div class="blog-one__single-img">
+                                        <img src="/media/news/tamilnadu-invites-bids-for-15-gwh-of-standalone-battery-energy-storage-systems-Stan_LUc4El0.jpg" alt="" />
+                                        <div class="date-box">
+                                            <span>Nov. 18, 2025</span>
+                                        </div>
+                                        <div class="overlay-icon">
+                                            <a href="#"><span class="icon-plus"></span></a>
+                                        </div>
+                                    </div>
+
+                                    <div class="blog-one__single-content">
+                                        
+                                        <h2><a href="https://www.mercomindia.com/tamil-nadu-invites-bids-for-1-5-gwh-of-standalone-battery-energy-storage">Tamilnadu invites bids for 1.5 GWh of standalone Battery Energy Storage Systems</a></h2>
+                                    </div>
+                                </div>
+                                
+                                <div class="blog-one__single">
+                                    <div class="blog-one__single-img">
+                                        <img src="/media/news/bids-open-to-turn-old-windmills-into-solar-wind-hybrids-in-tamil-nadu-Gemini_Genera_QhhKNIL.png" alt="" />
+                                        <div class="date-box">
+                                            <span>Nov. 14, 2025</span>
+                                        </div>
+                                        <div class="overlay-icon">
+                                            <a href="#"><span class="icon-plus"></span></a>
+                                        </div>
+                                    </div>
+
+                                    <div class="blog-one__single-content">
+                                        
+                                        <h2><a href="https://www.newindianexpress.com/states/tamil-nadu/2025/Nov/14/bids-open-to-turn-old-windmills-into-solar-wind-hybrids-in-tamil-nadu">Bids open to turn old windmills into solar-wind hybrids in Tamil Nadu</a></h2>
+                                    </div>
+                                </div>
+                                
+                                <div class="blog-one__single">
+                                    <div class="blog-one__single-img">
+                                        <img src="/media/news/core-city-to-get-enhanced-drinking-water-supply-as-puzhal-plant-is-set-for-revival-_NnrJbqN.jpg" alt="" />
+                                        <div class="date-box">
+                                            <span>Sept. 17, 2025</span>
+                                        </div>
+                                        <div class="overlay-icon">
+                                            <a href="#"><span class="icon-plus"></span></a>
+                                        </div>
+                                    </div>
+
+                                    <div class="blog-one__single-content">
+                                        
+                                        <h2><a href="https://www.dtnext.in/news/chennai/core-city-to-get-enhanced-drinking-water-supply-as-puzhal-plant-is-set-for-revival-846868">Core city to get enhanced drinking water supply as Puzhal plant is set for revival</a></h2>
+                                    </div>
+                                </div>
+                                
+                                <div class="blog-one__single">
+                                    <div class="blog-one__single-img">
+                                        <img src="/media/news/tamil-nadu-launches-40-mw-rooftop-solar-tender-for-govt-buildings-Screenshot_2025-1_nprGs0y.png" alt="" />
+                                        <div class="date-box">
+                                            <span>Oct. 3, 2025</span>
+                                        </div>
+                                        <div class="overlay-icon">
+                                            <a href="#"><span class="icon-plus"></span></a>
+                                        </div>
+                                    </div>
+
+                                    <div class="blog-one__single-content">
+                                        
+                                        <h2><a href="https://www.saurenergy.com/solar-energy-news/tamil-nadu-launches-40-mw-rooftop-solar-tender-for-govt-buildings-10524971">Tamil Nadu Launches 40 MW Rooftop Solar Tender for Govt Buildings</a></h2>
+                                    </div>
+                                </div>
+                                
+                                <div class="blog-one__single">
+                                    <div class="blog-one__single-img">
+                                        <img src="/media/news/tn-highway-body-identifies-seven-spots-for-motorists-to-make-pit-stops-Wayside_amenities.jpeg" alt="" />
+                                        <div class="date-box">
+                                            <span>Oct. 4, 2025</span>
+                                        </div>
+                                        <div class="overlay-icon">
+                                            <a href="#"><span class="icon-plus"></span></a>
+                                        </div>
+                                    </div>
+
+                                    <div class="blog-one__single-content">
+                                        
+                                        <h2><a href="TN highway body identifies seven spots for motorists to make pit stops">TN highway body identifies seven spots for motorists to make pit stops</a></h2>
+                                    </div>
+                                </div>
+                                
+                            </div>
+                        </div>
+                    </div>
+                   
+                </div>
+            </div>
+        </section>
+        
+        <!--Start Footer One-->
+        <footer class="footer-one">
+            <div class="footer-one__top">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-12">
+                            <div class="footer-one__top-wrapper">
+                                <div class="footer-one__bg"></div>
+                                <div class="row">
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.1s">
+                                        <div class="footer-widget__column footer-widget__about">
+                                            <div class="footer-widget__about-logo">
+                                                <a href="#"></a>
+                                            </div>
+                                            <p class="footer-widget__about-text">TNIDB, 3rd Floor, CMDA Tower II, No.1, Gandhi Irwin Bridge Road, Egmore, Chennai – 600008. </p>
+                                            <div class="footer-widget__about-contact-box">
+                                                
+                                                <p class="phone"><a><i
+                                                    class="fas fa-phone-square-alt"></i></a>
+                                                    <a href="tel:04428550155">Ph : 044 - 28550155 </a>
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550255">Ph : 044 - 28550255 </a> 
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550355">Ph : 044 - 28550355 </a>
+                                                    <br><a><i
+                                                    class="fas fa-phone-square-alt"></i></a><a href="tel:04428550455">Ph : 044 - 28550455 </a></p>
+                                                
+                                                <p class="text"><a href="mailto:soinfra.findpt@tn.gov.in,fininfracell@gmail.com">
+                                                    <i class="fa fa-envelope"></i>soinfra.findpt@tn.gov.in, &emsp;fininfracell@gmail.com</a>
+                                                </p>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-3 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.3s">
+                                        <div class="footer-widget__column footer-widget__news">
+                                            <h2 class="footer-widget__title">News</h2>
+                                            <ul class="footer-widget__news-list" id="newsId">
+                                                                      
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-2 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.5s">
+                                        <div class="footer-widget__column footer-widget__explore">
+                                            <h2 class="footer-widget__title">Explore</h2>
+                                            <ul class="footer-widget__explore-list">
+                                                <li class="footer-widget__explore-list-item"><a href="#">Home</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/about-us/about-tnidb/">About Us</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/projects/tnidb-projects/">Projects</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/notifications/">Notification</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="#">Resources</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/ccp/">CCP</a></li>
+                                                <li class="footer-widget__explore-list-item"><a href="/en/contact-us/">Contact Us</a></li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+
+                                    <!--Start Footer Widget Column-->
+                                    <div class="col-xl-4 col-lg-6 col-md-6 wow animated fadeInUp" data-wow-delay="0.7s">
+                                        <div class="footer-widget__column footer-widget__newletter">
+                                            <h2 class="footer-widget__title">Newletter</h2>
+                                            <p class="footer-widget__newletter-text">Sign up now to get daily latest
+                                                news & updates from us</p>
+                                            <form class="subscribe-form" action="#">
+                                                <input type="email" id="sub_mailid" name="email" placeholder="Email address">
+                                                <button onClick="javascript: updateMail();" type="button">Go</button>
+                                            </form>
+                                        </div>
+                                    </div>
+                                    <!--End Footer Widget Column-->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+
+            <!--Start Footer One Bottom-->
+            <div class="footer-one__bottom">
+                <div class="container">
+                    <div class="row">
+                        <div class="col-xl-6">
+                            <div class="footer-one__bottom-inner">
+                                <div class="footer-one__bottom-text">
+                                    <p>
+                                        &copy; Copyright 2022 by <a href="#">Tamil Nadu Infrastructure Development Board</a>
+                                        <br>Developed by <a href="https://xenovex.com/" target="_blank" style="color:#f1cf69;">Xenovex
+                                            Technologies</a>
+                                    </p>
+                                </div>
+                               
+                            </div>
+                        </div>
+			<div class="col-xl-6">
+                            <div class="footer-one__bottom-inner" style="float:right;">
+                                <div class="footer-one__bottom-text">
+                                    <div align='center'><p><span>Visitors Count</span> &nbsp;&nbsp;<img src="https://hits.sh/tnidb.tn.gov.in.svg?style=flat-square&label=Visitors&color=ffc107" 
+                 alt="Visitor Counter" style="border:0;"></p></div>
+                                </div>
+                               
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <!--End Footer One Bottom-->
+        </footer>
+        <!--End Footer One-->
+
+
+    </div><!-- /.page-wrapper -->
+
+
+
+    <div class="mobile-nav__wrapper">
+        <div class="mobile-nav__overlay mobile-nav__toggler"></div>
+        <!-- /.mobile-nav__overlay -->
+        <div class="mobile-nav__content">
+            <span class="mobile-nav__close mobile-nav__toggler"><i class="fa fa-times"></i></span>
+
+            <div class="logo-box">
+                <a href="#" aria-label="logo image"></a>
+            </div>
+            <!-- /.logo-box -->
+            <div class="mobile-nav__container"></div>
+            <!-- /.mobile-nav__container -->
+
+            <ul class="mobile-nav__contact list-unstyled">
+                <li>
+                    <i class="icon-letter"></i>
+                    <a href="mailto:soinfra.findpt@tn.gov.in,fininfracell@gmail.com">soinfra.findpt@tn.gov.in, <br/>fininfracell@gmail.com</a>
+                </li>
+                <li>
+                    <i class="icon-phone-call"></i>
+                    <a href="tel:04428550155
+                    ,tel:04428550255
+                    ,tel:04428550355
+                    ,tel:04428550455">04428550155,<br>04428550255,<br>04428550355,<br>04428550455</a>
+                </li>
+            </ul>
+            <!--<div class="mobile-nav__top">
+                <div class="mobile-nav__social">
+                    <a href="#" class="fab fa-twitter"></a>
+                    <a href="#" class="fab fa-facebook-square"></a>
+                    <a href="#" class="fab fa-pinterest-p"></a>
+                    <a href="#" class="fab fa-instagram"></a>
+                </div>
+            </div>-->
+        </div>
+        <!-- /.mobile-nav__content -->
+    </div>
+    <!-- /.mobile-nav__wrapper -->
+
+
+
+    <div class="search-popup">
+        <div class="search-popup__overlay search-toggler"></div>
+        <!-- /.search-popup__overlay -->
+        <div class="search-popup__content">
+            <form action="#">
+                <label for="search" class="sr-only">search here</label><!-- /.sr-only -->
+                <input type="text" id="search" placeholder="Search Here..." />
+                <button type="submit" aria-label="search submit" class="thm-btn2">
+                    <i class="fa fa-search" aria-hidden="true"></i>
+                </button>
+            </form>
+        </div>
+        <!-- /.search-popup__content -->
+    </div>
+    <!-- /.search-popup -->
+
+
+    <div class="modal" id="myModal" tabindex="-1" role="dialog">
+        <div class="modal-dialog modal-dialog-centered" role="document">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chat bot</h5>
+                    <button style="float:right;" type="button" class="close" data-dismiss="modal" aria-label="Close">
+                        <span aria-hidden="true">&times;</span>
+                    </button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-xl-3 col-md-3 col-sm-12 col-12 img_ipad" style="padding-left: 0px;">
+                            <img src="/static/assets/images/chatbot.png" class="img_ipad" style="width: 185px;">
+                        </div>
+                        <div class="col-xl-9 col-md-9 col-sm-12 col-12">
+                            <iframe id="chatFrame" class="bot" src="/static/assets/Chat-bot/index.html" title="tnsacsbot" style="height: 350px;border: none;"></iframe>
+                        </div>
+                        
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script src="/static/assets/js/modal-jquery.min.js"></script>
+    <script src="/static/assets/js/modal-boots.min.js"></script>
+
+    <img 
+        src="/static/assets/images/300x300.gif" 
+        data-toggle="modal" 
+        data-target="#myModal" 
+        class="img-fluid pull-right bottomright click" 
+        style="height:auto;width: 120px;margin:10px;border: 4px solid #85be00;border-radius: 100px;" 
+        >
+
+    
+
+    <a href="#" data-target="html" class="scroll-to-target scroll-to-top"><i class="icon-right-arrow-2"></i></a>
+    
+    <script src="/static/assets/vendors/jquery/jquery-3.5.1.min.js"></script>
+    <script src="/static/assets/vendors/bootstrap/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/assets/vendors/jarallax/jarallax.min.js"></script>
+    <script src="/static/assets/vendors/jquery-ajaxchimp/jquery.ajaxchimp.min.js"></script>
+    <script src="/static/assets/vendors/jquery-appear/jquery.appear.min.js"></script>
+    <script src="/static/assets/vendors/jquery-circle-progress/jquery.circle-progress.min.js"></script>
+    <script src="/static/assets/vendors/jquery-magnific-popup/jquery.magnific-popup.min.js"></script>
+    <script src="/static/assets/vendors/jquery-validate/jquery.validate.min.js"></script>
+    <script src="/static/assets/vendors/nouislider/nouislider.min.js"></script>
+    <script src="/static/assets/vendors/odometer/odometer.min.js"></script>
+    <script src="/static/assets/vendors/swiper/swiper.min.js"></script>
+    <script src="/static/assets/vendors/tiny-slider/tiny-slider.min.js"></script>
+    <script src="/static/assets/vendors/wnumb/wNumb.min.js"></script>
+    <script src="/static/assets/vendors/wow/wow.js"></script>
+    <script src="/static/assets/vendors/isotope/isotope.js"></script>
+    <script src="/static/assets/vendors/countdown/countdown.min.js"></script>
+    <script src="/static/assets/vendors/owl-carousel/owl.carousel.min.js"></script>
+    <script src="/static/assets/vendors/twentytwenty/twentytwenty.js"></script>
+    <script src="/static/assets/vendors/twentytwenty/jquery.event.move.js"></script>
+    <script src="/static/assets/vendors/parallax/parallax.min.js"></script>
+    <script src="/static/assets/vendors/tilt.js/tilt.jquery.js"></script>
+
+
+    <script src="http://maps.google.com/maps/api/js?key=AIzaSyATY4Rxc8jNvDpsK8ZetC7JyN4PFVYGCGM"></script>
+
+    <!-- template js -->
+    <script src="/static/assets/js/agriox.js"></script>
+    <script src="/static/assets/js/custom.js"></script>
+    <link
+      rel="stylesheet"
+      href="/static/assets/css/dataTable.min.css"
+    />
+    <script
+      src="/static/assets/js/dataTable.min.js"
+    ></script>
+    <script>
+        $(document).ready( function () {
+            $(":input").attr("autocomplete","off");
+            $(this).scrollTop(0);
+            
+            if(document.getElementById("myTable")){
+                $('#myTable').DataTable();
+            }if(document.getElementById("myTable_next")){
+                document.getElementById("myTable_next").innerHTML = ">>";
+            }if(document.getElementById("myTable_previous")){
+                document.getElementById("myTable_previous").innerHTML = "<<";
+            }
+            $('.alphaNumeric').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^a-zA-Z0-9\\-`.+:,@/\" ]/g))    
+                    return false;  
+                    
+            });
+            $('.numberOnly').keypress(function (e) {    
+                var charCode = (e.which) ? e.which : event.keyCode    
+                if (String.fromCharCode(charCode).match(/[^0-9]/g))    
+                    return false;                        
+            });
+            $('.phoneNumber').keypress(function (e) {
+                var charCode = (e.which) ? e.which : event.keyCode
+                if (String.fromCharCode(charCode).match(/[^0-9+-]/g))
+                    return false;
+            });
+            var alphaobjects = $(".alphaNumeric");
+            var numberobjects = $(".numberOnly");
+            var mobileobjects = $(".phoneNumber");
+
+            for (var obj of alphaobjects) {
+                $("<span class='red'>Allowed Characters : -`.+,@/</span>").insertAfter(obj);
+                obj.maxLength = "200";
+            }
+            for (var objec of numberobjects) {
+                $("<span class='red'>Numbers Only Allowed</span>").insertAfter(objec);
+                objec.maxLength = "32";
+            }
+            for (var objec of mobileobjects) {
+                $("<span class='red'>Allowed Characters : 0-9 -+</span>").insertAfter(objec);
+                objec.maxLength = "14";
+            }
+
+            $("#myModal .close").click(function(){
+                document.getElementById('chatFrame').contentWindow.location.reload(true);
+            });
+        } );
+    </script>
+
+    <script type="text/javascript">
+        var applied = localStorage.getItem("applied") == "true";
+        function callblack() {
+            applied = true;
+            localStorage.setItem("applied", applied);
+            $('body, .page-header, .page-content .container .row.box, .projects-details, .schemes-timeline .inner-content').css("background", "#000000");
+            $('body, .page-header, .timeline-content, .schemes-timeline .description, .main-menu .main-menu__list > li > a, .stricky-header .main-menu__list > li > a').css("color", "#ffffff");
+            $('.testimonials-one__single-client-info.farmerlog').css("background", "#fff");
+            $('.offer-one__item').css("background", "#403d3dd1!important")
+            $('.features-three__list li p, .contact-page-person span, .contact-page__contact-info-list ul li .title span').css("color", "#fff");
+            $('h1, h2, h3, h4, h5, h6, .contact-page-person p').css("color", "#f1b52d");
+            $('.home-services .services-one__single').css("border", "1px solid #fff");
+            $('.product-review__item .product-review__item__content p, .marquee #divTAReviews').css("color", "#000");
+            
+            
+        }
+        function calloriginal() {
+            applied = false;
+            localStorage.setItem("applied", applied);
+            localStorage.clear();
+            location.reload();
+        }
+        $(document).ready(function(){
+
+            var innerhtml = "";
+
+            $('#newsId').append(innerhtml);
+
+            $.ajax({
+                type:"GET",
+                url: "/en/news-data/",
+                success: function( data )
+                {
+                    $("#newObj").val(data['model_obj'])
+                    for(i=0; i< (data['model_obj'].length); i++){
+                        
+                        innerhtml = innerhtml + `<li class="footer-widget__news-list-item">
+                                                   
+                                                    <div class="footer-widget__news-list-item-title">
+                                                        <p>`+data['model_obj'][i][2]+`</p>
+                                                        <h5>
+                                                            <a href="`+data['model_obj'][i][3]+`">
+                                                                `+data['model_obj'][i][1]+`
+                                                            </a>
+                                                        </h5>
+                                                    </div>
+                                                </li>`;
+                    }
+                
+                    $('#newsId').append(innerhtml);
+                },
+                failure: function(data){
+                    alert(data);
+                }
+            });
+            
+            $('a[href$=".pdf"]').prop('target', '_blank');
+            $('a[href^="http://"]').attr('target', '_blank');
+            $('a[href^="https://"]').attr('target', '_blank');
+
+            if (applied == true) {
+                    $('body, .page-header, .page-content .container .row.box, .projects-details, .schemes-timeline .inner-content').css("background", "#000000");
+                    $('body, .page-header, .timeline-content, .schemes-timeline .description, .main-menu .main-menu__list > li > a, .stricky-header .main-menu__list > li > a').css("color", "#ffffff");
+                    $('.testimonials-one__single-client-info.farmerlog').css("background", "#fff");
+                    $('.offer-one__item').css("background", "#403d3dd1!important")
+                    $('.features-three__list li p, .contact-page-person span, .contact-page__contact-info-list ul li .title span').css("color", "#fff");
+                    $('h1, h2, h3, h4, h5, h6, .contact-page-person p').css("color", "#f1b52d");
+                    $('.home-services .services-one__single').css("border", "1px solid #fff");
+                    $('.product-review__item .product-review__item__content p, .marquee #divTAReviews').css("color", "#000");
+                   
+            } else {
+                localStorage.clear();
+            }
+            
+            $("#agri.services-details__content.ser-tab").addClass("active");
+            $(".service-tabs li a").click(function(e){
+                e.preventDefault();
+            });
+
+            $(".service-tabs li").click(function(){
+                var tabid = $(this).find("a").attr("href");
+                var currenttab_id = $(tabid+" .tabs .tabs-list li:first").find("a").attr("href");;
+                
+                $(".service-tabs li,.service-tab div.ser-tab").removeClass("current");
+                $(".ser-tab").hide();
+                $(tabid).show();
+                $(this).addClass("current");
+
+                $(".tabs-list li,.tabs div.tab").removeClass("active");
+                $(".tab").hide();
+                $(currenttab_id).show();
+                $(tabid+" .tabs-list li:first").addClass("active");
+                
+                
+                
+			});	
+            $(".tabs-list li a").click(function(e){
+                    e.preventDefault();
+            });
+
+            $(".tabs-list li").click(function(){
+                var tabiid = $(this).find("a").attr("href");
+                $(".tabs-list li,.tabs div.tab").removeClass("active");
+                $(".tab").hide();
+                $(tabiid).show();
+                
+                $(this).addClass("active");
+
+            });
+
+        });
+        function showModal(){
+           
+            $('#myModal').show();
+        }
+
+        function updateMail(){
+            var mailid = $('#sub_mailid').val();
+            
+            $.ajax({
+                type:"GET",
+                url: "/en/update/email/"+mailid+"/",
+                success: function( data )
+                {
+                    alert(data['success']);
+                    $('#sub_mailid').val('');
+                },
+                failure: function(data){
+                    alert(data);
+                }
+            });
+
+        }
+    </script>
+    
+
+</body>
+
+</html>

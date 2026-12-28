@@ -1,0 +1,50 @@
+portal_go_2024	000	40.001092	0		https://www.tn.gov.in/go.php?dep_id=MTE=&year=MjAyNA==	curl: (28) Connection timed out after 40001 milliseconds 
+portal_dept_ta	000	40.000626	0		https://www.tn.gov.in/ta/department	curl: (28) Connection timed out after 40000 milliseconds 
+portal_dept_list	000	40.001129	0		https://www.tn.gov.in/godept_list.php	curl: (28) Connection timed out after 40001 milliseconds 
+portal_go_2020	000	40.001181	0		https://www.tn.gov.in/go.php?dep_id=OQ==&year=MjAyMA==	curl: (28) Connection timed out after 40001 milliseconds 
+portal_acts	000	40.000622	0		https://www.tn.gov.in/act_ordinances.php	curl: (28) Connection timed out after 40000 milliseconds 
+cms_pdf	000	40.003070	0		https://cms.tn.gov.in/cms_migrated/document/GO/maws_e_696_2026.pdf	curl: (28) Connection timed out after 40003 milliseconds 
+portal_press	000	40.008625	0		https://www.tn.gov.in/press_release.php	curl: (28) Connection timed out after 40008 milliseconds 
+portal_docs	000	40.008776	0		https://www.tn.gov.in/document.php?dep_id=OQ==&year=MjAyMy0yMDI0&cate_name=YWxs	curl: (28) Connection timed out after 40008 milliseconds 
+gazette_home	200	1.226172	35286	text/html; charset=UTF-8	https://stationeryprinting.tn.gov.in/	
+gazette_ordinary	200	1.885271	104512	text/html; charset=UTF-8	https://stationeryprinting.tn.gov.in/Gazette_Publications_2008.php?id=MjAyNg%3D%3D	
+gazette_extra	200	1.908486	404686	text/html; charset=UTF-8	https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAyNg%3D%3D	
+dte	200	2.079058	194084	text/html; charset=UTF-8	https://dte.tn.gov.in/Govt_orders	
+cma_announce	200	9.723248	48623	text/html; charset=UTF-8	https://www.tnurbantree.tn.gov.in/policy-notes/	
+cma	200	10.054562	82368	text/html; charset=UTF-8	https://www.tnurbantree.tn.gov.in/government-orders/	
+tnpcb	000	40.001407	0		https://tnpcb.gov.in/tamil/publicGOs.php	curl: (28) Connection timed out after 40001 milliseconds 
+tcp	000	40.000556	0		https://tcp.tn.gov.in/gos	curl: (28) Connection timed out after 40000 milliseconds 
+tcp_old	000	40.000528	0		https://tcp.tn.gov.in/governmentorders	curl: (28) Connection timed out after 40000 milliseconds 
+cmda	000	40.000669	0		https://cmdachennai.gov.in/GO.html	curl: (28) Connection timed out after 40000 milliseconds 
+tnuhdb	000	40.001253	0		https://tnuhdb.tn.gov.in/G.O%E2%80%99s	curl: (28) Connection timed out after 40001 milliseconds 
+mrb	000	40.001746	0		https://mrb.tn.gov.in/go_2025.html	curl: (28) Connection timed out after 40001 milliseconds 
+tnpsc	000	40.001141	0		https://www.tnpsc.gov.in/Tamil/candidate-gos.html	curl: (28) Connection timed out after 40001 milliseconds 
+archives	000	40.001866	0		https://tamilnaduarchives.tn.gov.in/WEB/EN/RECORDS/IMPGO	curl: (28) Connection timed out after 40001 milliseconds 
+budget	000	0.766429	0		https://tnbudget.tn.gov.in/	curl: (60) SSL certificate OpenSSL verify result: unable to get local issuer certificate (20) More details here: https:/
+cla	000	0.954089	0		https://cla.tn.gov.in/government_order.html	curl: (60) SSL certificate OpenSSL verify result: certificate has expired (10) More details here: https://curl.se/docs/s
+tntenders	200	2.080207	46020	text/html;charset=UTF-8	https://tntenders.gov.in/nicgep/app	
+tnrdc	200	0.742257	53621	text/html; charset=UTF-8	https://tnrdc.com/	
+tnidb	200	1.721968	91904	text/html; charset=utf-8	https://tnidb.tn.gov.in/en/	
+finance	000	40.001145	0		https://financedept.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+finance_go	000	40.000836	0		https://financedept.tn.gov.in/en/government-orders/	curl: (28) Connection timed out after 40000 milliseconds 
+twad	000	40.001436	0		https://twadboard.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+wrd	000	40.001387	0		https://wrd.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+highways	000	40.001765	0		https://tnhighways.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+assembly	000	40.001210	0		https://assembly.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+health	000	40.001246	0		https://tnhealth.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+ctd	000	40.001479	0		https://ctd.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+labour	200	1.823933	91108	text/html; charset=UTF-8	https://labour.tn.gov.in/	
+des	200	1.503162	33795	text/html; charset=UTF-8	https://des.tn.gov.in/	
+tangedco	200	1.842426	64135	text/html; charset=utf-8	https://www.tnpdcl.org/en/tnpdcl/	
+opencity	403	0.324529	5396	text/html; charset=UTF-8	https://data.opencity.in/api/3/action/package_search?q=tamil+nadu&rows=100	
+openbudgets	404	0.726933	27776	text/html; charset=UTF-8	https://openbudgetsindia.org/api/3/action/package_search?q=tamil+nadu&rows=50	
+prs_tn	200	1.334266	62025	text/html; charset=UTF-8	https://prsindia.org/acts/states?state=Tamil+Nadu	
+indiacode	200	2.731179	6818	text/html; charset=UTF-8	https://indiacode.gov.in/	
+reclaim_bulk	200	0.653081	13685	application/json	https://api.reclaim.city/tenders/v1/bulk	
+reclaim_docs	200	1.205988	101857	text/html; charset=utf-8	https://api.reclaim.city/docs/	
+datagov	200	6.398460	1141209	text/html; charset=utf-8	https://tn.data.gov.in/	
+spc	000	40.001223	0		https://spc.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+tnsec	000	40.001122	0		https://tnsec.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+tnerc	000	40.001167	0		https://www.tnerc.tn.gov.in/	curl: (28) Connection timed out after 40001 milliseconds 
+hrce	000	40.000577	0		https://hrce.tn.gov.in/	curl: (28) Connection timed out after 40000 milliseconds 
+cmdp	000	40.002167	0		https://www.tn.gov.in/announcement_list.php	curl: (28) Connection timed out after 40002 milliseconds 
