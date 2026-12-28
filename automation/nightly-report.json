@@ -1,61 +1,66 @@
 {
  "version": 1,
  "run_date_ist": "2026-12-28",
- "started_ist": "2026-12-28T16:30:00+05:30",
- "finished_ist": "2026-12-28T19:08:13+05:30",
+ "started_ist": "2026-12-28T20:25:00+05:30",
+ "finished_ist": "2026-12-28T21:08:05+05:30",
  "status": "complete",
- "latest_commit": "78eaad146443dfb16ca8a52e32ae051712b20bff",
+ "latest_commit": "199a8b745fa68120c46d7cdda03991bf0f035777",
  "database": {
   "before": {
-   "orders": 461,
-   "letters": 8,
-   "cited_orders": 172,
-   "gazette_extraordinary": 530,
-   "gazette_ordinary": 51,
-   "total": 1222
-  },
-  "after": {
+   "records": 14418,
    "orders": 1188,
    "letters": 62,
-   "cited_orders": 172,
-   "gazette_extraordinary": 12119,
-   "gazette_ordinary": 858,
-   "total": 14399
+   "cited": 172,
+   "extraordinary": 12138,
+   "ordinary": 858
+  },
+  "after": {
+   "records": 14571,
+   "shown": 14549,
+   "linked_duplicates": 22,
+   "orders": 1306,
+   "letters": 67,
+   "cited": 172,
+   "extraordinary": 12138,
+   "ordinary": 858,
+   "acts": 30
   }
  },
  "records": {
-  "new": 13177,
-  "updated": 0,
+  "new": 153,
+  "updated": 1,
   "new_ids": [],
   "updated_ids": [],
   "note": "At most 200 IDs of each are listed."
  },
- "source_failures": [
-  {
-   "source": "Official G.O. portal (tn.gov.in)",
-   "detail": "Often times out; lists are retried automatically. No list is failing at the time of this report."
-  },
-  {
-   "source": "Rural Development scheme orders (tnrd.tn.gov.in)",
-   "detail": "Refuses automated access (403). Not collected."
-  }
- ],
- "tests": {
-  "result": "passed",
-  "suites": [
-   "data quality",
-   "records database",
-   "shared rules",
-   "image index"
-  ]
+ "counts": {
+  "day": "2026-12-28",
+  "new": 153,
+  "updated": 1,
+  "unchanged_skipped": 0,
+  "duplicates_prevented": 1,
+  "lists_read": 3,
+  "lists_unchanged": 0
  },
- "deployment": {
-  "result": "success",
-  "url": "https://tamil-nadu-data-watch.tndatawatch.workers.dev"
+ "corrections": {
+  "new_24h": 0,
+  "unresolved": 0,
+  "total": 0
  },
+ "backup": null,
+ "data_check": {
+  "linked_duplicates": 22,
+  "possible_duplicates": 0,
+  "failing_lists": 0,
+  "links": null
+ },
+ "source_failures": [],
+ "tests": "All checks passed",
+ "deployment": "success",
  "notes": [
-  "First handover, written outside the nightly schedule.",
-  "The first load is too large to list record IDs. Nightly reports list up to 200 new and 200 updated IDs.",
-  "Orders before 2025 and Gazette 2008 are still being collected."
+  "New sources: Pollution Control Board, Technical Education, Acts.",
+  "Facts with page numbers added for five priority announcements.",
+  "The corrections backup and the health check run for the first time after midnight.",
+  "Backfill paused for the day at the free write limit; it resumes after 05:30 IST."
  ]
 }
