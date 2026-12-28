@@ -1,0 +1,28 @@
+name: Award data check
+# Temporary and never merged. Downloads two bulk files of the public tender archive once (kept in the cache) and writes counts to this branch.
+on:
+  push:
+    branches: ["claude/run-awards"]
+    paths: ["scripts/awards-*.mjs", ".github/workflows/run-awards.yml"]
+permissions:
+  contents: write
+concurrency: run-awards
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/cache@v4
+        with:
+          path: bulk
+          key: reclaim-bulk-2026-12-28
+      - run: |
+          mkdir -p bulk out; : > out/log.txt
+          b=https://tenders.reclaimchennai.city/bulk/v1
+          curl -sS -m 20 -A 'TamilNaduDataWatch/1.0 (public-interest records explorer)' "https://tenders.reclaimchennai.city/robots.txt" -o out/robots.txt 2>>out/log.txt || true
+          for f in bids tenders; do [ -s bulk/$f.csv.gz ] || { curl -sS -f -L -m 600 -A 'TamilNaduDataWatch/1.0 (public-interest records explorer)' -o bulk/$f.csv.gz -w "$f %{http_code} %{size_download}\n" $b/$f.csv.gz >>out/log.txt 2>&1 || { rm -f bulk/$f.csv.gz; echo "$f failed" >>out/log.txt; }; sleep 1; }; done
+          (cd bulk && sha256sum *) >>out/log.txt 2>&1 || true
+          node --max-old-space-size=6000 scripts/awards-run.mjs bulk/tenders.csv.gz bulk/bids.csv.gz >>out/log.txt 2>&1 || echo "script failed" >>out/log.txt
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add out; git commit -qm "Award data check results"; git push -q
