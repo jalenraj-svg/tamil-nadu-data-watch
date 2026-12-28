@@ -45,7 +45,7 @@ assert.equal(w.parseGazetteParts([{...list[0],date:'2016-03-31T00:00:00Z'},{...l
   await step();assert.deepEqual([r.stats.added,r.note,r.stored],[1,{skipped:3,conflicts:0,kept:4},4]);assert.ok(r.due>new Date(Date.now()+80*86400000).toISOString());
   await step();assert.equal(r.same,true,'unchanged: one request and no write');assert.equal(asked.at(-1),'1');
   total=52;await step();assert.equal(r.writes,0,'stored parts are not written again');assert.equal(sql.prepare('SELECT count(*) c FROM records').get().c,6);
-  globalThis.fetch=async()=>Response.json({error:'x'});await assert.rejects(step(),/Invalid archive response/);globalThis.fetch=realFetch;
+  globalThis.fetch=async()=>Response.json({response:{numFound:99,docs:[{identifier:'x'}]}});await assert.rejects(step(),/earlier records kept/);globalThis.fetch=async()=>Response.json({error:'x'});await assert.rejects(step(),/Invalid archive response/);globalThis.fetch=realFetch;
   const jobs=w.externalJobs();assert.ok(jobs.every(x=>w.EXTERNAL[x[2]]&&x[5]===3));assert.equal(jobs.at(-1)[0],'external:archive-org:2009');
 }
 { // Tender 2024_TWAD_411238_1: the accepted bid and the award differ, and must not be mixed up.

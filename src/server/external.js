@@ -31,7 +31,7 @@ async function readGazetteParts(env,j){
   if(!Array.isArray(d?.docs)||!Number.isFinite(d.numFound))throw Error('Invalid archive response');
   const repeat=j.year>=thisYear()?later(7*DAY):later(90*DAY);
   const hash=at?j.hash:await digest(d.numFound+JSON.stringify(d.docs));if(!at&&hash===j.hash)return {bytes:150000,same:true,due:repeat};
-  if(!d.docs.length&&at<d.numFound)throw Error('No entries found; earlier records kept');
+  if(at<d.numFound&&!d.docs.some(x=>x.description))throw Error('No entries found; earlier records kept');
   const official=new Map((await env.DB.prepare("SELECT issue,date FROM records WHERE grp='g' AND kind='ordinary' AND origin='gazette' AND date BETWEEN ?1 AND ?2").bind(j.year+'-01-01',j.year+'-12-31').all()).results.map(r=>[r.issue,r.date]));
   if(!official.size)return {bytes:150000,listed:null,stored:null,note:null,due:later(DAY)}; // the official list comes first
   const p=parseGazetteParts(d.docs,official),s=await storeRecords(env,p.records),next=at+IA_PAGE,more=next<d.numFound,sum=k=>(go[k]||0)+p[k];
