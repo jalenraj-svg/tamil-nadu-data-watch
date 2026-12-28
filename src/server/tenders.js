@@ -19,8 +19,18 @@ const searchKey=p=>{const k=new URLSearchParams(p);if(k.get('published_to')===to
 // The searches offered on the front page are prepared every three hours, one at a time.
 async function prepareSearches(env){for(const q of ['road','water','school'])for(const more of ['limit=5','limit=20','limit=5&status=awarded']){const p=safeTenderParams(new URL('https://x/?offset=0&q='+q+'&'+more)),old=await readCache(env,searchKey(p));if(old&&Date.now()-Date.parse(old.updated)<5*3600000)continue;
   try{const d=await tenderList(p,100000);await saveSearch(env,searchKey(p),{count:d.count,results:d.results})}catch(e){console.error('Prepared search',q,e.message)}}}
+// Awards whose value does not fit the tender's own other figures (scripts/awards-quality.mjs, refreshed weekly). Such a value is never used as
+// the award value: it moves to award_doubt, as printed, with the reason, and nothing is corrected. Saved copies keep what the archive said,
+// so a new list applies at once. Without the list, values are shown as the archive gives them.
+let awardList=null,awardListAt=0;
+async function awardChecks(env){if(Date.now()-awardListAt<600000)return awardList;awardListAt=Date.now();
+  try{const d=JSON.parse(await readAsset(env,'/checks/awards.json')),ids=new Map();for(const [why,l] of Object.entries(d))if(Array.isArray(l))for(const id of l)ids.set(id,why);awardList={as_of:d.as_of,ids}}catch(e){console.error('Award checks',str(e.message).slice(0,100))}return awardList}
+// Zero is judged by the value itself, so a zero that the archive has since replaced is no longer doubted.
+function doubtAward(r,list){const v=r?.award_amount;if(v==null)return r;const why=v===0?'zero':list?.ids.get(r.tender_id);return !why||why==='zero'&&v!==0?r:{...r,award_amount:null,award_doubt:{why,value:v,...(why!=='zero'&&list.as_of?{as_of:list.as_of}:{})}}}
+const checkedAward=async(env,r)=>r?.award_amount==null?r:doubtAward(r,await awardChecks(env));
+async function tenderSearch(env,p,ctx){const d=await searchTenders(env,p,ctx);if(!d.results?.some(r=>r.award_amount!=null))return d;const list=await awardChecks(env);return {...d,results:d.results.map(r=>doubtAward(r,list))}}
 // Order: saved recent awards, a saved search (refreshed behind the scenes when older than an hour), the live archive, then whatever was saved.
-async function tenderSearch(env,p,ctx){
+async function searchTenders(env,p,ctx){
   const offset=Number(p.get('offset')||0),limit=Number(p.get('limit')),awards=p.get('status')==='awarded';
   const recentOnly=awards&&p.has('published_from')&&!p.has('published_to')&&p.get('published_from')===daysAgo(RECENT_DAYS);
   if(recentOnly){const s=await readCache(env,'awards_recent');if(s&&offset>=0&&offset+limit<=s.data.results.length)return {count:s.data.count,scope:'recent',results:s.data.results.slice(offset,offset+limit),mode:'saved copy',updated:s.updated}}
