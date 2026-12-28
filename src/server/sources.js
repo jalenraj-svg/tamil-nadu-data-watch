@@ -78,3 +78,21 @@ function parseDocs(html,url,dept,year){
 }
 // Circulars are expected in the same blocks as orders. A file already stored as an order keeps its address and is not stored again.
 function parseCirculars(html,url,dept){const p=parseGoPage(html,dept,thisYear());return {...p,records:p.records.filter(r=>/\.pdf/i.test(r.source)).map(r=>({...r,archive:url,kind:r.kind==='go'?'go':'circular'}))}}
+// The parts of the ordinary issues of one year, one issue at each step, newest first. The note keeps the place and, for each issue, its hash,
+// the parts stored and the parts left out. A later pass ends after four unchanged issues, unless a page could not be read before.
+async function readIssueParts(env,j){
+  const old=j.note?JSON.parse(j.note):{},seen=old.seen||{},[day,n]=old.at||[j.year+'-12-31',1e12],recent=j.year>=thisYear();
+  const done=(at,same,bytes,more={})=>{const all=Object.values(seen),failed=all.some(x=>!x[0]),end=!at||same>=4&&!failed;
+    return {bytes,listed:all.reduce((a,x)=>a+x[1]+x[2],0),stored:all.reduce((a,x)=>a+x[1],0),note:{seen,...(end?{}:{at,same})},due:end?later((failed?1:recent?7:90)*DAY):later(0),...more}};
+  const issue=(await env.DB.prepare("SELECT n,issue,date,source FROM records WHERE grp='g' AND kind='ordinary' AND origin='gazette' AND date BETWEEN ?1 AND ?2 AND (date<?2 OR n<?3) ORDER BY date DESC,n DESC LIMIT 1").bind(j.year+'-01-01',day,n).first());
+  if(!issue)return {...done(null,0,1000),...(Object.keys(seen).length?{}:{due:later(DAY)})}; // the list of issues comes first
+  const at=[issue.date,issue.n],was=seen[issue.n];
+  // A page that failed three times is passed over, so that it does not hold up the rest of its year.
+  if(j.tries>=3){seen[issue.n]=was||['',0,0];return done(at,0,1000)}
+  const html=await (await fetchSource(issue.source,15000)).text(),hash=(await digest(html.slice(Math.max(0,html.search(/<table/i)),(html.search(/<\/table/i)+1||html.length+1)-1))).slice(0,8);
+  if(was?.[0]===hash)return done(at,(old.same||0)+1,html.length);
+  const p=parseIssue(html,issue);if(!p.listed&&!p.conflict&&was?.[1])throw Error('Issue page came back empty; earlier records kept');
+  const s=await storeRecords(env,p.records);seen[issue.n]=[hash,p.records.length,p.skipped];
+  return done(at,0,html.length*3,{stats:s,writes:s.writes});
+}
+const PARTS_FIRST_YEAR=2009,partJobs=()=>{const now=new Date().toISOString();return Array.from({length:thisYear()-PARTS_FIRST_YEAR+1},(_,i)=>thisYear()-i).map(y=>['parts:'+y,'parts',null,null,y,3,now])};
