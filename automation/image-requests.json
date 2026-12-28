@@ -1,0 +1,440 @@
+{
+ "version": 1,
+ "generated_ist": "2026-12-28T18:59:44+05:30",
+ "report_status": "complete",
+ "daily_limit": 5,
+ "instructions": "See automation/README.md. Topic illustrations first: each one serves thousands of records.",
+ "topics": [
+  {
+   "id": "topic:health",
+   "kind": "topic",
+   "topic": "health",
+   "title_en": "Health",
+   "title_ta": "சுகாதாரம்",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about health in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/health.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 1,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:water",
+   "kind": "topic",
+   "topic": "water",
+   "title_en": "Water",
+   "title_ta": "நீர்",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about water in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/water.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 2,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:agriculture",
+   "kind": "topic",
+   "topic": "agriculture",
+   "title_en": "Agriculture",
+   "title_ta": "வேளாண்மை",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about agriculture in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/agriculture.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 3,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:education",
+   "kind": "topic",
+   "topic": "education",
+   "title_en": "Education",
+   "title_ta": "கல்வி",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about education in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/education.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 4,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:transport",
+   "kind": "topic",
+   "topic": "transport",
+   "title_en": "Transport",
+   "title_ta": "போக்குவரத்து",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about transport in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/transport.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 5,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:road",
+   "kind": "topic",
+   "topic": "road",
+   "title_en": "Roads",
+   "title_ta": "சாலைகள்",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about roads in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/road.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 6,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:housing",
+   "kind": "topic",
+   "topic": "housing",
+   "title_en": "Housing and land",
+   "title_ta": "வீட்டுவசதி, நிலம்",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about housing and land in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/housing.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 7,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:energy",
+   "kind": "topic",
+   "topic": "energy",
+   "title_en": "Energy",
+   "title_ta": "எரிசக்தி",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about energy in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/energy.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 8,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:environment",
+   "kind": "topic",
+   "topic": "environment",
+   "title_en": "Environment",
+   "title_ta": "சுற்றுச்சூழல்",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about environment in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/environment.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 9,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:welfare",
+   "kind": "topic",
+   "topic": "welfare",
+   "title_en": "Welfare",
+   "title_ta": "நலத்திட்டங்கள்",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about welfare in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/welfare.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 10,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:finance",
+   "kind": "topic",
+   "topic": "finance",
+   "title_en": "Finance",
+   "title_ta": "நிதி",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about finance in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/finance.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 11,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:works",
+   "kind": "topic",
+   "topic": "works",
+   "title_en": "Public works",
+   "title_ta": "பொதுப்பணிகள்",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about public works in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/works.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 12,
+   "readiness": "ready"
+  },
+  {
+   "id": "topic:public",
+   "kind": "topic",
+   "topic": "public",
+   "title_en": "Public administration",
+   "title_ta": "பொது நிர்வாகம்",
+   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
+   "subject": "A simple, calm scene about public administration in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
+   "output": {
+    "path": "/images/topics/public.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "priority": 13,
+   "readiness": "ready"
+  }
+ ],
+ "records": [
+  {
+   "id": "gazette-extra-2026-12-22-538-PartII-Section1-1",
+   "kind": "record",
+   "record_type": "gazette (extraordinary)",
+   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/gazette-extra-2026-12-22-538-PartII-Section1-1",
+   "official_source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/538_Ex_II_1_2026.pdf",
+   "document_number": "Extraordinary Gazette 538 · Part II - Section 1",
+   "date": "2026-12-22",
+   "department": "Revenue and Disaster Management",
+   "government_in_office_on_date": "TVK",
+   "title_en": "24 districts declared drought-affected; ₹1,000 crore initial allocation",
+   "official_subject": "Disaster Management – Deficit Rainfall During Northeast Monsoon 2026 – Declaration of 24 Districts in the State of Tamil Nadu as affected by Drought - in the First Phase – Sanction of an initial allocation of Rs.1000 Crores - orders – issued.",
+   "title_ta": "24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிப்பு; முதற்கட்டமாக ₹1,000 கோடி ஒதுக்கீடு",
+   "title_ta_note": "Reviewed",
+   "summary_en": "After deficit rainfall in the 2026 northeast monsoon, 24 districts are declared affected by drought in a first phase, with an initial allocation of ₹1,000 crore sanctioned.",
+   "summary_ta": "2026 வடகிழக்குப் பருவமழை குறைவாகப் பெய்ததைத் தொடர்ந்து, முதற்கட்டமாக 24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிக்கப்பட்டு, தொடக்க ஒதுக்கீடாக ₹1,000 கோடிக்கு அனுமதி அளிக்கப்பட்டுள்ளது.",
+   "verified_figures": [
+    {
+     "label": "Amount stated in the document (not spending)",
+     "inr": 10000000000
+    }
+   ],
+   "purpose_and_benefits": "24 districts (first phase)",
+   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "9f31b25c4c91",
+   "existing_image": null,
+   "topic": "water",
+   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/gazette-extra-2026-12-22-538-partii-section1-1.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 6,
+   "points": {
+    "money": 3,
+    "reach": 1,
+    "urgency": 2
+   },
+   "priority": 1,
+   "readiness": "ready"
+  },
+  {
+   "id": "go-maws-e-696-2026",
+   "kind": "record",
+   "record_type": "go",
+   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-maws-e-696-2026",
+   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/maws_e_696_2026.pdf",
+   "document_number": "G.O.(Ms).No.656",
+   "date": "2026-12-14",
+   "department": "Municipal Administration and Water Supply",
+   "government_in_office_on_date": "TVK",
+   "title_en": "125 road works in 125 town panchayats",
+   "official_subject": "Town Panchayats - NABARD (RIDF-XXXII) Scheme - Improvement and Strengthening of 125 road Works in 125 Town Panchayats of 28 Districts at a cost of Rs.200 Crore for the year 2026-2027- Administrative Sanction - Orders - Issued.",
+   "title_ta": "125 பேரூராட்சிகளில் 125 சாலைப் பணிகள்",
+   "title_ta_note": "Reviewed",
+   "summary_en": "Administrative sanction to improve and strengthen 125 roads in 125 town panchayats across 28 districts, at a stated cost of ₹200 crore for 2026–27 under a NABARD scheme (RIDF-XXXII).",
+   "summary_ta": "நபார்டு திட்டத்தின் (RIDF-XXXII) கீழ் 2026–27 ஆம் ஆண்டுக்கு ₹200 கோடி மதிப்பில், 28 மாவட்டங்களில் உள்ள 125 பேரூராட்சிகளில் 125 சாலைகளை மேம்படுத்தி வலுப்படுத்த நிர்வாக அனுமதி.",
+   "verified_figures": [
+    {
+     "label": "Amount stated in the document (not spending)",
+     "inr": 2000000000
+    }
+   ],
+   "purpose_and_benefits": "125 works, 28 districts",
+   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "e1f18c676577",
+   "existing_image": null,
+   "topic": "water",
+   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/go-maws-e-696-2026.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 3,
+   "points": {
+    "money": 2,
+    "reach": 1
+   },
+   "priority": 2,
+   "readiness": "ready"
+  },
+  {
+   "id": "go-g-o-4d-n0-46-dated-23-12-2026",
+   "kind": "record",
+   "record_type": "go",
+   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-g-o-4d-n0-46-dated-23-12-2026",
+   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/G%20O%20(4D)%20N0%2046%20Dated%2023%2012%202026.pdf",
+   "document_number": "G.O.(4D) No.46",
+   "date": "2026-12-23",
+   "department": "Municipal Administration and Water Supply",
+   "government_in_office_on_date": "TVK",
+   "title_en": "23 municipal and corporation projects",
+   "official_subject": "Chief Minister’s Integrated Urban Development Mission (CMIUDM), 2026-31’ - Financial year 2026-27 – Approval to take up 23 projects in various Municipalities and Corporations at a total cost of Rs.148.102 crore - By the Common Project Sanctioning and Monitoring Committee at its 7th meeting under CMIUDM held on 01.12.2026 - Administrative Sanction – Accorded – Orders - Issued.",
+   "title_ta": "நகராட்சிகள் மற்றும் மாநகராட்சிகளில் 23 திட்டங்கள்",
+   "title_ta_note": "Reviewed",
+   "summary_en": "Administrative sanction for 23 projects across municipalities and corporations under the 2026–31 urban development mission.",
+   "summary_ta": "2026–31 நகர்ப்புற மேம்பாட்டுத் திட்டத்தின் கீழ் நகராட்சிகள் மற்றும் மாநகராட்சிகளில் 23 திட்டங்களுக்கு நிர்வாக அனுமதி.",
+   "verified_figures": [
+    {
+     "label": "Amount stated in the document (not spending)",
+     "inr": 1481020000
+    }
+   ],
+   "purpose_and_benefits": "23 projects",
+   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "7f3d44bfac92",
+   "existing_image": null,
+   "topic": "water",
+   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/go-g-o-4d-n0-46-dated-23-12-2026.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 2,
+   "points": {
+    "money": 2
+   },
+   "priority": 3,
+   "readiness": "ready"
+  },
+  {
+   "id": "go-g-o-4d-no-40-date-15-12-2026",
+   "kind": "record",
+   "record_type": "go",
+   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-g-o-4d-no-40-date-15-12-2026",
+   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/G%20O%20(4D)%20No%2040%20Date%2015%2012%202026.pdf",
+   "document_number": "G.O.(4D) No. 40",
+   "date": "2026-12-15",
+   "department": "Municipal Administration and Water Supply",
+   "government_in_office_on_date": "TVK",
+   "title_en": "Four Chennai water and sewerage projects",
+   "official_subject": "‘Chief Minister’s Integrated Urban Development Mission (CMIUDM), 2026-31’ - Financial year 2026-27 – Approval to take up four projects of water supply and UGSS improvement works in Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB) at a total project cost of Rs.106.54 crore - By the Common Project Sanctioning and Monitoring Committee at its 6th meeting under CMIUDM held on 24.11.2026 - Administrative Sanction – Accorded – Orders - Issued.",
+   "title_ta": "சென்னையில் நான்கு குடிநீர் மற்றும் கழிவுநீர்த் திட்டங்கள்",
+   "title_ta_note": "Reviewed",
+   "summary_en": "Administrative sanction for four water supply and underground sewerage improvement projects in CMWSSB.",
+   "summary_ta": "சென்னை குடிநீர் மற்றும் கழிவுநீரகற்று வாரியத்தின் நான்கு குடிநீர் மற்றும் பாதாள சாக்கடை மேம்பாட்டுத் திட்டங்களுக்கு நிர்வாக அனுமதி.",
+   "verified_figures": [
+    {
+     "label": "Amount stated in the document (not spending)",
+     "inr": 1065400000
+    }
+   ],
+   "purpose_and_benefits": "4 projects",
+   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "9766a294eca5",
+   "existing_image": null,
+   "topic": "water",
+   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/go-g-o-4d-no-40-date-15-12-2026.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 2,
+   "points": {
+    "money": 2
+   },
+   "priority": 4,
+   "readiness": "ready"
+  },
+  {
+   "id": "go-hfw-e-459-ms-2026",
+   "kind": "record",
+   "record_type": "go",
+   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-hfw-e-459-ms-2026",
+   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/hfw_e_459_MS_2026.pdf",
+   "document_number": "G.O.(Ms.) No.459",
+   "date": "2026-12-04",
+   "department": "Health and Family Welfare",
+   "government_in_office_on_date": "TVK",
+   "title_en": "Newborn screening for seven rare genetic diseases",
+   "official_subject": "Announcement, National Health Mission Tamil Nadu, Implementation of Comprehensive Newborn Screening Programme (CNBS) for seven rare genetic diseases to the newborns delivered in all Government Health Institutions on Hub and Spoke model, Permission accorded, Orders, Issued.",
+   "title_ta": "ஏழு அரிய மரபணு நோய்களுக்குப் பச்சிளம் குழந்தைகள் பரிசோதனைத் திட்டம்",
+   "title_ta_note": "Reviewed",
+   "summary_en": "Permission to run a comprehensive newborn screening programme for seven rare genetic diseases, for babies delivered in all government health institutions, on a hub-and-spoke model.",
+   "summary_ta": "அனைத்து அரசு மருத்துவ நிலையங்களிலும் பிறக்கும் குழந்தைகளுக்கு, ஏழு அரிய மரபணு நோய்களைக் கண்டறியும் விரிவான பரிசோதனைத் திட்டத்தைச் செயல்படுத்த அனுமதி.",
+   "verified_figures": [],
+   "purpose_and_benefits": "Seven diseases",
+   "purpose_note": "Only what the official subject says; anything else is not verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "e50d8a6399cb",
+   "existing_image": null,
+   "topic": "health",
+   "suggested_subject": "A plain scene about health that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/go-hfw-e-459-ms-2026.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 2,
+   "points": {
+    "reach": 2
+   },
+   "priority": 5,
+   "readiness": "ready"
+  }
+ ]
+}

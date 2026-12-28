@@ -1,0 +1,61 @@
+{
+ "version": 1,
+ "run_date_ist": "2026-12-28",
+ "started_ist": "2026-12-28T16:30:00+05:30",
+ "finished_ist": "2026-12-28T18:59:44+05:30",
+ "status": "complete",
+ "latest_commit": "2d8aa68acca49267af89453ce4eae5b44dc7cfcc",
+ "database": {
+  "before": {
+   "orders": 461,
+   "letters": 8,
+   "cited_orders": 172,
+   "gazette_extraordinary": 530,
+   "gazette_ordinary": 51,
+   "total": 1222
+  },
+  "after": {
+   "orders": 1188,
+   "letters": 62,
+   "cited_orders": 172,
+   "gazette_extraordinary": 12119,
+   "gazette_ordinary": 858,
+   "total": 14399
+  }
+ },
+ "records": {
+  "new": 13177,
+  "updated": 0,
+  "new_ids": [],
+  "updated_ids": [],
+  "note": "At most 200 IDs of each are listed."
+ },
+ "source_failures": [
+  {
+   "source": "Official G.O. portal (tn.gov.in)",
+   "detail": "Often times out; lists are retried automatically. No list is failing at the time of this report."
+  },
+  {
+   "source": "Rural Development scheme orders (tnrd.tn.gov.in)",
+   "detail": "Refuses automated access (403). Not collected."
+  }
+ ],
+ "tests": {
+  "result": "passed",
+  "suites": [
+   "data quality",
+   "records database",
+   "shared rules",
+   "image index"
+  ]
+ },
+ "deployment": {
+  "result": "success",
+  "url": "https://tamil-nadu-data-watch.tndatawatch.workers.dev"
+ },
+ "notes": [
+  "First handover, written outside the nightly schedule.",
+  "The first load is too large to list record IDs. Nightly reports list up to 200 new and 200 updated IDs.",
+  "Orders before 2025 and Gazette 2008 are still being collected."
+ ]
+}

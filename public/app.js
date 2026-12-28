@@ -77,7 +77,7 @@ const rid=r=>r.id||r.tender_id;
 const isTender=r=>!!r.tender_id;
 const title=r=>(lang==='ta'?r.titleTa:'')||r.short_name||r.shortTitle||r.title||r.ref;
 const value=r=>isTender(r)?r.value_inr:r.amount;
-const displayValue=r=>r.amountAmbiguous?tr('Multiple amounts — see order','பல தொகைகள் — ஆணையைக் காண்க'):fmt(value(r));
+const displayValue=r=>r.amountAmbiguous?tr('Multiple amounts — see order','பல தொகைகள் — ஆணையைக் காண்க'):value(r)==null&&!isTender(r)?tr('Not stated in the subject','தலைப்பில் குறிப்பிடப்படவில்லை'):fmt(value(r));
 const bidValue=b=>b.quoted_value_inr??b.bid_value_inr??b.value_inr??b.quoted_value;
 const awardDate=r=>r.award_date?niceDate(r.award_date):tr('Award date unknown','ஒப்பந்த முடிவுத் தேதி தெரியவில்லை');
 const awarded=r=>isTender(r)&&r.status==='awarded';
