@@ -2,7 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const c=vm.createContext({});vm.runInContext(fs.readFileSync('src/shared.js','utf8')+';globalThis.t={TERMS,PARTIES,PRIORITY,inOffice,officeText,govRanges,citedDate,priorityOf,topicOf,revision,infographic,emWidth}',c);const t=c.t;
+const c=vm.createContext({});vm.runInContext(fs.readFileSync('src/shared.js','utf8')+';globalThis.t={TERMS,PARTIES,PRIORITY,inOffice,officeText,govRanges,citedDate,priorityOf,topicOf,revision,infographic,AMOUNT_KINDS,emWidth}',c);const t=c.t;
 for(const [d,x] of [['1965-03-01','inc'],['1967-03-05','inc'],['1976-06-01','pr'],['1979-01-01','aiadmk'],['1988-06-01','pr'],['1996-05-12','aiadmk'],['1996-05-14','dmk'],['2011-05-15','dmk'],['2021-05-06','aiadmk'],['2021-05-08','dmk'],['2026-05-09','dmk'],['2026-05-11','tvk']])assert.equal(t.inOffice(d).term.party,x,d);
 for(const x of t.TERMS.slice(1))assert.equal(t.inOffice(x.from).change,true);
 assert.ok(t.TERMS.every((x,i)=>!i||x.from>t.TERMS[i-1].from));assert.equal(t.inOffice(null),null);assert.equal(t.inOffice('not a date'),null);assert.equal(t.officeText(''),'Not established');
@@ -17,4 +17,9 @@ const maws='Municipal Administration and Water Supply';assert.equal(t.topicOf({t
 // Different facts give a different revision; the same facts do not.
 assert.equal(t.revision(s),t.revision({...s}));assert.notEqual(t.revision(s),t.revision({...s,amount:1}));
 for(const ta of [false,true])for(const r of [{ref:'G.O.(Ms) No.1',title:'<b>"A" & B</b> '+'மிக நீளமான தலைப்பு கொண்ட அரசாணை '.repeat(12),department:'Finance',date:'2026-10-28',amount:5e7,recordType:'go'},{tender_id:'2026_X_1_1',title:'Road work',organisation:'Highways',status:'awarded',published_at:'2021-04-01',award_date:'2021-06-01',award_winner:'Firm',award_amount:100000,value_inr:120000}]){const v=t.infographic(r,ta);assert.ok(!/<b>|undefined|null|NaN/.test(v),v.match(/.{30}(undefined|null|NaN).{30}/)?.[0]);for(const m of v.matchAll(/<text x="(\d+)" y="(\d+)" font-size="(\d+)"[^>]*>([^<]*)</g))assert.ok(+m[1]+t.emWidth(m[4].replace(/&amp;/g,'&').replace(/&(lt|gt|quot);/g,'"'))*m[3]<=1085&&+m[2]<=1340,m[0])}
+// The infographic names the kind of amount as the record page does; without a known kind, and for tenders, its own label stays.
+for(const ta of [false,true]){const label=x=>t.infographic({ref:'G.O. 1',title:'Work',date:'2026-10-28',amount:5e7,recordType:'go',...x},ta),kinds=Object.entries(t.AMOUNT_KINDS),neutral='>ஆணையில் குறிப்பிட்ட தொகை · Amount stated in the order<';assert.equal(kinds.length,6);
+  for(const [k,[en,tamil]] of kinds){const v=label({amountKind:k});assert.ok(v.includes('>'+tamil+' · '+en+'<'),k);assert.ok(!v.includes(neutral),k)}
+  for(const k of [undefined,'other'])assert.ok(label({amountKind:k}).includes(neutral));
+  assert.ok(label({tender_id:'2026_X_1_1',status:'live',value_inr:5,amountKind:'sanction'}).includes('>ஒப்பந்த மதிப்பீடு · Tender estimate<'));assert.ok(!label({amount:null,amountKind:'sanction'}).includes('Amount sanctioned'))}
 console.log('Shared rules checks passed');
