@@ -1,7 +1,8 @@
 // The door for contributors' assistants: they ask for work, collect from official public sites on their own machine and send the result here.
 // They never reach the database, the code or anything private, and nothing can be deleted or overwritten: records go through the same duplicate
 // checks as all others, stay "pending verification", and give way to an official listing. Facts must be proved by the document's text (checkStory).
-const PARTNER_DAY={sent:20000,asked:6000},PARTNER_HOLD=3*3600000,PARTNER_KINDS={go:'o',letter:'o',act:'d',policy:'d',budget:'d',charter:'d',document:'d'};
+const PARTNER_DAY={sent:20000,asked:6000},PARTNER_HOLD={facts:3*3600000,sites:12*3600000}, // a whole site takes longer than ten orders
+  PARTNER_KINDS={go:'o',letter:'o',act:'d',policy:'d',budget:'d',charter:'d',document:'d'};
 // Official sites that the site's own machines do not read yet. The visitor reads robots.txt first and leaves a site that refuses.
 const PARTNER_SITES={
  tnhb:['https://tnhb.tn.gov.in/','Tamil Nadu Housing Board: orders, circulars, annual reports'],twad:['https://twadboard.tn.gov.in/','TWAD Board: orders, project lists, reports'],cmwssb:['https://cmwssb.tn.gov.in/','Chennai Metrowater: orders, tariffs, reports'],
@@ -35,7 +36,7 @@ async function partnerRoutes(req,env,u){
   if(req.method==='GET'&&what==='status'){const t=await env.DB.prepare("SELECT sum(done_at IS NOT NULL) done,sum(done_at IS NULL) open FROM partner_tasks").first(),left=await env.DB.prepare("SELECT count(*) c FROM records r WHERE "+PARTNER_FACTS).first();
     return json({records_added:me.added,facts_added:me.facts,sent_today:today.sent,limit_today:PARTNER_DAY.sent,tasks_done:t?.done||0,tasks_open:t?.open||0,orders_without_facts:left.c},200,0)}
   if(req.method==='GET'&&what==='work'){
-    const kind=u.searchParams.get('kind'),most=Math.max(1,Math.min(25,Number(u.searchParams.get('limit'))||10)),now=new Date().toISOString(),until=later(PARTNER_HOLD);let found=[];
+    const kind=u.searchParams.get('kind'),most=Math.max(1,Math.min(25,Number(u.searchParams.get('limit'))||10)),now=new Date().toISOString(),until=later(PARTNER_HOLD[kind]||0);let found=[];
     if(kind==='facts')found=(await env.DB.prepare("SELECT r.id,r.ref,r.dept,r.title,r.date,r.source FROM records r LEFT JOIN partner_tasks t ON t.task='facts:'||r.id WHERE "+PARTNER_FACTS+" AND (t.task IS NULL OR t.done_at IS NULL AND t.until<?1 AND t.tries<3) ORDER BY substr(r.date,1,4) DESC,coalesce(r.amount,0) DESC,r.n DESC LIMIT ?2").bind(now,most).all()).results.map(r=>({task:'facts:'+r.id,...r}));
     else if(kind==='sites'){const held=new Map((await env.DB.prepare("SELECT * FROM partner_tasks WHERE task LIKE 'site:%'").all()).results.map(t=>[t.task,t]));found=Object.entries(PARTNER_SITES).map(([k,[url,about]])=>({task:'site:'+k,url,about})).filter(t=>{const h=held.get(t.task);return !h||(h.done_at?h.done_at<later(-30*DAY):h.until<now)}).slice(0,Math.min(most,3))}
     else return no('kind is "facts" or "sites".',400);
