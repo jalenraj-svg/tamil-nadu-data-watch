@@ -10,7 +10,7 @@
   "placement": { "region": "aws:ap-south-1" },
   "services": [{ "binding": "SELF", "service": "tamil-nadu-data-watch" }],
   "workers_dev": true,
-  "assets": { "directory": "public" },
+  "assets": { "directory": "public", "binding": "ASSETS" },
   // Previews would share the live database.
   "preview_urls": false,
   "observability": { "enabled": true },

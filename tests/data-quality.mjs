@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import vm from 'node:vm';
-const source=fs.readFileSync('src/server.js','utf8').replace('export default {','const handler = {');
+const source=(fs.readFileSync('src/shared.js','utf8')+fs.readFileSync('src/server.js','utf8')).replace('export default {','const handler = {');
 const context=vm.createContext({URL,URLSearchParams,Date,Number,encodeURIComponent,console,btoa,AbortSignal,Response,SEED:{gos:[],tenders:[]},BACKFILL:{gazette:[],historical:[]},fetch:(...a)=>globalThis.mockFetch(...a)});
 vm.runInContext(source+';globalThis.test={parseRows,parseGO,parseExtra,parseOrdinary,awardInfo,safeTenderParams,collectGazette,cleanGO,tenderList,tenderSearch,saveRecentAwards,topUpAwards,refresh,listPage}',context);
 const f=context.test;
