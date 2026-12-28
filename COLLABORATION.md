@@ -19,7 +19,7 @@ Status on 28 December 2026 (live numbers are on the site's *Coverage* page):
 | Tenders | about 7.6 lakh, searched in a public archive, not copied |
 | Order lists read | 57 of 533 (one list is one department and one year) |
 | Still loading | older orders, Gazette 2008 and ordinary issues of 2009, most open tenders, policy documents |
-| Cost | Cloudflare and GitHub free plans only |
+| Cost | Cloudflare paid plan (5 USD a month) and GitHub free plan; nothing may exceed the included amounts |
 
 ## 2. Architecture
 
@@ -130,7 +130,7 @@ Not usable at present: Land Administration (faulty certificate), Medical Recruit
 
 How a list is read: fetch, compare its content hash with last time, stop if nothing changed; otherwise parse, compare every row with the stored one, write only differences. A failure keeps the old records and is retried after a growing delay. This year is read nightly, last year weekly, older years monthly.
 
-The **backfill** is the same queue with lower priority. It pauses when the day's row writes reach 85,000, so that the nightly refresh always has room, and continues after 05:30 IST when Cloudflare's counter resets. **Do not start another collector, script or scheduled task that gathers the same data.** It would only use up the shared limit.
+The **backfill** is the same queue with lower priority. It pauses when the day's row writes reach 10,00,000 (paid plan), so that the nightly refresh always has room, and continues after 05:30 IST when Cloudflare's counter resets. **Do not start another collector, script or scheduled task that gathers the same data.** It would only use up the shared limit.
 
 ## 8. Cloudflare and the free plan
 
@@ -138,7 +138,8 @@ The Worker runs near Mumbai because the government portal often times out for di
 
 | Limit | Free plan | In this project |
 |---|---|---|
-| Database row writes | 1,00,000 a day | queue stops at 85,000 |
+| Database row writes | 5 crore a month (paid plan since 29 December 2026) | queue stops at 10 lakh a day |
+| AI units | 10,000 a day; more is charged | reader stops at 8,500 |
 | Database row reads | 50 lakh a day | about 20 lakh on a heavy day |
 | Database size | 500 MB each | about 20 MB; queue stops at 420 MB |
 | Requests | 1,00,000 a day | far below |

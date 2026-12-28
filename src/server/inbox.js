@@ -1,7 +1,7 @@
 // The only door into the database for data collected outside the Worker (GitHub jobs, agents, collaborators). They put files under
 // public/import/ and list them in index.json; the queue stores them in small steps within the daily allowance, through the same
 // duplicate checks as everything else. Nobody else writes records.
-const INBOX_STEP=60,INBOX_FIELDS={id:[1,160],grp:[1,1],kind:[2,20],ref:[1,300],dept:[1,200],title:[3,4000],date:[4,10],source:[12,600],archive:[1,600],origin:[2,30]};
+const INBOX_STEP=250,INBOX_FIELDS={id:[1,160],grp:[1,1],kind:[2,20],ref:[1,300],dept:[1,200],title:[3,4000],date:[4,10],source:[12,600],archive:[1,600],origin:[2,30]};
 // Problems of one record, or none. Used by the tests before a file can be merged and again before it is stored.
 function inboxProblem(r){
   for(const [k,[a,b]] of Object.entries(INBOX_FIELDS))if(typeof r[k]!=='string'||r[k].length<a||r[k].length>b)return k;
