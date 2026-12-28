@@ -25,7 +25,7 @@ def site(item):
         if p[0]=='403' or p[0]=='429':fails=9
         if p[0]!='200' or not os.path.exists(f):continue
         head=open(f,'rb').read(5)
-        if head==b'%PDF-':subprocess.run(['pdftotext','-l','2','-layout',f,'run/pages/'+n+'.txt'])
+        if head==b'%PDF-':subprocess.run(['pdftoppm','-r','170','-gray','-l','1','-png',f,'/tmp/o-'+n]);[subprocess.run(['tesseract','/tmp/'+x,'run/pages/'+n,'-l','eng+tam','--psm','4']) for x in sorted(os.listdir('/tmp')) if x.startswith('o-'+n)]
         elif int(os.path.getsize(f))<3000000:os.replace(f,'run/pages/'+n)
     return res
 rows=[l.rstrip('\n').split('\t') for l in open('run/urls.txt') if '\t' in l];by={}

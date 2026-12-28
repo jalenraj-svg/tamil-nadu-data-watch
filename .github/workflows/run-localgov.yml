@@ -14,7 +14,7 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - run: |
-          sudo apt-get install -y -q poppler-utils >/dev/null 2>&1 || true
+          sudo apt-get install -y -q poppler-utils tesseract-ocr tesseract-ocr-tam >/dev/null 2>&1 || true
           python3 run/fetch.py || true
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add run; git commit -qm "Results"; git pull -q --rebase; git push -q
