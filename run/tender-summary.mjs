@@ -1,4 +1,4 @@
-// Yearly counts from the tender archive's own bulk file: node scripts/tender-summary.mjs tenders.csv.gz <when the file was made> <folder>
+// Yearly counts from the tender archive's own bulk file: node scripts/tender-summary.mjs tenders.csv.gz <when the file was made> <folder> <sha256 of the file>
 // It writes two small files for the coverage page. No tender is copied, and no title, bidder or winner is read into them.
 import fs from 'node:fs';
 import zlib from 'node:zlib';
@@ -32,6 +32,7 @@ export async function summarise(rows,made){
   return {summary:{made,totals:{...totals,openThen:open},undated,years:list,problems,repeated,unreadable},
     // One line for each organisation and year, in the order of the fields. Year 0 has no publication date.
     organisations:{made,fields:['year','all','awarded','cancelled','none','estimate','amended'],list:Object.fromEntries(Object.keys(orgs).sort((a,b)=>a.localeCompare(b,'en')).map(o=>[o,Object.entries(orgs[o]).map(([y,x])=>[+y,x.all,x.awarded,x.cancelled,x.none,x.estimate,x.amended])]))}}}
-if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const [file,utc,out]=process.argv.slice(2),made=new Date(Date.parse(utc)+19800000).toISOString().slice(0,19),{summary,organisations}=await summarise(csv(file),made);
-  fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/summary.json',JSON.stringify({source:'https://tenders.reclaimchennai.city/bulk/v1/tenders.csv.gz',...summary})+'\n');
+export const indian=utc=>new Date(Date.parse(utc)+19800000).toISOString().slice(0,19);
+export function save(out,sha256,{summary,organisations}){fs.mkdirSync(out,{recursive:true});fs.writeFileSync(out+'/summary.json',JSON.stringify({source:'https://tenders.reclaimchennai.city/bulk/v1/tenders.csv.gz',sha256,...summary})+'\n');
   fs.writeFileSync(out+'/organisations.json',JSON.stringify(organisations).replace(/("(?:[^"\\]|\\.)*":\[\[)/g,'\n$1')+'\n')}
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const [file,utc,out,sha256]=process.argv.slice(2);save(out,sha256,await summarise(csv(file),indian(utc)))}
