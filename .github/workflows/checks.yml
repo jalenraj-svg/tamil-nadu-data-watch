@@ -1,6 +1,9 @@
 name: Checks
+# Every pull request must pass before it is merged. main is tested again after a merge, because two good branches can clash.
 on:
   pull_request:
+  push:
+    branches: [main]
 permissions:
   contents: read
 jobs:

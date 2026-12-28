@@ -1,10 +1,12 @@
 {
-  "name": "sites-worker-esm-starter",
+  "name": "tamil-nadu-data-watch",
   "private": true,
   "type": "module",
   "scripts": {
+    "dev": "node scripts/assemble.mjs && node --no-warnings scripts/dev.mjs",
+    "assemble": "node scripts/assemble.mjs",
     "build": "bash scripts/build.sh",
     "validate": "node scripts/validate-artifact.mjs",
-    "test": "node tests/data-quality.mjs && node --no-warnings tests/records.mjs && node tests/shared.mjs && node tests/documents.mjs && node scripts/validate-images.mjs"
+    "test": "node tests/data-quality.mjs && node --no-warnings tests/records.mjs && node tests/shared.mjs && node tests/documents.mjs && node scripts/validate-images.mjs && node tests/guard.mjs"
   }
 }
