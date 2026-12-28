@@ -61,6 +61,9 @@ def main():
     finally:
         server.terminate()
         server.wait()
+    if os.environ.get('GITHUB_ACTIONS'):  # shown on the pull request itself
+        for text, at in problems.items():
+            print('::error::' + text.replace('\n', ' ') + f' ({len(at)} time(s), first on {at[0]})')
     print('\n'.join(f'{text}\n    {len(at)} time(s), first on {at[0]}' for text, at in problems.items()) or f'Accessibility checks passed: {len(PAGES)} pages, two widths, two languages')
     sys.exit(1 if problems else 0)
 
