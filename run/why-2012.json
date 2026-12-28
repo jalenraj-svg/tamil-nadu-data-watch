@@ -1,0 +1,1180 @@
+{
+ "stop": "",
+ "seconds": 717,
+ "stats": {
+  "2012": {
+   "listed": 686,
+   "files": 355,
+   "fetched": 355,
+   "bytes": 16730769,
+   "read_ms": 10366,
+   "fetch_ms": 215832,
+   "ocr": 2,
+   "left": 0,
+   "official": 624,
+   "partial": 40,
+   "conflict": 15,
+   "unread": 3
+  }
+ },
+ "rows": [
+  {
+   "id": "gazette-extra-2012-04-12-100-PartII--Section2-1",
+   "ref": "Extraordinary Gazette 100 · Part II--Section 2",
+   "title": "Acquisition of Lands.--Amendment to Notification.",
+   "go": "Notification No. II(2)/PDSI/209(b)/2012.--[Letter No.2417/PD&SI(S.I)/2012, 12th April 2012.]",
+   "date": "2012-04-12",
+   "issue": 100,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/100-Ex-II-2.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "differs",
+    "date": "ok",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\n100] CHENNAI, THURSDAY, APRIL 12, 2012\nPanguni 30, Thiruvalluvar Aandu–2043\n\nPart II—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nPLANNING, DEVELOPMENT AND SPECIAL INITIATIVES DEPARTMENT\n\n[Letter No.2417/PD&SI(S.I)/2012, 12th April 2012.]\n\n(Acquisition of Lands)\n\nNo. II(2)/PDSI/209(b)/2012.\nAMENDMENT TO NOTIFICATION\n\nThe following amendment to the Notification No. II(2)/PDSI/379(c-2)/2011 under Section 6 and of Section 17(1) of the\nLand Acquisition Act, 1894 (Central Act I of 1894) approved in G.O.Ms.No.157, Planning, Development and Special Initiatives\n(S.I.) Department, dated 18th August, 2011 published in the Tamil Nadu Government Gazette Extraordinary\n(Issue No. 270) in Part II—Section 2, dated 18th August, 2011 for the Acquisition of Lands in Chennai District,\nMylapore-Triplicane Taluk, Mylapore Village is issued:—\n\nFor Read\nMylapore, Block 28 Mylapore, Block 28\nIn R.S.No.1412/6 Part (New No. 1412/15), bounded on In R.S.No.1412/6 Part (New No. 1412/15), bounded on the\nthe North by R.S.No.1412/6-building and "
+  },
+  {
+   "id": "gazette-extra-2012-05-07-118-PartIV--Section1_T-1",
+   "ref": "Extraordinary Gazette 118 · Part IV--Section 1_T",
+   "title": "Bills (English)",
+   "go": "L.A. Bill No. 22 of 2012—Tamil Nadu Veterinary and Animal Sciences University ( Amendment) Act, 2012.",
+   "date": "2012-05-07",
+   "issue": 118,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/118%28A%29Ex-IV-I.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 38,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 15.20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 118A] ªê¡¬ù, Fƒè†Aö¬ñ, «ñ 7, 2012\nCˆF¬ó 25, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nðIœñ£´ ì‡ìº¡ õ ®¾êœ\n\nªð£¼õì‚è‹\n\nð‚èƒèœ.\nê†ìº¡õ®¾èœ:\n\nâ‡ 22/2012-ìI›ï£´ è£™ï¬ì ñ¼ˆ¶õ‹ ñŸÁ‹ MõƒAù\nÜPMò™ ð™è¬ô‚ èöè F¼ˆì„ ê†ì‹.. .. .. 2-4\nâ ‡ 23/ 2 0 1 2- ìI›ï£´ e¡õõŠ ð™è¬ô‚èöè„ ê†ì‹ .. 5-38\n\nIV-1 Ex. (T) (118A)—1 [1]"
+  },
+  {
+   "id": "gazette-extra-2012-05-10-122-PartIV--Section1-4",
+   "ref": "Extraordinary Gazette 122 · Part IV--Section 1",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 25 of 2012—Tamil Nadu Value Added Tax (Fifth Amendment) Act, 2012.",
+   "date": "2012-05-10",
+   "issue": 122,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/122A-Ex-IV-I%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 10,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 4.00 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 122A] ªê¡¬ù, Mò£ö‚Aö¬ñ, «ñ 10, 2012\nCˆF¬ó 28, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nðIœñ£´ ì‡ìº¡ õ ®¾êœ\n\nªð£¼õì‚è‹\nð‚èƒèœ\n\nê†ìº¡õ®¾èœ :\n\nâ‡ 25/2012—jäœehL kÂ¥ò¡T£L tç (Iªjh« ÂU¤j¢) r£l« .. 2-6\n\nâ‡ 26/2012—ÏªÂa K¤Âiu (jäœehL _‹wh« ÂU¤j¢) r£l« .. 7-8\nâ‡ 27/2012—ÏªÂa K¤Âiu (jäœehL eh‹fh« ÂU¤j¢) r£l« .. 9-10\n\nIV-1 Ex. (T) (122A)—1 [1]"
+  },
+  {
+   "id": "gazette-extra-2012-05-10-122-PartIV--Section1-5",
+   "ref": "Extraordinary Gazette 122 · Part IV--Section 1",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 26 of 2012—Indian Stamp (Tamil Nadu Third Amendment) Act, 2012.",
+   "date": "2012-05-10",
+   "issue": 122,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/122A-Ex-IV-I%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 10,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 4.00 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 122A] ªê¡¬ù, Mò£ö‚Aö¬ñ, «ñ 10, 2012\nCˆF¬ó 28, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nðIœñ£´ ì‡ìº¡ õ ®¾êœ\n\nªð£¼õì‚è‹\nð‚èƒèœ\n\nê†ìº¡õ®¾èœ :\n\nâ‡ 25/2012—jäœehL kÂ¥ò¡T£L tç (Iªjh« ÂU¤j¢) r£l« .. 2-6\n\nâ‡ 26/2012—ÏªÂa K¤Âiu (jäœehL _‹wh« ÂU¤j¢) r£l« .. 7-8\nâ‡ 27/2012—ÏªÂa K¤Âiu (jäœehL eh‹fh« ÂU¤j¢) r£l« .. 9-10\n\nIV-1 Ex. (T) (122A)—1 [1]"
+  },
+  {
+   "id": "gazette-extra-2012-05-10-122-PartIV--Section1-6",
+   "ref": "Extraordinary Gazette 122 · Part IV--Section 1",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 27 of 2012—Indian Stamp (Tamil Nadu Fourth Amendment) Act, 2012.",
+   "date": "2012-05-10",
+   "issue": 122,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/122A-Ex-IV-I%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 10,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 4.00 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 122A] ªê¡¬ù, Mò£ö‚Aö¬ñ, «ñ 10, 2012\nCˆF¬ó 28, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nðIœñ£´ ì‡ìº¡ õ ®¾êœ\n\nªð£¼õì‚è‹\nð‚èƒèœ\n\nê†ìº¡õ®¾èœ :\n\nâ‡ 25/2012—jäœehL kÂ¥ò¡T£L tç (Iªjh« ÂU¤j¢) r£l« .. 2-6\n\nâ‡ 26/2012—ÏªÂa K¤Âiu (jäœehL _‹wh« ÂU¤j¢) r£l« .. 7-8\nâ‡ 27/2012—ÏªÂa K¤Âiu (jäœehL eh‹fh« ÂU¤j¢) r£l« .. 9-10\n\nIV-1 Ex. (T) (122A)—1 [1]"
+  },
+  {
+   "id": "gazette-extra-2012-05-17-128-PartII--Section1-1",
+   "ref": "Extraordinary Gazette 128 · Part II--Section 1",
+   "title": "Declaration of Ban on Liberation Tigers of Tamil Eelam (Ltte) as An Unlawful Association under Unlawful Activities (Prevention) Act. (Tamil)",
+   "go": "Notification No. II(1)/PUSC/14(c)/2012.--G.O. Ms. No. 442, Public (SC), 16th May 2012.",
+   "date": "2012-05-17",
+   "issue": 128,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/128A-Ex-P-II-I.pdf",
+   "s": "unread",
+   "f": {
+    "ref": "missing",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price : Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 128-A] CHENNAI, THURSDAY, MAY 17, 2012\nVaikasi 4, Thiruvalluvar Aandu–2043\n\nPart II—Section 1\nNotifications or Orders of specific character or of particular interest to the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nªð£¶ˆ ¶¬ø\n(Iè èº‚è‹)\n1967Ý‹ Ý‡´ ê†ì M«ó£î ïìõ®‚¬èèœ (î´Š¹„) ê†ìˆF¡W› îI› ßö M´î¬ôŠ\n¹LèÀ‚°ˆ î¬ì MFˆî™ ðŸPò ÜPM‚¬è.\n\n[Üóê£¬í (ð™õ¬è) â‡ 442, ªð£¶ (Iè èº‚è)ˆ ¶¬ø, ï£œ: 16 «ñ 2012.]\n\nNo. II(1)/PUSC/14(c)/2012.\n\nòJÂšè, k¤Âa cŸ étfhu mik¢rf¤Â‹ 14-5-2012 M« ehë£l v°. X. 1062 (<"
+  },
+  {
+   "id": "gazette-extra-2012-01-24-16-PartIV--Section2-1",
+   "ref": "Extraordinary Gazette 16 · Part IV--Section 2",
+   "title": "Tamil Nadu Ordinance (English)",
+   "go": "TAMIL NADU ORDINANCE No. 1 OF 2012.--An Ordinance further to amend the Tamil Nadu Co-operative Societies Act, 1983.",
+   "date": "2012-01-24",
+   "issue": 16,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/16-Ex-IV-2.pdf",
+   "s": "unread",
+   "why": "HTTP 404",
+   "notice": null
+  },
+  {
+   "id": "gazette-extra-2012-06-15-161-PartII--Section2-1",
+   "ref": "Extraordinary Gazette 161 · Part II--Section 2",
+   "title": "Appointment of Certain Persons as Members in the Tamil Nadu Wakf Board under the Wakf Act.",
+   "go": "Notification No. II(2)/BCMBCMW/308(b)/2012.--G.O. (2D) No. 18, Backward Classes, Most Backward Classes and Minorities Welfare (T1), 15th June 2012.",
+   "date": "2012-06-15",
+   "issue": 161,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/161-A-Ex-II-2.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "missing",
+    "date": "ok",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 161-A] CHENNAI, FRIDAY, JUNE 15, 2012\nAani 1, Thiruvalluvar Aandu–2043\n\nPart II—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nBACKWARD CLASSES, MOST BACKWARD CLASSES AND MINORITIES WELFARE DEPARTMENT\n\nAppointment of certain persons as Members in the Tamil Nadu Wakf Board under the Wakf Act.\n\n[G.O. (2D) No. 18, Backward Classes, Most Backward Classes and Minorities Welfare (T1), 15th June 2012.]\n\nNo. II(2)/BCMBCMW/308(b)/2"
+  },
+  {
+   "id": "gazette-extra-2012-06-15-161-PartII--Section1-1",
+   "ref": "Extraordinary Gazette 161 · Part II--Section 1",
+   "title": "Jurisdiction Limit",
+   "go": "Notification No. II(1)/REV/14(f)/2012.--G.O. (2D) No. 176, Revenue[R1(1)] Department, 15th June 2012.",
+   "date": "2012-06-15",
+   "issue": 161,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/161-Ex-II-1.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 2,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price : Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 161] CHENNAI, FRIDAY, JUNE 15, 2012\nAani 1, Thiruvalluvar Aandu–2043\n\nPart II—Section 1\nNotifications or Orders of specific character or of particular interest to the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nREVENUE DEPARTMENT\nSecretariat, June 15, 2012.\n[Ý†C â™¬ô - îI›ï£†®™ ñ‚èœ ªî£¬è‚° ãŸð ¹Fî£è õ†ì Ü½õôèƒèœ HKŠð¶\nªî£ì˜ð£è Ýó£ò Ü½õô˜ °¿ Ü¬ñˆî™ Ý¬í ªõOJìŠð´Aø¶.]\nNo. II(1)/REV/14(f)/2012.\nW›è‡ì Üóê£¬í ªõOJìŠð´Aø¶ :—\n[Üóê£¬í (2®) â‡ 176, õ¼õ£Œˆ [õ.G.1(1)] ¶¬ø, 15 ü¨¡ 2012.]\n\nð®‚è¾‹"
+  },
+  {
+   "id": "gazette-extra-2012-09-03-244-PartII--Section2-1",
+   "ref": "Extraordinary Gazette 244 · Part II--Section 2",
+   "title": "Appointment of Certain Person as Vice-Chancellor of Tamil Nadu Agricultural University, Coimbatore for Certain Period under the Tamil Nadu Agricultural University Act.",
+   "go": "Notification No. II(2)/AG/548(e)/2012.--G.O. Ms. No. 186, Agriculture (AU), 31st August 2012.",
+   "date": "2012-09-03",
+   "issue": 244,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/244-Ex-II-2.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-08-31",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 244] CHENNAI, MONDAY, SEPTEMBTER 3, 2012\nAavani 18, Thiruvalluvar Aandu–2043\n\nPart II—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nAGRICULTURE DEPARTMENT\n\nAPPOINTMENT OF CERTAIN PERSON AS VICE-CHANCELLOR OF TAMIL NADU AGRICULTURAL UNIVERSITY,\nCOIMBATORE FOR CERTAIN PERIOD UNDER THE TAMIL NADU AGRICULTURAL UNIVERSITY ACT.\n\n[G.O. Ms. No. 186, Agriculture (AU), 31st August 2012.]\n\nNo. II(2)/AG/548(e)/2012.\n\nIn exercise of the powers conferred by sub-sections (1) and (3) of Section 11 of the Tamil Nadu Agricultural\nUniversity Act, 1971 (Tamil Nadu Act 8 of 1971), the Chancellor of the Tamil Nadu Agricultural University hereby\nappoints Dr. K. Ramasamy, Vice-Chancellor, Karpagam University, Coimbatore to be the Vice-Chancellor of the Tamil\nNadu Agricultural University, Coimbatore for a period of three years with effect from the date of his assumption of\ncharge.\n\nSANDEEP SAXENA.\nAgricultural Production Commissioner and\nSecretary to Government.\n\nPRINTED AND PUBLISHED BY THE DIRECTOR OF STATIONERY AND PRINTING, CHENNA"
+  },
+  {
+   "id": "gazette-extra-2012-09-15-261-PartII--Section1-1",
+   "ref": "Extraordinary Gazette 261 · Part II--Section 1",
+   "title": "Vinayakar Chadurthi 2012 - Notification",
+   "go": "G.O. (Ms) No. 781, Public (Law and order-B) Department, 15th Septemper 2012.",
+   "date": "2012-09-15",
+   "issue": 261,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/261-Ex-II-1.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price : Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 261] CHENNAI, SATURDAY, SEPTEMBER 15, 2012\nAavani 30, Thiruvalluvar Aandu–2043\n\nPart II—Section 1\nNotifications or Orders of specific character or of particular interest to the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nªð£¶ˆ ¶¬ø\n(ê†ì‹ ñŸÁ‹ å¿ƒ°)\n\nMï£òè˜ ê¶˜ˆF Mö£, 2012-‚è£ù C¬ô è¬óŠ¹ á˜õôƒèœ ñŸÁ‹ ªê¡¬ùJ™\nMï£òè˜ C¬ôè¬÷‚ è¬óŠðîŸè£ù Þìƒèœ ðŸPò ÜPM‚¬è.\n[Üóê£¬í (G¬ô) â‡ 781, ªð£¶ (ê†ì‹ (ñ) å¿ƒ°-H)ˆ ¶¬ø, 15 ªêŠì‹ð˜ 2012.]\nNo. II(1)/PULO/21(b)/2012.\nªê¡¬ù ñ£ïèó‚ è£õ™ Ý¬íò£÷˜, Üõ˜èO¡ è®î â"
+  },
+  {
+   "id": "gazette-extra-2012-09-24-266-PartVI--Section2-1",
+   "ref": "Extraordinary Gazette 266 · Part VI--Section 2",
+   "title": "District Collector and Village Inspector of Ramanathapuram District.",
+   "go": "Notification No. VI(2)/252(a)/2012.--(Roc.No. 6/1151/2012)",
+   "date": "2012-09-24",
+   "issue": 266,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/266-Ex-VI-2.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": true,
+   "pages": 1,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 266] CHENNAI, MONDAY, SEPTEMBER 24, 2012\nPurattasi 8, Thiruvalluvar Aandu–2043\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\n\nÞó£ñï£î¹ó‹ ñ£õ†ì áó£†CèO¡ ÝŒõ£÷˜ ñŸÁ‹ ñ£õ†ì Ý†Cˆî¬ôõ˜\n\nÞó£ñï£î¹ó‹ ñ£õ†ì‹, º¶°÷ˆÉ˜ áó£†C å¡Pò‹, ªè£À‰¶¬ó áó£†C ñ¡øˆ î¬ôõ˜\nðîM c‚è‹ ðŸPò ÜPM‚¬è.\n\n(ï.è./á.G.6/1151/2012)\n\nNo. VI(2)/252(a)/2012.\n\nîI›ï£´ áó£†Cèœ ê†ì‹ 1994 (1994Ý‹ Ý‡´ 21õ¶ ê†ì‹)"
+  },
+  {
+   "id": "gazette-extra-2012-10-08-282-PartIV--Section2-1",
+   "ref": "Extraordinary Gazette 282 · Part IV--Section 2",
+   "title": "Tamilnadu Ordinance (English)",
+   "go": "ORDINANCE No. 18 OF 2012.--An Ordinance to extend the provisions of the Chennai City Police Act, 1888 to the City of Tiruppur.",
+   "date": "2012-10-08",
+   "issue": 282,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/282-Ex-IV-2.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 5,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 2.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 282] CHENNAI, MONDAY, OCTOBER 8, 2012\nPurattasi 22, Thiruvalluvar Aandu–2043\n\nPart IV—Section 2\nTamil Nadu Acts and Ordinances\n\nThe following Ordinance which was promulgated by the Governor on the\n24th September 2012 is hereby published for general information:-\n\nTAMIL NADU ORDINANCE No. 18 OF 2012.\nAn Ordinance to extend the provisions of the Chennai City Police Act,\n1888 to the City of Tiruppur.\nWHEREAS the Legislative Assembly of the State is not in session and the Governor of\nTamil Nadu is satisfied that cir"
+  },
+  {
+   "id": "gazette-extra-2012-02-02-29-PartIV--Section1_T-1",
+   "ref": "Extraordinary Gazette 29 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 1 of 2012.--A Bill further to amend the Tamil Nadu Transparency in Tenders Act, 1998.",
+   "date": "2012-02-02",
+   "issue": 29,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/29A-IV-I%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 4,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 1.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 29A] ªê¡¬ù, Mò£ö‚Aö¬ñ, HŠóõK 2, 2012\n¬î 19, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 2-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 1/2012.\n\n1998-Ý‹ Ý‡´ îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ ¹œOèœ ê†ìˆ¬î\n«ñ½‹ F¼ˆ¶õîŸè£ùªî£¼ ê†ìº¡õ®¾.\n\nÞ‰Fò‚ °®òóC¡ ÜÁðˆ¶ Í¡ø£‹ Ý‡®™ îI›ï£´ ñ£Gô„ ê†ìñ¡øŠ\n«ðó¬õò£™ H¡õ¼ñ£Á ê†ìIòŸøŠð´õî£°è:-\n\n1 . (1) Þ‰î„ ê†ì‹, 2012-Ý‹ Ý‡´ îI›ï£´ åO¾ñ¬øõŸø åŠð‰î"
+  },
+  {
+   "id": "gazette-extra-2012-10-31-303-PartIV--Section1_T-1",
+   "ref": "Extraordinary Gazette 303 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 34 of 2012—Tamil Nadu Transparency in Tenders (Second Amenment) Act, 2012.",
+   "date": "2012-10-31",
+   "issue": 303,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/303-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 28,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 11. 20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 303A] ªê¡¬ù, ¹î¡Aö¬ñ, Ü‚«ì£ð˜ 31, 2012\näŠðC 15, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ\nê†ì º¡ õ®¾èœ:\nâ‡ 34/2012- îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ¹œOèœ (Þó‡ì£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 2-4\nâ‡ 35/2012- îI›ï£´ ïèó£†Cò‚ ê†ìƒèœ (ï£¡è£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 5-10\nâ‡ 36/2012- ªê¡¬ù ªð¼ïè˜ °®c˜ õöƒè™ ñŸÁ‹ èN¾ cóèŸÁ™ (Þó‡ì£‹\nF¼ˆî„) ê†ì‹ .. .. .. .. .. 11-12\nâ‡ 37/2012- îI›ï£´ ð™è¬ô‚ èöè„ ê†ìƒèœ (F¼ˆî„)\nê†ì‹ .. .. .. .. .. 13-15\nâ‡ 38/2012- îI›ï£´ Ã†´ø¾‚ êƒèƒèœ (îQ Ü½õô˜èœ Gòñù)\nÞó‡ì£‹ F¼ˆî„ ê†ì‹ .. .. .. .. 17-18\nâ‡ 39/201"
+  },
+  {
+   "id": "gazette-extra-2012-10-31-303-PartIV--Section1_T-2",
+   "ref": "Extraordinary Gazette 303 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 35 of 2012—Tamil Nadu Municipal Laws (Fourth Amendment) Act, 2012.",
+   "date": "2012-10-31",
+   "issue": 303,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/303-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 28,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 11. 20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 303A] ªê¡¬ù, ¹î¡Aö¬ñ, Ü‚«ì£ð˜ 31, 2012\näŠðC 15, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ\nê†ì º¡ õ®¾èœ:\nâ‡ 34/2012- îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ¹œOèœ (Þó‡ì£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 2-4\nâ‡ 35/2012- îI›ï£´ ïèó£†Cò‚ ê†ìƒèœ (ï£¡è£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 5-10\nâ‡ 36/2012- ªê¡¬ù ªð¼ïè˜ °®c˜ õöƒè™ ñŸÁ‹ èN¾ cóèŸÁ™ (Þó‡ì£‹\nF¼ˆî„) ê†ì‹ .. .. .. .. .. 11-12\nâ‡ 37/2012- îI›ï£´ ð™è¬ô‚ èöè„ ê†ìƒèœ (F¼ˆî„)\nê†ì‹ .. .. .. .. .. 13-15\nâ‡ 38/2012- îI›ï£´ Ã†´ø¾‚ êƒèƒèœ (îQ Ü½õô˜èœ Gòñù)\nÞó‡ì£‹ F¼ˆî„ ê†ì‹ .. .. .. .. 17-18\nâ‡ 39/201"
+  },
+  {
+   "id": "gazette-extra-2012-10-31-303-PartIV--Section1_T-3",
+   "ref": "Extraordinary Gazette 303 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 36 of 2012—Chennai Metropolitan Water Supply and Sewerage (Second Amendment) Act, 2012.",
+   "date": "2012-10-31",
+   "issue": 303,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/303-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 28,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 11. 20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 303A] ªê¡¬ù, ¹î¡Aö¬ñ, Ü‚«ì£ð˜ 31, 2012\näŠðC 15, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ\nê†ì º¡ õ®¾èœ:\nâ‡ 34/2012- îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ¹œOèœ (Þó‡ì£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 2-4\nâ‡ 35/2012- îI›ï£´ ïèó£†Cò‚ ê†ìƒèœ (ï£¡è£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 5-10\nâ‡ 36/2012- ªê¡¬ù ªð¼ïè˜ °®c˜ õöƒè™ ñŸÁ‹ èN¾ cóèŸÁ™ (Þó‡ì£‹\nF¼ˆî„) ê†ì‹ .. .. .. .. .. 11-12\nâ‡ 37/2012- îI›ï£´ ð™è¬ô‚ èöè„ ê†ìƒèœ (F¼ˆî„)\nê†ì‹ .. .. .. .. .. 13-15\nâ‡ 38/2012- îI›ï£´ Ã†´ø¾‚ êƒèƒèœ (îQ Ü½õô˜èœ Gòñù)\nÞó‡ì£‹ F¼ˆî„ ê†ì‹ .. .. .. .. 17-18\nâ‡ 39/201"
+  },
+  {
+   "id": "gazette-extra-2012-10-31-303-PartIV--Section1_T-4",
+   "ref": "Extraordinary Gazette 303 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 37 of 2012—Tamil Nadu Universities Laws (Amendment) Act, 2012.",
+   "date": "2012-10-31",
+   "issue": 303,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/303-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 28,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 11. 20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 303A] ªê¡¬ù, ¹î¡Aö¬ñ, Ü‚«ì£ð˜ 31, 2012\näŠðC 15, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ\nê†ì º¡ õ®¾èœ:\nâ‡ 34/2012- îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ¹œOèœ (Þó‡ì£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 2-4\nâ‡ 35/2012- îI›ï£´ ïèó£†Cò‚ ê†ìƒèœ (ï£¡è£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 5-10\nâ‡ 36/2012- ªê¡¬ù ªð¼ïè˜ °®c˜ õöƒè™ ñŸÁ‹ èN¾ cóèŸÁ™ (Þó‡ì£‹\nF¼ˆî„) ê†ì‹ .. .. .. .. .. 11-12\nâ‡ 37/2012- îI›ï£´ ð™è¬ô‚ èöè„ ê†ìƒèœ (F¼ˆî„)\nê†ì‹ .. .. .. .. .. 13-15\nâ‡ 38/2012- îI›ï£´ Ã†´ø¾‚ êƒèƒèœ (îQ Ü½õô˜èœ Gòñù)\nÞó‡ì£‹ F¼ˆî„ ê†ì‹ .. .. .. .. 17-18\nâ‡ 39/201"
+  },
+  {
+   "id": "gazette-extra-2012-10-31-303-PartIV--Section1_T-5",
+   "ref": "Extraordinary Gazette 303 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 38 of 2012—Tamil Nadu Co-operative Societies (Appointment of Special Officers) Second Amendment Act, 2012.",
+   "date": "2012-10-31",
+   "issue": 303,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/303-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 28,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 11. 20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 303A] ªê¡¬ù, ¹î¡Aö¬ñ, Ü‚«ì£ð˜ 31, 2012\näŠðC 15, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ\nê†ì º¡ õ®¾èœ:\nâ‡ 34/2012- îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ¹œOèœ (Þó‡ì£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 2-4\nâ‡ 35/2012- îI›ï£´ ïèó£†Cò‚ ê†ìƒèœ (ï£¡è£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 5-10\nâ‡ 36/2012- ªê¡¬ù ªð¼ïè˜ °®c˜ õöƒè™ ñŸÁ‹ èN¾ cóèŸÁ™ (Þó‡ì£‹\nF¼ˆî„) ê†ì‹ .. .. .. .. .. 11-12\nâ‡ 37/2012- îI›ï£´ ð™è¬ô‚ èöè„ ê†ìƒèœ (F¼ˆî„)\nê†ì‹ .. .. .. .. .. 13-15\nâ‡ 38/2012- îI›ï£´ Ã†´ø¾‚ êƒèƒèœ (îQ Ü½õô˜èœ Gòñù)\nÞó‡ì£‹ F¼ˆî„ ê†ì‹ .. .. .. .. 17-18\nâ‡ 39/201"
+  },
+  {
+   "id": "gazette-extra-2012-10-31-303-PartIV--Section1_T-6",
+   "ref": "Extraordinary Gazette 303 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 39 of 2012—Tamil Nadu Dr. Ambedkar Law University (Amendment) Act, 2012.",
+   "date": "2012-10-31",
+   "issue": 303,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/303-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 28,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 11. 20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 303A] ªê¡¬ù, ¹î¡Aö¬ñ, Ü‚«ì£ð˜ 31, 2012\näŠðC 15, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ\nê†ì º¡ õ®¾èœ:\nâ‡ 34/2012- îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ¹œOèœ (Þó‡ì£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 2-4\nâ‡ 35/2012- îI›ï£´ ïèó£†Cò‚ ê†ìƒèœ (ï£¡è£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 5-10\nâ‡ 36/2012- ªê¡¬ù ªð¼ïè˜ °®c˜ õöƒè™ ñŸÁ‹ èN¾ cóèŸÁ™ (Þó‡ì£‹\nF¼ˆî„) ê†ì‹ .. .. .. .. .. 11-12\nâ‡ 37/2012- îI›ï£´ ð™è¬ô‚ èöè„ ê†ìƒèœ (F¼ˆî„)\nê†ì‹ .. .. .. .. .. 13-15\nâ‡ 38/2012- îI›ï£´ Ã†´ø¾‚ êƒèƒèœ (îQ Ü½õô˜èœ Gòñù)\nÞó‡ì£‹ F¼ˆî„ ê†ì‹ .. .. .. .. 17-18\nâ‡ 39/201"
+  },
+  {
+   "id": "gazette-extra-2012-10-31-303-PartIV--Section1_T-7",
+   "ref": "Extraordinary Gazette 303 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 40 of 2012—Tamil Nadu National Law School (Amendment) Act, 2012.",
+   "date": "2012-10-31",
+   "issue": 303,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/303-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 28,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 11. 20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 303A] ªê¡¬ù, ¹î¡Aö¬ñ, Ü‚«ì£ð˜ 31, 2012\näŠðC 15, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ\nê†ì º¡ õ®¾èœ:\nâ‡ 34/2012- îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ¹œOèœ (Þó‡ì£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 2-4\nâ‡ 35/2012- îI›ï£´ ïèó£†Cò‚ ê†ìƒèœ (ï£¡è£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 5-10\nâ‡ 36/2012- ªê¡¬ù ªð¼ïè˜ °®c˜ õöƒè™ ñŸÁ‹ èN¾ cóèŸÁ™ (Þó‡ì£‹\nF¼ˆî„) ê†ì‹ .. .. .. .. .. 11-12\nâ‡ 37/2012- îI›ï£´ ð™è¬ô‚ èöè„ ê†ìƒèœ (F¼ˆî„)\nê†ì‹ .. .. .. .. .. 13-15\nâ‡ 38/2012- îI›ï£´ Ã†´ø¾‚ êƒèƒèœ (îQ Ü½õô˜èœ Gòñù)\nÞó‡ì£‹ F¼ˆî„ ê†ì‹ .. .. .. .. 17-18\nâ‡ 39/201"
+  },
+  {
+   "id": "gazette-extra-2012-10-31-303-PartIV--Section1_T-8",
+   "ref": "Extraordinary Gazette 303 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 41 of 2012—Tamil Nadu Hindu Religious and Charitable Endowments (Second Amendment) Act, 2012.",
+   "date": "2012-10-31",
+   "issue": 303,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/303-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 28,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 11. 20 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 303A] ªê¡¬ù, ¹î¡Aö¬ñ, Ü‚«ì£ð˜ 31, 2012\näŠðC 15, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ\nê†ì º¡ õ®¾èœ:\nâ‡ 34/2012- îI›ï£´ åO¾ñ¬øõŸø åŠð‰îŠ¹œOèœ (Þó‡ì£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 2-4\nâ‡ 35/2012- îI›ï£´ ïèó£†Cò‚ ê†ìƒèœ (ï£¡è£‹ F¼ˆî„)\nê†ì‹ .. .. .. .. .. 5-10\nâ‡ 36/2012- ªê¡¬ù ªð¼ïè˜ °®c˜ õöƒè™ ñŸÁ‹ èN¾ cóèŸÁ™ (Þó‡ì£‹\nF¼ˆî„) ê†ì‹ .. .. .. .. .. 11-12\nâ‡ 37/2012- îI›ï£´ ð™è¬ô‚ èöè„ ê†ìƒèœ (F¼ˆî„)\nê†ì‹ .. .. .. .. .. 13-15\nâ‡ 38/2012- îI›ï£´ Ã†´ø¾‚ êƒèƒèœ (îQ Ü½õô˜èœ Gòñù)\nÞó‡ì£‹ F¼ˆî„ ê†ì‹ .. .. .. .. 17-18\nâ‡ 39/201"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-1",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 42 of 2012—Chennai City Police (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-2",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-3",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 44 of 2012—Tamil Nadu Panchayats (Second Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-4",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-5",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 46 of 2012 --Tamil Nadu Town and Country Planning (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-6",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 47 of 2012—Annamalai University (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-7",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-8",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-9",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-10",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University (Second Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-11",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 52 of 2012—Tamil Nadu Fisheries University (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-12",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 53 of 2012—Tamil University (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1_T-13",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 54 of 2012 --Tamil Nadu Dr. M.G.R. Medical University, Chennai (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 44,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-3"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-1",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A. Bill No. 42 of 2012—Chennai City Police (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-2",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-3",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 44 of 2012—Tamil Nadu Panchayats (Second Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-4",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-5",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 46 of 2012 --Tamil Nadu Town and Country Planning (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-6",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 47 of 2012—Annamalai University (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-7",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-8",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-9",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-10",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University (Second Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-11",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 52 of 2012—Tamil Nadu Fisheries University (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-12",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 53 of 2012—Tamil University (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-305-PartIV--Section1-13",
+   "ref": "Extraordinary Gazette 305 · Part IV--Section 1",
+   "title": "Bills (English)",
+   "go": "L.A.Bill No. 54 of 2012 --Tamil Nadu Dr. M.G.R. Medical University, Chennai (Amendment) Act, 2012.",
+   "date": "2012-11-02",
+   "issue": 305,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I.pdf",
+   "s": "conflict",
+   "f": {
+    "ref": "ok",
+    "date": "differs",
+    "amount": "none",
+    "subject": "ok"
+   },
+   "m": "text",
+   "docDate": "2012-11-01",
+   "notice": null,
+   "pages": 42,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 16.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, THURSDAY, NOVEMBER 1, 2012\nAippasi 16, Thiruvalluvar Aandu–2043\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\nBills: Pages.\n\nNo. 42 of 2012—Chennai City Police (Amendment) Act, 2012 .. 230-231\n\nNo. 43 of 2012—Chennai City Police (Extension to the City of Tiruppur)\nAct, 2012 .. .. .. .. .. 233-240\n\nNo. 44 of 2012—Tamil Nadu Panchayats (Second Amendment)\nAct, 2012 .. .. .. .. .. 241-242\n\nNo. 45 of 2012—Tamil Nadu Panchayats (Third Amendment) Act, 2012. 243-246\nNo. 46 of 2012 — Tamil Nadu Town and Country Planning (Amendment)\nAct, 2012 .. .. .. .. .. 247-251\n\nNo. 47 of 2012—Annamalai University (Amendment) Act, 2012. .. 253-254\n\nNo. 48 of 2012—Tamil Nadu Co-operative Societies (Third Amendment)\nAct, 2012 .. .. .. .. .. 255-256\nNo. 49 of 2012—Tamil Nadu Co-operative Societies (Fourth Amendment)\nAct, 2012 .. .. .. .. 257-260\n\nNo. 50 of 2012—Tamil Nadu Co-operative Societies (Fifth Amendment)\nAct, 2012 .. .. .. .. .. 261-262\nNo. 51 of 2012—Tamil Nadu Veterinary and Animal Sciences University\n(Second Amendment) Act, 2012 .. .. .. 263-264\n\nNo. 52 of 2012—Tamil Nadu Fisheries University (Amend"
+  },
+  {
+   "id": "gazette-extra-2012-02-03-31-PartIV--Section1_T-1",
+   "ref": "Extraordinary Gazette 31 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 10 of 2012—Tamil Nadu Appropriation Act, 2012.",
+   "date": "2012-02-03",
+   "issue": 31,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/31-Ex-IV-IA%28T-Sup.%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 28.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 31A] ªê¡¬ù, ªõœO‚Aö¬ñ, HŠóõK 3, 2012\n¬î 20, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 3-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 2/2012.\n\n1951-M« M©L jäœehL r«gs§fŸ tH§fš r£l¤ij nkY«\nÂU¤Jtj‰fhdbjhU r£lK‹toÎ.\nÏªÂa¡ FoauÁ‹ mWg¤J _‹wh« M©oš jäœehL khãy¢\nr£lk‹w¥nguitahš Ã‹tUkhW r£läa‰w¥gLtjhFf:-\n1 . (1) Ïªj¢ r£l«, 2012-M« M©L jäœehL ê‹ð÷ƒèœ õöƒè™ (ÂU¤j¢) °Á‰î"
+  },
+  {
+   "id": "gazette-extra-2012-02-03-31-PartIV--Section1_T-2",
+   "ref": "Extraordinary Gazette 31 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 2 of 2012—Tamil Nadu Payment of Salaries (Amendment) Act, 2012.",
+   "date": "2012-02-03",
+   "issue": 31,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/31-Ex-IV-IA%28T-Sup.%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 28.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 31A] ªê¡¬ù, ªõœO‚Aö¬ñ, HŠóõK 3, 2012\n¬î 20, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 3-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 2/2012.\n\n1951-M« M©L jäœehL r«gs§fŸ tH§fš r£l¤ij nkY«\nÂU¤Jtj‰fhdbjhU r£lK‹toÎ.\nÏªÂa¡ FoauÁ‹ mWg¤J _‹wh« M©oš jäœehL khãy¢\nr£lk‹w¥nguitahš Ã‹tUkhW r£läa‰w¥gLtjhFf:-\n1 . (1) Ïªj¢ r£l«, 2012-M« M©L jäœehL ê‹ð÷ƒèœ õöƒè™ (ÂU¤j¢) °Á‰î"
+  },
+  {
+   "id": "gazette-extra-2012-02-03-31-PartIV--Section1_T-3",
+   "ref": "Extraordinary Gazette 31 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 3 of 2012—Tamil Nadu Municipal Laws (Amendment) Act, 2012.",
+   "date": "2012-02-03",
+   "issue": 31,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/31-Ex-IV-IA%28T-Sup.%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 28.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 31A] ªê¡¬ù, ªõœO‚Aö¬ñ, HŠóõK 3, 2012\n¬î 20, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 3-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 2/2012.\n\n1951-M« M©L jäœehL r«gs§fŸ tH§fš r£l¤ij nkY«\nÂU¤Jtj‰fhdbjhU r£lK‹toÎ.\nÏªÂa¡ FoauÁ‹ mWg¤J _‹wh« M©oš jäœehL khãy¢\nr£lk‹w¥nguitahš Ã‹tUkhW r£läa‰w¥gLtjhFf:-\n1 . (1) Ïªj¢ r£l«, 2012-M« M©L jäœehL ê‹ð÷ƒèœ õöƒè™ (ÂU¤j¢) °Á‰î"
+  },
+  {
+   "id": "gazette-extra-2012-02-03-31-PartIV--Section1_T-4",
+   "ref": "Extraordinary Gazette 31 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 4 of 2012—Chennai Metropolitan Water Supply and Sewerage (Amendment) Act, 2012.",
+   "date": "2012-02-03",
+   "issue": 31,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/31-Ex-IV-IA%28T-Sup.%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 28.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 31A] ªê¡¬ù, ªõœO‚Aö¬ñ, HŠóõK 3, 2012\n¬î 20, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 3-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 2/2012.\n\n1951-M« M©L jäœehL r«gs§fŸ tH§fš r£l¤ij nkY«\nÂU¤Jtj‰fhdbjhU r£lK‹toÎ.\nÏªÂa¡ FoauÁ‹ mWg¤J _‹wh« M©oš jäœehL khãy¢\nr£lk‹w¥nguitahš Ã‹tUkhW r£läa‰w¥gLtjhFf:-\n1 . (1) Ïªj¢ r£l«, 2012-M« M©L jäœehL ê‹ð÷ƒèœ õöƒè™ (ÂU¤j¢) °Á‰î"
+  },
+  {
+   "id": "gazette-extra-2012-02-03-31-PartIV--Section1_T-6",
+   "ref": "Extraordinary Gazette 31 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 6 of 2012—Tamil Nadu Value Added Tax (Amendment) Act, 2012.",
+   "date": "2012-02-03",
+   "issue": 31,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/31-Ex-IV-IA%28T-Sup.%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 28.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 31A] ªê¡¬ù, ªõœO‚Aö¬ñ, HŠóõK 3, 2012\n¬î 20, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 3-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 2/2012.\n\n1951-M« M©L jäœehL r«gs§fŸ tH§fš r£l¤ij nkY«\nÂU¤Jtj‰fhdbjhU r£lK‹toÎ.\nÏªÂa¡ FoauÁ‹ mWg¤J _‹wh« M©oš jäœehL khãy¢\nr£lk‹w¥nguitahš Ã‹tUkhW r£läa‰w¥gLtjhFf:-\n1 . (1) Ïªj¢ r£l«, 2012-M« M©L jäœehL ê‹ð÷ƒèœ õöƒè™ (ÂU¤j¢) °Á‰î"
+  },
+  {
+   "id": "gazette-extra-2012-02-03-31-PartIV--Section1_T-7",
+   "ref": "Extraordinary Gazette 31 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 7 of 2012—Tamil Nadu Value Added Tax (Second Amendment) Act, 2012.",
+   "date": "2012-02-03",
+   "issue": 31,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/31-Ex-IV-IA%28T-Sup.%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 28.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 31A] ªê¡¬ù, ªõœO‚Aö¬ñ, HŠóõK 3, 2012\n¬î 20, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 3-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 2/2012.\n\n1951-M« M©L jäœehL r«gs§fŸ tH§fš r£l¤ij nkY«\nÂU¤Jtj‰fhdbjhU r£lK‹toÎ.\nÏªÂa¡ FoauÁ‹ mWg¤J _‹wh« M©oš jäœehL khãy¢\nr£lk‹w¥nguitahš Ã‹tUkhW r£läa‰w¥gLtjhFf:-\n1 . (1) Ïªj¢ r£l«, 2012-M« M©L jäœehL ê‹ð÷ƒèœ õöƒè™ (ÂU¤j¢) °Á‰î"
+  },
+  {
+   "id": "gazette-extra-2012-02-03-31-PartIV--Section1_T-8",
+   "ref": "Extraordinary Gazette 31 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 8 of 2012—Tamil Nadu Co-operative Societies (Amendment)Act, 2012.",
+   "date": "2012-02-03",
+   "issue": 31,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/31-Ex-IV-IA%28T-Sup.%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 28.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 31A] ªê¡¬ù, ªõœO‚Aö¬ñ, HŠóõK 3, 2012\n¬î 20, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 3-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 2/2012.\n\n1951-M« M©L jäœehL r«gs§fŸ tH§fš r£l¤ij nkY«\nÂU¤Jtj‰fhdbjhU r£lK‹toÎ.\nÏªÂa¡ FoauÁ‹ mWg¤J _‹wh« M©oš jäœehL khãy¢\nr£lk‹w¥nguitahš Ã‹tUkhW r£läa‰w¥gLtjhFf:-\n1 . (1) Ïªj¢ r£l«, 2012-M« M©L jäœehL ê‹ð÷ƒèœ õöƒè™ (ÂU¤j¢) °Á‰î"
+  },
+  {
+   "id": "gazette-extra-2012-02-03-31-PartIV--Section1_T-9",
+   "ref": "Extraordinary Gazette 31 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A. Bill No. 9 of 2012—Tamil Nadu Co-operative Societies (Appointment of Special Officers) Amendment Act, 2012.",
+   "date": "2012-02-03",
+   "issue": 31,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/31-Ex-IV-IA%28T-Sup.%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 60,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 28.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 31A] ªê¡¬ù, ªõœO‚Aö¬ñ, HŠóõK 3, 2012\n¬î 20, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2012-Ý ‹ Ý‡´ HŠóõK Fƒèœ 3-Ý‹ ï£÷¡Á îI›ï£´\nê†ìñ¡øŠ «ðó¬õJ™ ÜPºèŠð´ˆîŠð†ì H¡õ¼‹ ê†ìº¡õ®¾,\n«ï£‚è-è£óí M÷‚è¾¬ó»ì¡ «ê˜ˆ¶, îI›ï£´ ê†ìñ¡øŠ «ðó¬õ\nMFèO¡ 130-Ý‹ MFJ¡W› ªð£¶ˆ îèõ½‚è£è ªõOJìŠð´A¡ø¶.\n\nê†ìñ¡øŠ «ðó¬õ ê†ìº¡õ®¾ â‡ 2/2012.\n\n1951-M« M©L jäœehL r«gs§fŸ tH§fš r£l¤ij nkY«\nÂU¤Jtj‰fhdbjhU r£lK‹toÎ.\nÏªÂa¡ FoauÁ‹ mWg¤J _‹wh« M©oš jäœehL khãy¢\nr£lk‹w¥nguitahš Ã‹tUkhW r£läa‰w¥gLtjhFf:-\n1 . (1) Ïªj¢ r£l«, 2012-M« M©L jäœehL ê‹ð÷ƒèœ õöƒè™ (ÂU¤j¢) °Á‰î"
+  },
+  {
+   "id": "gazette-extra-2012-11-02-310-PartIV--Section1_T-1",
+   "ref": "Extraordinary Gazette 310 · Part IV--Section 1_T",
+   "title": "Bills (Tamil)",
+   "go": "L.A.Bill No. 55 of 2012—Tamil Nadu Physical Education and Sports University (Amendment) Act, 2012).",
+   "date": "2012-11-02",
+   "issue": 310,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/310-Ex-IV-I-A%20%28T%29.pdf",
+   "s": "partial",
+   "f": {
+    "ref": "ok",
+    "date": "ok",
+    "amount": "none",
+    "subject": "missing"
+   },
+   "m": "text",
+   "notice": null,
+   "pages": 12,
+   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 4.80 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 310A] ªê¡¬ù, •ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nð‚èƒèœ.\nªð£¼÷ì‚è‹\nê†ìº¡õ®¾èœ:\nâ‡ 55/2012-îI›ï£´ àìŸðJŸC‚ è™M ñŸÁ‹ M¬÷ò£†´\nð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹. 2-3\n\nâ‡ 56/2012-îI›ï£´ GF å¶‚è„ (â‡ 4) ê†ì‹. 5-11\n2-4\n\n5-6\n\n7-13\n\nIV-1 Ex. (310A) (T) —1 [1]"
+  },
+  {
+   "id": "gazette-extra-2012-04-03-92-PartII--Section1-1",
+   "ref": "Extraordinary Gazette 92 · Part II--Section 1",
+   "title": "Death of Thiru S.P. Muthukumaran Member of the Tamil Nadu Legislative Assembly.--Vacation of Seat in Tamil Nadu Legislative Assembly",
+   "go": "Notification No. II(1)/LAS/12(b-1)/2012.--Letter No. 5147/2012-1, Tamil Nadu Legislative Assembly Secretariat (B.III), 3rd April 2012;Notification No. II(1)/LAS/12(b-1)/2012.",
+   "date": "2012-04-03",
+   "issue": 92,
+   "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/92-Ex-II-I.pdf",
+   "s": "unread",
+   "why": "HTTP 404",
+   "notice": null
+  }
+ ]
+}
