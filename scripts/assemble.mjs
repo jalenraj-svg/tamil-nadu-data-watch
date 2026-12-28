@@ -2,7 +2,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {pathToFileURL} from 'node:url';
 // The source is kept in small files by subject and joined in this order. A name declared in one file is visible in all of them.
-const SERVER=['core','amounts','gazette','tenders','identity','store','sources','jobs','queue','coverage','search','pages','health','routes','main'],UI=['base','home','filters','navigation','browse','download','record','pictures','coverage','events'],STYLES=['style.css','style-search.css'];
+const SERVER=['core','amounts','gazette','tenders','identity','store','registry','verify','external','sources','jobs','queue','coverage','search','pages','health','routes','main'],UI=['base','home','filters','navigation','browse','download','record','pictures','coverage','events'],STYLES=['style.css','style-search.css'];
 const get=x=>fs.readFileSync(new URL('../src/'+x,import.meta.url),'utf8');
 export const shared=()=>get('shared.js'),server=()=>SERVER.map(f=>get('server/'+f+'.js')).join(''),ui=()=>UI.map(f=>get('ui/'+f+'.js')).join(''),styles=()=>STYLES.map(get).join('');
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){

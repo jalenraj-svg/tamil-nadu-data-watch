@@ -122,7 +122,7 @@ Not usable at present: Land Administration (faulty certificate), Medical Recruit
 | every minute | A few due lists are read | Cloudflare |
 | 00:01 onwards | This year's lists become due again | Cloudflare |
 | 00:04 | New lists opened, corrections backed up, health checked | Cloudflare |
-| about 01:53 | PDFs of up to five priority announcements are read (no AI) | GitHub |
+| about 01:53 | PDFs of up to 15 documents a night (priority announcements, then the largest recent sanctions) are read (no AI) | GitHub |
 | 03:52 | Data checks, improvements, tests, report | Alen's Claude |
 | 05:00 | Illustrations | ChatGPT |
 | every 3 hours | Recent awards, newest tenders and front-page searches are prepared | Cloudflare |
