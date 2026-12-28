@@ -23,6 +23,9 @@ export async function readGazette(file,work){
   if(!pages.length)throw Error('no pages');
   for(const p of pages.slice(0,OCR_PAGES))if(p.text.replace(/\s/g,'').length<60){const base=path.join(work,'p'+p.page);await run('pdftoppm',['-r','300','-gray','-png','-singlefile','-f',p.page,'-l',p.page,file,base]);p.method='ocr';p.text=tidy(await run('tesseract',[base+'.png','stdout','-l','eng+tam','--psm','4']))}
   return pages.filter(p=>p.text)}
+const squeeze=s=>s.toLowerCase().replace(/[^a-z0-9]/g,'');
+// For the measurement only: whether the notification number that the list gives stands in the document.
+function notice(r,pages){const m=(r.goReference||'').match(/Notification\s*No\.?\s*([IVX]+[^\s.]*?\/(?:19|20)\d\d)/i);return !m||!pages?null:squeeze(pages.map(p=>p.text).join(' ')).includes(squeeze(m[1]))}
 export async function main(argv,began=Date.now()){
   const opt=Object.fromEntries(argv.slice(1).map(a=>a.replace(/^--/,'').split('='))),[part,parts]=(opt.part||'1/1').split('/').map(Number),until=began+(+opt.minutes||50)*60000,gap=Math.max(1000,+opt.gap||1000),t=rules(),today=new Date(Date.now()+19800000).toISOString().slice(0,10),stats={},whys=[];
   let next=0,bad=0,stop='';
@@ -44,7 +47,7 @@ export async function main(argv,began=Date.now()){
         }catch(e){why=String(e.cause?.code||e.message).slice(0,60);if(!/^HTTP|PDF|large|pages/.test(why))bad++;if(bad>=5)stop='five failures in a row'}finally{fs.rmSync(work,{recursive:true,force:true})}}
       if(pages?.some(p=>p.method==='ocr'))n.ocr++;
       for(const r of bySource.get(source)){const c=pages?checkDocument(r,pages,t):{s:'unread',why};n[c.s]++;rows.push({id:r.id,rev:r.rev,on:today,...c});
-        if(opt.why)whys.push({id:r.id,ref:r.ref,title:r.title,go:r.goReference,date:r.date,issue:r.issueNumber,source,...c,pages:pages?.length,...(c.s==='official'?{}:{top:pages?.[0]?.text.slice(0,1300)})})}}
+        if(opt.why)whys.push({id:r.id,ref:r.ref,title:r.title,go:r.goReference,date:r.date,issue:r.issueNumber,source,...c,notice:notice(r,pages),pages:pages?.length,...(c.s==='official'?{}:{top:pages?.[0]?.text.slice(0,1300)})})}}
     if(opt.out){fs.mkdirSync(opt.out,{recursive:true});fs.writeFileSync(path.join(opt.out,year+'-'+part+'.json'),'[\n'+rows.map(x=>JSON.stringify(x)).join(',\n')+'\n]\n')}
     console.log(year,JSON.stringify(n),stop)}
   if(opt.why)fs.writeFileSync(opt.why,JSON.stringify({stop,seconds:Math.round((Date.now()-began)/1000),stats,rows:whys},null,1));return stats}
