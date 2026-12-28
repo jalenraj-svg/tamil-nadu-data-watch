@@ -6,9 +6,10 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/read-documents.mjs", ".github/workflows/documents.yml"]
+    paths: ["scripts/read-documents.mjs", "scripts/publish-tested.sh", ".github/workflows/documents.yml"]
 permissions:
   contents: write
+  actions: write # starts the checks that main requires
 concurrency: documents
 jobs:
   read:
@@ -16,6 +17,7 @@ jobs:
     timeout-minutes: 40
     steps:
       - uses: actions/checkout@v7
+        with: { fetch-depth: 0 }
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-tam
@@ -27,5 +29,5 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "Read priority documents"
-          for i in 1 2 3; do git pull -q --rebase origin main && git push -q origin HEAD:main && exit 0; sleep 5; done
-          exit 1
+          scripts/publish-tested.sh documents rebase
+        env: { GH_TOKEN: "${{ github.token }}" }

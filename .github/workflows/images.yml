@@ -5,6 +5,7 @@ on:
     branches: ["images/**"]
 permissions:
   contents: write
+  actions: write # starts the checks that main requires
 concurrency: images
 jobs:
   merge:
@@ -27,4 +28,6 @@ jobs:
           git checkout -q -B main origin/main
           git merge --no-ff -m "Add images from ${GITHUB_REF_NAME}" "$source"
           node "$RUNNER_TEMP/validate-images.mjs"
-          git push origin main
+          git show origin/main:scripts/publish-tested.sh > "$RUNNER_TEMP/publish-tested.sh"
+          bash "$RUNNER_TEMP/publish-tested.sh" images merge "$source"
+        env: { GH_TOKEN: "${{ github.token }}" }
