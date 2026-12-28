@@ -1,4 +1,4 @@
-// Runs the real SQL of src/records.js against SQLite through a small D1 stand-in.
+// Runs the real SQL of src/server/ against SQLite through a small D1 stand-in.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';

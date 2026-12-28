@@ -2,6 +2,7 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {execFileSync} from 'node:child_process';
+import {server} from '../scripts/assemble.mjs';
 const read=f=>fs.readFileSync(f,'utf8'),files=execFileSync('git',['ls-files','--cached','--others','--exclude-standard'],{encoding:'utf8'}).trim().split('\n').filter(f=>fs.existsSync(f));
 // Branch names: owner/short-name. main is changed only through pull requests (and by the two existing workflows).
 const branch=process.env.GITHUB_HEAD_REF;if(branch)assert.match(branch,/^[A-Za-z0-9_-]+\/[A-Za-z0-9._/-]+$/,'Name the branch owner/short-name, for example claude/faster-search');
@@ -13,7 +14,7 @@ for(const f of files)if(/\.(m?js|jsonc?|ya?ml|md|sql|sh|html|css|txt|toml)$/.tes
 const sql=files.filter(f=>/^drizzle\/.*\.sql$/.test(f)).sort(),numbers=sql.map(f=>f.slice(8,12));assert.equal(new Set(numbers).size,numbers.length,'Two migrations share a number: rename the newer one');
 for(const f of sql)assert.ok(!/\b(DROP\s+(TABLE|COLUMN|INDEX)|DELETE\s+FROM|TRUNCATE)\b/i.test(read(f)),f+' removes data or structure');
 // Historical records are never deleted, and duplicates stay blocked by the database itself.
-const code=read('src/server.js')+read('src/records.js');assert.ok(!/DELETE\s+FROM\s+(records|record_sources|revisions|aliases|correction_submissions)\b/i.test(code),'Records and reports are never deleted');
+const code=server();assert.ok(!/DELETE\s+FROM\s+(records|record_sources|revisions|aliases|correction_submissions)\b/i.test(code),'Records and reports are never deleted');
 assert.ok(sql.some(f=>/CREATE UNIQUE INDEX[^;]*records_ukey/i.test(read(f))));
 // The text of a private report is read in one place only: the nightly copy to the private backup.
 const reads=[...code.matchAll(/SELECT[^'"`]*\bdescription\b[^'"`]*FROM\s+correction_submissions/gi)];assert.equal(reads.length,1,'Only backupCorrections may read the text of reports');
