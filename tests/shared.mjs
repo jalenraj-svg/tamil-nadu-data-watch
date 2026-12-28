@@ -31,6 +31,8 @@ for(const ta of [false,true]){
  const invite=t.infographic(tender,ta),award=t.infographic({...tender,status:'awarded',award_date:'2021-06-01'},ta);
  assert.ok(invite.includes(t.CM_PORTRAITS.eps));assert.ok(!invite.includes(t.CM_PORTRAITS.stalin));
  assert.ok(award.includes(t.CM_PORTRAITS.stalin));assert.ok(!award.includes(t.CM_PORTRAITS.eps));
+ const late=t.infographic({...tender,status:'awarded',published_at:'2026-12-01',award_date:'2024-03-01'},ta);assert.ok(late.includes(t.CM_PORTRAITS.stalin));assert.ok(!late.includes(t.CM_PORTRAITS.vijay));
+ const cancelled=t.infographic({...tender,status:'cancelled',published_at:'2026-12-01',cancelled_at:'2024-03-01'},ta);assert.ok(cancelled.includes(t.CM_PORTRAITS.stalin));
  for(const r of [{...tender,status:'awarded',award_date:null},{...tender,status:'awarded',award_date:'2021-04-10'},{...tender,closing_at:'2021-03-01'}, {ref:'G.O. 1',title:'Order',date:'2026-05-10'}, {ref:'Act',title:'Act',date:'2026-07-01',documentRecord:true}])assert.ok(!t.infographic(r,ta).includes('data:image/jpeg;base64,'));
  const g=t.infographic({gazette:true,title:'Gazette',date:'2015-01-10'},ta);assert.ok(!g.includes('data:image/jpeg;base64,'));for(const word of t.CM_NAMES.ops[ta?1:0].split(' '))assert.ok(g.includes(word),word);
  for(const [date,id] of [['2009-01-01','karunanidhi'],['2015-09-01','jayalalithaa'],['2018-01-01','eps'],['2023-01-01','stalin'],['2026-06-01','vijay']]){const g=t.infographic({gazette:true,title:'Gazette',date},ta);assert.ok(g.includes(t.CM_PORTRAITS[id]));assert.ok(g.includes('width="128" height="128"'));for(const m of g.matchAll(/<text x="(\d+)" y="(\d+)" font-size="(\d+)"[^>]*>([^<]*)</g))assert.ok(+m[1]+t.emWidth(m[4])*m[3]<=1085&&+m[2]<=1340,m[0])}
