@@ -40,3 +40,8 @@ for(const [k,v] of db)if(k.startsWith('search:'))v[1]=new Date(Date.now()-5*3600
 down=true;for(const [k,v] of db)if(k.startsWith('search:'))v[1]='2026-01-01T00:00:00.000Z';s=await f.tenderSearch(env,params('status=awarded&q=road&limit=10'),{waitUntil(){}});assert.equal(s.mode,'saved copy');assert.equal(s.updated,'2026-01-01T00:00:00.000Z');
 s=await f.tenderSearch(env,params('status=awarded&q=Work 7&limit=10'));assert.equal(s.mode,'partial cached snapshot');assert.match(s.warning,/not the full total/);assert.ok(s.results.length>=1);
 console.log('Data quality checks passed');
+{ // A slow full search still answers, with recent tenders and a clear note.
+  const waits=[],ctx={waitUntil:p=>waits.push(p)};down=false;const old=globalThis.mockFetch;let release;globalThis.mockFetch=async url=>{if(!new URL(url).searchParams.get('published_from'))await new Promise(ok=>{release=ok});return Response.json({count:7,results:[{tender_id:'N_1',title:'Road',status:'live',published_at:'2026-12-20'}]})};
+  const t=Date.now(),s=await f.tenderSearch(env,params('q=road&limit=20'),ctx);assert.equal(s.scope,'recent');assert.match(s.warning,/^Showing only tenders listed since \d{4}-\d{2}-\d{2}/);assert.ok(Date.now()-t<9000);
+  release();await Promise.all(waits);const again=await f.tenderSearch(env,params('q=road&limit=20'),ctx);assert.equal(again.mode,'saved copy');assert.equal(again.scope,undefined,'the finished full search answers next time');globalThis.mockFetch=old;
+}
