@@ -19,7 +19,7 @@ jobs:
           key: reclaim-bulk-2026-12-28
       - run: |
           mkdir -p bulk out; : > out/log.txt
-          node --max-old-space-size=6000 scripts/awards-quality.mjs bulk out/foreign.txt >>out/log.txt 2>&1 || echo "script failed" >>out/log.txt
+          node --max-old-space-size=6000 scripts/awards-quality.mjs bulk >>out/log.txt 2>&1 || echo "script failed" >>out/log.txt
           node --max-old-space-size=6000 scripts/awards-quality.mjs bulk >>out/log.txt 2>&1 || echo "second run failed" >>out/log.txt
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add out public/checks || git add out; git commit -qm "Award data check results"; git push -q

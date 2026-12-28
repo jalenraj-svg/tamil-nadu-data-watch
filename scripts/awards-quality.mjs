@@ -24,10 +24,11 @@ const num=v=>v!=null&&v!==''&&Number.isFinite(Number(v))&&Number(v)>=0?Number(v)
 // An accepted bid far below the award is normal: many bids quote a price for one piece. An award that agrees with the accepted bid is
 // not doubted because of an odd estimate; only if it is also below ₹1,000 is it taken for a price for one unit.
 // est: estimate; award: value on the tender; bids: accepted bids as {quoted, awarded, currency}.
-export const REASONS=['zero','two_values','far_from_both','above_estimate','below_estimate','below_bid','unit_price'];
+export const REASONS=['zero','two_values','far_from_both','above_estimate','below_estimate','below_bid','unit_price','foreign'];
 export function judge({est,award,bids=[]}){
   const one=bids.length===1?bids[0]:null,a=award??one?.awarded??null;if(a==null)return null;if(a===0)return 'zero';
-  if(bids.some(b=>b.currency&&b.currency!=='INR'))return null;
+  // A value taken from a bid in dollars or euros is not a sum in rupees; other figures cannot be compared with it.
+  if(bids.some(b=>b.currency&&b.currency!=='INR'))return award==null?'foreign':null;
   if(award!=null&&one?.awarded>0&&Math.max(award/one.awarded,one.awarded/award)>=10)return 'two_values';
   const e=est>0?a/est:null,q=one?.quoted>0?a/one.quoted:null;
   if(e!=null&&q!=null&&(e>=10&&q>=10||e<=.1&&q<=.1))return 'far_from_both';
@@ -41,16 +42,16 @@ export function dateProblem(awarded,closing,today){if(!awarded)return 'missing';
 // so the real share can be higher. "value": one value for the whole award; several accepted bids without a total have none.
 export const FIELDS=['awarded','bidders','technical','winner','value','date','doubtful'];
 export async function check(tenders,bidRows,{today,asOf}){
-  const bids=new Map(),years={},total=FIELDS.map(()=>0),lists=Object.fromEntries(REASONS.map(r=>[r,[]])),seen=new Set(),foreign=[];
+  const bids=new Map(),years={},total=FIELDS.map(()=>0),lists=Object.fromEntries(REASONS.map(r=>[r,[]])),seen=new Set();
   for await(const r of bidRows){let x=bids.get(r.tender_id);if(!x)bids.set(r.tender_id,x={technical:false,accepted:[]});if(/technical/i.test(r.status))x.technical=true;
     if(/^accepted-aoc$/i.test(r.status))x.accepted.push({quoted:num(r.value_inr),awarded:num(r.awarded_value_inr),currency:r.currency})}
   for await(const r of tenders){if(!r.tender_id||seen.has(r.tender_id))continue;seen.add(r.tender_id);if(!r.award_stage&&!r.awarded_at)continue;
     const b=bids.get(r.tender_id),accepted=b?.accepted||[],award=num(r.award_value_inr),value=award??(accepted.length===1?accepted[0].awarded:null),date=dateProblem(r.awarded_at,r.closing_at,today),why=judge({est:num(r.value_inr),award,bids:accepted});
-    if(why)lists[why].push(r.tender_id);if(accepted.some(x=>x.currency&&x.currency!=='INR'))foreign.push([r.tender_id,r.value_inr,r.award_value_inr,r.award_value_raw,JSON.stringify(accepted)].join(' '));
+    if(why)lists[why].push(r.tender_id);
     const y=date==='missing'||date==='impossible'?'unknown':r.awarded_at.slice(0,4),hit=[true,!!b,!!b?.technical,!!(r.awarded_to||accepted.length),value!=null,!date,!!why];
     for(const m of [years[y]??=FIELDS.map(()=>0),total])hit.forEach((h,i)=>{if(h)m[i]++})}
   for(const l of Object.values(lists))l.sort();
-  return {doubtful:{as_of:asOf,...lists},years:{as_of:asOf,checked:today,fields:FIELDS,total,years:Object.fromEntries(Object.entries(years).sort(([a],[b])=>a<b?-1:1))},foreign}}
+  return {doubtful:{as_of:asOf,...lists},years:{as_of:asOf,checked:today,fields:FIELDS,total,years:Object.fromEntries(Object.entries(years).sort(([a],[b])=>a<b?-1:1))}}}
 // The archive describes its files, with a checksum for each, in one small list. Unchanged checksums mean nothing is downloaded.
 const LIST='https://api.reclaim.city/tenders/v1/bulk',HOST='https://tenders.reclaimchennai.city/',AGENT={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records explorer)'};
 const sha=async f=>{const h=createHash('sha256');for await(const b of fs.createReadStream(f))h.update(b);return h.digest('hex')};
@@ -66,5 +67,4 @@ export async function refresh(folder,out='public/checks'){
   if(!r.years.total[0]||old&&r.years.total[0]<old.total[0]*.9)throw Error('Far fewer awards than before ('+r.years.total[0]+'); nothing was changed');
   r.years.files=Object.fromEntries(files.map(f=>[f.table,f.sha256]));fs.mkdirSync(out,{recursive:true});
   fs.writeFileSync(out+'/awards.json',JSON.stringify(r.doubtful).replace(/\],"/g,'],\n"')+'\n');fs.writeFileSync(out+'/awards-years.json',JSON.stringify(r.years).replace(/\],"/g,'],\n"')+'\n');return r}
-if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const r=await refresh(process.argv[2]||'bulk');console.log(r==='unchanged'?'The archive’s files have not changed':JSON.stringify(r.years.total));
-  if(process.argv[3]&&r!=='unchanged')fs.writeFileSync(process.argv[3],r.foreign.join('\n')+'\n')}
+if(import.meta.url===pathToFileURL(process.argv[1]||'').href){const r=await refresh(process.argv[2]||'bulk');console.log(r==='unchanged'?'The archive’s files have not changed':JSON.stringify(r.years.total))}
