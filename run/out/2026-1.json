@@ -9,7 +9,7 @@
 {"id":"gazette-extra-2026-06-29-298-PartII-Section2-1","rev":"7a3e2744f69c","on":"2026-12-28","s":"official","f":{"ref":"ok","date":"ok","amount":"none","subject":"ok"},"m":"text"},
 {"id":"gazette-extra-2026-07-24-323-PartII-Section2-1","rev":"9b37fa15be0e","on":"2026-12-28","s":"official","f":{"ref":"ok","date":"ok","amount":"none","subject":"ok"},"m":"text"},
 {"id":"gazette-extra-2026-08-13-350-PartVI-Section1-1","rev":"303bf03af5e1","on":"2026-12-28","s":"official","f":{"ref":"ok","date":"ok","amount":"none","subject":"ok"},"m":"text"},
-{"id":"gazette-extra-2026-09-07-376-PartIV-Section1-2","rev":"f4a57a9cde8d","on":"2026-12-28","s":"unread","f":{"ref":"missing","date":"missing","amount":"none","subject":"missing"},"m":"text"},
+{"id":"gazette-extra-2026-09-07-376-PartIV-Section1-2","rev":"f4a57a9cde8d","on":"2026-12-28","s":"partial","f":{"ref":"ok","date":"ok","amount":"none","subject":"missing"},"m":"text"},
 {"id":"gazette-extra-2026-09-17-400-PartVI-Section1-1","rev":"78320916b9a0","on":"2026-12-28","s":"official","f":{"ref":"ok","date":"ok","amount":"none","subject":"ok"},"m":"text"},
 {"id":"gazette-extra-2026-10-01-429-PartII-Section2-1","rev":"7d60990c779f","on":"2026-12-28","s":"official","f":{"ref":"ok","date":"ok","amount":"none","subject":"ok"},"m":"text"},
 {"id":"gazette-extra-2026-10-23-457-PartIII-Section1(a)-1","rev":"d57734f17b36","on":"2026-12-28","s":"official","f":{"ref":"ok","date":"ok","amount":"none","subject":"ok"},"m":"text"},

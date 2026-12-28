@@ -1,56 +1,56 @@
 {
  "stop": "",
- "seconds": 317,
+ "seconds": 26,
  "stats": {
   "2010": {
    "listed": 636,
    "files": 17,
-   "fetched": 17,
-   "bytes": 615580,
-   "read_ms": 269,
-   "fetch_ms": 10110,
+   "fetched": 0,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
-   "official": 17,
-   "partial": 6,
+   "official": 22,
+   "partial": 1,
    "conflict": 1,
    "unread": 0
   },
   "2012": {
    "listed": 686,
    "files": 17,
-   "fetched": 17,
-   "bytes": 655234,
-   "read_ms": 270,
-   "fetch_ms": 9025,
+   "fetched": 0,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
-   "official": 15,
-   "partial": 3,
+   "official": 18,
+   "partial": 13,
    "conflict": 0,
-   "unread": 13
+   "unread": 0
   },
   "2014": {
    "listed": 471,
    "files": 17,
-   "fetched": 17,
-   "bytes": 342140,
-   "read_ms": 199,
-   "fetch_ms": 7330,
+   "fetched": 3,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
-   "official": 13,
-   "partial": 8,
+   "official": 21,
+   "partial": 0,
    "conflict": 0,
    "unread": 3
   },
   "2016": {
    "listed": 447,
    "files": 17,
-   "fetched": 17,
-   "bytes": 6705632,
-   "read_ms": 355,
-   "fetch_ms": 9546,
+   "fetched": 1,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
    "official": 19,
@@ -61,10 +61,10 @@
   "2018": {
    "listed": 766,
    "files": 17,
-   "fetched": 17,
-   "bytes": 2086503,
-   "read_ms": 252,
-   "fetch_ms": 11000,
+   "fetched": 0,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
    "official": 27,
@@ -75,10 +75,10 @@
   "2020": {
    "listed": 902,
    "files": 17,
-   "fetched": 17,
-   "bytes": 4911806,
-   "read_ms": 320,
-   "fetch_ms": 12432,
+   "fetched": 2,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
    "official": 13,
@@ -89,10 +89,10 @@
   "2022": {
    "listed": 1028,
    "files": 17,
-   "fetched": 17,
-   "bytes": 4008290,
-   "read_ms": 324,
-   "fetch_ms": 13413,
+   "fetched": 0,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
    "official": 25,
@@ -103,30 +103,30 @@
   "2024": {
    "listed": 510,
    "files": 17,
-   "fetched": 17,
-   "bytes": 4018196,
-   "read_ms": 358,
-   "fetch_ms": 13403,
+   "fetched": 0,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
-   "official": 16,
-   "partial": 1,
+   "official": 17,
+   "partial": 0,
    "conflict": 0,
    "unread": 0
   },
   "2026": {
    "listed": 530,
    "files": 17,
-   "fetched": 17,
-   "bytes": 4081865,
-   "read_ms": 377,
-   "fetch_ms": 13645,
+   "fetched": 0,
+   "bytes": 0,
+   "read_ms": 0,
+   "fetch_ms": 0,
    "ocr": 0,
    "left": 0,
    "official": 15,
-   "partial": 1,
+   "partial": 2,
    "conflict": 0,
-   "unread": 1
+   "unread": 0
   }
  },
  "rows": [
@@ -146,6 +146,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -164,6 +165,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -182,6 +184,7 @@
     "subject": "missing"
    },
    "m": "text",
+   "notice": true,
    "pages": 1,
    "top": "©\nGOVERNMENT OF TAMIL NADU [Regd. No. TN/CCN/467/2009-11.\n2010 [R. Dis. No. 197/2009.\n[Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 139] CHENNAI, FRIDAY, MAY 14, 2010\nChithirai 31, Thiruvalluvar Aandu–2041\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES\n\náó£†CèO¡ ÝŒõ£÷˜ ñŸÁ‹ ñ£õ†ì Ý†Cˆ î¬ôõ˜, F¼õ‡í£ñ¬ô.\nF¼õ‡í£ñ¬ô ñ£õ†ì‹, F¼õ‡í£ñ¬ô áó£†C å¡Pò‹, î¬ôò£‹ðœ÷‹\náó£†C ñ¡øˆ î¬ôõ˜ ðîM c‚è‹ ªêŒî™ ðŸPò ÜPM‚¬è.\n(ï.è.â‡ Ü2/1481/2008.)\nNo. VI(2)/199(b)/2010.\n\nîI›ï£´ áó£†Cèœ ê†ì‹ 1994, HK¾ 205, à†HK¾ 11-™ áó£†CèO¡ ÝŒõ£÷˜ ñŸÁ‹ ñ£õ†ì Ý†Cˆ\nî¬ôõ¼‚° ÜO‚èŠð†´œ÷ ÜFè£óˆF¡ð®, F¼õ‡í£ñ¬ô ñ£õ†ì‹, F¼õ‡í£ñ¬ô áó£†C\nå¡Pòˆ¬î„ «ê˜‰î î¬ôò£‹ðœ÷‹ áó£†C ñ¡øˆ î¬ôõ˜ F¼ñF «è. àû£ó£E â¡ðõ˜ áó£†CJ¡ áó£†C\nñ¡ø Ã†ìˆFŸè£ù Üü‡ì£ º¬øò£è ê£˜¾ ªêŒõF™¬ô âù¾‹, GFèO™ áó£†C GF èí‚° â‡: II ñŸÁ‹\náó£†C F†ì GF èí‚° III-™ º¬ø«è´ ªêŒòŠð†ì ªî£¬è Ï. 4,54,326/- ñŸÁ‹ õ†ì£ó õ÷˜„C Ü½õô˜\n(Aó£ñ áó£†CJ¡) ÜÂñFJ¡P (Without Check Memo) «îCò áóè «õ¬ô àÁF F†ì GFJL¼‰¶ «ñŸð®\náó£†C ñ¡øˆ î¬ôõó£™ º¬ø«è´ ªêŒòŠð†ì ªî£¬è Ï. 5,39,600/- ä ªî£¬è ð™«õÁ «îFèO™ «îCò áóè\n«õ¬ô àÁF F†ì èí‚A™ e÷ ªê½ˆîŠð†ìî¡ «ðK½‹, Ü¡ù£˜ e¶ ªîKM‚èŠð†ì °Ÿø„ ê£†´èœ,\nÜ‚°Ÿø„ê£†´èÀ‚° Üõó£™ ÜO‚èŠð"
   },
@@ -201,6 +204,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -219,6 +223,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 7
   },
   {
@@ -237,6 +242,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 4
   },
   {
@@ -247,16 +253,16 @@
    "date": "2010-07-30",
    "issue": 235,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2010/235-Ex-IV-2.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 2,
-   "top": "© [Regd. No. TN/CCN/467/2009-11.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2010 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 235] CHENNAI, FRIDAY, JULY 30, 2010\nAadi 14, Thiruvalluvar Aandu–2041\n\nPart IV—Section 2\nTamil Nadu Acts and Ordinances\n\nThe following Ordinance which was promulgated by the Governor on the 28th July 2010\nis hereby published for general information:—\n\nTAMIL NADU ORDINANCE No. 2 OF 2010.\n\nAn Ordinance further to amend the Tamil Nadu Co-operative Societies\n(Appointment of Special Officers) Act, 1976.\nWhereas, the Legislative Assembly of the State is not in session and the Governor\nof Tamil Nadu is satisfied that circumstances exist which render it necessary for him to\ntake immediate action for the purpose hereinafter appearing;\n\nNow, Therefore, in exercise of the powers conferred by clause (1) of Article 213\nof the Constitution, the Governor hereby promulgates the following Ordinance:—\n\n1. (1) This Ordinance may be called the Tamil Nadu Co-operative Societies Short title and\n(Appointment of Special Officers) Second Amendment Ordinance, 2010. commence-\nment.\n(2) It shall come into force at once.\n\nPresident’s 2. In section 4 of the Tamil Nadu Co-operative Societies (Appointment of Special Amendment\nAct O"
+   "notice": null,
+   "pages": 2
   },
   {
    "id": "gazette-extra-2010-08-26-259-PartIII--Section1A-1",
@@ -274,6 +280,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 6
   },
   {
@@ -292,6 +299,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 3
   },
   {
@@ -310,6 +318,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 3
   },
   {
@@ -328,6 +337,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 3
   },
   {
@@ -346,6 +356,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 3
   },
   {
@@ -364,6 +375,8 @@
     "subject": "ok"
    },
    "m": "text",
+   "docDate": "2010-10-05",
+   "notice": null,
    "pages": 1,
    "top": "© [Regd. No. TN/CCN/467/2009-11.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2010 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 303] CHENNAI, TUESDAY, OCTOBER 5, 2010\nPurattasi 19, Thiruvalluvar Aandu–2041\n\nPart II—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nREMOVAL OF CERTAIN PERSON AS VICE-CHAIRMAN, LALPETTAI TOWN PANCHAYAT, CUDDALORE DISTRICT\nUNDER THE TAMIL NADU DISTRICT MUNICIPALITIES ACT.\n\n[G.O. (D) No. 510, Municipal Administration and Water Supply (TP.II), 5th October 2010,\nPurattasi 19, Thiruvalluvar Aandu-2041.]\n\nNo. II (2)/MAWS/604(d)/2010.\n\nWhereas, a written notice of intention to make a motion expressing want of confidence in Thiru M.K. Haja Mohideen,\nVice Chairman, Lalpettai Town Panchayat, Cuddalore District, signed by thirteen councillors, out of the sanctioned strength of the\nfifteen councillors of the said Town Panchayat council together with a copy of the motion proposed to be made have been delivered\nto the Assistant Director of Town Panchayats, Cuddalore Zone in person by the said councillors under the provisions of\nsub-section (2) of Section 40-A of the Tamil"
   },
@@ -383,6 +396,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 6
   },
   {
@@ -401,6 +415,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 6
   },
   {
@@ -419,6 +434,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -429,16 +445,16 @@
    "date": "2010-12-21",
    "issue": 383,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2010/383-Ex-IV-2.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 3,
-   "top": "© [Regd. No. TN/CCN/467/2009-11.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2010 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 383] CHENNAI, TUESDAY, DECEMBER 21, 2010\nMargazhi 6, Thiruvalluvar Aandu–2041\n\nPart IV—Section 2\nTamil Nadu Acts and Ordinances\n\nThe following Ordinance which was promulgated by the Governor on\nthe 20th December 2010 is hereby published for general information:—\n\nTAMIL NADU ORDINANCE No. 8 OF 2010.\n\nAn Ordinance further to amend the Chennai City Municipal Corporation Act, 1919.\n\nWHEREAS, the Legislative Assembly of the State is not in session and the Governor of\nTamil Nadu is satisfied that circumstances exist which render it necessary for him to take\nimmediate action for the purposes hereinafter appearing;\n\nNOW, THEREFORE, in exercise of the powers conferred by clause (1) of Article 213 of the\nConstitution, the Governor hereby promulgates the following Ordinance:—\n1. (1) This Ordinance may be called the Chennai City Municipal Corporation (Amendment) Short title and\nOrdinance, 2010. commence-\nment.\n(2) It shall come into force at once.\nTamil Nadu 2. In section 5 of the Chennai City Municipal Corporation Act, 1919 (hereinafter referred Amendment of\nAct to as the principal Act), in sub-section (1), for"
+   "notice": null,
+   "pages": 3
   },
   {
    "id": "gazette-extra-2010-02-26-48-PartIII--Section1B-1",
@@ -456,6 +472,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 1
   },
   {
@@ -474,6 +491,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -484,16 +502,16 @@
    "date": "2010-01-11",
    "issue": 9,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2010/9-Ex-IV-1.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 12,
-   "top": "© [Regd. No. TN/CCN/467/2009-11.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2010 [Price: Rs. 4.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 9] CHENNAI, MONDAY, JANUARY 11, 2010\nMargazhi 27, Thiruvalluvar Aandu–2040\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nPages.\nBILLS :\n\nNo. 11 of 2010—The Tamil Nadu Fiscal Responsibility (Amendment) Act 44-45\nNo. 12 of 2010—The Tamil Nadu Hindu Religious and Charitable Endowements\n(Amendment) Act .. .. .. .. .. 47-48\n\nNo. 13 of 2010—The Tamil Nadu Appropriation Act .. .. .. 49-54\n\nDTP IV-1 Ex. (9)—1 [ 43 ] DTP IV-1 Ex. (9)—1a\n\nDTP IV-1 Ex. (9)—2 DTP IV-1 Ex. (9)—2a"
+   "notice": null,
+   "pages": 12
   },
   {
    "id": "gazette-extra-2010-01-11-9-PartIV--Section1-2",
@@ -503,16 +521,16 @@
    "date": "2010-01-11",
    "issue": 9,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2010/9-Ex-IV-1.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 12,
-   "top": "© [Regd. No. TN/CCN/467/2009-11.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2010 [Price: Rs. 4.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 9] CHENNAI, MONDAY, JANUARY 11, 2010\nMargazhi 27, Thiruvalluvar Aandu–2040\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nPages.\nBILLS :\n\nNo. 11 of 2010—The Tamil Nadu Fiscal Responsibility (Amendment) Act 44-45\nNo. 12 of 2010—The Tamil Nadu Hindu Religious and Charitable Endowements\n(Amendment) Act .. .. .. .. .. 47-48\n\nNo. 13 of 2010—The Tamil Nadu Appropriation Act .. .. .. 49-54\n\nDTP IV-1 Ex. (9)—1 [ 43 ] DTP IV-1 Ex. (9)—1a\n\nDTP IV-1 Ex. (9)—2 DTP IV-1 Ex. (9)—2a"
+   "notice": null,
+   "pages": 12
   },
   {
    "id": "gazette-extra-2010-01-11-9-PartIV--Section1-3",
@@ -522,16 +540,16 @@
    "date": "2010-01-11",
    "issue": 9,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2010/9-Ex-IV-1.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 12,
-   "top": "© [Regd. No. TN/CCN/467/2009-11.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2010 [Price: Rs. 4.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 9] CHENNAI, MONDAY, JANUARY 11, 2010\nMargazhi 27, Thiruvalluvar Aandu–2040\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nPages.\nBILLS :\n\nNo. 11 of 2010—The Tamil Nadu Fiscal Responsibility (Amendment) Act 44-45\nNo. 12 of 2010—The Tamil Nadu Hindu Religious and Charitable Endowements\n(Amendment) Act .. .. .. .. .. 47-48\n\nNo. 13 of 2010—The Tamil Nadu Appropriation Act .. .. .. 49-54\n\nDTP IV-1 Ex. (9)—1 [ 43 ] DTP IV-1 Ex. (9)—1a\n\nDTP IV-1 Ex. (9)—2 DTP IV-1 Ex. (9)—2a"
+   "notice": null,
+   "pages": 12
   },
   {
    "id": "gazette-extra-2010-11-24-357-PartII--Section2-1",
@@ -549,6 +567,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -567,6 +586,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -585,6 +605,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 4
   },
   {
@@ -603,6 +624,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 4
   },
   {
@@ -621,6 +643,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -639,6 +662,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -657,6 +681,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -667,16 +692,16 @@
    "date": "2012-07-11",
    "issue": 193,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/193-Ex-II-2.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
-    "ref": "missing",
+    "ref": "ok",
     "date": "ok",
     "amount": "none",
     "subject": "ok"
    },
    "m": "text",
-   "pages": 1,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\n193] CHENNAI, WEDNESDAY, JULY 11, 2012\nAani 27, Thiruvalluvar Aandu–2043\n\nPart II—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nHIGHER EDUCATION DEPARTMENT\n\nAPPOINTMENT OF CERTAIN PERSON AS VICE-CHANCELLOR OF THIRUVALLUVAR UNIVERSITY,\nVELLORE FOR CERTAIN PERIOD UNDER THIRUVALLUVAR UNIVERSITY ACT.\n\n[G.O. (1D) No. 183, Higher Education (K2), 11th July 2012, ÝQ 27, F¼õœÀõ˜ Ý‡´-2043.]\n\nNo. II(2)/HE/408(a)/2012.\n\nIn exercise of the powers conferred under Section 12 (1) and (3) of Thiruvalluvar University Act, 2002,\nHis Excellency the Governor - Chancellor hereby appoints Dr. P. Gunasekaran, Senior Professor and Head,\nDepartment of Genetics, School of Biological Sciences, Madurai Kamaraj University, Madurai as the Vice-Chancellor\nThiruvalluvar University, Vellore for a period of three years with effect from the date of his assuming office.\n\nT.S. SRIDHAR,\nAdditional Chief Secretary to Government.\n\nPRINTED AND PUBLISHED BY THE DIRECTOR OF STATIONERY AND PRINTING, CHENNAI\nON BEHALF OF THE GOVERNMENT OF TAMIL NADU\nDTP—II-2 "
+   "notice": true,
+   "pages": 1
   },
   {
    "id": "gazette-extra-2012-07-23-212-PartII--Section2-1",
@@ -694,6 +719,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -712,6 +738,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 4
   },
   {
@@ -730,6 +757,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 4
   },
   {
@@ -748,6 +776,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -766,6 +795,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -784,6 +814,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 9
   },
   {
@@ -794,14 +825,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -813,14 +845,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -832,14 +865,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -851,14 +885,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -870,14 +905,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -889,14 +925,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -908,14 +945,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -927,14 +965,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -946,14 +985,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -965,14 +1005,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -984,14 +1025,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -1003,14 +1045,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -1022,14 +1065,15 @@
    "date": "2012-11-02",
    "issue": 305,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/305-Ex-IV-I-A%20%28T%29.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 44,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Rs. 17.60 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 305A] ªê¡¬ù, ªõœO‚Aö¬ñ, ïõ‹ð˜ 2, 2012\näŠðC 17, F¼õœÀõ˜ Ý‡´ - 2043\n\nð°F IV—HK¾ 1\n\nîI›ï£´ ê†ìº¡õ®¾èœ\n\nªð£¼÷ì‚è‹\nð‚èƒèœ\nê†ìº¡õ®¾èœ :\nâ‡ 42/2012—br‹id khefu¡ fhtš (ÂU¤j¢) r£l« .. .. 2-3\n\nâ‡ 43/2012— br‹id khefu¡ fhtš (F¼ŠÌ˜ ñ£ïèóˆFŸ° ªêòŸð£´\nc†®Š¹) r£l« .. .. .. 5-13\n\nâ‡ 44/2012—îI›ï£´ áó£†Cèœ (Þó‡ì£‹ ÂU¤j¢) r£l« .. 15-16\nâ‡ 45/2012—îI›ï£´ áó£†Cèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 17-20\nâ‡ 46/2012—îI›ï£´ ïè˜-áó¬ñŠ¹ (F¼ˆî„) ê†ì‹ .. .. 21-25\nâ‡ 47/2012—Ü‡í£ñ¬ôŠ ð™è¬ô‚ èöè (F¼ˆî„) ê†ì‹ .. 27-28\nâ‡ 48/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (Í¡ø£‹ F¼ˆî„) ê†ì‹ .. 29-30\n\nâ‡ 49/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ï£¡è£‹ F¼ˆî„) ê†ì‹.. 31-34\n\nâ‡ 50/2012—îI›ï£´ Ã†´ø¾„ êƒèƒèœ (ä‰î£‹ F¼ˆî„) ê†ì‹ .. 35-36\n\nâ‡ 51/2012—îI›ï£´ è£™ï¬ì ñ¼ˆ¶õ ÜPMò™ ð™è¬ô‚èöè (Þó‡ì£‹\nÂU¤j¢) ê†ì‹ .. .. 37-38\n\nâ‡ 52/2012—îI›ï£´ e¡õ÷Š ð™è¬ô‚èöè (F¼ˆî„) ê†ì‹.. .. 39-40\n\nâ‡ 53/2012—îI›Š ð™è¬ô‚èöèˆ (F¼ˆî„) ê†ì‹.. .. .. 41-42\n\nâ‡ 54/2012—îI›ï£´ ì£‚ì˜ â‹.T.Ý˜. ñ¼ˆ¶õŠ ð™è¬ô‚èöè‹ ªê¡¬ù\n(F¼ˆî„) ê†ì‹ .. .. 43-44\n\nIV-1-305A(T) —1 [1]"
   },
@@ -1049,6 +1093,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -1067,6 +1112,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -1077,16 +1123,16 @@
    "date": "2012-02-20",
    "issue": 43,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/43-Ex-II-2.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
-    "ref": "missing",
+    "ref": "ok",
     "date": "ok",
     "amount": "none",
     "subject": "ok"
    },
    "m": "text",
-   "pages": 2,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\n43] CHENNAI, MONDAY, FEBRUARY 20, 2012\nMaasi 8, Thiruvalluvar Aandu–2043\n\nPart II—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nHIGHER EDUCATION DEPARTMENT\n\nAPPOINTMENT OF CERTAIN PERSON AS VICE-CHAIRPERSON TO TAMIL NADU STATE COUNCIL FOR HIGHER\nEDUCATION UNDER TAMIL NADU STATE COUNCIL FOR HIGHER EDUCATION ACT.\n\n[G.O. Ms. No. 20, Higher Education (H2), 20th February 2012, ñ£C 8, F¼õœÀõ˜ Ý‡´-2043.]\n\nNo. II(2)/HE/111(c-1)/2012.\nUnder clause (b) of Section 4 of Tamil Nadu State Council for Higher Education Act, 1992 (Tamil Nadu Act 40/92) the\nGovernor of Tamil Nadu hereby appoints Dr. (Tmt) Cynthia Pandian, Former Vice-Chancellor, Manonmaniam Sundaranar\nUniversity as Vice-Chairperson of Tamil Nadu State Council for Higher Education for a period of three years with effect from date\nof taking charge of the post.\n\nCONSTITUTION OF SEARCH COMMITTEE TO RECOMMEND A PANEL OF THREE NAMES TO THE CHANCELLOR\nFOR SELECTION OF VICE-CHANCELLOR TO MADURAI KAMARAJ UNIVERSITY, MADURAI\nUNDER MADURAI KAMARAJ UNIVERSITY ACT.\n\n[G.O. (1D),"
+   "notice": true,
+   "pages": 2
   },
   {
    "id": "gazette-extra-2012-02-20-43-PartII--Section2-2",
@@ -1096,16 +1142,16 @@
    "date": "2012-02-20",
    "issue": 43,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2012/43-Ex-II-2.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
-    "ref": "missing",
+    "ref": "ok",
     "date": "ok",
     "amount": "none",
     "subject": "ok"
    },
    "m": "text",
-   "pages": 2,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2012 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\n43] CHENNAI, MONDAY, FEBRUARY 20, 2012\nMaasi 8, Thiruvalluvar Aandu–2043\n\nPart II—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nHIGHER EDUCATION DEPARTMENT\n\nAPPOINTMENT OF CERTAIN PERSON AS VICE-CHAIRPERSON TO TAMIL NADU STATE COUNCIL FOR HIGHER\nEDUCATION UNDER TAMIL NADU STATE COUNCIL FOR HIGHER EDUCATION ACT.\n\n[G.O. Ms. No. 20, Higher Education (H2), 20th February 2012, ñ£C 8, F¼õœÀõ˜ Ý‡´-2043.]\n\nNo. II(2)/HE/111(c-1)/2012.\nUnder clause (b) of Section 4 of Tamil Nadu State Council for Higher Education Act, 1992 (Tamil Nadu Act 40/92) the\nGovernor of Tamil Nadu hereby appoints Dr. (Tmt) Cynthia Pandian, Former Vice-Chancellor, Manonmaniam Sundaranar\nUniversity as Vice-Chairperson of Tamil Nadu State Council for Higher Education for a period of three years with effect from date\nof taking charge of the post.\n\nCONSTITUTION OF SEARCH COMMITTEE TO RECOMMEND A PANEL OF THREE NAMES TO THE CHANCELLOR\nFOR SELECTION OF VICE-CHANCELLOR TO MADURAI KAMARAJ UNIVERSITY, MADURAI\nUNDER MADURAI KAMARAJ UNIVERSITY ACT.\n\n[G.O. (1D),"
+   "notice": true,
+   "pages": 2
   },
   {
    "id": "gazette-extra-2012-03-09-62-PartV--Section4-1",
@@ -1123,6 +1169,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -1141,6 +1188,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 5
   },
   {
@@ -1159,6 +1207,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -1177,6 +1226,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -1195,6 +1245,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 1
   },
   {
@@ -1205,16 +1256,16 @@
    "date": "2014-07-30",
    "issue": 142,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/142-Ex-IV-I-E.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 3,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2014 [Price: Rs. 1.60 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 142] CHENNAI, WEDNESDAY, JULY 30, 2014\nAadi 14, Jaya, Thiruvalluvar Aandu–2045\n\nPart IV—Section 1\nTamil Nadu Bills\n\nBILL INTRODUCED IN THE LEGISLATIVE ASSEMBLY OF THE\nSTATE OF TAMIL NADU\n\nUnder Rule 130 of the Tamil Nadu Legislative Assembly Rules, the following Bill\nwhich was introduced in the Legislative Assembly of the State of Tamil Nadu on\n30th July, 2014 is published together with Statement of Objects and Reasons for\ngeneral information:—\n\nL.A. Bill No. 10 of 2014\n\nA Bill to prohibit the establishment of law colleges by private\npersons in the State of Tamil Nadu.\n\nWHEREAS, in consonance with the spirit of Article 41 of the Constitution of India, the\nGovernment have taken a policy decision to establish adequate number of Government Law\nColleges in the State in a phased manner, to impart legal education at affordable cost;\n\nAND WHEREAS, the past experience reveals that private persons are not able to\nprovide legal education at affordable cost to the economically and socially weaker sections\nand also not able to continue to run the law colleges;\n\nNow, therefore, the Government have decided to proh"
+   "notice": null,
+   "pages": 3
   },
   {
    "id": "gazette-extra-2014-08-11-156-PartIV--Section1-1",
@@ -1224,16 +1275,16 @@
    "date": "2014-08-11",
    "issue": 156,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/156-Ex-IV-I-E.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 27,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2014 [Price: Rs. 11.20 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 156] CHENNAI, MONDAY, AUGUST 11, 2014\nAadi 26, Jaya, Thiruvalluvar Aandu–2045\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nBILLS : Pages.\n\nNo. 18 of 2014— Tamil Nadu Prohibition (Amendment) Act, 2014. .. .. 80-82\n\nNo. 19 of 2014—Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Amendment) Act, 2014. .. .. .. .. 83-85\n\nNo. 20 of 2014— Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Second Amendment) Act, 2014. .. .. .. 87-89\n\nNo. 21 of 2014—Tamil Nadu Town and Country Planning (Amendment) Act, 2014. 91-92\n\nNo. 22 of 2014—Tamil Nadu Panchayats (Amendment) Act, 2014. .. .. 93-96\nNo. 23 of 2014—Tamil Nadu Municipal Laws and the Chennai Metropolitan Area\nGroundwater (Regulation) Amendment Act, 2014. .. .. 97-105\n\nEx-IV-1(156) [ 79 ]"
+   "notice": null,
+   "pages": 27
   },
   {
    "id": "gazette-extra-2014-08-11-156-PartIV--Section1-2",
@@ -1243,16 +1294,16 @@
    "date": "2014-08-11",
    "issue": 156,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/156-Ex-IV-I-E.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 27,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2014 [Price: Rs. 11.20 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 156] CHENNAI, MONDAY, AUGUST 11, 2014\nAadi 26, Jaya, Thiruvalluvar Aandu–2045\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nBILLS : Pages.\n\nNo. 18 of 2014— Tamil Nadu Prohibition (Amendment) Act, 2014. .. .. 80-82\n\nNo. 19 of 2014—Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Amendment) Act, 2014. .. .. .. .. 83-85\n\nNo. 20 of 2014— Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Second Amendment) Act, 2014. .. .. .. 87-89\n\nNo. 21 of 2014—Tamil Nadu Town and Country Planning (Amendment) Act, 2014. 91-92\n\nNo. 22 of 2014—Tamil Nadu Panchayats (Amendment) Act, 2014. .. .. 93-96\nNo. 23 of 2014—Tamil Nadu Municipal Laws and the Chennai Metropolitan Area\nGroundwater (Regulation) Amendment Act, 2014. .. .. 97-105\n\nEx-IV-1(156) [ 79 ]"
+   "notice": null,
+   "pages": 27
   },
   {
    "id": "gazette-extra-2014-08-11-156-PartIV--Section1-3",
@@ -1262,16 +1313,16 @@
    "date": "2014-08-11",
    "issue": 156,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/156-Ex-IV-I-E.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 27,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2014 [Price: Rs. 11.20 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 156] CHENNAI, MONDAY, AUGUST 11, 2014\nAadi 26, Jaya, Thiruvalluvar Aandu–2045\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nBILLS : Pages.\n\nNo. 18 of 2014— Tamil Nadu Prohibition (Amendment) Act, 2014. .. .. 80-82\n\nNo. 19 of 2014—Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Amendment) Act, 2014. .. .. .. .. 83-85\n\nNo. 20 of 2014— Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Second Amendment) Act, 2014. .. .. .. 87-89\n\nNo. 21 of 2014—Tamil Nadu Town and Country Planning (Amendment) Act, 2014. 91-92\n\nNo. 22 of 2014—Tamil Nadu Panchayats (Amendment) Act, 2014. .. .. 93-96\nNo. 23 of 2014—Tamil Nadu Municipal Laws and the Chennai Metropolitan Area\nGroundwater (Regulation) Amendment Act, 2014. .. .. 97-105\n\nEx-IV-1(156) [ 79 ]"
+   "notice": null,
+   "pages": 27
   },
   {
    "id": "gazette-extra-2014-08-11-156-PartIV--Section1-4",
@@ -1281,16 +1332,16 @@
    "date": "2014-08-11",
    "issue": 156,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/156-Ex-IV-I-E.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 27,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2014 [Price: Rs. 11.20 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 156] CHENNAI, MONDAY, AUGUST 11, 2014\nAadi 26, Jaya, Thiruvalluvar Aandu–2045\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nBILLS : Pages.\n\nNo. 18 of 2014— Tamil Nadu Prohibition (Amendment) Act, 2014. .. .. 80-82\n\nNo. 19 of 2014—Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Amendment) Act, 2014. .. .. .. .. 83-85\n\nNo. 20 of 2014— Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Second Amendment) Act, 2014. .. .. .. 87-89\n\nNo. 21 of 2014—Tamil Nadu Town and Country Planning (Amendment) Act, 2014. 91-92\n\nNo. 22 of 2014—Tamil Nadu Panchayats (Amendment) Act, 2014. .. .. 93-96\nNo. 23 of 2014—Tamil Nadu Municipal Laws and the Chennai Metropolitan Area\nGroundwater (Regulation) Amendment Act, 2014. .. .. 97-105\n\nEx-IV-1(156) [ 79 ]"
+   "notice": null,
+   "pages": 27
   },
   {
    "id": "gazette-extra-2014-08-11-156-PartIV--Section1-5",
@@ -1300,16 +1351,16 @@
    "date": "2014-08-11",
    "issue": 156,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/156-Ex-IV-I-E.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 27,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2014 [Price: Rs. 11.20 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 156] CHENNAI, MONDAY, AUGUST 11, 2014\nAadi 26, Jaya, Thiruvalluvar Aandu–2045\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nBILLS : Pages.\n\nNo. 18 of 2014— Tamil Nadu Prohibition (Amendment) Act, 2014. .. .. 80-82\n\nNo. 19 of 2014—Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Amendment) Act, 2014. .. .. .. .. 83-85\n\nNo. 20 of 2014— Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Second Amendment) Act, 2014. .. .. .. 87-89\n\nNo. 21 of 2014—Tamil Nadu Town and Country Planning (Amendment) Act, 2014. 91-92\n\nNo. 22 of 2014—Tamil Nadu Panchayats (Amendment) Act, 2014. .. .. 93-96\nNo. 23 of 2014—Tamil Nadu Municipal Laws and the Chennai Metropolitan Area\nGroundwater (Regulation) Amendment Act, 2014. .. .. 97-105\n\nEx-IV-1(156) [ 79 ]"
+   "notice": null,
+   "pages": 27
   },
   {
    "id": "gazette-extra-2014-08-11-156-PartIV--Section1-6",
@@ -1319,16 +1370,16 @@
    "date": "2014-08-11",
    "issue": 156,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/156-Ex-IV-I-E.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 27,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2014 [Price: Rs. 11.20 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 156] CHENNAI, MONDAY, AUGUST 11, 2014\nAadi 26, Jaya, Thiruvalluvar Aandu–2045\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nCONTENTS\n\nBILLS : Pages.\n\nNo. 18 of 2014— Tamil Nadu Prohibition (Amendment) Act, 2014. .. .. 80-82\n\nNo. 19 of 2014—Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Amendment) Act, 2014. .. .. .. .. 83-85\n\nNo. 20 of 2014— Tamil Nadu Prevention of Dangerous Activities of Bootleggers,\nDrug-offenders, Forest-offenders, Goondas, Immoral Traffic\noffenders, Sand-offenders, Slum-grabbers and Video Pirates\n(Second Amendment) Act, 2014. .. .. .. 87-89\n\nNo. 21 of 2014—Tamil Nadu Town and Country Planning (Amendment) Act, 2014. 91-92\n\nNo. 22 of 2014—Tamil Nadu Panchayats (Amendment) Act, 2014. .. .. 93-96\nNo. 23 of 2014—Tamil Nadu Municipal Laws and the Chennai Metropolitan Area\nGroundwater (Regulation) Amendment Act, 2014. .. .. 97-105\n\nEx-IV-1(156) [ 79 ]"
+   "notice": null,
+   "pages": 27
   },
   {
    "id": "gazette-extra-2014-01-28-17-PartIII--Section1A-1",
@@ -1346,6 +1397,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 1
   },
   {
@@ -1364,6 +1416,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -1382,6 +1435,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1392,16 +1446,16 @@
    "date": "2014-02-03",
    "issue": 21,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/21-Ex-IV-I-E.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 2,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2014 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 21] CHENNAI, MONDAY, FEBRUARY 3, 2014\nThai 21, Vijaya, Thiruvalluvar Aandu–2045\n\nPart IV—Section 1\n\nTamil Nadu Bills\n\nBILL INTRODUCED IN THE LEGISLATIVE ASSEMBLY OF THE\nSTATE OF TAMIL NADU\n\nUnder Rule 130 of the Tamil Nadu Legislative Assembly Rules, the following Bill\nwhich was introduced in the Legislative Assembly of the State of Tamil Nadu on\n3rd February 2014 is published together with Statement of Objects and Reasons for\ngeneral information:—\n\nL.A. Bill No. 1 of 2014\nA Bill to amend the Tamil Nadu Infrastructure Development Act, 2012.\nBE it enacted by the Legislative Assembly of the State of Tamil Nadu in the Sixty-fifth year\nof the Republic of India as follows:—\n1. (1) This Act may be called the Tamil Nadu Infrastructure Development (Amendment) Short title and\nAct, 2014. commence-\nment.\n(2) It shall come into force at once.\nTamil Nadu Act 2. In section 3 of the Tamil Nadu Infrastructure Development Act, 2012 (hereinafter Amendment of\n22 of 2012. Section 3.\nreferred to as the principal Act), in sub-section (3), after clause (k), the following clause\nshall be inserted, namely :-\n“(kk) the Secret"
+   "notice": null,
+   "pages": 2
   },
   {
    "id": "gazette-extra-2014-11-10-224-PartVI--Section2-1",
@@ -1419,6 +1473,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1430,7 +1485,8 @@
    "issue": 238,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/238-Ex-II-2.pdf",
    "s": "unread",
-   "why": "HTTP 404"
+   "why": "HTTP 404",
+   "notice": null
   },
   {
    "id": "gazette-extra-2014-12-04-253-PartII--Section2-1",
@@ -1441,7 +1497,8 @@
    "issue": 253,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/253-Ex-II-2.pdf",
    "s": "unread",
-   "why": "HTTP 404"
+   "why": "HTTP 404",
+   "notice": null
   },
   {
    "id": "gazette-extra-2014-12-16-267-PartII--Section2-1",
@@ -1452,7 +1509,8 @@
    "issue": 267,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2014/267-Ex-II-2.pdf",
    "s": "unread",
-   "why": "HTTP 404"
+   "why": "HTTP 404",
+   "notice": null
   },
   {
    "id": "gazette-extra-2014-01-07-4-PartII--Section2-1",
@@ -1470,6 +1528,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 6
   },
   {
@@ -1488,6 +1547,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 6
   },
   {
@@ -1506,6 +1566,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -1524,6 +1585,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -1542,6 +1604,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -1560,6 +1623,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 3
   },
   {
@@ -1578,6 +1642,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1596,6 +1661,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1613,6 +1679,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 1
   },
   {
@@ -1631,6 +1698,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1649,6 +1717,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1667,6 +1736,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 15
   },
   {
@@ -1685,6 +1755,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 15
   },
   {
@@ -1703,6 +1774,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 15
   },
   {
@@ -1721,6 +1793,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1739,6 +1812,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 60
   },
   {
@@ -1757,6 +1831,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 60
   },
   {
@@ -1775,6 +1850,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 60
   },
   {
@@ -1793,6 +1869,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -1811,6 +1888,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1829,6 +1907,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -1847,6 +1926,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -1858,7 +1938,8 @@
    "issue": 29,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2016/29-Ex-II-1.pdf",
    "s": "unread",
-   "why": "HTTP 404"
+   "why": "HTTP 404",
+   "notice": null
   },
   {
    "id": "gazette-extra-2016-02-17-37-PartII--Section2-1",
@@ -1876,6 +1957,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 1
   },
   {
@@ -1894,6 +1976,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 4
   },
   {
@@ -1912,6 +1995,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -1930,6 +2014,7 @@
     "subject": "missing"
    },
    "m": "text",
+   "notice": true,
    "pages": 2,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2016 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 83] CHENNAI, TUESDAY, APRIL 5, 2016\nPanguni 23, Manmadha, Thiruvalluvar Aandu–2047\n\nPart VI—Section 2\nNotifications or Orders of interest to a section of the public\nissued by Heads of Departments, etc.\n\nNOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC.\n\nCOLLECTORS AND LOCAL AUTHORITIES.\n\nñ£õ†ì Ý†Cˆ î¬ôõ˜ ñŸÁ‹ áó£†CèO¡ ÝŒõ£÷˜, ªðó‹ðÖ˜ ñ£õ†ì‹.\n\nªðó‹ðÖ˜ ñ£õ†ì‹, «õŠÌ˜ áó£†C å¡Pò‹, õòôŠð£® áó£†Cˆ î¬ôõ˜ ðîM c‚è‹ ªêŒî™\n°Pˆî ÜPM‚¬è.\n\n(ï.è.â‡ Ü3/1162/2014.)\nNo. VI(2)/42(a-1)/2016.\nªðó‹ðÖ˜ ñ£õ†ì‹, «õŠÌ˜ áó£†C å¡Pò‹, õòôŠð£® Aó£ñ áó£†Cˆ î¬ôõó£è ðîM õAˆ¶ õ¼‹ F¼ñF\nñ. ²‰îK â¡ðõ˜ î‹e¶ «ñM»œ÷ ÜFè£óˆ¬î îõø£è ðò¡ð´ˆF Aó£ñ áó£†C /Üó²‚° GFJöŠ¹ ãŸð´ˆFò¶\nªî£ì˜ð£è¾‹ MFeø™èœ ãŸð´ˆFò¶ ªî£ì˜ð£è¾‹ Üõ˜ e¶ è‡ìPòŠð†ì ðˆªî£‡ð¶ °¬øð£´èÀ‹\nGÏðíñ£A¡ø G¬ôJ™, Aó£ñ áó£†Cˆ î¬ôõó£è ªî£ì˜‰¶ Þõ¬ó ªêò™ðì ÜÂñFˆî£™, GFº¬ø«è´ ñŸÁ‹\nMFeø™ ªêò™èO™ ªî£ì˜‰¶ ß´ð´õ£˜ â¡ð¬î è¼ˆF™ ªè£‡´, 1994-Ý‹ Ý‡´ îI›ï£´ áó£†Cèœ ê†ì‹\n(1994-‹ Ý‡´ 21-õ¶ ê†ì‹) HK¾ (205) (11)-¡ð® áó£†CèO¡ ÝŒõ£÷˜ ñŸÁ‹ ñ£õ†ì Ý†Cˆ î¬ôõ¼‚°\nÜO‚èŠð†´œ÷ ÜFè£óˆF¡W› áó£†CèO¡ ÝŒõ£÷˜ ñŸÁ‹ ñ£õ†ì Ý†Cˆ î¬ôõK¡ à÷ˆ«î˜M¡ð® F¼ñF\nñ. ²‰îK â¡ðõ¬ó õòôŠð£® Aó£ñ áó£†C î¬ôõ˜ ðîMJL¼‰¶ c‚è‹ ªêŒ¶ áó£†CèO¡ ÝŒõ£÷˜/ñ£õ†ì\nÝ†Cˆ"
   },
@@ -1949,6 +2034,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 1
   },
   {
@@ -1967,6 +2053,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -1985,6 +2072,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2003,6 +2091,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2021,6 +2110,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2039,6 +2129,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2057,6 +2148,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2075,6 +2167,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2093,6 +2186,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2111,6 +2205,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2129,6 +2224,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2147,6 +2243,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 11
   },
   {
@@ -2165,6 +2262,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 11
   },
   {
@@ -2183,6 +2281,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 11
   },
   {
@@ -2201,6 +2300,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2219,6 +2319,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2237,6 +2338,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2255,6 +2357,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2273,6 +2376,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2291,6 +2395,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -2309,6 +2414,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -2327,6 +2433,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2345,6 +2452,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2363,6 +2471,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2381,6 +2490,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2399,6 +2509,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2417,6 +2528,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2428,7 +2540,8 @@
    "issue": 471,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2019/471_Ex_II_1.pdf",
    "s": "unread",
-   "why": "HTTP 404"
+   "why": "HTTP 404",
+   "notice": null
   },
   {
    "id": "gazette-extra-2020-01-08-12-PartII--Section2-1",
@@ -2446,6 +2559,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2464,6 +2578,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 4
   },
   {
@@ -2482,6 +2597,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2500,6 +2616,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 24
   },
   {
@@ -2518,6 +2635,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2536,6 +2654,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2554,6 +2673,7 @@
     "subject": "missing"
    },
    "m": "text",
+   "notice": true,
    "pages": 1,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2020 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 305] CHENNAI, WEDNESDAY, JULY 29, 2020\nAadi 14, Saarvari, Thiruvalluvar Aandu–2051\n\nPart I\nNotiﬁcations or orders regarding ﬁrst appointments, investiture of\nmagisterial powers, etc., issued by Secretariat Departments.\n\nNOTIFICATIONS BY GOVERNMENT\n\nPUBLIC DEPARTMENT\n(Law Oﬃcers)\n\n[G.O. Ms. No. 387, Public (Law Oﬃcers), 29th July 2020, Ý® 14, ê£˜õK,\nF¼õœÀõ˜ Ý‡´-2051.]\n\nNo. I/PULO/18(a)/2020.\n\nThe Government hereby appoints Thiru A.L. Somayaji, Senior Advocate as Special Senior Counsel for\nGovernment to deal with the cases of special importance and complicated nature with immediate eﬀect.\n\nP. SENTHILKUMAR,\nPrincipal Secretary to Government (FAC).\n\nPRINTED AND PUBLISHED BY THE COMMISSIONER OF STATIONERY AND PRINTING, CHENNAI\nON BEHALF OF THE GOVERNMENT OF TAMIL NADU\nDTP—Part-I—Ex.(305)"
   },
@@ -2573,6 +2693,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 4
   },
   {
@@ -2591,6 +2712,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 37
   },
   {
@@ -2609,6 +2731,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2627,6 +2750,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -2645,6 +2769,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2656,7 +2781,8 @@
    "issue": 487,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2020/487_Ex_II_2.pdf",
    "s": "unread",
-   "why": "HTTP 404"
+   "why": "HTTP 404",
+   "notice": null
   },
   {
    "id": "gazette-extra-2020-12-10-516-PartII--Section2-1",
@@ -2674,6 +2800,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 1
   },
   {
@@ -2692,6 +2819,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 4
   },
   {
@@ -2710,6 +2838,8 @@
     "subject": "ok"
    },
    "m": "text",
+   "docDate": "2020-02-19",
+   "notice": true,
    "pages": 2,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2020 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 70] chennai, WEDNEsday, february 19, 2020\nMaasi 7, Vikari, Thiruvalluvar Aandu-2051\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNotificationS by government\n\nANIMAL HUSBANDRY, DAIRYING AND FISHERIES DEPARTMENT\n\nPLACES AND DATES FOR CONDUCTING JALLIKATTU / ERUDHUVIDUM VIZHA / MANJUVIRATU\nUNDER CLAUSE (DD) OF SECTION 2 OF THE PREVENTION OF CRUELTY TO ANIMALS ACT, 1960\n(CENTRAL ACT 59 OF 1960), as amended by the Prevention of Cruelty to Animals\n(Tamil Nadu Amendment), Act, 2017 (Act 1 of 2017).\n\n[G.O. (D) No. 70, animal husbandry, dairying and fisheries (AH3), 19th February 2020,\nñ£C 7, Mè£K, F¼õœÀõ˜ Ý‡´-2051.]\n\nNo. II(2)/AHDF/148(c-1)/2020.\n\nUnder clause (dd) of Section 2 of the Prevention of Cruelty to Animals Act, 1960 (Central Act 59 of 1960),\nas amended by the Prevention of Cruelty to Animals (Tamil Nadu Amendment), Act, 2017 (Act 1 of 2017), the\nGovernor of Tamil Nadu hereby notifies that Jallikattu may be conducted from 22nd to 29th February, 2020 in\nthe places specified below:-\n\nPUDUKOTTAI DISTRICT\n\nSl.No. Village Name of t"
   },
@@ -2729,6 +2859,8 @@
     "subject": "ok"
    },
    "m": "text",
+   "docDate": "2020-02-19",
+   "notice": true,
    "pages": 2,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2020 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 70] chennai, WEDNEsday, february 19, 2020\nMaasi 7, Vikari, Thiruvalluvar Aandu-2051\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\n\nNotificationS by government\n\nANIMAL HUSBANDRY, DAIRYING AND FISHERIES DEPARTMENT\n\nPLACES AND DATES FOR CONDUCTING JALLIKATTU / ERUDHUVIDUM VIZHA / MANJUVIRATU\nUNDER CLAUSE (DD) OF SECTION 2 OF THE PREVENTION OF CRUELTY TO ANIMALS ACT, 1960\n(CENTRAL ACT 59 OF 1960), as amended by the Prevention of Cruelty to Animals\n(Tamil Nadu Amendment), Act, 2017 (Act 1 of 2017).\n\n[G.O. (D) No. 70, animal husbandry, dairying and fisheries (AH3), 19th February 2020,\nñ£C 7, Mè£K, F¼õœÀõ˜ Ý‡´-2051.]\n\nNo. II(2)/AHDF/148(c-1)/2020.\n\nUnder clause (dd) of Section 2 of the Prevention of Cruelty to Animals Act, 1960 (Central Act 59 of 1960),\nas amended by the Prevention of Cruelty to Animals (Tamil Nadu Amendment), Act, 2017 (Act 1 of 2017), the\nGovernor of Tamil Nadu hereby notifies that Jallikattu may be conducted from 22nd to 29th February, 2020 in\nthe places specified below:-\n\nPUDUKOTTAI DISTRICT\n\nSl.No. Village Name of t"
   },
@@ -2748,6 +2880,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 7
   },
   {
@@ -2766,6 +2899,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2784,6 +2918,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2802,6 +2937,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2820,6 +2956,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2838,6 +2975,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -2856,6 +2994,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2874,6 +3013,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2892,6 +3032,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 5
   },
   {
@@ -2910,6 +3051,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -2928,6 +3070,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 4
   },
   {
@@ -2946,6 +3089,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -2964,6 +3108,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -2982,6 +3127,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 6
   },
   {
@@ -3000,6 +3146,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -3018,6 +3165,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 6
   },
   {
@@ -3036,6 +3184,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 6
   },
   {
@@ -3054,6 +3203,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3072,6 +3222,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3090,6 +3241,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3108,6 +3260,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -3126,6 +3279,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -3144,6 +3298,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -3162,6 +3317,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 3
   },
   {
@@ -3180,6 +3336,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 11
   },
   {
@@ -3198,6 +3355,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 3
   },
   {
@@ -3216,6 +3374,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 10
   },
   {
@@ -3234,6 +3393,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -3252,6 +3412,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3270,6 +3431,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 9
   },
   {
@@ -3288,6 +3450,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -3306,6 +3469,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3324,6 +3488,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -3342,6 +3507,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -3360,6 +3526,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3378,6 +3545,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 16
   },
   {
@@ -3396,6 +3564,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 13
   },
   {
@@ -3414,6 +3583,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 1
   },
   {
@@ -3432,6 +3602,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 3
   },
   {
@@ -3450,6 +3621,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 5
   },
   {
@@ -3460,16 +3632,16 @@
    "date": "2024-02-20",
    "issue": 52,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2024/52_Ex_IV_1_E_2024.pdf",
-   "s": "partial",
+   "s": "official",
    "f": {
     "ref": "ok",
     "date": "ok",
     "amount": "none",
-    "subject": "missing"
+    "subject": "ok"
    },
    "m": "text",
-   "pages": 6,
-   "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2024 [Price: Rs. 2.40 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 52] CHENNAI, TUESDAY, FEBRUARY 20, 2024\nMaasi 8, Sobakiruthu, Thiruvalluvar Aandu-2055\n\nPart IV—Section 1\nTamil Nadu Bills\n\nBILL INTRODUCED IN THE LEGISLATIVE ASSEMBLY\nOF THE STATE OF TAMIL NADU\n\nUnder Rule 130 of the Tamil Nadu Legislative Assembly Rules, the following\nBill which was introduced in the Legislative Assembly of the Tamil Nadu on\n20th February, 2024 is published together with Statement of Objects and Reasons\nfor general information:—\n\nL.A Bill No. 5 of 2024\n\nA Bill to provide for the withdrawal of certain sums from and out of the Consolidated\nFund of the State for the services and purposes of a part of the financial year\ncommencing on the 1st day of April 2024.\n\nBE it enacted by the Legislative Assembly of the State of Tamil Nadu in the Seventy-fifth\nYear of the Republic of India as follows:-\n\n1. This Act may be called the Tamil Nadu Appropriation (Vote on Account) Act, 2024. Short title.\n\n2. The State Government may withdraw from and out of the Consolidated Fund of the Withdrawal of\nState sums not exceeding Three Lakh Nine Thousand Sixteen Crore Seventy Eight Lakh certain sums from\nand"
+   "notice": null,
+   "pages": 6
   },
   {
    "id": "gazette-extra-2024-02-29-76-PartII--Section1-1",
@@ -3487,6 +3659,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -3505,6 +3678,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 6
   },
   {
@@ -3523,6 +3697,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -3541,6 +3716,7 @@
     "subject": "missing"
    },
    "m": "text",
+   "notice": true,
    "pages": 2,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Re. 0.80 Paise.\n\nTAMIL NADU\nGOVERNMENT GAZETTE\nEXTRAORDINARY PUBLISHED BY AUTHORITY\n\nNo. 157] CHENNAI, WEDNESDAY, MARCH 11, 2026\nMaasi 27, Visuvaavasu, Thiruvalluvar Aandu–2057\n\nPart II—Section 2\nNotifications or Orders of interest to a Section of the public\nissued by Secretariat Departments.\nNOTIFICATIONS BY GOVERNMENT\n\nMUNICIPAL ADMINISTRATION AND WATER SUPPLY DEPARTMENT\nஒருமுறைை வரன்முறைைப்படுத்தும் திட்டத்தின் கீழ் ஆவடி மாாநகராாட்சிக்குட்பட்ட நிலங்களில் ஒரு நபருக்கு வீட்டுமனை�ப்பட்டாா\nவழங்குதல் – நகர்ப்புற உள்ளாாட்சி அமைைப்புகளின் கட்டுப்பாாட்டிலிருந்து நீக்கம் செெய்தல் (withdrawal from the control\nof the Urban Local Bodies) – 1998ஆம் ஆண்டு தமிழ்நாாடு நகர்ப்புற உள்ளாாட்சி அமைைப்புகள் சட்டத்தின் பிரிவு 118\n(2)ன் கீழ் திரும்பப் பெெறுதல் பற்றிய அறிவிக்கைைகள்\n\n[அரசாாணை� (நிலைை) எண். 94, நகராாட்சி நிர்வாாகம் மற்றும் குடிநீர் வழங்கல் (மாா.ந.4)த் துறைை,\n11 மாார்ச் 2026, மாாசி 27, விசுவாாவசு, திருவள்ளுவர் ஆண்டு-2057.]\nNo. II(2)/MAWS/220(b)/2026.\nIn exercise of the powers conferred by sub-section (2) of section 118 of the Tamil Nadu Urban Local Bodies Act,\n1998 (Tamil Nadu Act 9 of 1999), the Governor of Tamil Nadu hereby withdraws the land situated within the limits of\nNo.12 Kovilpadhagai-2 "
   },
@@ -3560,6 +3736,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -3578,6 +3755,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3596,6 +3774,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3614,6 +3793,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3632,6 +3812,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 4
   },
   {
@@ -3650,6 +3831,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 2
   },
   {
@@ -3668,6 +3850,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 10
   },
   {
@@ -3678,14 +3861,15 @@
    "date": "2026-09-07",
    "issue": 376,
    "source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/376A_Ex_IV_1_T_2026.pdf",
-   "s": "unread",
+   "s": "partial",
    "f": {
-    "ref": "missing",
-    "date": "missing",
+    "ref": "ok",
+    "date": "ok",
     "amount": "none",
     "subject": "missing"
    },
    "m": "text",
+   "notice": null,
    "pages": 5,
    "top": "© [Regd. No. TN/CCN/467/2012-14.\nGOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009.\n2026 [Price: Rs. 2.40 Paise.\n\nîI›ï£´ ÜóCî›\nCøŠ¹ ªõOf´ Ý¬íJ¡ð® ªõOJìŠð†ì¶.\n\nNo. 376A] ªê¡¬ù, திங்கட்கிழமைை, செெப்டம்பர் 7, 2026\nஆவணி 21, பராாபவ, F¼õœÀõ˜ Ý‡´-2057\n\nð°F IV—HK¾ 1\nîI›ï£´ ê†ìº¡õ®¾èœ\n\n2026-ஆம் ஆண்டு செெப்டம்பர் திங்கள் 7-ஆம் நாாளன்று தமிழ்நாாடு சட்டமன்றப்\nபேேரவைையில் அறிமுகப்படுத்தப்பட்ட பின்வரும் சட்டமுன்வடிவு, நோ�ோக்க காாரண\nவிளக்கவுரைையுடன் சே�ர்த்து, தமிழ்நாாடு சட்டமன்றப் பேேரவைை விதிகளின் 130–ஆம்\nவிதியின் கீழ் பொ�ொதுத் தகவலுக்காாக வெ�ளியிடப்படுகின்றது.\n\nசட்டமன்றப் பே�ரவைை சட்டமுன்வடிவு எண். 18/2026\n1951 ஆம் ஆண்டு தமிழ்நாாடு சம்பளங்கள் வழங்கல் சட்டத்தினை�\nமே�லும் திருத்தம் செெய்வதற்காானதொ�ொரு சட்ட முன்வடிவு.\n\nஇந்திய குடியரசின் எழுபத்தியே�ழாாம் ஆண்டில் தமிழ்நாாடு மாாநில\nசட்டமன்றப் பேேரவைையினாால் பின்வருமாாறு சட்டமியற்றப்படுவதாாகுக:-\n1. (1) இந்தச் சட்டம், 2026 ஆம் ஆண்டு தமிழ்நாாடு சம்பளங்கள் வழங்கல் குறுந்தலைைப்பு\n(திருத்தச்) சட்டம் என வழங்கப்பெெறும். மற்றும்\nதொ�ொடக்கம்.\n(2) இது, மாாநில அரசு, அறிவிக்கைையின் வாாயிலாாகக் குறித்திடலாாகும்\nஅத்தகைைய தே�தியன்று நடைைமுறைைக்கு வருதல் வே�ண்டும்.\nதமிழ்நாாடு சட்டம் 2. 1951 ஆம் ஆண்டு தமிழ்நாாடு சம்பளங்கள் வழங்கல் சட்டத்தின் (இதன் 7 ஆம்\nXX/1951. பின்பு இதில் முதன்மைைச் சட்டம் எனக் குறிப்பிடப்படும்), 7 ஆம் பிரிவின் (1) பிரிவிற்காான\nஆம் உட்பிரிவில், “மற்"
   },
@@ -3705,6 +3889,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3723,6 +3908,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   },
   {
@@ -3741,6 +3927,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 12
   },
   {
@@ -3759,6 +3946,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 60
   },
   {
@@ -3777,6 +3965,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": null,
    "pages": 2
   },
   {
@@ -3795,6 +3984,7 @@
     "subject": "ok"
    },
    "m": "text",
+   "notice": true,
    "pages": 1
   }
  ]

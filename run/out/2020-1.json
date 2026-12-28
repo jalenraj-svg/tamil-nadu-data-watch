@@ -15,6 +15,6 @@
 {"id":"gazette-extra-2020-11-21-487-PartII--Section2-1","rev":"a314590c827c","on":"2026-12-28","s":"unread","why":"HTTP 404"},
 {"id":"gazette-extra-2020-12-10-516-PartII--Section2-1","rev":"4f5a029929a0","on":"2026-12-28","s":"official","f":{"ref":"ok","date":"ok","amount":"none","subject":"ok"},"m":"text"},
 {"id":"gazette-extra-2020-12-29-546-PartII--Section2-1","rev":"067290714c94","on":"2026-12-28","s":"official","f":{"ref":"ok","date":"ok","amount":"none","subject":"ok"},"m":"text"},
-{"id":"gazette-extra-2020-02-20-70-PartII--Section2-1","rev":"fe5799823239","on":"2026-12-28","s":"conflict","f":{"ref":"ok","date":"differs","amount":"none","subject":"ok"},"m":"text"},
-{"id":"gazette-extra-2020-02-20-70-PartII--Section2-2","rev":"7d132f44b095","on":"2026-12-28","s":"conflict","f":{"ref":"ok","date":"differs","amount":"none","subject":"ok"},"m":"text"}
+{"id":"gazette-extra-2020-02-20-70-PartII--Section2-1","rev":"fe5799823239","on":"2026-12-28","s":"conflict","f":{"ref":"ok","date":"differs","amount":"none","subject":"ok"},"m":"text","docDate":"2020-02-19"},
+{"id":"gazette-extra-2020-02-20-70-PartII--Section2-2","rev":"7d132f44b095","on":"2026-12-28","s":"conflict","f":{"ref":"ok","date":"differs","amount":"none","subject":"ok"},"m":"text","docDate":"2020-02-19"}
 ]
