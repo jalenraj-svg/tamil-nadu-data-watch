@@ -37,3 +37,43 @@ tiruppur	https://www.tiruppurcorporation.gov.in/	000	0		https://www.tiruppurcorp
 dtp	https://www.dtp.tn.gov.in/	robots 403
 tnrd	https://www.tnrd.tn.gov.in/	robots 403
 cmwssb	https://cmwssb.tn.gov.in/	000	0		https://cmwssb.tn.gov.in/	curl: (28) Connection timed out after 45001 milliseconds
+gopdf_00	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2024/12/GO-Ms-NO-94-MA1-MAWS-Dept-2500-to-3500.pdf	200	1588422	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2024/12/GO-Ms-NO-94-MA1-MAWS-Dept-2500-to-3500.pdf	
+gopdf_01	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2024/04/G.O3D.-No.16-dt.09.10.2023-5.pdf	200	2962685	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2024/04/G.O3D.-No.16-dt.09.10.2023-5.pdf	
+gopdf_02	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/GO-45-dated-12.04.23_0001-2.pdf	200	2570761	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/GO-45-dated-12.04.23_0001-2.pdf	
+gopdf_03	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/GO10.pdf	200	1770909	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/GO10.pdf	
+gopdf_04	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/G.-O-no.-152.pdf	200	17218696	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2023/07/G.-O-no.-152.pdf	
+gopdf_05	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/12/G.O.105-19-10-2020-Funeral-Rites-Grant-increased.pdf	200	2059939	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/12/G.O.105-19-10-2020-Funeral-Rites-Grant-increased.pdf	
+gopdf_06	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/B-Section-5.pdf	200	8487783	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/B-Section-5.pdf	
+gopdf_07	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2019/11/WS.pdf	200	4126070	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2019/11/WS.pdf	
+gopdf_08	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O.73-General-Rev.pdf	200	441861	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O.73-General-Rev.pdf	
+gopdf_09	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O-73-Gen-Rev-amendment-1.pdf	200	593389	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O-73-Gen-Rev-amendment-1.pdf	
+gopdf_10	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O-No.51-Madurai-Corporation-AMRUT.pdf	200	162097	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O-No.51-Madurai-Corporation-AMRUT.pdf	
+gopdf_11	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O.No_.5-UGSS.pdf	200	1039730	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O.No_.5-UGSS.pdf	
+gopdf_12	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/12/G.O.166.pdf	200	1614024	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/12/G.O.166.pdf	
+gopdf_13	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O.No_.293.pdf	200	3148558	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O.No_.293.pdf	
+gopdf_14	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2021/01/GO-NO-18-dt.16.02.2009.pdf	200	1504050	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2021/01/GO-NO-18-dt.16.02.2009.pdf	
+gopdf_15	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/12/G.O.37.pdf	200	1354402	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/12/G.O.37.pdf	
+gopdf_16	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/03/Amrut-2020.pdf	200	3599012	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/03/Amrut-2020.pdf	
+gopdf_17	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2021/12/Kumbakonam-GO-85.pdf	200	4097439	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2021/12/Kumbakonam-GO-85.pdf	
+gopdf_18	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2021/12/Tambaram-GO-66.pdf	200	283026	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2021/12/Tambaram-GO-66.pdf	
+gopdf_19	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O.126-WSUGD.pdf	200	873181	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2020/11/G.O.126-WSUGD.pdf	
+gopdf_20	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2022/01/G.O.6Ms.PDF-1.pdf	200	286893	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2022/01/G.O.6Ms.PDF-1.pdf	
+gopdf_21	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2022/01/G.O-10Ms.pdf.pdf	200	199259	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2022/01/G.O-10Ms.pdf.pdf	
+gopdf_22	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2022/01/G.O-11Ms.pdf.pdf	200	280100	application/pdf	https://www.tnurbantree.tn.gov.in/wp-content/uploads/2022/01/G.O-11Ms.pdf.pdf	
+trichy_councilresolution	https://www.trichycorporation.gov.in/councilresolution	200	107378	text/html; charset=UTF-8	https://www.trichycorporation.gov.in/councilresolution	
+trichy_budgetdetails	https://www.trichycorporation.gov.in/budgetdetails	200	50900	text/html; charset=UTF-8	https://www.trichycorporation.gov.in/budgetdetails	
+trichy_capexreport	https://www.trichycorporation.gov.in/capexreport	200	45008	text/html; charset=UTF-8	https://www.trichycorporation.gov.in/capexreport	
+trichy_citizencharter	https://www.trichycorporation.gov.in/citizencharter	200	68873	text/html; charset=UTF-8	https://www.trichycorporation.gov.in/citizencharter	
+trichy_disclaimer	https://www.trichycorporation.gov.in/disclaimer	404	1190	text/html; charset=UTF-8	https://www.trichycorporation.gov.in/disclaimer	
+salem_counsil-resolution	https://www.salemcorporation.gov.in/counsil-resolution.php	200	58242	text/html; charset=UTF-8	https://www.salemcorporation.gov.in/counsil-resolution.php	
+salem_budget	https://www.salemcorporation.gov.in/budget.php	200	30386	text/html; charset=UTF-8	https://www.salemcorporation.gov.in/budget.php	
+tuty_council-resolutions	https://thoothukudicorporation.com/downloads/council-resolutions	200	61631	text/html; charset=UTF-8	https://thoothukudicorporation.com/downloads/council-resolutions	
+tuty_budget-account	https://thoothukudicorporation.com/downloads/budget-account	200	35612	text/html; charset=UTF-8	https://thoothukudicorporation.com/downloads/budget-account	
+tuty_citizencharter	https://thoothukudicorporation.com/citizencharter	200	39012	text/html; charset=UTF-8	https://thoothukudicorporation.com/citizencharter	
+ccmc_council	https://ccmc.gov.in/index.php/cat-department/council_wing_work_details	200	68461	text/html; charset=UTF-8	https://ccmc.gov.in/index.php/cat-department/council_wing_work_details	
+ccmc_works	https://ccmc.gov.in/index.php/councils/works	200	73405	text/html; charset=UTF-8	https://ccmc.gov.in/index.php/councils/works	
+ccmc_charter	https://ccmc.gov.in/index.php/administration/citizen-charter	200	68463	text/html; charset=UTF-8	https://ccmc.gov.in/index.php/administration/citizen-charter	
+gcc_main	https://chennaicorporation.gov.in/gcc/	200	156439	text/html;charset=UTF-8	https://chennaicorporation.gov.in/gcc/	
+dte_judgement	https://dte.tn.gov.in/privacy-and-copyright-policy	200	115837	text/html; charset=UTF-8	https://dte.tn.gov.in/privacy-and-copyright-policy	
+dte_disclaimer	https://dte.tn.gov.in/disclaimer	200	116432	text/html; charset=UTF-8	https://dte.tn.gov.in/disclaimer	
+dte_notice	https://dte.tn.gov.in/chief-ministers-research-grant-cmrg	200	123627	text/html; charset=UTF-8	https://dte.tn.gov.in/chief-ministers-research-grant-cmrg	

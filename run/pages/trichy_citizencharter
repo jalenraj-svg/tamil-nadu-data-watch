@@ -1,0 +1,1219 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Cross-Domain-Policy" content="none">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src https:"> -->
+
+    <!-- <meta http-equiv="Content-Security-Policy: default-src https://www.trichycorporation.gov.in"/> -->
+
+    <title>Tiruchirappalli City Municipal Corporation</title>
+
+    <!-- Fav Icon -->
+    <link rel="icon" href="https://www.trichycorporation.gov.in/wh-assets/images/cityimg.png" type="image/png">
+
+    <!-- Google Fonts -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flaticon@4.1.0/font/flaticon.css">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+        integrity="sha384-GLhlTQ8iN17XHi7jD5A9QaiWw6zFjM/FfZ+e5GzI1/SPiZZFImPEEVRiSuet965y" crossorigin="anonymous">
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/font-awesome-all.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/vendors/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/flaticon.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/owl.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/bootstrap.css" rel="stylesheet">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"> -->
+
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/jquery.fancybox.min.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/animate.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/nice-select.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/color.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/style.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/responsive.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/scrollbar.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/myappnew.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/table.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/newtable.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/paginationnew.css" rel="stylesheet">
+
+    <style>
+    </style>
+    <script>
+    </script>
+</head>
+
+<!-- page wrapper -->
+
+<body>
+    <div class="boxed_wrapper">
+        <!-- preloader -->
+        <!-- <div class="loader-wrap">
+            <div class="preloader">
+                <div id="handle-preloader" class="handle-preloader">
+                    <div class="animation-preloader">
+                        <div class="spinner"></div>
+                        <div class="txt-loading">
+                            <span data-text-preloader="T" class="letters-loading">
+                                T
+                            </span>
+                            <span data-text-preloader="R" class="letters-loading">
+                                R
+                            </span>
+                            <span data-text-preloader="I" class="letters-loading">
+                                I
+                            </span>
+                            <span data-text-preloader="C" class="letters-loading">
+                                C
+                            </span>
+                            <span data-text-preloader="H" class="letters-loading">
+                                H
+                            </span>
+                            <span data-text-preloader="Y" class="letters-loading">
+                                Y
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- main header -->
+        <header class="main-header style-two">
+            <!-- header-top -->
+            <div class="header-top">
+                <div class="auto-container">
+                    <div class="top-inner clearfix">
+                        <div class="left-column pull-left clearfix">
+                            <ul class="info-list clearfix">
+                                <li><i class="flaticon-phone-with-wire"></i><a href="tel:18001021994">1800-102-1994</a>
+                                </li>
+                                <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/+918300113000"
+                                        target="_blank">83001 13000</a></li>
+                            </ul>
+                        </div>
+                        <div class="right-column pull-right clearfix">
+                            <ul class="links-box clearfix">
+                                <li>Bharathidasan Salai, Cantonment, Tiruchirappalli 620001 </li>
+                            </ul>
+                            &nbsp;
+                            &nbsp;
+                            &nbsp;
+                            <ul class="social-links clearfix">
+                                <li><a href="https://facebook.com/TrichyCorp" target="_blank"><i
+                                            class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="https://twitter.com/TrichyCorp" target="_blank"><i
+                                            class="fab fa-x-twitter"></i></a></li>
+                                <li><a href="https://instagram.com/TrichyCorp" target="_blank"><i
+                                            class="fab fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- header-lower -->
+            <div class="header-lower">
+                <div class="auto-container">
+
+                    <div class="outer-box clearfix">
+                        <div class="logo-box pull-left">
+                            <figure class="logo" style="padding-left: 15px; "><a href="https://www.trichycorporation.gov.in/"><img
+                                        src="https://www.trichycorporation.gov.in/wh-assets/images/logo.png" alt=""></a></figure>
+                        </div>
+
+                        <div class="menu-area clearfix pull-right">
+
+                            <!--Mobile Navigation Toggler-->
+                            <div class="mobile-nav-toggler">
+                                <i class="icon-bar"></i>
+                                <i class="icon-bar"></i>
+                                <i class="icon-bar"></i>
+                            </div>
+
+                            <nav class="main-menu navbar-expand-md navbar-light">
+                                <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                    <ul class="navigation clearfix">
+                                        <li class="current"><a href="https://www.trichycorporation.gov.in/">Home</a></li>
+
+                                        <li class="dropdown"><a href="#">The City</a>
+                                            <ul>
+                                                <li><a
+                                                        href="https://www.trichycorporation.gov.in/cityintroduction#top">Introduction</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/cityhistory#top">History</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/cityheritage#top">Heritage</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/cityattraction#top">Tourist
+                                                        Attraction</a></li>
+
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Council</a>
+                                            <ul>
+                                                <li><a href='https://www.trichycorporation.gov.in/landing/councillormembers/71#top'>Honorable Mayor</a></li><li><a href='https://www.trichycorporation.gov.in/landing/councillormembers/72#top'>Deputy Mayor</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/landing/councillors#top">Ward
+                                                        Council</a>
+                                                <li><a href="https://www.trichycorporation.gov.in/landing/committee#top">Standing
+                                                        Committee</a>
+
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Corporation</a>
+                                            <ul>
+                                                <li class="dropdown"><a href="#">Administration</a>
+                                                    <ul>
+                                                        <li><a href="https://www.trichycorporation.gov.in/citycommissioner#top">City
+                                                                Commissioner</a></li>
+                                                        <li><a
+                                                                href="https://www.trichycorporation.gov.in/deputycommissioner#top">Dept.Commissioner</a>
+                                                        </li>
+                                                        <li><a
+                                                                href="https://www.trichycorporation.gov.in/landing/cityadmins#top ">
+                                                                Administrators</a></li>
+                                                    </ul>
+                                                </li>
+
+
+
+                                                <li><a href="https://www.trichycorporation.gov.in/landing/zonaladmins#top">Zonal
+                                                        Officers</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/landing/wardofficers#top">Ward
+                                                        Officers</a></li>
+
+                                                <li class="dropdown"><a href="#">Who's Who</a>
+                                                    <ul> 
+                                                          
+                                                        <li><a href="https://www.trichycorporation.gov.in/allstaffs#top">All Staffs</a></li>
+                                                        <li><a href="https://www.trichycorporation.gov.in/electedmembers#top">Elected Members</a></li>
+                                                        <li><a href="https://www.trichycorporation.gov.in/standingcommittee#top">Standing Committee</a></li>                                                            
+
+                                                    </ul>
+                                                </li>
+
+                                                <li><a href="https://www.trichycorporation.gov.in/incumbancychart#top">Incumbancy
+                                                        Chart</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/contact#top">Contact Us</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/about#top">About Us</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/mapcity#top">City Map</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/wh-assets/tccdetails/orgchart/OrgChart.pdf#top"
+                                                        target="_blank">Organisation Chart</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Departments</a>
+                                            <ul>
+                                                <li><a href="https://www.trichycorporation.gov.in/generaldept#top">General
+                                                        Admin</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/enggdept#top">Engineering </a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/planningdept#top">Town
+                                                        Planning</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/pubhealthdept#top">Public
+                                                        Health</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/revenuedept#top">Revenue</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/accountsdept#top">Accounts</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Information</a>
+                                            <ul>
+                                                <li><a href="https://www.trichycorporation.gov.in/rightofinformation#top">Right to Information </a>  </li>
+
+                                                <li class="dropdown"><a href="#"> Financial Statement</a>
+                                                    <ul>
+                                                        <li><a href="https://www.trichycorporation.gov.in/auditedfinancialstatement#top">Audited Financial Statement</a></li>
+                                                        <li><a href="https://www.trichycorporation.gov.in/unauditedfinancialstatement#top">UnAudited Financial Statement</a></li>
+                                                    </ul>
+                                                 </li>
+
+
+                                                <li class="dropdown"><a href="#">Downloads</a>
+                                                    <ul>                                                        
+                                                    
+                                                        <li><a href="https://www.trichycorporation.gov.in/budgetdetails#top">Budget
+                                                                Details</a></li>
+                                                    
+                                                        <li><a href="https://www.trichycorporation.gov.in/materialcreditors#top">List of Material Creditors</a></li>
+
+                                                        <li><a href="https://www.trichycorporation.gov.in/councilresolution#top">Council
+                                                                Resolution</a></li>
+
+                                                                <li><a href="https://www.trichycorporation.gov.in/contractorslist#top"
+                                                                        target="_blank">Contractor List</a></li>
+
+                                                        <li><a href="https://www.trichycorporation.gov.in/forms#top">Forms</a>
+                                                        </li>
+                                                        <!-- <li><a href="https://www.trichycorporation.gov.in/wh-assets/tccdetails/Consolidated_Staff_Details.pdf#toolbar=0"
+                                                                target="_blank">Staff List</a> </li> -->
+                                                    </ul>
+                                                </li>
+
+                                                <li class="dropdown"><a href="#">Reports</a>
+                                                        <ul>
+                                                            <li><a href="https://www.trichycorporation.gov.in/administrativereports#top">Administrative Reports</a></li>
+                                                            <li><a href="https://www.trichycorporation.gov.in/procurementreports#top">Procurement Reports</a></li>
+                                                            <li><a href="https://www.trichycorporation.gov.in/servicereport#top">Service Reports</a></li>
+                                                            <li><a href="https://www.trichycorporation.gov.in/areasabhadetails#top">Area Sabha Details</a></li>
+                                                            <li><a href="https://www.trichycorporation.gov.in/capexreport#top">Captial Projects & Budget execution</a></li>
+
+
+                                                        </ul>
+                                                    </li>
+
+
+                                                <li><a href="https://www.trichycorporation.gov.in/citizencharter#top">Citizen Charter</a></li>
+                                                <li class="dropdown"><a href="#">Tenders</a>
+                                                    <ul>
+                                                        <li><a href="https://www.trichycorporation.gov.in/tender#top"> Active
+                                                                Tenders</a></li>
+                                                        <li><a href="https://tntenders.gov.in/nicgep/app  "
+                                                                target="_blank">e-Procurement</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/awards#top">Awards</a></li>
+                                                <!-- <li><a href="https://www.trichycorporation.gov.in/holidays#top">Holidays</a></li> -->
+                                                <li><a href="https://www.trichycorporation.gov.in/collectioncenters#top">Collection
+                                                        Centers</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Services</a>
+                                            <ul>
+                                                <li><a href="https://www.trichycorporation.gov.in/propertytax#top">Property
+                                                        Tax</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/watercharge#top">Water
+                                                        Charges</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/ugdcharge#top">UGD Charges</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/professiontax#top">Profession
+                                                        Tax</a></li>
+
+                                                <li><a href="https://trichypublic.grievancecell.org/" target="_blank" rel="noopener noreferrer">
+                                                     Online Grievances</a></li>
+
+                                              <li><a href="https://www.trichycorporation.gov.in/cityclub#top">City Club</a></li>
+
+                                                <!-- <li><a href="https://www.trichycorporation.gov.in/onlinegrievences#top">Online
+                                                        Grievences</a></li> -->
+                                                     
+                                                <!-- <li><a href="https://www.trichycorporation.gov.in/">Pet Registration</a></li> -->
+                                                <!-- <li><a href="#">Pet Registration</a></li> -->
+                                                <!-- <li><a href="https://trichycorp.infomaps.in/" target="_blank">Pet
+                                                        Registration</a></li> -->
+
+
+
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </nav>
+
+
+                            <!-- Search Starts -->
+                            <div class="menu-right-content clearfix">
+                                <ul class="other-option clearfix">
+                                    <li class="search-btn">
+                                        <button type="button" class="search-toggler"><i
+                                                class="fal fa-search"></i></button>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Search Popup -->
+                            <div id="search-popup" class="search-popup">
+                                <div class="close-search"><span>Close</span></div>
+                                <div class="popup-inner">
+                                    <div class="overlay-layer"></div>
+                                    <div class="search-form">
+                                        <div class="form-group">
+                                            <fieldset>
+                                                <!-- <input type="search" id="search-input" class="form-control" name="search-input" value="" placeholder="Search Here" required> -->
+                                                <input type="text" id="search-input" class="form-control"
+                                                    name="search-input" placeholder="Search Here" autocomplete="off">
+                                            </fieldset>
+                                        </div>
+                                        <h3>Search Results</h3>
+                                        <ul id="search-results" class="recent-searches"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Search Ends -->
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- header-down -->
+            <div class="header-down">
+                <div class="auto-container">
+                    <div class="inner-box clearfix">
+                        <div class="update-box">
+                            <h6><i class="flaticon-newspaper"></i>Notification</h6>
+                        </div>
+                        <div class="live-news">
+                            <div class="news-carousel owl-carousel owl-theme owl-dots-none">
+                                <!-- <div class="text">
+                                    <p>-WEBSITE IS UNDER TRIAL RUN &amp UPDATED WITH THE LATEST INFORMATION-</p>
+                                </div> -->
+                                <div class="text">
+                                        <p> <a href="wh-assets/tccdetails/PROPERTY_TAX_TOP_DEFAULTERS.pdf"
+                                                target="_blank">PROPERTY TAX TOP DEFAULTERS</a>
+                                        </p>
+                                    </div>
+                               
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--sticky Header-->
+            <div class="sticky-header">
+                <div class="auto-container">
+                    <div class="outer-box clearfix">
+                        <div class="logo-box pull-left">
+                            <figure class="logo"><a href="https://www.trichycorporation.gov.in/"><img
+                                        src="https://www.trichycorporation.gov.in/wh-assets/images/logo.png" alt=""></a></figure>
+                        </div>
+                        <div class="menu-area clearfix pull-right">
+                            <nav class="main-menu clearfix">
+                                <!--Keep This Empty / Menu will come through Javascript-->
+                            </nav>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- main-header end -->
+
+        <!-- Mobile Menu  -->
+        <div class="mobile-menu">
+            <div class="menu-backdrop"></div>
+            <div class="close-btn"><i class="fas fa-times"></i></div>
+
+            <nav class="menu-box">
+                <div class="nav-logo"><a href="https://www.trichycorporation.gov.in/"><img
+                            src="https://www.trichycorporation.gov.in/wh-assets/images/logo.png" alt="" title=""></a></div>
+                <div class="menu-outer">
+                    <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
+                </div>
+                <div class="contact-info">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>Bharathidasan Road, Cantonment, Tiruchirappalli- 620 001</li>
+                        <li><a href="tel:+914312415396">+91 431 2415396</a></li>
+                        <li><a href="mailto:commr.trichy@tn.gov.in">commr.trichy@tn.gov.in</a></li>
+                    </ul>
+                </div>
+                <div class="social-links">
+                    <ul class="clearfix">
+                        <li><a href="https://twitter.com/TrichyCorp"><span class="fab fa-x-twitter"></span></a></li>
+                        <li><a href="https://facebook.com/TrichyCorp"><span class="fab fa-facebook-square"></span></a>
+                        </li>
+                        <li><a href="https://instagram.com/TrichyCorp"><span class="fab fa-instagram"></span></a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div><!-- End Mobile Menu -->
+        <!-- <script src="https://www.trichycorporation.gov.in/wh-assets/js/jquery.js"></script> -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <div id="maincontent">
+            <!-- Page Title -->
+<section class="page-title" style="background-image: url(wh-assets/images/background/page-title.jpg);">
+    <div class="auto-container">
+        <div class="content-box">
+            <div class="title centred">
+                <br>
+                <br>
+                <br>
+                <br>
+                <br>
+                <h1><a id="top">Citizen Charter</h1>
+            </div>
+            <ul class="bread-crumb clearfix">
+                <li>Home</li>
+                <li>Information</li>
+                <li>Citizen Charter</li>
+            </ul>
+        </div>
+    </div>
+</section>
+<!-- End Page Title -->
+
+
+
+
+<br>
+<br>
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <div class="entry-content" itemprop="text">
+        <p><strong>CONSTITUTION</strong></p>
+        <p><strong> </strong><br>The Government of Tamilnadu has decided its in principal that the Business of the Government is as picidly and opening with responsibility</p>
+        <p>at all levels and decided to provide to the public by all sources. Hence the Government has formulated CITIZENS CHARTER based on the</p>
+        <p>above principals the Tiruchirappalli Municipal and has come forwarded to present this CITIZEN’S CHARTER the public.</p>
+        <br>
+        <p><strong>PURPOSES OF THIS CHARTER</strong></p><bR>
+        <p><strong> </strong>to provide the services with Fast and Standard</p>
+        <p>to declare a time limit for providing the services</p>
+        <p>to upgrade the Administration by adopting opening for getting the confidences of the Consumer.</p>
+        <br>
+        <p><strong>PROVIDING OF BETTER ADMINISTRATION</strong></p>
+        <br>
+        <p>For the purpose of providing best civic services to the people of the town with upgraded standard and efficiency.</p>
+        <p>to discharge the civic bodies works with atmost care and honest</p>
+        <p>to provide the to civic services with special care to provide the civic services in a systematic and time Bound manner with efficiency.</p>
+        <p>Regarding providing of various Public services by this civic body in implementation, execution and maintenance of Administration of the</p>
+        <p>works relating to Public Health, Water supply, Roads, drainages and Street Lights and other services to the public are within following specified time schedule.</p>
+        <p>&nbsp;</p>
+
+    </div>
+</div>
+
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p><strong> </strong><strong>WATER SUPPLY:-</strong></p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">a)</td>
+                <td style="text-align:center;vertical-align:middle">Issue of application forms for HSC’s</td>
+                <td style="text-align:center;vertical-align:middle">At the information center whenever demanded on payment of Application cost Rs.50/-</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">b)</td>
+                <td style="text-align:center;vertical-align:middle">Receipt of completed Application forms</td>
+                <td style="text-align:center;vertical-align:middle">Immediately at the information centre</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">c)</td>
+                <td style="text-align:center;vertical-align:middle">Issue of Acknowledgement for the application</td>
+                <td style="text-align:center;vertical-align:middle">-do-</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">d)</td>
+                <td style="text-align:center;vertical-align:middle">Providing information to the public about the defects noticed if any on the application</td>
+                <td style="text-align:center;vertical-align:middle">Within 7 days from the date of receipt of application</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">e)</td>
+                <td style="text-align:center;vertical-align:middle">Issue of intimation for remittance of cheque and other dues receipts of the rectified application form</td>
+                <td style="text-align:center;vertical-align:middle">Within 15 days from the receipt of corrected application.</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">f)</td>
+                <td style="text-align:center;vertical-align:middle">Granting of House service connection</td>
+                <td style="text-align:center;vertical-align:middle">30 days (from the date of completed application form)</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>i) COMPLAINTS / DEFECTS IN WATER SUPPLY SERVICES:-</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">1)</td>
+                <td style="text-align:center;vertical-align:middle">Defects/repairs in Water Supply H.S.C.</td>
+                <td style="text-align:center;vertical-align:middle">7 days from the date of Complaint</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">2)</td>
+                <td style="text-align:center;vertical-align:middle">Repair/ Burnt in Water supply pumping/Distributions</td>
+                <td style="text-align:center;vertical-align:middle">2 days from the date of complaint</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle" width="9%">3)</td>
+                <td style="text-align:center;vertical-align:middle">Damages/Repairs on public fountains</td>
+                <td style="text-align:center;vertical-align:middle">2 days from the date of complaint</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle" width="9%">4)</td>
+                <td style="text-align:center;vertical-align:middle">Repaired defects of India Mark II Pumps</td>
+                <td style="text-align:center;vertical-align:middle">7 days from the date of complaint</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle" width="9%">5)</td>
+                <td style="text-align:center;vertical-align:middle">Pollution and Contamination of water Supply</td>
+                <td style="text-align:center;vertical-align:middle">10 days from the date of complaint</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle" width="9%">6)</td>
+                <td style="text-align:center;vertical-align:middle">Change of Water supply meter</td>
+                <td style="text-align:center;vertical-align:middle">15 days from the date of complaint</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle" width="9%">7)</td>
+                <td style="text-align:center;vertical-align:middle">Providing of water on the accurate of Fire accidents</td>
+                <td style="text-align:center;vertical-align:middle">24 hours at any time.</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>ii) SOCIAL SERVICES:-</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">1)</td>
+                <td style="text-align:center;vertical-align:middle">Providing Water supply through Lorry</td>
+                <td style="text-align:center;vertical-align:middle">In 24 hours on receipt of complaint of Water supply broke town</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">2)</td>
+                <td style="text-align:center;vertical-align:middle">Providing of water supply for Marriage and similar functions and ceremonies through Lorry</td>
+                <td style="text-align:center;vertical-align:middle">3 days advance to the date of coming function provided on payment charges of Rs.400/- per Lorry and Rs.200/- per mini Lorry</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>iii) ROADS AND PATHWAYS MAINTENANCE:</p>
+    <p>One the applications/petitions received at the information centre, action shall be taken as specified here under:-</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">a)</td>
+                <td style="text-align:center;vertical-align:middle">Filling up of small holes and patches on roads/pathways</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">b)</td>
+                <td style="text-align:center;vertical-align:middle">Attending patch works on Roads</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">c)</td>
+                <td style="text-align:center;vertical-align:middle">Removal of objectionable encroachments and pathways</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">d)</td>
+                <td style="text-align:center;vertical-align:middle">Replacement of underground drainage manhole covers</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">e)</td>
+                <td style="text-align:center;vertical-align:middle">Removed of demolished building debris on road sides and public places by the owner/occupants of buildings</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">f)</td>
+                <td style="text-align:center;vertical-align:middle">If the debris are not removed then removal</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">g)</td>
+                <td style="text-align:center;vertical-align:middle">Granting of Road cutting of the same by the Municipality</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>iv) STREET LIGHTS:</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">1)</td>
+                <td style="text-align:center;vertical-align:middle">Rectification/Repairs/replacement of Bulbs/Tubes lights at main street</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">2)</td>
+                <td style="text-align:center;vertical-align:middle">Repairs/replacement of bulbs of interior streets</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>V) PUBLIC HEALTH LICENSES:</p>
+    <p>For commencing new Food and other business Trades of other nature (Sec. 249(2) of the Tamilnadu District Municipal Act 1920)</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">1)</td>
+                <td style="text-align:center;vertical-align:middle">Issue of Application form</td>
+                <td style="text-align:center;vertical-align:middle">at the information counter on request</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">2)</td>
+                <td style="text-align:center;vertical-align:middle">Presenting the application form with remittance of required fees</td>
+                <td style="text-align:center;vertical-align:middle">at the information centre along with application</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">3)</td>
+                <td style="text-align:center;vertical-align:middle">Informing of defects found on the applications</td>
+                <td style="text-align:center;vertical-align:middle">10 days from the date of receipt of the application</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">4)</td>
+                <td style="text-align:center;vertical-align:middle">Verification of rectified application form, remittance fees and issue of intimation</td>
+                <td style="text-align:center;vertical-align:middle">15 days from the date of receipt of verified application</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">5)</td>
+                <td style="text-align:center;vertical-align:middle">Issue of Licenses</td>
+                <td style="text-align:center;vertical-align:middle">30 days</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>vi) RENEWAL OF D&amp;O, PFA APPLICATIONS:- (Sec. 249(5) of the TNDM Act 1920):</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">1</td>
+                <td style="text-align:center;vertical-align:middle">Issue of Application forms</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">2</td>
+                <td style="text-align:center;vertical-align:middle">Remittance of License fee and receipt of Applications</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">3</td>
+                <td style="text-align:center;vertical-align:middle">Issue of renewed License</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">4</td>
+                <td style="text-align:center;vertical-align:middle">BIRTH/ DEATH CERTIFICATES:-</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle"></td>
+                <td style="text-align:center;vertical-align:middle">1) Issue of Births/Deaths certificate within the date of 1 to 14 days of registration</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle"></td>
+                <td style="text-align:center;vertical-align:middle">2) Granting of Rod cutting, permission, on the Roads belonging to other Departments</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle"></td>
+                <td style="text-align:center;vertical-align:middle">2) Issue of Birth and Deaths certificate registered with 1 to 12 months period</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle"></td>
+                <td style="text-align:center;vertical-align:middle">4) Issue of Birth/Death Certificate after 1 year</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>vii) ISSUE OF BIRTH/DEATH CERTIFICATES” EXTENDS ALREADY REGISTERED:</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+
+            <tr style="text-align:center;vertical-align:middle">
+                <td style="text-align:center;vertical-align:middle">1</td>
+                <td style="text-align:center;vertical-align:middle">Receipt of application</td>
+                <td style="text-align:center;vertical-align:middle">at information centre on request</td>
+            </tr>
+            <tr style="text-align:center;vertical-align:middle">
+                <td style="text-align:center;vertical-align:middle">2</td>
+                <td style="text-align:center;vertical-align:middle">Remittance of required fee</td>
+                <td style="text-align:center;vertical-align:middle">at information centre on request</td>
+            </tr>
+            <tr style="height: 56px">
+                <td style="text-align:center;vertical-align:middle">3</td>
+                <td style="text-align:center;vertical-align:middle">Verify the application and issue of copy of extract</td>
+                <td style="text-align:center;vertical-align:middle">7 days from the date of application</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>5) PUBLIC HEALTH DRAINAGE AND SEWEGE WATER:</p>
+    <p>The Public Health Branch commences it routine sweeping/cleaning of all Roads / other important places viz., Bus stand ,</p>
+    <p>Market etc., daily two times 6 am to 11 am in the evening 2.30 pm to 4.30 pm in the town.</p>
+    <p>Rectification of Reports</p>
+    <p>&nbsp;</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">1)</td>
+                <td style="text-align:center;vertical-align:middle">Rectification of draining water stagnation of Drain water</td>
+                <td style="text-align:center;vertical-align:middle">3 days on receipt of petition/report</td>
+            </tr>
+            <tr>
+                <td style="text-align:center;vertical-align:middle">2)</td>
+                <td style="text-align:center;vertical-align:middle">Rectification / repairs of stagnation at domestic houses</td>
+                <td style="text-align:center;vertical-align:middle">3 days on receipt of report/petition</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>CLEARANCE OF SEPTIC TANKS:</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="width: 67px;text-align: center">1)</td>
+                <td style="width: 351px">Issue of Application / remittance of fees</td>
+                <td style="width: 298px">at the information centre</td>
+            </tr>
+            <tr>
+                <td style="width: 67px;text-align: center">2)</td>
+                <td style="width: 351px">Clearing of septic tank</td>
+                <td style="width: 298px">2 days on receipt of petition/ remittance of fees</td>
+            </tr>
+            <tr>
+                <td style="width: 752px" colspan="3">3) DRAINAGE CONNECTIONS:-</td>
+            </tr>
+            <tr>
+                <td style="width: 67px;text-align: center">3)</td>
+                <td style="width: 351px">Issue of application</td>
+                <td style="width: 298px">at the information centre at request</td>
+            </tr>
+            <tr>
+                <td style="width: 67px;text-align: center">4)</td>
+                <td style="width: 351px">Receipt of completed application form with required details</td>
+                <td style="width: 298px">-did-</td>
+            </tr>
+            <tr>
+                <td style="width: 67px;text-align: center">5)</td>
+                <td style="width: 351px">Issue of acknowledgement for the application</td>
+                <td style="width: 298px">at the information centre on presentation of the application</td>
+            </tr>
+            <tr>
+                <td style="width: 67px;text-align: center">6)</td>
+                <td style="width: 351px">Information to the petitioner on defect, if any noticed on the application</td>
+                <td style="width: 298px">within 7 days on receipt of the application</td>
+            </tr>
+            <tr>
+                <td style="width: 67px;text-align: center">7)</td>
+                <td style="width: 351px">Issue of receipt/intimation of remittance of required fees on the defects rectified applications</td>
+                <td style="width: 298px">-do-</td>
+            </tr>
+            <tr>
+                <td style="width: 67px;text-align: center">8)</td>
+                <td style="width: 351px">Remittance of fees</td>
+                <td style="width: 298px">at the information centre</td>
+            </tr>
+            <tr>
+                <td style="width: 67px;text-align: center">9)</td>
+                <td style="width: 351px">Granting of connections</td>
+                <td style="width: 298px">Within 30 days from the date of remittance of required fee along with application</td>
+            </tr>
+        </tbody>
+    </table>
+</div>
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>6) ISSUE OF BUILDING LICENCES:</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="width: 65px;text-align: center">1)</td>
+                <td style="width: 357px">Issue of Building application and cost of application</td>
+                <td style="width: 295px">at the information centre by remitting Rs.50/- per application form</td>
+            </tr>
+            <tr>
+                <td style="width: 65px;text-align: center">2)</td>
+                <td style="width: 357px">Issue of Acknowledgement for the application issued</td>
+                <td style="width: 295px">at the information centre on the presentation of completed Application form</td>
+            </tr>
+            <tr>
+                <td style="width: 65px;text-align: center">3)</td>
+                <td style="width: 357px">Issue of information an application if any defects are noticed</td>
+                <td style="width: 295px">Within 7 days from the date of receipt of applications.</td>
+            </tr>
+            <tr>
+                <td style="width: 65px;text-align: center">4)</td>
+                <td style="width: 357px">Issue of Building License</td>
+                <td style="width: 295px">With in 30 days from the date of receipt of application.</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>7) ASSESSMENT OF PROPERTY TAX:</p>
+    <p>1) ASSESSMENTS</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="width: 73px;text-align: center">1)</td>
+                <td style="width: 353px">Issue of acknowledgement and receipt of Assessment application with required particulars for Assessments</td>
+                <td style="width: 298px">at the information centre on presentation of the application and required particulars for Assessment</td>
+            </tr>
+            <tr>
+                <td style="width: 73px;text-align: center">2)</td>
+                <td style="width: 353px">Issue of application for inclusion in Assessment list</td>
+                <td style="width: 298px">-do-</td>
+            </tr>
+            <tr>
+                <td style="width: 73px;text-align: center">3)</td>
+                <td style="width: 353px">Issue of Tax assessment orders for the building</td>
+                <td style="width: 298px">20 days from the date of receipt of the application</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p>2) Name Transfer Requests:</p>
+    <table id="example" class="table table-striped table-bordered" style="width:auto;font-size:14px;">
+        <tbody>
+            <tr>
+                <td style="width: 75px;text-align: center">1)</td>
+                <td style="width: 355px">Receipt of application together with relevant documents relating to the transfer/and issue of acknowledgement</td>
+                <td style="width: 300px">at the information centre on presentation</td>
+            </tr>
+            <tr>
+                <td style="width: 75px;text-align: center">2)</td>
+                <td style="width: 355px">Issue of name transfer orders</td>
+                <td style="width: 300px">20 days from the date of receipt of application</td>
+            </tr>
+            <tr>
+                <td style="width: 75px;text-align: center">3)</td>
+                <td style="width: 355px">Receipt of application and issue of annual rental value certificates for any building</td>
+                <td style="width: 300px">at the information centre within 3 days from the date of application with remittance the required fees.</td>
+            </tr>
+
+        </tbody>
+    </table>
+</div>
+
+
+<div class="auto-container" style="margin-top:10px;">
+    <p>&nbsp;</p>
+    <p><strong>Note: </strong>All applications for effecting change of Name and application for issuing rental value certificates should be enclosed with Xerox copy of tax receipt of the Half year in which the application is made together with required fees.</p>
+    <br>
+    <p><strong>G E N E R A L:-</strong></p>
+    <p>1)If any applications received in connection with the civic administration will be acknowledged on receipt of application</p>
+    <br>
+    <p>2)If any delay in providing the above services are noticed due to any reason, the same will be informed and additional time requirement will be informed to the concerned persons.</p>
+    <br>
+    <p>3)All civic service matters will be rectified and replied within 30 days.</p>
+    <br>
+    <p>4)All petitions/Applications received at the information centers accepted in common, and are subject to adherence of with relevant Acts, and Rules made there under by Government issued then and there.</p>
+    <br>
+    <!-- <p><a href="wh-assets\tccdetails\citizencharter.pdf" target="_blank">CITIZENCHARTER</a> (Tamil Version)</p> -->
+    <br>
+    <br>
+    <br>
+</div><!-- .entry-content -->
+
+
+        </div>
+
+
+        <!-- main-footer -->
+        <footer class="main-footer">
+            <div class="footer-top-two">
+                <div class="auto-container">
+                    <div class="row clearfix">
+                        <div class="col-lg-4 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget links-widget">
+                                <div class="widget-title">
+                                    <h4>Useful Links</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="links-list clearfix">
+                                        <li><a href="https://www.tn.gov.in" target="_blank">Govt. of Tamil Nadu</a></li>
+                                        <li><a href="https://www.tn.gov.in/dept_profile.php?dep_id=MjE=" target="_blank">MAWS
+                                                Department</a></li>
+                                        <li><a href="https://www.tnurbantree.tn.gov.in/" target="_blank">Tamil Nadu
+                                                DMA</a></li>
+                                        <li><a href="https://tiruchirappalli.nic.in/" target="_blank">District
+                                                Collectorate</a></li>
+                                        <li><a href="https://www.tamilnadutourism.tn.gov.in/" target="_blank">Tamil Nadu
+                                                Tourism</a></li>
+                                        <li><a href="https://moef.gov.in/" target="_blank">MoEFCC Portal</a></li>
+                                        <li><a href="https://tnpcb.gov.in" target="_blank">Tamil Nadu PCB</a></li>
+                                        <li><a href="https://cpcb.nic.in/" target="_blank">Central PCB</a></li>
+                                        <li><a href="http://www.dipr.tn.gov.in/" target="_blank">Tamil Nadu DIPR</a>
+                                        </li>
+                                        <li><a href="https://smartcities.gov.in/" target="_blank">Smart Cities
+                                                Mission</a></li>
+                                    </ul>
+                                    <ul class="social-box clearfix">
+                                        <li>
+                                            <h5>Facebook</h5>
+                                            <a href="https://www.facebook.com/TrichyCorp" target="_blank"><i
+                                                    class="fab fa-facebook-f"></i><span>15k</span>Followers</a>
+                                        </li>
+                                        <li>
+                                            <h5>Twitter</h5>
+                                            <a href="https://www.twitter.com/TrichyCorp" target="_blank"><i
+                                                    class="fab fa-x-twitter"></i><span>10k</span>Followers</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-4 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget links-widget">
+                                <div class="widget-title">
+                                    <h4>Quick Links</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="links-list clearfix">
+                                        <li><a href="https://www.trichycorporation.gov.in/about">About Us</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/cityintroduction">Introduction</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/incumbancychart">Incumbancy Chart</a>
+                                        </li>
+                                        <li><a href="https://www.trichycorporation.gov.in/cityheritage">Heritage</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/budgetdetails">Budget Details</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/citizencharter">Citizen Charter</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/tender"> Active Tenders</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/cityhistory">History</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/landing/wardofficers">Ward Officers</a>
+                                        </li>
+                                        <li><a href="https://www.trichycorporation.gov.in/mapcity">City Map</a></li>
+                                    </ul>
+
+                                    <!-- hitwebcounter Code START -->
+                                    <div class="widget-title">
+                                        <h4>Visitors Count</h4>
+                                    </div>
+                                    <!-- hitwebcounter Code START -->
+                                    <a href="" target="">
+                                        <img src="https://hitwebcounter.com/counter/counter.php?page=10364299&style=0006&nbdigits=7&type=page&initCount=56154"
+                                            title="Counter Widget" Alt="Visit counter For Websites" border="0" /></a>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget contact-widget">
+                                <div class="widget-title">
+                                    <h4>Contact Info</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="info clearfix">
+                                        <li>
+                                            <a style="color: white">Location </a>
+                                            <p>Bharathidasan Salai, Cantonment,<br />Tiruchirappalli 620001</p>
+                                        </li>
+                                        <li>
+                                            <a style="color: white">Phone</a>
+                                            <p><a href="tel:1800-102-1994">0431-2415393</a></p>
+                                        </li>
+                                        <li>
+                                            <a style="color: white">Email</a>
+                                            <p><a href="mailto:commr.trichy@tn.gov.in">commr.trichy@tn.gov.in</a></p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom alternat-2">
+                <div class="auto-container">
+                    <div class="bottom-inner clearfix">
+                        <div class="copyright pull-left">
+                            <p>&copy; 2026 By <a href="https://www.trichycorporation.gov.in/">Tiruchirappalli
+                                    City Corporation</a>
+                                All Rights Reserved. </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- main-footer end -->
+        <!--Scroll to top-->
+        <button class="scroll-top scroll-to-target" data-target="html">
+            <span class="fas fa-angle-up"></span>
+        </button>
+    </div>
+    <!-- jequery plugins -->
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/popper.min.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/bootstrap.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script> -->
+
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/owl.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/wow.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/validation.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/jquery.fancybox.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/appear.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/scrollbar.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/jquery.nice-select.min.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/nav-tool.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/bxslider.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/isotope.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/jscripts/twitterwidgets.js"></script>
+
+    <script src="https://www.trichycorporation.gov.in/wh-assets/fontawesome/js/all.min.js"></script>
+
+
+
+    <!-- <script src="https://kit.fontawesome.com/fc2c9966ea.js"></script> -->
+
+    <!-- <script src="https://kit.fontawesome.com/05b56413b1.js" crossorigin="anonymous"></script> -->
+
+
+    <!-- <script src="https://kit.fontawesome.com/05b56413b1.js"
+        integrity="sha384-V36OyTcCbrnnkXpV7WNICK/JAlA1QxNaHSS/RxCfBaVMWbUjvpw78b+zfNxpe4L/"
+        crossorigin="anonymous"></script> -->
+
+    <script>
+        var baseURL = "https://www.trichycorporation.gov.in/";
+        var curDate = "2026-12-28";
+
+        $(function () {
+            $('html, body').animate({
+                scrollTop: $('#maincontent').offset().bottom
+            }, 'slow');
+        });
+    </script>
+
+
+
+    <!-- FastClick -->
+    <script src="https://www.trichycorporation.gov.in/gt-assets/vendors/fastclick/lib/fastclick.js"  type="text/javascript" ></script>
+<script src="https://www.trichycorporation.gov.in/gt-assets/vendors/nprogress/nprogress.js"  type="text/javascript" ></script>
+<script src="https://www.trichycorporation.gov.in/gt-assets/js/custom.js"  type="text/javascript" ></script>
+
+    <script>
+        var baseURL = "https://www.trichycorporation.gov.in/";
+        var curDate = "2026-12-28";
+        var doNotify = "no";
+        var msgdata = false;
+        var menuActive = "";
+    </script>
+
+    <script src="https://www.trichycorporation.gov.in/gt-assets/js/jscripts/myapp.js"  type="text/javascript" ></script>
+
+    <script type='text/javascript'>function zonaldesig(desigid)
+{
+    var url = baseURL + "landing/zonaladmins/" + desigid + "/" + $("input[name='zoneid']").val();
+    window.location.href = url;
+}
+
+function desigzone(zoneid)
+{
+    var url = baseURL + "landing/zonaladmins/" + $("input[name='desigid']").val() + "/" + zoneid + "#top";
+    window.location.href = url;
+}
+
+function desigzonenew(committeeid)
+{
+    var url = baseURL + "landing/committee/" + committeeid + "#top";
+    window.location.href = url;
+}
+
+function desigzonenewitm(zoneid)
+{
+    var url = baseURL + "landing/councillors/" + zoneid + "#top";
+    window.location.href = url;
+}</script>
+    <script type="text/javascript">
+        $(function () {
+            activateMenu();
+
+            if (doNotify == 'yes') {
+                swal({
+                    title: (msgdata.msgtype == "info" ? "Information" : "Attention!"),
+                    text: msgdata.msgtext,
+                    icon: (msgdata.msgtype == "info" ? "success" : "error"),
+                    timer: (msgdata.msgtype == "info" ? 1500 : 0)
+                });
+            }
+        });
+    </script>
+
+
+
+    <!--  -->
+
+    <!-- main-js -->
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/script.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/searchform.js"></script>
+
+
+
+    <script type='text/javascript'>function zonaldesig(desigid)
+{
+    var url = baseURL + "landing/zonaladmins/" + desigid + "/" + $("input[name='zoneid']").val();
+    window.location.href = url;
+}
+
+function desigzone(zoneid)
+{
+    var url = baseURL + "landing/zonaladmins/" + $("input[name='desigid']").val() + "/" + zoneid + "#top";
+    window.location.href = url;
+}
+
+function desigzonenew(committeeid)
+{
+    var url = baseURL + "landing/committee/" + committeeid + "#top";
+    window.location.href = url;
+}
+
+function desigzonenewitm(zoneid)
+{
+    var url = baseURL + "landing/councillors/" + zoneid + "#top";
+    window.location.href = url;
+}</script></body><!-- End of .page_wrapper -->
+
+</html>

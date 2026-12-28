@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="X-UA-Compatible" content="ie=edge">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<!-- <meta content="text/html; charset=UTF-8; X-Content-Type-Options=nosniff" http-equiv="Content-Type" /> -->
+<meta property="og:locale" content="en_IN" >
+<meta property="og:type" content="website" >
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:site_name" content="Coimbatore City Municipal Corporation">
+ <title>Coimbatore City Municipal Corporation</title>
+<meta name="facebook-domain-verification" content="jc3kfg5ztpdub5txkm734fjsw2xcto" />
+<meta http-equiv="X-UA-Compatible" content="IE=edge" >
+
+    <script async src="https://www.googletagmanager.com/gtag/js?id=UA-210206218-1"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+
+        function gtag() {
+            dataLayer.push(arguments);
+        }
+        gtag('js', new Date());
+        gtag('config', 'UA-210206218-1');
+    </script>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto%3A500" />
+    <link rel="stylesheet" href="https://ccmc.gov.in/style/main.css" data-minify="1" />
+    <link rel="stylesheet" href="https://ccmc.gov.in/sourse/jquery.fancybox.css" data-minify="1" />
+    <link rel="stylesheet" href="https://ccmc.gov.in/style/pagination.css" data-minify="1" />
+    <script src="https://ccmc.gov.in/jquery/d03.js" data-minify="1"></script>
+    <script src="https://ccmc.gov.in/jquery/jquery-1.11.3.min.js"></script>
+    <script type="text/javascript" src="https://ccmc.gov.in/jquery/jssor.slider-22.1.6.min.js"></script>
+    <script type="text/javascript" src="https://ccmc.gov.in/jquery/super-treadmill.js"></script>
+    <script type="text/javascript" src="https://ccmc.gov.in/jquery/ddaccordion.js"></script>
+    <script type="text/javascript">
+        ddaccordion.init({
+            headerclass: "submenuheader", //Shared CSS class name of headers group
+            contentclass: "submenu", //Shared CSS class name of contents group
+            revealtype: "click", //Reveal content when user clicks or onmouseover the header? Valid value: "click", "clickgo", or "mouseover"
+            mouseoverdelay: 200, //if revealtype="mouseover", set delay in milliseconds before header expands onMouseover
+            collapseprev: true, //Collapse previous content (so only one open at any time)? true/false 
+            defaultexpanded: [], //index of content(s) open by default [index1, index2, etc] [] denotes no content
+            onemustopen: true, //Specify whether at least one header should be open always (so never all headers closed)
+            animatedefault: false, //Should contents open by default be animated into view?
+            persiststate: true, //persist state of opened contents within browser session?
+            toggleclass: ["", ""], //Two CSS classes to be applied to the header when it's collapsed and expanded, respectively ["class1", "class2"]
+            togglehtml: ["suffix", "<img src='https://ccmc.gov.in/images/plus1.png' class='statusicon' />", "<img src='https://ccmc.gov.in/images/minus1.png' class='statusicon' />"], //Additional HTML added to the header when it's collapsed and expanded, respectively  ["position", "html1", "html2"] (see docs)
+            animatespeed: "fast", //speed of animation: integer in milliseconds (ie: 200), or keywords "fast", "normal", or "slow"
+            oninit: function(headers, expandedindices) { //custom code to run when headers have initalized
+                //do nothing
+            },
+            onopenclose: function(header, index, state, isuseractivated) { //custom code to run whenever a header is opened or closed
+                //do nothing
+            }
+        })
+    </script>
+    <script type="text/javascript" src="https://ccmc.gov.in/jquery/mixer.js"></script>
+    <script type="text/javascript" src="https://ccmc.gov.in/jquery/article_font.js"></script>
+    <link rel="shortcut icon" type="image/x-icon" href="https://ccmc.gov.in/images/favicon.ico" />
+    </noscript>
+    <script data-no-minify="1" data-cfasync="false">
+        (function(w, d) {
+            function a() {
+                var b = d.createElement("script");
+                b.async = !0;
+                b.src = "https://ccmc.gov.in/jquery/lazyload.1.0.5.min.js";
+                var a = d.getElementsByTagName("script")[0];
+                a.parentNode.insertBefore(b, a)
+            }
+            w.attachEvent ? w.attachEvent("onload", a) : w.addEventListener("load", a, !1)
+        })(window, document);
+    </script>
+
+    <div id="fb-root"></div>
+    <script>
+        (function(d, s, id) {
+            var js, fjs = d.getElementsByTagName(s)[0];
+            if (d.getElementById(id)) return;
+            js = d.createElement(s);
+            js.id = id;
+            js.src = "//connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v2.8";
+            fjs.parentNode.insertBefore(js, fjs);
+        }(document, 'script', 'facebook-jssdk'));
+    </script>
+    <script type="text/javascript" src="https://ccmc.gov.in/source/jquery.fancybox.js?v=2.1.5"></script>
+    <link rel="stylesheet" type="text/css" href="https://ccmc.gov.in/source/jquery.fancybox.css?v=2.1.5" media="screen" />
+    <script type="text/javascript">
+        $(document).ready(function() {
+            $('.fancybox').fancybox();
+            $("#fancybox-manual-a").click(function() {
+                $.fancybox.open('1_b.jpg');
+            });
+            $("#fancybox-manual-b").click(function() {
+                $.fancybox.open({
+                    href: 'iframe.html',
+                    type: 'iframe',
+                    padding: 5
+                });
+            });
+            $("#fancybox-manual-c").click(function() {
+                $.fancybox.open([{
+                    href: '1_b.jpg',
+                    title: 'My title'
+                }, {
+                    href: '2_b.jpg',
+                    title: '2nd title'
+                }, {
+                    href: '3_b.jpg'
+                }], {
+                    helpers: {
+                        thumbs: {
+                            width: 75,
+                            height: 50
+                        }
+                    }
+                });
+            });
+        });
+    </script>
+    <script type="text/javascript" src="https://ccmc.gov.in/jquery/nivo.js"></script>
+    <script>
+        $(document).ready(function() {
+
+            $('#fadeMe').EzFade({
+                height: '400'
+            });
+
+        });
+    </script>
+    <script>
+/* Mask jQuery version so jQuery && jQuery.fn && jQuery.fn.jquery doesn’t reveal it */
+    (function () {
+    function mask() {
+        var $ = window.jQuery || window.$;
+        if (!$ || !$.fn) return;
+        try {
+        Object.defineProperty($.fn, 'jquery', {
+            configurable: true,
+            enumerable: false,
+            get: function () { return undefined; }
+        });
+        } catch (e) {
+        try { delete $.fn.jquery; } catch (_) {}
+        $.fn.jquery = undefined;
+        }
+    }
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', mask);
+    } else {
+        mask();
+    }
+    })();
+    </script>
+
+</head>
+<body class="home page-template-default page page-id-26 wpb-js-composer js-comp-ver-5.0.1 vc_responsive boxed_bg_image_default page-parent header-layout-2 ">
+    <div id="articlepxfontsize1">
+        <div id="page" class="site">
+            <div class="header-wrapper">
+                <header id="header" class="site-header sticky-menu-header">
+                    <div class="header-top" id="header-hide">
+                        <div class="fullheader">
+                            <div class="">
+                                <div class="col-md-8 header-left">
+                                    <div class="site-top-bar-text">
+                                        <ul>
+                                            <li><i class="fa fa-clock-o"></i>MON - FRI : 10 am - 05.45 pm</li>
+                                            <li><i class="fa fa-phone"></i>+91 - 422 - 2390261, 2390262, 2390263</li>
+                                            <li><i class="fa fa-envelope-o"></i><a href="mailto:commr.coimbatore@tn.gov.in">commr.coimbatore@tn.gov.in</a></li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="col-md-4 header-right">
+                                    <div id="site-navigation-top-bar" class="top-bar-navigation"><!-- <div class="doms"><a href="#" style="color:#FFFFFF;"><i class="fa fa-user" style="color:#FFFFFF;padding:0;margin:0;"></i> OFFICERS LOGIN</a></div> -->
+                                                                                <ul>
+                                            <div class="weather">
+                                                <h2><img src="https://ccmc.gov.in/img/weather/214.png"></h2>
+                                                <p>
+                                                <div class="tooltipqaz">Weather
+                                                    <span class="tooltiptext"><!-- weather widget start -->
+                                                        <div id="m-booked-weather-bl250-84577">
+                                                            <div class="booked-wzs-250-175 weather-customize" style="background-color:#137AE9;width:250px;" id="width1">
+                                                                <div class="booked-wzs-250-175_in">
+                                                                    <div class="booked-wzs-250-175-data">
+                                                                        <div class="booked-wzs-250-175-left-img wrz-18"> <a target="_blank" href="http://www.booked.net/"> <img src="//s.bookcdn.com/images/letter/logo.gif" alt="www.booked.net/" /> </a> </div>
+                                                                        <div class="booked-wzs-250-175-right">
+                                                                            <div class="booked-wzs-day-deck">
+                                                                                <div class="booked-wzs-day-val">
+                                                                                    <div class="booked-wzs-day-number"><span class="plus">+</span>32</div>
+                                                                                    <div class="booked-wzs-day-dergee">
+                                                                                        <div class="booked-wzs-day-dergee-val">&deg;</div>
+                                                                                        <div class="booked-wzs-day-dergee-name">C</div>
+                                                                                    </div>
+                                                                                </div>
+                                                                                <div class="booked-wzs-day">
+                                                                                    <div class="booked-wzs-day-d">H: <span class="plus">+</span>32&deg;</div>
+                                                                                    <div class="booked-wzs-day-n">L: <span class="plus">+</span>24&deg;</div>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div class="booked-wzs-250-175-info">
+                                                                                <div class="booked-wzs-250-175-city smolest">Coimbatore </div>
+                                                                                <div class="booked-wzs-250-175-date">Thursday, 23 November</div>
+                                                                                <div class="booked-wzs-left"> <span class="booked-wzs-bottom-l">See 7-Day Forecast</span> </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </div> <a target="_blank" href="http://www.booked.net/weather/coimbatore-38055">
+                                                                        <table cellpadding="0" cellspacing="0" class="booked-wzs-table-250">
+                                                                            <tr>
+                                                                                <td>Fri</td>
+                                                                                <td>Sat</td>
+                                                                                <td>Sun</td>
+                                                                                <td>Mon</td>
+                                                                                <td>Tue</td>
+                                                                                <td>Wed</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td class="week-day-ico">
+                                                                                    <div class="wrz-sml wrzs-18"></div>
+                                                                                </td>
+                                                                                <td class="week-day-ico">
+                                                                                    <div class="wrz-sml wrzs-18"></div>
+                                                                                </td>
+                                                                                <td class="week-day-ico">
+                                                                                    <div class="wrz-sml wrzs-18"></div>
+                                                                                </td>
+                                                                                <td class="week-day-ico">
+                                                                                    <div class="wrz-sml wrzs-18"></div>
+                                                                                </td>
+                                                                                <td class="week-day-ico">
+                                                                                    <div class="wrz-sml wrzs-18"></div>
+                                                                                </td>
+                                                                                <td class="week-day-ico">
+                                                                                    <div class="wrz-sml wrzs-18"></div>
+                                                                                </td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td class="week-day-val"><span class="plus">+</span>32&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>32&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>28&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>25&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>25&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>24&deg;</td>
+                                                                            </tr>
+                                                                            <tr>
+                                                                                <td class="week-day-val"><span class="plus">+</span>21&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>22&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>22&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>20&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>20&deg;</td>
+                                                                                <td class="week-day-val"><span class="plus">+</span>21&deg;</td>
+                                                                            </tr>
+                                                                        </table>
+                                                                    </a>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <script type="text/javascript">
+                                                            var css_file = document.createElement("link");
+                                                            css_file.setAttribute("rel", "stylesheet");
+                                                            css_file.setAttribute("type", "text/css");
+                                                            css_file.setAttribute("href", 'https://s.bookcdn.com/css/w/booked-wzs-widget-275.css?v=0.0.1');
+                                                            document.getElementsByTagName("head")[0].appendChild(css_file);
+
+                                                            function setWidgetData(data) {
+                                                                if (typeof(data) != 'undefined' && data.results.length > 0) {
+                                                                    for (var i = 0; i < data.results.length; ++i) {
+                                                                        var objMainBlock = document.getElementById('m-booked-weather-bl250-84577');
+                                                                        if (objMainBlock !== null) {
+                                                                            var copyBlock = document.getElementById('m-bookew-weather-copy-' + data.results[i].widget_type);
+                                                                            objMainBlock.innerHTML = data.results[i].html_code;
+                                                                            if (copyBlock !== null) objMainBlock.appendChild(copyBlock);
+                                                                        }
+                                                                    }
+                                                                } else {
+                                                                    alert('data=undefined||data.results is empty');
+                                                                }
+                                                            }
+                                                        </script>
+                                                        <script type="text/javascript" charset="UTF-8" src="https://widgets.booked.net/weather/info?action=get_weather_info&ver=6&cityID=38055&type=3&scode=2&ltid=3458&domid=w209&anc_id=31555&cmetric=1&wlangID=1&color=137AE9&wwidth=250&header_color=ffffff&text_color=333333&link_color=08488D&border_form=1&footer_color=ffffff&footer_text_color=333333&transparent=0"></script><!-- weather widget end -->
+                                                    </span>
+                                                </div>
+                                                </p>
+                                            </div>
+                                            <div class="minekarts">
+                                                <div class="plg_fa_karmany">
+                                                    <span class="plg_fa_karmany_mas"><a style="font-size:14px;" title="zoom in" href="javascript:modify_size('articlepxfontsize',1,'1')">+A</a></span>
+                                                    <span class="plg_fa_karmany_igual"><a style="font-size:14px;" class="active" title="normal" href="javascript:modify_size('articlepxfontsize',0,'1')">A</a></span>
+                                                    <span class="plg_fa_karmany_menos"><a style="font-size:14px;" title="zoom out" href="javascript:modify_size('articlepxfontsize',-1,'1')">-A</a></span>
+                                                </div>
+                                            </div>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="kji" style="display:none;">
+                        <div class="zillatopstart">
+                            <div class="zillatopfull">
+                                <div class="zillatop">
+                                    <IFRAME NAME="" SRC="https://payment.ccmc.gov.in/login.asp" WIDTH="900" border="0" frameborder="0" scrolling="no" style="margin:3px 0 3px 0; overflow:hidden;"></IFRAME>
+
+
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="header-main">
+                        <div class="containerz">
+                            <div class="rowz">
+                                <div class="col-md-12 columns">
+                                    <div class="header-left" style="width: 100%;">
+                                        <div class="col-xs-3 col-sm-3">
+                                            <img src="https://ccmc.gov.in/img/upload/2026v1.jpeg" style="width:100px;float: right;">
+                                        </div>
+                                        <div class="site-logo col-xs-6 col-sm-6" style="text-align: center;">
+                                            <a href="https://ccmc.gov.in/"> <img src="https://ccmc.gov.in/images/logo.png" alt="ccmc" title="Coimbatore City Municipal Corporation" class="site-logo-image" /> </a>
+                                        </div>
+                                        <div class="col-xs-3 col-sm-3">
+                                            <img src="https://ccmc.gov.in/img/upload/2026v2.jpeg" style="width:100px;float: left;">
+                                        </div>
+                                    </div>
+                                    <div class="header-right" style="float:left;">
+                                        <div class="main-menu-wrap">
+
+                                            <div id="main-menu">
+                                                <div class="sticky-logo" style="left: inherit;">
+                                                    <div class="col-xs-3 col-sm-3">
+                                                        <img src="https://ccmc.gov.in/img/upload/2026v1.jpeg" style="width:76px;float: right;">
+                                                    </div>
+                                                    <div class="site-logo col-xs-6 col-sm-6" style="text-align: center;">
+                                                        <a href="https://ccmc.gov.in/">
+                                                            <img src="https://ccmc.gov.in/images/logo.png" alt="ccmc" title="Coimbatore City Municipal Corporation" class="site-logo-image" style="width: 200px;margin-top: 20px;" /> </a>
+                                                    </div>
+                                                    <div class="col-xs-3 col-sm-3">
+                                                        <img src="https://ccmc.gov.in/img/upload/2026v2.jpeg" style="width:73px;float: left;">
+                                                    </div>
+                                                </div>
+                                                <div id="yesmobile">
+                                                    <div class="col-xs-3 col-sm-3"><img src="https://ccmc.gov.in/img/upload/2026v1.jpeg" style="width:76px;float: right;"></div>
+                                                    <div class="site-logo col-xs-6 col-sm-6" style="text-align: center;">
+                                                        <a href="https://ccmc.gov.in/"> <img src="https://ccmc.gov.in/images/logo.png" alt="ccmc" title="Coimbatore City Municipal Corporation" class="site-logo-image" style="width: 200px;margin-top: 20px;" /> </a>
+                                                    </div>
+                                                    <div class="col-xs-3 col-sm-3"><img src="https://ccmc.gov.in/img/upload/2026v2.jpeg" style="width:73px;float: left;"></div>
+                                                </div>
+                                                <div class="header-actions header">
+                                                    <ul>
+                                                        <li class="toggle-menu-mobile hidden-md hidden-lg"> <a href="#" class="toggle-menu-mobile-button tools_button"> <span class="tools_button_icon"><span class="lnr lnr-menu" aria-hidden="true"></span></span> </a></li>
+                                                        <li id="sehi" class="search-button dropdown header-dropdown"> <a class="tools_button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false" href="javascript:void(0)"> <span class="tools_button_icon">
+                                                                    <p class="searchy"> SEARCH </p>
+                                                                    <span class="lnr lnr-magnifier" aria-hidden="true"></span>
+                                                                </span> </a>
+                                                            <div id="header-search-form" class="dropdown-menu" data-dropdown-content>
+                                                                <form class="search-form" method="post" action="https://ccmc.gov.in/index.php/home/action">
+                                                                    <input type="search" name="search" placeholder="Search here..." value="" class="search-field">
+                                                                    <button type="submit" class="search-submit"><i class="lnr lnr-arrow-right"></i>
+                                                                    </button>
+                                                                </form>
+                                                            </div>
+                                                        </li>
+                                                    </ul>
+                                                </div>
+
+                                                <div id="menu-wrapper">
+                                                    <ul class="navz">
+                                                    <li><a href="https://ccmc.gov.in/">Home</a></li>
+
+
+<li>
+<a href="#">Administration +</a>
+<div class="position_div">
+    <div class="navz-column">
+    <ul>
+    <li class="orange"><span style="font-size:22px;">&raquo;</span> Officials</li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/secretary-to-government">Secretary to Government</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/commissioner-of-municipal-administration">Commissioner Of Municipal Administration</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/commissioner">Commissioner</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/deputy-commissioner">Deputy Commissioner</a></li>
+        </ul></div>
+    <div class="navz-column">
+    <ul>
+    <li class="orange"><span style="font-size:22px;">&raquo;</span> Asst.Commissioner</li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/assistant-commissioner-personnel">Assistant Commissioner Personnel</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/assistant-commissioner-accounts">Assistant Commissioner Accounts</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/assistant-commissioner-revenue">Assistant Commissioner Revenue</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/zonal-assistant-commissioners">Zonal Assistant Commissioners</a></li>
+        </ul></div>
+    <div class="navz-column">
+    <ul>
+    <li class="orange"><span style="font-size:22px;">&raquo;</span> Head of Departments</li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/executive-engineer-planning">Executive Engineer (Planning)</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/city-health-officer">City Health Officer</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/city-engineer">City Engineer</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/aoengineerjnnurm">A.O.Engineer(Jnnurm)</a></li>
+        </ul></div>
+    <div class="navz-column">
+    <ul>
+    <li class="orange"><span style="font-size:22px;">&raquo;</span> Head of Departments</li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/corporation-educational-officer">Corporation Educational Officer</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/account-officer-main-office">Account Officer (Main office)</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/council-secretary">Council Secretary</a></li>
+            <li><a href="https://ccmc.gov.in/index.php/mainadministration/public-relation-officer">Public Relation Officer</a></li>
+        </ul></div>
+</div></li>
+<li>
+    <a href="#">Departments +</a>
+    <div class="position_div">
+        <div class="navz-column">
+            <ul>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/engineering">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> ENGINEERING</li>
+                    </a>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/water-supply">Water Supply</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/ugd">UGD</a></li>
+                                                        <a href="https://ccmc.gov.in/index.php/cat-department/accounts">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> ACCOUNTS</li>
+                    </a>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/accounts-general">Accounts General</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/account-water-supply">Account Water Supply</a></li>
+                                                </ul>
+        </div> 
+
+        <!-- Repeat similar blocks for other sets of categories -->
+        <div class="navz-column">
+            <ul>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/public-health">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> PUBLIC HEALTH</li>
+                    </a>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/maternal-and-child-health-care">Maternal & Child Health Care</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/dispensaries">Dispensaries</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/births-and-deaths">Births and Deaths</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/licensing-of-offensive-trades">Licensing of Offensive Trades</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/zoo">Zoo</a></li>
+                                                </ul>
+        </div> 
+
+        <!-- Repeat similar blocks for other sets of categories -->
+        <div class="navz-column">
+            <ul>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/education">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> EDUCATION</li>
+                    </a>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/jnnurm">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> JNNURM</li>
+                    </a>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/smart-city">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> SMART CITY</li>
+                    </a>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/legal-wing">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> Legal Wing</li>
+                    </a>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/town-planning-tpo">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> Town Planning (TPO)</li>
+                    </a>
+                            </ul>
+        </div>  
+
+        <!-- Repeat similar blocks for other sets of categories -->
+        <div class="navz-column">
+            <ul>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/e-gov">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> E gov</li>
+                    </a>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/revenue">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> Revenue</li>
+                    </a>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/waste-management">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> Waste Management</li>
+                    </a>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/pro">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> PRO</li>
+                    </a>
+                                    <a href="https://ccmc.gov.in/index.php/cat-department/council_wing_work_details">
+                        <li class="orange"><span style="font-size:22px;">&raquo;</span> Council</li>
+                    </a>
+                            </ul>
+        </div>
+
+    </div>
+</li>
+	
+<li><a href="#">Council +</a>
+<div class="position_div"> 
+<div class="navz-column"><ul>
+
+<li class="orange"><a href="https://ccmc.gov.in/index.php/createpage/honorable-mayor">Mayor</a></li>
+<li class="orange"><a href="https://ccmc.gov.in/index.php/createpage/deputy-mayor">Deputy Mayor</a></li>
+<li class="orange"><a href="https://ccmc.gov.in/img/upload/CCMC_COUNCILORS_LIST.pdf" target="_blank"> Councilors</a></li>
+<li class="orange"><a href="https://ccmc.gov.in/index.php/createpage/committees">Committees</a></li>
+
+</ul>
+</div>  
+</div>
+</li>
+<li>
+    <a href="#">Civic services +</a>
+    <div class="position_div"> 
+        <div class="navz-column">
+            <ul>
+                 
+                    <li><a href="https://tnurbanepay.tn.gov.in/">Online Tax Payment</a></li>
+                 
+                    <li><a href="http://27.100.26.138/">Birth Certificate</a></li>
+                 
+                    <li><a href="http://27.100.26.138/death-certificate">Death Certificate</a></li>
+                            </ul>
+        </div>  
+
+        <!-- Repeat similar blocks for other sets of civic services -->
+        <div class="navz-column">
+            <ul> 
+                 
+                    <li><a href="http://grievance.smartccmc.com/">Post a Grievance</a></li>
+                 
+                    <li><a href="https://tnurbanepay.tn.gov.in/">Building Plan Submission</a></li>
+                 
+                    <li><a href=" https://ccmc.gov.in/download-application-form ">Download Forms</a></li>
+                            </ul>
+        </div>  
+
+        <!-- Repeat similar blocks for other sets of civic services -->
+        <div class="navz-column">
+            <ul>
+                  
+                    <li><a href="https://ccmc.gov.in/citizen-home">FAQ</a></li>
+                  
+                    <li><a href="https://ccmc.gov.in/img/upload/ABCD_-_Street_List.pdf ">A-B-C-D Zone Separation Street list</a></li>
+                            </ul>
+        </div>  
+
+        <!-- Repeat similar blocks for other sets of civic services -->
+        <div class="navz-column">
+            <ul>
+                            </ul>
+        </div>
+    </div>
+</li>
+
+
+<li><a href="https://ccmc.gov.in/index.php/contact-us">Contact Us </a></li>
+
+</ul>
+
+</div>
+
+
+
+
+</div></div>
+</div>
+</div></div></div></div> 
+
+<div class="header-top" id="android-header-hide">
+<div class="fullheader">
+<div class="">
+<div class="col-md-8 header-left"><div class="site-top-bar-text">
+<ul>
+<li><i class="fa fa-clock-o"></i>MON - SAT : 10 am - 05.45 pm</li>
+<li><i class="fa fa-phone"></i>+91 - 422 - 2390261, 2390262, 2390263</li>
+<li><i class="fa fa-envelope-o"></i><a href="mailto:commr.coimbatore@tn.gov.in">commr.coimbatore@tn.gov.in</a></li>
+</ul>
+</div></div>
+<div class="col-md-4 header-right">
+<div id="site-navigation-top-bar" class="top-bar-navigation">
+<div class="doms"><a href="#" style="color:#FFFFFF;"><i class="fa fa-user" style="color:#FFFFFF;padding:0;margin:0;"></i> OFFICERS LOGIN</a></div>
+
+<ul>
+<div class="weather"><!--<h2><img src="https://ccmc.gov.in/img/weather/192.png"></h2><p>28</p>
+<span class="location-temp-degree">o</span><span>C</span>-->
+<h2><img src="https://ccmc.gov.in/img/weather/214.png"></h2>
+<p>
+<div class="tooltipqaz">Weather
+  <span class="tooltiptext"><!-- weather widget start --><div id="m-booked-weather-bl250-84577"> <div class="booked-wzs-250-175 weather-customize" style="background-color:#137AE9;width:250px;" id="width1"> <div class="booked-wzs-250-175_in"> <div class="booked-wzs-250-175-data"> <div class="booked-wzs-250-175-left-img wrz-18"> <a target="_blank" href="http://www.booked.net/"> <img src="//s.bookcdn.com/images/letter/logo.gif" alt="www.booked.net/" /> </a> </div> <div class="booked-wzs-250-175-right"> <div class="booked-wzs-day-deck"> <div class="booked-wzs-day-val"> <div class="booked-wzs-day-number"><span class="plus">+</span>32</div> <div class="booked-wzs-day-dergee"> <div class="booked-wzs-day-dergee-val">&deg;</div> <div class="booked-wzs-day-dergee-name">C</div> </div> </div> <div class="booked-wzs-day"> <div class="booked-wzs-day-d">H: <span class="plus">+</span>32&deg;</div> <div class="booked-wzs-day-n">L: <span class="plus">+</span>24&deg;</div> </div> </div> <div class="booked-wzs-250-175-info"> <div class="booked-wzs-250-175-city smolest">Coimbatore </div> <div class="booked-wzs-250-175-date">Thursday, 23 November</div> <div class="booked-wzs-left"> <span class="booked-wzs-bottom-l">See 7-Day Forecast</span> </div> </div> </div> </div> <a target="_blank" href="http://www.booked.net/weather/coimbatore-38055"> <table cellpadding="0" cellspacing="0" class="booked-wzs-table-250"> <tr> <td>Fri</td> <td>Sat</td> <td>Sun</td> <td>Mon</td> <td>Tue</td> <td>Wed</td> </tr> <tr> <td class="week-day-ico"><div class="wrz-sml wrzs-18"></div></td> <td class="week-day-ico"><div class="wrz-sml wrzs-18"></div></td> <td class="week-day-ico"><div class="wrz-sml wrzs-18"></div></td> <td class="week-day-ico"><div class="wrz-sml wrzs-18"></div></td> <td class="week-day-ico"><div class="wrz-sml wrzs-18"></div></td> <td class="week-day-ico"><div class="wrz-sml wrzs-18"></div></td> </tr> <tr> <td class="week-day-val"><span class="plus">+</span>32&deg;</td> <td class="week-day-val"><span class="plus">+</span>32&deg;</td> <td class="week-day-val"><span class="plus">+</span>28&deg;</td> <td class="week-day-val"><span class="plus">+</span>25&deg;</td> <td class="week-day-val"><span class="plus">+</span>25&deg;</td> <td class="week-day-val"><span class="plus">+</span>24&deg;</td> </tr> <tr> <td class="week-day-val"><span class="plus">+</span>21&deg;</td> <td class="week-day-val"><span class="plus">+</span>22&deg;</td> <td class="week-day-val"><span class="plus">+</span>22&deg;</td> <td class="week-day-val"><span class="plus">+</span>20&deg;</td> <td class="week-day-val"><span class="plus">+</span>20&deg;</td> <td class="week-day-val"><span class="plus">+</span>21&deg;</td> </tr> </table> </a> </div></div> </div><script type="text/javascript"> var css_file=document.createElement("link"); css_file.setAttribute("rel","stylesheet"); css_file.setAttribute("type","text/css"); css_file.setAttribute("href",'https://s.bookcdn.com/css/w/booked-wzs-widget-275.css?v=0.0.1'); document.getElementsByTagName("head")[0].appendChild(css_file); function setWidgetData(data) { if(typeof(data) != 'undefined' && data.results.length > 0) { for(var i = 0; i < data.results.length; ++i) { var objMainBlock = document.getElementById('m-booked-weather-bl250-84577'); if(objMainBlock !== null) { var copyBlock = document.getElementById('m-bookew-weather-copy-'+data.results[i].widget_type); objMainBlock.innerHTML = data.results[i].html_code; if(copyBlock !== null) objMainBlock.appendChild(copyBlock); } } } else { alert('data=undefined||data.results is empty'); } } </script> <script type="text/javascript" charset="UTF-8" src="https://widgets.booked.net/weather/info?action=get_weather_info&ver=6&cityID=38055&type=3&scode=2&ltid=3458&domid=w209&anc_id=31555&cmetric=1&wlangID=1&color=137AE9&wwidth=250&header_color=ffffff&text_color=333333&link_color=08488D&border_form=1&footer_color=ffffff&footer_text_color=333333&transparent=0"></script><!-- weather widget end --></span>
+</div>
+</p>
+</div>
+<div class="minekarts">
+<div class="plg_fa_karmany">
+<span class="plg_fa_karmany_mas"><a style="font-size:14px;" title="zoom in" href="javascript:modify_size('articlepxfontsize',1,'1')">+A</a></span>
+<span class="plg_fa_karmany_igual"><a style="font-size:14px;" class="active" title="normal" href="javascript:modify_size('articlepxfontsize',0,'1')">A</a></span>
+<span class="plg_fa_karmany_menos"><a style="font-size:14px;" title="zoom out" href="javascript:modify_size('articlepxfontsize',-1,'1')">-A</a></span>
+</div>
+</div>
+
+</ul>
+</div>
+</div></div></div></div>
+<div class="newmarqfull">
+<div class="newmarq">
+<div id="bestofferpart">
+<div class="ticker1 modern-ticker mt-round"><div class="mt-body">
+<div class="mt-label"> News Updates </div><div class="mt-news">
+<ul>
+    <li>
+        <a href="#" target="_self">
+            whatsapp grievance - 8190000200        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+        <li>
+        <a href="https://ccmc.gov.in/img/upload/Ward Delimitation 2d document.pdf" target="_self">
+            WARD DELIMITATION FORMAT 2D        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+        <li>
+        <a href="https://ccmc.gov.in/wardmap.html" target="_self">
+            Know Your Zone & Ward        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+        <li>
+        <a href="https://ccmc.gov.in/img/upload/10_Appendix%20FINAL%20IEE%20Coimbatore%20Sewerage.pdf" target="_self">
+            TNUFIP-T3- UGSS to 4 added areas in Coimbatore- Draft IEE        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+        <li>
+        <a href="https://ccmc.gov.in/img/upload/RTI-2005_APIO,PIO,_Appellate_Authority_-_Revised_Order.pdf" target="_self">
+            RTI-Organizational Structure CCMC Revised_Order        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+        <li>
+        <a href="https://ccmc.gov.in/img/upload/Property_Tax_-_Top_Defualters_List1.pdf " target="_self">
+            Top Defualters List        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+        <li>
+        <a href="http://ccmc.gov.in/img/upload/Complete_streets_policy1.pdf " target="_self">
+            Complete streets policy        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+        <li>
+        <a href="http://ccmc.gov.in/img/upload/Parking_Policy,_Strategy_Action_plan1.pdf " target="_self">
+            Parking Policy        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+        <li>
+        <a href="https://ccmc.gov.in/img/upload/Comprehensive_road_street_design_guidelines.pdf" target="_self">
+            Comprehensive-road,street design-guidelines        </a>
+        <span><img src="https://ccmc.gov.in/images/newg.gif" alt="New"></span>
+    </li>
+    </ul>
+
+</div></div>
+</div>
+</div>
+</div>
+</div>
+
+</header></div><div class="just-wraper"></div><div><div class="site-inner container"> <a class="skip-link screen-reader-text" href="#content">Skip to content</a><div id="content" class="site-content">
+    <div class="row">
+        <div id="primary" class="content-area col-xs-12">
+            <main id="main" class="site-main" role="main">
+                <article id="post-26" class="post-26 page type-page status-publish hentry">
+                    <div class="entry-content">
+                        <div data-vc-full-width="true" data-vc-full-width-init="false" data-vc-stretch-content="true" class="">
+                            <div>
+                                
+                                <section class="page-header has-bg-img text-" style="background:#f5f5f5 url(images/page-title.jpg) repeat center center;margin:0 0 4px 0;">
+                                    <div class="container">
+                                        <div class="breadcrumb">
+                                            <a href="https://ccmc.gov.in/">Home</a>
+                                            <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+                                            <a></a>
+                                            <i class="fa fa-long-arrow-right" aria-hidden="true"></i>
+                                            <span class="current"></span>
+                                        </div>
+                                    </div>
+                                </section>
+
+                                <div class="site-inner container" style="width:100%;">
+                                    <a class="skip-link screen-reader-text" href="#content">Skip to content</a>
+
+                                    <h1 style="text-align:center;"></h1>
+
+                                    <div class="row"> <div class="col-lg-12 col-md-12 col-sm-12 col-xs-12"> <div class="cart-info"> <table class="table table-striped table-bordered" border="0"> <tbody> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/ongoingdate.asp" target="_blank">Ongoing Works</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/ongoingworksbywarddate1.asp" target="_blank">Ongoing Works By Ward</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmCompletedWorks.asp" target="_blank">Completed Works</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/completedworksbywarddate.asp" target="_blank">Completed Works By Ward</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmfinyearwisecompletedworks.asp" target="_blank">Completed Works By Financial Year</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmGenAbsractListdate.asp" target="_blank">General Abstract</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmAeJeWorks.asp" target="_blank">Works By AE / JE</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmDetailedDevelopmentWorks.asp" target="_blank">Detailed Work Report</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmWorkAbstract.asp" target="_blank">Detailed Work Abstract</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/repDateWiseReport.asp" target="_blank">Ongoing Works Entry - Between Date </a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmBillPendingCompleted.asp" target="_blank">Bill - Detailed Report</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmTenderAllotView.asp" target="_blank">Tender Results</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmTenderView.asp" target="_blank">Tender Announcement</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmCSanction.asp" target="_blank">C - Sanction Details</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/DwnldForms/Eng section/List-of-contractors-2020-2021.pdf" target="_blank">List of Registered Contractors</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmjnnurm.asp" target="_blank">JNNURM</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/DwnldForms/List of Plumbers 2019-2020.pdf" target="_blank">Plumbers List</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmCompletedWorks1.asp" target="_blank">Completed Works Before 2005-2006</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommrDevWorkAbstract.asp" target="_blank">Devlopment Works Abstract for Current Financial Year</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommrTsanAbstract.asp" target="_blank">'A' Sanction approved- 'T' Sanction Not Approved(More than 14 days)</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommrTendernotAbstract.asp" target="_blank">'T' Sanction Approved Tender Date Not Updated(More than 21 Days)</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommCSanAbstract.asp" target="_blank">Tender Date Updated and 'C' Sanction Not Approved(More than 30 Days)</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommDate.asp" target="_blank">Date of 'C' Sanction Approved but Date of Intimation Not Updated(More than 14 Days)</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommDateAgg.asp" target="_blank">Date of Intimation Completed but Date of Agreement not Completed (More than 14 Days)</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommDateWorkorder.asp" target="_blank">Date of Agreement Completed but Date of work order Not Updated(More than 14 Days)</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommDateWorkStarted.asp" target="_blank">Date of work order Completed but Work not started (More than 14 Days)</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frminspection.asp" target="_blank">Inspection Report</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/frmBudgetmaster.asp" target="_blank">2013-2014 & 2014-2015 Budget committee Action Taken Details</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmCommrAsancAbstract.asp" target="_blank">Development Work Progress </a></td> <td class="name"><a href="https://ccmc.gov.in/ptax_uat/index.php" target="_blank">Android Development Work </a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmAEdateselect.asp" target="_blank">AE/JE's Wise Morethan 15 days work not updated Details </a></td> <td class="name"><a href="#" target="_blank">-</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmRoadSelection.asp" target="_blank">Road Work Details </a></td> <td class="name"><a href="https://payment.ccmc.gov.in/checklist" target="_blank">Toilet Inspection</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/frmSchoolLogin.asp" target="_blank">School Work Module </a></td> <td class="name"><a href="#" target="_blank">-</a></td> </tr> <tr> <td class="name"><a href="https://payment.ccmc.gov.in/repcommr.asp" target="_blank">Commissioner Review Reports</a></td> <td class="name"><a href="https://payment.ccmc.gov.in/DwnldForms/Service Standards.pdf" target="_blank">Service Standards</a></td> </tr> </tbody> </table> </div> </div> </div>
+                                    <div class="rhsnommoc"></div>
+                                    <div class="clearfix"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </article>
+            </main>
+        </div>
+    </div>
+</div>
+
+<div class="urundaimynommoc">
+    </div><div id="mobile_menu_wrapper_overlay"></div>
+		
+<div id="mobile_menu_wrapper" class="hidden-md hidden-lg">		
+<ul id="menu-main-menu-1" class="mobile-main-menu accordion-menu">
+<li id="accordion-menu-item-3494" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-home current-menu-item page_item page-item-26 current_page_item current-menu-ancestor current-menu-parent current_page_parent current_page_ancestor menu-item-has-children active has-sub"><a href="https://www.ccmc.gov.in/" class=" current ">Home</a> </li>
+<li id="accordion-menu-item-3484" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children  has-sub"><a href="#" class="">Administration </a> <span class="arrow"></span>
+<ul class="sub-menu">
+<li class="mayorlin"><span style="font-size:22px;">&raquo;</span>Officials</li><li><a href="https://ccmc.gov.in/index.php/mainadministration/secretary-to-government">Secretary to Government</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/commissioner-of-municipal-administration">Commissioner Of Municipal Administration</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/commissioner">Commissioner</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/deputy-commissioner">Deputy Commissioner</a></li><li class="mayorlin"><span style="font-size:22px;">&raquo;</span>Asst.Commissioner</li><li><a href="https://ccmc.gov.in/index.php/mainadministration/assistant-commissioner-personnel">Assistant Commissioner Personnel</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/assistant-commissioner-accounts">Assistant Commissioner Accounts</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/assistant-commissioner-revenue">Assistant Commissioner Revenue</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/zonal-assistant-commissioners">Zonal Assistant Commissioners</a></li><li class="mayorlin"><span style="font-size:22px;">&raquo;</span>Head of Departments</li><li><a href="https://ccmc.gov.in/index.php/mainadministration/executive-engineer-planning">Executive Engineer (Planning)</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/city-health-officer">City Health Officer</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/city-engineer">City Engineer</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/aoengineerjnnurm">A.O.Engineer(Jnnurm)</a></li><li class="mayorlin"><span style="font-size:22px;">&raquo;</span>Head of Departments</li><li><a href="https://ccmc.gov.in/index.php/mainadministration/corporation-educational-officer">Corporation Educational Officer</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/account-officer-main-office">Account Officer (Main office)</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/council-secretary">Council Secretary</a></li><li><a href="https://ccmc.gov.in/index.php/mainadministration/public-relation-officer">Public Relation Officer</a></li>
+</ul>
+</li>
+
+<li id="accordion-menu-item-3474" class="menu-item menu-item-type-post_type_archive menu-item-object-service menu-item-has-children has-sub">
+    <a href="#" class="">Departments</a> <span class="arrow"></span>
+    
+    <ul class="sub-menu">
+         
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/engineering"> ENGINEERING</a></li>
+                                        <li><a href="https://ccmc.gov.in/index.php/department/water-supply">Water Supply</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/ugd">UGD</a></li>
+                     
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/accounts"> ACCOUNTS</a></li>
+                                        <li><a href="https://ccmc.gov.in/index.php/department/accounts-general">Accounts General</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/account-water-supply">Account Water Supply</a></li>
+                      
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/public-health">PUBLIC HEALTH</a></li>
+                                        <li><a href="https://ccmc.gov.in/index.php/department/maternal-and-child-health-care">Maternal & Child Health Care</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/dispensaries">Dispensaries</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/births-and-deaths">Births and Deaths</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/licensing-of-offensive-trades">Licensing of Offensive Trades</a></li>
+                                            <li><a href="https://ccmc.gov.in/index.php/department/zoo">Zoo</a></li>
+                      
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/education">EDUCATION</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/jnnurm">JNNURM</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/smart-city">SMART CITY</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/legal-wing">Legal Wing</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/town-planning-tpo">Town Planning (TPO)</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/e-gov">E gov</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/revenue">Revenue</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/waste-management">Waste Management</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/pro">PRO</a></li>
+              
+                <li><a href="https://ccmc.gov.in/index.php/cat-department/council_wing_work_details">Council</a></li>
+                </ul>
+</li>
+
+
+
+<li id="accordion-menu-item-3474" class="menu-item menu-item-type-post_type_archive menu-item-object-service menu-item-has-children  has-sub">
+<a href="#" class="">Council</a> <span class="arrow"></span>
+<ul class="sub-menu">
+<li><a href="https://ccmc.gov.in/index.php/createpage/honorable-mayor">Mayor</a></li>
+<li><a href="https://ccmc.gov.in/index.php/createpage/deputy-mayor">Deputy Mayor</a></li>
+<li><a href="https://www.ccmc.gov.in/img/upload/CCMC-Councilors Details 2022.pdf">Councilors</a></li>
+</ul></li>
+
+<li id="accordion-menu-item-3474" class="menu-item menu-item-type-post_type_archive menu-item-object-service menu-item-has-children has-sub">
+    <a href="#" class="">Civic Services</a> <span class="arrow"></span>
+    <ul class="sub-menu">
+         
+                <li><a href="https://tnurbanepay.tn.gov.in/">Online Tax Payment</a></li>
+             
+                <li><a href="http://27.100.26.138/">Birth Certificate</a></li>
+             
+                <li><a href="http://27.100.26.138/death-certificate">Death Certificate</a></li>
+             
+                <li><a href="http://grievance.smartccmc.com/">Post a Grievance</a></li>
+             
+                <li><a href="https://tnurbanepay.tn.gov.in/">Building Plan Submission</a></li>
+             
+                <li><a href=" https://ccmc.gov.in/download-application-form ">Download Forms</a></li>
+             
+                <li><a href="https://ccmc.gov.in/citizen-home">FAQ</a></li>
+             
+                <li><a href="https://ccmc.gov.in/img/upload/ABCD_-_Street_List.pdf ">A-B-C-D Zone Separation Street list</a></li>
+                </ul>
+</li>
+<li id="accordion-menu-item-3491" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children  has-sub"><a href="http://ccmc.gov.in/index.php/contact-us" class="">Contact Us</a></li>
+</ul></div> 
+<footer id="colophon" class="site-footer" role="contentinfo">
+<div class="footer-layout3-wrap"><div class="sidebar-one"><div class="container "><div class="row"></div></div></div><div class="sidebar-two"><div class="container "><div class="row"><div class="sub-footer cols_4"> 		
+<section id="text-3" class="widget widget_text"><h2 class="widget-title">Quick Links</h2>
+<div class="textwidget"><div class="row"><div class="col-md-12 col-sm-12 col-xs-12"><ul class="menu">
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="http://www.nvsp.in/" target="_blank">National Voters Service</a></li>
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://www.ccmc.gov.in/images/stories/Application%20Form%20Housing%20for%20All.pdf" target="_blank">Application Form - Housing for All</a></li>
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://www.ccmc.gov.in/images/stories/life%20certificate%20form.pdf" target="_blank">Pensioner's life certificate</a></li>
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://www.ccmc.gov.in/index.php/councils/works">Development Works</a></li>
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://www.ccmc.gov.in/index.php/administration/city-development-plan">City  Development Plan</a></li>
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href=" https://www.ccmc.gov.in/index.php/createpage/bribery-is-against-the-law">Bribery is against the Law</a></li>
+</div></div> </section><section id="text-4" class="widget widget_text"><h2 class="widget-title">Quick Links</h2>
+        <div class="textwidget"><div class="row">
+        <div class="col-md-12 col-sm-12 col-xs-12"><ul class="menu">
+<!--         <li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://payment.ccmc.gov.in/netbank.asp" target="_blank">Bank Walk in Payment</a></li> -->
+        <li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="http://52.172.37.127/bpams/cmc/logincmc.aspx">Old BPMS</a></li>
+       <li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://www.ccmc.gov.in/index.php/createpage/right-to-information-act">Right to Information Act</a></li>
+		<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://tntenders.gov.in/nicgep/app" target="_blank">e-Tendering</a></li>
+		<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://www.ccmc.gov.in/index.php/createpage/amrut-reforms">Amrut Reforms</a></li>
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://www.ccmc.gov.in/index.php/administration/payment-collection-centers">Payment Collection Centers</a></li>
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://payment.ccmc.gov.in/DwnldForms/List%20of%20Plumbers%202019-2020.pdf">Plumbers List</a></li>
+<li><span><img src="https://ccmc.gov.in/images/bull.jpg"/></span><a href="https://www.ccmc.gov.in/index.php/createpage/privacy-policy">Privacy Policy</a></li>
+
+
+</ul></div>
+		
+		</div></div> </section>
+		
+    <section id="text-5" class="widget widget_text">
+
+<h2 class="widget-title">Contact</h2><div class="textwidget">Office : Corporation of Coimbatore,
+Coimbatore - 641 001.
+Tamil Nadu.
+Fax : 91 - 422 - 2390167
+Mobile : 91 - 422 - 2390261
+Email : commr.coimbatore@tn.gov.in</div><h2 class="widget-title">Working Hours</h2><div class="textwidget">Our support team available to help you 24/7 a day
+Monday-Friday : 10am to 5.45pm
+Saturday : 10am to 2pm
+Sunday : Closed
+Help Desk : Open 24/7
+</div></section>
+
+
+<section id="text-2" class="widget widget_text">
+<h2 class="widget-title">FIND US ON</h2><div class="textwidget"></div>
+
+<h2 class="widget-title" style="margin:5px 0 8px 0;">VISITORS COUNT</h2>
+<div class="textwisdget" id="vcount"><a href="" target="_blank">
+
+<img src="https://hitwebcounter.com/counter/counter.php?page=6810479&style=0038&nbdigits=8&type=page&initCount=99000" title="" Alt=""   border="0" ></a> </div> 
+
+
+<div style="float:left;">
+    <h2 class="widget-title" style="margin:5px 0 10px 0;">TRANSLATE TO</h2>
+<div class="newtra">
+<div class="googletranslate">
+
+
+<div id="google_translate_element"></div><script type="text/javascript">
+function googleTranslateElementInit() {
+  new google.translate.TranslateElement({pageLanguage: 'en'}, 'google_translate_element');
+}
+</script><script type="text/javascript" src="//translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
+        
+        
+
+</div>
+</div> 
+<div class="wikil"><a href="https://en.wikipedia.org/wiki/Coimbatore" target="_blank"><img src="https://ccmc.gov.in/images/wiki.png"/></a></div>
+</section>
+</div></div>
+</div></div>
+
+
+<div class="main-footer" id="hidde">		
+<div class="container">
+<div class="row"><div class="col-md-12 col-sm-12"><div class="site-info" style="text-align: center;"><p class="sites-titles"><a href="https://ccmc.gov.in/" rel="home">Coimbatore corporation - </a> Copyright  &copy; 
+2026 . All rights reserved.</p></div></div>
+<div class="col-md-6 col-sm-6"><div class="info-right-wrap"> <nav class="footer-navigation" role="navigation" aria-label="Footer Links Menu"><div class="menu-footer-menu-container"><ul id="menu-footer-menu" class="footer-links-menu">
+ 
+</ul>
+</div> 
+</nav></div></div> 
+<div style="width:100%;float:left;text-align:center;">Site best viewed at 1024 x 768 resolution in Internet Explorer 10+, Google Chrome 49+, Firefox 45+ and Safari 6+</div>
+
+<a href="#0" class="back-top"><i class="lnr-arrow-up"></i></a></div></div></div>
+
+
+<div class="main-footer" id="ahidde">		
+<div class="container">
+<div class="row"><div class="col-md-6 col-sm-6"><div class="site-info"><p class="site-titles"><a href="https://ccmc.gov.in/" rel="home">Coimbatore corporation - </a> Copyright  � 
+
+2026  .<br> All rights reserved.</p></div></div>
+<div class="col-md-6 col-sm-6"><div class="info-right-wrap"> <nav class="footer-navigation" role="navigation" aria-label="Footer Links Menu"><div class="menu-footer-menu-container"><ul id="menu-footer-menu" class="footer-links-menu">
+ 
+</ul>
+</div> 
+</nav></div></div> 
+<a href="#0" class="back-top"><i class="lnr-arrow-up"></i></a></div></div></div>
+
+</div> 
+</footer>
+
+</div> </div>
+
+
+<script type="text/javascript">function revslider_showDoubleJqueryError(sliderID) {
+		var errorMessage = "Revolution Slider Error: You have some jquery.js library include that comes after the revolution files js include.";
+				errorMessage += "<br> This includes make eliminates the revolution slider libraries, and make it not work.";
+				errorMessage += "<br><br> To fix it you can:<br>&nbsp;&nbsp;&nbsp; 1. In the Slider Settings -> Troubleshooting set option:  <strong><b>Put JS Includes To Body</b></strong> option to true.";
+				errorMessage += "<br>&nbsp;&nbsp;&nbsp; 2. Find the double jquery.js include and remove it.";
+				errorMessage = "<span style='font-size:16px;color:#BC0C06;'>" + errorMessage + "</span>";
+					jQuery(sliderID).show().html(errorMessage);
+			}</script> <script type='text/javascript'>/*  */
+var _wpcf7 = {"recaptcha":{"messages":{"empty":"Please verify that you are not a robot."}},"cached":"1"};
+/*  */</script> <script type='text/javascript'>/*  */
+var pikoworks_global_message = {"global":{"error":"An error occurred ,Please try again !","comment_author":"Please enter Name !","comment_email":"Please enter Email Address !","comment_rating":"Please select a rating !","comment_content":"Please enter Comment !","days":"Days","hours":"Hours","minutes":"Minutes","seconds":"Seconds"},"enable_sticky_header":"1"};
+/*  */</script> 
+<script src="https://ccmc.gov.in/jquery/ff6.js" data-minify="1"></script>
+
+	
+<script>
+$(".doms").click(function () {
+$(".kji").slideToggle("slow");
+});
+</script>
+
+
+<script src="https://ccmc.gov.in/jquery/jquery.modern-ticker.min.js" type="text/javascript"></script> 
+<script type="text/javascript">$(function(){$(".ticker1").modernTicker({effect:"scroll",scrollType:"continuous",scrollStart:"inside",scrollInterval:20,transitionTime:500,autoplay:true});$(".ticker2").modernTicker({effect:"fade",displayTime:4e3,transitionTime:300,autoplay:true});$(".ticker3").modernTicker({effect:"type",typeInterval:10,displayTime:4e3,transitionTime:300,autoplay:true});$(".ticker4").modernTicker({effect:"slide",slideDistance:100,displayTime:4e3,transitionTime:350,autoplay:true})})</script>
+
+
+  <script src="https://ccmc.gov.in/jquery/slick.js" type="text/javascript" charset="utf-8"></script>
+  <script type="text/javascript">
+    $(document).on('ready', function() {
+      $(".regular").slick({
+        dots: true,
+        infinite: true,
+        slidesToShow: 2,
+        slidesToScroll: 2
+      });
+      $(".center").slick({
+        dots: true,
+        infinite: true,
+        centerMode: true,
+        slidesToShow: 3,
+        slidesToScroll: 3
+      });
+      $(".variable").slick({
+        dots: true,
+        infinite: true,
+        variableWidth: true
+      });
+    });
+  </script>
+  <script type="text/javascript">
+$(document).ready(function(){
+  $('.plg_fa_karmany span a').click(function(){
+    $('.plg_fa_karmany span a').removeClass("active");
+    $(this).addClass("active");
+});
+});
+  
+$(window).scroll(function(){
+    if ($(this).scrollTop() > 0) {
+     $(".position_div").addClass("scroll_div");
+    } else {
+      $(".position_div").removeClass("scroll_div");
+    }
+});
+</script>
+
+<div><div id="kampylink" class="k_float k_bottom_slz k_rightz"><div class='oss-widget-interface'></div></a></div>
+
+
+<div class="newmarqfull">
+<div class="newmarq">
+<div id="bestofferpart">
+<div class="ticker1 modern-ticker mt-round"><div class="mt-body">
+<div class="mt-label"> Site Update!!!  </div><div class="mt-news">
+<ul>
+<li>
+    <a href="#" target="_self">
+        <font size="1">
+            Site under up-gradation for Secure, Faster and Optimal usage of data and maintenance process. Our website will not be available with a few data at the moment. We apologize for the inconvenience and the site will be fully accessible soon.
+        </font>
+    </a>
+    <span>
+        <img src="https://ccmc.gov.in/images/newg.gif" alt="Under Upgradation">
+    </span>
+</li>
+</ul>
+</div></div>
+</div>
+</div>
+</div>
+</div>
+
+<script type="text/javascript" src="//sharecdn.social9.com/v2/js/opensocialshare.js"></script><script type="text/javascript" src="//sharecdn.social9.com/v2/js/opensocialsharedefaulttheme.js"></script><link rel="stylesheet" type="text/css" href="//sharecdn.social9.com/v2/css/os-share-widget-style.css"/><script type="text/javascript">var shareWidget = new OpenSocialShare();shareWidget.init({isHorizontalLayout: 0,widgetIconSize: "32",widgetStyle: "square",theme: 'OpenSocialShareDefaultTheme',providers: { top: ["Facebook","GooglePlus","LinkedIn","Twitter"]}});shareWidget.injectInterface(".oss-widget-interface");shareWidget.setWidgetTheme(".oss-widget-interface");</script>
+
+</body>
+</html>
