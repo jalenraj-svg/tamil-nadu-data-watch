@@ -4,7 +4,8 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
 import {server,shared} from '../scripts/assemble.mjs';
-import {checkDocument,datesIn,rules} from '../scripts/check-documents.mjs';
+import os from 'node:os';
+import {checkDocument,datesIn,rules,main,madeOn} from '../scripts/check-documents.mjs';
 const t=rules(),page=(text,n=1,method='text')=>({page:n,method,text}),title='Improvement of 125 road works in Town Panchayats at a cost of Rs.200 Crore',rec=(x={})=>({id:'a',ref:'G.O.(Ms).No.656',title,date:'2026-12-14',amount:2e9,recordType:'go',...x});
 const doc=(no='G.O.(Ms) No.656',date='14.12.2026',sum='Rs.200 Crore')=>'ABSTRACT\nImprovement of 125 road works in Town Panchayats at a cost of '+sum+' as in G.O.(D) No.99, dated 01.01.2020\nWater Supply Department\n'+no+' Dated: '+date+'\nRead:\n1. G.O.(Ms) No.700, dated 02.02.2026',check=(r,...p)=>checkDocument(r,p,t);
 assert.equal(check(rec(),page(doc())).s,'official');
@@ -17,6 +18,11 @@ assert.notEqual(check(rec({ref:'G.O.(Ms) No.700'}),page(doc())).f.ref,'ok');asse
 let d=check(rec(),page(doc('G.O.(D) No.656')));assert.equal(d.s,'conflict');assert.equal(d.docRef,'G.O.(D) No.656');
 d=check(rec(),page(doc('G.0.(D) No.656'),1,'ocr'));assert.equal(d.s,'partial');assert.equal(d.f.ref,'missing');assert.equal(check(rec(),page(doc('G.0.(D) No.656'),1,'ocr'),page('G.O (D) No.656 Dated 14.12.2026',3,'ocr')).s,'conflict');
 d=check(rec(),page(doc(undefined,'15.12.2026')));assert.equal(d.f.date,'differs');assert.equal(d.docDate,'2026-12-15');
+// As recognised in real orders. An unreadable series confirms the date only; "(20)" can only be 2D; a date set beside the number may come out above it.
+{const scan=(h,x={})=>check(rec(x),page('ABSTRACT\n'+title+'\nENERGY DEPARTMENT\n'+h+'\nRead:\n1. Letter dated 02.02.2026',1,'ocr'));
+ d=scan('.0. (145). No.656 Dated: 14.12.2026');assert.equal(d.s,'partial');assert.deepEqual({...d.f},{ref:'missing',date:'ok',amount:'ok',subject:'ok'});assert.equal(scan('.0. (145). No.656 Dated: 15.12.2026').s,'unread');assert.equal(scan('.0. (145). No.655 Dated: 14.12.2026').s,'unread');
+ assert.equal(scan('0.0.(20) No.656 Dated: 14.12.2026',{ref:'G.O.(2D)No.656'}).s,'official');assert.equal(scan('G.O. (30) No.656 Dated:14.12.2026',{ref:'G.O.(2D)No.656'}).f.ref,'missing');
+ const above=(a,b='')=>check(rec(),page('ABSTRACT\n'+title+'\n'+a+'\nRead:\n\nG.0.(Ms)No. 656\n\n4. The Minutes, dated 27.01.2025.'+b,1,'ocr'));assert.equal(above('Dated: 14.12.2026').s,'official');assert.equal(above('Dated: 13.12.2026').f.date,'missing');assert.equal(above('Dated: 14.12.2026\nDated: 13.12.2026').f.date,'missing')}
 // Tamil orders, letters, the Gazette, and records without an amount.
 assert.equal(check(rec({ref:'அரசாணை (நிலை) எண்.10',date:'2023-01-23',title:'நகராட்சி நிர்வாகம் பணியிடங்களை தோற்றுவித்தல்',amount:null}),page('சுருக்கம்\nநகராட்சி நிர்வாகம் – பணியிடங்களை தோற்றுவித்தல் – ஆணை\nஅரசாணை (நிலை) எண்.10   நாள் 23.01.2023\nபடிக்க')).s,'official');
 assert.equal(check(rec({ref:'Letter No.11465/ME2/2022-13',recordType:'letter',title:'Standard Operating Procedures for desludging septic tanks',amount:null}),page('Letter No.11465/ME2/2022-13, dated 14.12.2026\nStandard Operating Procedures for desludging of septic tanks')).s,'official');
@@ -24,6 +30,12 @@ assert.equal(check(rec({edition:'extraordinary',issueNumber:538,date:'2026-12-22
 assert.deepEqual(datesIn('31.02.2026 and 22nd December 2026').map(x=>x.v),['2026-12-22']);
 // The saved text of a real order whose list entry has the wrong series.
 {const s=JSON.parse(fs.readFileSync('data/documents/go-maws-e-696-2026.json','utf8'));d=check({id:s.id,ref:s.ref,date:s.date,title:'Town Panchayats NABARD Scheme Improvement and Strengthening of 125 road Works in 125 Town Panchayats of 28 Districts',amount:2e9,recordType:'go'},...s.text.slice(0,3));assert.equal(d.s,'conflict');assert.equal(d.docRef,'G.O.(D) No.656');assert.deepEqual({...d.f},{ref:'differs',date:'ok',amount:'ok',subject:'ok'})}
+// A night: a saved text needs no download, a silent source is asked twice, the limit counts all runs of the day, and refusals end the run.
+{const s=JSON.parse(fs.readFileSync('data/documents/go-maws-e-696-2026.json','utf8')),dir=fs.mkdtempSync(os.tmpdir()+'/night-'),real=globalThis.fetch,log=console.log,day=new Date(Date.now()+19800000).toISOString().slice(0,10),file=dir+'/'+day.slice(0,7)+'.json',known={id:s.id,rev:s.rev,source:s.source,ref:s.ref,title,date:s.date,amount:2e9,recordType:'go'},far=n=>({...known,id:'far'+n,rev:'1',source:'x'}),rows=()=>JSON.parse(fs.readFileSync(file,'utf8'));let asked=[],status=502,given=[known,far(1),far(2)];
+ globalThis.fetch=async url=>{if(/to-check$/.test(url))return Response.json({results:given});asked.push(url);return new Response('',{status})};console.log=()=>{};
+ try{const run=most=>main(most,1,{pause:0,readers:1,dir});await run(2);assert.deepEqual(rows().map(x=>x.id+x.s),[s.id+'conflict','far1unread']);assert.equal(asked.length,2);assert.equal(madeOn(rows(),day),1);
+  asked=[];await run(2);assert.equal(asked.length,0,'the day is full');await run(3);assert.equal(asked.length,2);assert.equal(rows().length,3);await run(600);assert.equal(asked.length,2,'nothing is left');
+  asked=[];status=503;given=[3,4,5,6,7].map(far);await run(600);assert.equal(asked.length,2,'refused twice');assert.ok(!rows().some(x=>x.id==='far5'))}finally{globalThis.fetch=real;console.log=log;fs.rmSync(dir,{recursive:true,force:true})}}
 // The database side, with the real SQL.
 const db=new DatabaseSync(':memory:');for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+f,'utf8'));
 const stmt=(q,a=[])=>({bind:(...x)=>stmt(q,x),async run(){const n=()=>db.prepare('SELECT total_changes() c').get().c,b=n(),read=/^\s*(SELECT|WITH|EXPLAIN)/i.test(q),s=db.prepare(q),results=read?s.all(...a):(s.run(...a),[]);return {results,meta:{rows_written:n()-b}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});
