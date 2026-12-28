@@ -1,6 +1,6 @@
 {
  "version": 1,
- "generated_ist": "2026-12-28T21:08:05+05:30",
+ "generated_ist": "2026-12-29T04:12:06+05:30",
  "report_status": "complete",
  "daily_limit": 5,
  "instructions": "See automation/README.md. Topic illustrations first: each one serves thousands of records.",
@@ -40,23 +40,6 @@
    "readiness": "ready"
   },
   {
-   "id": "topic:agriculture",
-   "kind": "topic",
-   "topic": "agriculture",
-   "title_en": "Agriculture",
-   "title_ta": "வேளாண்மை",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about agriculture in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/agriculture.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 3,
-   "readiness": "ready"
-  },
-  {
    "id": "topic:education",
    "kind": "topic",
    "topic": "education",
@@ -70,7 +53,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 4,
+   "priority": 3,
    "readiness": "ready"
   },
   {
@@ -87,7 +70,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 5,
+   "priority": 4,
    "readiness": "ready"
   },
   {
@@ -104,7 +87,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 6,
+   "priority": 5,
    "readiness": "ready"
   },
   {
@@ -121,7 +104,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 7,
+   "priority": 6,
    "readiness": "ready"
   },
   {
@@ -138,7 +121,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 8,
+   "priority": 7,
    "readiness": "ready"
   },
   {
@@ -155,7 +138,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 9,
+   "priority": 8,
    "readiness": "ready"
   },
   {
@@ -172,7 +155,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 10,
+   "priority": 9,
    "readiness": "ready"
   },
   {
@@ -189,7 +172,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 11,
+   "priority": 10,
    "readiness": "ready"
   },
   {
@@ -206,7 +189,7 @@
     "height": 675,
     "max_kb": 300
    },
-   "priority": 12,
+   "priority": 11,
    "readiness": "ready"
   }
  ],
@@ -233,27 +216,6 @@
      "inr": 10000000000
     }
    ],
-   "purpose_and_benefits": "24 districts (first phase)",
-   "purpose_note": "Only the official subject and facts_from_document are verified",
-   "status": "Published by the government; completion not verified",
-   "content_hash": "9f31b25c4c91",
-   "existing_image": null,
-   "topic": "water",
-   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
-   "output": {
-    "path": "/images/records/gazette-extra-2026-12-22-538-partii-section1-1.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "score": 6,
-   "points": {
-    "money": 3,
-    "reach": 1,
-    "urgency": 2
-   },
-   "priority": 1,
-   "readiness": "ready",
    "facts_from_document": [
     {
      "kind": "objective",
@@ -291,7 +253,72 @@
      "ta": "துறைகள் தங்கள் நிதித் தேவையை 15 நாட்களுக்குள் அனுப்ப வேண்டும்.",
      "page": 4
     }
-   ]
+   ],
+   "purpose_and_benefits": "24 districts (first phase)",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "9f31b25c4c91",
+   "existing_image": null,
+   "topic": "water",
+   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/gazette-extra-2026-12-22-538-partii-section1-1.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 6,
+   "points": {
+    "money": 3,
+    "reach": 1,
+    "urgency": 2
+   },
+   "priority": 1,
+   "readiness": "ready"
+  },
+  {
+   "id": "go-rd-e-ms-207-2026",
+   "kind": "record",
+   "record_type": "go",
+   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-rd-e-ms-207-2026",
+   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/rd_e_ms_207_2026.pdf",
+   "document_number": "G.O. (Ms) No.207",
+   "date": "2026-12-23",
+   "department": "Rural Development and Panchayat Raj",
+   "government_in_office_on_date": "TVK",
+   "title_en": "Schemes – State Government Scheme – Implementation of “Tamil Nadu Village Empowerment, Transformation and Rejuvenation Initiatives (TN-VETRI)” Scheme at an estimated cost of Rs.6000 Crore – Financial Sanction for Rs.2,283 Crore from the State Fund for the year 2026-2027 – Sanctioned - Orders – Issued",
+   "official_subject": "Schemes – State Government Scheme – Implementation of “Tamil Nadu Village Empowerment, Transformation and Rejuvenation Initiatives (TN-VETRI)” Scheme at an estimated cost of Rs.6000 Crore – Financial Sanction for Rs.2,283 Crore from the State Fund for the year 2026-2027 – Sanctioned - Orders – Issued",
+   "title_ta": null,
+   "title_ta_note": "No reviewed Tamil title yet; do not invent one",
+   "summary_en": null,
+   "summary_ta": null,
+   "verified_figures": [
+    {
+     "label": "Amount stated in the document (not spending)",
+     "inr": 22830000000
+    }
+   ],
+   "facts_from_document": [],
+   "purpose_and_benefits": null,
+   "purpose_note": "Only the official subject and facts_from_document are verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "c64b1e204139",
+   "existing_image": null,
+   "topic": "public",
+   "suggested_subject": "A plain scene about public administration that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/go-rd-e-ms-207-2026.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 4,
+   "points": {
+    "money": 3,
+    "reach": 1
+   },
+   "priority": 2,
+   "readiness": "ready"
   },
   {
    "id": "go-maws-e-696-2026",
@@ -315,26 +342,6 @@
      "inr": 2000000000
     }
    ],
-   "purpose_and_benefits": "125 works, 28 districts",
-   "purpose_note": "Only the official subject and facts_from_document are verified",
-   "status": "Published by the government; completion not verified",
-   "content_hash": "e1f18c676577",
-   "existing_image": null,
-   "topic": "road",
-   "suggested_subject": "A plain scene about roads that matches the official subject, without suggesting finished work",
-   "output": {
-    "path": "/images/records/go-maws-e-696-2026.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "score": 3,
-   "points": {
-    "money": 2,
-    "reach": 1
-   },
-   "priority": 2,
-   "readiness": "ready",
    "facts_from_document": [
     {
      "kind": "objective",
@@ -372,7 +379,27 @@
      "ta": "ஆவணத்தில் அரசாணை எண் G.O.(D) No.656 என அச்சிடப்பட்டுள்ளது. அரசுத் தளத்தின் பட்டியலில் G.O.(Ms).No.656 என உள்ளது.",
      "page": 1
     }
-   ]
+   ],
+   "purpose_and_benefits": "125 works, 28 districts",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "e1f18c676577",
+   "existing_image": null,
+   "topic": "road",
+   "suggested_subject": "A plain scene about roads that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/go-maws-e-696-2026.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 3,
+   "points": {
+    "money": 2,
+    "reach": 1
+   },
+   "priority": 3,
+   "readiness": "ready"
   },
   {
    "id": "go-g-o-4d-n0-46-dated-23-12-2026",
@@ -396,25 +423,6 @@
      "inr": 1481020000
     }
    ],
-   "purpose_and_benefits": "23 projects",
-   "purpose_note": "Only the official subject and facts_from_document are verified",
-   "status": "Published by the government; completion not verified",
-   "content_hash": "7f3d44bfac92",
-   "existing_image": null,
-   "topic": "works",
-   "suggested_subject": "A plain scene about public works that matches the official subject, without suggesting finished work",
-   "output": {
-    "path": "/images/records/go-g-o-4d-n0-46-dated-23-12-2026.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "score": 2,
-   "points": {
-    "money": 2
-   },
-   "priority": 3,
-   "readiness": "ready",
    "facts_from_document": [
     {
      "kind": "objective",
@@ -452,7 +460,26 @@
      "ta": "ஒவ்வொரு திட்டத்தின் மதிப்பீட்டு அறிக்கையில் உள்ள நிபந்தனைகளுக்கு உட்பட்டது",
      "page": 2
     }
-   ]
+   ],
+   "purpose_and_benefits": "23 projects",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "7f3d44bfac92",
+   "existing_image": null,
+   "topic": "works",
+   "suggested_subject": "A plain scene about public works that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/go-g-o-4d-n0-46-dated-23-12-2026.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 2,
+   "points": {
+    "money": 2
+   },
+   "priority": 4,
+   "readiness": "ready"
   },
   {
    "id": "go-g-o-4d-no-40-date-15-12-2026",
@@ -476,25 +503,6 @@
      "inr": 1065400000
     }
    ],
-   "purpose_and_benefits": "4 projects",
-   "purpose_note": "Only the official subject and facts_from_document are verified",
-   "status": "Published by the government; completion not verified",
-   "content_hash": "9766a294eca5",
-   "existing_image": null,
-   "topic": "water",
-   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
-   "output": {
-    "path": "/images/records/go-g-o-4d-no-40-date-15-12-2026.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "score": 2,
-   "points": {
-    "money": 2
-   },
-   "priority": 4,
-   "readiness": "ready",
    "facts_from_document": [
     {
      "kind": "objective",
@@ -526,88 +534,26 @@
      "ta": "ஒவ்வொரு திட்டத்தின் மதிப்பீட்டு அறிக்கையில் உள்ள நிபந்தனைகளுக்கு உட்பட்டது",
      "page": 2
     }
-   ]
-  },
-  {
-   "id": "go-hfw-e-459-ms-2026",
-   "kind": "record",
-   "record_type": "go",
-   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-hfw-e-459-ms-2026",
-   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/hfw_e_459_MS_2026.pdf",
-   "document_number": "G.O.(Ms.) No.459",
-   "date": "2026-12-04",
-   "department": "Health and Family Welfare",
-   "government_in_office_on_date": "TVK",
-   "title_en": "Newborn screening for seven rare genetic diseases",
-   "official_subject": "Announcement, National Health Mission Tamil Nadu, Implementation of Comprehensive Newborn Screening Programme (CNBS) for seven rare genetic diseases to the newborns delivered in all Government Health Institutions on Hub and Spoke model, Permission accorded, Orders, Issued.",
-   "title_ta": "ஏழு அரிய மரபணு நோய்களுக்குப் பச்சிளம் குழந்தைகள் பரிசோதனைத் திட்டம்",
-   "title_ta_note": "Reviewed",
-   "summary_en": "Permission to run a comprehensive newborn screening programme for seven rare genetic diseases, for babies delivered in all government health institutions, on a hub-and-spoke model.",
-   "summary_ta": "அனைத்து அரசு மருத்துவ நிலையங்களிலும் பிறக்கும் குழந்தைகளுக்கு, ஏழு அரிய மரபணு நோய்களைக் கண்டறியும் விரிவான பரிசோதனைத் திட்டத்தைச் செயல்படுத்த அனுமதி.",
-   "verified_figures": [],
-   "purpose_and_benefits": "Seven diseases",
+   ],
+   "purpose_and_benefits": "4 projects",
    "purpose_note": "Only the official subject and facts_from_document are verified",
    "status": "Published by the government; completion not verified",
-   "content_hash": "e50d8a6399cb",
+   "content_hash": "9766a294eca5",
    "existing_image": null,
-   "topic": "health",
-   "suggested_subject": "A plain scene about health that matches the official subject, without suggesting finished work",
+   "topic": "water",
+   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
    "output": {
-    "path": "/images/records/go-hfw-e-459-ms-2026.webp",
+    "path": "/images/records/go-g-o-4d-no-40-date-15-12-2026.webp",
     "width": 1200,
     "height": 675,
     "max_kb": 300
    },
    "score": 2,
    "points": {
-    "reach": 2
+    "money": 2
    },
    "priority": 5,
-   "readiness": "ready",
-   "facts_from_document": [
-    {
-     "kind": "objective",
-     "en": "Screen newborns for Congenital Hypothyroidism, Congenital Adrenal Hyperplasia, G6PD Deficiency, Galactosemia, Biotinidase Deficiency, Cystic Fibrosis and Phenylketonuria",
-     "ta": "பச்சிளம் குழந்தைகளுக்கு ஏழு அரிய மரபணு நோய்களுக்கான பரிசோதனை: பிறவி தைராய்டு குறைபாடு, பிறவி அட்ரீனல் மிகைவளர்ச்சி, G6PD குறைபாடு, கேலக்டோசீமியா, பயோட்டினிடேஸ் குறைபாடு, சிஸ்டிக் ஃபைப்ரோசிஸ், ஃபீனைல்கீட்டோனூரியா",
-     "page": 2
-    },
-    {
-     "kind": "amount",
-     "en": "₹6.999 crore total cost",
-     "ta": "மொத்தச் செலவு ₹6.999 கோடி",
-     "page": 3
-    },
-    {
-     "kind": "funding",
-     "en": "National Health Mission funds, shared 60% by the Centre and 40% by the State",
-     "ta": "தேசிய சுகாதார இயக்க நிதி: மத்திய அரசு 60%, மாநில அரசு 40%",
-     "page": 2
-    },
-    {
-     "kind": "beneficiaries",
-     "en": "The Assembly announcement quoted in the order speaks of about 4.5 lakh newborns.",
-     "ta": "ஆணையில் மேற்கோள் காட்டப்பட்டுள்ள சட்டமன்ற அறிவிப்பு சுமார் 4.5 லட்சம் பச்சிளம் குழந்தைகளைக் குறிப்பிடுகிறது.",
-     "page": 1
-    },
-    {
-     "kind": "beneficiaries",
-     "en": "The order’s own district table expects fewer samples: its three hub totals add up to 2,22,201.",
-     "ta": "ஆணையின் மாவட்ட அட்டவணை குறைவான மாதிரிகளை எதிர்பார்க்கிறது: மூன்று மையங்களின் கூட்டுத்தொகை 2,22,201.",
-     "page": 6
-    },
-    {
-     "kind": "location",
-     "en": "Hubs: Institute of Child Health, Chennai; Government Coimbatore Medical College Hospital; Government Rajaji Hospital, Madurai. Other government delivery facilities send samples to them.",
-     "ta": "மையங்கள்: குழந்தைகள் நல நிறுவனம், சென்னை; கோயம்புத்தூர் அரசு மருத்துவக் கல்லூரி மருத்துவமனை; அரசு இராஜாஜி மருத்துவமனை, மதுரை. மற்ற அரசு மகப்பேறு நிலையங்கள் மாதிரிகளை இவற்றுக்கு அனுப்பும்.",
-     "page": 2
-    },
-    {
-     "kind": "condition",
-     "en": "No additional staff will be sanctioned for the programme. Vendors are paid only for tests actually done.",
-     "ta": "திட்டத்திற்குக் கூடுதல் பணியாளர்கள் அனுமதிக்கப்பட மாட்டார்கள். செய்யப்பட்ட பரிசோதனைகளுக்கு மட்டுமே நிறுவனங்களுக்குப் பணம் வழங்கப்படும்.",
-     "page": 3
-    }
-   ]
+   "readiness": "ready"
   }
  ]
 }
