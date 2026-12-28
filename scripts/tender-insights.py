@@ -40,6 +40,9 @@ def count(folder, doubtful):
       try_cast(published_at AS TIMESTAMP) published, try_cast(closing_at AS TIMESTAMP) closing, try_cast(awarded_at AS TIMESTAMP) awarded, cancelled_at IS NOT NULL cancelled, coalesce(try_cast(corrigendum_count AS INT),0) changes,
       nullif(trim(awarded_to),'') winner, CASE WHEN tender_id IN (SELECT id FROM doubt) THEN NULL ELSE nullif(try_cast(award_value_inr AS DOUBLE),0) END paid, award_stage IS NOT NULL OR awarded_at IS NOT NULL done FROM tenders""")
     db.execute("UPDATE t SET awarded=NULL WHERE awarded<closing OR awarded>now()")
+    # A very large award without any estimate cannot be compared with anything: one drain work stands at ₹952 crore. It is counted, its value is not.
+    unsure = db.execute('SELECT count(*) FROM t WHERE paid>=1e8 AND est IS NULL').fetchone()[0]
+    db.execute('UPDATE t SET paid=NULL WHERE paid>=1e8 AND est IS NULL')
     db.execute("CREATE TABLE b AS SELECT tender_id id, count(DISTINCT coalesce(nullif(trim(bidder),''),bid_number::VARCHAR)) n FROM bids GROUP BY 1")
     # One accepted bidder names the winner when the tender itself does not.
     db.execute("""UPDATE t SET winner=w.b FROM (SELECT tender_id id, min(trim(bidder)) b FROM bids WHERE lower(status)='accepted-aoc' GROUP BY 1 HAVING count(DISTINCT trim(bidder))=1) w WHERE t.id=w.id AND t.winner IS NULL""")
@@ -51,17 +54,18 @@ def count(folder, doubtful):
     out['organisations'] = rows(f"SELECT org name, {figures} FROM t LEFT JOIN b USING(id) WHERE org<>'' GROUP BY 1 HAVING count(*)>=200 ORDER BY tenders DESC LIMIT 120")
     out['kinds'] = rows(f"SELECT coalesce(nullif(trim(category),''),'Not stated') name, {figures} FROM t LEFT JOIN b USING(id) GROUP BY 1 ORDER BY tenders DESC LIMIT 12")
     out['products'] = rows(f"SELECT coalesce(nullif(trim(product),''),'Not stated') name, {figures} FROM t LEFT JOIN b USING(id) GROUP BY 1 ORDER BY tenders DESC LIMIT 40")
-    clean = "trim(regexp_replace(regexp_replace(upper(winner),'^(M\\s*/\\s*S\\.?|MESSRS\\.?)\\s*',''),'[\\s.,]+',' ','g'))"
+    clean = "trim(regexp_replace(regexp_replace(regexp_replace(upper(winner),'\\s*\\(\\s*BID\\s*ID.*$',''),'^(M\\s*/\\s*S\\.?|MESSRS\\.?)\\s*',''),'[\\s.,]+',' ','g'))"
     out['firms'] = rows(f"""SELECT name, count(*) awards, round(sum(paid)) paid, count(paid) priced, count(DISTINCT org) organisations, mode(org) mostly, min(year(coalesce(awarded,published))) first, max(year(coalesce(awarded,published))) last
       FROM (SELECT *, {clean} name FROM t WHERE winner IS NOT NULL AND NOT cancelled) WHERE regexp_matches(lower(name),?) AND length(name) BETWEEN 5 AND 90 GROUP BY 1 HAVING count(*)>=3 ORDER BY awards DESC LIMIT 250""", FIRM)
     out['firms_by_value'] = rows(f"""SELECT name, count(*) awards, round(sum(paid)) paid, count(paid) priced, count(DISTINCT org) organisations, mode(org) mostly, min(year(coalesce(awarded,published))) first, max(year(coalesce(awarded,published))) last
       FROM (SELECT *, {clean} name FROM t WHERE winner IS NOT NULL AND NOT cancelled) WHERE regexp_matches(lower(name),?) AND length(name) BETWEEN 5 AND 90 GROUP BY 1 HAVING sum(paid)>0 ORDER BY paid DESC LIMIT 250""", FIRM)
-    out['largest'] = rows(f"SELECT id, title, org, CASE WHEN regexp_matches(lower(winner),?) THEN winner END winner, est, paid, strftime(awarded,'%Y-%m-%d') awarded FROM t WHERE paid>0 AND NOT cancelled ORDER BY paid DESC LIMIT 100", FIRM)
+    out['largest'] = rows(f"SELECT id, title, org, CASE WHEN regexp_matches(lower(winner),?) THEN regexp_replace(winner,'\\s*\\(\\s*BID ID.*$','') END winner, est, paid, strftime(awarded,'%Y-%m-%d') awarded FROM t WHERE paid>0 AND NOT cancelled ORDER BY paid DESC LIMIT 100", FIRM)
     out['changes'] = rows("SELECT coalesce(nullif(trim(kind),''),'Not stated') name, count(*) n, count(DISTINCT tender_id) tenders FROM corrigenda GROUP BY 1 ORDER BY n DESC LIMIT 12")
     out['series'] = rows("""SELECT s.series_id id, s.org, s.label, s.n_years AS "years", s.n_tenders AS tenders, s.first_fy, s.last_fy, list({'fy':m.fy,'n':m.n,'paid':m.paid,'est':m.est} ORDER BY m.fy) by_year FROM series s
       JOIN (SELECT series_id, fy, count(*) n, round(sum(t.paid)) paid, round(sum(t.est)) est FROM series_members JOIN t ON t.id=series_members.tender_id GROUP BY 1,2) m ON m.series_id=s.series_id
       GROUP BY ALL ORDER BY s.n_years DESC, s.n_tenders DESC LIMIT 300""")
     out['metro_awards'] = rows("SELECT ref_no ref, department, work, contractor, value_inr AS \"value\", awarded_date awarded, tender_id FROM cmrl_awards ORDER BY awarded_date DESC NULLS LAST")
+    out['unsure'] = unsure
     out['totals'] = {t: db.execute(f'SELECT count(*) FROM {t}').fetchone()[0] for t in TABLES}
     return out
 
