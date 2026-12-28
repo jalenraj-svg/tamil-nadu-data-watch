@@ -3,7 +3,7 @@ name: Run opendata
 on:
   push:
     branches: ["claude/run-opendata"]
-    paths: ["urls.tsv"]
+    paths: ["wb.py"]
 permissions:
   contents: write
 concurrency: run-opendata
@@ -13,7 +13,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
-      - run: python3 -I run.py
+      - run: python3 -I wb.py
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add out; git commit -qm "Results [skip ci]"; git push -q
