@@ -1,0 +1,1301 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta http-equiv="Cross-Domain-Policy" content="none">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+    <!-- <meta http-equiv="Content-Security-Policy" content="default-src https:"> -->
+
+    <!-- <meta http-equiv="Content-Security-Policy: default-src https://www.trichycorporation.gov.in"/> -->
+
+    <title>Tiruchirappalli City Municipal Corporation</title>
+
+    <!-- Fav Icon -->
+    <link rel="icon" href="https://www.trichycorporation.gov.in/wh-assets/images/cityimg.png" type="image/png">
+
+    <!-- Google Fonts -->
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flaticon@4.1.0/font/flaticon.css">
+
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+        integrity="sha384-GLhlTQ8iN17XHi7jD5A9QaiWw6zFjM/FfZ+e5GzI1/SPiZZFImPEEVRiSuet965y" crossorigin="anonymous">
+
+
+    <link
+        href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&amp;display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Merriweather+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;0,800;1,300;1,400;1,500;1,600;1,700;1,800&amp;display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheets -->
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/font-awesome-all.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/vendors/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/flaticon.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/owl.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/bootstrap.css" rel="stylesheet">
+    <!-- <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous"> -->
+
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/jquery.fancybox.min.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/animate.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/nice-select.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/color.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/style.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/responsive.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/scrollbar.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/myappnew.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/table.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/newtable.css" rel="stylesheet">
+    <link href="https://www.trichycorporation.gov.in/wh-assets/css/paginationnew.css" rel="stylesheet">
+
+    <style>
+    </style>
+    <script>
+    </script>
+</head>
+
+<!-- page wrapper -->
+
+<body>
+    <div class="boxed_wrapper">
+        <!-- preloader -->
+        <!-- <div class="loader-wrap">
+            <div class="preloader">
+                <div id="handle-preloader" class="handle-preloader">
+                    <div class="animation-preloader">
+                        <div class="spinner"></div>
+                        <div class="txt-loading">
+                            <span data-text-preloader="T" class="letters-loading">
+                                T
+                            </span>
+                            <span data-text-preloader="R" class="letters-loading">
+                                R
+                            </span>
+                            <span data-text-preloader="I" class="letters-loading">
+                                I
+                            </span>
+                            <span data-text-preloader="C" class="letters-loading">
+                                C
+                            </span>
+                            <span data-text-preloader="H" class="letters-loading">
+                                H
+                            </span>
+                            <span data-text-preloader="Y" class="letters-loading">
+                                Y
+                            </span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div> -->
+
+        <!-- main header -->
+        <header class="main-header style-two">
+            <!-- header-top -->
+            <div class="header-top">
+                <div class="auto-container">
+                    <div class="top-inner clearfix">
+                        <div class="left-column pull-left clearfix">
+                            <ul class="info-list clearfix">
+                                <li><i class="flaticon-phone-with-wire"></i><a href="tel:18001021994">1800-102-1994</a>
+                                </li>
+                                <li><i class="fab fa-whatsapp"></i><a href="https://wa.me/+918300113000"
+                                        target="_blank">83001 13000</a></li>
+                            </ul>
+                        </div>
+                        <div class="right-column pull-right clearfix">
+                            <ul class="links-box clearfix">
+                                <li>Bharathidasan Salai, Cantonment, Tiruchirappalli 620001 </li>
+                            </ul>
+                            &nbsp;
+                            &nbsp;
+                            &nbsp;
+                            <ul class="social-links clearfix">
+                                <li><a href="https://facebook.com/TrichyCorp" target="_blank"><i
+                                            class="fab fa-facebook-f"></i></a></li>
+                                <li><a href="https://twitter.com/TrichyCorp" target="_blank"><i
+                                            class="fab fa-x-twitter"></i></a></li>
+                                <li><a href="https://instagram.com/TrichyCorp" target="_blank"><i
+                                            class="fab fa-instagram"></i></a></li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- header-lower -->
+            <div class="header-lower">
+                <div class="auto-container">
+
+                    <div class="outer-box clearfix">
+                        <div class="logo-box pull-left">
+                            <figure class="logo" style="padding-left: 15px; "><a href="https://www.trichycorporation.gov.in/"><img
+                                        src="https://www.trichycorporation.gov.in/wh-assets/images/logo.png" alt=""></a></figure>
+                        </div>
+
+                        <div class="menu-area clearfix pull-right">
+
+                            <!--Mobile Navigation Toggler-->
+                            <div class="mobile-nav-toggler">
+                                <i class="icon-bar"></i>
+                                <i class="icon-bar"></i>
+                                <i class="icon-bar"></i>
+                            </div>
+
+                            <nav class="main-menu navbar-expand-md navbar-light">
+                                <div class="collapse navbar-collapse show clearfix" id="navbarSupportedContent">
+                                    <ul class="navigation clearfix">
+                                        <li class="current"><a href="https://www.trichycorporation.gov.in/">Home</a></li>
+
+                                        <li class="dropdown"><a href="#">The City</a>
+                                            <ul>
+                                                <li><a
+                                                        href="https://www.trichycorporation.gov.in/cityintroduction#top">Introduction</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/cityhistory#top">History</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/cityheritage#top">Heritage</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/cityattraction#top">Tourist
+                                                        Attraction</a></li>
+
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Council</a>
+                                            <ul>
+                                                <li><a href='https://www.trichycorporation.gov.in/landing/councillormembers/71#top'>Honorable Mayor</a></li><li><a href='https://www.trichycorporation.gov.in/landing/councillormembers/72#top'>Deputy Mayor</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/landing/councillors#top">Ward
+                                                        Council</a>
+                                                <li><a href="https://www.trichycorporation.gov.in/landing/committee#top">Standing
+                                                        Committee</a>
+
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Corporation</a>
+                                            <ul>
+                                                <li class="dropdown"><a href="#">Administration</a>
+                                                    <ul>
+                                                        <li><a href="https://www.trichycorporation.gov.in/citycommissioner#top">City
+                                                                Commissioner</a></li>
+                                                        <li><a
+                                                                href="https://www.trichycorporation.gov.in/deputycommissioner#top">Dept.Commissioner</a>
+                                                        </li>
+                                                        <li><a
+                                                                href="https://www.trichycorporation.gov.in/landing/cityadmins#top ">
+                                                                Administrators</a></li>
+                                                    </ul>
+                                                </li>
+
+
+
+                                                <li><a href="https://www.trichycorporation.gov.in/landing/zonaladmins#top">Zonal
+                                                        Officers</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/landing/wardofficers#top">Ward
+                                                        Officers</a></li>
+
+                                                <li class="dropdown"><a href="#">Who's Who</a>
+                                                    <ul> 
+                                                          
+                                                        <li><a href="https://www.trichycorporation.gov.in/allstaffs#top">All Staffs</a></li>
+                                                        <li><a href="https://www.trichycorporation.gov.in/electedmembers#top">Elected Members</a></li>
+                                                        <li><a href="https://www.trichycorporation.gov.in/standingcommittee#top">Standing Committee</a></li>                                                            
+
+                                                    </ul>
+                                                </li>
+
+                                                <li><a href="https://www.trichycorporation.gov.in/incumbancychart#top">Incumbancy
+                                                        Chart</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/contact#top">Contact Us</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/about#top">About Us</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/mapcity#top">City Map</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/wh-assets/tccdetails/orgchart/OrgChart.pdf#top"
+                                                        target="_blank">Organisation Chart</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Departments</a>
+                                            <ul>
+                                                <li><a href="https://www.trichycorporation.gov.in/generaldept#top">General
+                                                        Admin</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/enggdept#top">Engineering </a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/planningdept#top">Town
+                                                        Planning</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/pubhealthdept#top">Public
+                                                        Health</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/revenuedept#top">Revenue</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/accountsdept#top">Accounts</a>
+                                                </li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Information</a>
+                                            <ul>
+                                                <li><a href="https://www.trichycorporation.gov.in/rightofinformation#top">Right to Information </a>  </li>
+
+                                                <li class="dropdown"><a href="#"> Financial Statement</a>
+                                                    <ul>
+                                                        <li><a href="https://www.trichycorporation.gov.in/auditedfinancialstatement#top">Audited Financial Statement</a></li>
+                                                        <li><a href="https://www.trichycorporation.gov.in/unauditedfinancialstatement#top">UnAudited Financial Statement</a></li>
+                                                    </ul>
+                                                 </li>
+
+
+                                                <li class="dropdown"><a href="#">Downloads</a>
+                                                    <ul>                                                        
+                                                    
+                                                        <li><a href="https://www.trichycorporation.gov.in/budgetdetails#top">Budget
+                                                                Details</a></li>
+                                                    
+                                                        <li><a href="https://www.trichycorporation.gov.in/materialcreditors#top">List of Material Creditors</a></li>
+
+                                                        <li><a href="https://www.trichycorporation.gov.in/councilresolution#top">Council
+                                                                Resolution</a></li>
+
+                                                                <li><a href="https://www.trichycorporation.gov.in/contractorslist#top"
+                                                                        target="_blank">Contractor List</a></li>
+
+                                                        <li><a href="https://www.trichycorporation.gov.in/forms#top">Forms</a>
+                                                        </li>
+                                                        <!-- <li><a href="https://www.trichycorporation.gov.in/wh-assets/tccdetails/Consolidated_Staff_Details.pdf#toolbar=0"
+                                                                target="_blank">Staff List</a> </li> -->
+                                                    </ul>
+                                                </li>
+
+                                                <li class="dropdown"><a href="#">Reports</a>
+                                                        <ul>
+                                                            <li><a href="https://www.trichycorporation.gov.in/administrativereports#top">Administrative Reports</a></li>
+                                                            <li><a href="https://www.trichycorporation.gov.in/procurementreports#top">Procurement Reports</a></li>
+                                                            <li><a href="https://www.trichycorporation.gov.in/servicereport#top">Service Reports</a></li>
+                                                            <li><a href="https://www.trichycorporation.gov.in/areasabhadetails#top">Area Sabha Details</a></li>
+                                                            <li><a href="https://www.trichycorporation.gov.in/capexreport#top">Captial Projects & Budget execution</a></li>
+
+
+                                                        </ul>
+                                                    </li>
+
+
+                                                <li><a href="https://www.trichycorporation.gov.in/citizencharter#top">Citizen Charter</a></li>
+                                                <li class="dropdown"><a href="#">Tenders</a>
+                                                    <ul>
+                                                        <li><a href="https://www.trichycorporation.gov.in/tender#top"> Active
+                                                                Tenders</a></li>
+                                                        <li><a href="https://tntenders.gov.in/nicgep/app  "
+                                                                target="_blank">e-Procurement</a></li>
+                                                    </ul>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/awards#top">Awards</a></li>
+                                                <!-- <li><a href="https://www.trichycorporation.gov.in/holidays#top">Holidays</a></li> -->
+                                                <li><a href="https://www.trichycorporation.gov.in/collectioncenters#top">Collection
+                                                        Centers</a></li>
+                                            </ul>
+                                        </li>
+
+                                        <li class="dropdown"><a href="#">Services</a>
+                                            <ul>
+                                                <li><a href="https://www.trichycorporation.gov.in/propertytax#top">Property
+                                                        Tax</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/watercharge#top">Water
+                                                        Charges</a></li>
+                                                <li><a href="https://www.trichycorporation.gov.in/ugdcharge#top">UGD Charges</a>
+                                                </li>
+                                                <li><a href="https://www.trichycorporation.gov.in/professiontax#top">Profession
+                                                        Tax</a></li>
+
+                                                <li><a href="https://trichypublic.grievancecell.org/" target="_blank" rel="noopener noreferrer">
+                                                     Online Grievances</a></li>
+
+                                              <li><a href="https://www.trichycorporation.gov.in/cityclub#top">City Club</a></li>
+
+                                                <!-- <li><a href="https://www.trichycorporation.gov.in/onlinegrievences#top">Online
+                                                        Grievences</a></li> -->
+                                                     
+                                                <!-- <li><a href="https://www.trichycorporation.gov.in/">Pet Registration</a></li> -->
+                                                <!-- <li><a href="#">Pet Registration</a></li> -->
+                                                <!-- <li><a href="https://trichycorp.infomaps.in/" target="_blank">Pet
+                                                        Registration</a></li> -->
+
+
+
+                                            </ul>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </nav>
+
+
+                            <!-- Search Starts -->
+                            <div class="menu-right-content clearfix">
+                                <ul class="other-option clearfix">
+                                    <li class="search-btn">
+                                        <button type="button" class="search-toggler"><i
+                                                class="fal fa-search"></i></button>
+                                    </li>
+                                </ul>
+                            </div>
+
+                            <!-- Search Popup -->
+                            <div id="search-popup" class="search-popup">
+                                <div class="close-search"><span>Close</span></div>
+                                <div class="popup-inner">
+                                    <div class="overlay-layer"></div>
+                                    <div class="search-form">
+                                        <div class="form-group">
+                                            <fieldset>
+                                                <!-- <input type="search" id="search-input" class="form-control" name="search-input" value="" placeholder="Search Here" required> -->
+                                                <input type="text" id="search-input" class="form-control"
+                                                    name="search-input" placeholder="Search Here" autocomplete="off">
+                                            </fieldset>
+                                        </div>
+                                        <h3>Search Results</h3>
+                                        <ul id="search-results" class="recent-searches"></ul>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Search Ends -->
+
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- header-down -->
+            <div class="header-down">
+                <div class="auto-container">
+                    <div class="inner-box clearfix">
+                        <div class="update-box">
+                            <h6><i class="flaticon-newspaper"></i>Notification</h6>
+                        </div>
+                        <div class="live-news">
+                            <div class="news-carousel owl-carousel owl-theme owl-dots-none">
+                                <!-- <div class="text">
+                                    <p>-WEBSITE IS UNDER TRIAL RUN &amp UPDATED WITH THE LATEST INFORMATION-</p>
+                                </div> -->
+                                <div class="text">
+                                        <p> <a href="wh-assets/tccdetails/PROPERTY_TAX_TOP_DEFAULTERS.pdf"
+                                                target="_blank">PROPERTY TAX TOP DEFAULTERS</a>
+                                        </p>
+                                    </div>
+                               
+                                
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!--sticky Header-->
+            <div class="sticky-header">
+                <div class="auto-container">
+                    <div class="outer-box clearfix">
+                        <div class="logo-box pull-left">
+                            <figure class="logo"><a href="https://www.trichycorporation.gov.in/"><img
+                                        src="https://www.trichycorporation.gov.in/wh-assets/images/logo.png" alt=""></a></figure>
+                        </div>
+                        <div class="menu-area clearfix pull-right">
+                            <nav class="main-menu clearfix">
+                                <!--Keep This Empty / Menu will come through Javascript-->
+                            </nav>
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </header>
+        <!-- main-header end -->
+
+        <!-- Mobile Menu  -->
+        <div class="mobile-menu">
+            <div class="menu-backdrop"></div>
+            <div class="close-btn"><i class="fas fa-times"></i></div>
+
+            <nav class="menu-box">
+                <div class="nav-logo"><a href="https://www.trichycorporation.gov.in/"><img
+                            src="https://www.trichycorporation.gov.in/wh-assets/images/logo.png" alt="" title=""></a></div>
+                <div class="menu-outer">
+                    <!--Here Menu Will Come Automatically Via Javascript / Same Menu as in Header-->
+                </div>
+                <div class="contact-info">
+                    <h4>Contact Info</h4>
+                    <ul>
+                        <li>Bharathidasan Road, Cantonment, Tiruchirappalli- 620 001</li>
+                        <li><a href="tel:+914312415396">+91 431 2415396</a></li>
+                        <li><a href="mailto:commr.trichy@tn.gov.in">commr.trichy@tn.gov.in</a></li>
+                    </ul>
+                </div>
+                <div class="social-links">
+                    <ul class="clearfix">
+                        <li><a href="https://twitter.com/TrichyCorp"><span class="fab fa-x-twitter"></span></a></li>
+                        <li><a href="https://facebook.com/TrichyCorp"><span class="fab fa-facebook-square"></span></a>
+                        </li>
+                        <li><a href="https://instagram.com/TrichyCorp"><span class="fab fa-instagram"></span></a></li>
+                    </ul>
+                </div>
+            </nav>
+        </div><!-- End Mobile Menu -->
+        <!-- <script src="https://www.trichycorporation.gov.in/wh-assets/js/jquery.js"></script> -->
+        <script src="https://code.jquery.com/jquery-3.7.1.min.js"
+            integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>
+        <div id="maincontent">
+            <!-- banner-section -->
+<section class="banner-section style-two centred">
+    <div class="banner-carousel owl-theme owl-carousel owl-dots-none">
+
+        <div class="slide-item">
+            <div class="image-layer" style="background-image:url(wh-assets/images/banner/banner-4.jpg)"></div>
+            <div class="auto-container">
+                <div class="content-box">
+                    <h1>Let's all Together..<br>Keep the City Cleaner !</h1>
+                    <p>We join hands to make the City a Cleaner, Greener, <br>Livable Tiruchirappalli </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-item">
+            <div class="image-layer" style="background-image:url(wh-assets/images/banner/banner-5.jpg)"></div>
+            <div class="auto-container">
+                <div class="content-box">
+                    <h1>My City.. <br>My Responsibility !</h1>
+                    <p>People's Movement towards making our City,<br> a Clean City Tiruchirappalli</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-item">
+            <div class="image-layer" style="background-image:url(wh-assets/images/banner/bg_2.jpg)"></div>
+            <div class="auto-container">
+                <div class="content-box">
+                    <h1>Are we really serious..<br>About our Wastes ?</h1>
+                    <p>It's the time to practice segregation of our<br> wastes at Home and Office </p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-item">
+            <div class="image-layer" style="background-image:url(wh-assets/images/banner/kkk.jpg)"></div>
+            <div class="auto-container">
+                <div class="content-box">
+                    <h1>Practice Waste segregation..<br>At Home/Office !</h1>
+                    <p>Even a minimal effort on your part,<br> has significant impact on our City</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-item">
+            <div class="image-layer" style="background-image:url(wh-assets/images/banner/cauvery.jpg)"></div>
+            <div class="auto-container">
+                <div class="content-box">
+                    <h1>Let us Phase Out..<br>Single Use Plastics !</h1>
+                    <p>Even a minimal effort on your part,<br> has significant impact on our City</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-item">
+            <div class="image-layer" style="background-image:url(wh-assets/images/banner/rockfortexp.jpg)"></div>
+            <div class="auto-container">
+                <div class="content-box">
+                    <h1>Bring Your Own Bag..<br>Anywhere & Everywhere !</h1>
+                    <p>Even a minimal effort on your part,<br> has significant impact on our City</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="slide-item">
+            <div class="image-layer" style="background-image:url(wh-assets/images/banner/banner-4.jpg)"></div>
+            <div class="auto-container">
+                <div class="content-box">
+                    <h1>Reach Out to Us..<br>Anywhere! Anytime !!</h1>
+                    <p>Feel free to connect us in Toll-free Phone,<br> Social Media and WhatsApp</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- banner-section end -->
+
+<section class="about-section sec-pad bg-color-1">
+
+
+    <!-- <div class="auto-container">
+        <div class="row clearfix">
+            <div class="col-lg-12 col-md-6 col-sm-12 service-block">
+                <img
+                    style="width:150px; padding-bottom:2px;"
+                    src="https://www.trichycorporation.gov.in/wh-assets/images/zone1C/cm_vijay.jpeg"
+                    class="rounded mx-auto d-block"
+                    alt="...">
+            </div>
+        </div>
+    </div>
+
+    <br> -->
+
+
+
+    <div class="auto-container">
+        <div class="row clearfix">
+
+
+
+            <div class="col-lg-4 col-md-12 col-sm-12 content-column">
+                <div class="content_block_1">
+                    <div class="content-box">
+
+                        <br>
+                        <br>
+
+                        <div class="inner-box clearfix">
+                            <div class="team-block-one wow fadeInUp animated animated" data-wow-delay="200ms"
+                                data-wow-duration="1500ms">
+                                <div class="inner-box" has-feedback>
+                                    <figure class="image-box">
+                                        <img
+                                            style="width:200px; padding-bottom:2px;"
+                                            src="https://www.trichycorporation.gov.in/wh-assets/images/zone1C/cm_vijay.jpeg"
+                                            class="rounded mx-auto"
+                                            alt="...">
+                                        <!-- <img src="wh-assets/images/zone1C/cm_vijay.jpeg" alt=""> -->
+                                    </figure>
+                                </div>
+
+                                <div class='sec-title centred'>
+                                    <h3 style="font-size:25px; ">Thiru C. Joseph Vijay</h3>
+                                    <h5 style="font-size:18px; ">Honorable Chief Minister</h5>
+                                </div>
+                            </div>
+
+
+                        </div>
+
+
+
+                        <div class="blog-details-content">
+                            <div class="inner-box">
+                                <blockquote>
+                                    <footer class="main-footer">
+                                        <div class="footer-top-two1">
+                                            <div class="col-lg-12 col-md-12 col-sm-12 footer-column">
+                                                <div class="sec-title">
+                                                    <h4>Did You Know!!</h4>
+                                                    <div class="title-shape"></div>
+                                                </div>
+                                                <div class="footer-widget logo-widget owl-nav  ">
+                                                    <div class="carousel-box">
+                                                        <div class="twitter-carousel owl-carousel">
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Clean Trichy..<br>Our Shared Responsibility!</h3>
+                                                                <p style="font-size:16px;">Every citizen's effort helps create a cleaner, greener and healthier Tiruchirappalli.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Segregate Waste..<br>At Source!</h3>
+                                                                <p style="font-size:16px;">Separate wet and dry waste at home to support effective waste management and recycling.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Save Water Today..<br>Secure Tomorrow!</h3>
+                                                                <p style="font-size:16px;">Use water wisely. Small savings in every household protect Trichy’s future resources.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Plastic-Free Trichy..<br>Starts With You!</h3>
+                                                                <p style="font-size:16px;">Reduce single-use plastics and carry reusable bags to support a sustainable city.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Keep Streets Clean..<br>Protect Public Health!</h3>
+                                                                <p style="font-size:16px;">Do not litter roads or public places. Clean surroundings build healthier communities.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Report Civic Issues..<br>Be an Active Citizen!</h3>
+                                                                <p style="font-size:16px;">Your participation helps improve sanitation, roads, drainage and public services.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Together for Trichy..<br>Greener & Better!</h3>
+                                                                <p style="font-size:16px;">Community participation is essential for building a smart, clean and sustainable city.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Home Composting..<br>Reduce Waste Naturally!</h3>
+                                                                <p style="font-size:16px;">Convert kitchen waste into compost and reduce landfill burden on the city.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Protect Water Bodies..<br>Protect Our Future!</h3>
+                                                                <p style="font-size:16px;">Avoid dumping waste into rivers, lakes and drains. Clean water benefits everyone.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Healthy City..<br>Starts With Clean Habits!</h3>
+                                                                <p style="font-size:16px;">Responsible waste disposal and hygiene practices make Tiruchirappalli safer for all.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Tree Plantation..<br>Grow a Greener Trichy!</h3>
+                                                                <p style="font-size:16px;">Plant and protect trees to improve air quality and reduce urban heat.</p>
+                                                            </div>
+
+                                                            <div class="twitter-box">
+                                                                <h3 style="font-size:18px; line-height:20px;">Respect Public Spaces..<br>Keep Trichy Beautiful!</h3>
+                                                                <p style="font-size:16px;">Parks, roads and public facilities belong to everyone—maintain them responsibly.</p>
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                </div>
+                                            </div>
+                                    </footer>
+                                </blockquote>
+                            </div>
+                        </div>
+
+
+
+                        <!-- <div id="fb-root"></div>
+                        <script async defer crossorigin="anonymous" src="https://connect.facebook.net/en_GB/sdk.js#xfbml=1&version=v21.0"></script>
+
+                        <div class="fb-page" data-href="https://www.facebook.com/TrichyCorp" data-tabs="timeline" data-width="700" data-height="500" data-small-header="false" data-adapt-container-width="true" data-hide-cover="false" data-show-facepile="true">
+                            <blockquote cite="https://www.facebook.com/TrichyCorp" class="fb-xfbml-parse-ignore"><a href="https://www.facebook.com/TrichyCorp">Tiruchirappalli City Municipal Corporation</a></blockquote>
+                        </div> -->
+
+
+
+                    </div>
+                </div>
+            </div>
+
+            <div class="col-lg-8 col-md-12 col-sm-12 content-column">
+
+
+                <div class="blog-details-content">
+                    <div class="inner-box">
+                        <blockquote>
+                            <footer class="main-footer">
+                                <div class="footer-top-two1">
+                                    <div class="col-lg-12 col-md-12 col-sm-12 footer-column">
+
+                                                                                        <div class="icon-box" style="font-size:35px;"><i class="flaticon-quote"></i>
+                                                </div>
+                                                <div class="sec-title">
+                                                    <h5>திருக்குறள்</h5>
+                                                    <div class="title-shape"></div>
+                                                </div>
+                                                <div class="" style="font-size:14px;">
+                                                    கல்லா தவரும் நனிநல்லர் கற்றார்முன்<br> சொல்லா திருக்கப் பெறின்.                                                </div>
+                                                <br>
+                                                <div class="sec-title">
+                                                    <h5>குறள் விளக்கம்...</h5>
+                                                    <div class="title-shape"></div>
+                                                </div>
+                                                <div class="" style="font-size:14px;">
+                                                    <a>
+                                                        கற்றவரின் முன்னிலையில் ஒன்றையும் சொல்லாமல் அமைதியாக இருக்கப் பெற்றால் கல்லாதவர்களும் மிகவும் நல்லவரே ஆவார்.                                                    </a>
+                                                </div>
+                                                                                                                        </div>
+                                </div>
+                            </footer>
+                        </blockquote>
+                    </div>
+                </div>
+
+
+
+
+                <div class="blog-details-content">
+                    <div class="inner-box">
+                        <blockquote>
+                            <div class="content_block_4">
+                                <div class="content-box">
+
+                                    <div class="sec-title">
+                                        <h4>Recent Notifications...</h4>
+                                        <div class="title-shape"></div>
+                                    </div>
+
+                                    <div class="content-box">
+                                        <ul class="accordion-box">
+
+
+                                        <li class="accordion block active-block">
+                                                <div class="acc-btn active">
+                                                    <div class="icon-outer"></div>
+                                                    <h5>PROPERTY TAX TOP DEFAULTERS</h5>
+                                                </div>
+                                                <div class="acc-content current">
+                                                    <div class="text">
+                                                        <ul class="list clearfix">
+                                                            <li><a href="wh-assets/tccdetails/PROPERTY_TAX_TOP_DEFAULTERS.pdf"
+                                                                    target="_blank">PROPERTY TAX TOP DEFAULTERS</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                            <li class="accordion block">
+                                                <div class="acc-btn">
+                                                    <div class="icon-outer"></div>
+                                                    <h5>Initial Environmental Examination (IEE) Reports</h5>
+                                                </div>
+                                                <div class="acc-content">
+                                                    <div class="text">
+                                                        <ul class="list clearfix">
+                                                            <li><a href="wh-assets/tccdetails/IEE TCC UGSS Ph 2&3.pdf"
+                                                                    target="_blank"> IEE Reports of Tiruchirappalli UGSS Phase 2 & 3</a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+                                   
+
+                                            <li class="accordion block">
+                                                <div class="acc-btn">
+                                                    <div class="icon-outer"></div>
+                                                    <h5>Tiruchirappalli City Club, Anna Nagar - Membership
+                                                        Application</h5>
+                                                </div>
+                                                <div class="acc-content">
+                                                    <div class="text">
+                                                        <ul class="list clearfix">
+                                                            <li><a href="https://www.trichycorporation.gov.in/cityclub#top"
+                                                                    target="_blank">Tiruchirappalli City Club,
+                                                                    Anna Nagar - Membership Application</a>
+
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                            <li class="accordion block">
+                                                <div class="acc-btn">
+                                                    <div class="icon-outer"></div>
+                                                    <h5>City Action Plan</h5>
+                                                </div>
+                                                <div class="acc-content">
+                                                    <div class="text">
+                                                        <ul class="list clearfix">
+                                                            <li><a href="wh-assets/tccdetails/pawprint2025.pdf"
+                                                                    target="_blank">PAWPRINT 2025 - Animal Birth
+                                                                    Control Report</a>
+                                                            </li>
+                                                            <li><a href="wh-assets/tccdetails/CAP.pdf"
+                                                                    target="_blank">Net-Zero Climate Resilient
+                                                                    City Action Plan </a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                            <li class="accordion block ">
+                                                <div class="acc-btn ">
+                                                    <div class="icon-outer"></div>
+                                                    <h5>National Clean Air Programme (NCAP)</h5>
+                                                </div>
+                                                <div class="acc-content ">
+                                                    <div class="text">
+                                                        <ul class="list clearfix">
+                                                        <li><a href="wh-assets/tccdetails/NCAP/APA.pdf"
+                                                                    target="_blank" target="_blank">
+                                                                    IEC Activities Schedule-Air Pollution Awareness
+                                                                    </a></li>
+
+                                                            <li><a href="https://www.trichycorporation.gov.in/ cleanairpledge#top">CLEAN
+                                                                    AIR PLEDGE</a></li>
+                                                            <li><a href="wh-assets/tccdetails/NCAP/end2endroadproposal.pdf"
+                                                                    target="_blank">15th CFC 2022-2023</a></li>
+                                                            <li><a href="wh-assets/tccdetails/NCAP/cdgazette.pdf"
+                                                                    target="_blank" target="_blank">C & D Waste
+                                                                    Gazatte
+                                                                    Notification</a></li>
+                                                            <li><a href="wh-assets/tccdetails/NCAP/Traffic_congession_plan.pdf"
+                                                                    target="_blank" target="_blank">Traffic
+                                                                    Congesstion
+                                                                    Plan</a></li>
+                                                            <li><a href="wh-assets/tccdetails/NCAP/end2endroadproposal.pdf"
+                                                                    target="_blank" target="_blank">Vehicle
+                                                                    Scrapping
+                                                                    Policy</a></li>
+                                                            <li><a href="wh-assets/tccdetails/NCAP/cleanfuelpolicy.pdf"
+                                                                    target="_blank" target="_blank">Clean Fuel
+                                                                    Policy :
+                                                                    English / Tamil</a> </li>
+                                                            <li><a href="wh-assets/tccdetails/NCAP/FPC.pdf"
+                                                                    target="_blank" target="_blank">Fire
+                                                                    Prevention
+                                                                    Action plan at Compost Yard</a> </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                            <li class="accordion block">
+                                                <div class="acc-btn">
+                                                    <div class="icon-outer"></div>
+                                                    <h5>Rain Water Harvesting</h5>
+                                                </div>
+                                                <div class="acc-content ">
+                                                    <div class="text">
+                                                        <ul class="list clearfix">
+                                                            <li><a href="wh-assets/tccdetails/RWH/RWH.pdf"
+                                                                    target="_blank">RWH Guidelines </a></li>
+                                                            <li><a href="wh-assets/tccdetails/RWH/RWH ASSIST.pdf"
+                                                                    target="_blank">RWH Assistance Contact </a>
+                                                            </li>
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                            <li class="accordion block">
+                                                <div class="acc-btn">
+                                                    <div class="icon-outer"></div>
+                                                    <h5>Tiruchirappalli Smart City Limited</h5>
+                                                </div>
+                                                <div class="acc-content ">
+                                                    <div class="text">
+                                                        <ul class="list clearfix">
+                                                            <li><a href="https://www.trichycorporation.gov.in/ cleanairpledge#top">CLEAN
+                                                                    AIR PLEDGE</a></li>
+                                                                    
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                            </li>
+
+                                        </ul>
+                                    </div>
+                                </div>
+                        </blockquote>
+                    </div>
+                </div>
+
+
+            </div>
+
+
+        </div>
+    </div>
+</section>
+
+
+</div>
+
+<section class="funfact-section alternat-2 centred">
+    <div class="auto-container">
+        <div class="sec-title">
+            <br>
+            <h6><i class="flaticon-star"></i><span>Interesting Facts</span>&nbsp;&nbsp;&nbsp;<i
+                    class="flaticon-star"></i></h6>
+            <h2>City In Numbers</h2>
+            <br>
+            <br>
+        </div>
+        <div class="funfact-content">
+            <div class="row clearfix">
+                <div class="col-lg-3 col-md-6 col-sm-12 funfact-block">
+                    <div class="funfact-block-one">
+                        <div class="inner-box">
+                            <div class="count-outer count-box">
+                                <span class="count-text" data-speed="1500" data-stop="1.2">0</span><span>M</span>
+                            </div>
+                            <h4>City Population</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 funfact-block">
+                    <div class="funfact-block-one">
+                        <div class="inner-box">
+                            <div class="count-outer count-box">
+                                <span class="count-text" data-speed="1500" data-stop="167.23">0</span>
+                            </div>
+                            <h4>Total Area in Sq.Km</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 funfact-block">
+                    <div class="funfact-block-one">
+                        <div class="inner-box">
+                            <div class="count-outer count-box">
+                                <span class="count-text" data-speed="1500" data-stop="5.9">0</span><span>B</span>
+                            </div>
+                            <h4>Average Annual Revenue</h4>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-3 col-md-6 col-sm-12 funfact-block">
+                    <div class="funfact-block-one">
+                        <div class="inner-box">
+                            <div class="count-outer count-box">
+                                <span class="count-text" data-speed="1500" data-stop="4">0</span><span>th</span>
+                            </div>
+                            <h4>Largest City in State</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="solutions-section sec-pad bg-color-1">
+
+    <figure class="image-layer"><img src="wh-assets/images/resource/statue-1.png" alt=""></figure>
+    <div class="pattern-box">
+        <div class="pattern-1" style="background-image: url(wh-assets/images/shape/shape-2.png);"></div>
+        <div class="pattern-2" style="background-image: url(wh-assets/images/shape/shape-3.png);"></div>
+        <div class="pattern-3" style="background-image: url(wh-assets/images/shape/shape-3.png);"></div>
+        <div class="pattern-4 float-bob-y" style="background-image: url(wh-assets/images/shape/shape-4.png);"></div>
+    </div>
+    <div class="auto-container">
+        <div class="sec-title centred">
+            <h6><i class="flaticon-star"></i><span>Online Services</span><i class="flaticon-star"></i></h6>
+            <h2>Instant Solutions For All</h2>
+            <div class="title-shape"></div>
+        </div>
+        <div class="inner-container">
+            <div class="upper-box clearfix">
+                <div class="solution-block-one">
+                    <div class="inner-box">
+                        <div class="icon-box"><i class="flaticon-click"></i></div>
+                        <h4><a href="https://tnurbanepay.tn.gov.in/WithOutLogin_Help.aspx" target="_blank">I want to
+                                Know...</a></h4>
+                        <p>Procedures for availing our services</p>
+                    </div>
+                </div>
+                <div class="solution-block-one">
+                    <div class="inner-box">
+                        <div class="icon-box"><i class="flaticon-click"></i></div>
+                        <h4><a href="https://tnurbanepay.tn.gov.in/IntegratedPaymentNew1.aspx" target="_blank">Pay my
+                                Taxes & Bills</a></h4>
+                        <p>Residential & Non-residential</p>
+                    </div>
+                </div>
+                <div class="solution-block-one">
+                    <div class="inner-box">
+                        <div class="icon-box"><i class="flaticon-click"></i></div>
+                        <h4><a href="https://tnurbanepay.tn.gov.in/WithOutLogin_ServiceRequestStatus.aspx"
+                                target="_blank">Service Request Status</a></h4>
+                        <p>Know the status of Service Request</p>
+                    </div>
+                </div>
+                <div class="solution-block-one">
+                    <div class="inner-box">
+                        <div class="icon-box"><i class="flaticon-click"></i></div>
+                        <h4><a href="https://crstn.org/birth_death_tn/BCert" target="_blank">Birth Certificate</a></h4>
+                        <p>Apply & Track birth registration</p>
+                    </div>
+                </div>
+                <div class="solution-block-one">
+                    <div class="inner-box">
+                        <div class="icon-box"><i class="flaticon-click"></i></div>
+                        <h4><a href="https://crstn.org/birth_death_tn/DCert" target="_blank">Death Certificate</a></h4>
+                        <p>Apply & Track death registration</p>
+                    </div>
+                </div>
+
+                <div class="solution-block-one">
+                    <div class="inner-box">
+                        <div class="icon-box"><i class="flaticon-click"></i></div>
+                        <h4><a href="https://trichypublic.grievancecell.org/" target="_blank"
+                                rel="noopener noreferrer">Raise a Complaint</a></h4>
+                        <p>Register & Track grievances </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lower-box clearfix">
+                <div class="bg-layer" style="background-image: url(wh-assets/images/background/bg-1.jpg);"></div>
+                <div class="text pull-left">
+                    <div class="icon-box"><i class="flaticon-idea"></i></div>
+                    <h3>Share Your Ideas to Help Our City’s Future.</h3>
+                    <p>We all have different interests, needs for our city.</p>
+                </div>
+                <div class="btn-box pull-right">
+                    <ul class="social-style-one clearfix">
+                        <li><a href="https://www.facebook.com/TrichyCorp" target="_blank"><i
+                                    class="fab fa-facebook-f"></i></a></li>
+                        <li><a href="https://twitter.com/TrichyCorp" target="_blank"><i
+                                    class="fab fa-x-twitter"></i></a></li>
+                        <li><a href="https://www.instagram.com/TrichyCorp" target="_blank"><i
+                                    class="fab fa-instagram"></i></a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>        </div>
+
+
+        <!-- main-footer -->
+        <footer class="main-footer">
+            <div class="footer-top-two">
+                <div class="auto-container">
+                    <div class="row clearfix">
+                        <div class="col-lg-4 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget links-widget">
+                                <div class="widget-title">
+                                    <h4>Useful Links</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="links-list clearfix">
+                                        <li><a href="https://www.tn.gov.in" target="_blank">Govt. of Tamil Nadu</a></li>
+                                        <li><a href="https://www.tn.gov.in/dept_profile.php?dep_id=MjE=" target="_blank">MAWS
+                                                Department</a></li>
+                                        <li><a href="https://www.tnurbantree.tn.gov.in/" target="_blank">Tamil Nadu
+                                                DMA</a></li>
+                                        <li><a href="https://tiruchirappalli.nic.in/" target="_blank">District
+                                                Collectorate</a></li>
+                                        <li><a href="https://www.tamilnadutourism.tn.gov.in/" target="_blank">Tamil Nadu
+                                                Tourism</a></li>
+                                        <li><a href="https://moef.gov.in/" target="_blank">MoEFCC Portal</a></li>
+                                        <li><a href="https://tnpcb.gov.in" target="_blank">Tamil Nadu PCB</a></li>
+                                        <li><a href="https://cpcb.nic.in/" target="_blank">Central PCB</a></li>
+                                        <li><a href="http://www.dipr.tn.gov.in/" target="_blank">Tamil Nadu DIPR</a>
+                                        </li>
+                                        <li><a href="https://smartcities.gov.in/" target="_blank">Smart Cities
+                                                Mission</a></li>
+                                    </ul>
+                                    <ul class="social-box clearfix">
+                                        <li>
+                                            <h5>Facebook</h5>
+                                            <a href="https://www.facebook.com/TrichyCorp" target="_blank"><i
+                                                    class="fab fa-facebook-f"></i><span>15k</span>Followers</a>
+                                        </li>
+                                        <li>
+                                            <h5>Twitter</h5>
+                                            <a href="https://www.twitter.com/TrichyCorp" target="_blank"><i
+                                                    class="fab fa-x-twitter"></i><span>10k</span>Followers</a>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+
+                        <div class="col-lg-4 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget links-widget">
+                                <div class="widget-title">
+                                    <h4>Quick Links</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="links-list clearfix">
+                                        <li><a href="https://www.trichycorporation.gov.in/about">About Us</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/cityintroduction">Introduction</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/incumbancychart">Incumbancy Chart</a>
+                                        </li>
+                                        <li><a href="https://www.trichycorporation.gov.in/cityheritage">Heritage</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/budgetdetails">Budget Details</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/citizencharter">Citizen Charter</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/tender"> Active Tenders</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/cityhistory">History</a></li>
+                                        <li><a href="https://www.trichycorporation.gov.in/landing/wardofficers">Ward Officers</a>
+                                        </li>
+                                        <li><a href="https://www.trichycorporation.gov.in/mapcity">City Map</a></li>
+                                    </ul>
+
+                                    <!-- hitwebcounter Code START -->
+                                    <div class="widget-title">
+                                        <h4>Visitors Count</h4>
+                                    </div>
+                                    <!-- hitwebcounter Code START -->
+                                    <a href="" target="">
+                                        <img src="https://hitwebcounter.com/counter/counter.php?page=10364299&style=0006&nbdigits=7&type=page&initCount=56154"
+                                            title="Counter Widget" Alt="Visit counter For Websites" border="0" /></a>
+
+
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-3 col-md-6 col-sm-12 footer-column">
+                            <div class="footer-widget contact-widget">
+                                <div class="widget-title">
+                                    <h4>Contact Info</h4>
+                                </div>
+                                <div class="widget-content">
+                                    <ul class="info clearfix">
+                                        <li>
+                                            <a style="color: white">Location </a>
+                                            <p>Bharathidasan Salai, Cantonment,<br />Tiruchirappalli 620001</p>
+                                        </li>
+                                        <li>
+                                            <a style="color: white">Phone</a>
+                                            <p><a href="tel:1800-102-1994">0431-2415393</a></p>
+                                        </li>
+                                        <li>
+                                            <a style="color: white">Email</a>
+                                            <p><a href="mailto:commr.trichy@tn.gov.in">commr.trichy@tn.gov.in</a></p>
+                                        </li>
+                                    </ul>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom alternat-2">
+                <div class="auto-container">
+                    <div class="bottom-inner clearfix">
+                        <div class="copyright pull-left">
+                            <p>&copy; 2026 By <a href="https://www.trichycorporation.gov.in/">Tiruchirappalli
+                                    City Corporation</a>
+                                All Rights Reserved. </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </footer>
+        <!-- main-footer end -->
+        <!--Scroll to top-->
+        <button class="scroll-top scroll-to-target" data-target="html">
+            <span class="fas fa-angle-up"></span>
+        </button>
+    </div>
+    <!-- jequery plugins -->
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/popper.min.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/bootstrap.min.js"></script>
+    <!-- <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+        crossorigin="anonymous"></script> -->
+
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/owl.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/wow.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/validation.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/jquery.fancybox.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/appear.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/scrollbar.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/jquery.nice-select.min.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/nav-tool.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/bxslider.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/isotope.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/jscripts/twitterwidgets.js"></script>
+
+    <script src="https://www.trichycorporation.gov.in/wh-assets/fontawesome/js/all.min.js"></script>
+
+
+
+    <!-- <script src="https://kit.fontawesome.com/fc2c9966ea.js"></script> -->
+
+    <!-- <script src="https://kit.fontawesome.com/05b56413b1.js" crossorigin="anonymous"></script> -->
+
+
+    <!-- <script src="https://kit.fontawesome.com/05b56413b1.js"
+        integrity="sha384-V36OyTcCbrnnkXpV7WNICK/JAlA1QxNaHSS/RxCfBaVMWbUjvpw78b+zfNxpe4L/"
+        crossorigin="anonymous"></script> -->
+
+    <script>
+        var baseURL = "https://www.trichycorporation.gov.in/";
+        var curDate = "2026-12-28";
+
+        $(function () {
+            $('html, body').animate({
+                scrollTop: $('#maincontent').offset().bottom
+            }, 'slow');
+        });
+    </script>
+
+
+
+    <!-- FastClick -->
+    <script src="https://www.trichycorporation.gov.in/gt-assets/vendors/fastclick/lib/fastclick.js"  type="text/javascript" ></script>
+<script src="https://www.trichycorporation.gov.in/gt-assets/vendors/nprogress/nprogress.js"  type="text/javascript" ></script>
+<script src="https://www.trichycorporation.gov.in/gt-assets/js/custom.js"  type="text/javascript" ></script>
+
+    <script>
+        var baseURL = "https://www.trichycorporation.gov.in/";
+        var curDate = "2026-12-28";
+        var doNotify = "no";
+        var msgdata = false;
+        var menuActive = "";
+    </script>
+
+    <script src="https://www.trichycorporation.gov.in/gt-assets/js/jscripts/myapp.js"  type="text/javascript" ></script>
+
+    <script type='text/javascript'>function zonaldesig(desigid)
+{
+    var url = baseURL + "landing/zonaladmins/" + desigid + "/" + $("input[name='zoneid']").val();
+    window.location.href = url;
+}
+
+function desigzone(zoneid)
+{
+    var url = baseURL + "landing/zonaladmins/" + $("input[name='desigid']").val() + "/" + zoneid + "#top";
+    window.location.href = url;
+}
+
+function desigzonenew(committeeid)
+{
+    var url = baseURL + "landing/committee/" + committeeid + "#top";
+    window.location.href = url;
+}
+
+function desigzonenewitm(zoneid)
+{
+    var url = baseURL + "landing/councillors/" + zoneid + "#top";
+    window.location.href = url;
+}</script>
+    <script type="text/javascript">
+        $(function () {
+            activateMenu();
+
+            if (doNotify == 'yes') {
+                swal({
+                    title: (msgdata.msgtype == "info" ? "Information" : "Attention!"),
+                    text: msgdata.msgtext,
+                    icon: (msgdata.msgtype == "info" ? "success" : "error"),
+                    timer: (msgdata.msgtype == "info" ? 1500 : 0)
+                });
+            }
+        });
+    </script>
+
+
+
+    <!--  -->
+
+    <!-- main-js -->
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/script.js"></script>
+    <script src="https://www.trichycorporation.gov.in/wh-assets/js/searchform.js"></script>
+
+
+
+    <script type='text/javascript'>function zonaldesig(desigid)
+{
+    var url = baseURL + "landing/zonaladmins/" + desigid + "/" + $("input[name='zoneid']").val();
+    window.location.href = url;
+}
+
+function desigzone(zoneid)
+{
+    var url = baseURL + "landing/zonaladmins/" + $("input[name='desigid']").val() + "/" + zoneid + "#top";
+    window.location.href = url;
+}
+
+function desigzonenew(committeeid)
+{
+    var url = baseURL + "landing/committee/" + committeeid + "#top";
+    window.location.href = url;
+}
+
+function desigzonenewitm(zoneid)
+{
+    var url = baseURL + "landing/councillors/" + zoneid + "#top";
+    window.location.href = url;
+}</script></body><!-- End of .page_wrapper -->
+
+</html>
