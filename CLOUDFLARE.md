@@ -19,4 +19,4 @@ Local run without Cloudflare: `npm run dev`.
 - Correction requests in the ChatGPT-hosted database are private and are not moved by these steps.
 - Keep the original site running until counts, search and one midnight refresh are verified here.
 
-Branch builds always show as failed in Cloudflare: previews are off because they would share the live database. Only the build of `main` matters; pull requests are tested by the *Checks* workflow.
+Only `main` is built (Settings, Build, Branch control: preview builds are off since 28 December 2026). A preview would need its own database; until then it failed on every branch with "missing a `previews` block". Pull requests are tested by the *Checks* workflow.
