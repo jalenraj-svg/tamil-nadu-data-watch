@@ -48,6 +48,7 @@ assert.equal((await show('',{...row,extra:JSON.stringify({check:{s:'read',rev:w.
     assert.deepEqual(JSON.parse(fs.readFileSync(dir+'/out/index.json','utf8')).total,{official:1,partial:0,conflict:0,unread:1});
     const before=read();got=[];await go();assert.deepEqual(got,['slow.pdf'],'only what is still open');assert.equal(read(),before);
     fs.writeFileSync(dir+'/out/2023.txt',before.replace(/\|\d{4}-\d\d-\d\d\|-\|/,'|2020-01-01|-|'));list[0]={...list[0],title:'Planning Area of Hosur changed'};got=[];await go();assert.deepEqual(got,['320.pdf','dead.pdf','slow.pdf'],'a changed entry and an old failure are read again');
+    fs.writeFileSync(dir+'/out/2023.txt',read().replace(/2026-\d\d-\d\d(?=\|-)|\d{4}-\d\d-\d\d(?=\|-)/,'2020-01-01').replace('|HTTP 404','|not legible'));got=[];await go();assert.deepEqual(got,['slow.pdf'],'a document that was read is not read twice');
   }finally{process.env.PATH=PATH;globalThis.fetch=real;console.log=log;globalThis.setTimeout=wait;process.exitCode=0;fs.rmSync(dir,{recursive:true,force:true})}
 }
 { // The published files: one valid line for each entry, in order, and totals that agree.

@@ -1,7 +1,8 @@
 // Compares Extraordinary Gazette entries with their own PDFs, straight from the Gazette's site. Fixed rules, no AI, no database, no Worker time
 // apart from the list itself. One PDF may hold several entries; it is fetched once. Results are static files, public/checks/gazette/YYYY.txt.
 // node scripts/check-gazette.mjs <new | year[,year]> [--files=150] [--minutes=15] [--gap=1000] [--static=dir] [--texts=dir] [--why=file]
-// Only entries that are new or changed are read; a document that could not be read is tried again after 14 days. "new" is this year and one earlier
+// Only entries that are new or changed are read; a link that did not open is tried again after 14 days, a document that
+// was read is not read again. Every result is saved at once, so a run that is cut off goes on where it stopped. "new" is this year and one earlier
 // year in turn, so corrected lists and repaired links are found too. After a change of the rules, delete a year's file to compare it again.
 import fs from 'node:fs';
 import os from 'node:os';
@@ -43,7 +44,8 @@ export async function main(argv,began=Date.now()){
   for(const year of yearsFor(argv[0]||'new',today)){
     const file=path.join(dir,year+'.txt'),lines=linesOf(file),list=await listYear(year),bySource=new Map(),n={listed:list.length,due:0,fetched:0,bytes:0,ocr:0,left:0,official:0,partial:0,conflict:0,unread:0};stats[year]=n;
     for(const r of list){if(!r.source?.startsWith(HOST)||!/\.pdf$/i.test(r.source))continue;r.key=t.gazetteKey(r);
-      const old=lines.get(r.id)?.split('|');if(old?.[1]===r.key&&(stateOf(old.join('|'))!=='unread'||daysBetween(old[2],today)<AGAIN))continue;n.due++;bySource.set(r.source,[...bySource.get(r.source)||[],r])}
+      const old=lines.get(r.id)?.split('|');if(old?.[1]===r.key&&(old[3]!=='-'||!/^HTTP|^not a PDF/.test(old[4])||daysBetween(old[2],today)<AGAIN))continue;n.due++;bySource.set(r.source,[...bySource.get(r.source)||[],r])}
+    const save=()=>write(file,[...lines].sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]+'\n').join(''));
     for(const source of [...bySource.keys()].sort()){
       if(stop||Date.now()>until||files<=0){n.left++;continue}
       const saved=opt.texts&&path.join(opt.texts,hash(source).slice(0,24)+'.json');let pages=null,why='';try{pages=JSON.parse(fs.readFileSync(saved,'utf8'));if(pages[0].method==='text'&&!legible(pages[0].text))pages=null}catch{}
@@ -60,8 +62,8 @@ export async function main(argv,began=Date.now()){
       if(!pages&&(stop||/^HTTP 5/.test(why)||!/^HTTP|PDF|large|pages/.test(why))){n.left++;continue}
       if(pages?.some(p=>p.method==='ocr'))n.ocr++;
       for(const r of bySource.get(source)){const c=pages?checkDocument(r,pages,t):{s:'unread',why};n[c.s]++;lines.set(r.id,lineOf(r.id,r.key,today,c));
-        if(opt.why&&c.s!=='official')whys.push({id:r.id,ref:r.ref,title:r.title,go:r.goReference,date:r.date,issue:r.issueNumber,source,...c,pages:pages?.length,top:pages?.[0]?.text.slice(0,1300)})}}
-    write(file,[...lines].sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]+'\n').join(''));
+        if(opt.why&&c.s!=='official')whys.push({id:r.id,ref:r.ref,title:r.title,go:r.goReference,date:r.date,issue:r.issueNumber,source,...c,pages:pages?.length,top:pages?.[0]?.text.slice(0,1300)})}save()}
+    save();
     console.log(year,JSON.stringify(n),stop)}
   console.log('All years:',JSON.stringify(writeIndex(dir)));
   if(opt.why)fs.writeFileSync(opt.why,JSON.stringify({stop,seconds:Math.round((Date.now()-began)/1000),stats,rows:whys},null,1));

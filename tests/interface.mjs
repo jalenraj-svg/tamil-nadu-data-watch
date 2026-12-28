@@ -42,11 +42,22 @@ const facts=[{k:'objective',en:'Books',ta:'நூல்கள்',page:1},{k:'am
 h=await draw('en',{...order,facts,document:{pages:4}});assert.ok(!h.includes('Not stated in the subject'));assert.match(h,/Amount in the document<\/dt><dd><strong>₹8 crore<\/strong> <a class="page"[^>]*a\.pdf#page=3"/);
 h=await draw('ta',{...order,facts});assert.ok(!h.includes('தலைப்பில் குறிப்பிடப்படவில்லை'));assert.match(h,/₹8 கோடி/);
 h=await draw('en',{...order,amount:5e7,facts});assert.match(h,/₹5 crore<\/strong> <small>₹5,00,00,000/,'the exact figure stays');assert.ok(!h.includes('Amount in the document'),'the subject and the document are not merged into one figure');
+// The source of an extracted sanction is visible in both languages, and a pending or partial
+// document never makes the amount look like a confirmed zero.
+h=await draw('en',{...order,amount:5e7,amountKind:'sanction',documentAmount:{status:'found',page:2,method:'text'}});
+assert.match(h,/Amount sanctioned/);assert.match(h,/a\.pdf#page=2/);assert.match(h,/Read from the official PDF, not the subject/);
+h=await draw('ta',{...order,amount:5e7,amountKind:'sanction',documentAmount:{status:'found',page:2,method:'ocr'}});assert.match(h,/₹5 கோடி/);assert.match(h,/பக்கம் 2/);
+h=await draw('en',{...order,documentAmount:{status:'pending'}});assert.match(h,/PDF verification pending/);
+h=await draw('en',{...order,documentAmount:{status:'partial',pagesChecked:2,pagesTotal:10}});assert.match(h,/2 of 10 PDF pages read/);
+const multiOrder={...order,amount:7014925000,amountKind:'financial-sanction',amountBreakdown:{source:'source_subject',items:[{kind:'financial-sanction',value:7014925000},{kind:'administrative-sanction',value:10502583000}]}};
+h=await draw('en',multiOrder);for(const phrase of ['Financial sanction','₹701.4925 crore','Administrative sanction','₹1,050.2583 crore','not yet verified in the PDF','not amounts to add together'])assert.ok(h.includes(phrase),phrase);
+h=await draw('ta',multiOrder);assert.match(h,/நிதி ஒப்பளிப்பு/);assert.match(h,/₹701.4925 கோடி/);assert.match(h,/நிர்வாக அனுமதி/);
+h=await draw('en',{...order,amount:5e7,facts}); // restore the first-panel fixture below
 // The first panel answers what, how much, when, who and where, before anything else.
 const first=h.slice(0,h.indexOf('id="art"'));for(const x of ['Purchase of books','₹5 crore','11 Nov 2026','Finance','G.O.(Ms) No.9','href="https://cms.tn.gov.in/a.pdf"','not proof that work was completed'])assert.ok(first.includes(x),x);
 // Labels for each kind of amount, in both languages; an unknown or missing kind keeps the neutral label.
-assert.deepEqual(Object.keys(ui.AMOUNT_KINDS),['sanction','release','revised','estimate','limit','mentioned']);
-for(const l of ['en','ta']){ui.set(l);const labels=Object.keys(ui.AMOUNT_KINDS).map(k=>ui.amountLabel({amount:1,amountKind:k}));assert.equal(new Set(labels).size,6);for(const k of [undefined,'other'])assert.equal(ui.amountLabel({amount:1,amountKind:k}),l==='en'?'Amount in order':'ஆணையில் குறிப்பிடப்பட்ட தொகை')}
+assert.deepEqual(Object.keys(ui.AMOUNT_KINDS),['financial-sanction','administrative-sanction','sanction','release','revised','estimate','limit','mentioned']);
+for(const l of ['en','ta']){ui.set(l);const labels=Object.keys(ui.AMOUNT_KINDS).map(k=>ui.amountLabel({amount:1,amountKind:k}));assert.equal(new Set(labels).size,8);for(const k of [undefined,'other'])assert.equal(ui.amountLabel({amount:1,amountKind:k}),l==='en'?'Amount in order':'ஆணையில் குறிப்பிடப்பட்ட தொகை')}
 // Acts: no unknown department, the year once, no stages of work.
 ui.set('en');assert.deepEqual([...ui.metaLine(act)],['2024']);assert.deepEqual([...ui.metaLine({...act,ref:'Policy note 2025–26',date:'2025',department:'Finance'})],['Finance','2025–26']);assert.deepEqual([...ui.metaLine(order)],['Finance','G.O.(Ms) No.9','11 Nov 2026']);
 h=ui.card(act);assert.ok(!h.includes('Not stated')&&!h.includes('Not publicly'));assert.equal(text(h).replace('Test Act, 2024','').match(/2024/g).length,1);
@@ -78,6 +89,8 @@ for(const bad of ['{"error":"x"}','[]']){c.fetch=async()=>({ok:true,text:async()
 // The glossary covers every name the interface translates, says "confirmed" only with a page, and agrees with the interface.
 const glossary=fs.readFileSync('data/tamil-glossary.md','utf8').split('\n').filter(l=>l.startsWith('| ')).map(l=>l.split('|').slice(1,-1).map(x=>x.trim())),rows=new Map(glossary.map(x=>[x[0],x])),names=vm.runInNewContext(read('ui/base.js').match(/const DEPT_TA=\{[^}]*\}/)[0]+';'+read('ui/filters.js').match(/const ORG_NAMES=\{.*?\};/)[0]+'({DEPT_TA,ORG_NAMES})');
 for(const [k,v] of [...Object.entries(names.DEPT_TA),...Object.entries(names.ORG_NAMES).map(([k,v])=>[k,v[1]])])assert.equal(rows.get(k)?.[1],v,k+' in data/tamil-glossary.md');
+// Two names corrected on 29 December 2026 after the official department list.
+assert.equal(names.DEPT_TA['Planning and Development'],'திட்டம் மற்றும் வளர்ச்சித் துறை');assert.match(names.DEPT_TA['Artificial Intelligence, Information Technology and Digital Services'],/^செயற்கை நுண்ணறிவு, தகவல் தொழில்நுட்பவியல் மற்றும் டிஜிட்டல் சேவைகள்/);
 for(const x of glossary)if(x[3]==='confirmed')assert.match(x[2],/^https:\/\/[^ ]+$/,x[0]+' needs the page that confirms it');
 // Official text is escaped.
 h=await draw('en',{...order,title:'<img src=x onerror=1>',goReference:'<b>x</b>'});assert.ok(!/<img src=x|<b>x/.test(h));

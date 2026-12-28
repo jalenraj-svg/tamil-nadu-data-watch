@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import vm from 'node:vm';
 import {DatabaseSync} from 'node:sqlite';
 import {server,shared} from '../scripts/assemble.mjs';
-import {checkDocument,datesIn,rules} from '../scripts/check-documents.mjs';
+import {checkDocument,documentFinancial,wordsAmount,datesIn,rules} from '../scripts/check-documents.mjs';
 const t=rules(),page=(text,n=1,method='text')=>({page:n,method,text}),title='Improvement of 125 road works in Town Panchayats at a cost of Rs.200 Crore',rec=(x={})=>({id:'a',ref:'G.O.(Ms).No.656',title,date:'2026-12-14',amount:2e9,recordType:'go',...x});
 const doc=(no='G.O.(Ms) No.656',date='14.12.2026',sum='Rs.200 Crore')=>'ABSTRACT\nImprovement of 125 road works in Town Panchayats at a cost of '+sum+' as in G.O.(D) No.99, dated 01.01.2020\nWater Supply Department\n'+no+' Dated: '+date+'\nRead:\n1. G.O.(Ms) No.700, dated 02.02.2026',check=(r,...p)=>checkDocument(r,p,t);
 assert.equal(check(rec(),page(doc())).s,'official');
@@ -24,6 +24,42 @@ assert.equal(check(rec({edition:'extraordinary',issueNumber:538,date:'2026-12-22
 assert.deepEqual(datesIn('31.02.2026 and 22nd December 2026').map(x=>x.v),['2026-12-22']);
 // The saved text of a real order whose list entry has the wrong series.
 {const s=JSON.parse(fs.readFileSync('data/documents/go-maws-e-696-2026.json','utf8'));d=check({id:s.id,ref:s.ref,date:s.date,title:'Town Panchayats NABARD Scheme Improvement and Strengthening of 125 road Works in 125 Town Panchayats of 28 Districts',amount:2e9,recordType:'go'},...s.text.slice(0,3));assert.equal(d.s,'conflict');assert.equal(d.docRef,'G.O.(D) No.656');assert.deepEqual({...d.f},{ref:'differs',date:'ok',amount:'ok',subject:'ok'})}
+// A subject without financial information can acquire a single amount from the operative PDF.
+// The same number in a request, historical reference or estimate is not a current sanction.
+{
+ const header='ABSTRACT\nNew water supply project\nG.O.(Ms) No.656 Dated: 14.12.2026\nRead:\n1. A prior G.O.\nORDER:\n';
+ const r=rec({title:'New water supply project',amount:null}),grant='The Government hereby accords administrative and financial sanction for a sum of Rs.1,48,10,000/- (Rupees One Crore Forty Eight Lakh Ten Thousand only) for the project.';
+ const found=checkDocument(r,[page(header+grant)],t,1);assert.equal(found.financial.status,'found');assert.equal(found.financial.value,14810000);assert.equal(found.financial.page,1);assert.equal(found.f.amount,'ok');
+ assert.equal(checkDocument({...r,ref:'G.O.(Ms) No.999'},[page(header+grant)],t,1).financial.status,'review');
+ assert.equal(checkDocument({...r,amountAmbiguous:true},[page(header+grant)],t,1).financial.status,'review');
+ const multi='Crop loan interest incentive – Administrative Sanction of Rs.1050.2583 crore for three years – Financial Sanction of Rs.701.4925 crore – Orders issued';
+ const subject=t.subjectFinancial(multi);assert.equal(subject.primary.value,7014925000);assert.equal(subject.items[0].value,10502583000);
+ assert.equal(t.subjectFinancial('Scheme at an estimated cost of Rs.6000 Crore – Financial Sanction for Rs.2,283 Crore – Orders Issued').primary.value,22830000000);
+ assert.equal(t.subjectFinancial('Administrative sanction of Rs.100 crore – Financial sanction of Rs.20 crore – Financial sanction of Rs.30 crore'),null);
+ assert.equal(t.subjectFinancial('Administrative sanction of Rs.100 crore – Rs.20 crore'),null);
+ assert.equal(t.subjectFinancial('Previous administrative sanction of Rs.100 crore – Financial sanction of Rs.20 crore'),null);
+ const dual='The Government hereby accords administrative sanction for the total claim of Rs.1050.2583 crore (One Thousand Fifty Crore Twenty Five Lakh Eighty Three Thousand only) and financial sanction is accorded for a sum of Rs.701.4925 crore (Rupees Seven Hundred One Crore Forty Nine Lakh Twenty Five Thousand only).';
+ const identified=checkDocument({...r,amountAmbiguous:true,title:multi},[page(header.replace('New water supply project',multi)+'\n'+dual,1,'ocr')],t,1);
+ assert.equal(identified.financial.status,'found');assert.equal(identified.financial.value,7014925000);assert.equal(identified.financial.items.length,2);
+ for(const [text,expected] of [
+   ['The Director requested administrative sanction for a sum of Rs.5 crore.','not_found'],
+   ['In the Government Order read above, the Government accorded administrative sanction for a sum of Rs.5 crore.','not_found'],
+   ['The Government hereby accords administrative sanction at an estimated cost of Rs.5 crore.','not_found'],
+   ['The Government hereby accords financial sanction for a sum of Rs.5,000/- per beneficiary.','review'],
+   ['The Government hereby accords financial sanction for a sum of Rs.5 crore. The Government hereby accords financial sanction for a sum of Rs.2 crore.','review'],
+   ['The Government hereby accords financial sanction for a sum of Rs.5 crore and Rs.2 crore.','review'],
+   ['The Government hereby accords financial sanction for a sum of Rs.5 crore for release of funds.','review'],
+   ['The Government hereby accords financial sanction for a sum of Rs.5 crore (Rupees Two Crore only).','review']
+ ])assert.equal(documentFinancial([page(header+text)],1,t,true).status,expected,text);
+ assert.equal(documentFinancial([page(header+'The scheme was discussed.')],4,t,true).status,'partial');
+ assert.equal(documentFinancial([page(header+grant,1,'ocr')],1,t,true).status,'found');
+ assert.equal(documentFinancial([page(header+grant.replace(/ \(Rupees.*?only\)/,''),1,'ocr')],1,t,true).status,'review');
+ assert.equal(documentFinancial([page(header+grant.replace(/ \(Rupees.*?only\)/,''),1,'ocr'),page(grant.replace(/ \(Rupees.*?only\)/,''),2,'ocr')],2,t,true).status,'found');
+ assert.equal(wordsAmount('One Hundred and Forty Eight Crore and Ten Lakh and Twenty Thousand'),1481020000);
+ assert.equal(wordsAmount('One Crore nonsense'),null);
+ const real=JSON.parse(fs.readFileSync('data/documents/go-g-o-4d-n0-46-dated-23-12-2026.json','utf8'));
+ const result=documentFinancial(real.text,real.pages,t,true);assert.equal(result.status,'found');assert.equal(result.value,1481020000);assert.equal(result.page,3);
+}
 // The database side, with the real SQL.
 const db=new DatabaseSync(':memory:');for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+f,'utf8'));
 const stmt=(q,a=[])=>({bind:(...x)=>stmt(q,x),async run(){const n=()=>db.prepare('SELECT total_changes() c').get().c,b=n(),read=/^\s*(SELECT|WITH|EXPLAIN)/i.test(q),s=db.prepare(q),results=read?s.all(...a):(s.run(...a),[]);return {results,meta:{rows_written:n()-b}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});
@@ -33,7 +69,7 @@ vm.runInContext('const PAGE="";'+(shared()+server()).replace(/export default/,'g
 const add=(id,x={})=>{const r={ref:'G.O.(Ms).No.656',title,date:'2026-12-14',amount:2e9,kind:'go',origin:'portal',source:'https://cms.tn.gov.in/a/'+id+'.pdf',...x};db.prepare("INSERT INTO records(id,grp,kind,ref,dept,title,date,amount,source,archive,origin) VALUES(?,'o',?,?,'Finance',?,?,?,?,'a',?)").run(id,r.kind,r.ref,r.title,r.date,r.amount,r.source,r.origin)};
 add('one');add('small',{amount:null,date:'2026-12-20'});add('page',{source:'https://www.tn.gov.in/list.php'});add('year',{date:'2025'});add('other',{source:'https://example.com/x.pdf'});
 const list=async()=>JSON.parse(JSON.stringify(await w.documentsToCheck(env))),job=async j=>JSON.parse(JSON.stringify(await w.JOBS.checks(env,{part:today.slice(0,7),...j})));
-let l=await list();assert.deepEqual(l.map(r=>r.id),['one','small']);const one=l[0];
+let l=await list();assert.deepEqual(l.map(r=>r.id),['small','one']);const one=l.find(r=>r.id==='one'),small=l.find(r=>r.id==='small');
 assert.equal((await w.getRecord(env,'one')).verification.status,'listed');
 const good={ref:'ok',date:'ok',amount:'ok',subject:'ok'},put=(...rows)=>{file=JSON.stringify(rows)};
 put({id:'one',rev:one.rev,on:today,s:'official',f:good,m:'text'});let r=await job({});assert.equal(db.prepare("SELECT json_extract(extra,'$.check.s') s FROM records WHERE id='one'").get().s,'official');
@@ -45,6 +81,37 @@ db.exec("UPDATE records SET amount=3e9,changed_at='"+today+"T09:00:00Z' WHERE id
 // Unreadable: not a conflict, tried again later, with growing gaps.
 put({id:'small',rev:'x',on:today,s:'unread',why:'HTTP 503'});await job({hash:'z'});let k=JSON.parse(db.prepare("SELECT extra FROM records WHERE id='small'").get().extra).check;assert.equal(k.tries,1);assert.equal(k.next,w.nextDay(today,3));assert.equal((await w.getRecord(env,'small')).verification.status,'listed');assert.ok(!(await list()).some(x=>x.id==='small'));
 db.exec("UPDATE records SET extra=json_set(extra,'$.check.next','2020-01-01','$.check.on','2020-01-01') WHERE id='small'");assert.ok((await list()).some(x=>x.id==='small'));await job({hash:'y'});k=JSON.parse(db.prepare("SELECT extra FROM records WHERE id='small'").get().extra).check;assert.equal(k.tries,2);assert.equal(k.next,w.nextDay(today,6));
+// A verified document fact is visible in all record shapes, and never overwrites the stored index or
+// causes a new record. Its revision is tied to the original source; a changed subject invalidates it.
+{
+ const financial={status:'found',kind:'sanction',type:'administrative',value:5e7,page:2,method:'text',evidence:'Rs.5 crore',pagesChecked:3,pagesTotal:3};
+ db.exec("UPDATE records SET extra=NULL WHERE id='small'");
+ put({id:'small',rev:small.rev,on:today,s:'official',f:good,m:'text',financial});await job({hash:'financial'});
+ let g=await w.getRecord(env,'small');assert.equal(g.amount,5e7);assert.equal(g.amountKind,'sanction');assert.equal(g.documentAmount.page,2);assert.equal(g.indexAmount,null);assert.notEqual(g.rev,small.rev);
+ assert.equal(db.prepare("SELECT amount FROM records WHERE id='small'").get().amount,null);
+ assert.ok(!(await list()).some(x=>x.id==='small'),'the completed original revision is not selected again');
+ db.exec("UPDATE records SET title='Different subject',changed_at='"+today+"T11:00:00Z' WHERE id='small'");
+ g=await w.getRecord(env,'small');assert.equal(g.amount,null);assert.equal(g.documentAmount.status,'pending');assert.ok((await list()).some(x=>x.id==='small'));
+ db.exec("UPDATE records SET extra='{}' WHERE id='small'");
+ // Legacy completed comparisons are requeued once even if the original list has not changed.
+ let base=(await list()).find(x=>x.id==='small');put({id:'small',rev:base.rev,on:today,s:'official',f:{...good,amount:'none'},m:'text'});await job({hash:'legacy'});
+ assert.ok((await list()).some(x=>x.id==='small'));
+ put({id:'small',rev:base.rev,on:today,s:'partial',f:{...good,amount:'none'},m:'text',financial:{status:'partial',pagesChecked:2,pagesTotal:10}});await job({hash:'partial'});
+ g=await w.getRecord(env,'small');assert.equal(g.amount,null);assert.equal(g.documentAmount.status,'partial');
+}
+// Multi-amount official subjects: show the specific financial sanction, keep the
+// administrative authority beside it, and never store a guessed total.
+{
+ const title='Crop loan interest incentive – Administrative Sanction of Rs.1050.2583 crore – Financial Sanction of Rs.701.4925 crore – Orders issued';
+ add('multi',{title,amount:null});db.exec("UPDATE records SET amb=1 WHERE id='multi'");
+ const p=await w.getRecord(env,'multi');assert.equal(p.amount,7014925000);assert.equal(p.amountKind,'financial-sanction');assert.equal(p.amountBreakdown.source,'source_subject');assert.equal(p.amountAmbiguous,undefined);
+ const q=(await list()).find(x=>x.id==='multi');assert.equal(q.amount,undefined);assert.equal(q.amountAmbiguous,true);
+ const financial={status:'found',kind:'financial-sanction',type:'financial',value:7014925000,page:2,method:'text',items:[{kind:'financial-sanction',value:7014925000,page:2,method:'text'},{kind:'administrative-sanction',value:10502583000,page:2,method:'text'}],pagesChecked:3,pagesTotal:3};
+ put({id:'multi',rev:q.rev,on:today,s:'official',f:good,m:'text',financial});await job({hash:'multi'});
+ const verified=await w.getRecord(env,'multi');assert.equal(verified.amountBreakdown.source,'official_pdf');assert.equal(verified.documentAmount.page,2);assert.equal(db.prepare("SELECT amount FROM records WHERE id='multi'").get().amount,null);assert.ok(!(await list()).some(x=>x.id==='multi'));
+ put({id:'multi',rev:q.rev,on:today,s:'conflict',f:{...good,amount:'differs'},m:'text',financial:{status:'review'}});await job({hash:'multi-conflict'});
+ const conflict=await w.getRecord(env,'multi');assert.equal(conflict.amount,null);assert.equal(conflict.amountAmbiguous,true);
+}
 // The list is wrong and a person has read the document: its number is shown, with the list's own beside it.
 put({id:'one',rev:one.rev,on:today,s:'conflict',f:{...good,ref:'differs'},m:'ocr',docRef:'G.O.(D) No.656'});await job({hash:'q'});let g=await w.getRecord(env,'one');assert.equal(g.verification.status,'conflict');assert.equal(g.ref,'G.O.(Ms).No.656');
 db.exec("UPDATE records SET extra=json_set(extra,'$.docRef','G.O.(D) No.656') WHERE id='one'");g=await w.getRecord(env,'one');assert.equal(g.verification.status,'official');assert.equal(g.ref,'G.O.(D) No.656');assert.equal(g.verification.listRef,'G.O.(Ms).No.656');assert.equal(db.prepare("SELECT ref FROM records WHERE id='one'").get().ref,'G.O.(Ms).No.656','the stored list entry stays as it is');
