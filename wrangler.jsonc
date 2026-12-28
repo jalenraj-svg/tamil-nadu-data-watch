@@ -5,13 +5,14 @@
   "compatibility_date": "2026-10-01",
   // 18:30 UTC is 00:00 IST
   "triggers": { "crons": ["30 18 * * *"] },
+  "workers_dev": true,
+  "observability": { "enabled": true },
   "vars": { "DISABLE_MCP": "1" },
   "d1_databases": [
     {
       "binding": "DB",
       "database_name": "tamil-nadu-data-watch",
-      // Replace with the ID printed by: npx wrangler d1 create tamil-nadu-data-watch
-      "database_id": "00000000-0000-0000-0000-000000000000",
+      "database_id": "3db5ee27-8187-448e-96c1-cb30c8386de0",
       "migrations_dir": "drizzle"
     }
   ]
