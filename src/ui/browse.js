@@ -19,7 +19,7 @@ function nextSteps(view){
   return steps.length?'<div class="steps"><p><strong>'+tr('You can try','இவற்றை முயலலாம்')+'</strong></p>'+steps.map(([a,n])=>'<button type="button" class="outline" '+a+'>'+esc(n)+'</button>').join('')+'</div>':''}
 const nothing=(steps='')=>'<div class="empty"><img src="/no-results.webp" alt="" width="150" height="110">'+tr('No records found in the available source. This does not prove no such record exists.','கிடைக்கும் ஆதாரத்தில் பதிவுகள் இல்லை. அதனால் அத்தகைய பதிவு இல்லை என்று பொருளல்ல.')+steps+'</div>';
 const savedAt=d=>d?new Date(d).toLocaleString(lang==='ta'?'ta-IN':'en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST':'';
-// Request for one list; the same one serves pages and downloads.
+// Request for one list.
 // One party can have several terms. The tender archive accepts one period at a time, so tender lists offer single terms.
 function fillGovernments(view){const ta=lang==='ta',chosen=$('#gov').value,terms=TERMS.filter(t=>!t.next||t.next>(tenderView(view)?'2010':view==='gazette'?'2008':'1963')).reverse(),opt=(v,n)=>'<option value="'+v+'">'+esc(n)+'</option>';
   $('#gov').innerHTML=opt('',tr('All governments','அனைத்து ஆட்சிகள்'))+terms.map(t=>opt(t.id,termName(t,ta))).join('')+(tenderView(view)?'':'<optgroup label="'+tr('All terms of','அனைத்துக் காலங்களும்')+'">'+[...new Set(terms.map(t=>t.party))].filter(p=>terms.filter(t=>t.party===p).length>1).map(p=>opt(p,PARTIES[p][ta?1:0])).join('')+'</optgroup>');$('#gov').value=chosen;if($('#gov').selectedIndex<0)$('#gov').value=''}
@@ -31,14 +31,14 @@ function request(view,limit,offset){
   if(view==='deadlines'&&showMode!=='cancelled'){if(showMode==='changed')p.set('mode','changed');else if(showMode==='notices')p.set('notices','1');else set('days',showMode);return '/api/deadlines?'+p}
   set('bidder',view==='deadlines'?'':$('#bidder').value.trim());set('status',view==='awards'?'awarded':view==='deadlines'?'cancelled':$('#status').value);if(view==='tenders'){set('published_from',from);set('published_to',to)}return '/api/tenders?'+p}
 function sourceNote(view,d){
-  if(GROUP[view])return view==='documents'?tr('Source: official Government of Tamil Nadu portal','ஆதாரம்: தமிழ்நாடு அரசின் அதிகாரப்பூர்வ தளம்'):view==='gazette'?tr('Source: official Gazette lists','ஆதாரம்: அதிகாரப்பூர்வ அரசிதழ் பட்டியல்'):tr('Source: official Government of Tamil Nadu sites','ஆதாரம்: தமிழ்நாடு அரசின் அதிகாரப்பூர்வ தளங்கள்');
+  if(GROUP[view])return $('#kind').value==='audit'&&view==='documents'?tr('Source: Comptroller and Auditor General of India','ஆதாரம்: இந்தியக் கணக்குத் தணிக்கைத் தலைவர் (CAG)'):view==='documents'?tr('Source: official Government of Tamil Nadu portal','ஆதாரம்: தமிழ்நாடு அரசின் அதிகாரப்பூர்வ தளம்'):view==='gazette'?tr('Source: official Gazette lists','ஆதாரம்: அதிகாரப்பூர்வ அரசிதழ் பட்டியல்'):tr('Source: official Government of Tamil Nadu sites','ஆதாரம்: தமிழ்நாடு அரசின் அதிகாரப்பூர்வ தளங்கள்');
   const parts=[tr('TN eProcurement portal records, via a public archive','அரசு மின்-கொள்முதல் தளப் பதிவுகள், பொதுக் காப்பகம் வழியாக'),tr(VERIFIED.pending[0],VERIFIED.pending[1])];
   if(view==='deadlines'&&d.watchingSince)parts.push(tr('checked ','சரிபார்த்தது ')+savedAt(d.updated),...(showMode==='changed'?[tr('changes noticed since ','மாற்றங்கள் கவனிக்கப்படுவது: ')+niceDate(d.watchingSince)]:[]));
   else parts.push(warningText(d.warning)||(d.updated?tr('saved copy, ','சேமித்த நகல், ')+savedAt(d.updated):tr('live archive','நேரடிக் காப்பகம்')));
   if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
 let cursors={},cursorFor='';
 async function browse(){
-  const seq=++sequence,view=currentPage;syncMore(false);filterNote(view);if(view==='all')return browseAll(seq);
+  const seq=++sequence,view=currentPage;syncMore(false);syncSearch(false);filterNote(view);if(view==='all')return browseAll(seq);
   $('#records').innerHTML=loading(tenderView(view));$('#resultCount').textContent='';$('#resultState').textContent='';$('#pagination').innerHTML='';let d;
   const base=request(view,pageSize,0);if(base!==cursorFor){cursorFor=base;cursors={}}
   try{d=await api(request(view,pageSize,page*pageSize)+(cursors[page]?'&cursor='+cursors[page]:''));if(d.cursor)cursors[page+1]=d.cursor}catch(e){if(seq===sequence&&currentPage===view)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}

@@ -57,7 +57,7 @@ body>footer{background:#fffaf1}
 .plain{color:inherit;font-weight:inherit}.clamp{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden}
 .card footer a.go{color:#b04a2a;font-weight:750;font-size:13px}.card .value small{display:block;font-size:11px;font-weight:500;color:var(--muted)}
 .recordrow a.view{justify-self:end;text-align:center}.recordrow a.view:hover{text-decoration:none}.due strong{color:#a8431f}
-.pageno{align-self:center}#downloads{display:flex;gap:6px;margin-left:auto}.small-btn{padding:6px 12px;font-size:12px}.resultsbar{flex-wrap:wrap}
+.pageno{align-self:center}.small-btn{padding:6px 12px;font-size:12px}.resultsbar{flex-wrap:wrap}
 .jump{display:flex;gap:8px;flex-wrap:wrap}.chip{border:1px solid #0000;border-radius:20px;padding:8px 14px;font-weight:650;font-size:14px;background:#e3f4ee;color:#155845}.c-tenders{background:#e4eefd;color:#23539b}.c-awards{background:#fdf0d6;color:#7d4e08}.c-gazette{background:#ede6fc;color:#573ea8}
 .group .sectionheading{margin-top:20px}.facts.four{grid-template-columns:repeat(4,1fr)}
 .years th[scope=row]{font-weight:700}.years td{min-width:96px}.bar{display:block;height:5px;border-radius:3px;margin-top:4px;width:var(--w);background:#3fa28d}.b-gaz{background:#8b73d1}
@@ -66,7 +66,7 @@ details{margin-top:12px}summary{cursor:pointer;font-weight:700;color:var(--green
 .detailtitle{font-size:clamp(22px,2.6vw,34px);letter-spacing:-.4px;line-height:1.3;overflow-wrap:anywhere}:lang(ta){letter-spacing:0!important}
 body[data-view=deadlines]{--tint:#fde8df;--strong:#a8431f}body[data-view=coverage]{--tint:#e3f4ee;--strong:#176b5a}
 button:focus-visible,a:focus-visible,summary:focus-visible,[tabindex]:focus-visible{outline:3px solid #c4661f;outline-offset:2px}
-@media(max-width:680px){.facts.four{grid-template-columns:1fr 1fr}.recordrow .amount:empty{display:none}.fact strong{font-size:17px}nav button{min-height:40px}.lang{min-height:40px}#downloads{margin-left:0}}
+@media(max-width:680px){.facts.four{grid-template-columns:1fr 1fr}.recordrow .amount:empty{display:none}.fact strong{font-size:17px}nav button{min-height:40px}.lang{min-height:40px}}
 .detailgrid>*,.panel,.sourcecard{min-width:0}
 @media(max-width:680px){.recordrow a.view{grid-column:2;justify-self:start;padding:7px 14px}}
 a.outline{display:inline-block;margin:0 4px 6px 0}.recordrow a.view{margin:0}

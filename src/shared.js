@@ -278,3 +278,6 @@ const placesIn=s=>LATIN.flatMap(([n,re])=>[...String(s||'').replace(/chinna sale
 function ofDistrict(t,name){
   for(const o of [...(t.organisation_path||[])].reverse()){if(/\b(zone|region|circle|division)\b/i.test(o))continue;const at=placesIn(o).at(-1);if(at)return at===name}
   const at=new Set(placesIn((t.location||'')+' | '+(t.title||'')));return at.size===1&&at.has(name)}
+// The three tender lists of a district page. The server prepares exactly these ahead of time.
+const PLACE_LISTS={soon:'status=live&sort=closing_asc&limit=50',new:'status=live&limit=50',awards:'status=awarded&recent=1&limit=10'};
+const placeQuery=(k,name)=>PLACE_LISTS[k]+'&district='+encodeURIComponent(name);
