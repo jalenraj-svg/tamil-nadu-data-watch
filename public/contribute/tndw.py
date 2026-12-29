@@ -4,6 +4,8 @@ For PDFs it uses pdftotext and pdftoppm (Poppler) and tesseract (languages eng a
 
   Set the private code first:  export TNDW_CODE=...      (Windows PowerShell:  $env:TNDW_CODE="...")
   python tndw.py status                       what was sent and what is left
+  python tndw.py next                         the whole work for orders: shows one order; after the plan is written,
+  python tndw.py next work/plan.json          sends the plan and shows the next order, until no work is left
   python tndw.py work facts 10                take 10 orders to read; each is reserved for 3 hours
   python tndw.py work sites 1                 take one official site to collect from
   python tndw.py text <task or PDF address>   download one PDF politely and write its text to work/<name>.json
@@ -120,9 +122,63 @@ def tasks():
 def save(path, x): os.makedirs(os.path.dirname(path) or '.', exist_ok=True); open(path, 'w', encoding='utf-8').write(json.dumps(x, ensure_ascii=False, indent=1))
 def show(x): print(json.dumps(x, ensure_ascii=False, indent=1))
 
+LONGEST = 16000
+def shown(pages):
+    """The part of an order worth reading: up to the signature, and later pages with a total."""
+    out, signed, left = [], False, LONGEST
+    for p in pages:
+        text = p['text']
+        if signed and not re.search(r'total|மொத்தம்', text, re.I): continue
+        if not signed and re.search(r'by\s+order\s+of\s+the\s+governor', text, re.I): signed = True
+        if left < 300: break
+        out.append(f"--- page {p['page']} ---\n{text[:left]}"); left -= len(text)
+    return '\n'.join(out)
+def read_json(name, other):
+    try: return json.load(open(os.path.join(WORK, name), encoding='utf-8'))
+    except (OSError, ValueError): return other
+STEP = """
+NOW: write the plan for this order as JSON to work/plan.json (UTF-8), then run
+  python tndw.py next work/plan.json
+That sends it and shows the next order. Do not stop, report or ask in between."""
+def next_order(plan_file=None):
+    if not shutil.which('pdftotext'): sys.exit('Install Poppler (pdftotext, pdftoppm) first.')
+    now, tally = read_json('current.json', None), read_json('tally.json', {'accepted': 0, 'refused': 0, 'not_opened': 0, 'tables': 0})
+    if plan_file and now:
+        try: plan = json.load(open(plan_file, encoding='utf-8-sig'))
+        except (OSError, ValueError) as e: sys.exit(f'The plan is not valid JSON: {e}. Correct work/plan.json and run the same command again.')
+        got = api('POST', 'facts', {'id': now['id'], 'source': now['source'], 'model': os.environ.get('TNDW_MODEL', 'AI assistant'), 'plan': plan.get('plan', plan), 'pages': now['pages']})
+        if got.get('accepted'):
+            tally['accepted'] += 1; tally['tables'] += 1 if got['kept']['tables'] else 0; print('ACCEPTED', now['ref'], got['kept'])
+        elif not now.get('again'):
+            save(os.path.join(WORK, 'current.json'), {**now, 'again': True}); print('REFUSED', now['ref'], '- correct the plan once:'); show(got.get('problems')); print(STEP); return
+        else:
+            tally['refused'] += 1; api('POST', 'done', {'task': now['task'], 'note': 'Refused twice: ' + '; '.join(got.get('problems') or [])[:300]}); print('REFUSED twice, left out:', now['ref'])
+        save(os.path.join(WORK, 'tally.json'), tally); os.remove(os.path.join(WORK, 'current.json')); os.replace(plan_file, os.path.join(WORK, 'last-plan.json')); now = None
+    elif plan_file: print('No order is open; here is the next one.')
+    missed = 0
+    while not now:
+        queue = [t for t in read_json('queue.json', []) if t['until'] > time.time()]
+        if not queue: queue = [{**t, 'until': time.time() + 2.5 * 3600} for t in api('GET', 'work?kind=facts&limit=5')['tasks']]
+        if not queue: print('No work is left. Finished:', tally); return
+        t = queue.pop(0); save(os.path.join(WORK, 'queue.json'), queue)
+        try: total, pages = pages_of(fetch(t['source']))
+        except (SystemExit, Exception) as e:
+            # It stays reserved and is given out again later: an address that does not open now may open tomorrow.
+            tally['not_opened'] += 1; missed += 1; save(os.path.join(WORK, 'tally.json'), tally); print('Not opened, left for later:', t['ref'], '-', str(e)[:120])
+            if missed >= 4: sys.exit('Four files in a row did not open. The government site is probably slow: wait 10 minutes, then run "python tndw.py next" again.')
+            continue
+        if sum(len(p['text']) for p in pages) < 300:
+            tally['not_opened'] += 1; save(os.path.join(WORK, 'tally.json'), tally); api('POST', 'done', {'task': t['task'], 'note': 'No readable text in the PDF.'}); continue
+        now = {k: t[k] for k in ('task', 'id', 'ref', 'dept', 'title', 'date', 'source')}; now.update(pages=pages, total=total); save(os.path.join(WORK, 'current.json'), now)
+    print('SO FAR', tally); print(f"\nORDER {now['ref']} | {now['dept']} | {now['date']}\nSUBJECT {now['title']}\n\n{shown(now['pages'])}\n{STEP}")
+
 def main(a):
+    for f in (sys.stdout, sys.stderr):
+        try: f.reconfigure(encoding='utf-8', errors='replace')
+        except AttributeError: pass
     if not a or a[0] in ('-h', '--help', 'help'): print(__doc__); return
-    if a[0] == 'status': show(api('GET', 'status'))
+    if a[0] == 'next': next_order(a[1] if len(a) > 1 else None)
+    elif a[0] == 'status': show(api('GET', 'status'))
     elif a[0] == 'work':
         got = api('GET', 'work?kind=%s&limit=%s' % (a[1], a[2] if len(a) > 2 else '10'))
         for t in got['tasks']: save(os.path.join(WORK, 'task-' + hashlib.sha256(t['task'].encode()).hexdigest()[:12] + '.json'), t)
