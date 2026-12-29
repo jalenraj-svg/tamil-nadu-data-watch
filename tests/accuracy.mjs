@@ -40,6 +40,8 @@ assert.equal(f.cleanGO({title:'Rs.5 crore and Rs.7 crore'}).amountKind,undefined
 const row=x=>({id:'a',grp:'o',kind:'go',ref:'G.O.(Ms) No.1',dept:'Finance',title:'Financial sanction for a sum of Rs.5 crore',date:'2026-01-01',amount:50000000,source:'s',archive:'a',origin:'portal',...x});
 assert.equal(f.shape(row({})).amountKind,'sanction');assert.ok(!('amountKind' in f.shape(row({amount:5}))),'no label when the stored figure is not the one in the subject');assert.ok(!('amountKind' in f.shape(row({title:'Rules',amount:null}))));
 assert.equal(f.shape(row({extra:'{"amount":109}'})).amount,50000000,'an old automatic reading does not replace the figure in the subject');
+// A saved caption with letters of another script is shown without them.
+{const r=row({}),rev=f.shape(r).rev,x=f.shape({...r,extra:JSON.stringify({story:{rev,of:'h',title:['A','அ'],numbers:[{l:['Sanction','2026-2027年度 நிதி அனுமதி'],p:1}]}})},true);assert.equal(x.story.numbers[0].l[1],'2026-2027 நிதி அனுமதி');assert.equal(x.story.of,undefined)}
 // Order references.
 for(const [ref,key] of [['G.O.(Ms).No.45','ms-45'],['G.O Ms. .No. 9','ms-9'],['G.0.(Ms).No.030','ms-30'],['GO(D) No 7','d-7'],['G.O.(4D) No. 45','4d-45'],['Go.2D.94','2d-94'],['G.O. (2-D) No. 9','2d-9'],['Go.Ms.No85','ms-85'],['G.O.(Ms) N0.12','ms-12'],['G.O. No.Ms. 102','ms-102'],['G. O. (Rt.) No.3','rt-3'],['G.O 238','x-238'],
   ['G.O.(Ms).No. 12/2026','ms-12'],['G.O.(Ms).No.33,Municipal Administration(ME.3)Department','ms-33'],['G.O.(D) No. 5 Dated: 1.2.2026','d-5'],['அரசாணை (நிலை) எண். 166','ms-166'],['அரசாணை(நிலை)எண். 109','ms-109'],['அரசாணை (நி) எண். 105','ms-105'],['அரசாணை (டி) எண்.72','d-72']])assert.equal(f.goKey(ref,'2026'),key+'-2026',ref);
