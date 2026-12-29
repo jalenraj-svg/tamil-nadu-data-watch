@@ -1,4 +1,4 @@
-import {parse,record,LIST} from './cag-reports.mjs';import fs from 'node:fs';const all=[];
-for(let p=1;p<=12;p++){const r=await fetch(LIST+'&page='+p,{headers:{'user-agent':'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}}),h=await r.text(),d=parse(h);console.log(p,r.status,h.length,d?.total,d?.rows.length);if(d)all.push(...d.rows);if(p===1&&!d?.rows.length)fs.writeFileSync('cag-page.html',h);await new Promise(f=>setTimeout(f,2000))}
-fs.writeFileSync('cag-list.json',JSON.stringify(all.map(r=>({raw:r,rec:record(r)})),null,0));
-// 1798529580
+import {parse,record} from './cag-reports.mjs';import fs from 'node:fs';const B='https://cag.gov.in/en/audit-report?',H={headers:{'user-agent':'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}};
+const seen={};for(const q of ['gt=49&state%5B%5D=88','state%5B0%5D=88&gt=49','ts=allwords&title=&gt=49&state%5B0%5D=88','ts=allwords&title=tamil+nadu','ts=allwords&title=tamil','ts=allwords&title=Government+of+Tamil+Nadu','gt=49&state%5B0%5D=88&sort=date','gt=49&state%5B0%5D=88&report_type%5B0%5D=Performance'])for(const p of [1,2]){const h=await (await fetch(B+q+'&page='+p,H)).text(),d=parse(h);console.log(q,p,d?.total,d?.rows.length,JSON.stringify(d?.rows.slice(0,3).map(r=>r.date+' '+r.id)));for(const r of d?.rows||[])seen[r.id]??={q,...r};await new Promise(f=>setTimeout(f,1500))}
+for(let p=1;p<=22;p++){const d=parse(await (await fetch(B+'page='+p,H)).text());for(const r of d?.rows||[]){if(!seen[r.id])seen[r.id]={q:'all '+p,...r}}await new Promise(f=>setTimeout(f,1200))}
+for(const r of Object.values(seen))if(r.date>='2026-03')console.log(r.q,'|',r.date,r.id,r.title.slice(0,160),'|',r.pdf);
