@@ -1,7 +1,7 @@
 function safeTenderParams(u){let p=new URLSearchParams();const gov=govRanges(u.searchParams.get('gov')).at(-1);for(const k of ['q','org','status','published_from','published_to','category','bidder','sort','value_min','value_max','offset','limit']){let v=u.searchParams.get(k);if(v&&v.length<=150)p.set(k,k==='q'?englishQuery(v):v)}
   // The archive has no district filter, so the district's name is added to the words searched for. A tender number needs no district.
   const place=findDistrict(u.searchParams.get('district'));if(place&&!/^\d{4}_[A-Za-z0-9]+_\d+/.test(p.get('q')||''))p.set('q',str((p.get('q')||'')+' '+place[1]));
-  const awards=p.get('status')==='awarded';p.set('limit',String(Math.max(1,Math.min(awards?10:50,Number(p.get('limit'))||20))));if(awards){p.set('sort','closing_desc');p.delete('published_from');p.delete('published_to');if(!['q','org','bidder','category','value_min','value_max'].some(k=>p.get(k)))p.set('published_from',daysAgo(RECENT_DAYS))}else{if(!p.has('sort'))p.set('sort','published_desc');if(!p.has('published_to')||p.get('published_to')>todayIST())p.set('published_to',todayIST())}
+  const awards=p.get('status')==='awarded',recent=awards&&u.searchParams.get('recent')==='1';p.set('limit',String(Math.max(1,Math.min(awards?10:50,Number(p.get('limit'))||20))));if(awards){p.set('sort','closing_desc');p.delete('published_from');p.delete('published_to');if(recent||!['q','org','bidder','category','value_min','value_max'].some(k=>p.get(k)))p.set('published_from',daysAgo(RECENT_DAYS))}else{if(!p.has('sort'))p.set('sort','published_desc');if(!p.has('published_to')||p.get('published_to')>todayIST())p.set('published_to',todayIST())}
   // Government filter: tenders invited during that term. Narrower dates already chosen are kept.
   if(gov){const [a,b]=gov;if(awards||!(p.get('published_from')>a))p.set('published_from',a);if(b&&!(p.get('published_to')<b&&!awards))p.set('published_to',b)}return p}
 async function tenderList(p,timeout=SEARCH_TIMEOUT,known=new Map()){const query=p.get('q')||'';if(p.get('status')==='awarded'&&/^\d{4}_[A-Za-z0-9]+_\d+_\d+$/.test(query)&&!p.get('org')&&!p.get('bidder')){const r=await (await fetchSource(TENDER_API+'/tenders/'+query)).json();return {count:r.status==='awarded'?1:0,results:r.status==='awarded'?[{...r,...awardInfo(r)}]:[]}}let data=await (await fetchSource(TENDER_API+'/tenders?'+p,timeout)).json();if(!Array.isArray(data.results))throw Error('Invalid archive response');
@@ -77,6 +77,10 @@ async function awardLetter(env,id,documents){
   try{const x=JSON.parse(await readAsset(env,'/data/tenders/letters/'+lifeShard(id)+'.json')||'{}')[id];if(!x)return null;const d=(documents||[]).find(d=>String(d.document_id)===String(x.d)||str(d.text_url).includes('/documents/'+x.d+'/'));
     return d?.download_url?{kind:x.k,date:x.on||null,amount:x.amt||null,amount_from:x.by||null,period:x.for||null,number:x.no||null,scanned:!!x.o,file:d.filename||null,url:d.download_url,text_url:allowedLink(d.text_url)?d.text_url:null}:null}
   catch(e){console.error('Award letter',str(e.message).slice(0,100));return null}}
+// The reason that the office's own cancellation paper gives (scripts/cancel-reasons.py), with that paper.
+async function cancelPaper(env,id,documents){
+  try{const x=JSON.parse(await readAsset(env,'/data/tenders/reasons/'+lifeShard(id)+'.json')||'{}')[id];if(!x)return null;const d=(documents||[]).find(d=>String(d.document_id)===String(x.d)||str(d.text_url).includes('/documents/'+x.d+'/'));return d?.download_url?{why:x.w,url:d.download_url,file:d.filename||null}:null}
+  catch(e){console.error('Cancellation paper',str(e.message).slice(0,100));return null}}
 const LIFE_SHARDS=64,lifeShard=id=>[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%LIFE_SHARDS;
 async function tenderLife(env,id){
   try{const read=async i=>JSON.parse(await readAsset(env,'/data/tenders/life/'+lifeShard(i)+'.json')||'{}')[i],own=await read(id);if(!own)return null;const chain=own.c||(own.f?(await read(own.f))?.c:null);
@@ -85,6 +89,6 @@ async function tenderLife(env,id){
 // One tender with everything this site adds. The data address, the record page and the infographic all use this one function.
 async function fullTender(env,id,timeout){
   const d=await (await fetchSource(TENDER_API+'/tenders/'+id,timeout)).json(),[h,life]=await Promise.all([deadlineHistory(env,id),tenderLife(env,id)]),full=tenderDetail(d);
-  const letter=await awardLetter(env,id,d.documents?.map(x=>({...x,download_url:x.download_url||(x.status==='released'&&allowedLink(x.text_url)?x.text_url:null)})));
+  const papers=d.documents?.map(x=>({...x,download_url:x.download_url||(x.status==='released'&&allowedLink(x.text_url)?x.text_url:null)})),[letter,reason]=await Promise.all([d.status==='cancelled'?null:awardLetter(env,id,papers),d.status==='cancelled'?cancelPaper(env,id,papers):null]);
   if(life?.notice?.on&&!full.cancel_notice_at)full.cancel_notice_at=life.notice.on;
-  return {...await checkedAward(env,{...d,...awardInfo(d)}),...full,...(life?{life}:{}),...(letter?{award_letter:letter}:{}),verification:verification({...d,tender_id:id}),mode:'live archive',...(h?{deadline_history:h}:{})}}
+  return {...await checkedAward(env,{...d,...awardInfo(d)}),...full,...(life?{life}:{}),...(letter?{award_letter:letter}:{}),...(reason?{cancel_paper:reason}:{}),verification:verification({...d,tender_id:id}),mode:'live archive',...(h?{deadline_history:h}:{})}}
