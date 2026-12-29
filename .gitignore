@@ -9,3 +9,5 @@ node_modules/
 .dev.vars.*
 .env
 .env.*
+__pycache__/
+*.pyc
