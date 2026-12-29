@@ -23,6 +23,12 @@ r=await call('known?host=www.karur.nic.in');assert.equal(r.b.count,1);assert.dee
 const a=(await call('work?kind=sites&limit=3')).b.tasks,b=(await call('work?kind=sites&limit=3')).b.tasks;assert.equal(a.length,3);assert.equal(b.length,3);assert.ok(!a.some(x=>b.some(y=>x.task===y.task)));{const left=(Date.parse(sql.prepare('SELECT until FROM partner_tasks').get().until)-Date.now())/3600000;assert.ok(left>11.9&&left<=12,'a site stays reserved for half a day')}assert.equal((await call('done',{task:a[0].task,note:'nothing public'})).b.ok,true);
 for(const [k,[u]] of Object.entries(c.sites))assert.ok(/^https:\/\//.test(u),k);
 r=await call('work?kind=facts&limit=5');assert.equal(r.b.tasks.length,1);assert.equal((await call('work?kind=facts&limit=5')).b.tasks.length,0);
+{ // An order closed without facts is offered again after a day, three times in all.
+  const task=r.b.tasks[0].task,ago=h=>new Date(Date.now()-h*3600000).toISOString(),offered=async()=>(await call('work?kind=facts&limit=5')).b.tasks.length;
+  await call('done',{task,note:'skipped'});sql.prepare('UPDATE partner_tasks SET until=? WHERE task=?').run(ago(20),task);assert.equal(await offered(),0,'not on the same day');
+  sql.prepare('UPDATE partner_tasks SET done_at=? WHERE task=?').run(ago(25),task);assert.equal(await offered(),1);
+  sql.prepare('UPDATE partner_tasks SET done_at=?,until=?,tries=3 WHERE task=?').run(ago(25),ago(25),task);assert.equal(await offered(),0,'three times are enough');
+}
 // Facts: the text must be this document, and every fact must stand in it.
 const text='ABSTRACT Construction of a new bus stand at Karur at a cost of Rs.25 crore - Administrative Sanction - Orders - Issued. Finance Department G.O.(Ms) No.12 Dated 05.10.2026. The bus stand will have 40 bays. The work must be finished within 18 months from the date of the order and only after the clearance of the Highways Department. The District Collector, Karur will carry out the work through the Corporation in the year 2026-27.',ta=x=>[x,'தமிழ் விவரம்'];
 const plan={title:ta('New bus stand at Karur'),subtitle:ta('Sanction for a bus stand'),numbers:[{v:'₹25 crore',l:ta('Cost'),p:1,q:'at a cost of Rs.25 crore'},{v:'40',l:ta('Bays'),p:1,q:'will have 40 bays'}],tables:[],points:[{k:'condition',x:ta('Only after Highways clearance'),p:1,q:'only after the clearance of the Highways Department'}],status:ta('Administrative sanction issued')},send=x=>call('facts',{id:row.id,source:row.source,model:'Claude <x>',pages:[{page:1,method:'text',text}],plan,...x});
