@@ -1,6 +1,40 @@
 {
  "items": [
   {
+   "id": "hwy-letter-16433955",
+   "ref": "Letter No. 16433955/HN2/2026-1",
+   "find": "16433955",
+   "date": "2026-12-02",
+   "dept": [
+    "Highways and Minor Ports",
+    "நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள்"
+   ],
+   "title": [
+    "Highways Department – 196th BOE meeting – “Updation of Standard Price Bid Document regarding the conditions relating to Plant and Machinery and Site Survey Certificate and incorporation of a special condition regarding procurement of raw materials required for execution of road works” – Instructions – Issued - Regarding.",
+    "சாலைப் பணி ஒப்பந்தங்களின் நிலையான விலைப்புள்ளி ஆவணத்தைப் புதுப்பித்தல்; மூலப்பொருள் கொள்முதலுக்கான சிறப்பு நிபந்தனை – அறிவுறுத்தல்கள்"
+   ],
+   "what": [
+    "A six-page letter to the Director General of the Highways Department on conditions in road tenders.",
+    "சாலை ஒப்பந்தப்புள்ளி நிபந்தனைகள் குறித்து நெடுஞ்சாலைத் துறைத் தலைமை இயக்குநருக்கான ஆறு பக்கக் கடிதம்."
+   ],
+   "seen": [
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
+   ],
+   "looked": [
+    "Our records from the order lists on tn.gov.in.",
+    "tn.gov.in ஆணைப் பட்டியல்களிலிருந்து பெற்ற எங்கள் பதிவுகள்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/12/Letter-No.-16433955-HN2-2026-1-dated-02.12.2026.pdf",
+   "says": [
+    [
+     "The Geology and Mining department asked that tenders require stone, gravel, earth and similar materials to be bought only through Tamil Nadu Minerals Limited and such Government entity (page 1).",
+     "கல், சரளை, மண் போன்ற பொருட்களைத் தமிழ்நாடு கனிம நிறுவனம் (TAMIN) மற்றும் அத்தகைய அரசு நிறுவனம் மூலம் மட்டுமே வாங்க வேண்டும் என்ற நிபந்தனையை ஒப்பந்தப்புள்ளிகளில் சேர்க்கப் புவியியல் மற்றும் சுரங்கத் துறை கேட்டுள்ளது (பக்கம் 1)."
+    ]
+   ]
+  },
+  {
    "id": "hwy-letter-15989014",
    "ref": "Letter No. 15989014/HN2/2026-1",
    "find": "15989014",
@@ -59,27 +93,240 @@
    ]
   },
   {
+   "id": "hwy-go-73-2026",
+   "ref": "G.O. (Ms) No. 73",
+   "find": "73",
+   "date": "2026-08-24",
+   "dept": [
+    "Highways and Minor Ports",
+    "நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள்"
+   ],
+   "title": [
+    "Amendment to G.O. (Ms) No. 43 of 13 March 2026 on reorganising the Highways Department (our description; the order is in Tamil)",
+    "பணியமைப்பு – நெடுஞ்சாலைத்துறை மறுபணியமர்வு – அரசாணை (நிலை) எண்.43, நாள் 13.03.2026-க்குத் திருத்தம்"
+   ],
+   "what": [
+    "A three-page order in Tamil.",
+    "மூன்று பக்கத் தமிழ் அரசாணை."
+   ],
+   "seen": [
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
+   ],
+   "looked": [
+    "Our records from the order lists on tn.gov.in.",
+    "tn.gov.in ஆணைப் பட்டியல்களிலிருந்து பெற்ற எங்கள் பதிவுகள்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/08/New-Doc-08-24-2026-18.03.pdf"
+  },
+  {
+   "id": "public-go-531-2026",
+   "ref": "G.O. (Ms) No. 531",
+   "find": "531",
+   "date": "2026-08-12",
+   "dept": [
+    "Public",
+    "பொது"
+   ],
+   "title": [
+    "Tamil Thai Vazhthu must be sung first, following a resolution of the Legislative Assembly (our description; the order is in Tamil)",
+    "சட்டமன்றத் தீர்மானத்தைத் தொடர்ந்து, \"தமிழ்த்தாய் வாழ்த்து\" கட்டாயம் முதலில் பாடப்பட வேண்டும் – ஆணை"
+   ],
+   "what": [
+    "A four-page order in Tamil.",
+    "நான்கு பக்கத் தமிழ் அரசாணை."
+   ],
+   "seen": [
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
+   ],
+   "looked": [
+    "Our records from the order lists on tn.gov.in.",
+    "tn.gov.in ஆணைப் பட்டியல்களிலிருந்து பெற்ற எங்கள் பதிவுகள்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/08/GO-Ms-531-dt-12.8.2026-Tamil-Thaai-Vaazhthu.pdf"
+  },
+  {
+   "id": "pwd-go-27-2026",
+   "ref": "G.O. (Ms) No. 27",
+   "find": "27",
+   "date": "2026-06-29",
+   "dept": [
+    "Public Works",
+    "பொதுப்பணி"
+   ],
+   "title": [
+    "Public Works Department – Constitute an Expert Committee to study the possibility of forming Professional Council for Tamil Nadu Professional Civil Engineers Act – Approved – Orders – Issued.",
+    "கட்டுமானப் பொறியாளர்களுக்கான தொழில்முறை மன்றம் அமைப்பதற்கான சாத்தியத்தை ஆராய வல்லுநர் குழு அமைத்தல் – ஆணை"
+   ],
+   "what": [
+    "A three-page order.",
+    "மூன்று பக்க அரசாணை."
+   ],
+   "seen": [
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
+   ],
+   "looked": [
+    "Our records from the order lists on tn.gov.in.",
+    "tn.gov.in ஆணைப் பட்டியல்களிலிருந்து பெற்ற எங்கள் பதிவுகள்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/07/img20260704_15144889_260728_211233.pdf"
+  },
+  {
+   "id": "hrm-go-34-2026",
+   "ref": "G.O. (Ms) No. 34",
+   "find": "34",
+   "date": "2026-06-17",
+   "dept": [
+    "Human Resources Management",
+    "மனிதவள மேலாண்மை"
+   ],
+   "title": [
+    "Time limits for framing charges against suspended government servants under rule 17(b) and for finishing disciplinary proceedings (our short description)",
+    "பணியிடை நீக்கம் செய்யப்பட்ட அரசு ஊழியர்கள் மீது விதி 17(b)-இன் கீழ் குற்றச்சாட்டுப் பதியவும், ஒழுங்கு நடவடிக்கைகளை முடிக்கவும் காலவரம்பு"
+   ],
+   "what": [
+    "A six-page order.",
+    "ஆறு பக்க அரசாணை."
+   ],
+   "seen": [
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
+   ],
+   "looked": [
+    "Our records from the order lists on tn.gov.in.",
+    "tn.gov.in ஆணைப் பட்டியல்களிலிருந்து பெற்ற எங்கள் பதிவுகள்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/11/Time-limit-for-finalisation-of-DP-GO-34-1.pdf"
+  },
+  {
+   "id": "hwy-go-43-2026",
+   "ref": "G.O. (Ms) No. 43",
+   "find": "43",
+   "date": "2026-03-13",
+   "dept": [
+    "Highways and Minor Ports",
+    "நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள்"
+   ],
+   "title": [
+    "Reorganising the Highways Department: four wings merged and the work divided anew (our description; the order is in Tamil)",
+    "பணியமைப்பு – நெடுஞ்சாலைத்துறை – நான்கு அலகுகளை ஒருங்கிணைத்துப் பணிகளைப் பகிர்ந்து மறுபணியமர்வு – ஆணை"
+   ],
+   "what": [
+    "A 37-page order in Tamil.",
+    "37 பக்கத் தமிழ் அரசாணை."
+   ],
+   "seen": [
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
+   ],
+   "looked": [
+    "Our records from the order lists on tn.gov.in.",
+    "tn.gov.in ஆணைப் பட்டியல்களிலிருந்து பெற்ற எங்கள் பதிவுகள்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/10/G.O.-MS-No.-43-Highways-Dept.-dt-13.3.2026-1.pdf"
+  },
+  {
+   "id": "hwy-go-31-2026",
+   "ref": "G.O. (Ms) No. 31",
+   "find": "31",
+   "date": "2026-02-25",
+   "dept": [
+    "Highways and Minor Ports",
+    "நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள்"
+   ],
+   "title": [
+    "Highways and Minor Ports Department - Formation of the Committee and issuance of Guidelines for selection of Greenfield and Brownfield Alignment – Orders – issued.",
+    "புதிய மற்றும் ஏற்கெனவே உள்ள சாலைத் தடங்களைத் தேர்வு செய்வதற்கான குழு அமைத்தல், வழிகாட்டு நெறிமுறைகள் – ஆணை"
+   ],
+   "what": [
+    "An eight-page order.",
+    "எட்டுப் பக்க அரசாணை."
+   ],
+   "seen": [
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
+   ],
+   "looked": [
+    "Our records from the order lists on tn.gov.in.",
+    "tn.gov.in ஆணைப் பட்டியல்களிலிருந்து பெற்ற எங்கள் பதிவுகள்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/12/Alignment-committee-for-greenfield-G.O.Ms_.No_.31.HN2-dated25.02.2026.pdf",
+   "says": [
+    [
+     "Routes of new expressways, bypasses, ring roads and economic corridors are to go to a committee before the project report is final and land acquisition starts (page 1).",
+     "புதிய விரைவுச்சாலை, புறவழிச்சாலை, சுற்றுச்சாலை, பொருளாதாரத் தடங்களின் பாதையைத் திட்ட அறிக்கை முடிவாகி நில எடுப்பு தொடங்கும் முன் குழுவின் முன் வைக்க வேண்டும் (பக்கம் 1)."
+    ]
+   ]
+  },
+  {
+   "id": "home-go-451-2025",
+   "ref": "G.O. (Ms) No. 451",
+   "find": "451",
+   "date": "2025-09-01",
+   "dept": [
+    "Home, Prohibition and Excise",
+    "உள்துறை, மதுவிலக்கு மற்றும் ஆயத்தீர்வை"
+   ],
+   "title": [
+    "Transport Department - Motor Vehicles - Implementation of Vehicle Scrapping Policy formulated by the Ministry of Road Transport and Highways, Government of India - Setting up of Registration of Vehicle Scrapping Facility (RVSF) Centre in the State – Orders - Issued.",
+    "வாகன அழிப்புக் கொள்கையைச் செயல்படுத்துதல்; மாநிலத்தில் பதிவு பெற்ற வாகன அழிப்பு மையம் அமைத்தல் – ஆணை"
+   ],
+   "what": [
+    "A seven-page order.",
+    "ஏழு பக்க அரசாணை."
+   ],
+   "seen": [
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
+   ],
+   "looked": [
+    "Our records from the order lists on tn.gov.in.",
+    "tn.gov.in ஆணைப் பட்டியல்களிலிருந்து பெற்ற எங்கள் பதிவுகள்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/12/G-O-451-01.09.2025.pdf"
+  },
+  {
    "id": "hwy-letter-5916-2021",
    "ref": "Government Letter No. 5916/HN2/2021-1",
-   "find": "5916/HN2",
+   "find": "5916",
    "date": "2021-05-12",
    "dept": [
     "Highways and Minor Ports",
     "நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள்"
    ],
    "what": [
-    "Instructions on milling roads in towns and cities before resurfacing, as the letter of 26 October 2026 describes them. We have not seen this letter itself.",
-    "நகர்ப்புறச் சாலைகளில் புதிய அடுக்கு போடும் முன் பழைய மேற்பரப்பைச் சுரண்டி எடுப்பது குறித்த அறிவுறுத்தல்கள் என 26 அக்டோபர் 2026 கடிதம் குறிப்பிடுகிறது. இக்கடிதத்தை நாங்கள் பார்க்கவில்லை."
+    "A two-page letter in Tamil from the Chief Secretary to the heads of the Highways Department. It is the first reference in the letter of 26 October 2026.",
+    "நெடுஞ்சாலைத் துறைத் தலைவர்களுக்கு அரசு தலைமைச் செயலாளர் எழுதிய இரண்டு பக்கத் தமிழ்க் கடிதம். 26 அக்டோபர் 2026 கடிதத்தின் முதல் குறிப்பு இதுவே."
    ],
    "seen": [
-    "Named as the first reference in the letter of 26 October 2026.",
-    "26 அக்டோபர் 2026 கடிதத்தில் முதல் குறிப்பாகக் குறிப்பிடப்பட்டுள்ளது."
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
    ],
    "looked": [
     "Our records from tn.gov.in.",
     "tn.gov.in தளத்திலிருந்து பெற்ற எங்கள் பதிவுகள்."
    ],
-   "checked": "2026-12-30"
+   "checked": "2026-12-30",
+   "title": [
+    "Improving and strengthening Highways Department roads in corporation areas – instructions (our translation of the Tamil subject)",
+    "நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள் மாநகராட்சிப் பகுதிகளில் சாலைகளை மேம்படுத்துதல் / உறுதிப்படுத்துதல் – சில அறிவுரைகள் – வழங்கப்படுகிறது."
+   ],
+   "says": [
+    [
+     "Raising the road level during works harms footpaths, drains and the like, so another layer that raises the level is not needed on roads within corporation limits (page 1).",
+     "பணியின்போது சாலை மட்டத்தை உயர்த்துவதால் நடைபாதை, வடிகால் முதலியவை பாதிக்கப்படுகின்றன; ஆகவே மாநகராட்சி எல்லைக்குள் மட்டத்தை உயர்த்தும் மேலும் ஓர் அடுக்கு தேவையில்லை (பக்கம் 1)."
+    ]
+   ],
+   "copy": "https://civilengghub.in/wp-content/uploads/2025/09/Milling-Go.pdf"
   }
  ]
 }
