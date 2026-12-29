@@ -1,5 +1,5 @@
 name: Lifecycle trial
-on: { push: { branches: [claude/run-lifecycle], paths: ["scripts/probe.py"] } }
+on: { push: { branches: [claude/run-lifecycle], paths: ["scripts/district-notices.py"] } }
 permissions: { contents: write }
 jobs:
   run:
@@ -7,7 +7,7 @@ jobs:
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v7
-      - run: python scripts/probe.py > lifecycle-log.txt 2>&1 || true
+      - run: python scripts/district-notices.py > lifecycle-log.txt 2>&1 || true
       - run: |
           git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           rm -rf scripts/__pycache__; git add -A; git commit -qm "Award letters: result"; git push -q
