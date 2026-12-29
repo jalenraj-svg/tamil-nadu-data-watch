@@ -3,6 +3,17 @@
 Checked on 28 December 2026 with a web search, a page reader and a cloud browser outside India. "Not checked" means exactly that.
 A page marked *stored copy* was read from the page reader's saved copy of unknown date, because the site itself did not answer from abroad; its raw HTML and links were not seen.
 
+## Sources suggested on 30 December 2026
+
+| Source | Result |
+|---|---|
+| [TN Gazette Archiver](https://github.com/DigitalIndiaArchiver/TNGazette) (code under the MIT licence, links and metadata) | Compared issue by issue. Its 18,216 extraordinary rows for 2008-2026 hold each older notice twice, once without a subject. Without these repeats 12,173 are left; we have 12,185. Seven issues stand only there: 237 of 2010, 239 and 453 of 2011, 328 of 2012, 97 and 213 of 2015, 146 of 2018. None has a subject and three no longer open. Nothing to import; useful as a yearly cross-check and for saved copies of dead links |
+| [Civil Engineering Hub](https://civilengghub.in/) | About 50 orders and letters as its own copies, no official links, no terms stated. Used for leads only: nine copies are linked from "Documents we are looking for" after reading their first page. Left out: transfers, seniority and staff lists, single persons' court cases, contact lists, pictures from messengers |
+| Reclaim Chennai tender archive, PRS Acts | Already in use |
+| [Arappor Tender Transparency Watch](https://tntenders.arappor.org/guide), [Tamil Nadu Data](https://www.tamilnadudata.org/) order texts | Next to be compared, as second sources |
+| Engineers', doctors', revenue and electricity staff associations; education and employee blogs | Not checked. Leads for missing document numbers only, never a source of record |
+| Commercial tender lists | Not used |
+
 ## Main sources
 
 | Source | Holds | Count and years | Format | Terms | Limits | Overlap and use |
