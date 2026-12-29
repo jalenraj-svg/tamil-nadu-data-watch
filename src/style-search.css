@@ -8,10 +8,20 @@
 @media(min-width:681px){#filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}#filters>label{min-width:0}#queryWrap{grid-column:span 2}}
 @media(max-width:680px){#more{display:block;flex:1}.actions{grid-column:1/-1;flex-wrap:wrap}.actions button{min-height:42px;padding:8px 14px}#filters:not(.open) .extra{display:none}}
 /* The navigation scrolls inside itself when it does not fit, and fades where more follows. */
-.topin nav{min-width:0;overflow-x:auto;scrollbar-width:none}.topin nav button:focus-visible{outline-offset:-3px}
-@media(min-width:681px) and (max-width:1340px){.topin nav button{padding-left:8px;padding-right:8px}.topin nav{gap:2px}}
-@media(max-width:680px){.topin nav{-webkit-mask-image:linear-gradient(90deg,#000 88%,#0004);mask-image:linear-gradient(90deg,#000 88%,#0004)}
+@media(max-width:680px){
 .actions{flex-wrap:nowrap}#more{min-width:0;white-space:normal;line-height:1.25}
 #browse .pagehead{position:relative;margin-bottom:14px}#browseTitle{font-size:27px;margin:8px 0 4px}#digest{position:absolute;top:-6px;right:0;padding:6px 12px;font-size:13px}
 #browse .resultsbar{margin:12px 0 10px;gap:6px 10px;align-items:center}#resultState{order:3;flex-basis:100%}#browse #downloads{margin-left:auto}
 #browse .empty{padding:18px 14px}#browse .empty img{width:96px;height:auto}}
+
+/* Side menu: fixed at the left on wide screens, a panel that slides in on smaller ones. */
+.topin .menu{display:inline-flex;align-items:center;gap:8px;order:2;min-height:44px;padding:8px 14px;border:1px solid var(--border);border-radius:22px;background:#fff;color:var(--deep);font-weight:700;font-size:15px}.topin .lang{order:1;margin-left:auto}
+.topin #nav{position:fixed;top:0;left:0;bottom:0;z-index:30;width:min(300px,86vw);display:flex;flex-direction:column;align-items:stretch;gap:2px;padding:14px 12px 28px;background:#fff;overflow-y:auto;overscroll-behavior:contain;box-shadow:6px 0 30px #14323026;visibility:hidden;transform:translateX(-102%);transition:transform .2s,visibility .2s}.topin #nav.open{visibility:visible;transform:none}
+#nav button{min-height:44px;text-align:left;white-space:normal;font-size:15px;padding:9px 14px;border-radius:12px;color:#33504a;flex:none}#nav button.active{background:var(--tint);color:var(--strong)}#nav button:focus-visible{outline-offset:-3px}
+#nav .navgroup{margin:14px 14px 4px;font-size:12px;font-weight:700;color:var(--muted)}#nav .menuclose{align-self:flex-end;font-weight:700}.menushade{position:fixed;inset:0;z-index:25;background:#0f2b2866}.menushade[hidden]{display:none}body.menuopen{overflow:hidden}
+@media(max-width:680px){.topin{flex-wrap:nowrap;gap:8px;padding:8px 10px}.topin .menu{order:-1;border:0;padding:8px;flex:none}.topin .menu span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.topin .brand{min-width:0;flex:1 1 auto}.topin .lang{flex:none;padding:8px 12px}}
+.priority li .key .tag{flex-basis:auto;flex-grow:0}
+@media(max-width:430px){.topin .brand small{display:none}}
+@media(min-width:1100px){.topin .menu,#nav .menuclose{display:none}.topin{max-width:none}.topin #nav{top:var(--headheight,86px);width:236px;visibility:visible;transform:none;transition:none;box-shadow:none;border-right:1px solid var(--border);z-index:9;padding-top:16px}body{padding-left:236px}.top{margin-left:-236px}}
+@media(prefers-reduced-motion:reduce){.topin #nav{transition:none}}
+@media print{.topin #nav,.topin .menu{display:none}body{padding-left:0}.top{margin-left:0}}

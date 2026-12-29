@@ -9,6 +9,9 @@ $('#gov').onchange=()=>{fillDates(currentPage);syncMore()};$('#more').onclick=()
 // One filter less, or other words, for the same list.
 function change(set){set();fillDates(currentPage,true);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse();$('#resultCount').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
 $('#reset').onclick=()=>{clearFilters();if(currentPage==='awards')$('#status').value='awarded';fillDates(currentPage);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse()};
+$('#menu').onclick=()=>$('#menu').getAttribute('aria-expanded')==='true'?closeMenu():openMenu();$('#menuClose').onclick=$('#menuShade').onclick=()=>closeMenu();
+document.addEventListener('keydown',e=>{if($('#menu').getAttribute('aria-expanded')!=='true')return;if(e.key==='Escape')return closeMenu();if(e.key!=='Tab')return;const all=[...$$('#nav button')],first=all[0],last=all.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+window.addEventListener('resize',()=>{if(sideMenu())closeMenu(false)});
 $('#placeForm').onsubmit=e=>e.preventDefault();$('#placeChoice').onchange=e=>{if(e.target.value)openPlace(e.target.value)};
 $('#searchForm').onsubmit=e=>{e.preventDefault();clearFilters();$('#query').value=$('#globalSearch').value;searching=true;choose(/^[0-9]{4}_[A-Za-z0-9]+_[0-9]+/i.test($('#globalSearch').value.trim())?'tenders':'all')};
 $('#csv').onclick=e=>download('csv',e.target);$('#json').onclick=e=>download('json',e.target);
