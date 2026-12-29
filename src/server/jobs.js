@@ -69,8 +69,10 @@ const JOBS={
     const extra=j.kind==='extraordinary',url=yearUrl(extra?GAZETTE:ORDINARY,j.year),html=await (await fetchSource(url,20000)).text(),hash=await digest(html);
     if(hash===j.hash)return {bytes:html.length,same:true};
     const p=(extra?parseExtra:parseOrdinary)(parseRows(html,url),url,0);if(!p.records.length&&j.stored)throw Error('Official list came back empty; earlier records kept');
-    const rows=p.records.map(gazetteRow),stats=await storeRecords(env,rows);
-    return {bytes:html.length*3,stats,writes:stats.writes,listed:p.observedRows,stored:rows.length,hash,note:{...issueGaps(rows),...(p.blank?{blank:p.blank}:{})}};
+    const rows=p.records.map(gazetteRow),stats=await storeRecords(env,rows),seen=issueGaps(rows);
+    // An issue that the official list leaves out but that was taken from its own page or file is no gap.
+    if(seen.gaps.length){const held=new Set((await env.DB.prepare('SELECT DISTINCT issue FROM records WHERE kind=?1 AND archive=?2').bind(j.kind,url).all()).results.map(r=>r.issue));seen.gaps=seen.gaps.filter(n=>!held.has(n))}
+    return {bytes:html.length*3,stats,writes:stats.writes,listed:p.observedRows,stored:rows.length,hash,note:{...seen,...(p.blank?{blank:p.blank}:{})}};
   },
   async depts(env,j){
     const html=await (await fetchSource(GO_DEPTS,20000)).text(),y=thisYear(),rows=[];
