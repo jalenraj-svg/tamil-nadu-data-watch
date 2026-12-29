@@ -126,6 +126,19 @@ def main():
                             if wide:
                                 note('with wide letters: ' + wide)
                         page.evaluate(AXE + ';0')
+                        if width < 500 and path == '/' and not marked:  # the side menu: opens, holds the keyboard, closes with Escape and after a choice
+                            page.click('#menu')
+                            page.wait_for_timeout(300)
+                            if not page.locator('#nav button[data-view=districts]').is_visible() or page.evaluate("!document.querySelector('#nav').contains(document.activeElement)"):
+                                note('the menu does not open')
+                            for v in page.evaluate(RUN):
+                                note('with the menu open: ' + v)
+                            if os.environ.get('SHOTS'):
+                                page.screenshot(path=f"{os.environ['SHOTS']}/{width}-{lang}-menu.png")
+                            page.keyboard.press('Escape')
+                            page.wait_for_timeout(300)
+                            if page.locator('#nav').is_visible() or page.evaluate("document.activeElement.id") != 'menu':
+                                note('the menu does not close')
                         for v in page.evaluate(RUN):
                             note(v)
                     context.close()

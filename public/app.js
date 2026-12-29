@@ -439,10 +439,10 @@ function fillDepartments(view){const chosen=$('#department').value,g={gazette:'g
 const INTRO={all:()=>tr('One search across orders, Gazette, tenders and awards.','அரசாணை, அரசிதழ், ஒப்பந்தப்புள்ளி, முடிவுகள் அனைத்திலும் ஒரே தேடல்.'),gos:()=>tr('Orders and letters published on the official portal. Not every order is published online.','அதிகாரப்பூர்வ தளத்தில் வெளியான ஆணைகள், கடிதங்கள். எல்லா ஆணைகளும் இணையத்தில் வெளியாவதில்லை.'),documents:()=>tr('Acts, policy notes, performance budgets and citizen charters. Most are listed by year only.','சட்டங்கள், கொள்கை விளக்கக் குறிப்புகள், செயல்திறன் வரவு செலவுத் திட்டங்கள், மக்கள் சாசனங்கள். பெரும்பாலானவை ஆண்டு வாரியாக மட்டுமே உள்ளன.'),gazette:()=>tr('Entries from the official Extraordinary and Ordinary Gazette lists.','அதிகாரப்பூர்வ சிறப்பு மற்றும் வழக்கமான அரசிதழ் பட்டியல்கள்.'),tenders:()=>tr('Search the public tender archive by organisation, bidder and status.','துறை, ஏலதாரர் மற்றும் நிலை அடிப்படையில் பொது ஒப்பந்தத் தரவுத்தளத்தைத் தேடுக.'),awards:()=>tr('Latest tender closing dates first; this is not award-date order. Only explicit award dates are shown.','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை; வழங்கப்பட்ட தேதி வரிசை அல்ல. உறுதிப்படுத்தப்பட்ட தேதிகள் மட்டும் காட்டப்படும்.'),deadlines:()=>tr('Open tenders by closing time, changed deadlines and cancellations. Confirm on the official portal before bidding.','முடிவு நேர வரிசையில் திறந்த ஒப்பந்தப்புள்ளிகள், மாற்றப்பட்ட தேதிகள், ரத்துகள். ஏலத்திற்கு முன் அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யவும்.')};
 const PAGES=['home','browse','detail','coverage','priority','districts','insights','sources','corrections'];
 function choose(view,save=true,keepPage=false){
-  currentPage=view;const listing=browseViews.includes(view);if(!listing&&view!=='detail')searching=false;
+  closeMenu(false);currentPage=view;const listing=browseViews.includes(view);if(!listing&&view!=='detail')searching=false;
   document.body.dataset.view=view==='detail'?lastBrowse||'home':view;document.body.classList.toggle('searching',searching&&listing);
   for(const id of PAGES)$('#'+id).hidden=id!==(listing?'browse':view);
-  $$('nav button').forEach(b=>{const on=b.dataset.view===view;b.classList.toggle('active',on);if(on){b.setAttribute('aria-current','page');const n=$('#nav');n.scrollLeft=b.offsetLeft-n.offsetLeft-(n.clientWidth-b.offsetWidth)/2}else b.removeAttribute('aria-current')});
+  $$('nav button[data-view]').forEach(b=>{const on=b.dataset.view===view;b.classList.toggle('active',on);if(on){b.setAttribute('aria-current','page')}else b.removeAttribute('aria-current')});
   if(view!=='detail')document.title=(view==='home'?'':(view==='coverage'?t('coveragenav'):view==='insights'?t('insightshead'):view==='sources'?t('sourcehead'):t(view))+' | ')+'Tamil Nadu Data Watch';
   if(view==='home'){showHome();if(save)history.pushState({},'','/')}
   else if(view==='coverage'){loadCoverage();if(save)history.pushState({},'','/?view=coverage')}
@@ -460,6 +460,11 @@ function choose(view,save=true,keepPage=false){
     $('#deptWrap').hidden=tender||view==='all';$('#orgWrap').hidden=!tender;$('#statusWrap').hidden=!tender||view==='deadlines';$('#bidderWrap').hidden=!tender||view==='deadlines';$('#status').disabled=view==='awards';if(view==='awards')$('#status').value='awarded';else if($('#status').value==='awarded'&&!keepPage)$('#status').value='';
     $('#govWrap').hidden=view==='deadlines';fillGovernments(view);fillDates(view,keepPage);$('#downloads').hidden=view==='all';syncCombos();if(!keepPage)page=0;if(save)history.pushState({},'',listUrl(view));browse()}
   window.scrollTo({top:0,behavior:'instant'})}
+
+// The side menu. On a wide screen it always stands at the left; on a phone it slides in over the page and holds the keyboard until it is closed.
+const sideMenu=()=>matchMedia('(min-width:1100px)').matches;
+function closeMenu(back=true){const m=$('#menu');if(m.getAttribute('aria-expanded')!=='true')return;m.setAttribute('aria-expanded','false');$('#nav').classList.remove('open');$('#menuShade').hidden=true;document.body.classList.remove('menuopen');$('#main').inert=false;if(back)m.focus()}
+function openMenu(){$('#menu').setAttribute('aria-expanded','true');$('#nav').classList.add('open');$('#menuShade').hidden=false;document.body.classList.add('menuopen');$('#main').inert=true;($('#nav .active')||$('#menuClose')).focus()}
 let recentWait=null;
 function row(r){
   const isAward=awarded(r),live=isTender(r)&&(r.status==='live'||r.deadline_changed_at),meta=metaLine(r).map(esc);const day=isTender(r)&&dateConflict(r)?null:dateOf(r);if(inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(!isAward&&dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
@@ -816,6 +821,9 @@ $('#gov').onchange=()=>{fillDates(currentPage);syncMore()};$('#more').onclick=()
 // One filter less, or other words, for the same list.
 function change(set){set();fillDates(currentPage,true);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse();$('#resultCount').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
 $('#reset').onclick=()=>{clearFilters();if(currentPage==='awards')$('#status').value='awarded';fillDates(currentPage);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse()};
+$('#menu').onclick=()=>$('#menu').getAttribute('aria-expanded')==='true'?closeMenu():openMenu();$('#menuClose').onclick=$('#menuShade').onclick=()=>closeMenu();
+document.addEventListener('keydown',e=>{if($('#menu').getAttribute('aria-expanded')!=='true')return;if(e.key==='Escape')return closeMenu();if(e.key!=='Tab')return;const all=[...$$('#nav button')],first=all[0],last=all.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
+window.addEventListener('resize',()=>{if(sideMenu())closeMenu(false)});
 $('#placeForm').onsubmit=e=>e.preventDefault();$('#placeChoice').onchange=e=>{if(e.target.value)openPlace(e.target.value)};
 $('#searchForm').onsubmit=e=>{e.preventDefault();clearFilters();$('#query').value=$('#globalSearch').value;searching=true;choose(/^[0-9]{4}_[A-Za-z0-9]+_[0-9]+/i.test($('#globalSearch').value.trim())?'tenders':'all')};
 $('#csv').onclick=e=>download('csv',e.target);$('#json').onclick=e=>download('json',e.target);
