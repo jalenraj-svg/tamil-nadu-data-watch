@@ -90,3 +90,4 @@ def main(folder, target):
         with open(os.path.join(target, f'{n}.json'), 'w') as o: o.write('{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(f[k], ensure_ascii=False, separators=(',', ':')) for k in sorted(f)) + '\n}\n')
 
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'public/data/tenders/letters')
+# trial 2
