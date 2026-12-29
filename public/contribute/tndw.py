@@ -158,7 +158,7 @@ def next_order(plan_file=None):
     missed = 0
     while not now:
         queue = [t for t in read_json('queue.json', []) if t['until'] > time.time()]
-        if not queue: queue = [{**t, 'until': time.time() + 2.5 * 3600} for t in api('GET', 'work?kind=facts&limit=5')['tasks']]
+        if not queue: queue = [{**t, 'until': time.time() + 2.5 * 3600} for t in api('GET', 'work?kind=facts&limit=1')['tasks']]
         if not queue: print('No work is left. Finished:', tally); return
         t = queue.pop(0); save(os.path.join(WORK, 'queue.json'), queue)
         try: total, pages = pages_of(fetch(t['source']))
