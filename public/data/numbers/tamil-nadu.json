@@ -1,0 +1,323 @@
+{
+ "checked": "2026-12-29",
+ "sections": [
+  {
+   "id": "police",
+   "en": "Cases registered by the police",
+   "ta": "காவல்துறை பதிவு செய்த வழக்குகள்",
+   "by": "National Crime Records Bureau, Crime in India 2024",
+   "byTa": "தேசிய குற்ற ஆவணக் காப்பகம் (NCRB), Crime in India 2024",
+   "years": [
+    2022,
+    2023,
+    2024
+   ],
+   "note": "These are cases registered, not all crimes that happened. More cases can also mean that more people reported them or that more were registered. The groups overlap, so they must not be added up. From 1 July 2024 the BNS replaced the IPC, so 2024 counts both laws.",
+   "noteTa": "இவை பதிவான வழக்குகள்; நடந்த அனைத்துக் குற்றங்களும் அல்ல. அதிகமானோர் புகார் அளித்ததாலும், அதிக வழக்குகள் பதிவானதாலும் எண்ணிக்கை உயரலாம். பிரிவுகள் ஒன்றோடொன்று மேற்படுவதால் கூட்டக் கூடாது. 2024 ஜூலை 1 முதல் IPC-க்குப் பதில் BNS நடைமுறைக்கு வந்தது; 2024 எண்ணிக்கையில் இரண்டும் உள்ளன.",
+   "rows": [
+    {
+     "en": "All cases (IPC/BNS and special and local laws)",
+     "ta": "அனைத்து வழக்குகள் (IPC/BNS, சிறப்பு மற்றும் உள்ளூர்ச் சட்டங்கள்)",
+     "values": [
+      473456,
+      539651,
+      505754
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/1CrimeinIndia2024-VolumeI.pdf",
+     "table": "1A.3",
+     "page": 47
+    },
+    {
+     "en": "Under the IPC/BNS",
+     "ta": "IPC/BNS பிரிவுகளில்",
+     "values": [
+      193913,
+      203804,
+      197149
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/1CrimeinIndia2024-VolumeI.pdf",
+     "table": "1A.1",
+     "page": 45
+    },
+    {
+     "en": "Under special and local laws",
+     "ta": "சிறப்பு மற்றும் உள்ளூர்ச் சட்டங்களில்",
+     "values": [
+      279543,
+      335847,
+      308605
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/1CrimeinIndia2024-VolumeI.pdf",
+     "table": "1A.2",
+     "page": 46
+    },
+    {
+     "en": "Murder",
+     "ta": "கொலை",
+     "values": [
+      1690,
+      1681,
+      1565
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/1CrimeinIndia2024-VolumeI.pdf",
+     "table": "2A.1",
+     "page": 273
+    },
+    {
+     "en": "Crimes against women",
+     "ta": "பெண்களுக்கு எதிரான குற்றங்கள்",
+     "values": [
+      9207,
+      8943,
+      11363
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/1CrimeinIndia2024-VolumeI.pdf",
+     "table": "3A.1",
+     "page": 329
+    },
+    {
+     "en": "Crimes against children",
+     "ta": "குழந்தைகளுக்கு எதிரான குற்றங்கள்",
+     "values": [
+      6580,
+      6968,
+      10046
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/1CrimeinIndia2024-VolumeI.pdf",
+     "table": "4A.1",
+     "page": 463
+    },
+    {
+     "en": "Crimes against senior citizens",
+     "ta": "முதியோருக்கு எதிரான குற்றங்கள்",
+     "values": [
+      2376,
+      2104,
+      1898
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf",
+     "table": "6A.1",
+     "page": 73
+    },
+    {
+     "en": "Crimes against Scheduled Castes",
+     "ta": "பட்டியல் சாதியினருக்கு எதிரான குற்றங்கள்",
+     "values": [
+      1761,
+      1921,
+      1777
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf",
+     "table": "7A.1",
+     "page": 143
+    },
+    {
+     "en": "Crimes against Scheduled Tribes",
+     "ta": "பட்டியல் பழங்குடியினருக்கு எதிரான குற்றங்கள்",
+     "values": [
+      67,
+      48,
+      55
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf",
+     "table": "7C.1",
+     "page": 253
+    },
+    {
+     "en": "Economic offences",
+     "ta": "பொருளாதாரக் குற்றங்கள்",
+     "values": [
+      4612,
+      6661,
+      7651
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf",
+     "table": "8A.1",
+     "page": 365
+    },
+    {
+     "en": "Corruption cases (Prevention of Corruption Act and related sections)",
+     "ta": "ஊழல் வழக்குகள் (ஊழல் தடுப்புச் சட்டம், தொடர்புடைய பிரிவுகள்)",
+     "values": [
+      261,
+      302,
+      364
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf",
+     "table": "8C.1",
+     "page": 413
+    },
+    {
+     "en": "Cyber crimes",
+     "ta": "இணையக் குற்றங்கள்",
+     "values": [
+      2082,
+      4121,
+      5793
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf",
+     "table": "9A.1",
+     "page": 421
+    },
+    {
+     "en": "Environment-related offences",
+     "ta": "சுற்றுச்சூழல் தொடர்பான குற்றங்கள்",
+     "values": [
+      30870,
+      41304,
+      26475
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/3CrimeinIndia2024-VolumeIII.pdf",
+     "table": "11.1",
+     "page": 17
+    },
+    {
+     "en": "Drug cases (NDPS Act)",
+     "ta": "போதைப்பொருள் வழக்குகள் (NDPS சட்டம்)",
+     "values": [
+      10385,
+      10126,
+      11037
+     ],
+     "url": "https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3800_yxubTP.pdf",
+     "table": "Lok Sabha question 3800, Annexure II",
+     "page": 6
+    }
+   ]
+  },
+  {
+   "id": "roads",
+   "en": "Road accidents",
+   "ta": "சாலை விபத்துகள்",
+   "by": "Ministry of Road Transport and Highways, Road Accidents in India 2025",
+   "byTa": "சாலைப் போக்குவரத்து மற்றும் நெடுஞ்சாலை அமைச்சகம், Road Accidents in India 2025",
+   "years": [
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+   ],
+   "note": "Accidents reported on all roads. An answer in Parliament in July 2026 gave slightly different 2025 figures (71,387 accidents, 18,505 deaths) from an earlier reading of the same system.",
+   "noteTa": "அனைத்துச் சாலைகளிலும் பதிவான விபத்துகள். 2026 ஜூலையில் நாடாளுமன்றத்தில் அளித்த பதிலில் 2025-க்குச் சற்று வேறுபட்ட எண்கள் உள்ளன (71,387 விபத்துகள், 18,505 உயிரிழப்புகள்).",
+   "rows": [
+    {
+     "en": "Accidents",
+     "ta": "விபத்துகள்",
+     "values": [
+      55682,
+      64105,
+      67213,
+      67526,
+      71221
+     ],
+     "url": "https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%202025.pdf",
+     "table": "5.1",
+     "page": 111
+    },
+    {
+     "en": "Deaths",
+     "ta": "உயிரிழப்புகள்",
+     "values": [
+      15384,
+      17884,
+      18347,
+      18449,
+      18503
+     ],
+     "url": "https://morth.gov.in/backend/documents/uploaded/Road%20Accidents%20in%20India%202025.pdf",
+     "table": "5.6",
+     "page": 116
+    }
+   ]
+  },
+  {
+   "id": "prisons",
+   "en": "Prisons on 31 December 2024",
+   "ta": "சிறைகள், 31 டிசம்பர் 2024 நிலவரம்",
+   "by": "National Crime Records Bureau, Prison Statistics India 2024 (edition of 26 February 2026)",
+   "byTa": "தேசிய குற்ற ஆவணக் காப்பகம் (NCRB), Prison Statistics India 2024 (26 பிப்ரவரி 2026 பதிப்பு)",
+   "years": [
+    2024
+   ],
+   "note": "Undertrial prisoners are waiting for a verdict; they have not been found guilty in that case.",
+   "noteTa": "விசாரணைக் கைதிகள் தீர்ப்புக்காகக் காத்திருப்பவர்கள்; அவ்வழக்கில் குற்றவாளி எனத் தீர்ப்பளிக்கப்படாதவர்கள்.",
+   "rows": [
+    {
+     "en": "Places in all prisons",
+     "ta": "அனைத்துச் சிறைகளின் கொள்ளளவு",
+     "values": [
+      24513
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/PSI-2024ason26022026.pdf",
+     "table": "1.2",
+     "page": 58
+    },
+    {
+     "en": "Prisoners",
+     "ta": "கைதிகள்",
+     "values": [
+      20400
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/PSI-2024ason26022026.pdf",
+     "table": "1.2",
+     "page": 58
+    },
+    {
+     "en": "Convicted",
+     "ta": "தண்டனை பெற்றவர்கள்",
+     "values": [
+      6007
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/PSI-2024ason26022026.pdf",
+     "table": "2.1",
+     "page": 85
+    },
+    {
+     "en": "Undertrial",
+     "ta": "விசாரணைக் கைதிகள்",
+     "values": [
+      13274
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/PSI-2024ason26022026.pdf",
+     "table": "2.1",
+     "page": 85
+    },
+    {
+     "en": "Held under preventive detention",
+     "ta": "தடுப்புக் காவலில் உள்ளவர்கள்",
+     "values": [
+      1117
+     ],
+     "url": "https://ncrb.mha.gov.in/uploads/files/PSI-2024ason26022026.pdf",
+     "table": "2.1",
+     "page": 86
+    }
+   ]
+  },
+  {
+   "id": "ncw",
+   "en": "Complaints to the National Commission for Women",
+   "ta": "தேசிய மகளிர் ஆணையத்துக்கு வந்த புகார்கள்",
+   "by": "Ministry of Women and Child Development, Annual Report 2024-25",
+   "byTa": "மகளிர் மற்றும் குழந்தைகள் மேம்பாட்டு அமைச்சகம், ஆண்டறிக்கை 2024-25",
+   "years": [
+    2024
+   ],
+   "note": "Complaints received from Tamil Nadu, not proven cases. Many women complain to the police or the State commission instead, so a small number does not mean few problems.",
+   "noteTa": "தமிழ்நாட்டிலிருந்து பெறப்பட்ட புகார்கள்; நிரூபிக்கப்பட்ட வழக்குகள் அல்ல. பலர் காவல்துறையிடமோ மாநில ஆணையத்திடமோ புகார் அளிப்பதால், குறைந்த எண்ணிக்கை பிரச்சினைகள் குறைவு என்று பொருளல்ல.",
+   "rows": [
+    {
+     "en": "Complaints registered",
+     "ta": "பதிவான புகார்கள்",
+     "values": [
+      513
+     ],
+     "url": "https://wcd.gov.in/documents/uploaded/1752657934_S1PvBsDJDS.pdf",
+     "table": "Annexure XVII",
+     "page": 214
+    }
+   ]
+  }
+ ]
+}

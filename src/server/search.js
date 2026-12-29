@@ -43,7 +43,7 @@ async function searchRecords(env,p){
   const filtered=where.length?' WHERE '+where.join(' AND '):'',simple=grp&&countWhere.length===(kind?3:2)&&(!kind||GROUPS[grp].includes(kind));
   const limit=whole(p.get('limit'),1,exporting?500:50,20),offset=whole(p.get('offset'),0,100000,0);
   const list=env.DB.prepare('SELECT r.*'+(rank?','+rank+' rank_':'')+' FROM '+from+filtered+(exporting?' ORDER BY r.n LIMIT '+limit:' ORDER BY '+(rank?'rank_,':'')+'r.date DESC,r.n LIMIT '+limit+' OFFSET '+(useCursor?0:offset))).bind(...args);
-  let count=null,groups;let saved=simple?(await readCache(env,'home'))?.data:null;if(saved&&!GROUPS[grp].some(k=>saved.years?.[k]))saved=null;
+  let count=null,groups;let saved=simple?(await readCache(env,'home'))?.data:null;if(saved&&(kind?!saved.years?.[kind]:!GROUPS[grp].some(k=>saved.years?.[k])))saved=null;
   const statements=[list];
   if(saved)count=Object.entries(saved.years).filter(([k])=>kind?k===kind:GROUPS[grp].includes(k)).reduce((n,[,v])=>n+v.count,0);
   else if(!after)statements.push(env.DB.prepare('SELECT count(*) c FROM (SELECT 1 FROM '+from+(countWhere.length?' WHERE '+countWhere.join(' AND '):'')+' LIMIT '+(COUNT_CAP+1)+')').bind(...countArgs));
