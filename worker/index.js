@@ -441,6 +441,11 @@ async function tenderLife(env,id){
   try{const read=async i=>JSON.parse(await readAsset(env,'/data/tenders/life/'+lifeShard(i)+'.json')||'{}')[i],own=await read(id);if(!own)return null;const chain=own.c||(own.f?(await read(own.f))?.c:null);
     return {...(chain?.some(x=>x[0]===id)?{chain:chain.map(([id,level,why,published,estimate,cancelled])=>({id,level:level||null,same:why,published,estimate:estimate||null,cancelled:!!cancelled}))}:{}),...(own.n?{notice:own.n}:{})}}
   catch(e){console.error('Tender history',str(e.message).slice(0,100));return null}}
+// One tender with everything this site adds. The data address, the record page and the infographic all use this one function.
+async function fullTender(env,id,timeout){
+  const d=await (await fetchSource(TENDER_API+'/tenders/'+id,timeout)).json(),[h,life]=await Promise.all([deadlineHistory(env,id),tenderLife(env,id)]),full=tenderDetail(d);
+  if(life?.notice?.on&&!full.cancel_notice_at)full.cancel_notice_at=life.notice.on;
+  return {...await checkedAward(env,{...d,...awardInfo(d)}),...full,...(life?{life}:{}),verification:verification({...d,tender_id:id}),mode:'live archive',...(h?{deadline_history:h}:{})}}
 // Searchable records database, the collection queue that fills it, and the record pages built from it.
 const GO_PORTAL='https://www.tn.gov.in/go.php',GO_DEPTS='https://www.tn.gov.in/godept_list.php';
 // Other official lists: one page each, or one page for each department and financial year.
@@ -1770,7 +1775,7 @@ async function recordRoutes(req,env,u){
   const pd=path.match(/^\/api\/priority\/(.+)\.pdf$/);if(pd)return priorityDocument(env,decodePath(pd[1]),req.method==='HEAD'?'HEAD':'GET',req.headers.get('range'));
   // Infographic drawn on request from the record's fields. Nothing is generated ahead or stored for each record.
   const card=path.match(/^\/card\/(tender\/)?(.+)\.svg$/);
-  if(card){const id=decodePath(card[2]);let r=null;if(card[1]){if(/^[a-zA-Z0-9_-]{1,100}$/.test(id))try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();r=await checkedAward(env,{...r,...awardInfo(r)})}catch{}}else r=await getRecord(env,id,false);
+  if(card){const id=decodePath(card[2]);let r=null;if(card[1]){if(/^[a-zA-Z0-9_-]{1,100}$/.test(id))try{r=await fullTender(env,id,DETAIL_TIMEOUT)}catch{}}else r=await getRecord(env,id,false);
     if(!r)return json({error:'Record not found.'},404);const art=await cardArt(env,u.origin,r),tag='"'+'editorial-v4-'+revision({...r,title:JSON.stringify([r.title,r.shortTitle,r.titleTa,r.summary,r.summaryTa,r.metric,r.metricTa,r.facts,r.story,r.documentAmount,r.amountBreakdown,r.award_winner,r.award_date,r.cancelled_at,art.etag])})+(r.amountKind||'')+(infographicOfficeDay(r)||'')+(u.searchParams.get('lang')==='ta'?'t':'e')+'"',headers={'content-type':'image/svg+xml; charset=utf-8','cache-control':'public, max-age=86400','etag':tag,'x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src data:"};
     return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta',art.data),{headers})}
   if(path==='/api/documents-to-check')return storedJson(env,'to_check',300);
@@ -1781,7 +1786,7 @@ async function recordRoutes(req,env,u){
   const sm=path.match(/^\/sitemap-(\d{1,3})\.xml$/);if(sm)return sitemap(env,u.origin,Number(sm[1]));
   const old=path==='/'&&u.searchParams.get('record');
   if(old)return Response.redirect(u.origin+'/record/'+(u.searchParams.get('type')==='tender'?'tender/':'')+encodeURIComponent(old),302);
-  if(path.startsWith('/record/tender/')){const id=decodePath(path.slice(15));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return recordPage(u.origin,path,null,'tender',404);let r=null;try{r=await (await fetchSource(TENDER_API+'/tenders/'+id,DETAIL_TIMEOUT)).json();const h=await deadlineHistory(env,id);r={...await checkedAward(env,{...r,...awardInfo(r)}),...tenderDetail(r),verification:verification({...r,tender_id:id}),mode:'live archive',...(h?{deadline_history:h}:{})}}catch{}return recordPage(u.origin,path,r,'tender',200,r&&await previewImage(env,u.origin,r))}
+  if(path.startsWith('/record/tender/')){const id=decodePath(path.slice(15));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return recordPage(u.origin,path,null,'tender',404);let r=null;try{r=await fullTender(env,id,DETAIL_TIMEOUT)}catch{}return recordPage(u.origin,path,r,'tender',200,r&&await previewImage(env,u.origin,r))}
   if(path.startsWith('/record/')){const r=await getRecord(env,decodePath(path.slice(8)));return recordPage(u.origin,r?'/record/'+encodeURIComponent(r.id):path,r,r?.gazette?'gazette':'go',r?200:404,r&&await previewImage(env,u.origin,r))}
   return null;
 }
@@ -1801,7 +1806,7 @@ export default {async scheduled(event,env,ctx){
   const reading=['GET','HEAD'].includes(req.method);if(!reading&&!(u.pathname==='/api/corrections'&&req.method==='POST'))return json({error:'Method not allowed.'},405);
   const special=reading&&await recordRoutes(req,env,u);if(special)return special;
   if(u.pathname==='/api/tenders'){const d=await tenderSearch(env,safeTenderParams(u),ctx);return json(d,200,d.warning||d.reason?0:300)}
-  if(u.pathname.startsWith('/api/tender/')){let id=decodePath(u.pathname.slice(12));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return json({error:'Invalid tender ID'},400);try{let d=await (await fetchSource(TENDER_API+'/tenders/'+id)).json();const [h,life]=await Promise.all([deadlineHistory(env,id),tenderLife(env,id)]),full=tenderDetail(d);if(life?.notice?.on&&!full.cancel_notice_at)full.cancel_notice_at=life.notice.on;return json({...await checkedAward(env,{...d,...awardInfo(d)}),...full,...(life?{life}:{}),verification:verification({...d,tender_id:id}),mode:'live archive',...(h?{deadline_history:h}:{})},200,300)}catch{return json({error:'Tender details are unavailable right now. Please check the official portal or try again.'},503)}}
+  if(u.pathname.startsWith('/api/tender/')){let id=decodePath(u.pathname.slice(12));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return json({error:'Invalid tender ID'},400);try{return json(await fullTender(env,id),200,300)}catch{return json({error:'Tender details are unavailable right now. Please check the official portal or try again.'},503)}}
   if(u.pathname==='/api/corrections'&&req.method==='POST'){
     if(req.headers.get('origin')!==u.origin)return json({error:'Please submit from this website.'},403);
     if(Number(req.headers.get('content-length')||0)>10000)return json({error:'Submission too large.'},413);
