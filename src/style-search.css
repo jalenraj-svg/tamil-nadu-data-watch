@@ -1,17 +1,18 @@
-/* Search filters. Wide screens show all of them; a phone shows the first few and folds the rest. */
-.actions{display:flex;gap:8px;align-items:center}#more{display:none}
+/* Search filters. They open with the search button; the first few show, the rest are folded. */
+.actions{display:flex;gap:8px;align-items:center}
 #filterNote{margin:0 0 12px;font-size:13px;color:#486250;background:#edf4ee;padding:10px 12px;border-radius:12px}
 .steps{margin-top:18px}.steps p{margin:0 0 8px}.steps button{margin:0 4px 8px;white-space:normal;max-width:100%;overflow-wrap:anywhere}
 #resultCount:focus{outline:none}
 /* Kept for screen readers: the page title while a search is shown, and a heading for the list. */
 .unseen,.searching #browse .pagehead{position:absolute!important;display:block;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;white-space:nowrap}.searching #browse .pagehead button{display:none}
 @media(min-width:681px){#filters{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr))}#filters>label{min-width:0}#queryWrap{grid-column:span 2}}
-@media(max-width:680px){#more{display:block;flex:1}.actions{grid-column:1/-1;flex-wrap:wrap}.actions button{min-height:42px;padding:8px 14px}#filters:not(.open) .extra{display:none}}
+.actions{grid-column:1/-1;flex-wrap:wrap}.actions button{min-height:42px;padding:8px 14px}#filters:not(.open) .extra,#filters[hidden]{display:none}@media(max-width:680px){#more{flex:1}}
+.searchbar{display:flex;gap:8px;margin:0 0 12px}.searchopen{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:48px;padding:10px 18px;border:1px solid #cfd8d4;border-radius:24px;background:#fff;color:var(--ink);font-weight:650;text-align:left;overflow-wrap:anywhere}.searchopen>span:first-child{font-size:20px;line-height:1}#clearSearch{flex:none}
 /* The navigation scrolls inside itself when it does not fit, and fades where more follows. */
 @media(max-width:680px){
 .actions{flex-wrap:nowrap}#more{min-width:0;white-space:normal;line-height:1.25}
 #browse .pagehead{position:relative;margin-bottom:14px}#browseTitle{font-size:27px;margin:8px 0 4px}#digest{position:absolute;top:-6px;right:0;padding:6px 12px;font-size:13px}
-#browse .resultsbar{margin:12px 0 10px;gap:6px 10px;align-items:center}#resultState{order:3;flex-basis:100%}#browse #downloads{margin-left:auto}
+#browse .resultsbar{margin:12px 0 10px;gap:6px 10px;align-items:center}#resultState{order:3;flex-basis:100%}
 #browse .empty{padding:18px 14px}#browse .empty img{width:96px;height:auto}}
 
 /* Side menu: fixed at the left on wide screens, a panel that slides in on smaller ones. */

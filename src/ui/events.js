@@ -2,7 +2,7 @@ $('#correctionForm').onsubmit=async e=>{e.preventDefault();let b=$('#correctionS
 $('#language').onclick=()=>{lang=lang==='ta'?'en':'ta';localStorage.setItem('tndw-lang',lang);applyLanguage();if(currentPage==='detail'){if(currentRecord)renderDetail()}else if(currentPage==='home')showHome();else if(currentPage==='insights')loadInsights();else if(currentPage==='districts')loadDistrict();else if(currentPage==='sources')loadStatus();else if(currentPage==='coverage')loadCoverage();else if(currentPage==='priority')loadPriority();else if(browseViews.includes(currentPage))choose(currentPage,false,true)};
 const clearFilters=()=>{HTMLFormElement.prototype.reset.call($('#filters'));for(const id of ['department','org'])$('#'+id).value='';showMode='7'};
 $('#filters').onsubmit=e=>{e.preventDefault();for(const i of $$('.combo input'))i.blur();searching=true;document.body.classList.add('searching');page=0;showMode=$('#show').value;history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'instant'})};
-$('#recordType').onchange=e=>choose(e.target.value);$('#show').onchange=()=>$('#filters').requestSubmit();
+$('#recordType').onchange=e=>{choose(e.target.value);syncSearch(true)};$('#show').onchange=()=>$('#filters').requestSubmit();
 $('#month').onchange=()=>{if($('#month').value&&!$('#year').value)$('#year').selectedIndex=1};
 // The years offered follow the government; a year outside its term is cleared.
 $('#gov').onchange=()=>{fillDates(currentPage);syncMore()};$('#more').onclick=()=>syncMore(!$('#filters').classList.contains('open'));$('#filters').addEventListener('change',()=>syncMore());
@@ -14,13 +14,13 @@ document.addEventListener('keydown',e=>{if($('#menu').getAttribute('aria-expande
 window.addEventListener('resize',()=>{if(sideMenu())closeMenu(false)});
 $('#placeForm').onsubmit=e=>e.preventDefault();$('#placeChoice').onchange=e=>{if(e.target.value)openPlace(e.target.value)};
 $('#searchForm').onsubmit=e=>{e.preventDefault();clearFilters();$('#query').value=$('#globalSearch').value;searching=true;choose(/^[0-9]{4}_[A-Za-z0-9]+_[0-9]+/i.test($('#globalSearch').value.trim())?'tenders':'all')};
-$('#csv').onclick=e=>download('csv',e.target);$('#json').onclick=e=>download('json',e.target);
+$('#openFilters').onclick=()=>{const open=$('#filters').hidden;syncSearch(open)};$('#clearSearch').onclick=()=>{searching=false;document.body.classList.remove('searching');$('#reset').onclick()};
 $('#digest').onclick=()=>copyText(shown.slice(0,12).map(r=>shorten(title(r),200)+'\n'+(r.ref||r.tender_id)+' · '+niceDate(dateOf(r))+(value(r)!=null?' · '+amountLabel(r)+': '+exact(value(r)):'')+(listVerified(r)?'\n'+listVerified(r):'')+'\n'+shareUrl(r)).join('\n\n')||tr('No records found','பதிவுகள் இல்லை'));
 document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!el||el.disabled)return;
   if(el.dataset.record){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();detail(el.dataset.record,el.dataset.kind)}
   else if(el.dataset.place!==undefined){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();openPlace(el.dataset.place)}
   else if(el.dataset.placelist){clearFilters();searching=true;fillChoices(el.dataset.placelist);$('#district').value=currentPlace;choose(el.dataset.placelist)}
-  else if(el.dataset.view==='districts')openPlace(keptPlace());
+  else if(el.dataset.view==='districts')openPlace(null);
   else if(el.dataset.view){const back=el.classList.contains('back')&&el.dataset.view===lastBrowse;if(!back){searching=false;clearFilters()}else searching=!!$('#query').value;if(el.dataset.pick){fillChoices(el.dataset.view);$('#kind').value=el.dataset.pick}choose(el.dataset.view,true,back)}
   else if(el.dataset.more){searching=true;choose(el.dataset.more)}
   else if(el.dataset.drop)change(()=>{if(el.dataset.drop==='show')showMode=$('#show').value='';else $('#'+el.dataset.drop).value='';if(el.dataset.drop==='year')$('#month').value=''})

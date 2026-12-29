@@ -141,6 +141,23 @@ def main():
                                 note('the menu does not close')
                         for v in page.evaluate(RUN):
                             note(v)
+                        if path.startswith('/?view=gos') and not marked:  # the search opens with one tap, the rest of its boxes with a second
+                            if page.locator('#filters').is_visible():
+                                note('the search boxes are open before they are asked for')
+                            page.click('#openFilters')
+                            if not page.locator('#query').is_visible() or page.locator('#deptWrap').is_visible():
+                                note('the search does not open with its first boxes only')
+                            page.click('#more')
+                            if not page.locator('#deptWrap').is_visible():
+                                note('More filters does not open')
+                            for v in page.evaluate(RUN) + ([page.evaluate(WIDE)] if page.evaluate(WIDE) else []):
+                                note('with the search open: ' + str(v))
+                            if os.environ.get('SHOTS'):
+                                page.screenshot(path=f"{os.environ['SHOTS']}/{width}-{lang}-search.png")
+                        if path == '/district/villupuram' and not marked:
+                            page.select_option('#placeSwitch', 'Chennai')
+                            if not page.url.endswith('/district/chennai'):
+                                note('the district cannot be changed')
                     context.close()
             browser.close()
     finally:

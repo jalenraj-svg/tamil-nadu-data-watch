@@ -6,7 +6,7 @@ import vm from 'node:vm';
 import {spawnSync} from 'node:child_process';
 import {shared,server} from '../scripts/assemble.mjs';
 const c=vm.createContext({URL,URLSearchParams,TextEncoder,TextDecoder,btoa,atob,console:{...console,error(){}},Response,Request,Headers,crypto,AbortSignal,AbortController,setTimeout,clearTimeout});
-vm.runInContext('const PAGE=\'<title>x</title><meta name="description" content="x"><meta property="og:title" content="x"><meta property="og:description" content="x"><meta property="og:url" content="x">\';'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={ofDistrict,placesIn,placeSlug,placeOf,DISTRICTS,fullTender,cancelPaper,safeTenderParams}',c);const t=c.t;
+vm.runInContext('const PAGE=\'<title>x</title><meta name="description" content="x"><meta property="og:title" content="x"><meta property="og:description" content="x"><meta property="og:url" content="x">\';'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={ofDistrict,preparePlace,placeQuery,searchKey,placesIn,placeSlug,placeOf,DISTRICTS,fullTender,cancelPaper,safeTenderParams}',c);const t=c.t;
 { // Real offices. "Salem Zone" also covers Namakkal and Krishnagiri, and a road can carry a town's name.
   const T=(path,title='',location='')=>({organisation_path:path,title,location}),dtp='Directorate of Town Panchayats';
   for(const [x,name,want] of [[T([dtp,'Salem Zone','Kannankurichi Town Panchayat, Salem']),'Salem',1],[T([dtp,'Salem Zone','Pillanallur Town Panchayat, Namakkal'],'at Namakkal District'),'Salem',0],[T([dtp,'Salem Zone','Pillanallur Town Panchayat, Namakkal']),'Namakkal',1],
@@ -19,6 +19,13 @@ vm.runInContext('const PAGE=\'<title>x</title><meta name="description" content="
   const a=await get('/district/salem'),h=await a.text();assert.equal(a.status,200);assert.ok(h.includes('<title>Salem district: tenders, awards and government orders | Tamil Nadu Data Watch</title>')&&h.includes('href="https://site.test/district/salem"')&&h.includes('content="https://site.test/district/salem"'));
   assert.ok((await (await get('/district/nilgiris')).text()).includes('<title>The Nilgiris: '));assert.equal((await get('/district')).status,200);assert.equal((await get('/district/mumbai')).status,404);assert.equal((await (await get('/sitemap-1.xml')).text()).split('/district').length-1,39);
   const p=q=>t.safeTenderParams(new URL('https://x/?'+q));assert.ok(p('status=awarded&recent=1&district=Salem').get('published_from'));assert.equal(p('status=awarded&district=Salem').get('published_from'),null,'a search still covers all years');assert.equal(p('status=awarded&recent=1&district=Salem').get('recent'),null);assert.ok(/recentOnly=awards&&!\['q'/.test(fs.readFileSync('src/server/tenders.js','utf8')),'the saved list of all awards never answers for one district');
+}
+{ // Each district list is prepared under the very name the page asks for, all 114 in one round, and a failed one is not stored.
+  const kept=[],env={DB:{prepare:sql=>({bind:(...v)=>({run:async()=>{if(/INSERT/i.test(sql))kept.push(v[0]);return {meta:{}}},first:async()=>null,all:async()=>({results:[]})}),run:async()=>({meta:{}})})}};
+  const asked=[];c.fetch=async u=>{asked.push(String(u));return new Response(JSON.stringify({count:0,results:[]}),{headers:{'content-type':'application/json'}})};
+  const made=new Set();for(let i=0;i<114;i++)made.add(await t.preparePlace(env,i*2));assert.equal(made.size,114);assert.ok(!made.has(null));
+  const page=t.searchKey(t.safeTenderParams(new URL('https://x/api/tenders?'+t.placeQuery('awards','Salem'))));assert.ok(kept.includes(page),'the page finds the prepared list');
+  const before=kept.length;c.fetch=async()=>{throw Error('down')};assert.equal(await t.preparePlace(env,0),null);assert.equal(kept.length,before);
 }
 // Reasons. Each line is a real paper, shortened.
 const run=l=>{const p=spawnSync('python3',['-B','scripts/cancel-reasons.py','read'],{input:JSON.stringify(l),encoding:'utf8'});assert.equal(p.status,0,p.stderr);return JSON.parse(p.stdout)};
