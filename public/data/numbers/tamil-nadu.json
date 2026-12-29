@@ -319,5 +319,87 @@
     }
    ]
   }
- ]
+ ],
+ "reported": {
+  "en": "Cyber fraud: complaints and money lost",
+  "ta": "இணைய மோசடி: புகார்களும் இழந்த பணமும்",
+  "note": "Complaints made on the national portal (NCRP) or the helpline 1930. They are not police cases, and the money is what complainants said they lost. The periods and ways of counting differ, so do not compare them with each other.",
+  "noteTa": "தேசியத் தளத்தில் (NCRP) அல்லது 1930 உதவி எண்ணில் அளித்த புகார்கள். இவை காவல்துறை பதிவு செய்த வழக்குகள் அல்ல; தொகை என்பது புகார் அளித்தவர்கள் இழந்ததாகக் கூறியது. காலங்களும் கணக்கிடும் முறையும் வேறுபடுவதால் ஒன்றோடொன்று ஒப்பிட வேண்டாம்.",
+  "items": [
+   {
+    "en": "2025, full year",
+    "ta": "2025, முழு ஆண்டு",
+    "kind": "news",
+    "complaints": "1,23,290",
+    "lost": 1897,
+    "by": "Data of the Indian Cyber Crime Coordination Centre (I4C) as reported by The Indian Express and repeated by others; cheating complaints only",
+    "byTa": "இந்திய இணையக் குற்ற ஒருங்கிணைப்பு மையத்தின் (I4C) தரவு என The Indian Express வெளியிட்டு, பிற ஊடகங்கள் எடுத்துக்காட்டியது; ஏமாற்றுப் புகார்கள் மட்டும்",
+    "links": [
+     {
+      "name": "OrissaPOST, Jan 2026",
+      "url": "https://www.orissapost.com/indians-lose-massive-sums-to-cyber-frauds-over-six-years-report/"
+     },
+     {
+      "name": "Asianet Newsable, 8 Jan 2026",
+      "url": "https://newsable.asianetnews.com/india/indias-cyber-scam-shocker-rs-52976-crore-wiped-out-in-6-years-articleshow-43h5rgf"
+     }
+    ]
+   },
+   {
+    "en": "January to July 2025",
+    "ta": "2025 ஜனவரி முதல் ஜூலை வரை",
+    "kind": "news",
+    "lost": 1010,
+    "frozen": 314,
+    "returned": 62.4,
+    "by": "Tamil Nadu Cyber Crime Wing, as reported",
+    "byTa": "தமிழ்நாடு இணையவழிக் குற்றப் பிரிவு கூறியதாக வெளியான செய்தி",
+    "links": [
+     {
+      "name": "DT Next, 10 Sep 2025",
+      "url": "https://www.dtnext.in/news/tamilnadu/tn-people-lost-rs-1010-cr-till-july-2025-police-846097"
+     }
+    ]
+   },
+   {
+    "en": "2024, full year",
+    "ta": "2024, முழு ஆண்டு",
+    "kind": "news",
+    "complaints": "1.27 lakh",
+    "complaintsTa": "1.27 லட்சம்",
+    "lost": 1673,
+    "frozen": 772,
+    "returned": 84,
+    "by": "Tamil Nadu Cyber Crime Wing for the money, as reported; the report with the number of complaints names no source for it",
+    "byTa": "தொகைகள்: தமிழ்நாடு இணையவழிக் குற்றப் பிரிவு கூறியதாக வெளியான செய்தி; புகார் எண்ணிக்கைக்குச் செய்தியில் ஆதாரம் குறிப்பிடப்படவில்லை",
+    "links": [
+     {
+      "name": "DT Next, 10 Sep 2025",
+      "url": "https://www.dtnext.in/news/tamilnadu/tn-people-lost-rs-1010-cr-till-july-2025-police-846097"
+     },
+     {
+      "name": "The South First, 10 Sep 2025",
+      "url": "https://thesouthfirst.com/tamilnadu/cyber-fraud-complaints-in-tamil-nadu-cross-one-lakh-losses-near-rs-1100-crore/"
+     }
+    ]
+   },
+   {
+    "en": "1 January 2022 to 31 March 2023",
+    "ta": "1 ஜனவரி 2022 முதல் 31 மார்ச் 2023 வரை",
+    "kind": "official",
+    "complaints": "80,148",
+    "lost": 372.37,
+    "frozen": 158.03,
+    "returned": 30.91,
+    "by": "Police Department policy note 2023-24, page 41",
+    "byTa": "காவல்துறை கொள்கை விளக்கக் குறிப்பு 2023-24, பக்கம் 41",
+    "links": [
+     {
+      "name": "Policy note (PDF)",
+      "url": "https://financedept.tn.gov.in/en/my-documents/2020/07/22_police_e_pn_2023_24.pdf"
+     }
+    ]
+   }
+  ]
+ }
 }
