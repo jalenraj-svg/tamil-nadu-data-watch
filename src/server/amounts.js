@@ -1,24 +1,27 @@
 // Amounts stated in a subject. Fixed rules only: a figure that cannot be read safely is left out, and parts are never added up.
 // The portal drops "or" from some subjects, so "crore" also arrives as "cre".
-const UNIT='lakh crores?|crores?|cres?|cr|lakhs?|lacs?|கோடி|இலட்சம்|லட்சம்',DIGITS='(\\d[\\d,.]*(?:(?<=\\d,) \\d[\\d,.]*)?(?: \\d\\d(?=\\s*(?:crore|lakh)))?)';
-const MONEY=new RegExp('(?:(?:(?<![a-z])Rs|₹|ரூ)\\s*[.,]?\\s*|(?<![a-z])Ps\\.\\s*(?=[\\d.,]+\\s*(?:crore|lakh))|\\b(?:cost|sum|amount) of\\s+(?=[\\d.,]+\\s*(?:crore|lakh)))'+DIGITS+'(?:\\s*('+UNIT+')(?![a-z]))?','gi');
+const UNIT='lakh crores?|crores?|cores?|cres?|cr|lakhs?|laksh|lacs?|கோடி|இலட்சம்|லட்சம்',DIGITS='(\\d[\\d,.]*(?:(?<=\\d,) \\d[\\d,.]*)?(?: (?:\\d\\d|\\.\\d+)(?=\\s*(?:crore|lakh)))?)';
+const MONEY=new RegExp('(?:(?:(?<![a-z])Rs|₹|ரூ)\\s*[.,]?\\s*|(?<![a-z])Ps\\.\\s*(?=[\\d.,]+\\s*(?:crore|lakh))|\\b(?:cost|sum|amount) of\\s+(?=[\\d.,]+\\s*(?:crore|lakh)))'+DIGITS+'(?:(?:\\s*|(?<!,\\d{3})\\/-\\s*)('+UNIT+')(?![a-z]))?','gi');
 function rupees(raw,unit=''){
   let s=raw.replace(/[.,\s]+$/,'');unit=unit.toLowerCase();
   if(/^\d+ \d\d$/.test(s))s=s.replace(' ','.'); // "57 00 crore": the point was lost
+  if(/^\d+ \.\d+$/.test(s))s=s.replace(' ',''); // "272 .18crore"
   if(/, /.test(s)){if(/(^|,)\d{3,}, /.test(s)||s.split(',').length<3||!/[ ,]\d{3}(\.\d+)?$/.test(s))return null;s=s.replace(', ',',')} // "2,02,72, 120"
   if(/^\d{1,3}\.\d\d(,\d\d)*,\d{3}$/.test(s))s=s.replace('.',','); // "2.50,00,000"
   if(/^\d+(,\d{2,3})*,\d{3,}(\.\d+)?$/.test(s))s=s.replace(/,/g,'');
   if(!/^\d+(\.\d+)?$/.test(s))return null;
-  const v=Number(s),k=/^lakh c/.test(unit)?1e12:/^cr|கோடி/.test(unit)?1e7:unit?1e5:1;
+  const v=Number(s),k=/^lakh c/.test(unit)?1e12:/^co?r|கோடி/.test(unit)?1e7:unit?1e5:1;
   return Math.round(v*(v>=1e7?1:k)*100)/100; // a figure already written out in full needs no unit
 }
 const EACH=/^[\s\-\/,.]*(?:\([^)]*\)\s*)?(?:[a-z]+\s+){0,2}?(?:each|per(?!\s*(?:cent|annum|year)))\b|^\s*x\s*[\d(]/i,RATE=/(?:\bunit cost|\brate)(?:\s+(?:of|at|is))?\s*$|\d\s*x\s*$|\d\s*பயனாளிகளுக்கு\s*$/i,SUM=/(?:totall?ing|\btotally|\bin total|\baltogether)\W*(?:of\W*)?$/i;
 // The one figure a subject states for the whole order. "rate" marks an amount for each person or unit.
 function statedAmount(title){
-  const all=[...title.matchAll(MONEY)].map(m=>({v:rupees(m[1],m[2]),at:m.index,end:m.index+m[0].length})),whole=[];
+  const all=[...title.matchAll(MONEY)].map(m=>({v:rupees(m[1],m[2]),unit:m[2],at:m.index,end:m.index+m[0].length})),whole=[];
   all.forEach((a,i)=>{const before=title.slice(Math.max(0,a.at-40),a.at),after=title.slice(a.end,a.end+70),next=all[i+1];
     if(next&&/^[\s\-\/,.]*(?:to|லிருந்து)\s*$/i.test(title.slice(a.end,next.at)))a.change=next.change=true;
-    a.rate=EACH.test(after)||RATE.test(before);a.sum=SUM.test(before);if(!a.rate&&!a.change)whole.push(a)});
+    a.rate=EACH.test(after)||RATE.test(before);a.sum=SUM.test(before);
+    // "Rs.75 000/-", "Rs 895 4844 crore": the figure goes on after a gap. "Rs.486.690": a small sum with decimals and no unit has lost its lakh or crore.
+    if(!a.unit&&(/^ \d{3,}(?=\s*(?:\/?-|crore|lakh))/i.test(after)||!a.rate&&a.v<1000&&a.v%1))a.v=null;if(!a.rate&&!a.change)whole.push(a)});
   if(!all.length)return null;
   const list=whole.length?whole:all,values=new Set(list.map(a=>a.v)),top=list.reduce((m,a)=>a.v>m.v?a:m);
   if(values.size===1&&!(all.length>1&&(list[0].v===null||list[0].change)))return list[0].v===null?null:{...list[0],rate:!whole.length};

@@ -26,10 +26,12 @@ const englishOnly=s=>s.replace(/\s*(?:[,;:(–—][^,;:(–—]*)?[\u0b80-\u0bff
 const STORY_RULES='-3';
 function settleStory(s,pages){const text=pages.map(p=>p.text||'').join('\n'),{status:said,...rest}=s,clean=x=>[englishOnly(x[0]),x[1]],title=clean(s.title),status=said&&clean(said);return title[0]?{...rest,title,...(status?.[0]&&approvalStated(status,text)?{status}:{})}:null}
 const PRAISE=/\b(historic|landmark|visionary|dream|proud|revolution\w*|milestone|golden|world[- ]class|great(?:er|est)?|boost\w*)\b/i;
+// Now and then the model writes a word in Chinese, Japanese or Korean letters into a Tamil line. No order uses them, so they are cut out.
+const STRAY=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+/gu,ownScript=s=>s.replace(STRAY,'').replace(/ {2,}/g,' ').trim();
 // The proposal compared with the document. Returns what is proved, and what a second reading should correct.
 function checkStory(raw,pages,record){
   const text=pages.map(p=>p.text||'').join('\n'),whole=flat(text),money=moneyIn(text),wrong=[],near=(a,b)=>Math.abs(a-b)<=Math.max(.011,Math.abs(b)*1e-6);
-  const pair=(x,most)=>Array.isArray(x)&&typeof x[0]==='string'&&(x=[englishOnly(x[0].trim()),x[1]])[0]&&x[0].length<=most&&typeof x[1]==='string'&&/[\u0b80-\u0bff]/.test(x[1])&&x[1].length<=most*2&&!/[<>]/.test(x[0]+x[1])?[x[0].trim(),x[1].trim()]:null;
+  const pair=(x,most)=>Array.isArray(x)&&typeof x[0]==='string'&&(x=[englishOnly(x[0].trim()),x[1]])[0]&&x[0].length<=most&&typeof x[1]==='string'&&/[\u0b80-\u0bff]/.test(x[1])&&x[1].length<=most*2&&!/[<>]/.test(x[0]+x[1])?[x[0].trim(),ownScript(x[1])]:null;
   // The page is taken from the text, not from the model.
   const place=(q,p)=>{const f=flat(q);if(f.length<2)return null;const has=n=>pages.find(x=>x.page===n&&flat(x.text).includes(f));return has(+p)?+p:pages.find(x=>flat(x.text).includes(f))?.page??null};
   const same=(a,b)=>{const x=figuresIn(a),y=figuresIn(b);return x.every(v=>y.some(w=>near(v,w)))},plain=x=>x&&!(PRAISE.test(x[0])&&!whole.includes(flat(x[0].match(PRAISE)[0])));
