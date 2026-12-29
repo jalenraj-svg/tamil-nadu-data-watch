@@ -58,7 +58,7 @@ def ask(ai, exe, model, text):
         if ai == 'claude': cmd = [exe, '-p', '--safe-mode', '--restricted', '--strict-mcp-config', '--tools', '', '--no-session-persistence', '--model', model or 'sonnet', '--effort', 'medium', '--output-format', 'json', '--system-prompt', SYSTEM]
         elif ai == 'agy':
             # Unapproved tools are refused by themselves in this mode, and the folder is empty. The order goes in through standard input.
-            cmd = [exe, *(['--model', model] if model else []), '--sandbox', '--disable-slash-commands', '--print-timeout', '10m', '--input-format', 'stream-json', '--output-format', 'stream-json', '--print', '']
+            cmd = [exe, *(['--model', model] if model else []), '--effort', 'medium', '--sandbox', '--disable-slash-commands', '--print-timeout', '10m', '--input-format', 'stream-json', '--output-format', 'stream-json', '--print', '']
             text = json.dumps({'event': 'user', 'message': {'content': SYSTEM + ' Use no tools.\n\n' + text}}, ensure_ascii=False) + '\n'
         else: cmd = [exe, 'exec', '--sandbox', 'read-only', '--skip-git-repo-check', '--ephemeral', '--ignore-user-config', '--web-search', 'disabled', '--no-subagents', *(['-m', model] if model else []), '-o', answer, '-']
         try: r = subprocess.run(cmd, input=text.encode('utf-8'), capture_output=True, timeout=900, cwd=empty, env=clean_env())
