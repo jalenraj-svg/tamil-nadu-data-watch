@@ -1,7 +1,7 @@
 let recentWait=null;
 function row(r){
   const isAward=awarded(r),live=isTender(r)&&(r.status==='live'||r.deadline_changed_at),meta=metaLine(r).map(esc);const day=isTender(r)&&dateConflict(r)?null:dateOf(r);// An audit report examines earlier years: who was in office when it was laid before the Assembly says nothing about it.
-  if(!r.documentRecord&&inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(!isAward&&dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
+  if(!r.documentRecord&&inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
   let extra='';
   if(isAward)extra='<p class="meta"><strong>'+tr('Winning bidder: ','வெற்றி பெற்ற ஏலதாரர்: ')+'</strong>'+esc(awardWinner(r))+'</p>';
   else if(live&&r.closing_at)extra='<p class="meta due"><strong>'+esc(closesIn(r.closing_at))+'</strong> · '+esc(dateTime(r.closing_at))+(r.deadline_changed_at?'<br><s>'+esc(dateTime(r.first_closing_at))+'</s> → <strong>'+esc(dateTime(r.closing_at))+'</strong>':'')+(r.notices?' · <span class="tag amber">'+tr('Amendment notice','திருத்த அறிவிப்பு')+'</span>':'')+'</p>';

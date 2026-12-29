@@ -39,6 +39,8 @@ def count(folder, doubtful):
     db.execute(f"""CREATE TABLE t AS SELECT tender_id id, trim(split_part(organisation,'||',1)) org, title, category, tender_type kind, product_category product, try_cast(value_inr AS DOUBLE) est,
       try_cast(published_at AS TIMESTAMP) published, try_cast(closing_at AS TIMESTAMP) closing, try_cast(awarded_at AS TIMESTAMP) awarded, cancelled_at IS NOT NULL cancelled, coalesce(try_cast(corrigendum_count AS INT),0) changes,
       nullif(trim(awarded_to),'') winner, CASE WHEN tender_id IN (SELECT id FROM doubt) THEN NULL ELSE nullif(try_cast(award_value_inr AS DOUBLE),0) END paid, award_stage IS NOT NULL OR awarded_at IS NOT NULL done FROM tenders""")
+    # The portal overwrites the publication date of a tender edited later (publishedWrong in src/shared.js). The tender then counts in the year of its number.
+    db.execute("UPDATE t SET published=NULL WHERE published>=closing OR published::DATE>awarded::DATE OR year(published)>try_cast(left(id,4) AS INT)+1")
     db.execute("UPDATE t SET awarded=NULL WHERE awarded<closing OR awarded>now()")
     # A very large award without any estimate cannot be compared with anything: one drain work stands at ₹952 crore. It is counted, its value is not.
     unsure = db.execute('SELECT count(*) FROM t WHERE paid>=1e8 AND est IS NULL').fetchone()[0]
@@ -50,7 +52,7 @@ def count(folder, doubtful):
       median(b.n) FILTER(done) bidders, count(*) FILTER(done AND b.n=1) single, count(*) FILTER(done AND b.n>0) counted,
       median(date_diff('hour',published,closing)/24.0) FILTER(closing>published) open_days, median(date_diff('day',closing,awarded)) FILTER(awarded IS NOT NULL) award_days"""
     out = {}
-    out['years'] = rows(f"SELECT year(published) AS \"year\", {figures} FROM t LEFT JOIN b USING(id) WHERE published IS NOT NULL GROUP BY 1 HAVING count(*)>100 ORDER BY 1 DESC")
+    out['years'] = rows(f"SELECT coalesce(year(published),try_cast(left(id,4) AS INT)) AS \"year\", {figures} FROM t LEFT JOIN b USING(id) WHERE regexp_matches(id,'^20[0-9]{2}_') GROUP BY 1 HAVING count(*)>100 ORDER BY 1 DESC")
     out['organisations'] = rows(f"SELECT org name, {figures} FROM t LEFT JOIN b USING(id) WHERE org<>'' GROUP BY 1 HAVING count(*)>=200 ORDER BY tenders DESC LIMIT 120")
     out['kinds'] = rows(f"SELECT coalesce(nullif(trim(category),''),'Not stated') name, {figures} FROM t LEFT JOIN b USING(id) GROUP BY 1 ORDER BY tenders DESC LIMIT 12")
     out['products'] = rows(f"SELECT coalesce(nullif(trim(product),''),'Not stated') name, {figures} FROM t LEFT JOIN b USING(id) GROUP BY 1 ORDER BY tenders DESC LIMIT 40")

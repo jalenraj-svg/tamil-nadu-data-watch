@@ -16,7 +16,7 @@ const longDate=d=>isDate(str(d).slice(0,10))?new Date(d.slice(0,10)+'T00:00:00Z'
 // The normal page with this record's own title, description and content, so links preview correctly and work without scripts.
 function recordPage(origin,path,r,kind,status=200,picture=null){
   let html=PAGE;
-  if(r){const tender=kind==='tender',name=tender?(r.short_name||r.title):r.shortTitle||r.title,ref=r.ref||r.tender_id,by=r.department||r.organisation||'',date=longDate(r.date||r.published_at),type=tender?'Tender':r.gazette?'Gazette':r.documentRecord?'Official document':r.recordType==='letter'?'Government letter':'Government order';
+  if(r){const tender=kind==='tender',name=tender?(r.short_name||r.title):r.shortTitle||r.title,ref=r.ref||r.tender_id,by=r.department||r.organisation||'',date=longDate(r.date||(tender?invitedDay(r):r.published_at)),type=tender?'Tender':r.gazette?'Gazette':r.documentRecord?'Official document':r.recordType==='letter'?'Government letter':'Government order';
     const heading=clip(name,110),about=clip([type,ref,by,date].filter(Boolean).join(' · ')+'. '+(r.summary||(tender?r.work_description:'')||name),250),url=origin+path;
     const put=(p,v)=>{html=html.replace(p,(_,a,b)=>a+attr(v)+b)};
     html=html.replace(/<title>[^<]*<\/title>/,()=>'<title>'+attr(heading)+' | Tamil Nadu Data Watch</title><link rel="canonical" href="'+attr(url)+'">');
