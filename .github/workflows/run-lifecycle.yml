@@ -1,0 +1,13 @@
+name: Lifecycle trial
+on: { push: { branches: [claude/run-lifecycle], paths: ["scripts/*.py"] } }
+permissions: { contents: write }
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v7
+      - run: pip install -q duckdb && ( (python scripts/tender-lifecycle.py /tmp/bulk && python scripts/lc-check.py) > lifecycle-log.txt 2>&1 || true)
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          rm -rf scripts/__pycache__; git add -A; git commit -qm "Lifecycle trial result"; git push -q
