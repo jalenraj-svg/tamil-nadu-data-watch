@@ -223,7 +223,7 @@ GitHub Issues is the only task list.
 - The first search for a very common word can be slow. Recent months are shown while the full search finishes.
 - The tender archive sometimes gives an old tender a recent publication date. Those are marked "Date inconsistent".
 - Scanned PDFs are read by text recognition, which can misread figures.
-- Policy notes, budgets and charters use a parser that has not yet met real lists.
+- Policy notes, budgets and charters were first read on 29 December 2026. A few titles name another year than the list they stand in; they are kept as the portal prints them.
 - The district filter goes by place names in the subject, so an order that names no district is not found by it.
 - Some Acts have no department, and some are listed twice by the government under different years.
 
