@@ -12,7 +12,7 @@ SITE = 'http://localhost:' + PORT
 AXE = pathlib.Path(os.environ.get('AXE', '/tmp/axe/node_modules/axe-core/axe.min.js')).read_text()
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 PAGES = ['/', '/?view=all&q=water', '/?view=gos', '/?view=tenders', '/?view=awards', '/?view=gazette', '/?view=documents', '/?view=deadlines',
-         '/?view=priority', '/?view=coverage', '/?view=insights', '/?view=numbers', '/?view=wanted', '/district', '/district/villupuram', '/?view=sources', '/?view=corrections', '/record/go-d2-e-101-2026', '/record/tender/2026_AW_1_1']
+         '/?view=priority', '/?view=coverage', '/?view=insights', '/?view=numbers', '/?view=wanted', '/?view=policies', '/?view=policies&year=2021', '/district', '/district/villupuram', '/?view=sources', '/?view=corrections', '/record/go-d2-e-101-2026', '/record/tender/2026_AW_1_1']
 # The same pages once more with what the sample data lacks: verification labels, a very long official subject and the register of sources.
 MARKED = ['/', '/?view=gos', '/?view=tenders', '/?view=priority', '/?view=sources', '/record/go-d2-e-101-2026', '/record/tender/2026_AW_1_1']
 STATUSES = ['pending', 'partial', 'conflict', 'unavailable', 'official']

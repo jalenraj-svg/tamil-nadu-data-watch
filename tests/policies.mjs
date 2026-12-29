@@ -1,0 +1,21 @@
+// Policy documents by year and department: the answer of the server and the governments named beside a year.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import vm from 'node:vm';
+import {DatabaseSync} from 'node:sqlite';
+import {shared,server} from '../scripts/assemble.mjs';
+const c=vm.createContext({URL,URLSearchParams,TextEncoder,TextDecoder,btoa,atob,console,Response,Request,Headers,crypto,AbortSignal,AbortController,setTimeout,clearTimeout});
+vm.runInContext('const PAGE="";'+shared()+server().replace(/export default/,'globalThis.w='),c);
+const sql=new DatabaseSync(':memory:');for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(fs.readFileSync('drizzle/'+f,'utf8'));
+const stmt=(q,a=[])=>({bind:(...b)=>stmt(q,b),all:async()=>({results:sql.prepare(q).all(...a)}),first:async()=>sql.prepare(q).get(...a)??null}),env={DB:{prepare:q=>stmt(q),batch:l=>Promise.all(l.map(s=>s.all()))}};
+const add=(id,kind,dept,date,same=null)=>sql.prepare("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin,same_as) VALUES(?,'d',?,'x',?,?,?,?,'a','portal',?)").run(id,kind,dept,'Policy Note '+id,date,'https://cms.tn.gov.in/'+id+'.pdf',same);
+add('p1','policy','Finance','2026');add('p2','policy','Energy','2026');add('p3','policy','Energy','2026');add('p4','policy','Energy','2025');add('b1','budget','Finance','2026');add('p5','policy','Finance','2026','p1');
+const get=async q=>JSON.parse(await (await c.w.fetch(new Request('https://site.test/api/policies'+q),env,{waitUntil(){}})).text());
+let d=await get('');assert.deepEqual(d.years,[{year:2026,count:3,departments:2},{year:2025,count:1,departments:1}],'budgets and linked copies are not counted');assert.deepEqual(d.results,[]);
+d=await get('?year=2026');assert.deepEqual(d.results.map(r=>r.id).sort(),['p1','p2','p3']);assert.equal(d.results[0].source.startsWith('https://cms.tn.gov.in/'),true);
+assert.deepEqual((await get("?year=2026' OR 1")).results,[]);assert.deepEqual((await get('?year=1999')).results,[]);
+// The page: a year with a change names both governments; departments stand in alphabetical order, policy notes before other documents.
+const u=vm.createContext({});vm.runInContext(shared()+";let lang='en';const tr=(a,b)=>lang==='ta'?b:a,deptLabel=d=>d;"+fs.readFileSync('src/ui/policies.js','utf8')+';globalThis.t={officesInYear,policyDepartments,budgetYear}',u);const t=u.t,who=y=>t.officesInYear(y).map(x=>x.party).join();
+assert.equal(who(2026),'dmk,tvk');assert.equal(who(2021),'aiadmk,dmk');assert.equal(who(2025),'dmk');assert.equal(who(2020),'aiadmk');assert.equal(who(2010),'dmk');assert.equal(t.budgetYear(2026),'2026–27');
+const g=JSON.parse(JSON.stringify(t.policyDepartments([{department:'Water',title:'Policy Note A'},{department:'Energy',title:'Solar Policy'},{department:'Energy',title:'Policy Note B'}])));assert.deepEqual(g.map(x=>[x[0],x[1].map(r=>r.title)]),[['Energy',['Policy Note B','Solar Policy']],['Water',['Policy Note A']]]);
+console.log('Policy document checks passed');

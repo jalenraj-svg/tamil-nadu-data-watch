@@ -1,4 +1,4 @@
-const PAGES=['home','browse','detail','coverage','priority','districts','insights','numbers','wanted','sources','corrections'];
+const PAGES=['home','browse','detail','coverage','priority','districts','insights','numbers','wanted','policies','sources','corrections'];
 function choose(view,save=true,keepPage=false){
   closeMenu(false);currentPage=view;const listing=browseViews.includes(view);if(!listing&&view!=='detail')searching=false;
   document.body.dataset.view=view==='detail'?lastBrowse||'home':view;document.body.classList.toggle('searching',searching&&listing);
@@ -10,6 +10,7 @@ function choose(view,save=true,keepPage=false){
   else if(view==='districts'){loadDistrict();if(save)history.pushState({},'',placeUrl(currentPlace))}
   else if(view==='numbers'){loadNumbers();if(save)history.pushState({},'','/?view=numbers')}
   else if(view==='wanted'){loadWanted();if(save)history.pushState({},'','/?view=wanted')}
+  else if(view==='policies'){lastBrowse=view;loadPolicies();if(save)history.pushState({},'',policiesUrl(policyYear))}
   else if(view==='insights'){loadInsights();if(save)history.pushState({},'','/?view=insights')}
   else if(view==='priority'){loadPriority();if(save)history.pushState({},'','/?view=priority')}
   else if(view==='sources'){loadStatus();if(save)history.pushState({},'','/?view=sources')}
