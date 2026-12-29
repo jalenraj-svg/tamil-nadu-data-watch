@@ -11,17 +11,19 @@ Most of tn.gov.in could not be opened from the cloud on 28 December. On 29 Decem
 
 | | Confirmed | Not confirmed |
 |---|---|---|
-| Tender organisations | 10 | 7 |
-| Departments | 22 | 17 |
+| Tender organisations | 17 | 0 |
+| Departments | 23 | 16 |
 | Procurement terms | 4 | 9 |
 
 ## Tender organisations
 
+For the remaining seven entries, official bilingual budget documents, Gazette notices, RTI material and public audit publications were checked as alternatives to the organisations’ own Tamil web pages on 29 December 2026. Confirmed means official published usage, not necessarily a statutory registered name. Parenthetical archive identifiers and category qualifiers remain unchanged.
+
 | English or archive name | Tamil on this site | Official page used | Result | What was seen |
 |---|---|---|---|---|
 | MAWS | நகராட்சி நிர்வாகம் மற்றும் குடிநீர் வழங்கல் துறை (MAWS) | https://www.tn.gov.in/kyg_template_tn/godept_list.php | confirmed | Opened on 29 December 2026. The department list has நகராட்சி நிர்வாகம் (ம) குடிநீர் வழங்கல் துறை. The spelling நிருவாகம் is used on https://www.tn.gov.in/rti/rti_tamil/govt_orders.htm and in the Gazette of December 2024 (https://www.stationeryprinting.tn.gov.in/extraordinary/2024/429_Ex_II_2_2024.pdf) |
-| PWD | பொதுப்பணித் துறை (PWD) | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. The department list has பொதுப்பணி துறை: one letter (ப்) fewer at the joint |
-| PWD - WB / MDB Tenders | பொதுப்பணித் துறை (PWD): உலக வங்கி, வளர்ச்சி வங்கி ஒப்பந்தப்புள்ளிகள் | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. The department list has பொதுப்பணி துறை: one letter (ப்) fewer at the joint |
+| PWD | பொதுப்பணித் துறை (PWD) | https://stationeryprinting.tn.gov.in/extraordinary/2020/186_II-2.pdf#page=46 | confirmed | Checked on 29 December 2026. Gazette Extraordinary No. 186 uses this exact joined spelling in its Public Works Department notice heading. The 2025–26 Demand 39 uses பொதுப் பணித் துறை (same letters, different spacing). The department list omits the joining letter. |
+| PWD - WB / MDB Tenders | பொதுப்பணித் துறை (PWD): உலக வங்கி, வளர்ச்சி வங்கி ஒப்பந்தப்புள்ளிகள் | https://stationeryprinting.tn.gov.in/extraordinary/2020/186_II-2.pdf#page=46 | confirmed | Checked on 29 December 2026. Same department name as above; the World Bank/development bank qualifier describes the archive category, not a separate official organisation. |
 | TWAD | தமிழ்நாடு குடிநீர் வடிகால் வாரியம் (TWAD) | https://www.twadboard.tn.gov.in/ta | confirmed | Opened on 29 December 2026. Same words in the text of the board’s own Tamil page; its footer has the longer நீர் வழங்கல் மற்றும் வடிகால் வாரியம் |
 | CMWSS Board | சென்னைப் பெருநகர் குடிநீர் வழங்கல் மற்றும் கழிவு நீரகற்று வாரியம் (CMWSS Board) | https://cmwssb.tn.gov.in/ta | confirmed | Corrected on 28 December 2026: சென்னைப், and கழிவு நீரகற்று as two words |
 | CMWSSB-World Bank/ADB tenders | சென்னைப் பெருநகர் குடிநீர் வழங்கல் மற்றும் கழிவு நீரகற்று வாரியம் (CMWSSB): உலக வங்கி, ADB ஒப்பந்தப்புள்ளிகள் | https://cmwssb.tn.gov.in/ta | confirmed | Corrected on 28 December 2026: சென்னைப், and கழிவு நீரகற்று as two words. The words after the name are ours |
@@ -31,11 +33,11 @@ Most of tn.gov.in could not be opened from the cloud on 28 December. On 29 Decem
 | ELCOT - World Bank / MDB Tenders | தமிழ்நாடு மின்னணு நிறுவனம் (ELCOT): உலக வங்கி, வளர்ச்சி வங்கி ஒப்பந்தப்புள்ளிகள் | https://elcot.in/ | confirmed | Opened on 29 December 2026. The corporation’s name only; the words after it are ours |
 | TNCSC | தமிழ்நாடு நுகர்பொருள் வாணிபக் கழகம் (TNCSC) | https://tncsc.tn.gov.in/ | confirmed | Opened on 29 December 2026. Same words on its own site, in the title and heading |
 | TN Cements Corporation | தமிழ்நாடு சிமெண்ட்ஸ் நிறுவனம் (TN Cements Corporation) | https://tancem.in/about.php | confirmed | Opened on 28 December 2026. Corrected: the address block of the corporation’s own Tamil page has நிறுவனம், where this site had கழகம். The running text of the same page has the spelled-out English name, தமிழ்நாடு சிமெண்ட்ஸ் கார்ப்பரேஷன் லிமிடெட் |
-| TAMPCOL | தமிழ்நாடு மருத்துவத் தாவரப் பண்ணைகள் மற்றும் மூலிகை மருந்துக் கழகம் (TAMPCOL) | https://imhd.tn.gov.in/tampcol-2/ | not confirmed | Opened on 29 December 2026. The English name on this site is confirmed there. No Tamil name on the page |
-| Project Director - TNRSP | தமிழ்நாடு சாலை மேம்பாட்டுத் திட்டம்: திட்ட இயக்குநர் (TNRSP) | none found | not confirmed | Search result for www.tnhighways.tn.gov.in/ta/organisation-ta/heads-ta: same words. Tried again on 29 December 2026. No Tamil name found: https://tnrsp.tn.gov.in/ is in English and the Tamil pages of the Highways site no longer exist |
-| DGP OFFICE | காவல்துறைத் தலைமை இயக்குநர் அலுவலகம் (DGP OFFICE) | none found | not confirmed | Search result for eservices.tnpolice.gov.in: the post is written காவல்துறை தலைமை இயக்குநர்; the word for office was not seen. Tried again on 29 December 2026. No Tamil name found: https://www.police.tn.gov.in/ is in English and eservices.tnpolice.gov.in did not answer |
-| NIC TNSU | தேசிய தகவலியல் மையம், தமிழ்நாடு மாநிலப் பிரிவு (NIC TNSU) | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. The foot of the page has தேசிய தகவலியல் மையம், the same as ours; the words for the state unit were not found |
-| NCC Directorate | தேசிய மாணவர் படை இயக்ககம் (NCC Directorate) | none found | not confirmed | Search result for www.tnusrb.tn.gov.in/ta/sitaluk-tnusrb-ta.php: தேசிய மாணவர் படை is the same; the word for directorate was not seen. Tried again on 29 December 2026. No Tamil name found: the NCC sites did not answer |
+| TAMPCOL | தமிழ்நாடு மூலிகை பண்ணைகள் மற்றும் மூலிகை மருந்துக் கழகம் (TAMPCOL) | https://saiindia.gov.in/uploads/download_audit_report/2022/5-Executive-Summary-Tamil-0675959bc320747.25503177.pdf#page=4 | confirmed | Checked on 29 December 2026. Tamil wording used in the official CAG audit text (not a claim about the registered Tamil corporate name). The parent department gives the full English name including Limited: https://imhd.tn.gov.in/tampcol-2/. PDF extracted text checked; page image unavailable. |
+| Project Director - TNRSP | திட்ட இயக்குநர் – தமிழ்நாடு சாலை மேம்பாட்டுத் திட்டம் (TNRSP) | https://www.karuvoolam.tn.gov.in/documents/45087/122920181/DemandBook_21.pdf/bf5fb507-6160-5696-b148-a22c1582c628?t=1744098023433#page=94 | confirmed | Checked on 29 December 2026. 2025–26 Demand 21, head 021 05, gives both the English and Tamil names; corrected display order. |
+| DGP OFFICE | காவல்துறை தலைமை இயக்குநர் அலுவலகம் (DGP OFFICE) | https://www.tnsic.gov.in/pdf/judgements/SA%2014024.pdf#page=4 | confirmed | Checked on 29 December 2026. Tamil office name in the Information Commission order. Police RTI disclosure confirms English name: https://eservices.tnpolice.gov.in/CCTNSNICSDC/pdfs/rti/RTI_DGP.pdf#page=1. |
+| NIC TNSU | மாநில தேசிய தகவலியல் மையம், சென்னை (NIC TNSU) | https://tndistricts.nic.in/kavach/kavach_usage_guide_tamil.pdf#page=16 | confirmed | Checked on 29 December 2026. NIC Tamil user guide publisher line; its own English profile uses Tamil Nadu State Centre: https://tn.nic.in/profile/. Archive alias NIC TNSU remains unchanged. |
+| NCC Directorate | தேசிய மாணவர் படை இயக்ககம் (NCC Directorate) | https://www.karuvoolam.tn.gov.in/documents/45087/122920181/DemandBook_49.pdf/5ba7d218-7e72-8828-f3e7-e23230a61db0?t=1744098753565#page=3 | confirmed | Checked on 29 December 2026. 2025–26 Demand 49, head 049 03, confirms Tamil and English (Directorate of National Cadet Corps). |
 
 Every other organisation is shown in English, exactly as the tender archive gives it.
 
@@ -78,7 +80,7 @@ Every other organisation is shown in English, exactly as the tender archive give
 | Welfare of Differently Abled Persons | மாற்றுத்திறனாளிகள் நலத் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. Same letters; only the spacing differs: மாற்றுத் திறனாளிகள் as two words in the department list |
 | Public (Elections) | பொது (தேர்தல்கள்) துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | confirmed | Opened on 29 December 2026. Same words in the department list |
 | Special Programme Implementation | சிறப்புத் திட்டச் செயலாக்கத் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. Not in the department list |
-| Public Works | பொதுப்பணித் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. The department list has பொதுப்பணி துறை: one letter (ப்) fewer at the joint |
+| Public Works | பொதுப்பணித் துறை | https://stationeryprinting.tn.gov.in/extraordinary/2020/186_II-2.pdf#page=46 | confirmed | Checked on 29 December 2026: the Gazette uses this exact joined spelling in its Public Works Department notice heading; the department list omits the joining letter. |
 | Water Resources | நீர்வளத் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. Same letters; only the spacing differs: நீர்வளத்துறை as one word in the department list |
 | Natural Resources | இயற்கை வளங்கள் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | not confirmed | Opened on 29 December 2026. Not in the department list |
 | Hindu Religious and Charitable Endowments | இந்து சமய அறநிலையத் துறை | https://www.tn.gov.in/kyg_template_tn/godept_list.php | confirmed | Opened on 29 December 2026. Same words in the department list. Also compared on 28 December 2026: https://karur.nic.in/ta/department/%E0%AE%B5%E0%AF%87%E0%AE%B3%E0%AE%BE%E0%AE%A3%E0%AF%8D%E0%AE%AE%E0%AF%88-%E0%AE%AE%E0%AE%B1%E0%AF%8D%E0%AE%B1%E0%AF%81%E0%AE%AE%E0%AF%8D-%E0%AE%89%E0%AE%B4%E0%AE%B5%E0%AE%B0%E0%AF%8D-%E0%AE%A8/page/2/ |
