@@ -47,7 +47,7 @@ def period(text):
     return n[1] + (' d' if n[2].lower().startswith('d') else ' m') if n and 0 < int(n[1]) <= 730 else None
 def number(text):
     m = re.search(r'\b((?:TRP|Roc|R\.?\s?C|Rc|Lr|Letter|L\.?A|Na\.?\s?Ka|Proc|W\.?\s?O|LOA)\.?\s*No\.?\s*[:.\-]?\s*[A-Za-z0-9][A-Za-z0-9./\-]{3,34}\d)(?=\s*(?:,|;|\n|$|dt|dated?\b))', header(text), re.I)
-    v = m and re.sub(r'\s+', ' ', m[1]); return v if v and re.search(r'\d', v) and '/' in v else None
+    v = m and re.sub(r'\s+', ' ', m[1]); return v if v and '/' in v and not re.search(r'\d{9}', v) else None
 def read(name, text, method, t):
     """One paper as the page shows it, or None when it is not a letter of award."""
     k = kind_of(name, text)
