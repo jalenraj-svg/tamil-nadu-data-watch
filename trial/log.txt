@@ -1,0 +1,255 @@
+187 210089  © [Regd. No. TN/CCN/467/2012-14. GOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009. 2022 [Price : Rs. 1.60 Paise. TAMIL NADU GOVERNMENT GAZETTE EXTRAORDINARY PUBLISHED BY AUTHORITY No. 187] CHENNAI, TUESDAY, MARCH 29, 2022 Panguni 15, Pilava, Thiruvalluvar Aandu-2053 Part VI—Section 1 Notifications of interest to the General Public issued by Heads of Departments, Etc. NOTIFICATIONS BY HEADS OF DEPARTMENTS, ETC. THE COMMISSIONER OF LAND ADMINISTRATION, CHEPAUK, CHENNAI-600 005. ACQUISITION OF LANDS (Roc. No. CKICP/CLA/15(1)/SH-40/3/2022) NOTICE UNDER SECTION 15(1) OF TAMIL NADU HIGHWAYS ACT, 2001 (TAMIL NADU ACT 34 OF 2002), READ WITH THE TAMIL NADU LAND ACQUISITION LAWS (REVIVAL OF OPERATION, AMENDMENT AND VALIDATION) ACT, 2019. No. VI(1)/128(c-1)/2022. The Government of Tamil Nadu having been satisfied that the lands specified in the schedule below are acquired under Chennai – Kanniyakuma
+471 238942  © [Regd. No. TN/CCN/467/2012-14. GOVERNMENT OF TAMIL NADU [R. Dis. No. 197/2009. 2019 [Price: Re. 0.80 Paise. TAMIL NADU GOVERNMENT GAZETTE EXTRAORDINARY PUBLISHED BY AUTHORITY No. 471] chennai, Tuesday, december 24, 2019 Margazhi 8, Vikari, Thiruvalluvar Aandu-2050 Part Ii—Section 1 Notifications or Orders of specific character or of particular interest to the public issued by Secretariat Departments. Notifications by the legislative assembly secretariat LEGISLATIVE ASSEMBLY SECRETARIAT SUMMONING OF THE TAMIL NADU LEGISLATIVE ASSEMBLY [S.O.Ms.No. 167, Legislative Assembly Secretariat, 24th December 2019, Margazhi 8, Vikari, Thiruvalluvar Aandu-2050.] No. II(1)/LAS/22(h)/2019. “In exercise of the powers conferred upon me by clause (1) of Article 174 of the Constitution of India, I, Banwarilal Purohit, Governor of Tamil Nadu, hereby summon the Tamil Nadu Legislative Assembly to meet at 1
+328 HTTP Error 404: Not Found
+328 HTTP Error 404: Not Found
+328 HTTP Error 404: Not Found
+CompletedProcess(args=['node', 'scripts/source-watch.mjs'], returncode=0, stdout='Tamil Nadu Data: 472 listed, 472 with us, 0 repeated, 0 to check\nExtraordinary Gazette, 2026: 531 listed, 531 with us, 0 repeated, 0 to check\nOrdinary Gazette issues, 2026: 63 listed, 0 with us, 0 repeated, 63 to check\n', stderr='')
+{
+ "about": "Documents that two independent lists have and our records do not. For checking against the official file; nothing here is a record.",
+ "lists": {
+  "Tamil Nadu Data": [],
+  "Extraordinary Gazette, 2026": [],
+  "Ordinary Gazette issues, 2026": [
+   {
+    "ref": "Ordinary Gazette 38",
+    "date": "2026-09-23",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Mzg=&date=MjAyNi0wOS0yMw=="
+   },
+   {
+    "ref": "Ordinary Gazette 37",
+    "date": "2026-09-16",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Mzc=&date=MjAyNi0wOS0xNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 36",
+    "date": "2026-09-09",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MzY=&date=MjAyNi0wOS0wOQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 35",
+    "date": "2026-09-02",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MzU=&date=MjAyNi0wOS0wMg=="
+   },
+   {
+    "ref": "Ordinary Gazette 34",
+    "date": "2026-08-26",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MzQ=&date=MjAyNi0wOC0yNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 33",
+    "date": "2026-08-19",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MzM=&date=MjAyNi0wOC0xOQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 32",
+    "date": "2026-08-12",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MzI=&date=MjAyNi0wOC0xMg=="
+   },
+   {
+    "ref": "Ordinary Gazette 31",
+    "date": "2026-08-05",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MzE=&date=MjAyNi0wOC0wNQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 30",
+    "date": "2026-07-29",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MzA=&date=MjAyNi0wNy0yOQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 29",
+    "date": "2026-07-22",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Mjk=&date=MjAyNi0wNy0yMg=="
+   },
+   {
+    "ref": "Ordinary Gazette 28",
+    "date": "2026-07-15",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Mjg=&date=MjAyNi0wNy0xNQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 27",
+    "date": "2026-07-08",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Mjc=&date=MjAyNi0wNy0wOA=="
+   },
+   {
+    "ref": "Ordinary Gazette 26",
+    "date": "2026-07-01",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MjY=&date=MjAyNi0wNy0wMQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 25",
+    "date": "2026-06-24",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MjU=&date=MjAyNi0wNi0yNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 24",
+    "date": "2026-06-17",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MjQ=&date=MjAyNi0wNi0xNw=="
+   },
+   {
+    "ref": "Ordinary Gazette 23",
+    "date": "2026-06-10",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MjM=&date=MjAyNi0wNi0xMA=="
+   },
+   {
+    "ref": "Ordinary Gazette 22",
+    "date": "2026-06-03",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MjI=&date=MjAyNi0wNi0wMw=="
+   },
+   {
+    "ref": "Ordinary Gazette 21",
+    "date": "2026-05-27",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MjE=&date=MjAyNi0wNS0yNw=="
+   },
+   {
+    "ref": "Ordinary Gazette 20",
+    "date": "2026-05-20",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MjA=&date=MjAyNi0wNS0yMA=="
+   },
+   {
+    "ref": "Ordinary Gazette 19",
+    "date": "2026-05-13",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTk=&date=MjAyNi0wNS0xMw=="
+   },
+   {
+    "ref": "Ordinary Gazette 18",
+    "date": "2026-05-06",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTg=&date=MjAyNi0wNS0wNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 17",
+    "date": "2026-04-29",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTc=&date=MjAyNi0wNC0yOQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 16",
+    "date": "2026-04-22",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTY=&date=MjAyNi0wNC0yMg=="
+   },
+   {
+    "ref": "Ordinary Gazette 15",
+    "date": "2026-04-15",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTU=&date=MjAyNi0wNC0xNQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 14",
+    "date": "2026-04-08",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTQ=&date=MjAyNi0wNC0wOA=="
+   },
+   {
+    "ref": "Ordinary Gazette 13",
+    "date": "2026-04-01",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTM=&date=MjAyNi0wNC0wMQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 12",
+    "date": "2026-03-25",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTI=&date=MjAyNi0wMy0yNQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 11",
+    "date": "2026-03-18",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTE=&date=MjAyNi0wMy0xOA=="
+   },
+   {
+    "ref": "Ordinary Gazette 10",
+    "date": "2026-03-11",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MTA=&date=MjAyNi0wMy0xMQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 9",
+    "date": "2026-03-04",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OQ==&date=MjAyNi0wMy0wNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 8",
+    "date": "2026-02-25",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OA==&date=MjAyNi0wMi0yNQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 7",
+    "date": "2026-02-18",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Nw==&date=MjAyNi0wMi0xOA=="
+   },
+   {
+    "ref": "Ordinary Gazette 6",
+    "date": "2026-02-11",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Ng==&date=MjAyNi0wMi0xMQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 5",
+    "date": "2026-02-04",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NQ==&date=MjAyNi0wMi0wNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 4",
+    "date": "2026-01-28",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NA==&date=MjAyNi0wMS0yOA=="
+   },
+   {
+    "ref": "Ordinary Gazette 3",
+    "date": "2026-01-21",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Mw==&date=MjAyNi0wMS0yMQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 2",
+    "date": "2026-01-14",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Mg==&date=MjAyNi0wMS0xNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 1",
+    "date": "2026-01-07",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=MQ==&date=MjAyNi0wMS0wNw=="
+   },
+   {
+    "ref": "Ordinary Gazette 39",
+    "date": "2026-09-30",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=Mzk=&date=MjAyNi0wOS0zMA=="
+   },
+   {
+    "ref": "Ordinary Gazette 40",
+    "date": "2026-10-07",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDA=&date=MjAyNi0xMC0wNw=="
+   },
+   {
+    "ref": "Ordinary Gazette 41",
+    "date": "2026-10-14",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDE=&date=MjAyNi0xMC0xNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 42",
+    "date": "2026-10-14",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDI=&date=MjAyNi0xMC0xNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 42",
+    "date": "2026-10-21",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDI=&date=MjAyNi0xMC0yMQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 43",
+    "date": "2026-10-28",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDM=&date=MjAyNi0xMC0yOA=="
+   },
+   {
+    "ref": "Ordinary Gazette 44",
+    "date": "2026-11-04",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDQ=&date=MjAyNi0xMS0wNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 45",
+    "date": "2026-11-11",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDU=&date=MjAyNi0xMS0xMQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 44",
+    "date": "2026-11-14",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDQ=&date=MjAyNi0xMS0xNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 46",
+    "date": "2026-11-18",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDY=&date=MjAyNi0xMS0xOA=="
+   },
+   {
+    "ref": "Ordinary Gazette 47",
+    "date": "2026-11-25"
