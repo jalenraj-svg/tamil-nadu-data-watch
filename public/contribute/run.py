@@ -157,6 +157,9 @@ def main():
     pool = [{'ai': x, 'exe': shutil.which(x), 'until': 0, 'missed': 0} for x in names]
     for tool, why in (('pdftotext', 'Poppler'), ('pdftoppm', 'Poppler'), ('tesseract', 'Tesseract with English and Tamil, for scanned orders')):
         if not shutil.which(tool): sys.exit(f'Install {why} first ({tool} is missing).')
+    # Without Tamil, a scanned order would look empty and be closed as unreadable.
+    listed = subprocess.run([shutil.which('tesseract'), '--list-langs'], capture_output=True, timeout=60); langs = (listed.stdout + listed.stderr).decode('utf-8', 'replace').split()
+    if not {'eng', 'tam'} <= set(langs): sys.exit('Tesseract needs the languages English and Tamil: put eng.traineddata and tam.traineddata into its tessdata folder.')
     lock = socket.socket()
     try: lock.bind(('127.0.0.1', 47613))
     except OSError: sys.exit('It is already running on this computer.')
