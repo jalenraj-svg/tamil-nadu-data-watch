@@ -32,7 +32,7 @@ async function tenderSearch(env,p,ctx){const d=await searchTenders(env,p,ctx);if
 // Order: saved recent awards, a saved search (refreshed behind the scenes when older than an hour), the live archive, then whatever was saved.
 async function searchTenders(env,p,ctx){
   const offset=Number(p.get('offset')||0),limit=Number(p.get('limit')),awards=p.get('status')==='awarded';
-  const recentOnly=awards&&p.has('published_from')&&!p.has('published_to')&&p.get('published_from')===daysAgo(RECENT_DAYS);
+  const recentOnly=awards&&!['q','org','bidder','category','value_min','value_max'].some(k=>p.get(k))&&p.has('published_from')&&!p.has('published_to')&&p.get('published_from')===daysAgo(RECENT_DAYS);
   if(recentOnly){const s=await readCache(env,'awards_recent');if(s&&offset>=0&&offset+limit<=s.data.results.length)return {count:s.data.count,scope:'recent',results:s.data.results.slice(offset,offset+limit),mode:'saved copy',updated:s.updated}}
   // Today's date is not part of the name, so yesterday's copy can still answer first after midnight.
   const key=searchKey(p),saved=await readCache(env,key);
