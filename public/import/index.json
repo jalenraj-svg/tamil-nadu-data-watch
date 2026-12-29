@@ -24,6 +24,9 @@
 {"file":"gazette/17-parts-2010.json","hash":"6091837b43da","rows":304,"source":"gazette","prio":2},
 {"file":"gazette/18-parts-2009.json","hash":"b9c7209d1b1a","rows":295,"source":"gazette","prio":2},
 {"file":"gazette/19-parts-2008.json","hash":"2dc4b484ed5e","rows":67,"source":"gazette","prio":2},
+{"file":"gazette/20-issue-47-and-recovered-parts-1.json","hash":"c0730f77f807","rows":500,"source":"gazette","prio":2},
+{"file":"gazette/20-issue-47-and-recovered-parts-2.json","hash":"09286bdcff5f","rows":205,"source":"gazette","prio":2},
+{"file":"gazette/21-extraordinary-without-subject.json","hash":"8838dee60935","rows":4,"source":"gazette","prio":2},
 {"file":"prs/acts.json","hash":"fc9ec26e4565","rows":638,"source":"prs","prio":2},
 {"file":"tcp/older-orders.json","hash":"043881fbaff6","rows":7,"source":"tcp","prio":2}
 ]

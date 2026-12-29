@@ -7,12 +7,38 @@ A page marked *stored copy* was read from the page reader's saved copy of unknow
 
 | Source | Result |
 |---|---|
-| [TN Gazette Archiver](https://github.com/DigitalIndiaArchiver/TNGazette) (code under the MIT licence, links and metadata) | Compared issue by issue. Its 18,216 extraordinary rows for 2008-2026 hold each older notice twice, once without a subject. Without these repeats 12,173 are left; we have 12,185. Seven issues stand only there: 237 of 2010, 239 and 453 of 2011, 328 of 2012, 97 and 213 of 2015, 146 of 2018. None has a subject and three no longer open. Nothing to import; useful as a yearly cross-check and for saved copies of dead links |
-| [Civil Engineering Hub](https://civilengghub.in/) | About 50 orders and letters as its own copies, no official links, no terms stated. Used for leads only: nine copies are linked from "Documents we are looking for" after reading their first page. Left out: transfers, seniority and staff lists, single persons' court cases, contact lists, pictures from messengers |
+| [TN Gazette Archiver](https://github.com/DigitalIndiaArchiver/TNGazette) (code under the MIT licence, links and metadata) | Compared record by record, see below. Used to find official files that the present official site no longer lists or describes |
+| [Civil Engineering Hub](https://civilengghub.in/) | About 50 orders and letters as its own copies, no official links, no terms stated. Used for leads only: ten copies are linked from "Documents we are looking for" after reading their first page. Left out: transfers, seniority and staff lists, single persons' court cases, contact lists, pictures from messengers |
 | Reclaim Chennai tender archive, PRS Acts | Already in use |
-| [Arappor Tender Transparency Watch](https://tntenders.arappor.org/guide), [Tamil Nadu Data](https://www.tamilnadudata.org/) order texts | Next to be compared, as second sources |
-| Engineers', doctors', revenue and electricity staff associations; education and employee blogs | Not checked. Leads for missing document numbers only, never a source of record |
+| [Tamil Nadu Data](https://www.tamilnadudata.org/government/government-orders/) | 472 orders and letters since 10 May 2026, each with the government's own link. All 472 are in our records, matched by file. Its robots file allows the page and closes the CSV files, which were not opened. Checked daily |
+| [Arappor Tender Transparency Watch](https://tntenders.arappor.org/guide) | States 2,47,246 tenders; no robots file, no download and no licence, so only a sample was read. Of 100 tenders drawn at random from six pages (2022-2026), 99 are in the tender archive we use. Missing: 2025_EB_526062_1 (Tuticorin thermal station, published 19 February 2025). In three awarded tenders opened on both sides, neither side names the winner or the value. Its older entries hold only the notice, dates and one file |
+| Staff associations | Municipal engineers (tnmea.in): two staff files. TNEB Employees' Federation: board proceedings on staffing, downloads closed by its robots file. TNEB Engineers' Sangam, Medical Officers (tnmoa.com): no public orders found on the pages read. Revenue officials, PWD engineers, draughtsmen, government doctors: no website of their own found in one search each |
+| Education and staff blogs | Teachers' friendly blog, Namakkal teachers' mandram, Department News, Tamil Aruvi: answered "too many requests" after the first pages and were left alone. Kalvichudar: no orders on the first page. Five order numbers with a day were seen that we do not hold, without an official file; two of the days belong to the news, not to the order |
+| Arappor Iyakkam, CAG (Chennai), Poovulagin Nanbargal | No orders with number and day on the pages read. TN Differently Abled Federation: closed by its robots file |
 | Commercial tender lists | Not used |
+
+### Gazette, record by record (30 December 2026)
+
+Not complete, and not to be called so. Matching is by issue number, day, subject, notification number and file, not by totals.
+
+| | Extraordinary | Ordinary issues | Ordinary parts |
+|---|---|---|---|
+| In the independent archive | 18,216 rows: 12,176 entries, 6,040 without subject | 934 | 8,337 rows, 8,167 files |
+| Repeats there | 6,033 of the rows without subject | 0 | 170 |
+| Matched | 12,176 of 12,176 | 919 | 4,962 |
+| Only with us | 9 | 1 | 1 |
+| Recovered now | 4 | 18 | 687 |
+| Still open | 3 issues without an official file | none listed | 25 (file does not open, or number and day not confirmed) |
+| Left out on purpose | – | – | Part I (appointments), Part VI Section 4 (name changes), lost certificates, insolvency, headings without a subject |
+
+Reasons for the differences:
+- **Seven issues without a subject on the official list.** Our reader passes over entries without a subject. 237 of 2010, 239 and 453 of 2011 and 146 of 2018 open; the subject was taken from the printed issue. 97 and 213 of 2015 exist only as copies at the Internet Archive, 328 of 2012 nowhere: all three stand in "Documents we are looking for".
+- **Issue 47 of every year from 2008 to 2025** is missing on the official yearly lists, though its page opens. All 18 were read from those pages.
+- **Parts without a subject.** The present official pages show only the general heading for many parts whose subject stood on the older official list. The archive had kept those subjects. Each file was opened: issue number and day were read in the document (for Tamil supplements in the old font: number and year). 584 were taken this way, less 6 that we already held under another day.
+- **Two wrong days on the official list**: 471 is of 24 December 2019 (list: 24 January 2020), 187 of 29 March 2022 (list: 29 March 2021). Read in the printed issues and corrected in `parseExtra`.
+- Issue numbers that neither list has stay visible as gaps on the coverage page.
+
+Every day `scripts/source-watch.mjs` compares this year's Gazette and the orders with both lists and writes what we lack into `data/source-watch.json`. Nothing on that list is a record; the nightly check opens the official file first.
 
 ## Main sources
 

@@ -327,6 +327,88 @@
     ]
    ],
    "copy": "https://civilengghub.in/wp-content/uploads/2025/09/Milling-Go.pdf"
+  },
+  {
+   "id": "gazette-213-2015",
+   "gazette": true,
+   "ref": "Extraordinary Gazette No. 213 (Part I)",
+   "find": "213",
+   "date": "2015-10-12",
+   "dept": [
+    "Personnel and Administrative Reforms",
+    "பணியாளர் மற்றும் நிர்வாகச் சீர்திருத்தம்"
+   ],
+   "title": [
+    "Appointment of the Chairman of the Tamil Nadu Public Service Commission",
+    "தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையத் தலைவர் நியமனம்"
+   ],
+   "what": [
+    "A one-page notification: G.O. Ms. No. 106 of the same day.",
+    "ஒரு பக்க அறிவிக்கை: அதே நாளின் அரசாணை (நிலை) எண் 106."
+   ],
+   "seen": [
+    "A saved copy of the official file at the Internet Archive.",
+    "அதிகாரப்பூர்வ கோப்பின் சேமிக்கப்பட்ட நகல், Internet Archive தளத்தில்."
+   ],
+   "looked": [
+    "The official Gazette address gives \"page not found\". The issue is on the official list, without a subject.",
+    "அதிகாரப்பூர்வ அரசிதழ் முகவரியில் கோப்பு இல்லை. பட்டியலில் இதழ் உள்ளது; பொருள் குறிப்பிடப்படவில்லை."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://web.archive.org/web/20191113054458/http://www.stationeryprinting.tn.gov.in:80/extraordinary/2015/213-EX-P-1.pdf"
+  },
+  {
+   "id": "gazette-97-2015",
+   "gazette": true,
+   "ref": "Extraordinary Gazette No. 97 (Part I)",
+   "find": "97",
+   "date": "2015-04-27",
+   "dept": [
+    "Personnel and Administrative Reforms",
+    "பணியாளர் மற்றும் நிர்வாகச் சீர்திருத்தம்"
+   ],
+   "title": [
+    "State Chief Information Commissioner ceases to hold office at the age of 65",
+    "மாநிலத் தலைமைத் தகவல் ஆணையர் 65 வயதை அடைந்து பதவி நிறைவு"
+   ],
+   "what": [
+    "A one-page notification: G.O. Rt. No. 166 of the same day.",
+    "ஒரு பக்க அறிவிக்கை: அதே நாளின் அரசாணை (வாலாயம்) எண் 166."
+   ],
+   "seen": [
+    "A saved copy of the official file at the Internet Archive.",
+    "அதிகாரப்பூர்வ கோப்பின் சேமிக்கப்பட்ட நகல், Internet Archive தளத்தில்."
+   ],
+   "looked": [
+    "The official Gazette address gives \"page not found\". The issue is on the official list, without a subject.",
+    "அதிகாரப்பூர்வ அரசிதழ் முகவரியில் கோப்பு இல்லை. பட்டியலில் இதழ் உள்ளது; பொருள் குறிப்பிடப்படவில்லை."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://web.archive.org/web/20191113070002/http://www.stationeryprinting.tn.gov.in:80/extraordinary/2015/97-EX-I-1.pdf"
+  },
+  {
+   "id": "gazette-328-2012",
+   "gazette": true,
+   "ref": "Extraordinary Gazette No. 328 (Part III, Section 1(a))",
+   "find": "328",
+   "date": "2012-11-26",
+   "dept": [
+    "Finance",
+    "நிதி"
+   ],
+   "what": [
+    "The list names only the Finance (Salaries) Department and the part for general statutory rules. The subject is not known.",
+    "பட்டியலில் நிதித் துறை (ஊதியம்) என்பதும் பொதுச் சட்ட விதிகளுக்கான பகுதி என்பதும் மட்டுமே உள்ளன. பொருள் தெரியவில்லை."
+   ],
+   "seen": [
+    "Only as an entry on the official Gazette list.",
+    "அதிகாரப்பூர்வ அரசிதழ் பட்டியலில் ஒரு பதிவாக மட்டும்."
+   ],
+   "looked": [
+    "The official address and the Internet Archive; neither has the file.",
+    "அதிகாரப்பூர்வ முகவரி, Internet Archive; இரண்டிலும் கோப்பு இல்லை."
+   ],
+   "checked": "2026-12-30"
   }
  ]
 }
