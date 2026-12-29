@@ -4,6 +4,7 @@ import fs from 'node:fs';
 import {createHash} from 'node:crypto';
 import {DatabaseSync} from 'node:sqlite';
 import vm from 'node:vm';
+import {spawnSync} from 'node:child_process';
 import {server,shared} from '../scripts/assemble.mjs';
 const sql=new DatabaseSync(':memory:');for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())sql.exec(fs.readFileSync('drizzle/'+f,'utf8'));
 const stmt=(q,args=[])=>({bind:(...a)=>stmt(q,a),async run(){const s=sql.prepare(q),read=/^\s*(SELECT|WITH)/i.test(q);if(read)return {results:s.all(...args),meta:{rows_written:0,changes:0}};const c=s.run(...args).changes;return {results:[],meta:{rows_written:Number(c),changes:Number(c)}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}}),DB={prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}};
@@ -39,5 +40,6 @@ r=await (await c.w.fetch(new Request('https://site.test/api/record/'+encodeURICo
 // Limits, broken bodies, other methods.
 assert.equal((await call('records','{')).s,400);assert.equal((await call('records',{records:Array(201).fill(rec())})).s,400);assert.equal((await call('records','x'.repeat(950000))).s,413);assert.equal((await call('other',{})).s,404);
 sql.exec('UPDATE partners SET sent=20000');assert.equal((await call('records',{records:[rec()]})).s,429);sql.exec('UPDATE partners SET active=0');assert.equal((await call('status')).s,401);
-assert.ok(!/TNDW_CODE\s*=\s*['"][A-Za-z0-9]/.test(fs.readFileSync('public/contribute/tndw.py','utf8')),'no code in the public helper');
+for(const f of ['tndw.py','run.py'])assert.ok(!/TNDW_CODE\s*=\s*['"][A-Za-z0-9]|tndw-[A-Za-z0-9_-]{20}/.test(fs.readFileSync('public/contribute/'+f,'utf8')),'no code in the public helper');
+assert.equal(spawnSync('python3',['tests/contribute_run.py'],{stdio:'inherit'}).status,0,'the unattended reader');
 console.log('Contributor checks passed');
