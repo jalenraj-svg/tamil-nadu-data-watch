@@ -1,5 +1,5 @@
 name: District notices
-# Twice a day: the tender lists on the districts' own websites. Committed only when a notice is new or changed. No AI, no secrets, no database.
+# Twice a day: the tender lists on the districts' own websites, and new audit reports on CAG's list (through the import inbox). Committed only when a notice is new or changed. No AI, no secrets, no database.
 on:
   schedule:
     - cron: "17 3 * * *" # 08:47 IST
@@ -19,14 +19,19 @@ jobs:
       - id: read
         run: python scripts/district-notices.py
         continue-on-error: true
+      - uses: actions/setup-node@v7
+        with: { node-version: 22 }
+      - id: cag
+        run: node scripts/cag-reports.mjs
+        continue-on-error: true
       - name: Save what changed
         run: |
-          git add public/data/notices
+          git add public/data/notices public/import
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "New tender notices from district websites"
+          git commit -qm "New notices and audit reports"
           scripts/publish-tested.sh notices rebase
         env: { GH_TOKEN: "${{ github.token }}" }
-      - if: steps.read.outcome == 'failure'
+      - if: steps.read.outcome == 'failure' || steps.cag.outcome == 'failure'
         run: exit 1
