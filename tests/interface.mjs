@@ -114,4 +114,7 @@ for(const [k,,rule] of ui.PRIORITY)for(const n of rule.replace(/₹[\d,]+/g,'').
 const cap=ui.caption({...order,amount:5e7});assert.match(cap,/₹5 கோடி/);assert.match(cap,/₹5 crore/);assert.match(cap,/G\.O\.\(Ms\) No\.9/);assert.ok(ui.brief(act).endsWith('2024'));
 // Thumb-sized controls and visible focus stay in the style sheet, and nothing drawn is missing its style.
 const css=read('style.css');assert.match(css,/focus-visible/);assert.match(css,/min-height:40px/);assert.ok(!/outline:0/.test(css));
+{ // During a release the new page can arrive with the old program file. A browser must not keep that pair: it asks again after a few minutes.
+  const {readFileSync}=await import('node:fs'),h=readFileSync('public/_headers','utf8');for(const f of ['app.js','style.css']){const rule=new RegExp('^/'+f.replace('.','\\.')+'\\n\\s+Cache-Control: (.*)$','m').exec(h);assert.ok(rule&&!/immutable/.test(rule[1])&&+/max-age=(\d+)/.exec(rule[1])[1]<=300,f)}
+}
 console.log('Interface checks passed');

@@ -822,7 +822,7 @@ async function loadNumbers(){
     +'</tbody></table></div><p class="small">'+tr('Source: ','ஆதாரம்: ')+esc(tr(s.by,s.byTa))+'</p></div>').join('')
   +reportedHtml(d.reported)
   +'<p class="note">'+tr('Read from these sources on ','இந்த ஆதாரங்களிலிருந்து எடுத்த நாள்: ')+niceDate(d.checked)+'. '+tr('Found a mistake? Tell us on the Corrections page.','பிழை இருந்தால் திருத்தங்கள் பக்கத்தில் தெரிவிக்கவும்.')+'</p>'}
-// Figures from news reports stand apart from the printed tables, each with its own label and links. A figure without a published source is not listed.
+// Figures from news reports stand apart from the printed tables, each with its own label and links. A figure without a published source is never listed.
 function reportedHtml(s){
   if(!s)return '';const crore=v=>v==null?null:'₹'+Number(v).toLocaleString('en-IN')+tr(' crore',' கோடி');
   return '<div class="panel numbers"><h2>'+esc(tr(s.en,s.ta))+'</h2><p class="small">'+esc(tr(s.note,s.noteTa))+'</p>'+s.items.map(x=>'<h3>'+esc(tr(x.en,x.ta))+'</h3><p>'+(x.kind==='official'?'<span class="tag">'+tr('Official document','அரசு ஆவணம்')+'</span>':'<span class="tag amber">'+tr('News report, not yet checked with the official table','செய்தி அறிக்கை; அரசு அட்டவணையுடன் இன்னும் சரிபார்க்கப்படவில்லை')+'</span>')+'</p><dl class="keyfacts">'
