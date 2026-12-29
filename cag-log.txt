@@ -1,0 +1,2 @@
+On the list: 105
+{"given":105,"stored":105,"repeated":0,"refused":{}}
