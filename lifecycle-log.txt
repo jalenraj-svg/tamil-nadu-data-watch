@@ -1,0 +1,1 @@
+{"awarded": 213880, "with_paper": 213880, "with_text": 207872, "letters": 79293, "kinds": {"award": 19403, "work": 30896, "loa": 15720, "supply": 13274}, "dated": 49732, "amount_same": 28098, "amount_letter": 494, "amount_not_found": 45891, "period": 7619, "numbered": 5989, "ocr": 39413}
