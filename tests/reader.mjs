@@ -51,3 +51,9 @@ for(const lang of [false,true]){const v=t.infographic({ref:'G.O.(D) No.1',title:
  assert.equal(one('A 1'),true);assert.equal(one('A 1'),false);assert.equal(one('B'),true);assert.equal(one('C'),false,'the day is full');assert.equal(one('D','short','2026-12-30'),false);assert.equal(one('C',long,'2026-12-30'),true);
  assert.equal(clearOld({dir,today:'2027-01-09'}),2);assert.deepEqual(JSON.parse(fs.readFileSync(dir+'/index.json','utf8')).map(x=>x.id),['C']);assert.deepEqual(fs.readdirSync(dir).sort(),['c.json','index.json']);fs.rmSync(dir,{recursive:true})}
 console.log('Reader checks passed');
+{ // The document's own word for the main figure: a project cost is not called "Amount sanctioned". Without such a word the label stays.
+  const r={ref:'G.O.(4D) No.43',title:'Construction of 3279 dwelling units at a total project cost of Rs.77682.64 lakh – Administrative Sanction – Orders',date:'2026-11-11',amount:7768264000,amountKind:'sanction',recordType:'go'},story=l=>({title:['Homes','வீடுகள்'],subtitle:['Homes','வீடுகள்'],status:['Administrative sanction accorded','நிர்வாக ஒப்புதல்'],numbers:[{v:null,rs:7768264000,l,p:5}],tables:[],points:[]});
+  const cost=l=>[false,true].map(lang=>t.infographic({...r,story:story(l)},lang));
+  let [en,ta]=cost(['Total project cost','மொத்த திட்டச் செலவு']);assert.ok(en.includes('>Total project cost<')&&!en.includes('>Amount sanctioned<'));assert.ok(ta.includes('மொத்த திட்டச் செலவு'));assert.equal(en.split('776.83 crore').length,2,'the figure is shown once');
+  [en]=cost(['Sanctioned sum','ஒப்புதல் தொகை']);assert.ok(en.includes('>Amount sanctioned<')&&!en.includes('>Sanctioned sum<'));
+}
