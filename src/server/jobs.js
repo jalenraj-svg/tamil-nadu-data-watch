@@ -72,12 +72,6 @@ const JOBS={
     const rows=p.records.map(gazetteRow),stats=await storeRecords(env,rows);
     return {bytes:html.length*3,stats,writes:stats.writes,listed:p.observedRows,stored:rows.length,hash,note:{...issueGaps(rows),...(p.blank?{blank:p.blank}:{})}};
   },
-  // Counts reported by the tender archive. They are the archive's totals, not records copied here.
-  async tcount(env,j){
-    const count=async status=>{const p=new URLSearchParams({limit:'1',published_from:j.year+'-01-01',published_to:j.year+'-12-31'});if(status)p.set('status',status);const d=await (await fetchSource(TENDER_API+'/tenders?'+p,28000)).json();if(!Number.isFinite(d.count))throw Error('No count');return d.count};
-    const [all,awarded,cancelled]=[await count(''),await count('awarded'),await count('cancelled')];
-    return {bytes:400000,listed:all,stored:0,note:{awarded,cancelled}};
-  },
   async depts(env,j){
     const html=await (await fetchSource(GO_DEPTS,20000)).text(),y=thisYear(),rows=[];
     for(const m of html.matchAll(/dep_id=([A-Za-z0-9+/]+={0,2})[^>]*>([\s\S]*?)<\/a>/g)){let id;try{id=atob(m[1])}catch{continue}if(/^\d+$/.test(id)&&!DEPTS[id])rows.push(['go:'+id+':'+y,'go',id,deptName(plain(m[2])),y,0,new Date().toISOString()])}

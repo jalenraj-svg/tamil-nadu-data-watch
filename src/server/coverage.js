@@ -17,6 +17,8 @@ async function recordCounts(env,working,fresh){
 const listState=j=>j.error?'failing':!j.done_at?'unread':j.listed?'read':'empty';
 // The share is rounded down, so 100% means every known list. Years still unknown to this site cannot be counted.
 function listSummary(jobs){const n={total:jobs.length,read:0,empty:0,failing:0,unread:0,everRead:0};for(const j of jobs){n[listState(j)]++;if(j.done_at)n.everRead++}return {...n,percent:n.total?Math.floor(1000*n.everRead/n.total)/10:0}}
+// Yearly tender counts from the archive's bulk file (scripts/refresh-tenders.mjs), renewed weekly without a database job. If the file cannot be read, the last counts stay.
+async function tenderYears(env){try{const s=JSON.parse(await readAsset(env,'/data/tenders/summary.json')),checked=new Date(s.made+'+05:30').toISOString();return s.years.map(y=>({year:y.year,count:y.all,checked,awarded:y.awarded,cancelled:y.cancelled}))}catch{return (await readCache(env,'coverage'))?.data.tenders||[]}}
 // Counts, department lists and latest entries, prepared once so that visits need no counting.
 async function buildCoverage(env,working=false,fresh=false){
   const {years,yearsList,depts,watch}=await recordCounts(env,working,fresh),batch=await env.DB.batch([
@@ -32,7 +34,7 @@ async function buildCoverage(env,working=false,fresh=false){
     sites:jobs.filter(j=>j.kind==='site').map(j=>({site:j.part,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),documents:jobs.filter(j=>j.kind==='docs').reduce((n,j)=>({lists:n.lists+1,read:n.read+(j.done_at?1:0)}),{lists:0,read:0}),
     lists:listSummary(orderLists),compared:Object.fromEntries(compared.map(x=>[x.s,x.c])),comparedGazette:await gazetteTally(env,years.reduce((n,y)=>n+(y.kind==='extraordinary'?y.c:0),0)),
     orders:orderLists.map(j=>({dept:j.label,year:j.year,state:listState(j),listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
-    tenders:jobs.filter(j=>j.kind==='tcount').map(j=>({year:j.year,count:j.listed,checked:j.done_at,...(j.note?JSON.parse(j.note):{})})),
+    tenders:await tenderYears(env),
     pending:jobs.filter(j=>!j.done_at&&!['docs','notes','links','dedupe','plan','recheck','outcome','verify'].includes(j.kind)).length,failing:jobs.filter(j=>j.error).length};
   const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 AND same_as IS NULL UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(r=>shape(r));
   const listed=(await withGazetteChecks(env,recent)).map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),series=new Map();
@@ -46,7 +48,7 @@ async function buildCoverage(env,working=false,fresh=false){
   if(!await env.DB.prepare('SELECT 1 FROM source_cache WHERE name=?').bind(day).first())await writeCache(env,day,{years:data.years,pending:data.pending,watch:data.watch,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),storage:size});
   await writeCache(env,'coverage',data);
   // A total appears on the home page only once every year has been counted.
-  await writeCache(env,'home',{total:years.reduce((n,y)=>n+y.c,0),years:data.years.reduce((m,y)=>{const k=m[y.kind]??={count:0,from:9999,to:0};k.count+=y.c;k.from=Math.min(k.from,y.y);k.to=Math.max(k.to,y.y);return m},{}),yearsList,depts,latest:data.latest,priority:data.priority,...(data.tenders.every(t=>t.count!=null)?{tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),awards:data.tenders.reduce((n,t)=>n+(t.awarded||0),0)}:{}),watch:data.watch,working,pending:data.pending},true);
+  await writeCache(env,'home',{total:years.reduce((n,y)=>n+y.c,0),years:data.years.reduce((m,y)=>{const k=m[y.kind]??={count:0,from:9999,to:0};k.count+=y.c;k.from=Math.min(k.from,y.y);k.to=Math.max(k.to,y.y);return m},{}),yearsList,depts,latest:data.latest,priority:data.priority,...(data.tenders.length&&data.tenders.every(t=>t.count!=null)?{tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),awards:data.tenders.reduce((n,t)=>n+(t.awarded||0),0)}:{}),watch:data.watch,working,pending:data.pending},true);
   return data;
 }
 async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELECT body,updated_at FROM source_cache WHERE name=?').bind(name).first();if(!row)return json({error:'This page is being prepared. Please try again in a few minutes.'},503);return new Response(row.body.replace(/^\{/,'{"updated":"'+row.updated_at+'",'),{headers:jsonHeaders(seconds)})}
