@@ -59,11 +59,30 @@ async function searchTenders(env,p,ctx){
       return {...d,since:narrow.get('published_from'),scope:'recent',mode:updated?'saved copy':'live archive',...(updated?{updated}:{}),warning:'Showing only tenders listed since '+narrow.get('published_from')+', because the archive is slow for this common word. Choose a year or a department to see older ones.'}}));
     try{return await Promise.race(choices)}finally{timers.forEach(clearTimeout)}}
   catch(e){if(saved)return {...saved.data,mode:'saved copy',updated:saved.updated};
-    const old=await readCache(env,'tenders'),recent=awards?await readCache(env,'awards_recent'):null;
-    if(old&&!awards&&!['q','bidder','status','org','published_from','category','value_min','value_max'].some(k=>p.get(k))&&p.get('published_to')===todayIST()&&!offset)return {...old.data,mode:'saved copy',updated:old.updated};
+    const [old,recent]=await Promise.all([readCache(env,'tenders'),awards?readCache(env,'awards_recent'):null]);
+    // This is only a subset of the archive. Even without filters, use the partial count and requested page size.
     return {...fallbackTenders(p,[...(recent?.data?.results||[]),...(old?.data?.results||[])]),reason:str(e.message).slice(0,120)}}
 }
-function fallbackTenders(p,cached=[]){let q=[p.get('q'),p.get('org'),p.get('bidder')].filter(Boolean).join(' ').toLowerCase().split(/\s+/).filter(Boolean);let m=new Map([...cached].map(t=>[t.tender_id,t]));let a=[...m.values()].filter(t=>q.every((w,_,all,text=JSON.stringify(t).toLowerCase())=>text.includes(w))&&(!p.get('status')||t.status===p.get('status'))&&(!p.get('published_from')||t.published_at>=p.get('published_from'))&&(p.get('status')==='awarded'||!p.get('published_to')||!t.published_at||t.published_at.slice(0,10)<=p.get('published_to')));if(p.get('status')==='awarded')a.sort((x,y)=>str(y.closing_at).localeCompare(str(x.closing_at)));let start=+p.get('offset')||0;return {results:a.slice(start,start+(+p.get('limit')||20)).map(r=>({...r,...awardInfo(r),award_date:r.award_date||awardInfo(r).award_date,award_winner:r.award_winner||awardInfo(r).award_winner,award_amount:r.award_amount??awardInfo(r).award_amount,...(r.status==='awarded'&&!r.bids&&!r.award_winner&&!awardInfo(r).award_winner?{award_detail_unavailable:true}:{})})),count:a.length,mode:'partial cached snapshot',warning:'The tender archive is slow or unavailable. These are only the matching saved records, not the full total. Try again in a minute.'}}
+function fallbackTenders(p,cached=[]){
+  const lower=x=>str(x).toLowerCase(),words=x=>lower(x).split(/\s+/).filter(Boolean),q=words(p.get('q')),bidder=words(p.get('bidder')),
+    org=lower(p.get('org')),category=lower(p.get('category')),status=p.get('status'),from=p.get('published_from'),to=p.get('published_to'),today=todayIST(),
+    bounded=!!from||!!to&&to<today,number=x=>str(x)&&Number.isFinite(Number(x))?Number(x):null,
+    min=p.has('value_min')?number(p.get('value_min')):null,max=p.has('value_max')?number(p.get('value_max')):null,seen=new Set();
+  const a=cached.filter(t=>{
+    // Recent awards come first; prefer their enriched fields over the same item in the newest-tender copy.
+    if(!t?.tender_id||seen.has(t.tender_id))return false;seen.add(t.tender_id);
+    if(status&&t.status!==status||org&&!([t.organisation,...(Array.isArray(t.organisation_path)?t.organisation_path:[])].some(x=>lower(x)===org))||category&&lower(t.category)!==category)return false;
+    const day=validDay(t.published_at);if(day&&day>today||bounded&&(!day||publishedWrong(t))||from&&day<from||to&&day&&day>to)return false;
+    const estimate=number(t.value_inr);if(p.has('value_min')&&(min==null||estimate==null||estimate<min)||p.has('value_max')&&(max==null||estimate==null||estimate>max))return false;
+    if(bidder.length){const names=[t.awarded_to,t.award_winner,t.award?.bidder,t.award?.bidder_name,...(Array.isArray(t.bids)?t.bids.map(b=>b.bidder||b.bidder_name):[])];if(!names.some(n=>{const s=lower(n);return bidder.every(w=>s.includes(w))}))return false}
+    // Serialize at most once per matching candidate, not once per query word.
+    if(q.length){const s=JSON.stringify(t).toLowerCase();if(!q.every(w=>s.includes(w)))return false}return true;
+  });
+  const sorts={published_asc:['published_at',1],published_desc:['published_at',-1],closing_asc:['closing_at',1],closing_desc:['closing_at',-1],value_asc:['value_inr',1],value_desc:['value_inr',-1]},sort=p.get('sort')||(status==='awarded'?'closing_desc':'published_desc'),[field,dir]=Object.hasOwn(sorts,sort)?sorts[sort]:sorts.published_desc;
+  a.sort((x,y)=>{const v=field==='value_inr'?number(x[field]):str(x[field])||null,w=field==='value_inr'?number(y[field]):str(y[field])||null;return v==null?(w==null?0:1):w==null?-1:dir*(typeof v==='number'?v-w:v.localeCompare(w))});
+  const start=whole(p.get('offset'),0,Number.MAX_SAFE_INTEGER,0),maxPage=status==='awarded'?10:50,limit=whole(p.get('limit'),1,maxPage,Math.min(maxPage,20));
+  return {results:a.slice(start,start+limit).map(r=>{const fields=awardInfo(r);return {...r,...fields,award_date:r.award_date||fields.award_date,award_winner:r.award_winner||fields.award_winner,award_amount:r.award_amount??fields.award_amount,...(r.status==='awarded'&&!r.bids&&!r.award_winner&&!fields.award_winner?{award_detail_unavailable:true}:{})}}),count:a.length,mode:'partial cached snapshot',warning:'The tender archive is slow or unavailable. These are only the matching saved records, not the full total. Try again in a minute.'}
+}
 // One tender in full, on request and never stored: bids and papers in a form that cannot be misread. A quoted value is a bid;
 // "awarded_inr" is given only for the bid the archive marks as accepted. The estimate stays in value_inr, the award in award_amount.
 const DOC_STAGES=[[/award of contract/i,null,'award'],[/corrigend/i,null,'amendment'],[/stage summary/i,/^tech/i,'technical'],[/stage summary/i,/^fin|comparative/i,'financial'],[/^nit\b/i,null,'notice'],[/work item/i,null,'tender']];
