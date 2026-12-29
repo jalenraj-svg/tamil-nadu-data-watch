@@ -1,0 +1,4 @@
+name: CAG first reading
+on: { push: { branches: [claude/cag-data] , paths: ["scripts/cag-reports.mjs"] } }
+permissions: { contents: write }
+jobs: { run: { runs-on: ubuntu-latest, timeout-minutes: 20, steps: [ { uses: actions/checkout@v7 }, { uses: actions/setup-node@v7, with: { node-version: 22 } }, { run: "node scripts/cag-reports.mjs > cag-log.txt 2>&1 || true" }, { run: "git config user.name x; git config user.email x@users.noreply.github.com; git add -A; git commit -qm 'CAG rows'; git push -q" } ] } }

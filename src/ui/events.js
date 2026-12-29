@@ -21,7 +21,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!
   else if(el.dataset.place!==undefined){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();openPlace(el.dataset.place)}
   else if(el.dataset.placelist){clearFilters();searching=true;fillChoices(el.dataset.placelist);$('#district').value=currentPlace;choose(el.dataset.placelist)}
   else if(el.dataset.view==='districts')openPlace(keptPlace());
-  else if(el.dataset.view){const back=el.classList.contains('back')&&el.dataset.view===lastBrowse;if(!back){searching=false;clearFilters()}else searching=!!$('#query').value;choose(el.dataset.view,true,back)}
+  else if(el.dataset.view){const back=el.classList.contains('back')&&el.dataset.view===lastBrowse;if(!back){searching=false;clearFilters()}else searching=!!$('#query').value;if(el.dataset.pick){fillChoices(el.dataset.view);$('#kind').value=el.dataset.pick}choose(el.dataset.view,true,back)}
   else if(el.dataset.more){searching=true;choose(el.dataset.more)}
   else if(el.dataset.drop)change(()=>{if(el.dataset.drop==='show')showMode=$('#show').value='';else $('#'+el.dataset.drop).value='';if(el.dataset.drop==='year')$('#month').value=''})
   else if(el.dataset.words)change(()=>{$('#query').value=el.dataset.words})
