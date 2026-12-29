@@ -5,9 +5,10 @@ const DAY=86400000;
 function nextNight(minutes=0){const d=new Date();d.setUTCHours(18,31+minutes,0,0);if(d.getTime()<=Date.now())d.setTime(d.getTime()+DAY);return d.toISOString()}
 const nextDue=year=>year>=thisYear()?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
+// A new date in the name of the recheck job lets better rules for amounts read all stored subjects once more.
 // Creates every known job once. Safe to repeat each night; it also opens the new year on 1 January.
 async function seedJobs(env){
-  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],['recheck','recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
+  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],['recheck:2026-12-30','recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
   for(const d of Object.keys(DEPTS))rows.push(['go:'+d+':'+y,'go',d,DEPTS[d],y,0,now]);
   for(let g=y;g>=GAZETTE_FIRST_YEAR;g--)for(const k of ['extraordinary','ordinary'])rows.push([k+':'+g,k,null,null,g,g===y?0:1,now]);
   // The 2,000 tenders closing soonest come first. The others take turns with the older orders: a changed deadline is noticed only once a tender is known.

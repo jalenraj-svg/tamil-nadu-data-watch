@@ -317,25 +317,28 @@ function todayIST(){return new Date(Date.now()+19800000).toISOString().slice(0,1
 const daysAgo=n=>new Date(Date.now()+19800000-n*86400000).toISOString().slice(0,10);
 // Amounts stated in a subject. Fixed rules only: a figure that cannot be read safely is left out, and parts are never added up.
 // The portal drops "or" from some subjects, so "crore" also arrives as "cre".
-const UNIT='lakh crores?|crores?|cres?|cr|lakhs?|lacs?|கோடி|இலட்சம்|லட்சம்',DIGITS='(\\d[\\d,.]*(?:(?<=\\d,) \\d[\\d,.]*)?(?: \\d\\d(?=\\s*(?:crore|lakh)))?)';
-const MONEY=new RegExp('(?:(?:(?<![a-z])Rs|₹|ரூ)\\s*[.,]?\\s*|(?<![a-z])Ps\\.\\s*(?=[\\d.,]+\\s*(?:crore|lakh))|\\b(?:cost|sum|amount) of\\s+(?=[\\d.,]+\\s*(?:crore|lakh)))'+DIGITS+'(?:\\s*('+UNIT+')(?![a-z]))?','gi');
+const UNIT='lakh crores?|crores?|cores?|cres?|cr|lakhs?|laksh|lacs?|கோடி|இலட்சம்|லட்சம்',DIGITS='(\\d[\\d,.]*(?:(?<=\\d,) \\d[\\d,.]*)?(?: (?:\\d\\d|\\.\\d+)(?=\\s*(?:crore|lakh)))?)';
+const MONEY=new RegExp('(?:(?:(?<![a-z])Rs|₹|ரூ)\\s*[.,]?\\s*|(?<![a-z])Ps\\.\\s*(?=[\\d.,]+\\s*(?:crore|lakh))|\\b(?:cost|sum|amount) of\\s+(?=[\\d.,]+\\s*(?:crore|lakh)))'+DIGITS+'(?:(?:\\s*|(?<!,\\d{3})\\/-\\s*)('+UNIT+')(?![a-z]))?','gi');
 function rupees(raw,unit=''){
   let s=raw.replace(/[.,\s]+$/,'');unit=unit.toLowerCase();
   if(/^\d+ \d\d$/.test(s))s=s.replace(' ','.'); // "57 00 crore": the point was lost
+  if(/^\d+ \.\d+$/.test(s))s=s.replace(' ',''); // "272 .18crore"
   if(/, /.test(s)){if(/(^|,)\d{3,}, /.test(s)||s.split(',').length<3||!/[ ,]\d{3}(\.\d+)?$/.test(s))return null;s=s.replace(', ',',')} // "2,02,72, 120"
   if(/^\d{1,3}\.\d\d(,\d\d)*,\d{3}$/.test(s))s=s.replace('.',','); // "2.50,00,000"
   if(/^\d+(,\d{2,3})*,\d{3,}(\.\d+)?$/.test(s))s=s.replace(/,/g,'');
   if(!/^\d+(\.\d+)?$/.test(s))return null;
-  const v=Number(s),k=/^lakh c/.test(unit)?1e12:/^cr|கோடி/.test(unit)?1e7:unit?1e5:1;
+  const v=Number(s),k=/^lakh c/.test(unit)?1e12:/^co?r|கோடி/.test(unit)?1e7:unit?1e5:1;
   return Math.round(v*(v>=1e7?1:k)*100)/100; // a figure already written out in full needs no unit
 }
 const EACH=/^[\s\-\/,.]*(?:\([^)]*\)\s*)?(?:[a-z]+\s+){0,2}?(?:each|per(?!\s*(?:cent|annum|year)))\b|^\s*x\s*[\d(]/i,RATE=/(?:\bunit cost|\brate)(?:\s+(?:of|at|is))?\s*$|\d\s*x\s*$|\d\s*பயனாளிகளுக்கு\s*$/i,SUM=/(?:totall?ing|\btotally|\bin total|\baltogether)\W*(?:of\W*)?$/i;
 // The one figure a subject states for the whole order. "rate" marks an amount for each person or unit.
 function statedAmount(title){
-  const all=[...title.matchAll(MONEY)].map(m=>({v:rupees(m[1],m[2]),at:m.index,end:m.index+m[0].length})),whole=[];
+  const all=[...title.matchAll(MONEY)].map(m=>({v:rupees(m[1],m[2]),unit:m[2],at:m.index,end:m.index+m[0].length})),whole=[];
   all.forEach((a,i)=>{const before=title.slice(Math.max(0,a.at-40),a.at),after=title.slice(a.end,a.end+70),next=all[i+1];
     if(next&&/^[\s\-\/,.]*(?:to|லிருந்து)\s*$/i.test(title.slice(a.end,next.at)))a.change=next.change=true;
-    a.rate=EACH.test(after)||RATE.test(before);a.sum=SUM.test(before);if(!a.rate&&!a.change)whole.push(a)});
+    a.rate=EACH.test(after)||RATE.test(before);a.sum=SUM.test(before);
+    // "Rs.75 000/-", "Rs 895 4844 crore": the figure goes on after a gap. "Rs.486.690": a small sum with decimals and no unit has lost its lakh or crore.
+    if(!a.unit&&(/^ \d{3,}(?=\s*(?:\/?-|crore|lakh))/i.test(after)||!a.rate&&a.v<1000&&a.v%1))a.v=null;if(!a.rate&&!a.change)whole.push(a)});
   if(!all.length)return null;
   const list=whole.length?whole:all,values=new Set(list.map(a=>a.v)),top=list.reduce((m,a)=>a.v>m.v?a:m);
   if(values.size===1&&!(all.length>1&&(list[0].v===null||list[0].change)))return list[0].v===null?null:{...list[0],rate:!whole.length};
@@ -1019,9 +1022,10 @@ const DAY=86400000;
 function nextNight(minutes=0){const d=new Date();d.setUTCHours(18,31+minutes,0,0);if(d.getTime()<=Date.now())d.setTime(d.getTime()+DAY);return d.toISOString()}
 const nextDue=year=>year>=thisYear()?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
+// A new date in the name of the recheck job lets better rules for amounts read all stored subjects once more.
 // Creates every known job once. Safe to repeat each night; it also opens the new year on 1 January.
 async function seedJobs(env){
-  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],['recheck','recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
+  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],['recheck:2026-12-30','recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
   for(const d of Object.keys(DEPTS))rows.push(['go:'+d+':'+y,'go',d,DEPTS[d],y,0,now]);
   for(let g=y;g>=GAZETTE_FIRST_YEAR;g--)for(const k of ['extraordinary','ordinary'])rows.push([k+':'+g,k,null,null,g,g===y?0:1,now]);
   // The 2,000 tenders closing soonest come first. The others take turns with the older orders: a changed deadline is noticed only once a tender is known.
@@ -1408,10 +1412,12 @@ const englishOnly=s=>s.replace(/\s*(?:[,;:(–—][^,;:(–—]*)?[\u0b80-\u0bff
 const STORY_RULES='-3';
 function settleStory(s,pages){const text=pages.map(p=>p.text||'').join('\n'),{status:said,...rest}=s,clean=x=>[englishOnly(x[0]),x[1]],title=clean(s.title),status=said&&clean(said);return title[0]?{...rest,title,...(status?.[0]&&approvalStated(status,text)?{status}:{})}:null}
 const PRAISE=/\b(historic|landmark|visionary|dream|proud|revolution\w*|milestone|golden|world[- ]class|great(?:er|est)?|boost\w*)\b/i;
+// Now and then the model writes a word in Chinese, Japanese or Korean letters into a Tamil line. No order uses them, so they are cut out.
+const STRAY=/[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]+/gu,ownScript=s=>s.replace(STRAY,'').replace(/ {2,}/g,' ').trim();
 // The proposal compared with the document. Returns what is proved, and what a second reading should correct.
 function checkStory(raw,pages,record){
   const text=pages.map(p=>p.text||'').join('\n'),whole=flat(text),money=moneyIn(text),wrong=[],near=(a,b)=>Math.abs(a-b)<=Math.max(.011,Math.abs(b)*1e-6);
-  const pair=(x,most)=>Array.isArray(x)&&typeof x[0]==='string'&&(x=[englishOnly(x[0].trim()),x[1]])[0]&&x[0].length<=most&&typeof x[1]==='string'&&/[\u0b80-\u0bff]/.test(x[1])&&x[1].length<=most*2&&!/[<>]/.test(x[0]+x[1])?[x[0].trim(),x[1].trim()]:null;
+  const pair=(x,most)=>Array.isArray(x)&&typeof x[0]==='string'&&(x=[englishOnly(x[0].trim()),x[1]])[0]&&x[0].length<=most&&typeof x[1]==='string'&&/[\u0b80-\u0bff]/.test(x[1])&&x[1].length<=most*2&&!/[<>]/.test(x[0]+x[1])?[x[0].trim(),ownScript(x[1])]:null;
   // The page is taken from the text, not from the model.
   const place=(q,p)=>{const f=flat(q);if(f.length<2)return null;const has=n=>pages.find(x=>x.page===n&&flat(x.text).includes(f));return has(+p)?+p:pages.find(x=>flat(x.text).includes(f))?.page??null};
   const same=(a,b)=>{const x=figuresIn(a),y=figuresIn(b);return x.every(v=>y.some(w=>near(v,w)))},plain=x=>x&&!(PRAISE.test(x[0])&&!whole.includes(flat(x[0].match(PRAISE)[0])));
@@ -1587,7 +1593,7 @@ const NEW_FOR=2*DAY,FIRST_READ={part:'2026-12-30'};
 function newUntil(r){const at=Date.parse(r.added_at||''),d=Date.parse(str(r.date)+'T00:00:00+05:30');if(!Number.isFinite(at)||!Number.isFinite(d)||r.date.length!==10||at+NEW_FOR<Date.now()||at-d>30*DAY||r.added_at<(FIRST_READ[r.kind]||'2026-12-28T18:00')||!officialLink(r.source))return null;return new Date(at+NEW_FOR).toISOString()}
 function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.extra):{},g=r.grp==='g',said=r.amount!=null?cleanGO({title:r.title}):{},kind=said.amount===r.amount&&said.amountKind;const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:r.amount??null,...(r.amb?{amountAmbiguous:true}:{}),...(kind?{amountKind:kind}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin,verification:verification(r)};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc}else if(x.facts)out.read=true;out.rev=revision(out);
   // What the model read in the PDF and the document's text proved. It belongs to one version of the record only.
-  if(full&&x.story&&!x.story.none&&x.story.rev===out.rev){const {of,rev,...story}=x.story;out.story=story}
+  if(full&&x.story&&!x.story.none&&x.story.rev===out.rev){const {of,rev,...story}=x.story,s=JSON.stringify(story);out.story=s.search(STRAY)<0?story:JSON.parse(ownScript(s))}
   // The number printed in the document, when a person has read it there and the official list shows another one.
   out.verification=withDocument(out.verification,r.kind==='extraordinary'?{}:x,out.rev,r.ref,r.date);
   if(includeFinancial){const f=checkedFinancial(r,x,out.rev);
