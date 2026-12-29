@@ -122,4 +122,4 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 /* Three soft pulses, under five seconds, then still. None for readers who ask for less movement. */
 .tag.new{background:#b3261e;color:#fff;font-weight:700;animation:newpulse 1.3s ease-in-out 3}@keyframes newpulse{50%{box-shadow:0 0 0 6px #b3261e2e}}@media(prefers-reduced-motion:reduce){.tag.new{animation:none}}
 
-.gap{font-weight:700}.gap.low{color:#176b5a}.gap.high{color:#b3261e}.gap>span{white-space:nowrap}.keyfacts dd .gap+small{display:block;margin-top:4px}
+.gap{font-weight:700}.gap.low{color:#176b5a}.gap.high{color:#b3261e}.keyfacts dd .gap+small{display:block;margin-top:4px}
