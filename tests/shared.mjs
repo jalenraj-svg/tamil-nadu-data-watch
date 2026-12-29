@@ -34,7 +34,10 @@ for(const ta of [false,true]){
  assert.ok(invite.includes(t.CM_PORTRAITS.eps));assert.ok(!invite.includes(t.CM_PORTRAITS.stalin));
  assert.ok(award.includes(t.CM_PORTRAITS.stalin));assert.ok(!award.includes(t.CM_PORTRAITS.eps));
  const late=t.infographic({...tender,status:'awarded',published_at:'2026-12-01',award_date:'2024-03-01'},ta);assert.ok(late.includes(t.CM_PORTRAITS.stalin));assert.ok(!late.includes(t.CM_PORTRAITS.vijay));
- const cancelled=t.infographic({...tender,status:'cancelled',published_at:'2026-12-01',cancelled_at:'2024-03-01'},ta);assert.ok(cancelled.includes(t.CM_PORTRAITS.stalin));
+ // A cancellation counts on the day of its official notice. The archive's own day counts only near the bid deadline: it noticed many old ones in 2026.
+ const cancel=x=>t.infographic({...tender,published_at:'2024-02-01',closing_at:'2024-02-20',status:'cancelled',...x},ta);
+ assert.ok(cancel({cancelled_at:'2024-03-01T10:00:00+00:00'}).includes(t.CM_PORTRAITS.stalin));assert.ok(cancel({cancelled_at:'2026-08-30',cancel_notice_at:'2024-02-10T11:00'}).includes(t.CM_PORTRAITS.stalin));
+ for(const x of [{cancelled_at:'2026-08-30T05:43:17+00:00'},{cancelled_at:'2023-01-01'},{}])assert.ok(!cancel(x).includes('data:image/jpeg;base64,'),JSON.stringify(x));
  for(const r of [{...tender,status:'awarded',award_date:null},{...tender,status:'awarded',award_date:'2021-04-10'},{...tender,closing_at:'2021-03-01'}, {ref:'G.O. 1',title:'Order',date:'2026-05-10'}, {ref:'Act',title:'Act',date:'2026-07-01',documentRecord:true}])assert.ok(!t.infographic(r,ta).includes('data:image/jpeg;base64,'));
  const g=t.infographic({gazette:true,title:'Gazette',date:'2015-01-10'},ta);assert.ok(!g.includes('data:image/jpeg;base64,'));for(const word of t.CM_NAMES.ops[ta?1:0].split(' '))assert.ok(g.includes(word),word);
  for(const [date,id] of [['2009-01-01','karunanidhi'],['2015-09-01','jayalalithaa'],['2018-01-01','eps'],['2023-01-01','stalin'],['2026-06-01','vijay']]){const g=t.infographic({gazette:true,title:'Gazette',date},ta);assert.ok(g.includes(t.CM_PORTRAITS[id]));assert.ok(g.includes('width="250" height="308"'));fits(g)}

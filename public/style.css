@@ -118,6 +118,7 @@ details.sourcecard{margin:0 0 12px;padding:8px 20px}
 /* Phones: the topic picture stays beside the title of a tall record, and the chosen filter has room to be read */
 @media(max-width:680px){.recordrow .topic{align-self:start}.filters input,.filters select{font-weight:500}.filters select{padding-left:8px;padding-right:2px}}
 summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
+.notices{margin:12px 0;padding-left:22px}.notices li{margin:0 0 10px;overflow-wrap:anywhere}.notices li[aria-current]{font-weight:650}.notices small{color:var(--muted);font-weight:400}
 /* Search filters. Wide screens show all of them; a phone shows the first few and folds the rest. */
 .actions{display:flex;gap:8px;align-items:center}#more{display:none}
 #filterNote{margin:0 0 12px;font-size:13px;color:#486250;background:#edf4ee;padding:10px 12px;border-radius:12px}

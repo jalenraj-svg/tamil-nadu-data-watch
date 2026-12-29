@@ -32,6 +32,9 @@ def mark(value, lang, count=None):
                 value['title'] = LONG[lang]
                 value.pop('short_name', None)
             count[0] += 1
+        if value.get('tender_id') and 'bids' in value:  # the history of a work that was cancelled and invited again
+            value['life'] = {'chain': [{'id': '2025_SAMPLE_123456_1', 'level': None, 'same': '', 'published': '2025-11-19', 'estimate': 6300000, 'cancelled': True}, {'id': value['tender_id'], 'level': 's', 'same': 're', 'published': '2025-11-23', 'estimate': 6300000, 'cancelled': False}]}
+            value['notices'] = [{'kind': 'cancel', 'type': 'Cancellation of Tender', 'title': LONG['en'][:180], 'at': '2025-11-20T17:47', 'file': 'CANCEL.pdf', 'url': 'https://example.org/doc/1'}]
         for x in list(value.values()):
             mark(x, lang, count)
     elif isinstance(value, list):
