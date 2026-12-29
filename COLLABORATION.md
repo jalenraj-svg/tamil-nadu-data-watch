@@ -214,6 +214,8 @@ GitHub Issues is the only task list.
 3. **Hand in through the inbox.** Nobody writes to the database. `node scripts/inbox.mjs <source id> rows.json <name>` checks the rows, drops repeats and adds `public/import/<source>/<name>.json`. After the merge the queue stores them in small steps within the daily allowance and through the same duplicate checks. The source must be in the register (`src/server/registry.js` or a `src/server/site-*.js` file).
 4. **What runs where** (measured 28 December 2026): GitHub runners reach the Gazette, Technical Education, Labour, Statistics, Municipal Administration, TNIDB, TNRDC and the tender archive in 1 to 10 seconds. The main portal, its PDFs and about 20 department sites do not answer them; only the Worker near Mumbai reaches the portal.
 
+5. **Helpers without access to the code** use the upload door: `public/contribute/tndw.py` (one step at a time) and `public/contribute/run.py` (reads orders unattended, one short AI answer for each). Each helper has a private code from Alen. The site reserves every task, checks every fact and removes repeats. No GitHub or Cloudflare access is needed for this.
+
 ## 13. Known issues
 
 - The government portal often times out; lists may be hours late.
