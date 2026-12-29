@@ -72,6 +72,11 @@ function tenderDetail(d){
   if(dated.length){out.notices=dated;const c=dated.findLast(x=>x.kind==='cancel'||x.kind==='retender');if(c)out.cancel_notice_at=c.at}
   return out}
 // Other notices of the same work and the official cancellation reason, from scripts/tender-lifecycle.py (once a week, static files, no database).
+// The letter that gave a tender's contract, found among its papers by scripts/award-letters.py. It is offered only while the archive still lists the paper.
+async function awardLetter(env,id,documents){
+  try{const x=JSON.parse(await readAsset(env,'/data/tenders/letters/'+lifeShard(id)+'.json')||'{}')[id];if(!x)return null;const d=(documents||[]).find(d=>String(d.document_id)===String(x.d)||str(d.text_url).includes('/documents/'+x.d+'/'));
+    return d?.download_url?{kind:x.k,date:x.on||null,amount:x.amt||null,amount_from:x.by||null,period:x.for||null,number:x.no||null,scanned:!!x.o,file:d.filename||null,url:d.download_url,text_url:allowedLink(d.text_url)?d.text_url:null}:null}
+  catch(e){console.error('Award letter',str(e.message).slice(0,100));return null}}
 const LIFE_SHARDS=64,lifeShard=id=>[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%LIFE_SHARDS;
 async function tenderLife(env,id){
   try{const read=async i=>JSON.parse(await readAsset(env,'/data/tenders/life/'+lifeShard(i)+'.json')||'{}')[i],own=await read(id);if(!own)return null;const chain=own.c||(own.f?(await read(own.f))?.c:null);
@@ -80,5 +85,6 @@ async function tenderLife(env,id){
 // One tender with everything this site adds. The data address, the record page and the infographic all use this one function.
 async function fullTender(env,id,timeout){
   const d=await (await fetchSource(TENDER_API+'/tenders/'+id,timeout)).json(),[h,life]=await Promise.all([deadlineHistory(env,id),tenderLife(env,id)]),full=tenderDetail(d);
+  const letter=await awardLetter(env,id,d.documents?.map(x=>({...x,download_url:x.download_url||(x.status==='released'&&allowedLink(x.text_url)?x.text_url:null)})));
   if(life?.notice?.on&&!full.cancel_notice_at)full.cancel_notice_at=life.notice.on;
-  return {...await checkedAward(env,{...d,...awardInfo(d)}),...full,...(life?{life}:{}),verification:verification({...d,tender_id:id}),mode:'live archive',...(h?{deadline_history:h}:{})}}
+  return {...await checkedAward(env,{...d,...awardInfo(d)}),...full,...(life?{life}:{}),...(letter?{award_letter:letter}:{}),verification:verification({...d,tender_id:id}),mode:'live archive',...(h?{deadline_history:h}:{})}}

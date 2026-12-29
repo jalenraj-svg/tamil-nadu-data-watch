@@ -32,6 +32,11 @@ const awardDate=r=>r.award_date?niceDate(r.award_date):tr('Award date unknown','
 const awarded=r=>isTender(r)&&r.status==='awarded';
 const notChecked=()=>tr('Not checked yet — open the record','இன்னும் சரிபார்க்கப்படவில்லை — பதிவைத் திறக்கவும்');
 const awardWinner=r=>r.award_winner||(r.award_detail_unavailable?notChecked():missing());
+// Awarded value minus the tender's own estimate, in words, a sign and a colour, by one rule for every award. A doubtful award has no difference,
+// nor has an estimate so far from the award that one of the two cannot be the value of the whole work.
+function awardGap(r){const a=r.award_doubt?null:r.award_amount,e=value(r);if(!isTender(r)||r.status!=='awarded'||a==null||e==null||!(a>0)||!(e>0)||a/e>10||e/a>10)return null;const d=Math.round((Number(a)-Number(e))*100)/100;return {d,share:Math.abs(d)/e*100}}
+function gapHtml(r){const g=awardGap(r);if(!g)return '';if(Math.abs(g.d)<1)return '<span class="gap">'+tr('Same as the estimate','மதிப்பீட்டிற்குச் சமம்')+'</span>';const p=g.share<.1?tr('less than 0.1%','0.1%-க்கும் குறைவாக'):g.share.toLocaleString('en-IN',{maximumFractionDigits:1})+'%',low=g.d<0;
+  return '<span class="gap '+(low?'low':'high')+'">'+(low?'−':'+')+esc(fmt(Math.abs(g.d)))+' <span>('+(low?tr(p+' below estimate','மதிப்பீட்டைவிட '+p+' குறைவு'):tr(p+' above estimate','மதிப்பீட்டைவிட '+p+' அதிகம்'))+')</span></span>'}
 const awardAmount=r=>r.award_doubt?tr('Doubtful — open the record','ஐயத்திற்குரியது — பதிவைத் திறக்கவும்'):r.award_amount==null&&r.award_detail_unavailable?notChecked():fmt(r.award_amount);
 // Documents are listed by year, and the reference already holds it ("Policy note 2025–26"), so the year is read from there.
 const recordDate=r=>r.documentRecord?String(r.ref||'').match(/\d{4}(–\d\d)?/)?.[0]||r.date||missing():awarded(r)?tr('Award date: ','ஒப்பந்த முடிவுத் தேதி: ')+awardDate(r):niceDate(dateOf(r));
