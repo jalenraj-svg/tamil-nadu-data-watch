@@ -65,7 +65,8 @@ def main(folder, target):
     for r in rows: r['cancelled'] = r['cancelled'] or r['id'] in notices
     links = pairs(rows); chain = chains(links); by = {r['id']: r for r in rows}; files = [{} for _ in range(SHARDS)]
     for c in chain:
-        files[shard(c[0][0])].setdefault(c[0][0], {})['c'] = c
+        # Each notice with its day, estimate and whether it was cancelled, so that the page can show the row without asking the archive.
+        files[shard(c[0][0])].setdefault(c[0][0], {})['c'] = [[i, l, w, by[i]['pub'][:10], int(by[i]['est']) if by[i]['est'] else 0, 1 if by[i]['cancelled'] else 0] for i, l, w in c]
         for i, _, _ in c[1:]: files[shard(i)].setdefault(i, {})['f'] = c[0][0]
     for i, n in notices.items():
         text = re.sub(r'\s+', ' ', str(n['text'] or '')).strip()[:200]
