@@ -1,8 +1,0 @@
-ok cii1 17853036 pages 605 https://ncrb.mha.gov.in/uploads/files/1CrimeinIndia2024-VolumeI.pdf
-ok cii2 13996416 pages 575 https://ncrb.mha.gov.in/uploads/files/2CrimeinIndia2024-VolumeII.pdf
-FAIL cii2b https://ncrb.mha.gov.in/uploads/files/2CrimeinIndia2024VolumeII.pdf HTTP Error 404: Not Found
-ok cii3 13361489 pages 567 https://ncrb.mha.gov.in/uploads/files/3CrimeinIndia2024-VolumeIII.pdf
-ok psi 18119430 pages 377 https://ncrb.mha.gov.in/uploads/files/PSI-2024ason26022026.pdf
-ok ndps 149562 pages 7 https://sansad.in/getFile/lsapps/loksabhaquestions/annex/188/AU3800_yxubTP.pdf
-FAIL ncw2324 https://cdn.ncw.gov.in/wp-content/uploads/2025/03/NCWAnnualReport20232024Eng.pdf HTTP Error 403: Forbidden
-FAIL wcd2425 https://wcd.gov.in/documents/uploaded/1752657934_S1PvBsDJDS.pdf <urlopen error [SSL: CERTIFICATE_VERIFY_FAILED] certificate verify failed: unable to get local issuer certificate (_ssl.c:1081)>
