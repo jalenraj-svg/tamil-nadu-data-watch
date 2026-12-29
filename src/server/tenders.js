@@ -65,4 +65,15 @@ function tenderDetail(d){
   // The same file is often listed as an award paper and again as a stage paper. Where the file is gone, the archive may still hold its text.
   if(Array.isArray(d.documents))out.documents=d.documents.filter(x=>{const k=x.sha256&&x.filename+x.sha256;return !k||!files.has(k)&&files.add(k)}).map(x=>{const stage=DOC_STAGES.find(([s,f])=>s.test(str(x.section))&&(!f||f.test(str(x.filename))))?.[2],text=!x.download_url&&x.status==='released'&&allowedLink(x.text_url);
     return {...x,...(stage?{stage}:{}),...(text?{download_url:text,text_only:true}:{})}});
+  // Official notices about this tender, with the time that stands on each one. The day a tender was cancelled comes from here, not from the
+  // archive's cancelled_at, which is only the day the archive noticed.
+  const dated=(d.documents||[]).map(x=>{const s=str(x.section).match(/^Corrigendum:\s*(.+?)\s*(\d*)$/i),w=str(x.description).match(/^([\s\S]*?)\s*—\s*(\d{1,2})-([A-Z][a-z]{2})-(\d{4})\s+(\d{1,2}):(\d{2})\s*([AP]M)$/),m=w?'JanFebMarAprMayJunJulAugSepOctNovDec'.indexOf(w[3])/3+1:0;
+    return s&&m>=1&&Number.isInteger(m)?{kind:/cancel/i.test(s[1])?'cancel':/retender/i.test(s[1])?'retender':/^date|extn|extend/i.test(s[1])?'date':'other',type:s[1],title:w[1].slice(0,200),at:w[4]+'-'+String(m).padStart(2,'0')+'-'+w[2].padStart(2,'0')+'T'+String(w[5]%12+(w[7]==='PM'?12:0)).padStart(2,'0')+':'+w[6],file:x.filename,url:x.download_url||null}:null}).filter(Boolean).sort((a,b)=>a.at.localeCompare(b.at));
+  if(dated.length){out.notices=dated;const c=dated.findLast(x=>x.kind==='cancel'||x.kind==='retender');if(c)out.cancel_notice_at=c.at}
   return out}
+// Other notices of the same work and the official cancellation reason, from scripts/tender-lifecycle.py (once a week, static files, no database).
+const LIFE_SHARDS=64,lifeShard=id=>[...id].reduce((n,c)=>n+c.charCodeAt(0),0)%LIFE_SHARDS;
+async function tenderLife(env,id){
+  try{const read=async i=>JSON.parse(await readAsset(env,'/data/tenders/life/'+lifeShard(i)+'.json')||'{}')[i],own=await read(id);if(!own)return null;const chain=own.c||(own.f?(await read(own.f))?.c:null);
+    return {...(chain?.some(x=>x[0]===id)?{chain:chain.map(([id,level,why,published,estimate,cancelled])=>({id,level:level||null,same:why,published,estimate:estimate||null,cancelled:!!cancelled}))}:{}),...(own.n?{notice:own.n}:{})}}
+  catch(e){console.error('Tender history',str(e.message).slice(0,100));return null}}
