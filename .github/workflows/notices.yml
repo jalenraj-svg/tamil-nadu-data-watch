@@ -1,0 +1,32 @@
+name: District notices
+# Twice a day: the tender lists on the districts' own websites. Committed only when a notice is new or changed. No AI, no secrets, no database.
+on:
+  schedule:
+    - cron: "17 3 * * *" # 08:47 IST
+    - cron: "47 11 * * *" # 17:17 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write # starts the checks that main requires
+concurrency: notices
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, ref: main }
+      - id: read
+        run: python scripts/district-notices.py
+        continue-on-error: true
+      - name: Save what changed
+        run: |
+          git add public/data/notices
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "New tender notices from district websites"
+          scripts/publish-tested.sh notices rebase
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - if: steps.read.outcome == 'failure'
+        run: exit 1
