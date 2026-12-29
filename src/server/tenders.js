@@ -77,3 +77,8 @@ async function tenderLife(env,id){
   try{const read=async i=>JSON.parse(await readAsset(env,'/data/tenders/life/'+lifeShard(i)+'.json')||'{}')[i],own=await read(id);if(!own)return null;const chain=own.c||(own.f?(await read(own.f))?.c:null);
     return {...(chain?.some(x=>x[0]===id)?{chain:chain.map(([id,level,why,published,estimate,cancelled])=>({id,level:level||null,same:why,published,estimate:estimate||null,cancelled:!!cancelled}))}:{}),...(own.n?{notice:own.n}:{})}}
   catch(e){console.error('Tender history',str(e.message).slice(0,100));return null}}
+// One tender with everything this site adds. The data address, the record page and the infographic all use this one function.
+async function fullTender(env,id,timeout){
+  const d=await (await fetchSource(TENDER_API+'/tenders/'+id,timeout)).json(),[h,life]=await Promise.all([deadlineHistory(env,id),tenderLife(env,id)]),full=tenderDetail(d);
+  if(life?.notice?.on&&!full.cancel_notice_at)full.cancel_notice_at=life.notice.on;
+  return {...await checkedAward(env,{...d,...awardInfo(d)}),...full,...(life?{life}:{}),verification:verification({...d,tender_id:id}),mode:'live archive',...(h?{deadline_history:h}:{})}}
