@@ -10,25 +10,28 @@ shard = lambda i: sum(map(ord, i)) % SHARDS
 gap = r'[\s\-_.]*'
 KINDS = [('loa', rf'letter{gap}of{gap}(?:acceptance|accept|award|intent)|\bLOA\b|ஏற்புக்?\s*கடித'), ('work', rf'work{gap}order|பணி\s*(?:ஆணை|உத்தரவு)|வேலை\s*(?:ஆணை|உத்தரவு)'), ('supply', rf'(?:supply|purchase){gap}order|வழங்கல்\s*ஆணை'),
          ('award', rf'award{gap}of{gap}(?:the{gap})?(?:contract|work|tender)|(?:work|contract|tender)\s+(?:is|has\s+been|was)\s+(?:hereby\s+)?awarded|awarded\s+to\s+m')]
+def header(text):
+    """The part of a letter above its subject and references: only there are a number and a date the letter's own."""
+    m = re.search(r'(?:^|\n)\W{0,4}(?:Sub(?:ject)?|Ref(?:erence)?|பொருள்|பார்வை)\b\W{0,4}', text[:1500], re.I); return text[:m.start()] if m and m.start() > 40 else text[:600]
 def kind_of(name, text):
-    head, comparison = text[:1800], re.search(rf'comparative|BOQ\s*Summary|Bid\s*Rank', text[:700], re.I)
-    for k, p in KINDS[:3]:
-        if re.search(p, head, re.I) and not comparison: return k
-    n = re.sub(r'[\d_\-.]+', ' ', name.lower())
-    if re.search(r'loa|acceptance', n) and not comparison: return 'loa'
+    """What the paper calls itself: its file name first, then whichever name stands first in its opening lines. Bid comparisons and minutes are not letters."""
+    head, n = text[:1500], re.sub(r'[\d_\-.]+', ' ', name.lower()); sheet = re.search(r'comparative|BOQ\s*Summary|Bid\s*Rank', text[:700], re.I)
+    if sheet or re.search(r'compar|\bboq\b|minutes|evaluation', n): return 'comparison'
+    if re.search(r'\bloa\b|acceptance', n): return 'loa'
     if re.search(r'work ?order', n): return 'work'
     if re.search(r'(supply|purchase) ?order', n): return 'supply'
-    if re.search(KINDS[3][1], head, re.I) and not comparison: return 'award'
-    return 'comparison' if comparison or re.search(r'compar|boq', n) else 'other'
+    if re.search(r'minutes\s+of|tender\s+(?:scrutiny|evaluation|award)\s+committee|evaluation\s+report|தீர்மான', text[:900], re.I): return 'other'
+    found = sorted((m.start(), k) for k, p in KINDS if (m := re.search(p, head, re.I))); return found[0][1] if found else 'other'
 MONTHS = 'jan feb mar apr may jun jul aug sep oct nov dec'.split()
 def dates(text):
     for m in re.finditer(r'(?<!\d)(\d{1,2})\s*[./\-]\s*(\d{1,2})\s*[./\-]\s*(20\d\d)(?!\d)|(?<!\d)(\d{1,2})(?:st|nd|rd|th)?[\s\-]+(jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*[\s,\-]+(20\d\d)(?!\d)', text, re.I):
+        if re.search(r'(?:from|to|upto|until|till)\W*$', text[max(0, m.start() - 12):m.start()], re.I): continue
         try: yield date(int(m[3]), int(m[2]), int(m[1])) if m[3] else date(int(m[6]), MONTHS.index(m[5].lower()) + 1, int(m[4]))
         except ValueError: pass
 def letter_date(text, closing, awarded):
-    """The first date in the head of the letter that lies between the bid deadline and 90 days after the award was entered."""
-    for d in dates(text[:1500]):
-        if closing <= d and (not awarded or (d - awarded).days <= 90) and (d - closing).days <= 400: return d.isoformat()
+    """The first date above the subject line that comes after the bid deadline and no later than 90 days after the award was entered."""
+    for d in dates(header(text)):
+        if closing < d and (not awarded or (d - awarded).days <= 90) and (d - closing).days <= 400: return d.isoformat()
 def amounts(text):
     for m in re.finditer(r'(?<![\d,.])(\d{1,3}(?:,\d{2,3})+|\d{4,12})(?:\.(\d{1,2}))?(?![\d,])', text): yield float(m[1].replace(',', '') + '.' + (m[2] or '0'))
 def amount(text, known, est):
@@ -43,7 +46,7 @@ def period(text):
     n = m and re.match(r'[^\d]{0,40}(\d{1,3})\s*(?:\([^)]{0,25}\)\s*)?(days?|months?)\b', text[m.end():], re.I)
     return n[1] + (' d' if n[2].lower().startswith('d') else ' m') if n and 0 < int(n[1]) <= 730 else None
 def number(text):
-    m = re.search(r'\b((?:Roc|R\.?\s?C|Rc|Lr|Letter|L\.?A|Na\.?\s?Ka|Proc|W\.?\s?O|LOA)\.?\s*No\.?\s*[:.\-]?\s*[A-Za-z0-9][A-Za-z0-9./\-]{3,34}\d)\b', text[:900], re.I)
+    m = re.search(r'\b((?:TRP|Roc|R\.?\s?C|Rc|Lr|Letter|L\.?A|Na\.?\s?Ka|Proc|W\.?\s?O|LOA)\.?\s*No\.?\s*[:.\-]?\s*[A-Za-z0-9][A-Za-z0-9./\-]{3,34}\d)\b', header(text), re.I)
     v = m and re.sub(r'\s+', ' ', m[1]); return v if v and re.search(r'\d', v) and '/' in v else None
 def read(name, text, method, t):
     """One paper as the page shows it, or None when it is not a letter of award."""
@@ -77,17 +80,16 @@ def main(folder, target):
             seen.add(i); r = read(name or '', text, how, {'closing': closing, 'awarded': awarded, 'est': est, 'known': known})
             if not r: continue
             r['d'] = doc; r['x'] = 1 if known else 0; r['o'] = 1 if 'ocr' in str(how).lower() else 0; old = best.get(i)
-            if hash(i) % 900 == 0: peek.append([i, name, r, known, est, str(closing), str(awarded), text[:700]])
-            if not old or (rank[r['k']], -len(r)) < (rank[old['k']], -len(old)): best[i] = r
+            if doc % 700 == 0 or doc % 90 == 0 and not re.search(r'order|aoc|award|loa|accept|wo\b', (name or '').lower()): peek.append([i, name, r, known, est, str(closing), str(awarded), text[:700]])
+            if not old or (rank[r['k']], -len(r), doc) < (rank[old['k']], -len(old), old['d']): best[i] = r
     stats['with_text'] = len(seen); stats['letters'] = len(best)
     for r in best.values():
         stats['kinds'][r['k']] = stats['kinds'].get(r['k'], 0) + 1; stats['dated'] += 'on' in r; stats['period'] += 'for' in r; stats['numbered'] += 'no' in r; stats['ocr'] += r['o']
         stats['amount_same'] += r.get('by') == 'same'; stats['amount_letter'] += r.get('by') == 'letter'; stats['amount_not_found'] += bool(r['x'] and 'amt' not in r)
-    print(json.dumps(stats)); json.dump({'stats': stats, 'peek': peek[:60]}, open('letters-check.json', 'w'), ensure_ascii=False, default=str)
+    print(json.dumps(stats)); json.dump({'stats': stats, 'peek': peek[:400]}, open('letters-check.json', 'w'), ensure_ascii=False, default=str)
     os.makedirs(target, exist_ok=True); out = [{} for _ in range(SHARDS)]
     for i, r in best.items(): r.pop('x'); r.pop('o'); out[shard(i)][i] = r
     for n, f in enumerate(out):
         with open(os.path.join(target, f'{n}.json'), 'w') as o: o.write('{\n' + ',\n'.join(json.dumps(k) + ':' + json.dumps(f[k], ensure_ascii=False, separators=(',', ':')) for k in sorted(f)) + '\n}\n')
 
 if __name__ == '__main__': main(sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else 'public/data/tenders/letters')
-# trial 2
