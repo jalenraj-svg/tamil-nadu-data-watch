@@ -92,6 +92,18 @@ for(const [k,v] of [...Object.entries(names.DEPT_TA),...Object.entries(names.ORG
 // Two names corrected on 29 December 2026 after the official department list.
 assert.equal(names.DEPT_TA['Planning and Development'],'திட்டம் மற்றும் வளர்ச்சித் துறை');assert.match(names.DEPT_TA['Artificial Intelligence, Information Technology and Digital Services'],/^செயற்கை நுண்ணறிவு, தகவல் தொழில்நுட்பவியல் மற்றும் டிஜிட்டல் சேவைகள்/);
 for(const x of glossary)if(x[3]==='confirmed')assert.match(x[2],/^https:\/\/[^ ]+$/,x[0]+' needs the page that confirms it');
+// Official bilingual organisation labels, without changing the archive's filter keys.
+const orgExpected={
+ 'PWD':['Public Works Department (PWD)','பொதுப்பணித் துறை (PWD)'],
+ 'TAMPCOL':['Tamil Nadu Medicinal Plant Farms and Herbal Medicine Corporation Limited (TAMPCOL)','தமிழ்நாடு மூலிகை பண்ணைகள் மற்றும் மூலிகை மருந்துக் கழகம் (TAMPCOL)'],
+ 'Project Director - TNRSP':['Project Director – Tamil Nadu Road Sector Project (TNRSP)','திட்ட இயக்குநர் – தமிழ்நாடு சாலை மேம்பாட்டுத் திட்டம் (TNRSP)'],
+ 'DGP OFFICE':['Office of the Director General of Police (DGP OFFICE)','காவல்துறை தலைமை இயக்குநர் அலுவலகம் (DGP OFFICE)'],
+ 'NIC TNSU':['National Informatics Centre, Tamil Nadu State Centre (NIC TNSU)','மாநில தேசிய தகவலியல் மையம், சென்னை (NIC TNSU)'],
+ 'NCC Directorate':['Directorate of National Cadet Corps (NCC Directorate)','தேசிய மாணவர் படை இயக்ககம் (NCC Directorate)']
+};
+for(const [alias,expected] of Object.entries(orgExpected)){assert.deepEqual(Array.from(names.ORG_NAMES[alias]),expected);assert.equal(rows.get(alias)[3],'confirmed')}
+assert.equal(Object.keys(names.ORG_NAMES).length,17);
+assert.equal(Object.keys(names.ORG_NAMES).filter(alias=>rows.get(alias)?.[3]==='confirmed').length,17);
 // Official text is escaped.
 h=await draw('en',{...order,title:'<img src=x onerror=1>',goReference:'<b>x</b>'});assert.ok(!/<img src=x|<b>x/.test(h));
 // Priority cards: the same parts for every government, and words for every point the rules can give.
