@@ -2,7 +2,7 @@
 // Only what the list says is kept: title, the day the report was laid before the Assembly, kind of audit, subject and the links. English and Tamil
 // editions are separate documents and are named so. Reading stops at the first page that holds nothing new. New rows go through the import inbox.
 import {pathToFileURL} from 'node:url';
-export const LIST='https://cag.gov.in/ag1/tamil-nadu/en/audit-report',FILES='https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/';
+export const LIST='https://cag.gov.in/en/audit-report?gt=49&state%5B0%5D=88',FILES='https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/';
 const AGENT={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'};
 const MONTHS='January February March April May June July August September October November December'.split(' ');
 const text=s=>s.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#0?39;|&rsquo;|&lsquo;/g,'’').replace(/&quot;|&ldquo;|&rdquo;/g,'"').replace(/&ndash;/g,'–').replace(/\s+/g,' ').trim();
@@ -22,7 +22,7 @@ export function record(r){
   return {id:'cag-'+r.id,grp:'d',kind:'audit',ref:(no?'CAG Report No. '+Number(no[1])+' of '+no[2]:'CAG report, '+r.date.slice(0,4))+(ta?' (Tamil edition)':''),dept:'Comptroller and Auditor General of India',title:title+(r.types.length||r.sector?' · '+[r.types.map(t=>t+' audit').join(', '),r.sector].filter(Boolean).join(' · '):''),date:r.date,issue:null,amount:null,source:r.pdf,archive:'https://cag.gov.in/en/audit-report/details/'+r.id,origin:'cag',go_ref:null}}
 async function main(){
   const {add,files,DIR}=await import('./inbox.mjs'),fs=await import('node:fs'),known=new Set(files().filter(f=>f.startsWith('cag')).flatMap(f=>JSON.parse(fs.readFileSync(DIR+'/'+f,'utf8')).map(r=>r.id))),rows=[],left=[];let pages=1;
-  for(let p=1;p<=pages&&p<=40;p++){const r=await fetch(LIST+'?page='+p,{headers:AGENT,signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('CAG list: HTTP '+r.status);const d=parse(await r.text());if(!d)throw Error('The CAG list has changed; nothing was taken from it');
+  for(let p=1;p<=pages&&p<=40;p++){const r=await fetch(LIST+'&page='+p,{headers:AGENT,signal:AbortSignal.timeout(60000)});if(!r.ok)throw Error('CAG list: HTTP '+r.status);const d=parse(await r.text());if(!d)throw Error('The CAG list has changed; nothing was taken from it');
     pages=Math.ceil(d.total/10);const fresh=d.rows.filter(x=>!known.has('cag-'+x.id));for(const x of fresh){const y=record(x);y?rows.push(y):left.push(x)}if(p===1)console.log('On the list:',d.total);if(!fresh.length)break;await new Promise(f=>setTimeout(f,2500))}
   if(left.length)console.log('Left out, no date or file:',JSON.stringify(left));if(rows.length)console.log(JSON.stringify(add('cag',rows)));else console.log('Nothing new')}
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await main();
