@@ -21,12 +21,13 @@ REASONS = [
  ('Due to admistrative reasons/issues', r'\badmini?stra?tive\s+(?:and\s+\w+\s+)?(?:reasons?|grounds?|issues?|purposes?|decision|problems?)|\bnirvaga|நிர்வாக\s*கார[ணன]'),
 ]
 PAPER = re.compile(r'cancel|re-?_?\s?tender|lodg', re.I)
+MINIMUM = r'\bminimum\s+(?:number\s+of\s+|no\.?\s*of\s+)?bids?\s+(?:is\s+|are\s+|was\s+|were\s+)?not\s+(?:been\s+)?received'
 CANCEL = r'cancel|re-?\s?tender|re-?called|called\s+again|lodged|ரத்து'
 def reason(text):
     """The one reason a paper gives, or None. A long paper is a tender notice or minutes with standard clauses, so it proves nothing."""
     t = re.sub(r'\s+', ' ', text)
     if len(t) > 4000: return None
-    low = re.sub(REASONS[1][1].split('|')[0], lambda m: '#' * len(m[0]), t, flags=re.I); near = [m.start() for m in re.finditer(CANCEL, t, re.I)]
+    low = re.sub(MINIMUM, lambda m: '#' * len(m[0]), t, flags=re.I); near = [m.start() for m in re.finditer(CANCEL, t, re.I)]
     found = sorted((m.start(), k) for k, p in REASONS if (m := re.search(p, low if k == 'No Bids Received' else t, re.I)) and (not near or min(abs(m.start() - n) for n in near) <= 400))
     kinds = {k for _, k in found}
     if len(kinds) > 1 and len(set(re.findall(r'20\d\d\s?_\s?\w+?\s?_\s?\d{3,7}', t))) > 1: return None
