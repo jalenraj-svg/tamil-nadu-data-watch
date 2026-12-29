@@ -461,6 +461,15 @@ async function awardChecks(env){if(Date.now()-awardListAt<600000)return awardLis
 function doubtAward(r,list){const v=r?.award_amount;if(v==null)return r;const why=v===0?'zero':list?.ids.get(r.tender_id);return !why||why==='zero'&&v!==0?r:{...r,award_amount:null,award_doubt:{why,value:v,...(why!=='zero'&&list.as_of?{as_of:list.as_of}:{})}}}
 const checkedAward=async(env,r)=>r?.award_amount==null?r:doubtAward(r,await awardChecks(env));
 async function tenderSearch(env,p,ctx){const d=await searchTenders(env,p,ctx);if(!d.results?.some(r=>r.award_amount!=null))return d;const list=await awardChecks(env);return {...d,results:d.results.map(r=>doubtAward(r,list))}}
+// A busy cached search can receive many visitors before its background lookup finishes. Admit one refresh per
+// key per minute in this Worker instance. Keep only timestamps, never share a fetch promise across requests.
+const tenderRefreshUntil=new Map(),TENDER_REFRESH_COOLDOWN=60000,TENDER_REFRESH_KEYS=450;
+function admitTenderRefresh(key,now=Date.now()){
+  if((tenderRefreshUntil.get(key)||0)>now)return false;
+  tenderRefreshUntil.delete(key);tenderRefreshUntil.set(key,now+TENDER_REFRESH_COOLDOWN);
+  if(tenderRefreshUntil.size>TENDER_REFRESH_KEYS)tenderRefreshUntil.delete(tenderRefreshUntil.keys().next().value);
+  return true;
+}
 // Order: saved recent awards, a saved search (refreshed behind the scenes when older than an hour), the live archive, then whatever was saved.
 async function searchTenders(env,p,ctx){
   const offset=Number(p.get('offset')||0),limit=Number(p.get('limit')),awards=p.get('status')==='awarded';
@@ -470,7 +479,7 @@ async function searchTenders(env,p,ctx){
   const key=searchKey(p),saved=await readCache(env,key);
   if(saved){const age=Date.now()-Date.parse(saved.updated);if(age<SEARCH_FRESH)return {...saved.data,mode:'saved copy',updated:saved.updated};
     // Up to a day old: answer now and renew the copy for the next visitor.
-    if(ctx&&age<86400000){ctx.waitUntil(tenderList(p).then(d=>d.results.some(r=>r.award_detail_unavailable)?null:saveSearch(env,key,{count:d.count,results:d.results})).catch(()=>{}));return {...saved.data,mode:'saved copy',updated:saved.updated}}}
+    if(ctx&&age<86400000){if(admitTenderRefresh(key))ctx.waitUntil(tenderList(p).then(d=>d.results.some(r=>r.award_detail_unavailable)?null:saveSearch(env,key,{count:d.count,results:d.results})).catch(()=>{}));return {...saved.data,mode:'saved copy',updated:saved.updated}}}
   // Very common words ("road") can take the archive longer than a visitor should wait. The full search then goes on behind the scenes,
   // and the last few months, which the archive answers quickly, are shown with a clear note.
   const narrow=ctx&&!awards&&p.get('q')&&!p.get('published_from')?new URLSearchParams(p):null;if(narrow)narrow.set('published_from',daysAgo(RECENT_MONTHS*30));
