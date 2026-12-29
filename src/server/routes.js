@@ -23,6 +23,12 @@ async function priorityDocument(env,id,method='GET',range=null){
 }
 // The same reusable raster illustration used for the on-page PNG. No remote image calls or database writes.
 async function cardArt(env,origin,r){try{const pic=cardIllustration(await images(env,origin),r);if(!pic||!env.ASSETS)return {data:'',etag:''};const res=await env.ASSETS.fetch(new Request(origin+pic.path));if(!res.ok)return {data:'',etag:''};const mime=res.headers.get('content-type')?.split(';')[0];if(!/^image\/(?:png|jpeg|webp)$/.test(mime||'')||Number(res.headers.get('content-length')||0)>400000)return {data:'',etag:''};const bytes=new Uint8Array(await res.arrayBuffer());if(bytes.length>400000)return {data:'',etag:''};let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));return {data:'data:'+mime+';base64,'+btoa(bin),etag:pic.path+(res.headers.get('etag')||'')};}catch{return {data:'',etag:''}}}
+// Policy documents: the years with their counts, and all documents of one year. Few rows (under 2,000), read by the index on group and date.
+async function policies(env,year){
+  const own="FROM records WHERE grp='d' AND kind='policy' AND same_as IS NULL",y=/^(19|20)\d\d$/.test(year||'')?Number(year):null;
+  const [a,b]=await env.DB.batch([env.DB.prepare("SELECT substr(date,1,4) y,dept,count(*) c "+own+" GROUP BY y,dept"),env.DB.prepare("SELECT id,dept,title,source "+own+" AND date>=?1 AND date<?2 ORDER BY dept,title LIMIT 500").bind(String(y||0),String((y||0)+1))]),by=new Map();
+  for(const r of a.results){const x=by.get(r.y)||by.set(r.y,{count:0,depts:new Set()}).get(r.y);x.count+=r.c;x.depts.add(canonDept(r.dept))}
+  return {years:[...by].filter(([k])=>/^\d{4}$/.test(k)).map(([k,x])=>({year:Number(k),count:x.count,departments:x.depts.size})).sort((p,q)=>q.year-p.year),year:y,results:y?b.results.map(r=>({id:r.id,department:canonDept(r.dept),title:unentity(r.title),source:r.source})):[]}}
 // Routes for this module; null lets the main handler continue.
 async function recordRoutes(req,env,u){
   const path=u.pathname;
@@ -38,6 +44,7 @@ async function recordRoutes(req,env,u){
     return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta',art.data),{headers})}
   if(path==='/api/documents-to-check')return storedJson(env,'to_check',300);
   if(path==='/api/sources')return json(sourceList(),200,3600);
+  if(path==='/api/policies')return json(await policies(env,u.searchParams.get('year')),200,900);
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
   if(path==='/api/deadlines')return json(await deadlines(env,u.searchParams),200,300);
   if(path==='/district'||path.startsWith('/district/'))return districtPage(u.origin,path.replace(/\/$/,''));
