@@ -10,16 +10,74 @@
     "நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள்"
    ],
    "what": [
-    "A letter to the Director General and Chief Engineers of the Highways Department. Its subject has not been seen.",
-    "நெடுஞ்சாலைத் துறையின் தலைமை இயக்குநர் மற்றும் தலைமைப் பொறியாளர்களுக்கான கடிதம். அதன் பொருள் இன்னும் தெரியவில்லை."
+    "A two-page letter to the Director General and Chief Engineers of the Highways Department, signed for the Principal Secretary.",
+    "நெடுஞ்சாலைத் துறையின் தலைமை இயக்குநர் மற்றும் தலைமைப் பொறியாளர்களுக்கான இரண்டு பக்கக் கடிதம்; முதன்மைச் செயலாளருக்காகக் கையொப்பமிடப்பட்டது."
    ],
    "seen": [
-    "A picture of part of the first page, sent to us. Where it was first shared is not known.",
-    "எங்களுக்கு அனுப்பப்பட்ட, முதல் பக்கத்தின் ஒரு பகுதியின் படம். முதலில் எங்கு பகிரப்பட்டது என்பது தெரியவில்லை."
+    "A scanned copy on Civil Engineering Hub, a private website.",
+    "Civil Engineering Hub என்ற தனியார் இணையதளத்தில் உள்ள ஸ்கேன் நகல்."
    ],
    "looked": [
     "The department’s 2026 order list on tn.gov.in, web and news search, and widely read public posts on X. The Highways Department’s own website did not open for us.",
     "tn.gov.in தளத்தில் துறையின் 2026 ஆணைப் பட்டியல், இணைய மற்றும் செய்தித் தேடல், பலர் படித்த X பொதுப் பதிவுகள். நெடுஞ்சாலைத் துறையின் சொந்த இணையதளம் எங்களுக்குத் திறக்கவில்லை."
+   ],
+   "checked": "2026-12-30",
+   "title": [
+    "Highways and Minor Ports Department - Improvement / strengthening of roads within Corporation, Municipality and Town Panchayat limits - Milling before resurfacing and prevention of increase in road levels - Instructions reiterated - Regarding.",
+    "நகர்ப்புறச் சாலைகளில் புதிய அடுக்கு போடும் முன் பழைய மேற்பரப்பைச் சுரண்டி எடுத்தல்; சாலை மட்டம் உயர்வதைத் தடுத்தல் – அறிவுறுத்தல்கள் மீண்டும் வலியுறுத்தல்"
+   ],
+   "says": [
+    [
+     "Mill the old surface to the required depth before resurfacing, so that the road level stays the same (page 1).",
+     "சாலை மட்டம் மாறாமல் இருக்க, புதிய அடுக்கு போடும் முன் பழைய மேற்பரப்பைத் தேவையான ஆழத்திற்குச் சுரண்டி எடுக்க வேண்டும் (பக்கம் 1)."
+    ],
+    [
+     "Where raising the level is technically necessary, such as flood-prone or low-lying stretches, the Chief Engineer must approve first, subject to court directions (page 2).",
+     "வெள்ளம் சூழும் அல்லது தாழ்வான பகுதிகள் போன்று மட்டத்தை உயர்த்துவது தொழில்நுட்ப ரீதியாகத் தேவைப்பட்டால், நீதிமன்ற உத்தரவுகளுக்கு உட்பட்டு, தலைமைப் பொறியாளரின் முன் ஒப்புதல் வேண்டும் (பக்கம் 2)."
+    ],
+    [
+     "The Board of Engineers is to issue a separate standard procedure for milling and resurfacing (page 2).",
+     "சுரண்டி எடுத்தல், புதிய அடுக்கு போடுதல் ஆகியவற்றுக்குப் பொறியாளர்கள் வாரியம் தனி நடைமுறையை வெளியிட வேண்டும் (பக்கம் 2)."
+    ],
+    [
+     "Officers must record road levels before and after the work, and a report on the action taken is to be sent to the Government (page 2).",
+     "பணிக்கு முன்னும் பின்னும் சாலை மட்டத்தை அலுவலர்கள் பதிவு செய்ய வேண்டும்; எடுத்த நடவடிக்கை குறித்த அறிக்கையை அரசுக்கு அனுப்ப வேண்டும் (பக்கம் 2)."
+    ]
+   ],
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/12/DocScanner-11-Dec-2026-07-50-pm.pdf",
+   "related": [
+    [
+     "doc-cma-road-milling-circular-2026-11-04",
+     "Circular of 4 November 2026 to corporations and municipalities on milling",
+     "மாநகராட்சி, நகராட்சிகளுக்கான 4 நவம்பர் 2026 சுற்றறிக்கை"
+    ],
+    [
+     "doc-gcc-press-release-842-2026-12-23",
+     "Chennai Corporation press release of 23 December 2026 on relaying 753 roads",
+     "753 சாலைகள் குறித்த சென்னை மாநகராட்சியின் 23 டிசம்பர் 2026 செய்தி வெளியீடு"
+    ]
+   ]
+  },
+  {
+   "id": "hwy-letter-5916-2021",
+   "ref": "Government Letter No. 5916/HN2/2021-1",
+   "find": "5916/HN2",
+   "date": "2021-05-12",
+   "dept": [
+    "Highways and Minor Ports",
+    "நெடுஞ்சாலைகள் மற்றும் சிறு துறைமுகங்கள்"
+   ],
+   "what": [
+    "Instructions on milling roads in towns and cities before resurfacing, as the letter of 26 October 2026 describes them. We have not seen this letter itself.",
+    "நகர்ப்புறச் சாலைகளில் புதிய அடுக்கு போடும் முன் பழைய மேற்பரப்பைச் சுரண்டி எடுப்பது குறித்த அறிவுறுத்தல்கள் என 26 அக்டோபர் 2026 கடிதம் குறிப்பிடுகிறது. இக்கடிதத்தை நாங்கள் பார்க்கவில்லை."
+   ],
+   "seen": [
+    "Named as the first reference in the letter of 26 October 2026.",
+    "26 அக்டோபர் 2026 கடிதத்தில் முதல் குறிப்பாகக் குறிப்பிடப்பட்டுள்ளது."
+   ],
+   "looked": [
+    "Our records from tn.gov.in.",
+    "tn.gov.in தளத்திலிருந்து பெற்ற எங்கள் பதிவுகள்."
    ],
    "checked": "2026-12-30"
   }
