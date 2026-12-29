@@ -33,11 +33,18 @@ let imageIndex=null,imageIndexAt=0;
 async function images(env,origin){if(imageIndex&&Date.now()-imageIndexAt<600000)return imageIndex;try{const r=await env.ASSETS.fetch(new Request(origin+'/images/index.json'));if(r.ok){imageIndex=await r.json();imageIndexAt=Date.now()}}catch{}return imageIndex||{topics:{},records:{}}}
 // Link previews need a PNG, JPEG or WebP; drawings are used on the page itself.
 async function previewImage(env,origin,r){const list=await images(env,origin),own=list.records?.[r.id||r.tender_id],topic=list.topics?.[topicOf(r)[0]],ok=x=>x?.path&&/\.(png|jpe?g|webp)$/i.test(x.path)&&x.width>=600;return ok(own)&&own.rev===(r.rev||revision(r))?own:ok(topic)?topic:null}
+// A district's page, or the list of districts, with its own title and description for search engines and link previews.
+function districtPage(origin,path){
+  const slug=path.slice(10),name=slug?placeOf(slug):null,url=origin+(name?'/district/'+slug:'/district');if(slug&&!name)return new Response(PAGE,{status:404,headers:{...PAGE_HEADERS,'cache-control':'no-store'}});
+  const heading=name?name+(/^The/.test(name)?'':' district')+': tenders, awards and government orders':'Public records by district',about=name?'Open tenders, recent contract awards, government orders and Gazette notices of '+name+(/^The/.test(name)?'':' district')+', each with its original source.':'Choose a district of Tamil Nadu to see its open tenders, contract awards and government orders.';let html=PAGE;
+  const put=(p,v)=>{html=html.replace(p,(_,a,b)=>a+attr(v)+b)};html=html.replace(/<title>[^<]*<\/title>/,()=>'<title>'+attr(heading)+' | Tamil Nadu Data Watch</title><link rel="canonical" href="'+attr(url)+'">');
+  put(/(<meta name="description" content=")[^"]*(")/,about);put(/(<meta property="og:title" content=")[^"]*(")/,heading);put(/(<meta property="og:description" content=")[^"]*(")/,about);put(/(<meta property="og:url" content=")[^"]*(")/,url);
+  return new Response(html,{headers:{...PAGE_HEADERS,'cache-control':'public, max-age=300'}})}
 const SITEMAP_SIZE=5000,xml=body=>new Response('<?xml version="1.0" encoding="UTF-8"?>'+body,{headers:{'content-type':'application/xml; charset=utf-8','cache-control':'public, max-age=21600','x-content-type-options':'nosniff'}});
 async function sitemap(env,origin,part){
   if(!part){const top=(await env.DB.prepare('SELECT max(n) m FROM records').first())?.m||0,pages=Math.ceil(top/SITEMAP_SIZE);return xml('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Array.from({length:pages},(_,i)=>'<sitemap><loc>'+origin+'/sitemap-'+(i+1)+'.xml</loc></sitemap>').join('')+'</sitemapindex>')}
   const {results}=await env.DB.prepare('SELECT id FROM records WHERE n>? AND n<=? AND same_as IS NULL').bind((part-1)*SITEMAP_SIZE,part*SITEMAP_SIZE).all();
-  return xml('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+(part===1?'<url><loc>'+origin+'/</loc></url>':'')+results.map(r=>'<url><loc>'+attr(origin+'/record/'+encodeURIComponent(r.id))+'</loc></url>').join('')+'</urlset>');
+  return xml('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+(part===1?'<url><loc>'+origin+'/</loc></url>'+['',...DISTRICTS.map(d=>'/'+placeSlug(d[0]))].map(s=>'<url><loc>'+origin+'/district'+s+'</loc></url>').join(''):'')+results.map(r=>'<url><loc>'+attr(origin+'/record/'+encodeURIComponent(r.id))+'</loc></url>').join('')+'</urlset>');
 }
 async function deadlines(env,p){
   const mode=p.get('mode')==='changed'?'changed':'closing',now=new Date(Date.now()+19800000).toISOString().slice(0,19),where=[],args=[];

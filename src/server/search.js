@@ -2,46 +2,6 @@
 // Two spellings are separated by |; the tender archive, which takes one, gets the first.
 const TAMIL_WORDS=Object.entries({'குடிநீர்':'water','நீர்':'water','தண்ணீர்':'water','பள்ளி':'school','கல்வி':'education','கல்லூரி':'college','மாணவ':'student','மருத்துவமனை':'hospital','மருத்துவ':'medical','சுகாதார':'health','சாலை':'road','நெடுஞ்சாலை':'highway','பால':'bridge','பேருந்து':'bus','போக்குவரத்து':'transport','விவசாய':'farmer','உழவர்':'farmer','வேளாண்':'agriculture','மீனவ':'fishermen','மீன்':'fisheries','வீட்டு':'housing','வீடு':'house','நில':'land','மின்':'electric','மின்சார':'electric','எரிசக்தி':'energy','வன':'forest','சுற்றுச்சூழல்':'environment','மகளிர்':'women','பெண்':'women','குழந்தை':'child','ஓய்வூதிய':'pension','நல':'welfare','நிதி':'fund','வரி':'tax','வெள்ள':'flood','வறட்சி':'drought','புயல்':'cyclone','தேர்தல்':'election','ஊராட்சி':'panchayat','நகராட்சி':'municipal','மாநகராட்சி':'corporation','கோயில்':'temple','கோவில்':'temple','திட்ட':'scheme','விதி':'rules','சட்ட':'act','ஆணை':'order','கட்டட':'building','கட்டிட':'building',
   'வருவாய்':'revenue','காவல்':'police','தொழிலாளர்':'labour','கைத்தறி':'handloom','நெசவாளர்':'weaver','கதர்':'khadi','சுற்றுலா':'tourism','விளையாட்டு':'sports','இளைஞர்':'youth','கூட்டுறவு':'co-operative|cooperative','பேரிடர்':'disaster','நிவாரண':'relief','மதுவிலக்கு':'prohibition','அறநிலைய':'endowment','உள்ளாட்சி':'local bodies','ஊரக':'rural','நகர்ப்புற':'urban','பேரூராட்சி':'town panchayat','நீதிமன்ற':'court','சிறை':'prison','பல்கலைக்கழக':'university','ஆசிரியர்':'teacher','செவிலியர்':'nurse','ஓட்டுநர்':'driver','ரயில்':'railway','இரயில்':'railway','கால்வாய்':'canal','பாசன':'irrigation','கழிவுநீர்':'sewerage','சந்தை':'market','மாற்றுத்திறனாளி':'differently abled','ஆதிதிராவிடர்':'adi dravidar','பிற்படுத்தப்பட்ட':'backward','சிறுபான்மை':'minorities','காப்பீடு':'insurance','காப்பீட்டு':'insurance','கடன்':'loan','திருமண':'marriage','எடுப்பு':'acquisition','கையகப்படுத்த':'acquisition','புறம்போக்கு':'poramboke','கனிம':'mineral','விதை':'seed','பயிர்':'crop','தோட்டக்கலை':'horticulture','மழை':'rain','சூரிய':'solar','நியமன':'appointment','விடுமுறை':'holiday','ஒப்பந்தப்புள்ளி':'tender','அரசிதழ்':'gazette','திரைப்பட':'film','ஆணைய':'commission','சட்டமன்ற':'legislative','சட்டப்பேரவை':'legislative assembly','மின்னணு':'electronic','பால்வள':'dairy','திட்டமிடல்':'planning','நிலுவை':'arrears','நிலக்கரி':'coal','நிலைய':'station'}).sort((a,b)=>b[0].length-a[0].length);
-// Districts as official subjects write them: the name first, then the usual English spelling, other spellings and former names, and Tamil word beginnings.
-// "Madras" alone is left out because it mostly means the High Court or an old Act.
-const DISTRICTS=`Ariyalur|ariyalur|அரியலூர
-Chengalpattu|chengalpattu|chengalpet|chengalpat|chingleput|செங்கல்பட்ட
-Chennai|chennai|madras city|corporation of madras|madras corporation|சென்னை
-Coimbatore|coimbatore|kovai|கோயம்புத்தூர|கோயமுத்தூர|கோவை
-Cuddalore|cuddalore|south arcot|கடலூர
-Dharmapuri|dharmapuri|தர்மபுரி|தருமபுரி
-Dindigul|dindigul|dindugal|dindugul|திண்டுக்கல
-Erode|erode|periyar district|ஈரோடு|ஈரோட்ட
-Kallakurichi|kallakurichi|kallakkurichi|கள்ளக்குறிச்சி
-Kancheepuram|kancheepuram|kanchipuram|kanchepuram|காஞ்சிபுர|காஞ்சீபுர
-Kanniyakumari|kanniyakumari|kanyakumari|kanniakumari|கன்னியாகுமரி
-Karur|karur|கரூர
-Krishnagiri|krishnagiri|கிருஷ்ணகிரி
-Madurai|madurai|மதுரை
-Mayiladuthurai|mayiladuthurai|மயிலாடுதுறை
-Nagapattinam|nagapattinam|nagappattinam|nagapatinam|நாகப்பட்டின
-Namakkal|namakkal|நாமக்கல
-Perambalur|perambalur|பெரம்பலூர
-Pudukkottai|pudukkottai|pudukottai|புதுக்கோட்டை
-Ramanathapuram|ramanathapuram|ramnad|ராமநாதபுர|இராமநாதபுர
-Ranipet|ranipet|ranipettai|ராணிப்பேட்டை|இராணிப்பேட்டை
-Salem|salem|சேலம்|சேலத்த
-Sivagangai|sivagangai|sivaganga|sivagangi|சிவகங்கை
-Tenkasi|tenkasi|thenkasi|தென்காசி
-Thanjavur|thanjavur|tanjore|tanjavur|தஞ்சாவூர|தஞ்சை
-The Nilgiris|nilgiris|nilgiri|நீலகிரி
-Theni|theni|தேனி
-Thoothukudi|thoothukudi|thoothukkudi|tuticorin|தூத்துக்குடி
-Tiruchirappalli|tiruchirappalli|tiruchirapalli|thiruchirappalli|thiruchirapalli|tiruchirapally|trichy|tiruchy|tiruchi|trichirappalli|திருச்சி
-Tirunelveli|tirunelveli|thirunelveli|nellai|திருநெல்வேலி|நெல்லை
-Tirupathur|tirupathur|tiruppathur|tirupattur|tiruppattur|thirupathur|thirupattur|thiruppathur|திருப்பத்தூர
-Tiruppur|tiruppur|tirupur|thiruppur|thirupur|திருப்பூர
-Tiruvallur|tiruvallur|thiruvallur|திருவள்ளூர
-Tiruvannamalai|tiruvannamalai|thiruvannamalai|திருவண்ணாமலை
-Tiruvarur|tiruvarur|thiruvarur|திருவாரூர
-Vellore|vellore|north arcot|வேலூர
-Villupuram|villupuram|viluppuram|vilupuram|விழுப்புர
-Virudhunagar|virudhunagar|virudunagar|விருதுநகர`.split('\n').map(l=>l.split('|'));
 // Other places whose name contains a district's name. Chinna Salem is a town in Kallakurichi district.
 const NOT_DISTRICT={Salem:['chinna salem']};
 const isTamil=w=>/[\u0b80-\u0bff]/.test(w);

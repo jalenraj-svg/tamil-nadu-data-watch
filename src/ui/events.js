@@ -1,5 +1,5 @@
 $('#correctionForm').onsubmit=async e=>{e.preventDefault();let b=$('#correctionSubmit');b.disabled=true;try{const result=await api('/api/corrections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({record:$('#correctionRef').value,description:$('#correctionDescription').value,evidence:$('#correctionEvidence').value,website:$('#correctionWebsite').value})});$('#correctionResult').textContent=tr('Received for review. Reference: ','மதிப்பாய்வுக்குப் பெறப்பட்டது. எண்: ')+result.id;e.target.reset()}catch(error){$('#correctionResult').textContent=error.message}finally{b.disabled=false}};
-$('#language').onclick=()=>{lang=lang==='ta'?'en':'ta';localStorage.setItem('tndw-lang',lang);applyLanguage();if(currentPage==='detail'){if(currentRecord)renderDetail()}else if(currentPage==='home')showHome();else if(currentPage==='insights')loadInsights();else if(currentPage==='sources')loadStatus();else if(currentPage==='coverage')loadCoverage();else if(currentPage==='priority')loadPriority();else if(browseViews.includes(currentPage))choose(currentPage,false,true)};
+$('#language').onclick=()=>{lang=lang==='ta'?'en':'ta';localStorage.setItem('tndw-lang',lang);applyLanguage();if(currentPage==='detail'){if(currentRecord)renderDetail()}else if(currentPage==='home')showHome();else if(currentPage==='insights')loadInsights();else if(currentPage==='districts')loadDistrict();else if(currentPage==='sources')loadStatus();else if(currentPage==='coverage')loadCoverage();else if(currentPage==='priority')loadPriority();else if(browseViews.includes(currentPage))choose(currentPage,false,true)};
 const clearFilters=()=>{HTMLFormElement.prototype.reset.call($('#filters'));for(const id of ['department','org'])$('#'+id).value='';showMode='7'};
 $('#filters').onsubmit=e=>{e.preventDefault();for(const i of $$('.combo input'))i.blur();searching=true;document.body.classList.add('searching');page=0;showMode=$('#show').value;history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'instant'})};
 $('#recordType').onchange=e=>choose(e.target.value);$('#show').onchange=()=>$('#filters').requestSubmit();
@@ -9,11 +9,15 @@ $('#gov').onchange=()=>{fillDates(currentPage);syncMore()};$('#more').onclick=()
 // One filter less, or other words, for the same list.
 function change(set){set();fillDates(currentPage,true);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse();$('#resultCount').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
 $('#reset').onclick=()=>{clearFilters();if(currentPage==='awards')$('#status').value='awarded';fillDates(currentPage);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse()};
+$('#placeForm').onsubmit=e=>e.preventDefault();$('#placeChoice').onchange=e=>{if(e.target.value)openPlace(e.target.value)};
 $('#searchForm').onsubmit=e=>{e.preventDefault();clearFilters();$('#query').value=$('#globalSearch').value;searching=true;choose(/^[0-9]{4}_[A-Za-z0-9]+_[0-9]+/i.test($('#globalSearch').value.trim())?'tenders':'all')};
 $('#csv').onclick=e=>download('csv',e.target);$('#json').onclick=e=>download('json',e.target);
 $('#digest').onclick=()=>copyText(shown.slice(0,12).map(r=>shorten(title(r),200)+'\n'+(r.ref||r.tender_id)+' · '+niceDate(dateOf(r))+(value(r)!=null?' · '+amountLabel(r)+': '+exact(value(r)):'')+(listVerified(r)?'\n'+listVerified(r):'')+'\n'+shareUrl(r)).join('\n\n')||tr('No records found','பதிவுகள் இல்லை'));
 document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!el||el.disabled)return;
   if(el.dataset.record){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();detail(el.dataset.record,el.dataset.kind)}
+  else if(el.dataset.place!==undefined){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();openPlace(el.dataset.place)}
+  else if(el.dataset.placelist){clearFilters();searching=true;fillChoices(el.dataset.placelist);$('#district').value=currentPlace;choose(el.dataset.placelist)}
+  else if(el.dataset.view==='districts')openPlace(keptPlace());
   else if(el.dataset.view){const back=el.classList.contains('back')&&el.dataset.view===lastBrowse;if(!back){searching=false;clearFilters()}else searching=!!$('#query').value;choose(el.dataset.view,true,back)}
   else if(el.dataset.more){searching=true;choose(el.dataset.more)}
   else if(el.dataset.drop)change(()=>{if(el.dataset.drop==='show')showMode=$('#show').value='';else $('#'+el.dataset.drop).value='';if(el.dataset.drop==='year')$('#month').value=''})
@@ -24,6 +28,7 @@ let embedded=$('#recordData');
 async function route(){
   const m=location.pathname.match(/^\/record\/(tender\/)?(.+)$/),p=new URLSearchParams(location.search);
   if(m){if(embedded){const x=JSON.parse(embedded.textContent);embedded.remove();embedded=null;currentRecord=x.record;currentKind=x.kind;choose('detail',false);return renderDetail()}return detail(decodeURIComponent(m[2]),m[1]?'tender':'go',false)}
+  const at=location.pathname.match(/^\/district(?:\/([a-z-]+))?\/?$/);if(at)return openPlace(at[1]?placeOf(at[1]):null,false);
   if(p.get('record'))return detail(p.get('record'),p.get('type')||'go',false);
   const view=[...browseViews,'coverage','insights','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';
   if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view))await loadHome();clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);fillChoices(view);

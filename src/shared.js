@@ -228,3 +228,53 @@ function infographic(r,ta=false,art=''){
     +one((ta?'அசல் ஆவணத்தைச் சரிபார்க்கவும்':'Check the original record')+' · '+(tender?'TN eProcurement via Reclaim Chennai · ':'')+'tamil-nadu-data-watch.tndatawatch.workers.dev',540,foot+74,1000,21,'#ffe9a0',600,mid);
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 '+(foot+100)+'" width="1080" height="'+(foot+100)+'" font-family=\''+font+'\' role="img" aria-label="'+svgText(story.title)+'">'+body+'</svg>';
 }
+// Districts as official subjects write them: the name first, then the usual English spelling, other spellings and former names, and Tamil word beginnings.
+// "Madras" alone is left out because it mostly means the High Court or an old Act.
+const DISTRICTS=`Ariyalur|ariyalur|அரியலூர
+Chengalpattu|chengalpattu|chengalpet|chengalpat|chingleput|செங்கல்பட்ட
+Chennai|chennai|madras city|corporation of madras|madras corporation|சென்னை
+Coimbatore|coimbatore|kovai|கோயம்புத்தூர|கோயமுத்தூர|கோவை
+Cuddalore|cuddalore|south arcot|கடலூர
+Dharmapuri|dharmapuri|தர்மபுரி|தருமபுரி
+Dindigul|dindigul|dindugal|dindugul|திண்டுக்கல
+Erode|erode|periyar district|ஈரோடு|ஈரோட்ட
+Kallakurichi|kallakurichi|kallakkurichi|கள்ளக்குறிச்சி
+Kancheepuram|kancheepuram|kanchipuram|kanchepuram|காஞ்சிபுர|காஞ்சீபுர
+Kanniyakumari|kanniyakumari|kanyakumari|kanniakumari|கன்னியாகுமரி
+Karur|karur|கரூர
+Krishnagiri|krishnagiri|கிருஷ்ணகிரி
+Madurai|madurai|மதுரை
+Mayiladuthurai|mayiladuthurai|மயிலாடுதுறை
+Nagapattinam|nagapattinam|nagappattinam|nagapatinam|நாகப்பட்டின
+Namakkal|namakkal|நாமக்கல
+Perambalur|perambalur|பெரம்பலூர
+Pudukkottai|pudukkottai|pudukottai|புதுக்கோட்டை
+Ramanathapuram|ramanathapuram|ramnad|ராமநாதபுர|இராமநாதபுர
+Ranipet|ranipet|ranipettai|ராணிப்பேட்டை|இராணிப்பேட்டை
+Salem|salem|சேலம்|சேலத்த
+Sivagangai|sivagangai|sivaganga|sivagangi|சிவகங்கை
+Tenkasi|tenkasi|thenkasi|தென்காசி
+Thanjavur|thanjavur|tanjore|tanjavur|தஞ்சாவூர|தஞ்சை
+The Nilgiris|nilgiris|nilgiri|நீலகிரி
+Theni|theni|தேனி
+Thoothukudi|thoothukudi|thoothukkudi|tuticorin|தூத்துக்குடி
+Tiruchirappalli|tiruchirappalli|tiruchirapalli|thiruchirappalli|thiruchirapalli|tiruchirapally|trichy|tiruchy|tiruchi|trichirappalli|திருச்சி
+Tirunelveli|tirunelveli|thirunelveli|nellai|திருநெல்வேலி|நெல்லை
+Tirupathur|tirupathur|tiruppathur|tirupattur|tiruppattur|thirupathur|thirupattur|thiruppathur|திருப்பத்தூர
+Tiruppur|tiruppur|tirupur|thiruppur|thirupur|திருப்பூர
+Tiruvallur|tiruvallur|thiruvallur|திருவள்ளூர
+Tiruvannamalai|tiruvannamalai|thiruvannamalai|திருவண்ணாமலை
+Tiruvarur|tiruvarur|thiruvarur|திருவாரூர
+Vellore|vellore|north arcot|வேலூர
+Villupuram|villupuram|viluppuram|vilupuram|விழுப்புர
+Virudhunagar|virudhunagar|virudunagar|விருதுநகர`.split('\n').map(l=>l.split('|'));
+// The page address of a district: /district/salem, /district/nilgiris.
+const placeSlug=n=>String(n).toLowerCase().replace(/^the /,'').replace(/[^a-z]+/g,'-'),placeOf=slug=>DISTRICTS.find(d=>placeSlug(d[0])===slug)?.[0]||null;
+// District names in a text, in the order in which they stand there. A road named after a town ("Salem main road") is not a place.
+const LATIN=DISTRICTS.map(d=>[d[0],new RegExp('(?<![a-z])(?:'+d.slice(1).filter(s=>/^[a-z]/.test(s)).join('|')+')(?![a-z])(?!\\s+(?:main\\s+)?(?:road|rd|salai|highway|bypass)\\b)','gi')]);
+const placesIn=s=>LATIN.flatMap(([n,re])=>[...String(s||'').replace(/chinna salem/gi,'').matchAll(re)].map(m=>[m.index,n])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
+// Is a tender of this district? The office that invited it decides, from the smallest unit up. Zones, regions and circles cover several districts
+// and decide nothing. Only when no office names a district does the place of work or the title count, and then only if it names this one alone.
+function ofDistrict(t,name){
+  for(const o of [...(t.organisation_path||[])].reverse()){if(/\b(zone|region|circle|division)\b/i.test(o))continue;const at=placesIn(o).at(-1);if(at)return at===name}
+  const at=new Set(placesIn((t.location||'')+' | '+(t.title||'')));return at.size===1&&at.has(name)}

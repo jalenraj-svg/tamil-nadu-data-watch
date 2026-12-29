@@ -86,7 +86,7 @@ assert.equal(new Set(all).size,all.length);assert.equal(all.length,count("grp='o
 // Government filter: whole terms, changeover day excluded, every party handled by the same rule.
 assert.equal((await search('group=orders&gov=tvk&limit=1')).count,count("grp='o' AND same_as IS NULL AND date>'2026-05-10'"));assert.equal((await search('group=orders&gov=dmk&limit=1')).count,count("grp='o' AND same_as IS NULL AND ((date>'2021-05-07' AND date<'2026-05-10') OR (date>'2006-05-13' AND date<'2011-05-16'))"));assert.equal((await search('group=orders&gov=nobody')).count,0);
 // Tamil search words, as readers type them, also look for the English word of official subjects; the last line has older words that must keep theirs.
-{const {default:vm}=await import('node:vm'),c=vm.createContext({str:x=>String(x??'')});vm.runInContext(fs.readFileSync('src/server/search.js','utf8')+';globalThis.t={ftsQuery,englishQuery}',c);
+{const {default:vm}=await import('node:vm'),c=vm.createContext({str:x=>String(x??'')});vm.runInContext(fs.readFileSync('src/shared.js','utf8')+fs.readFileSync('src/server/search.js','utf8')+';globalThis.t={ftsQuery,englishQuery}',c);
   const words=`வருவாய்த்துறை:revenue|காவல்துறை:police|தொழிலாளர்கள்:labour|கைத்தறித்துறை:handloom|நெசவாளர்கள்:weaver|கதர்:khadi|சுற்றுலாத்துறை:tourism|விளையாட்டுத்:sports|இளைஞர்கள்:youth|கூட்டுறவுச்:co-operative,cooperative
 பேரிடர்:disaster|நிவாரணம்:relief|மதுவிலக்கு:prohibition|அறநிலையத்துறை:endowment|உள்ளாட்சிகள்:local bodies|ஊரகம்:rural|நகர்ப்புறம்:urban|பேரூராட்சிகள்:town panchayat|நீதிமன்றம்:court|சிறைச்சாலை:prison
 பல்கலைக்கழகம்:university|ஆசிரியர்கள்:teacher|செவிலியர்கள்:nurse|ஓட்டுநர்கள்:driver|ரயில்வே:railway|இரயில்வே:railway|கால்வாய்கள்:canal|பாசனம்:irrigation|கழிவுநீர்:sewerage|சந்தைகள்:market
