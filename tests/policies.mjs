@@ -22,4 +22,7 @@ const g=JSON.parse(JSON.stringify(t.policyDepartments([{department:'Water',title
 const art=vm.runInContext('DEPT_ART',u);assert.equal(Object.keys(art).length,38);
 for(const [name,[file,en,ta]] of Object.entries(art)){const size=fs.statSync('public/departments/'+file+'.webp').size;assert.ok(size<200_000,file+' is '+size+' bytes');assert.ok(en&&/[\u0B80-\u0BFF]/.test(ta),name)}
 assert.equal(fs.readdirSync('public/departments').length,38);
+// Every district has its own name board, a small local file.
+const names=vm.runInContext('DISTRICTS.map(d=>placeSlug(d[0]))',u);assert.equal(names.length,38);
+for(const n of names)assert.ok(fs.statSync('public/district-boards/'+n+'.webp').size<100_000,n);assert.equal(fs.readdirSync('public/district-boards').length,38);
 console.log('Policy document checks passed');
