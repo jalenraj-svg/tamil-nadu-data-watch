@@ -112,6 +112,8 @@ def visit(browser, lang, size, axe):
 
     def next_page():
         page.locator('[data-page="1"]').click(timeout=8000)
+        page.wait_for_timeout(300)
+        page.wait_for_function("!document.querySelector('#records .skeleton')", timeout=30000)
     step('search: next page', next_page)
 
     def deep():
