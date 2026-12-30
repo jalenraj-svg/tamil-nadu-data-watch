@@ -33,7 +33,7 @@ async function seedJobs(env){
 // What became of watched tenders: how many months of invitations are looked at, and the days between two passes.
 const OUTCOMES={cancelled:[3,1],awarded:[7,7]},OUTCOME_FROM='2026-10';
 const monthBefore=(m,n=1)=>{const d=new Date(m+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-n);return d.toISOString().slice(0,7)};
-// Switched off: the address and layout of the portal's circulars page have to be confirmed first. Expected form: dept=>address.
+// Owner activation only. The directory links selected departments, not every department.
 const CIRCULARS=null;
 async function digest(text){const h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(text));return [...new Uint8Array(h)].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('')}
 const AGENT='TamilNaduDataWatch/1.0 (public-interest records explorer)';
@@ -84,8 +84,46 @@ function parseDocs(html,url,dept,year){
   if(!listed&&html.length>200&&!/document\.php|dep_id|go-list/i.test(html))throw Error('Not the expected list page');
   return {records:out,listed,skipped};
 }
-// Circulars are expected in the same blocks as orders. A file already stored as an order keeps its address and is not stored again.
-function parseCirculars(html,url,dept){const p=parseGoPage(html,dept,thisYear());return {...p,records:p.records.filter(r=>/\.pdf/i.test(r.source)).map(r=>({...r,archive:url,kind:r.kind==='go'?'go':'circular'}))}}
+// The portal also lists notifications and forms. A navigation year is not a document date.
+function parseCirculars(html,url,dept){
+  const page=html.replace(/<!--[\s\S]*?-->/g,'');
+  const p=parseGoPage(page,dept,thisYear()),records=[],seen=new Set(),years=new Set();
+  for(const r of p.records){
+    if(!/\.pdf(?:$|[?#])/i.test(r.source)){p.skipped++;continue}
+    records.push({...r,archive:url,kind:r.kind==='go'?'go':'circular'});
+    seen.add(linkKey(r.source));
+  }
+  for(const m of page.matchAll(/<a\b[^>]*?\shref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
+    const label=plain(m[2]);
+    if(!/^(19|20)\d\d$/.test(label))continue;
+    const href=allowedLink(unentity(m[1]),url);if(!href)continue;
+    const u=new URL(href);
+    if(u.origin===new URL(url).origin&&u.pathname==='/circular_and_notifications.php'&&
+      u.searchParams.get('dep_id')===btoa(String(dept))&&u.searchParams.get('year')===btoa(label))years.add(+label);
+  }
+  // Match the department document icon and its own link, never the unrelated PDF in the header.
+  for(const m of page.matchAll(/<img\b[^>]*\bsrc\s*=\s*["'][^"']*\/department_doc\.png["'][^>]*>\s*<a\b[^>]*?\shref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
+    p.listed++;
+    const source=allowedLink(unentity(m[1]),url),title=plain(m[2]),path=pdfPath(source);
+    if(!/^\/(?:cms_migrated\/)?document\/circular\//i.test(path)||!officialLink(source)||!title){p.skipped++;continue}
+    const key=linkKey(source);
+    if(seen.has(key)){p.repeated++;continue}
+    seen.add(key);
+    records.push({id:'doc-circular-'+slug(docName(source)).slice(0,70)+'-'+revision({source:key}),
+      grp:'d',kind:'circular',ref:'',date:'',title,dept:DEPTS[dept]||'Not stated',source,archive:url,origin:'portal'});
+  }
+  if(!p.listed&&!/No Data Found for current Year/i.test(page))throw Error('Unexpected circular list layout');
+  return {...p,records,years:[...years]};
+}
+async function storeCirculars(env,p){
+  const documents=p.records.filter(r=>r.grp==='d');
+  const existing=await sameFiles(env,documents);
+  const orders=new Set(existing.filter(r=>r.grp==='o').map(r=>linkKey(r.source)));
+  const rows=p.records.filter(r=>r.grp!=='d'||!orders.has(linkKey(r.source)));
+  const stats=await storeRecords(env,rows);
+  return {stats,writes:stats.writes,listed:p.listed,stored:rows.length,
+    note:{skipped:p.skipped,repeated:p.repeated,alreadyListed:p.records.length-rows.length,years:p.years}};
+}
 // The parts of the ordinary issues of one year, one issue at each step, newest first. The note keeps the place and, for each issue, its hash,
 // the parts stored and the parts left out. A later pass ends after four unchanged issues, unless a page could not be read before.
 async function readIssueParts(env,j){

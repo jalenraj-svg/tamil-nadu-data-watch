@@ -60,7 +60,7 @@ const JOBS={
   },
   async circular(env,j){
     const url=CIRCULARS(j.part),html=await (await fetchSource(url,12000)).text(),p=parseCirculars(html,url,j.part);if(!p.records.length&&(p.listed||j.stored))throw Error('No readable circulars; earlier records kept');
-    const s=await storeRecords(env,p.records);return {bytes:html.length*1.5,stats:s,writes:s.writes,listed:p.listed,stored:p.records.length,due:later(7*DAY)};
+    return {bytes:html.length*1.5,...await storeCirculars(env,p),due:later(7*DAY)};
   },
   async go(env,j){
     const html=await (await fetchSource(goPage(j.part,j.year),12000)).text(),from=html.indexOf('go-list'),hash=await digest(html.slice(Math.max(0,from)));
