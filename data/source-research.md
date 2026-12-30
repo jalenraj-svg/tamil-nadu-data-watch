@@ -151,3 +151,9 @@ The owner asked for every usable source to be added. The 220 contracts with firm
 - Not in the official order or document lists we collect, seen only as copies on Civil Engineering Hub and listed under "Documents we are looking for": Schedule of Rates 2026–27 and 2025–26, Finance G.O. 07/2026 and 267/2025, Highways G.O. 140/2013.
 - Older editions of the rate books are on official sites (Highways 2021–22 on tnhighways.tn.gov.in, Water Resources 2022–23 on wrd.tn.gov.in). Those sites timed out from GitHub runners. Not yet added as records.
 - cms.tn.gov.in: our records hold 11,287 documents linked from the government's public lists. No public catalogue of files outside those lists was found; file names are never guessed.
+
+## Checks of 30 December 2026 (evening)
+- #47, first run of policy notes, budgets and charters: 507 lists read, 978 entries listed, 975 documents stored. The difference of 3 (Highways 2016: 2, Public 2024: 1) is the same file listed twice; the parser keeps one. No stored document lacks a title or year and no address repeats.
+- #50, from GitHub's runners: financedept, tnuhdb, cla, mrb (go_2025) and tcp (gos) timed out; tnarchives fails certificate checking. None is collected.
+- #48, circulars: the collector and its test exist but stay off until the address of the portal's circulars page is confirmed. The page could not be opened from here.
+- #148, cms.tn.gov.in: see the note on rate books above.
