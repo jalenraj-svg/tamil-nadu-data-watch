@@ -1,17 +1,16 @@
-# Temporary: document links on the sub-pages of one site, within its robots rules. Nothing is saved.
-import urllib.request, urllib.robotparser, re, html, time, urllib.parse
+# Temporary: one freely licensed photograph, small, to check a drawing against. Printed, not saved.
+import urllib.request, urllib.parse, json, base64
 UA={'User-Agent':'TamilNaduDataWatch/1.0 (+https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}
-B='https://civilengghub.in/'
-def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read().decode('utf8','replace')
-rp=urllib.robotparser.RobotFileParser(); rp.parse(get(B+'robots.txt').splitlines())
-home=get(B); seen=set(re.findall(r'href=["\']([^"\']+\.pdf)',home,re.I))
-pages={urllib.parse.urljoin(B,h) for h in re.findall(r'href=["\']([^"\'#]+)',home) if re.search(r'subcode|buildings|corporation|rural|subbutton|hrs|management|services',h,re.I)}
-print('OUT| home pdfs',len(seen),'subpages',len(pages))
-for p in sorted(pages):
-    if not rp.can_fetch(UA['User-Agent'],p): print('OUT| refused',p); continue
-    try: s=get(p)
-    except Exception as e: print('OUT|',p,'ERR',str(e)[:80]); continue
-    n=[(h,t) for h,t in re.findall(r'<a[^>]+href=["\']([^"\']+\.pdf)["\'][^>]*>(.*?)</a>',s,re.I|re.S) if h not in seen]
-    print('OUT| PAGE',p,len(n))
-    for h,t in n: seen.add(h); print('OUT|  ',re.sub(r'\s+',' ',html.unescape(re.sub('<[^>]+>',' ',t))).strip()[:90],'|',h.split('uploads/')[-1])
-    time.sleep(1)
+def get(u): return urllib.request.urlopen(urllib.request.Request(u,headers=UA),timeout=60).read()
+q=urllib.parse.urlencode({'action':'query','generator':'search','gsrsearch':'Chennai Marina lighthouse filetype:bitmap','gsrnamespace':6,'gsrlimit':8,'prop':'imageinfo','iiprop':'url|extmetadata','iiurlwidth':330,'format':'json'})
+p=sorted(json.loads(get('https://commons.wikimedia.org/w/api.php?'+q))['query']['pages'].values(),key=lambda x:x.get('index',0))
+n=0
+for x in p:
+    i=x['imageinfo'][0]; t=x['title']
+    if 'lighthouse' not in t.lower() and 'light house' not in t.lower(): continue
+    print('OUT|T',n,t,i['extmetadata'].get('LicenseShortName',{}).get('value'))
+    try: b=base64.b64encode(get(i['thumburl'])).decode()
+    except Exception as e: print('OUT|E',str(e)[:80]); continue
+    for k in range(0,len(b),3000): print('OUT|B',n,b[k:k+3000])
+    n+=1
+    if n==3: break
