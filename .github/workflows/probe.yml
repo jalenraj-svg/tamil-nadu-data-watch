@@ -1,38 +1,21 @@
-# Temporary test: can the Parliament question lists be read from here? Not merged.
+# Temporary: first run of the Parliament collector. Not merged.
 name: Parliament probe
 on:
   push:
     branches: [claude/parliament-probe]
-permissions: {}
+permissions:
+  contents: write
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 60
     steps:
+      - uses: actions/checkout@v7
+      - run: command -v pdftotext || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+      - run: MOST_PDFS=1500 python3 scripts/parliament-questions.py
       - run: |
-          cat > p.py <<'P'
-          import urllib.request, urllib.parse
-          A={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}
-          def get(u,n=1500):
-              print('=====',u)
-              try:
-                  with urllib.request.urlopen(urllib.request.Request(u,headers=A),timeout=40) as r: print(r.status,r.headers.get('content-type')); print(r.read(n).decode('utf8','replace'))
-              except Exception as e: print('ERR',str(e)[:200])
-          import json,time
-          def j(u):
-              t=time.time()
-              with urllib.request.urlopen(urllib.request.Request(u,headers=A),timeout=90) as r: b=r.read()
-              print(u,len(b),'bytes',round(time.time()-t,1),'s'); return json.loads(b)
-          for n in (271,272,273):
-              try:
-                  d=j('https://rsdoc.nic.in/Question/Search_Questions?whereclause=ses_no%3D'+str(n)); print(n,len(d),sorted({x['ans_date'] for x in d})[:2],max([x['ans_date'].split('.')[::-1] for x in d],default=None))
-                  for x in d:
-                      if x['qno']==952 and x['ans_date']=='29.12.2026': print(x['qtype'],x['qtitle'],x['files'])
-              except Exception as e: print(n,'ERR',str(e)[:200])
-          for n in (8,9,10):
-              try:
-                  d=j('https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=18&sessionNumber=%d&pageNo=1&locale=en&pageSize=100'%n)
-                  q=d[0]['listOfQuestions']; print(n,{k:v for k,v in d[0].items() if k!='listOfQuestions'},len(q),q[:1] and (q[0]['date'],q[0]['quesNo']))
-              except Exception as e: print(n,'ERR',str(e)[:200])
-          P
-          python3 p.py
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add public/data/parliament data/parliament-checked.json
+          git commit -qm "First set of Parliament questions"
+          git push -q origin HEAD:claude/parliament-probe
