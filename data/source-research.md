@@ -128,3 +128,8 @@ An [older list](https://financesone.worldbank.org/contract-awards-in-investment-
 - **A bid is not an award.** In tender 2024_TWAD_411238_1 the winner quoted ₹129.46 crore and the award is ₹112.80 crore, against an estimate of ₹97.30 crore.
 - **Evaluation papers** are often marked "released": the file is no longer offered, but its text can still be read. Papers marked "lost" have neither here.
 - **Left out on purpose** from the Gazette parts: name changes and private notices (Part VI, Section 4), appointments of named people (Part I), and parts whose subject says nothing beyond its weekly heading.
+
+## Parliament question lists (added 30 December 2026)
+
+Rajya Sabha (`rsdoc.nic.in`) and Lok Sabha (`sansad.in`) publish their question lists as open JSON; neither site has a `robots.txt`.
+`scripts/parliament-questions.py` keeps the subject, ministry, date, number and official PDF link of questions that mention Tamil Nadu. No names, no figures.
