@@ -2,7 +2,9 @@
 // The longer list is searched by the database, not unpacked here, so a request stays far below the free processor time.
 async function waitingSource(env,id){
   const d=(await readCache(env,'priority'))?.data,r=[...(d?.results||[]),...(d?.sanctions||[])].find(x=>x.id===id);if(r)return r.source;
-  return (await env.DB.prepare("SELECT r.source FROM source_cache c CROSS JOIN records r ON r.id=?1 WHERE c.name='to_check' AND instr(c.body,?2)>0").bind(id,'"id":'+JSON.stringify(id)+',').first())?.source}
+  return (await env.DB.prepare("SELECT r.source FROM source_cache c CROSS JOIN records r ON r.id=?1 WHERE c.name='to_check' AND instr(c.body,?2)>0").bind(id,'"id":'+JSON.stringify(id)+',').first())?.source
+    // And an order whose contributor reading still has to be compared with the official file.
+    ||(await env.DB.prepare("SELECT source FROM records WHERE id=?1 AND json_extract(extra,'$.story.partner')=1 AND json_extract(extra,'$.story.checked') IS NULL").bind(id).first())?.source}
 const PDF_MOST=15e6;
 // One range from the start or the middle of a file, so that a very large document need not be fetched whole.
 const onePart=h=>{const m=/^bytes=(\d{1,10})-(\d{1,10})$/.exec(h||'');return m&&+m[2]>=+m[1]&&m[2]-m[1]<PDF_MOST?m[0]:null};
