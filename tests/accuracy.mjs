@@ -77,6 +77,13 @@ const add=(id,x)=>{const r={...order(id,'G.O.(Ms)No.1','Old row','2024-01-01'),a
 add('o1',{title:'Works at a cost of Rs.87.74 cre - Administrative Sanction',amount:87.74});add('o2',{ref:'அரசாணை (நிலை) எண். 166',kind:'letter',go_key:null,title:'சட்டத்துறை',dept:'Law'});
 add('o3',{ref:'G.O.(Rt) No.15',go_key:'rt-15-2024',title:posts,ukey:'a'});add('o4',{ref:'G.O.(Ms) No.15',go_key:'ms-15-2024',title:posts,ukey:'b'});add('o5',{ref:'G.O 7',go_key:'x-7-2024',title:posts,date:'2024'});add('o6',{ref:'G.O 7',go_key:'x-7-2024',title:posts,date:'2024-03-01'});
 add('g1',{grp:'g',kind:'extraordinary',go_ref:'G.O. Ms. No. 4, Finance, 6th January 2024, Thiruvalluvar Aandu-2055.',go_key:'ms-4-2055'});add('g2',{grp:'g',kind:'extraordinary',go_ref:'Notification '.repeat(24).slice(0,300).padEnd(300,'x'),go_key:'ms-74-2024'});
+// #163: the list is unchanged, but the parser now understands the unit.
+const reread=()=>order('reread','G.O.(Ms) No.910','Sanction of Rs.2.90/- lakh for settlement of bills','2015-03-02',{amount:290000});
+add('reread',{...reread(),amount:2.9});
+assert.equal((await f.storeRecords(env,[reread()])).updated,1);
+assert.equal(one("SELECT amount FROM records WHERE id='reread'").amount,290000);
+assert.deepEqual(JSON.parse(one("SELECT before FROM revisions WHERE record_id='reread'").before),{amount:2.9});
+assert.equal((await f.storeRecords(env,[reread()])).writes,0);
 const total=one('SELECT count(*) c FROM records').c,facts=()=>JSON.stringify(sql.prepare('SELECT id,ref,dept,title,date,source,archive,go_ref,added_at,changed_at FROM records ORDER BY n').all()),was=facts();
 let at=0,done=false,writes=0;while(!done){const r=await f.recheckRecords(env,at,4);at=r.next;done=r.done;writes+=r.writes}
 assert.ok(writes>0);assert.equal(facts(),was,'official facts are untouched');assert.equal(one('SELECT count(*) c FROM records').c,total);const get=(id,k)=>one('SELECT '+k+' v FROM records WHERE id=?',id).v;

@@ -5,10 +5,11 @@ const DAY=86400000;
 function nextNight(minutes=0){const d=new Date();d.setUTCHours(18,31+minutes,0,0);if(d.getTime()<=Date.now())d.setTime(d.getTime()+DAY);return d.toISOString()}
 const nextDue=year=>year>=thisYear()?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
-// A new date in the name of the recheck job lets better rules for amounts read all stored subjects once more.
+// Reuse the same job and its write allowance when the subject reader changes.
+const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=1;
 // Creates every known job once. Safe to repeat each night; it also opens the new year on 1 January.
 async function seedJobs(env){
-  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],['recheck:2026-12-30','recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
+  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],[RECHECK_JOB,'recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
   for(const d of Object.keys(DEPTS))rows.push(['go:'+d+':'+y,'go',d,DEPTS[d],y,0,now]);
   for(let g=y;g>=GAZETTE_FIRST_YEAR;g--)for(const k of ['extraordinary','ordinary'])rows.push([k+':'+g,k,null,null,g,g===y?0:1,now]);
   // The 2,000 tenders closing soonest come first. The others take turns with the older orders: a changed deadline is noticed only once a tender is known.
@@ -23,6 +24,10 @@ async function seedJobs(env){
   await env.DB.prepare("UPDATE jobs SET prio=1 WHERE kind='watch' AND prio>1").run();
   // Jobs for the parts of older years rest: those years are complete. Nothing is written once they do.
   await env.DB.prepare("UPDATE jobs SET due='9999-01-01T00:00:00.000Z' WHERE kind='parts' AND year<?1 AND due<'9999'").bind(y-1).run();
+  // An older completed pass may already exist. Never disturb a running pass or a retry.
+  await env.DB.prepare(`UPDATE jobs SET due=?1 WHERE name=?2 AND done_at IS NOT NULL AND error IS NULL
+    AND due>?1 AND coalesce(json_extract(note,'$.next'),0)=0
+    AND coalesce(json_extract(note,'$.amountRules'),0)<?3`).bind(now,RECHECK_JOB,AMOUNT_RULES).run();
   return addJobs(env,rows);
 }
 // What became of watched tenders: how many months of invitations are looked at, and the days between two passes.

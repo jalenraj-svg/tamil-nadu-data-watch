@@ -3,6 +3,8 @@ const STORED='n,id,grp,kind,ref,dept,title,date,amount,amb,source,go_ref,archive
 // Columns of the search table: naming one in an update writes its entry again.
 const TEXTS=['ref','dept','title','go_ref'];
 const FACTS=['ref','dept','title','date','source','go_ref'];
+const PORTAL_ORDER_FIELDS=[...FACTS,'amount','amb'];
+const portalOrder=r=>r.origin==='portal'&&r.grp==='o'&&(r.kind==='go'||r.kind==='letter');
 const written=rs=>(Array.isArray(rs)?rs:[rs]).reduce((n,r)=>n+(r?.meta?.rows_written||0),0);
 // Official identity of an order: department, series, number and exact date. The database keeps it unique.
 const orderKey=r=>r.go_key&&!r.go_key.startsWith('x-')&&/^\d{4}-\d{2}-\d{2}$/.test(r.date)?slug(canonDept(r.dept))+'|'+r.go_key+'|'+r.date:null;
@@ -108,7 +110,10 @@ async function storeRecords(env,records,again=false){
     // One file listed for two different orders: the second order gets its own address.
     if(e&&r.alt&&e.archive!==r.archive&&e.origin!=='index'&&(r.ownAlt?apart(e,r):e.ref!==r.ref||e.date!==r.date)){r.id+='-'+r.alt;e=byId.get(r.id)}
     if(e&&!same){
-      const own=e.archive===r.archive||e.origin==='index',diff=own&&!e.same_as?(isThird(r)?[...FACTS,'amount']:FACTS).filter(k=>differs(k,e[k],r[k])):[];
+      // The portal parser can recover a unit even when the official wording is unchanged.
+      const fields=portalOrder(r)&&Object.hasOwn(r,'amount')
+        ?PORTAL_ORDER_FIELDS:isThird(r)?[...FACTS,'amount']:FACTS;
+      const own=e.archive===r.archive||e.origin==='index',diff=own&&!e.same_as?fields.filter(k=>differs(k,e[k],r[k])):[];
       if(!diff.length){stats.unchanged++;continue}
       stats.updated++;changed.push(r);r.touch=(TEXTS.some(k=>differs(k,e[k],r[k]))?1:0)+(isThird(r)||['dept','date','go_key'].some(k=>(e[k]??null)!==(r[k]??null))?2:0);before.push({id:r.id,before:JSON.stringify(Object.fromEntries(diff.map(k=>[k,e[k]])))});continue}
     const held=r.ukey&&byKey.get(r.ukey),k=held&&(sameOrder(held,r)?mainOf(held):held);const alsoHere=x=>x.n&&x.id!==r.id&&!x.same_as&&sameFile(x,r);
@@ -194,7 +199,17 @@ async function recheckRecords(env,after=0,size=500){
     for(const y of [copy,...near.filter(y=>y.same_as===copy.id)])copies.push({...y,main:main.id})}
   const at=new Date().toISOString(),run=[];
   if(fixed.length)run.push(env.DB.prepare("INSERT OR IGNORE INTO revisions(record_id,at,before) SELECT r.id,?2,json_object('amount',r.amount) FROM json_each(?1) j CROSS JOIN records r ON r.n=j.value->>'n' WHERE r.amount IS NOT j.value->>'amount'").bind(JSON.stringify(fixed),at));
-  for(const key of [0,1]){const rows=fixed.filter(r=>r.key===key);if(rows.length)run.push(env.DB.prepare("UPDATE records SET kind=j.kind,amount=j.amount,amb=j.amb"+(key?',go_key=j.go_key':'')+" FROM (SELECT value->>'n' n,value->>'kind' kind,value->>'amount' amount,value->>'amb' amb,value->>'go_key' go_key FROM json_each(?1)) j WHERE records.n=j.n").bind(JSON.stringify(rows)))}
+  // A changed amount invalidates the earlier PDF comparison. Keep its evidence and
+  // make it eligible again without changing the official list's timestamps or unread retries.
+  for(const key of [0,1]){
+    const rows=fixed.filter(r=>r.key===key);
+    if(rows.length)run.push(env.DB.prepare(`UPDATE records SET kind=j.kind,amount=j.amount,amb=j.amb${key?',go_key=j.go_key':''},
+      extra=CASE WHEN records.amount IS NOT j.amount AND records.kind IN ('go','letter')
+        AND json_extract(records.extra,'$.check.s')<>'unread'
+        THEN json_set(records.extra,'$.check.next',?2) ELSE records.extra END
+      FROM (SELECT value->>'n' n,value->>'kind' kind,value->>'amount' amount,value->>'amb' amb,value->>'go_key' go_key FROM json_each(?1)) j
+      WHERE records.n=j.n`).bind(JSON.stringify(rows),todayIST()));
+  }
   if(keys.length)run.push(env.DB.prepare('UPDATE OR IGNORE records SET ukey=j.k FROM (SELECT value->>0 n,value->>1 k FROM json_each(?1)) j WHERE records.n=j.n').bind(JSON.stringify(keys)));
   run.push(...linkCopies(env,copies,at));
   return {read:results.length,changed:fixed.length,linked:copies.length,writes:run.length?written(await env.DB.batch(run)):0,next:results.at(-1)?.n??after,done:results.length<size};

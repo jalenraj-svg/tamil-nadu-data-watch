@@ -85,4 +85,64 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
 { // The verification job runs only where that part exists.
   if(!/function runVerify/.test(server())){const none=await w.JOBS.verify({});assert.equal(none.same,true);const v=await load(';let left=1;async function runVerify(env,n){return {checked:left?n:(0),changed:left--,writes:4,bytes:9}}'),r=await v.JOBS.verify({});assert.deepEqual([r.listed,r.writes,r.bytes],[20,4,9])}
 }
+{ // #163: a completed pass from before amount revisions must run once, across batches.
+  const {seedJobs,runQueue,getRecord,documentsToCheck,shape}=await load(';export {seedJobs,getRecord,documentsToCheck,shape}');
+  const x=open(),{db,env}=x;
+  clock=RealDate.parse('2026-12-30T18:04:00Z');
+  await seedJobs(env);
+  db.exec(`UPDATE jobs SET due='2099-01-01';
+    UPDATE jobs SET done_at='2026-12-01',note='{"next":0}' WHERE kind='recheck'`);
+  const insert=db.prepare(`INSERT INTO records(id,grp,kind,ref,dept,title,date,amount,source,archive,origin,go_key)
+    VALUES(?1,'o','go','G.O.(Ms) No.'||?2,'Finance',?3,'2015-01-01',?4,'https://cms.tn.gov.in/'||?1||'.pdf','list',?5,'ms-'||?2||'-2015')`);
+  const cases=[
+    ['Sanction of a sum of Rs.90.50 laksh as the second Installment of matching grant',90.5,9050000],
+    ['Sanction of Rs.2.90/- lakh for settlement of bills- Orders - Issued.',2.9,290000],
+    ['Provision of 1200 Numbers of Non-Pneumatic Anti-Shock Garments at a cost of Rs.60/- lakhs - Administrative and Financial Sanction',60,6000000],
+    ['Sanction of Rs.1,250 lakh',1250,125000000],
+    ['Monthly subscription of Rs.70',70,70],
+    ['Sanction of Rs.5 crore',50000000,50000000],
+    ['Sanction of Rs.5 crore',5,5,'contributor']
+  ];
+  for(let i=0;i<499;i++)insert.run('other'+i,String(i+1),'Guidelines',null,'portal');
+  cases.forEach(([title,old,,origin='portal'],i)=>insert.run('case'+i,String(500+i),title,old,origin));
+  const oldRev=shape(one(x,"SELECT * FROM records WHERE id='case0'"),false,false).rev;
+  db.prepare("UPDATE records SET extra=? WHERE id='case0'").run(JSON.stringify({check:{rev:oldRev,s:'official',on:'2026-12-01'}}));
+  db.prepare("UPDATE records SET extra=? WHERE id='case1'").run(JSON.stringify({check:{s:'unread',next:'2027-01-10'}}));
+  const jobState=()=>one(x,"SELECT * FROM jobs WHERE kind='recheck'");
+  await seedJobs(env);
+  assert.equal(one(x,"SELECT count(*) n FROM jobs WHERE kind='recheck'").n,1);
+  db.prepare("INSERT INTO source_cache VALUES('writes',?,'x')").run(JSON.stringify({day:'2026-12-30',n:1000001}));
+  await runQueue(env);
+  assert.equal(one(x,'SELECT count(*) n FROM revisions').n,0,'paused at the write limit');
+  assert.equal((await getRecord(env,'case0')).amount,9050000,'a clear subject is shown while writes are paused');
+  assert.equal((await getRecord(env,'case0')).verification.status,'listed');
+  assert.equal(one(x,"SELECT amount FROM records WHERE id='case0'").amount,90.5,'reading does not edit the record');
+  assert.equal((await getRecord(env,'case6')).amount,5,'no reinterpretation of third-party values');
+  clock=RealDate.parse('2026-12-31T00:01:00Z');
+  await runQueue(env);
+  assert.equal(JSON.parse(jobState().note).next,500,jobState().error);
+  assert.equal(jobState().stored,1);
+  assert.equal(one(x,'SELECT count(*) n FROM revisions').n,1);
+  await seedJobs(env);
+  assert.equal(JSON.parse(jobState().note).next,500);
+  clock+=60000;
+  await runQueue(env);
+  assert.equal(jobState().error,null);
+  assert.equal(one(x,'SELECT count(*) n FROM revisions').n,4);
+  const pending=await documentsToCheck(env);
+  assert.ok(pending.some(r=>r.id==='case0'&&r.amount===9050000&&r.rev!==oldRev));
+  assert.ok(!pending.some(r=>r.id==='case1'),'respect the existing unread retry date');
+  assert.equal(JSON.parse(one(x,"SELECT extra FROM records WHERE id='case0'").extra).check.rev,oldRev);
+  for(const [i,[title,old,expected]] of cases.entries()){
+    const r=await getRecord(env,'case'+i);
+    assert.equal(r.title,title);
+    assert.equal(one(x,'SELECT amount FROM records WHERE id=?',r.id).amount,expected,title);
+    assert.equal(r.amount,expected,title);
+    assert.deepEqual((r.revisions||[]).map(v=>v.before),old===expected?[]:[{amount:old}]);
+  }
+  const done=jobState();
+  assert.ok(done.due>'2030');
+  await seedJobs(env);
+  assert.deepEqual(jobState(),done,'nightly setup leaves the completed pass alone');
+}
 globalThis.Date=RealDate;globalThis.fetch=realFetch;console.log('Queue checks passed');
