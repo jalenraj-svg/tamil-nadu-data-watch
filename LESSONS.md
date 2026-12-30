@@ -15,6 +15,7 @@ Read this before changing amounts, search, pages or generated files. Add a line 
 - Tamil text is longer than English. Let it wrap, and check both languages on phone and desktop: GitHub, Actions, **Site check**.
 
 ## Working method
+- Checks started with `workflow_dispatch` do not satisfy a protected branch, even when they pass on the same commit. Only `push` and pull request events count. (#198)
 - Check which plan and limits apply before calling usage too high. The account is on Workers Paid. (#164)
 - Never hand-merge `worker/index.js`, `public/app.js` or `public/style.css`. Merge `main`, then run `npm run assemble`.
 - A fix is done only when it is seen on the live site or in the stored data.

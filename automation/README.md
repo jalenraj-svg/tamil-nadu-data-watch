@@ -15,6 +15,10 @@ Two assistants work on this project. They never do each other's work.
 Look for other public data sources: official sites first, then open archives. Before any use, read the site's licence or terms and its `robots.txt`. A site that refuses is not read.
 Record each result, also the rejected ones, in `data/source-research.md`, so that nobody searches twice. Data from a non-official source is shown as waiting for official verification and never replaces an official value.
 
+## When a workflow cannot publish
+
+`main` takes only commits with passed *test* and *browser* checks, and GitHub does not count checks that a workflow started itself. A nightly result is then kept on a branch `auto/<name>-<run>` and the run is shown as failed. Claude's run opens a pull request from the newest such branch of each name, merges it when the checks are green, and deletes the older ones it replaces.
+
 ## Files
 
 - `nightly-report.json` – what happened last night. `status` is `complete`, `incomplete` or `in_progress`.
@@ -37,7 +41,8 @@ Its art comes from the record's **topic**, so one good topic illustration improv
 1. Read `automation/nightly-report.json`. If `status` is `in_progress`, wait or work on topics only.
 2. Create a branch named `images/YYYY-MM-DD` from the latest `main`.
 3. Add files only under `public/images/topics/` or `public/images/records/`, and update `public/images/index.json`. Keep every existing entry.
-4. Push. The *Images* workflow checks the branch and, if it passes, merges it to `main`; Cloudflare then deploys it. If it fails, fix the branch. Nothing else is needed.
+4. Push. The *Images* workflow checks the branch, waits for the *Checks* of the same push and, if both pass, moves `main` to it; Cloudflare then deploys it. This needs a branch that contains the latest `main`. If `main` has moved on, merge it into the branch and push again.
+5. If the workflow still says that `main` refused the commit, open a pull request from the branch and leave it. Claude's next run merges it once the checks are green.
 
 Index entries:
 
