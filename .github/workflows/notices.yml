@@ -22,6 +22,9 @@ jobs:
       - id: read
         run: python scripts/district-notices.py
         continue-on-error: true
+      - id: releases
+        run: python scripts/district-releases.py
+        continue-on-error: true
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - id: cag
@@ -34,12 +37,12 @@ jobs:
         continue-on-error: true
       - name: Save what changed
         run: |
-          git add public/data/notices public/import; [ ! -f data/source-watch.json ] || git add data/source-watch.json
+          git add public/data/notices public/import; [ ! -d public/data/releases ] || git add public/data/releases; [ ! -f data/source-watch.json ] || git add data/source-watch.json
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -qm "New notices and audit reports"
           scripts/publish-tested.sh notices rebase
         env: { GH_TOKEN: "${{ github.token }}" }
-      - if: steps.read.outcome == 'failure' || steps.cag.outcome == 'failure' || steps.watch.outcome == 'failure'
+      - if: steps.read.outcome == 'failure' || steps.releases.outcome == 'failure' || steps.cag.outcome == 'failure' || steps.watch.outcome == 'failure'
         run: exit 1
