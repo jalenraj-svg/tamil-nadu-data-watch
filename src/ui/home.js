@@ -23,7 +23,9 @@ function showHome(){
   $('#gazCount').textContent=num(countOf('extraordinary','ordinary'));$('#gazYears').textContent=yearsText('extraordinary','ordinary')+(home?tr(' · official lists',' · அதிகாரப்பூர்வ பட்டியல்'):'');
   if(home?.tenders!=null&&home?.awards!=null){$('#tenderCount').textContent=num(home.tenders);$('#awardCount').textContent=num(home.awards);
     const full=home.tenderCountScope==='all',tenderNote=$('#tenderCount').parentElement.querySelector('small'),awardNote=$('#awardCount').parentElement.querySelector('small');
-    tenderNote.textContent=full?tr('All archive records, including undated','தேதி இல்லாதவை உட்பட காப்பகப் பதிவுகள் அனைத்தும்'):tr('Archive records with publication dates','வெளியீட்டுத் தேதி உள்ள காப்பகப் பதிவுகள்');
+    // The yearly counts are renewed once a week; the Tenders list asks the archive as it is now. Each says which it is.
+    const counted=home.tenderCountAt?new Date(home.tenderCountAt):null,on=l=>counted.toLocaleDateString(l,{day:'numeric',month:'long',year:'numeric',timeZone:'Asia/Kolkata'});
+    tenderNote.textContent=full?(counted?tr('All archive records, counted on '+on('en-IN')+'. The live list may differ.',on('ta-IN')+' அன்று எண்ணப்பட்ட காப்பகப் பதிவுகள். நேரடிப் பட்டியல் வேறுபடலாம்.'):tr('All archive records, including undated','தேதி இல்லாதவை உட்பட காப்பகப் பதிவுகள் அனைத்தும்')):tr('Archive records with publication dates','வெளியீட்டுத் தேதி உள்ள காப்பகப் பதிவுகள்');
     awardNote.textContent=full?tr('All tenders marked awarded in archive','காப்பகத்தில் வழங்கப்பட்டதாகக் குறிக்கப்பட்ட அனைத்தும்'):tr('Awarded tenders with publication dates','வெளியீட்டுத் தேதி உள்ள வழங்கப்பட்ட ஒப்பந்தப்புள்ளிகள்')}
 }
 let recentLoaded=false;

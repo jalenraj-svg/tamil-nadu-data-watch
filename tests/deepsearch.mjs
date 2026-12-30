@@ -19,6 +19,7 @@ add('d','G.O.(Ms) No.14','Fishermen welfare assistance','2024-05-01','Fisheries'
 const ids=async path=>(await get(path)).body.results.map(r=>r.id+':'+r.match);
 assert.deepEqual(await ids('/api/deep?q=school+buildings'),['a:exact','b:related'],'another name for the same thing is related, not exact');
 assert.deepEqual(await ids('/api/deep?q=fishrmen+welfare'),['d:related'],'one wrong letter is forgiven');
+assert.deepEqual(await ids('/api/deep?q=drinking+watr+salem'),['c:related'],'a letter missing from a short word');
 assert.deepEqual(await ids('/api/deep?q='+encodeURIComponent('குடிநீர் சேலம்')),['c:exact'],'Tamil words find English subjects');
 assert.deepEqual(await ids('/api/deep?q=school+buildings+spaceship'),['a:partial','b:partial'],'one word may be missing, and it says so');
 assert.deepEqual(await ids('/api/deep?q=school+buildings+99'),[],'a number is never dropped');
