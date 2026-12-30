@@ -76,7 +76,8 @@ function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.
   }
   const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:r.amount??null,...(r.amb?{amountAmbiguous:true}:{}),...(kind?{amountKind:kind}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin,verification:verification(r)};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc}else if(x.facts)out.read=true;out.rev=revision(out);
   // What the model read in the PDF and the document's text proved. It belongs to one version of the record only.
-  if(full&&x.story&&!x.story.none&&x.story.rev===out.rev){const {of,rev,...story}=x.story,s=JSON.stringify(story);out.story=s.search(STRAY)<0?story:JSON.parse(ownScript(s))}
+  // A reading a contributor sent is public only after the site has checked it against its own copy of the document ("checked").
+  if(full&&x.story&&!x.story.none&&x.story.rev===out.rev&&(!x.story.partner||x.story.checked)){const {of,rev,...story}=x.story,s=JSON.stringify(story);out.story=s.search(STRAY)<0?story:JSON.parse(ownScript(s))}
   // The number printed in the document, when a person has read it there and the official list shows another one.
   out.verification=withDocument(out.verification,r.kind==='extraordinary'?{}:x,out.rev,r.ref,r.date);
   if(includeFinancial){const f=checkedFinancial(r,x,out.rev);
