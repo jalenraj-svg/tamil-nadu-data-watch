@@ -23,7 +23,15 @@ r=await call('known?host=www.karur.nic.in');assert.equal(r.b.count,1);assert.dee
 // Work: nobody gets the same task twice while it is reserved.
 const a=(await call('work?kind=sites&limit=3')).b.tasks,b=(await call('work?kind=sites&limit=3')).b.tasks;assert.equal(a.length,3);assert.equal(b.length,3);assert.ok(!a.some(x=>b.some(y=>x.task===y.task)));{const left=(Date.parse(sql.prepare('SELECT until FROM partner_tasks').get().until)-Date.now())/3600000;assert.ok(left>11.9&&left<=12,'a site stays reserved for half a day')}assert.equal((await call('done',{task:a[0].task,note:'nothing public'})).b.ok,true);
 for(const [k,[u]] of Object.entries(c.sites))assert.ok(/^https:\/\//.test(u),k);
-r=await call('work?kind=facts&limit=5');assert.equal(r.b.tasks.length,1);assert.equal((await call('work?kind=facts&limit=5')).b.tasks.length,0);
+const prepare=DB.prepare;
+let picker;
+DB.prepare=q=>{if(q.includes('LEFT JOIN partner_tasks'))picker=q;return prepare(q)};
+r=await call('work?kind=facts&limit=5');
+DB.prepare=prepare;
+const queryPlan=sql.prepare('EXPLAIN QUERY PLAN '+picker).all().map(row=>row.detail).join('\n');
+assert.match(queryPlan,/records_partner_work/);
+assert.doesNotMatch(queryPlan,/TEMP B-TREE/);
+assert.equal(r.b.tasks.length,1);assert.equal((await call('work?kind=facts&limit=5')).b.tasks.length,0);
 { // An order closed without facts is offered again after a day, three times in all.
   const task=r.b.tasks[0].task,ago=h=>new Date(Date.now()-h*3600000).toISOString(),offered=async()=>(await call('work?kind=facts&limit=5')).b.tasks.length;
   await call('done',{task,note:'skipped'});sql.prepare('UPDATE partner_tasks SET until=? WHERE task=?').run(ago(20),task);assert.equal(await offered(),0,'not on the same day');
