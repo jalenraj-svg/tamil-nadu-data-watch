@@ -129,7 +129,7 @@ async function storeCirculars(env,p){
 async function readIssueParts(env,j){
   const old=j.note?JSON.parse(j.note):{},seen=old.seen||{},[day,n]=old.at||[j.year+'-12-31',1e12],recent=j.year>=thisYear();
   const done=(at,same,bytes,more={})=>{const all=Object.values(seen),failed=all.some(x=>!x[0]),end=!at||same>=4&&!failed;
-    return {bytes,listed:all.reduce((a,x)=>a+x[1]+x[2],0),stored:all.reduce((a,x)=>a+x[1],0),note:{seen,...(end?{}:{at,same})},due:end?later((failed?1:recent?7:90)*DAY):later(0),...more}};
+    return {bytes,listed:all.reduce((a,x)=>a+x[1]+x[2],0),stored:all.reduce((a,x)=>a+x[1],0),note:{seen,...(end?{}:{at,same})},due:end?(recent&&!failed?nextNight(20):later((failed?1:90)*DAY)):later(0),...more}};
   const issue=(await env.DB.prepare("SELECT n,issue,date,source FROM records WHERE grp='g' AND kind='ordinary' AND origin='gazette' AND date BETWEEN ?1 AND ?2 AND (date<?2 OR n<?3) ORDER BY date DESC,n DESC LIMIT 1").bind(j.year+'-01-01',day,n).first());
   if(!issue)return {...done(null,0,1000),...(Object.keys(seen).length?{}:{due:later(DAY)})}; // the list of issues comes first
   const at=[issue.date,issue.n],was=seen[issue.n];
