@@ -26,6 +26,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!
   else if(el.dataset.view){const back=el.classList.contains('back')&&el.dataset.view===lastBrowse;if(!back){searching=false;clearFilters()}else searching=!!$('#query').value;if(el.dataset.pick){fillChoices(el.dataset.view);$('#kind').value=el.dataset.pick}choose(el.dataset.view,true,back)}
   else if(el.dataset.more){searching=true;choose(el.dataset.more)}
   else if(el.dataset.drop)change(()=>{if(el.dataset.drop==='show')showMode=$('#show').value='';else $('#'+el.dataset.drop).value='';if(el.dataset.drop==='year')$('#month').value=''})
+  else if(el.dataset.deep!==undefined)deepRun();
   else if(el.dataset.words)change(()=>{$('#query').value=el.dataset.words})
   else if(el.dataset.query){clearFilters();$('#query').value=el.dataset.query;searching=true;choose('all')}
   else if(el.dataset.page){page=Math.max(0,page+Number(el.dataset.page));history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'smooth'})}});

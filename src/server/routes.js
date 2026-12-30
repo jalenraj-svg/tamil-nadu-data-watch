@@ -33,6 +33,7 @@ async function policies(env,year){
 async function recordRoutes(req,env,u){
   const path=u.pathname;
   if(path==='/api/records')return json(await searchRecords(env,u.searchParams),200,300);
+  if(path==='/api/deep'){const d=await deepSearch(env,u.searchParams);return d.busy?json({...d,error:'Too many deep searches just now. Try again in a minute.'},429):json(d,200,300)}
   if(path.startsWith('/api/record/')){const r=await getRecord(env,decodePath(path.slice(12)));return r?json(r,200,300):json({error:'Record not found.'},404)}
   if(path==='/api/home')return storedJson(env,'home',300);
   if(path==='/api/priority')return storedJson(env,'priority',900);

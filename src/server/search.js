@@ -18,9 +18,54 @@ const isDate=d=>/^\d{4}-\d{2}-\d{2}$/.test(d||'');
 // Exact totals above this would mean reading every match; the site then shows "50,000+".
 const COUNT_CAP=50000;
 const GROUPS={o:['go','letter','cited'],g:['extraordinary','ordinary','part'],d:['act','policy','budget','charter','document','audit']};
-async function searchRecords(env,p){
+// Deep search: the same word index, asked again with other names for the same things and then with one word left out.
+// A fixed list and simple spelling help, no model. Each group holds words which may stand for one another.
+const SAME=['school|education','college|university','student|scholarship|hostel','teacher|teachers','water|drinking water|irrigation','road|highway|bridge','hospital|medical|health|clinic','farmer|agriculture|crop','fisherman|fishermen|fisheries','house|housing','pension|assistance|allowance','job|employment|recruitment|appointment','electricity|power|energy','bus|transport','flood|disaster|relief','toilet|sanitation','sewage|sewerage|drainage','women|woman|girl','child|children|anganwadi','disabled|disability|differently abled','poor|welfare','ration|food|civil supplies','loan|subsidy|grant','building|construction','temple|endowments','police|home','tax|taxes','salary|pay','land|survey|patta','industry|industries','forest|wildlife','sports|stadium','tourism|tourist','weaver|handloom','milk|dairy','cooperative|co-operative','library|libraries','court|judicial','fire|rescue','rural|village','urban|municipal','minority|minorities','sanction|sanctioned','metro|rail'].map(x=>x.split('|'));
+// Words about the asking rather than about the record.
+const FILLER=new Set('a an the of and or for in on at to from by with about is are was were be what which where when who how show me find get list all any new latest please tamil nadu tn government govt order orders go g o no nos dt dated scheme schemes details information record records document documents அரசு அரசாணை அரசின் தமிழ்நாடு பற்றி பற்றிய குறித்த தொடர்பான வேண்டும் திட்டம் பதிவு பதிவுகள் ஆணை எது என்ன'.split(' '));
+const KNOWN=[...new Set([...SAME.flat(),...DISTRICTS.map(d=>d[0].toLowerCase()),...TAMIL_WORDS.flatMap(([,v])=>v.split('|'))])].filter(w=>w.length>=5&&!w.includes(' '));
+// One letter wrong, missing, extra or swapped.
+function oneOff(a,b){if(a===b||Math.abs(a.length-b.length)>1)return false;let i=0;while(i<a.length&&a[i]===b[i])i++;
+  return a.slice(i+1)===b.slice(i+1)||a.slice(i)===b.slice(i+1)||a.slice(i+1)===b.slice(i)||(a.slice(i,i+2)===b[i+1]+b[i]&&a.slice(i+2)===b.slice(i+2))}
+function deepQuery(q){
+  let text=str(q).normalize('NFC').toLowerCase().slice(0,150);const fixed=[],years=[];
+  text=text.replace(/\b((?:19|20)\d\d)\s*[-–]\s*(\d{2}|\d{4})\b/g,(_,a,b)=>{fixed.push('"'+a+' '+b.slice(-2)+'"');return ' '});
+  const words=[];for(const w of text.split(/[^\p{L}\p{M}\p{N}]+/u)){if(!w||FILLER.has(w))continue;
+    if(/^(19|20)\d\d$/.test(w))years.push(+w);else if(/^\d+$/.test(w))fixed.push('"'+w+'"');else if(w.length>1&&!words.includes(w))words.push(w)}
+  const keywords=[],groups=words.slice(0,6).map(w=>{
+    const place=findDistrict(w);if(place){keywords.push(place[0]);return anyOf([w+'*',...place.slice(1)])}
+    let en=inEnglish(w)?.split('|')||[];
+    if(!isTamil(w)&&w.length>=5&&!KNOWN.includes(w)){const near=KNOWN.find(k=>oneOff(w,k));if(near)en=[near]}
+    const base=[w,w.replace(/s$/,''),...en],same=SAME.filter(g=>g.some(x=>base.includes(x))).flat();
+    keywords.push(en[0]||w);return anyOf([...new Set([w,...en,...same])].map(x=>x+'*'))});
+  const all=list=>[...fixed,...list].join(' AND '),tiers=[];
+  const exact=ftsQuery(q).match;if(exact)tiers.push(['exact',exact,[]]);
+  if(groups.length||fixed.length)tiers.push(['related',all(groups),years]);
+  // One word may be missing; numbers and years stay.
+  if(groups.length>1)tiers.push(['partial',[...fixed,'('+groups.map((_,i)=>'('+groups.filter((_,j)=>i!==j).join(' AND ')+')').join(' OR ')+')'].join(' AND '),years]);
+  else if(groups.length&&fixed.length)tiers.push(['partial',all([]),years]);
+  return {tiers:tiers.filter(t=>t[1]),keywords:keywords.slice(0,2).join(' ')};
+}
+// Answers are kept for a few minutes, and new ones are limited, so that the button cannot be used to run up reads.
+const deepSaved=new Map();let deepMinute=0,deepAsked=0;
+async function deepSearch(env,p){
+  const q=str(p.get('q')).slice(0,150),{tiers,keywords}=deepQuery(q);
+  if(p.get('words')==='1')return {keywords,results:[]};
+  const key=JSON.stringify(['q','district','sector','group','kind','dept','from','to','gov'].map(k=>str(p.get(k)).normalize('NFC').toLowerCase())),now=Date.now(),old=deepSaved.get(key);
+  if(old&&old.env===env&&now-old.at<300000)return old.answer;
+  const minute=Math.floor(now/60000);if(minute!==deepMinute){deepMinute=minute;deepAsked=0}
+  if(++deepAsked>40)return {busy:true,keywords,results:[]};
+  const seen=new Set(),results=[];
+  for(const [tier,match,years] of tiers){
+    if(results.length>=20)break;
+    for(const r of (await searchRecords(env,p,{match,years})).results)if(results.length<20&&!seen.has(r.id)){seen.add(r.id);results.push({...r,match:tier})}
+  }
+  const answer={keywords,results};deepSaved.set(key,{env,at:now,answer});if(deepSaved.size>100)deepSaved.delete(deepSaved.keys().next().value);
+  return answer;
+}
+async function searchRecords(env,p,deep){
   const where=[],args=[],bind=v=>{args.push(v);return '?'+args.length};let from='records r';
-  const q=str(p.get('q')).slice(0,150),place=p.get('district')?findDistrict(p.get('district')):null,sector=p.get('sector')?Object.hasOwn(SECTORS,p.get('sector'))&&SECTORS[p.get('sector')].map(x=>x.split('|')):null,grp={orders:'o',gazette:'g',documents:'d'}[p.get('group')],kind=p.get('kind'),f=ftsQuery(q);
+  const q=str(p.get('q')).slice(0,150),place=p.get('district')?findDistrict(p.get('district')):null,sector=p.get('sector')?Object.hasOwn(SECTORS,p.get('sector'))&&SECTORS[p.get('sector')].map(x=>x.split('|')):null,grp={orders:'o',gazette:'g',documents:'d'}[p.get('group')],kind=p.get('kind'),f=deep?{match:deep.match,numbers:[]}:ftsQuery(q);
   if((q&&!f.match)||(p.get('district')&&!place)||sector===false)return {count:0,results:[],groups:{}};
   // District and sector are looked up in the same index as the words. A district counts only when the subject names it.
   const match=[f.match&&'('+f.match+')',place&&'({title} : ('+anyOf(place.slice(1))+(NOT_DISTRICT[place[0]]?' NOT '+anyOf(NOT_DISTRICT[place[0]]):'')+'))',sector&&'({title} : '+anyOf(sector[0])+' OR {dept} : '+anyOf(sector[1])+')'].filter(Boolean).join(' AND ');
@@ -32,6 +77,13 @@ async function searchRecords(env,p){
   if(isDate(p.get('from')))where.push('r.date>='+bind(p.get('from').replace(/-01-01$/,'')));if(isDate(p.get('to')))where.push('r.date<='+bind(p.get('to')));
   const gov=govRanges(p.get('gov'));if(p.get('gov')){if(!gov.length)return {count:0,results:[]};// A record with only a year, in a year when the government changed, belongs to no term.
     where.push('('+gov.map(([a,b])=>'(r.date>='+bind(a)+(b?' AND r.date<='+bind(b)+' AND r.date<>'+bind(b.slice(0,4)):'')+')').join(' OR ')+')')}
+  if(deep){
+    if(!match)return {results:[]};
+    if(deep.years.length)where.push('('+deep.years.map(y=>'(r.date>='+bind(String(y))+' AND r.date<'+bind(String(y+1))+')').join(' OR ')+')');
+    // Closest first, by the index's own score; newer first between equals.
+    const found=await env.DB.prepare('SELECT r.* FROM '+from+' WHERE '+where.join(' AND ')+' ORDER BY f.rank,r.date DESC,r.n LIMIT 20').bind(...args).all();
+    return {results:await withGazetteChecks(env,found.results.map(r=>shape(r)))};
+  }
   const exporting=p.get('export')==='1',after=Math.max(0,Math.floor(Number(p.get('after'))||0)),countWhere=where.slice(),countArgs=args.slice();
   // Downloads continue from the last record's number, which avoids rereading earlier pages.
   if(exporting)where.push('r.n>'+bind(after));
