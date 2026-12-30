@@ -42,7 +42,7 @@ async function buildCoverage(env,working=false,fresh=false){
   const top=listed.filter(x=>{const key=x.title.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff]+/g,'').slice(0,45),n=series.get(key)||0;if(docs.has(x.source)||n>=2)return false;docs.add(x.source);series.set(key,n+1);return true}).slice(0,20);
   // Documents to read after these: the largest sums sanctioned in the same days, one entry for each document.
   const listedDocs=new Set(top.map(x=>x.source)),sums=recent.filter(x=>x.recordType==='go'&&x.amount>=1e7&&['sanction','release','revised'].includes(x.amountKind)).sort((a,b)=>b.amount-a.amount||b.date.localeCompare(a.date)).filter(x=>!listedDocs.has(x.source)&&listedDocs.add(x.source)).slice(0,20);
-  await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top,sanctions:sums.map(x=>({id:x.id,ref:x.ref,title:x.title,date:x.date,amount:x.amount,source:x.source,rev:x.rev}))},true);data.priority=top.slice(0,5);
+  await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top,sanctions:sums.map(x=>({id:x.id,ref:x.ref,title:x.title,date:x.date,amount:x.amount,source:x.source,rev:x.rev}))},true);data.priority=top.slice(0,10);
   // One checkpoint a day: the first counts after midnight, for before-and-after reports.
   const day='checkpoint:'+todayIST(),size=latestMeta?.size_after||null;data.storage=size;
   if(!await env.DB.prepare('SELECT 1 FROM source_cache WHERE name=?').bind(day).first())await writeCache(env,day,{years:data.years,pending:data.pending,watch:data.watch,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),storage:size});
