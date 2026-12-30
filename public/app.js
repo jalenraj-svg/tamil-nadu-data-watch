@@ -770,7 +770,7 @@ function placeParts(n){const d=encodeURIComponent(n),mine=l=>l.filter(r=>ofDistr
   ['orders',tr('Government orders','அரசாணைகள்'),'/api/records?group=orders&limit=5&district='+d,l=>l,'gos'],
   ['gazette',tr('Gazette notices','அரசிதழ் அறிவிப்புகள்'),'/api/records?group=gazette&limit=5&district='+d,l=>l,'gazette']]}
 // Wide cover drawings in public/district-covers/, added district by district. A district without one shows its name board.
-const COVERS=new Set(['kanniyakumari','madurai','nagapattinam']);
+const COVERS=new Set(['ariyalur','chengalpattu','chennai','cuddalore','dharmapuri','dindigul','erode','kallakurichi','kancheepuram','kanniyakumari','karur','krishnagiri','madurai','mayiladuthurai','nagapattinam','namakkal','nilgiris','perambalur','pudukkottai','ramanathapuram','ranipet','salem','sivagangai','tenkasi','thanjavur','theni','thoothukudi','tiruchirappalli','tirunelveli','tirupathur','tiruppur','tiruvannamalai','tiruvarur','vellore','villupuram','virudhunagar']);
 const placeArt=n=>COVERS.has(placeSlug(n))?'<figure class="placecover"><img src="/district-covers/'+placeSlug(n)+'.webp" width="1280" height="720" decoding="async" alt="'+esc(tr('Drawing of places in ','இம்மாவட்ட இடங்களின் வரைபடம்: ')+placeLabel(n))+'"><figcaption>'+tr('AI-made drawing, not a photograph.','AI உருவாக்கிய வரைபடம்; ஒளிப்படம் அல்ல.')+'</figcaption></figure>':'<div class="placeboard">'+boardImg(n)+'</div>';
 async function loadDistrict(){
   const n=currentPlace,box=$('#districtBody');
