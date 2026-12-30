@@ -841,8 +841,15 @@ async function loadNumbers(){
   box.innerHTML=d.sections.map(s=>'<div class="panel numbers"><h2>'+esc(tr(s.en,s.ta))+'</h2><p class="small">'+esc(tr(s.note,s.noteTa))+'</p><div class="bidtable" tabindex="0" role="region" aria-label="'+esc(tr(s.en,s.ta))+'"><table><thead><tr><th scope="col">'+tr('Subject','பொருள்')+'</th>'+s.years.map(y=>'<th scope="col">'+y+'</th>').join('')+'</tr></thead><tbody>'
     +s.rows.map(r=>'<tr><th scope="row">'+esc(tr(r.en,r.ta))+'<br><a target="_blank" rel="noopener" href="'+href(r.url+'#page='+r.page)+'">'+esc((/^[0-9]/.test(r.table)?tr('Table ','அட்டவணை '):'')+r.table)+', '+tr('PDF page ','PDF பக்கம் ')+r.page+'</a></th>'+r.values.map(v=>'<td>'+n(v)+'</td>').join('')+'</tr>').join('')
     +'</tbody></table></div><p class="small">'+tr('Source: ','ஆதாரம்: ')+esc(tr(s.by,s.byTa))+'</p></div>').join('')
-  +reportedHtml(d.reported)
+  +budgetHtml(d.budget)+reportedHtml(d.reported)
   +'<p class="note">'+tr('Read from these sources on ','இந்த ஆதாரங்களிலிருந்து எடுத்த நாள்: ')+niceDate(d.checked)+'. '+tr('Found a mistake? Tell us on the Corrections page.','பிழை இருந்தால் திருத்தங்கள் பக்கத்தில் தெரிவிக்கவும்.')+'</p>'}
+// A third party's summary of the budget papers, under its own label and licence.
+function budgetHtml(b){
+  if(!b)return '';
+  return '<div class="panel numbers"><h2>'+esc(tr(b.en,b.ta))+'</h2><p><span class="tag amber">'+tr('Third-party summary, not a government page','மூன்றாம் தரப்புத் தொகுப்பு; அரசுப் பக்கம் அல்ல')+'</span></p><p class="small">'+esc(tr(b.note,b.noteTa))+'</p>'
+    +b.tables.map(t=>'<h3>'+esc(tr(t.en,t.ta))+'</h3><div class="bidtable" tabindex="0" role="region" aria-label="'+esc(tr(t.en,t.ta))+'"><table><thead><tr><th scope="col">'+tr('Subject','பொருள்')+'</th>'+b.columns.map(c=>'<th scope="col">'+esc(tr(c[0],c[1]))+'</th>').join('')+'</tr></thead><tbody>'+t.rows.map(r=>'<tr><th scope="row">'+esc(tr(r.en,r.ta))+'</th>'+r.values.map(v=>'<td>'+Number(v).toLocaleString('en-IN')+'</td>').join('')+'</tr>').join('')+'</tbody></table></div>').join('')
+    +'<p class="small">'+tr('Source: ','ஆதாரம்: ')+'<a target="_blank" rel="noopener" href="'+href(b.source.url)+'">'+esc(b.source.name)+' ↗</a> · '+esc(b.source.licence)+' · '+tr('read on ','எடுத்த நாள்: ')+niceDate(b.read)+'</p></div>';
+}
 // Figures from news reports stand apart from the printed tables, each with its own label and links. A figure without a published source is never listed.
 function reportedHtml(s){
   if(!s)return '';const crore=v=>v==null?null:'₹'+Number(v).toLocaleString('en-IN')+tr(' crore',' கோடி');
