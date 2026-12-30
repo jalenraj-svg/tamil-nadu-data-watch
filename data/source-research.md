@@ -137,3 +137,12 @@ Rajya Sabha (`rsdoc.nic.in`) and Lok Sabha (`sansad.in`) publish their question 
 ## World Bank contract awards in use (30 December 2026)
 
 The owner asked for every usable source to be added. The 220 contracts with firms of at least US$100,000 are on the site's World Bank contracts page, kept apart from tender awards, in US dollars, credited under CC BY 4.0. `scripts/worldbank-contracts.py` refreshes them weekly. Individual consultants are left out.
+
+## Other suggested sources, looked at on 30 December 2026
+
+- **ADB** ([Operational Procurement Database](https://data.adb.org/node/1081), Open Data Commons Attribution): the files listed are totals by nationality and origin, 2014 to June 2024, not a list of contracts. Not imported.
+- **AIIB** contract award notices for Chennai Metro are official PDFs on aiib.org (four seen in a search). Few in number; not yet read.
+- **Chennai Metro (CMRL)** tenders from the central portal are already in the tender archive. No separate awards list was found.
+- **Open Laws India**: one search did not find a data set matching the description with a clear licence. Not imported.
+- **Reclaim.city** interfaces other than tenders (liquor sales, temple collections, food prices, air quality, transit): statistics rather than public records, and no reuse licence seen for them. Not imported.
+- **State press releases (DIPR)**: the pages could not be opened from the development machine. Not yet tried from the collector.
