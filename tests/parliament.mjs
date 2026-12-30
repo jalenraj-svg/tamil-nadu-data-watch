@@ -14,3 +14,8 @@ b=p.merge(a,[dict(q[0],title='Changed')],'2027-01-01');assert len(b)==1 and b[0]
 assert p.merge(b,[],'2027-01-02')==b
 `],{stdio:'inherit'});
 console.log('Parliament question checks passed');
+
+// The page's code must really be in the built script: every file in src/ui is listed for assembly.
+{const {ui}=await import('../scripts/assemble.mjs'),fs=await import('node:fs'),built=ui();
+for(const f of fs.readdirSync('src/ui').filter(f=>f.endsWith('.js')))assert.ok(built.includes(fs.readFileSync('src/ui/'+f,'utf8')),'src/ui/'+f+' is not in the assemble list');
+assert.ok(fs.readFileSync('public/app.js','utf8').includes('function loadParliament'),'the Parliament page is missing from app.js');}
