@@ -1,5 +1,7 @@
 /app.js
   Cache-Control: public, max-age=300, must-revalidate
+/card-art.js
+  Cache-Control: public, max-age=300, must-revalidate
 /style.css
   Cache-Control: public, max-age=300, must-revalidate
 /*.webp

@@ -21,11 +21,13 @@ const g=JSON.parse(JSON.stringify(t.policyDepartments([{department:'Water',title
 // Every department picture is a small local file with a description in both languages.
 const art=vm.runInContext('DEPT_ART',u);assert.equal(Object.keys(art).length,38);
 for(const [name,[file,en,ta]] of Object.entries(art)){const size=fs.statSync('public/departments/'+file+'.webp').size;assert.ok(size<200_000,file+' is '+size+' bytes');assert.ok(en&&/[\u0B80-\u0BFF]/.test(ta),name)}
-assert.equal(fs.readdirSync('public/departments').length,38);
+// Phones load a smaller copy of each department picture and district cover.
+for(const d of ['departments','district-covers'])for(const n of fs.readdirSync('public/'+d).filter(n=>n.endsWith('.webp'))){const s='public/'+d+'/small/'+n;assert.ok(fs.existsSync(s),s+' is missing');assert.ok(fs.statSync(s).size<fs.statSync('public/'+d+'/'+n).size,s+' is not smaller')}
+assert.equal(fs.readdirSync('public/departments').filter(n=>n.endsWith('.webp')).length,38);
 // Every district has its own name board, a small local file.
 const names=vm.runInContext('DISTRICTS.map(d=>placeSlug(d[0]))',u);assert.equal(names.length,38);
 for(const n of names)assert.ok(fs.statSync('public/district-boards/'+n+'.webp').size<100_000,n);assert.equal(fs.readdirSync('public/district-boards').length,38);
 // Every district with a cover has its picture, and every picture is listed.
 const covers=fs.readFileSync('src/ui/district.js','utf8').match(/const COVERS=new Set\(\[(.*?)\]\)/)[1].split(',').map(x=>x.slice(1,-1));
-assert.deepEqual(fs.readdirSync('public/district-covers').sort(),covers.map(n=>n+'.webp').sort());for(const n of covers){assert.ok(names.includes(n),n);assert.ok(fs.statSync('public/district-covers/'+n+'.webp').size<250_000,n)}
+assert.deepEqual(fs.readdirSync('public/district-covers').filter(n=>n.endsWith('.webp')).sort(),covers.map(n=>n+'.webp').sort());for(const n of covers){assert.ok(names.includes(n),n);assert.ok(fs.statSync('public/district-covers/'+n+'.webp').size<250_000,n)}
 console.log('Policy document checks passed');

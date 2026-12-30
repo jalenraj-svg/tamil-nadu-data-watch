@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm test
-      - run: node scripts/assemble.mjs && git diff --exit-code worker public/app.js public/style.css
+      - run: node scripts/assemble.mjs && git diff --exit-code worker public/app.js public/card-art.js public/style.css
       - run: npm run build && npm run validate
   browser:
     runs-on: ubuntu-latest

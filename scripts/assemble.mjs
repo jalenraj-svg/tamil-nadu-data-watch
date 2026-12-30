@@ -10,6 +10,12 @@ export const shared=()=>get('shared.js'),server=()=>order().map(f=>get('server/'
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){
   // Script and styles are static files with a versioned address, so browsers keep them and visits cost no Worker time.
   let page=get('index.html');
-  for(const [f,body] of [['app.js',shared()+ui()],['style.css',styles()]]){fs.writeFileSync('public/'+f,body);page=page.replace('"/'+f+'"','"/'+f+'?v='+createHash('sha256').update(body).digest('hex').slice(0,10)+'"')}
+  // The five portraits and the card logo are only drawn on a record's info card, so the browser fetches them then, not on every visit.
+  const art=shared().split('\n').filter(l=>/^const (CM_PORTRAITS|CARD_LOGO)=/.test(l));
+  if(art.length!==2)throw Error('Card art not found in shared.js');
+  const cards=art.map(l=>l.slice(6)).join('\n')+'\n';fs.writeFileSync('public/card-art.js',cards);
+  const light=art.reduce((s,l)=>s.replace(l,()=>l.startsWith('const CARD_LOGO')?"let CARD_LOGO='';":'let CM_PORTRAITS={};'),shared());
+  const script=(light+ui()).replace("'/card-art.js'","'/card-art.js?v="+createHash('sha256').update(cards).digest('hex').slice(0,10)+"'");
+  for(const [f,body] of [['app.js',script],['style.css',styles()]]){fs.writeFileSync('public/'+f,body);page=page.replace('"/'+f+'"','"/'+f+'?v='+createHash('sha256').update(body).digest('hex').slice(0,10)+'"')}
   fs.writeFileSync('worker/index.js','const PAGE='+JSON.stringify(page)+';\n'+shared()+server());
 }
