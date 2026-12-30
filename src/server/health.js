@@ -9,7 +9,8 @@ async function backupCorrections(env){
 // A private copy of everything that could not be collected again, or only with much work: records with their checks and contributor readings,
 // their sources, history and old addresses, and the contributors. A few rows each run, one round a day. Nothing is deleted from the copy,
 // and a row that changes keeps its earlier version. Restoring is described in RESTORE.md.
-const COPIED={records:['n'],record_sources:['record_id','source'],revisions:['record_id','at'],aliases:['old_id'],partners:['code_hash'],partner_tasks:['task']},COPY_ROWS=200;
+const COPIED={records:['n'],record_sources:['record_id','source'],revisions:['record_id','at'],aliases:['old_id'],partners:['code_hash'],partner_tasks:['task'],
+  tender_watch:['tender_id'],daily:['day'],verify_queue:['record_id']},COPY_ROWS=200;
 JOBS.backup=async function(env,j){
   if(!env.BACKUP)throw Error('No backup database');
   let note=j.note?JSON.parse(j.note):{};if(!(note.table in COPIED)){
