@@ -32,8 +32,10 @@ function deepQuery(q){
   text=text.replace(/\b((?:19|20)\d\d)\s*[-–]\s*(\d{2}|\d{4})\b/g,(_,a,b)=>{fixed.push('"'+a+' '+b.slice(-2)+'"');return ' '});
   const words=[];for(const w of text.split(/[^\p{L}\p{M}\p{N}]+/u)){if(!w||FILLER.has(w))continue;
     if(/^(19|20)\d\d$/.test(w))years.push(+w);else if(/^\d+$/.test(w))fixed.push('"'+w+'"');else if(w.length>1&&!words.includes(w))words.push(w)}
-  const keywords=[],groups=words.slice(0,6).map(w=>{
-    const place=findDistrict(w);if(place){keywords.push(place[0]);return anyOf([w+'*',...place.slice(1)])}
+  // Reserve space for named districts before limiting the archive query to two terms.
+  const districts=new Set(words.map(findDistrict).filter(Boolean).map(place=>place[0]));
+  const keywords=[...districts],groups=words.slice(0,6).map(w=>{
+    const place=findDistrict(w);if(place)return anyOf([w+'*',...place.slice(1)]);
     let en=inEnglish(w)?.split('|')||[];
     if(!isTamil(w)&&w.length>=5&&!KNOWN.includes(w)){const near=KNOWN.find(k=>oneOff(w,k));if(near)en=[near]}
     const base=[w,w.replace(/s$/,''),...en],same=SAME.filter(g=>g.some(x=>base.includes(x))).flat();

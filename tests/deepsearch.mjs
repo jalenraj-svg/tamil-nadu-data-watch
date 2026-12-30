@@ -29,5 +29,8 @@ assert.deepEqual(await ids('/api/deep?q=%22%29+OR+%2A'),[],'index syntax typed b
 reads=0;await get('/api/deep?q=school+buildings+today');assert.ok(reads<=3,'at most three index queries');
 reads=0;await get('/api/deep?q=school+buildings+today');assert.equal(reads,0,'a repeated search is answered from memory');
 assert.equal((await get('/api/deep?q=school&words=1')).body.keywords,'school');
+assert.equal((await get('/api/deep?q=school+building+madurai')).body.keywords,'Madurai school');
+assert.equal((await get('/api/deep?q='+encodeURIComponent('school building மதுரை')+'&words=1')).body.keywords,'Madurai school');
+assert.equal((await get('/api/deep?q=school+building+repair&words=1')).body.keywords,'school building');
 let busy=false;for(let i=0;i<50&&!busy;i++)busy=(await get('/api/deep?q=water+'+i)).status===429;assert.ok(busy,'new searches are limited');
 console.log('deep search tests passed');
