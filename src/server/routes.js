@@ -46,6 +46,7 @@ async function recordRoutes(req,env,u){
   if(path==='/api/sources')return json(sourceList(),200,3600);
   if(path==='/api/policies')return json(await policies(env,u.searchParams.get('year')),200,900);
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
+  if(path==='/api/review')return storedJson(env,'review',900);
   if(path==='/api/deadlines')return json(await deadlines(env,u.searchParams),200,300);
   if(path==='/district'||path.startsWith('/district/'))return districtPage(u.origin,path.replace(/\/$/,''));
   if(path==='/sitemap.xml')return sitemap(env,u.origin,0);
