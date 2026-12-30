@@ -678,5 +678,220 @@
     "page": 3
    }
   ]
+ },
+ "go-maws-e-239-2026": {
+  "short": "Sewage treatment plants for five town panchayats",
+  "titleTa": "ஐந்து பேரூராட்சிகளுக்குக் கழிவுநீர் சுத்திகரிப்பு நிலையங்கள்",
+  "summary": "Administrative sanction of ₹34.29 crore for combined sewage and faecal sludge treatment plants, with sewer interception works, in five town panchayats under Swachh Bharat Mission (Urban) 2.0.",
+  "summaryTa": "தூய்மை இந்தியா இயக்கம் (நகர்ப்புறம்) 2.0-இன் கீழ் ஐந்து பேரூராட்சிகளில் கழிவுநீர் மற்றும் மலக்கசடு சுத்திகரிப்பு நிலையங்களுக்கு ₹34.29 கோடிக்கு நிர்வாக அனுமதி.",
+  "doc": {
+   "pages": 3,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Build sewage treatment plants combined with faecal sludge treatment, with interception and diversion works",
+    "ta": "கழிவுநீர் சுத்திகரிப்பு மற்றும் மலக்கசடு சுத்திகரிப்பு நிலையங்களை, கழிவுநீர் இடைமறித்துத் திருப்பும் பணிகளுடன் அமைத்தல்",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "₹34.29 crore total project cost",
+    "ta": "₹34.29 கோடி மொத்தத் திட்டச் செலவு",
+    "page": 3
+   },
+   {
+    "k": "funding",
+    "en": "The Government of India share is 50%: ₹17.15 crore.",
+    "ta": "இந்திய அரசின் பங்கு 50%: ₹17.15 கோடி.",
+    "page": 3
+   },
+   {
+    "k": "location",
+    "en": "Kilpennathur, Uthangarai, Needamangalam, Eral (also covering Alwarthirunagari and Srivaikundam) and Uthukottai",
+    "ta": "கீழ்பென்னாத்தூர், ஊத்தங்கரை, நீடாமங்கலம், ஏரல் (ஆழ்வார்திருநகரி, ஸ்ரீவைகுண்டம் உட்பட) மற்றும் ஊத்துக்கோட்டை",
+    "page": 3
+   },
+   {
+    "k": "implementation",
+    "en": "Planned total capacity 8.05 million litres a day, with 46.80 km of interception and diversion lines",
+    "ta": "திட்டமிட்ட மொத்தத் திறன் நாளொன்றுக்கு 8.05 மில்லியன் லிட்டர்; இடைமறித்துத் திருப்பும் குழாய்கள் 46.80 கி.மீ.",
+    "page": 2
+   }
+  ]
+ },
+ "go-hhtk-e-g-o-ms-202-dt-08-12-2026": {
+  "short": "Palmyrah development corporation to be formed",
+  "titleTa": "தமிழ்நாடு பனை மேம்பாட்டுக் கழகம் அமைக்க ஒப்புதல்",
+  "summary": "Approval to form a government company for palmyrah development, with a ₹16 crore grant that can be released only after the company is incorporated and its business plan is considered.",
+  "summaryTa": "பனை மேம்பாட்டுக்கான அரசு நிறுவனத்தை அமைக்க ஒப்புதல்; ₹16 கோடி மானியம், நிறுவனம் பதிவு செய்யப்பட்டு அதன் வணிகத் திட்டம் பரிசீலிக்கப்பட்ட பின்னரே விடுவிக்கப்படும்.",
+  "doc": {
+   "pages": 34,
+   "read": 34,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Form a private limited government company under the Companies Act, 2013",
+    "ta": "நிறுவனங்கள் சட்டம், 2013-இன் கீழ் தனியார் வரையறுக்கப்பட்ட அரசு நிறுவனம் அமைத்தல்",
+    "page": 3
+   },
+   {
+    "k": "amount",
+    "en": "₹16 crore government grant sanctioned",
+    "ta": "₹16 கோடி அரசு மானியத்துக்கு அனுமதி",
+    "page": 3
+   },
+   {
+    "k": "funding",
+    "en": "Authorised share capital ₹15 lakh; initial paid-up capital ₹10 lakh, held wholly by the Government of Tamil Nadu",
+    "ta": "அங்கீகரிக்கப்பட்ட பங்கு மூலதனம் ₹15 லட்சம்; தொடக்கச் செலுத்தப்பட்ட மூலதனம் ₹10 லட்சம், முழுவதும் தமிழ்நாடு அரசிடம்",
+    "page": 3
+   },
+   {
+    "k": "condition",
+    "en": "The grant may be drawn only after the company is incorporated and its Board is constituted.",
+    "ta": "நிறுவனம் பதிவு செய்யப்பட்டு இயக்குநர் குழு அமைக்கப்பட்ட பின்னரே மானியத்தைப் பெற முடியும்.",
+    "page": 3
+   },
+   {
+    "k": "condition",
+    "en": "The Board must first consider and recommend a detailed business plan or project report.",
+    "ta": "விரிவான வணிகத் திட்டம் அல்லது திட்ட அறிக்கையை இயக்குநர் குழு முதலில் பரிசீலித்துப் பரிந்துரைக்க வேண்டும்.",
+    "page": 3
+   }
+  ]
+ },
+ "go-msme-e-38-ms-2026": {
+  "short": "Capital subsidy for makers of EV components",
+  "titleTa": "மின்வாகன உதிரிபாக உற்பத்தியாளர்களுக்கு முதலீட்டு மானியம்",
+  "summary": "Additional ₹20 crore for 2026-27 for a 25% capital subsidy to small manufacturers of electric vehicle and charging components.",
+  "summaryTa": "மின்வாகன மற்றும் மின்னேற்ற உதிரிபாகங்களைத் தயாரிக்கும் சிறு நிறுவனங்களுக்கான 25% முதலீட்டு மானியத்துக்கு 2026-27-இல் கூடுதலாக ₹20 கோடி.",
+  "doc": {
+   "pages": 11,
+   "read": 11,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "amount",
+    "en": "₹20 crore additional sanction for 2026-27",
+    "ta": "2026-27-க்கு ₹20 கோடி கூடுதல் அனுமதி",
+    "page": 5
+   },
+   {
+    "k": "funding",
+    "en": "Subsidy of 25% of eligible investment, up to ₹25 lakh for micro and ₹150 lakh for small and medium enterprises",
+    "ta": "தகுதியான முதலீட்டில் 25% மானியம்; குறு நிறுவனங்களுக்கு அதிகபட்சம் ₹25 லட்சம், சிறு மற்றும் நடுத்தர நிறுவனங்களுக்கு ₹150 லட்சம்",
+    "page": 5
+   },
+   {
+    "k": "eligibility",
+    "en": "New units anywhere in Tamil Nadu, and existing units that expand or diversify into these components; service enterprises are not eligible (page 4).",
+    "ta": "தமிழ்நாட்டில் எங்கும் அமையும் புதிய நிறுவனங்களும், இந்த உதிரிபாகங்களுக்கு விரிவாக்கம் அல்லது பன்முகப்படுத்தல் செய்யும் நிறுவனங்களும்; சேவை நிறுவனங்களுக்குத் தகுதி இல்லை (பக்கம் 4).",
+    "page": 3
+   },
+   {
+    "k": "implementation",
+    "en": "Applications under this scheme have a separate seniority list.",
+    "ta": "இத்திட்ட விண்ணப்பங்களுக்குத் தனி முன்னுரிமைப் பட்டியல் பராமரிக்கப்படும்.",
+    "page": 5
+   },
+   {
+    "k": "timeline",
+    "en": "Takes effect from 1 September 2026, the date of the announcement",
+    "ta": "அறிவிப்பு நாளான 2026 செப்டம்பர் 1 முதல் நடைமுறைக்கு வருகிறது",
+    "page": 5
+   }
+  ]
+ },
+ "go-msme-e-41-ms-2026": {
+  "short": "Green steel incentive scheme for small mills",
+  "titleTa": "சிறு எஃகு ஆலைகளுக்குப் பசுமை எஃகு ஊக்கத் திட்டம்",
+  "summary": "₹9.75 crore for 2026-27 to help small steel rolling mills replace coal-fired furnaces and obtain green steel certification.",
+  "summaryTa": "சிறு எஃகு உருளை ஆலைகள் நிலக்கரி உலைகளை மாற்றவும் பசுமை எஃகுச் சான்றிதழ் பெறவும் 2026-27-க்கு ₹9.75 கோடி.",
+  "doc": {
+   "pages": 9,
+   "read": 9,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "amount",
+    "en": "₹9.75 crore sanctioned for 2026-27",
+    "ta": "2026-27-க்கு ₹9.75 கோடி அனுமதி",
+    "page": 8
+   },
+   {
+    "k": "funding",
+    "en": "Estimated scheme cost is ₹300 crore over five years, 2026-27 to 2030-31.",
+    "ta": "திட்டத்தின் மதிப்பீட்டுச் செலவு 2026-27 முதல் 2030-31 வரை ஐந்து ஆண்டுகளுக்கு ₹300 கோடி.",
+    "page": 7
+   },
+   {
+    "k": "beneficiaries",
+    "en": "Micro, small and medium steel rolling and re-rolling mills in Tamil Nadu",
+    "ta": "தமிழ்நாட்டிலுள்ள குறு, சிறு மற்றும் நடுத்தர எஃகு உருளை மற்றும் மறு உருளை ஆலைகள்",
+    "page": 5
+   },
+   {
+    "k": "implementation",
+    "en": "30% subsidy on an electric or gas furnace replacing a coal-fired one, up to ₹1.50 crore; 100% of the cost of green steel certification",
+    "ta": "நிலக்கரி உலைக்குப் பதிலான மின் அல்லது எரிவாயு உலைக்கு 30% மானியம், அதிகபட்சம் ₹1.50 கோடி; பசுமை எஃகுச் சான்றிதழ் செலவில் 100%",
+    "page": 6
+   },
+   {
+    "k": "condition",
+    "en": "Subsidy is released only against actual eligible expenditure supported by bills.",
+    "ta": "ரசீதுகளுடன் கூடிய உண்மையான தகுதியுள்ள செலவுக்கு மட்டுமே மானியம் விடுவிக்கப்படும்.",
+    "page": 8
+   }
+  ]
+ },
+ "go-hrce-t-12-2026": {
+  "short": "Rejuvenation camp for temple elephants",
+  "titleTa": "திருக்கோயில் யானைகளுக்குச் சிறப்பு நல வாழ்வு முகாம்",
+  "summary": "Permission and ₹3 crore for a 48-day camp at Thekkampatti, Coimbatore district, for 27 elephants from 25 temples.",
+  "summaryTa": "25 திருக்கோயில்களின் 27 யானைகளுக்குக் கோயம்புத்தூர் மாவட்டம் தேக்கம்பட்டியில் 48 நாள் முகாம் நடத்த அனுமதியும் ₹3 கோடி நிதியும்.",
+  "doc": {
+   "pages": 6,
+   "read": 6,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "amount",
+    "en": "₹3 crore allotted for the camp",
+    "ta": "முகாமுக்கு ₹3 கோடி நிதி ஒதுக்கீடு",
+    "page": 3
+   },
+   {
+    "k": "beneficiaries",
+    "en": "27 elephants kept at 25 temples under the department",
+    "ta": "துறையின் கட்டுப்பாட்டிலுள்ள 25 திருக்கோயில்களில் பராமரிக்கப்படும் 27 யானைகள்",
+    "page": 2
+   },
+   {
+    "k": "location",
+    "en": "Bhavani river bank at Thekkampatti, Coimbatore district",
+    "ta": "கோயம்புத்தூர் மாவட்டம், தேக்கம்பட்டி, பவானி ஆற்றுப் படுகை",
+    "page": 2
+   },
+   {
+    "k": "timeline",
+    "en": "48 days, starting in December",
+    "ta": "டிசம்பர் மாதம் முதல் 48 நாட்கள்",
+    "page": 3
+   },
+   {
+    "k": "condition",
+    "en": "Sick or musth elephants, and those that refuse to go, need not be taken to the camp.",
+    "ta": "நோயுற்ற, மதம் கொண்ட அல்லது வர மறுக்கும் யானைகளை முகாமுக்கு அழைத்துச் செல்ல வேண்டியதில்லை.",
+    "page": 4
+   }
+  ]
  }
 }
