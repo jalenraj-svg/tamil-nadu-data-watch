@@ -12,8 +12,8 @@ vm.runInContext('const PAGE="";'+(shared()+server()).replace(/export default/,'g
 let n=0;const add=(title,x={})=>{const r={id:'r'+ ++n,grp:'o',kind:'go',ref:'G.O.(Ms) No.'+(900+n),dept:'Finance',date:'2025-01-'+String(n%28+1).padStart(2,'0'),...x};db.prepare('INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin) VALUES(?,?,?,?,?,?,?,?,?,?)').run(r.id,r.grp,r.kind,r.ref,r.dept,title,r.date,'https://x.tn.gov.in/a.pdf','a','portal');return r.id};
 const search=async q=>JSON.parse(JSON.stringify(await t.searchRecords(env,new URLSearchParams(q)))),ids=async q=>(await search(q)).results.map(r=>r.id);
 const byDept=add('Budget estimate approved',{dept:'Water Resources',date:'2026-12-01'}),bySubject=add('Drinking water for villages in Trichy',{date:'2020-01-01'}),newer=add('Water tank at Tiruchirappalli',{date:'2021-06-01'});
-// Subject before department, newer first among equals; the number itself before a mention of it.
-assert.deepEqual(await ids('q=water'),[newer,bySubject,byDept]);
+// Typed words list newest first, wherever they match (owner's rule); the number itself still comes before a mention of it.
+assert.deepEqual(await ids('q=water'),[byDept,newer,bySubject]);
 const mention=add('Reference to order 164',{date:'2026-12-20'}),exact=add('Lease of a building',{ref:'G.O.(Ms) No.164',date:'2019-02-02'});assert.deepEqual(await ids('q=G.O.+No.+164'),[exact,mention]);
 // One district in all its spellings and in Tamil, only from the subject.
 const tamil=add('திருச்சியில் புதிய பள்ளிக் கட்டடம்',{date:'2022-01-01'}),office=add('Staff matter',{dept:'Collector, Tiruchirappalli'});

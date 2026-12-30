@@ -36,8 +36,8 @@ async function searchRecords(env,p){
   // Downloads continue from the last record's number, which avoids rereading earlier pages.
   if(exporting)where.push('r.n>'+bind(after));
   // Pages after the first continue from the last record shown, so deep pages cost the same as the first one.
-  // Best first for typed words: 0 the document number itself, 1 every word in the subject or number, 2 the department name was needed. Then by date.
-  const rank=f.match&&!exporting?'(CASE '+(f.numbers.length?'WHEN r.n IN (SELECT rowid FROM records_fts WHERE records_fts MATCH '+bind('{ref} : "'+f.numbers[0]+'"')+') THEN 0 ':'')+'WHEN r.n IN (SELECT rowid FROM records_fts WHERE records_fts MATCH '+bind('{ref title go_ref} : ('+f.match+')')+') THEN 1 ELSE 2 END)':'';
+  // Newest first. Only when a number is typed does the record with that document number stand above the rest.
+  const rank=f.match&&f.numbers.length&&!exporting?'(CASE WHEN r.n IN (SELECT rowid FROM records_fts WHERE records_fts MATCH '+bind('{ref} : "'+f.numbers[0]+'"')+') THEN 0 ELSE 1 END)':'';
   const cursor=str(p.get('cursor')).match(/^(?:([0-2])\.)?(\d{4}(?:-\d{2}-\d{2})?)\.(\d+)$/),useCursor=cursor&&!exporting&&!!rank===(cursor[1]!=null);
   if(useCursor){const d=bind(cursor[2]),n=bind(Number(cursor[3])),later='(r.date<'+d+' OR (r.date='+d+' AND r.n>'+n+'))',k=rank&&bind(Number(cursor[1]));where.push(rank?'(rank_>'+k+' OR (rank_='+k+' AND '+later+'))':later)}
   const filtered=where.length?' WHERE '+where.join(' AND '):'',simple=grp&&countWhere.length===(kind?3:2)&&(!kind||GROUPS[grp].includes(kind));
