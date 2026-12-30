@@ -19,7 +19,7 @@ async function deepRun(){
   try{
     const p=stored&&view!=='all'?request(view,20,0).split('?')[1]:new URLSearchParams(view==='all'?{q,district:inUse('district'),gov:$('#gov').value}:{q,words:1}).toString();
     d=await api('/api/deep?'+p);
-    if(tenderToo&&d.keywords){const u=new URL(request(view==='all'?'tenders':view,5,0),location.origin);u.searchParams.set('q',d.keywords);
+    if(tenderToo&&(d.keywords||d.district)){const u=new URL(request(view==='all'?'tenders':view,5,0),location.origin);u.searchParams.set('q',d.keywords);if(d.district)u.searchParams.set('district',d.district);
       try{const t=await api(u.pathname+u.search);tenders=t.results||[];if(t.warning)tenderNote=warningText(t.warning)}catch(e){tenderNote=e.message}}
   }catch(e){if(seq===sequence&&currentPage===view)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
   if(seq!==sequence||currentPage!==view)return;shown=[...d.results,...tenders];
