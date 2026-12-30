@@ -26,5 +26,15 @@ export default {async scheduled(event,env,ctx){
     const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO correction_submissions(id,created_at,record_ref,description,evidence_url) VALUES(?,?,?,?,?)').bind(id,new Date().toISOString(),record,description,evidence||null).run();ctx?.waitUntil?.(backupCorrections(env).catch(()=>{}));return json({id,status:'pending'},201)
   }
   if(u.pathname==='/favicon.ico')return new Response(null,{status:204});
+  if(u.pathname!=='/'){
+    if(u.pathname.startsWith('/api/'))return json({error:'Not found'},404);
+    const html=`<!doctype html><html lang="en"><head><meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      <title>Page not found | பக்கம் கிடைக்கவில்லை</title>
+      <style>main{max-width:36rem;margin:12vh auto;padding:1rem;font:1.125rem/1.6 system-ui}h1{font-size:1.5rem}</style></head>
+      <body><main><h1>Page not found<br><span lang="ta">பக்கம் கிடைக்கவில்லை</span></h1>
+      <a href="/">Home / <span lang="ta">முகப்பு</span></a></main></body></html>`;
+    return new Response(req.method==='HEAD'?null:html,{status:404,headers:{...PAGE_HEADERS,'cache-control':'no-store'}});
+  }
   return new Response(PAGE,{headers:{...PAGE_HEADERS,'cache-control':'public, max-age=300'}});
 }catch(e){if(e instanceof BadRequest)return json({error:e.message},400);console.error(u.pathname,str(e.message).slice(0,300));return json({error:'Service temporarily unavailable'},503)}}}
