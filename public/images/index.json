@@ -1,30 +1,107 @@
 {
- "version": 1,
- "topics": {
-  "public": {
-   "path": "/images/topics/public.webp",
-   "width": 1200,
-   "height": 675,
-   "alt_en": "A village road, school building, water tank and hills",
-   "alt_ta": "கிராமச் சாலை, பள்ளிக் கட்டடம், குடிநீர்த் தொட்டி மற்றும் மலைகள்"
+  "version": 1,
+  "topics": {
+    "public": {
+      "path": "/images/topics/public.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village road, school building, water tank and hills",
+      "alt_ta": "கிராமச் சாலை, பள்ளிக் கட்டடம், குடிநீர்த் தொட்டி மற்றும் மலைகள்"
+    },
+    "agriculture": {
+      "path": "/images/topics/agriculture.webp",
+      "width": 725,
+      "height": 318,
+      "mood": "bright",
+      "alt_en": "A farmer holding a sheaf of paddy in a green field at sunrise",
+      "alt_ta": "பசுமையான வயலில் நெற்கதிர்களை ஏந்திய விவசாயி"
+    },
+    "health": {
+      "path": "/images/topics/health.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A rural clinic and ambulance",
+      "alt_ta": "ஊரக மருத்துவமனையும் அவசர ஊர்தியும்"
+    },
+    "water": {
+      "path": "/images/topics/water.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "People collecting water at a village tap",
+      "alt_ta": "கிராமக் குழாயில் குடிநீர் சேகரிக்கும் மக்கள்"
+    },
+    "education": {
+      "path": "/images/topics/education.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Teacher and children in a classroom",
+      "alt_ta": "வகுப்பறையில் ஆசிரியரும் குழந்தைகளும்"
+    },
+    "transport": {
+      "path": "/images/topics/transport.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Passengers travelling on a bus",
+      "alt_ta": "பேருந்தில் பயணிக்கும் மக்கள்"
+    },
+    "road": {
+      "path": "/images/topics/road.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Workers repairing a rural road",
+      "alt_ta": "கிராமச் சாலையைச் சீரமைக்கும் பணியாளர்கள்"
+    },
+    "housing": {
+      "path": "/images/topics/housing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Homes and a community garden",
+      "alt_ta": "குடியிருப்புகளும் பொதுத் தோட்டமும்"
+    },
+    "energy": {
+      "path": "/images/topics/energy.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Solar panels, wind turbines and an electricity worker",
+      "alt_ta": "சூரிய மின்தகடுகள், காற்றாலைகள் மற்றும் மின்பணியாளர்"
+    },
+    "environment": {
+      "path": "/images/topics/environment.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "People planting a sapling near a forest",
+      "alt_ta": "காடு அருகே மரக்கன்று நடும் மக்கள்"
+    },
+    "welfare": {
+      "path": "/images/topics/welfare.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Women meeting as a community group",
+      "alt_ta": "சமூகக் குழுவாகக் கூடும் பெண்கள்"
+    },
+    "finance": {
+      "path": "/images/topics/finance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Account books, calculator and public office",
+      "alt_ta": "கணக்குப் புத்தகங்கள், கணிப்பான் மற்றும் பொது அலுவலகம்"
+    },
+    "works": {
+      "path": "/images/topics/works.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Engineers planning a public building",
+      "alt_ta": "பொதுக் கட்டடத்தைத் திட்டமிடும் பொறியாளர்கள்"
+    }
   },
-  "agriculture": {
-   "path": "/images/topics/agriculture.webp",
-   "width": 725,
-   "height": 318,
-   "mood": "bright",
-   "alt_en": "A farmer holding a sheaf of paddy in a green field at sunrise",
-   "alt_ta": "பசுமையான வயலில் நெற்கதிர்களை ஏந்திய விவசாயி"
+  "records": {
+    "go-cfcp-e-113-2026-ms": {
+      "path": "/images/records/go-cfcp-e-113-2026-ms.webp",
+      "rev": "09f09853c97a",
+      "width": 1165,
+      "height": 318,
+      "alt_en": "A farmer holding a sheaf of paddy in front of a co-operative bank",
+      "alt_ta": "கூட்டுறவு வங்கியின் முன் நெற்கதிர்களை ஏந்திய விவசாயி"
+    }
   }
- },
- "records": {
-  "go-cfcp-e-113-2026-ms": {
-   "path": "/images/records/go-cfcp-e-113-2026-ms.webp",
-   "rev": "09f09853c97a",
-   "width": 1165,
-   "height": 318,
-   "alt_en": "A farmer holding a sheaf of paddy in front of a co-operative bank",
-   "alt_ta": "கூட்டுறவு வங்கியின் முன் நெற்கதிர்களை ஏந்திய விவசாயி"
-  }
- }
 }
