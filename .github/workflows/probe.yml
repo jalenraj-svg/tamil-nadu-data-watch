@@ -1,21 +1,14 @@
-# Temporary: first run of the Parliament collector. Not merged.
-name: Parliament probe
+# Temporary: which official pages open from a runner. Not merged.
+name: Source probe
 on:
   push:
     branches: [claude/parliament-probe]
 permissions:
-  contents: write
+  contents: read
 jobs:
   probe:
     runs-on: ubuntu-latest
-    timeout-minutes: 60
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v7
-      - run: command -v pdftotext || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
-      - run: MINUTES=12 python3 scripts/parliament-questions.py
-      - run: |
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add public/data/parliament data/parliament-checked.json
-          git commit -qm "First set of Parliament questions"
-          git push -q origin HEAD:claude/parliament-probe
+      - run: python3 scripts/probe-sources.py
