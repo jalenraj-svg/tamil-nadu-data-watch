@@ -25,4 +25,7 @@ assert.equal(fs.readdirSync('public/departments').length,38);
 // Every district has its own name board, a small local file.
 const names=vm.runInContext('DISTRICTS.map(d=>placeSlug(d[0]))',u);assert.equal(names.length,38);
 for(const n of names)assert.ok(fs.statSync('public/district-boards/'+n+'.webp').size<100_000,n);assert.equal(fs.readdirSync('public/district-boards').length,38);
+// Every district with a cover has its picture, and every picture is listed.
+const covers=fs.readFileSync('src/ui/district.js','utf8').match(/const COVERS=new Set\(\[(.*?)\]\)/)[1].split(',').map(x=>x.slice(1,-1));
+assert.deepEqual(fs.readdirSync('public/district-covers').sort(),covers.map(n=>n+'.webp').sort());for(const n of covers){assert.ok(names.includes(n),n);assert.ok(fs.statSync('public/district-covers/'+n+'.webp').size<250_000,n)}
 console.log('Policy document checks passed');
