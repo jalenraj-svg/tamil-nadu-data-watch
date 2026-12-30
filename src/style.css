@@ -90,7 +90,7 @@ a.outline{display:inline-block;margin:0 4px 6px 0}.recordrow a.view{margin:0}
 #art{margin-bottom:16px}#art img{aspect-ratio:16/9}#art:empty{aspect-ratio:16/10;max-height:365px}#art figure{margin:0}
 /* Priority announcements */
 .priority>h2{font-size:19px;margin:0 0 10px}.priority h3{margin:0;font-size:17px;line-height:1.4}.priority li>p{font-weight:500;margin:6px 0 0}.priority .key{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 10px;font-size:13px;color:var(--muted)}.priority .key .many{font-size:15px}.footin button,.footin a{padding:0}.priority .key strong{font-size:18px;color:#165d4a}.priority li .key small{display:inline;margin:0;font-size:13px}
-.priority .key span{flex-basis:100%}.means{font-size:14px;color:#394e47}#homePriority .means{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
+.priority .key span{flex-basis:100%}.means{font-size:14px;color:#394e47}#homePriority .means,#homeNew .means{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}
 .why{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center}.why span{background:#f1f6f2;border-radius:20px;padding:2px 9px}
 details.sourcecard{margin:0 0 12px;padding:8px 20px}
 /* Loading boxes keep the size of what replaces them */
