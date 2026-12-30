@@ -76,10 +76,10 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   const c=await w.buildCoverage(x.env),by=Object.fromEntries(c.orders.map(o=>[o.dept,o.state]));assert.deepEqual(by,{Dempty:'empty',D1:'read',D2:'failing',D3:'unread',D4:'unread',D5:'failing'});assert.deepEqual(c.lists,{total:6,read:1,empty:1,failing:2,unread:2,everRead:3,percent:50});assert.equal(c.failing,2);
   const p=JSON.parse(one(x,"SELECT body b FROM source_cache WHERE name='priority'").b),all=[...p.results,...p.sanctions];assert.equal(new Set(all.map(r=>r.source)).size,all.length);assert.deepEqual(p.sanctions.map(r=>r.amount),[...p.sanctions.map(r=>r.amount)].sort((a,b)=>b-a));assert.equal(all.length,3);
 }
-{ // Yearly tender counts come from the saved file, need no job, and stay when the file cannot be read.
+{ // Yearly tender counts come from the saved file, need no job, and stay when the file cannot be read. The home totals then count dated tenders only, and say so.
   const x=open();let body=fs.readFileSync('public/data/tenders/summary.json','utf8');const S=JSON.parse(body);x.env.ASSETS={fetch:async()=>body?new Response(body):new Response('',{status:404})};
   await w.runQueue(x.env);assert.equal(one(x,"SELECT count(*) c FROM jobs WHERE kind='tcount'").c,0);const c=await w.buildCoverage(x.env),dated=S.totals.all-S.undated.all,home=()=>JSON.parse(one(x,"SELECT body b FROM source_cache WHERE name='home'").b);
-  assert.equal(c.tenders.length,S.years.length);assert.equal(home().tenders,dated);assert.equal(home().awards,S.totals.awarded-S.undated.awarded);body='';assert.deepEqual((await w.buildCoverage(x.env)).tenders,c.tenders);assert.equal(home().tenders,dated);
+  assert.equal(c.tenders.length,S.years.length);assert.equal(home().tenders,S.totals.all);assert.equal(home().awards,S.totals.awarded);assert.equal(home().tenderCountScope,'all');body='';assert.deepEqual((await w.buildCoverage(x.env)).tenders,c.tenders);assert.equal(home().tenders,dated);assert.equal(home().awards,S.totals.awarded-S.undated.awarded);assert.equal(home().tenderCountScope,'dated');
   const none=open();none.env.ASSETS=x.env.ASSETS;await w.buildCoverage(none.env);assert.equal('tenders' in JSON.parse(one(none,"SELECT body b FROM source_cache WHERE name='home'").b),false,'no zero is shown');
 }
 { // The verification job runs only where that part exists.
