@@ -859,9 +859,15 @@ const wantedMatch=(x,list)=>(list||[]).find(r=>new RegExp('(^|\\D)0*'+x.find+'(\
 // Questions in Parliament that mention Tamil Nadu (public/data/parliament/questions.json). Subject, ministry, date and the official PDF only.
 let parliamentList=null,parliamentShown=50;
 const parliamentRow=q=>'<li><a target="_blank" rel="noopener" href="'+href(q.url)+'">'+esc(q.title)+' ↗</a><br><small>'+[niceDate(q.d),q.h==='RS'?tr('Rajya Sabha','மாநிலங்களவை'):tr('Lok Sabha','மக்களவை'),(q.t==='S'?tr('Starred question ','நட்சத்திரக் குறியிட்ட வினா '):tr('Unstarred question ','நட்சத்திரக் குறியிடாத வினா '))+q.no,q.min].filter(Boolean).map(esc).join(' · ')+'</small></li>';
+// How many of the questions shown were put to each ministry: a count of this list only, with the eight largest.
+function parliamentMinistries(found){
+  const n={};for(const q of found)if(q.min)n[q.min]=(n[q.min]||0)+1;const top=Object.entries(n).sort((a,b)=>b[1]-a[1]||a[0].localeCompare(b[0])).slice(0,8);
+  return top.length<2?'':'<div class="panel ministries"><h2>'+tr('Ministries asked most, in this list','இப்பட்டியலில் அதிகம் கேட்கப்பட்ட அமைச்சகங்கள்')+'</h2><ul>'+top.map(([m,c])=>'<li><button type="button" data-ministry="'+esc(m)+'"><span>'+esc(m)+'</span><strong>'+c+'</strong>'+bar(c,top[0][1],'')+'</button></li>').join('')+'</ul></div>';
+}
 function drawParliament(){
   const words=$('#parliamentQuery').value.trim().toLowerCase().split(/\s+/).filter(Boolean),found=parliamentList.filter(q=>{const text=(q.title+' '+q.min).toLowerCase();return words.every(w=>text.includes(w))});
-  $('#parliamentFound').innerHTML=found.length?'<p class="small">'+found.length+' '+tr('questions, newest first','வினாக்கள், புதியவை முதலில்')+'</p><ul class="links">'+found.slice(0,parliamentShown).map(parliamentRow).join('')+'</ul>'+(found.length>parliamentShown?'<button type="button" class="outline" id="parliamentMore">'+tr('Show more','மேலும் காட்டு')+'</button>':''):'<div class="empty">'+tr('No question matches these words.','இச்சொற்களுக்குப் பொருந்தும் வினா இல்லை.')+'</div>';
+  $('#parliamentFound').innerHTML=found.length?parliamentMinistries(found)+'<p class="small">'+found.length+' '+tr('questions, newest first','வினாக்கள், புதியவை முதலில்')+'</p><ul class="links">'+found.slice(0,parliamentShown).map(parliamentRow).join('')+'</ul>'+(found.length>parliamentShown?'<button type="button" class="outline" id="parliamentMore">'+tr('Show more','மேலும் காட்டு')+'</button>':''):'<div class="empty">'+tr('No question matches these words.','இச்சொற்களுக்குப் பொருந்தும் வினா இல்லை.')+'</div>';
+  for(const b of $('#parliamentFound').querySelectorAll('[data-ministry]'))b.onclick=()=>{$('#parliamentQuery').value=b.dataset.ministry;parliamentShown=50;drawParliament();$('#parliamentQuery').focus()};
   const more=$('#parliamentMore');if(more)more.onclick=()=>{parliamentShown+=50;drawParliament()};
 }
 async function loadParliament(){
