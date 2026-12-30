@@ -2,6 +2,26 @@
 
 Newest first. One entry a day. Security details are not recorded here.
 
+## 31 December 2026
+
+**Completed**
+- `main` is protected: the `test` and `browser` checks are required (set up by the owner with ChatGPT).
+- First round of the private copy finished (32,389 rows) and the restore drill passed: a separate database matched the live one, apart from rows changed after they were copied. Deadline history, daily counts and the check queue are now copied too (not yet drilled).
+- The home tender total says when it was counted. Deep search forgives a letter missing from a short word. Gazette parts are read nightly.
+- Government orders and the weekly Gazette are up to date to 30 December (checked in a browser).
+
+**Verification numbers:** 188 contributor readings public after a second AI review, 2 held.
+
+**Speed, first search / repeat:** records and deep search about 1 second / under 0.1 seconds; tender searches 2.5 to 6 seconds / under 0.1 seconds (they wait for the third-party archive).
+
+**Remaining**
+- Confirm that the next scheduled publication goes through the protected branch.
+- Owner: decide on the off-account backup; the drill database `tndw-restore-drill` may be deleted.
+- Extraordinary Gazette: check the official list for anything after 22 December (#178).
+- PDF verification and Gazette gaps (#152), missing documents on cms.tn.gov.in (#148), circulars (#48), CSV downloads and API notes.
+
+**Spending:** unchanged, the 5 USD monthly Workers plan.
+
 ## 30 December 2026
 
 **Completed**
