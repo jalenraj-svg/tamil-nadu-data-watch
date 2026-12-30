@@ -36,6 +36,10 @@ const order={id:'go-1',ref:'G.O.(Ms) No.9',department:'Finance',title:'Purchase 
 const act={id:'act-1',ref:'Act or notification, 2024',department:'Not stated',title:'Test Act, 2024',date:'2024',amount:null,source:'https://cms.tn.gov.in/act.pdf',recordType:'act',documentRecord:true};
 const award={tender_id:'2026_X_1_1',title:'Road work',organisation:'Highways',status:'awarded',published_at:'2026-10-20T10:00:00',closing_at:'2026-11-05T15:00:00',value_inr:2500000,award_amount:2400000,award_winner:'Firm A',award_date:null,bids:[{bidder:'Firm A',status:'Accepted-AOC',rank:1,value_inr:2400000}]};
 
+// A parser correction does not imply that the official list was changed.
+const corrected={...order,amount:9050000,revisions:[{at:'2026-12-30',before:{amount:90.5}}]};
+assert.match(await draw('en',corrected),/Previous values in this record.*amount was “₹90.5”/);
+assert.match(await draw('ta',corrected),/இந்தப் பதிவின் முந்தைய விவரங்கள்.*தொகை முன்பு “₹90.5”/);
 // Amount: the order's own subject, or else the document with its page; never a gap shown beside a known figure.
 let h=await draw('en',order);assert.match(h,/Not stated in the subject/);
 const facts=[{k:'objective',en:'Books',ta:'நூல்கள்',page:1},{k:'amount',en:'₹8 crore',ta:'₹8 கோடி',page:3}];

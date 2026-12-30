@@ -1,6 +1,13 @@
 const JOBS={
   // Once after the reading rules improved: stored subjects and references are read again, 500 rows a minute. Nothing is deleted.
-  async recheck(env,j){const s=await recheckRecords(env,j.note?JSON.parse(j.note).next||0:0);return {bytes:400000,listed:s.read,stored:s.changed,writes:s.writes,due:s.done?later(3650*DAY):later(0),note:{next:s.done?0:s.next}}},
+  async recheck(env,j){
+    const cursor=j.note?JSON.parse(j.note):{};
+    // A resumed pass only certifies the rules it started with.
+    const amountRules=cursor.next?(cursor.amountRules??0):AMOUNT_RULES;
+    const s=await recheckRecords(env,cursor.next||0);
+    return {bytes:400000,listed:s.read,stored:s.changed,writes:s.writes,due:s.done?later(3650*DAY):later(0),
+      note:{next:s.done?0:s.next,amountRules}};
+  },
   // Links orders stored twice before identities were checked. Rows stay; the copy points to the main record.
   async dedupe(env){
     const {results}=await env.DB.prepare("SELECT n,id,kind,ref,dept,title,date,source,origin,archive,go_key,ukey FROM records WHERE grp='o' AND same_as IS NULL ORDER BY kind='cited',n").all(),main=new Map(results.filter(r=>r.ukey).map(r=>[r.ukey,r])),keys=[],copies=[];
