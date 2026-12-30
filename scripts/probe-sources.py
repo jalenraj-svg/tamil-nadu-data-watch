@@ -1,4 +1,4 @@
-import time
+import time,sys
 from playwright.sync_api import sync_playwright
 B='https://tamil-nadu-data-watch.tndatawatch.workers.dev'
 with sync_playwright() as p:
@@ -7,7 +7,8 @@ with sync_playwright() as p:
     g.click('#lang') if g.query_selector('#lang') else g.evaluate("[...document.querySelectorAll('button')].find(b=>b.textContent.trim()=='தமிழ்').click()")
     g.wait_for_timeout(4000)
     print('RESULT|width',g.evaluate('[document.documentElement.scrollWidth,innerWidth,document.documentElement.clientWidth]'))
-    for x in g.evaluate("""(()=>{const w=document.documentElement.clientWidth;return [...document.querySelectorAll('body *')].filter(e=>e.getBoundingClientRect().right>w+1&&e.offsetParent).slice(0,12).map(e=>[e.tagName,e.className,e.parentElement.className,Math.round(e.getBoundingClientRect().right),e.textContent.trim().slice(0,50)].join(' ; '))})()"""):print('RESULT|over',x)
+    for x in g.evaluate("""(()=>{const w=document.documentElement.clientWidth,out=[];for(const e of document.querySelectorAll('body *')){const r=e.getBoundingClientRect(),s=getComputedStyle(e);if(!r.width)continue;const right=r.left+Math.max(r.width,s.overflowX==='visible'?e.scrollWidth:0);if(right>w+1)out.push([e.tagName,e.id,e.className,Math.round(r.left),Math.round(r.width),e.scrollWidth,s.position,(e.textContent||'').trim().slice(0,40)].join(' ; '))}return out.slice(-10)})()"""):print('RESULT|over',x)
+    sys.exit(0)
     for i in range(2):
         t=time.time();r=g.request.get(B+'/api/tender/2026_DSCOC_740613_1',timeout=90000)
         print('RESULT|tender',r.status,round(time.time()-t,1),r.text()[:200])
