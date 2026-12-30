@@ -3,7 +3,7 @@ name: Checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "images/**"] # a picture branch may go to main only with its own passed tests
   workflow_dispatch: # started by scripts/publish-tested.sh for the nightly workflows
 permissions:
   contents: read
