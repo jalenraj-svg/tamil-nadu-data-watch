@@ -42,6 +42,16 @@ assert.match(await draw('en',corrected),/Previous values in this record.*amount 
 assert.match(await draw('ta',corrected),/இந்தப் பதிவின் முந்தைய விவரங்கள்.*தொகை முன்பு “₹90.5”/);
 // Amount: the order's own subject, or else the document with its page; never a gap shown beside a known figure.
 let h=await draw('en',order);assert.match(h,/Not stated in the subject/);
+const gazetteBase='https://stationeryprinting.tn.gov.in/extraordinary/2015/';
+for(const file of ['90-Ex-IV-4.pdf','74-EX-II-2.pdf']){
+  const record={...order,gazette:true,source:gazetteBase+file};
+  for(const lang of ['en','ta']){
+    const page=await draw(lang,record);
+    assert.ok(page.includes(record.source)&&page.includes('extra_ordinary_lists.php?id=MjAxNQ'));
+    assert.ok(page.includes(lang==='en'?'Page not found':'பக்கம் கிடைக்கவில்லை'));
+  }
+}
+assert.doesNotMatch(await draw('en',{...order,gazette:true,source:gazetteBase+'other.pdf'}),/Page not found/);
 const facts=[{k:'objective',en:'Books',ta:'நூல்கள்',page:1},{k:'amount',en:'₹8 crore',ta:'₹8 கோடி',page:3}];
 h=await draw('en',{...order,facts,document:{pages:4}});assert.ok(!h.includes('Not stated in the subject'));assert.match(h,/Amount in the document<\/dt><dd><strong>₹8 crore<\/strong> <a class="page"[^>]*a\.pdf#page=3"/);
 h=await draw('ta',{...order,facts});assert.ok(!h.includes('தலைப்பில் குறிப்பிடப்படவில்லை'));assert.match(h,/₹8 கோடி/);
