@@ -218,6 +218,8 @@ GitHub Issues is the only task list. Issues are not claimed: anyone may help on 
 
 ## 13. Known issues
 
+Problems already fixed, and how not to repeat them, are in [LESSONS.md](LESSONS.md).
+
 - The government portal often times out; lists may be hours late.
 - The first search for a very common word can be slow. Recent months are shown while the full search finishes.
 - The tender archive sometimes gives an old tender a recent publication date. Those are marked "Date inconsistent".
