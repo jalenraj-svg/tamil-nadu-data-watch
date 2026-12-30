@@ -18,9 +18,21 @@ jobs:
               try:
                   with urllib.request.urlopen(urllib.request.Request(u,headers=A),timeout=40) as r: print(r.status,r.headers.get('content-type')); print(r.read(n).decode('utf8','replace'))
               except Exception as e: print('ERR',str(e)[:200])
-          for u in ['https://sansad.in/robots.txt','https://rsdoc.nic.in/robots.txt',
-            'https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=18&sessionNumber=8&pageNo=1&locale=en&pageSize=3',
-            'https://rsdoc.nic.in/Question/Search_Questions?whereclause='+urllib.parse.quote("ses_no=271")]:
-              get(u)
+          import json,time
+          def j(u):
+              t=time.time()
+              with urllib.request.urlopen(urllib.request.Request(u,headers=A),timeout=90) as r: b=r.read()
+              print(u,len(b),'bytes',round(time.time()-t,1),'s'); return json.loads(b)
+          for n in (271,272,273):
+              try:
+                  d=j('https://rsdoc.nic.in/Question/Search_Questions?whereclause=ses_no%3D'+str(n)); print(n,len(d),sorted({x['ans_date'] for x in d})[:2],max([x['ans_date'].split('.')[::-1] for x in d],default=None))
+                  for x in d:
+                      if x['qno']==952 and x['ans_date']=='29.12.2026': print(x['qtype'],x['qtitle'],x['files'])
+              except Exception as e: print(n,'ERR',str(e)[:200])
+          for n in (8,9,10):
+              try:
+                  d=j('https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=18&sessionNumber=%d&pageNo=1&locale=en&pageSize=100'%n)
+                  q=d[0]['listOfQuestions']; print(n,{k:v for k,v in d[0].items() if k!='listOfQuestions'},len(q),q[:1] and (q[0]['date'],q[0]['quesNo']))
+              except Exception as e: print(n,'ERR',str(e)[:200])
           P
           python3 p.py
