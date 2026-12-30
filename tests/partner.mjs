@@ -35,8 +35,13 @@ const text='ABSTRACT Construction of a new bus stand at Karur at a cost of Rs.25
 const plan={title:ta('New bus stand at Karur'),subtitle:ta('Sanction for a bus stand'),numbers:[{v:'₹25 crore',l:ta('Cost'),p:1,q:'at a cost of Rs.25 crore'},{v:'40',l:ta('Bays'),p:1,q:'will have 40 bays'}],tables:[],points:[{k:'condition',x:ta('Only after Highways clearance'),p:1,q:'only after the clearance of the Highways Department'}],status:ta('Administrative sanction issued')},send=x=>call('facts',{id:row.id,source:row.source,model:'Claude <x>',pages:[{page:1,method:'text',text}],plan,...x});
 assert.equal((await send({source:'https://karur.nic.in/other.pdf'})).s,404);assert.equal((await send({pages:[{page:1,method:'text',text:'Another document about drinking water in Theni district with a long text. '.repeat(8)}]})).b.accepted,false);
 assert.equal((await send({plan:{...plan,numbers:[{v:'₹52 crore',l:ta('Cost'),p:1,q:'at a cost of Rs.52 crore'}]}})).b.accepted,false);
-r=await send({});assert.equal(r.b.accepted,true);const story=JSON.parse(sql.prepare('SELECT extra FROM records').get().extra).story;assert.equal(story.by,'contributor: Claude x');assert.equal(story.numbers.length,2);
-r=await (await c.w.fetch(new Request('https://site.test/api/record/'+encodeURIComponent(row.id)),env,{})).json();assert.equal(r.story.title[0],'New bus stand at Karur');
+r=await send({});assert.equal(r.b.accepted,true);assert.ok(r.b.held);const extra=()=>JSON.parse(sql.prepare('SELECT extra FROM records').get().extra),kept=extra().submitted;assert.equal(kept.by,'contributor: Claude x');assert.equal(kept.numbers.length,2);assert.equal(extra().story,undefined,'sent text is not proof');
+const page=async()=>(await c.w.fetch(new Request('https://site.test/api/record/'+encodeURIComponent(row.id)),env,{})).json();assert.equal((await page()).story,undefined);
+assert.equal((await call('work?kind=facts&limit=5')).b.tasks.length,0,'a held reading is not asked for again');
+// A contributor reading stored earlier stays in the database but is not public until it has been checked.
+const put=s=>sql.prepare("UPDATE records SET extra=json_set(extra,'$.story',json(?))").run(JSON.stringify(s));
+put(kept);assert.equal((await page()).story,undefined);assert.equal(extra().story.numbers.length,2);
+put({...kept,checked:{on:'2026-12-30'}});assert.equal((await page()).story.title[0],'New bus stand at Karur');
 // Limits, broken bodies, other methods.
 assert.equal((await call('records','{')).s,400);assert.equal((await call('records',{records:Array(201).fill(rec())})).s,400);assert.equal((await call('records','x'.repeat(950000))).s,413);assert.equal((await call('other',{})).s,404);
 sql.exec('UPDATE partners SET sent=20000');assert.equal((await call('records',{records:[rec()]})).s,429);sql.exec('UPDATE partners SET active=0');assert.equal((await call('status')).s,401);
