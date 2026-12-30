@@ -22,9 +22,13 @@ const SPOILT=new RegExp('^[^\\p{L}\\p{N}\\n]*(?:[G6C0]\\s?[.,]?\\s?)?[O0Q]{1,2}\
 const SPOILT_TA=new RegExp('^[^\\p{L}\\p{N}\\n]*அரசாணை\\s?\\([^()\\n]{1,3}லை\\)\\s?எண்[\\s.:]{0,4}('+D+'{1,4})(?![\\p{L}\\p{N}])','gimu');
 const seriesOf=s=>{const c=s.replace(/[.,\s]/g,'');return /^[1-4][0OQD]$/i.test(c)?c[0]+'D':/^(?:M[s5]|Rt|D|P)$/i.test(c)?c.replace('5','s'):null};
 // The first date after the number, not beyond the next part of the order or the first paper in its list ("4. The Minutes ... dated").
-const dateAfter=(text,at)=>datesIn(text.slice(at,at+200).split(/\n\s*(?:Read|ORDER|படிக்க|பார்வை|ஆணை|\d{1,2}\s?[.,)]\s*\p{L})/u)[0])[0]?.v||null;
+// "Dated: 24th tuly 2026": the order's own date is printed there but cannot be read, so no later date may stand in for it.
+const unreadDate=rest=>{const own=rest.match(/^[^\n]{0,20}?(?:\bdated?\b|நாள்)[\s.:;-]*(\d[^\n]*?(?:19|20)\d\d)/i);return !!own&&!datesIn(own[1]).length};
+const dateAfter=(text,at)=>unreadDate(text.slice(at,at+80))?null:datesIn(text.slice(at,at+200).split(/\n\s*(?:Read|ORDER|படிக்க|பார்வை|ஆணை|\d{1,2}\s?[.,)]\s*\p{L})/u)[0])[0]?.v||null;
 // goKey: the site's own rule for one number in one year. date: the first one after the number, on the same or the next lines.
 export function headings(text,year,{goKey}){const out=[];
+  // A text layer can put a space inside the number: "No.2 16, Dated:" is No.216.
+  text=text.replace(/(N\s?[o0]s?[\s.:]{0,3}\d{1,3}) (\d{1,3})(?=\s*,?\s*(?:dated?\b|நாள்))/gi,'$1$2');
   const cited=i=>{const above=text.slice(0,i).trimEnd().split('\n').at(-1);return CITING.test(above)&&!/^\s*(?:abstract|read)\b/i.test(above)&&!/^[^a-z]*\bDEPARTMENT\W*$/.test(above)}; // the department in capitals stands above the order's own number
   for(const m of text.matchAll(HEADING)){if(cited(m.index))continue;
     const no=figures(m[4]);if(!no)continue;const ref=m[1]?'G.O.'+(m[2]?'('+m[2].replace(/[.,\s]/g,'')+')':'')+' No.'+no:'அரசாணை ('+m[3].replace(/\s/g,'')+') எண்.'+no,at=m.index+m[0].length,key=goKey(ref,year);
