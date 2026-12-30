@@ -4,6 +4,12 @@ Checked 30 December 2026. These are leads, not imported records or proof of cont
 
 ## Circulars directory (issue 48)
 
+Follow-up on 30 December 2026. The [directory](https://www.tn.gov.in/circular_notifications_dept_list.php) returned five department links. The [Industries 2026 list](https://www.tn.gov.in/circular_and_notifications.php?dep_id=MTY=&year=MjAyNg==) reported no data and linked to [2008](https://www.tn.gov.in/circular_and_notifications.php?dep_id=MTY=&year=MjAwOA==), where one document was listed. The [Public 2013 list](https://www.tn.gov.in/circular_and_notifications.php?dep_id=MjQ=&year=MjAxMw==) listed two. In-memory parser counts matched all three pages. The lists include forms and notifications. The sample links had titles but no separate date or reference. The navigation year is not an issue date. The header PDF is unrelated.
+
+The portal returned 404 for robots.txt. See the [terms](https://www.tn.gov.in/termsofuse.php) and [privacy and copyright page](https://www.tn.gov.in/privacy.php). Collection remains off pending owner review of permissions, department and year selection, and presentation of undated documents. No files were imported.
+
+### Earlier check
+
 The official portal's department directory appears in the search index at https://www.tn.gov.in/circular_notifications_dept_list.php. Its indexed copy lists five departments: Industries, Investment Promotion and Commerce; Law; Public; Public Works; and Revenue and Disaster Management. The current web reader could not open the directory or robots.txt, so the department link URLs, current content, layout, reuse terms and crawler permission remain unverified. Do not enable the existing circular job or infer department URLs from this lead. First check permissions and inspect a real permitted response from the existing reachability mechanism; then compare any actual list with the existing order records.
 
 ## Medical Services Recruitment Board (issue 50)
