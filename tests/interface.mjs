@@ -31,6 +31,23 @@ const els={},el=s=>els[s]??={dataset:{},style:{},hidden:false,innerHTML:'',textC
 const c=vm.createContext({console,setTimeout,clearTimeout,URL,encodeURIComponent,location:{origin:'https://site.test'},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:el,querySelectorAll:()=>[],documentElement:{}},fetch:async()=>({ok:true,json:async()=>({topics:{},records:{}})})});
 vm.runInContext(shared()+mine.map(read).join('')+";const orgName=o=>o;let lastBrowse=null;const GROUP={};globalThis.ui={words,metaLine,amountLabel,AMOUNT_KINDS,priorityItem,card,caption,brief,WHY,explain,PRIORITY,VERIFIED,verifiedLabel,loadSources,set:(l,r)=>{lang=l;currentPage='detail';currentRecord=r},draw:renderDetail}",c);
 const ui=c.ui,text=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),draw=async(l,r)=>{ui.set(l,r);await ui.draw();return els['#detail'].innerHTML};
+{
+  const board=vm.runInContext("boardImg",c);
+  const labels={Villupuram:'விழுப்புரம்',Sivagangai:'சிவகங்கை'};
+  c.placeLabel=n=>n;
+  for(const n of ['Villupuram','Sivagangai']){
+    const markup=board(n);
+    assert.ok(markup.includes('/district-boards/'+n.toLowerCase()+'.webp'));
+    assert.ok(markup.includes('>'+n.toUpperCase()+'</textPath>'));
+    assert.ok(markup.includes('aria-label="District name board (AI-made drawing): '+n+'"'));
+  }
+  assert.match(board('Chennai'),/^<img /);
+  ui.set('ta');
+  c.placeLabel=n=>labels[n];
+  for(const [n,label] of Object.entries(labels))assert.ok(board(n).includes('மாவட்டப் பெயர்ப் பலகை (AI வரைபடம்): '+label));
+  ui.set('en');
+  delete c.placeLabel;
+}
 for(const [k,v] of Object.entries(ui.words))assert.ok(v.length===2&&v[0]&&v[1],k+' needs both languages');
 const order={id:'go-1',ref:'G.O.(Ms) No.9',department:'Finance',title:'Purchase of books - Orders - Issued',date:'2026-11-11',amount:null,source:'https://cms.tn.gov.in/a.pdf',archive:'https://www.tn.gov.in/go.php',recordType:'go',origin:'portal'};
 const act={id:'act-1',ref:'Act or notification, 2024',department:'Not stated',title:'Test Act, 2024',date:'2024',amount:null,source:'https://cms.tn.gov.in/act.pdf',recordType:'act',documentRecord:true};

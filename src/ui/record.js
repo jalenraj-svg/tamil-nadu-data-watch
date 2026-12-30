@@ -126,7 +126,20 @@ function docHtml(r){let a='<a class="outline" href="'+href('https://tntenders.go
 // A station-style name board for each district, in public/district-boards/ (lettering and landmark drawing made with AI).
 // A record gets one only when it names a single district, so that nothing is guessed.
 const recordPlaces=r=>r.documentRecord?[]:isTender(r)?DISTRICTS.map(d=>d[0]).filter(n=>ofDistrict(r,n)):[...new Set(placesIn(r.title))];
-const boardImg=n=>'<img class="board" src="/district-boards/'+placeSlug(n)+'.webp" width="360" height="360" decoding="async" alt="'+esc(tr('District name board (AI-made drawing): ','மாவட்டப் பெயர்ப் பலகை (AI வரைபடம்): ')+placeLabel(n))+'">';
+let boardSequence=0;
+function boardImg(n){
+  const src='/district-boards/'+placeSlug(n)+'.webp',alt=esc(tr('District name board (AI-made drawing): ','மாவட்டப் பெயர்ப் பலகை (AI வரைபடம்): ')+placeLabel(n));
+  if(n!=='Villupuram'&&n!=='Sivagangai')return '<img class="board" src="'+src+'" width="360" height="360" decoding="async" alt="'+alt+'">';
+  // These two drawings use alternate English spellings. Keep the landmark and Tamil lettering.
+  const id='board-name-'+(++boardSequence);
+  return `<svg class="board" viewBox="0 0 360 360" role="img" aria-label="${alt}">
+    <image href="${src}" width="360" height="360"/>
+    <path d="M 88 99 L 180 10 L 272 99 L 262 125 A 99 99 0 0 0 98 125 Z" fill="white"/>
+    <path id="${id}" d="M 77 181 A 103 103 0 0 1 283 181" fill="none"/>
+    <text fill="#070754" font-family="Arial,sans-serif" font-size="24" font-weight="bold" text-anchor="middle">
+      <textPath href="#${id}" startOffset="50%">${esc(n.toUpperCase())}</textPath>
+    </text></svg>`;
+}
 const recordBoard=r=>{const n=recordPlaces(r);return n.length===1?'<a class="boardlink" href="'+placeUrl(n[0])+'" data-place="'+esc(n[0])+'">'+boardImg(n[0])+'<span>'+esc(placeLabel(n[0]))+'</span></a>':''};
 async function detail(id,kind,save=true){let seq=++sequence;choose('detail',false);if(save)history.pushState({},'','/record/'+(kind==='tender'?'tender/':'')+encodeURIComponent(id));$('#detail').innerHTML=loading(false);let r;
   try{r=await api((kind==='tender'?'/api/tender/':'/api/record/')+encodeURIComponent(id))}catch(e){r=kind==='tender'?recent.find(x=>x.tender_id===id):null;if(!r&&seq===sequence)$('#detail').innerHTML='<button class="back" data-view="'+(kind==='tender'?'tenders':'gos')+'">‹ '+t(kind==='tender'?'tenders':'gos')+'</button><div class="empty">'+esc(e.message)+'</div>'}
