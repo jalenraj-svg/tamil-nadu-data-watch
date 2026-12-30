@@ -7,6 +7,8 @@ spec = importlib.util.spec_from_file_location('n', os.path.join(os.path.dirname(
 SITES = {**n.SITES, 'Chennai': 'chennai', 'Virudhunagar': 'virudhunagar'}
 LISTS = {'press': 'category/press-release/', 'notice': 'notice_category/announcements/'}
 PRIVATE = re.compile(r'adopt|missing|abandon|foundling|unclaimed|orphan|merit list|selected candidates|selection list|name list|rank list|\u0b95\u0bbe\u0ba3\u0bb5\u0bbf\u0bb2\u0bcd\u0bb2\u0bc8', re.I)
+# A district whose list sits at another address on its own site.
+MOVED = {('Kanniyakumari', 'press'): 'category/uncategorized/press-releases-2-en/'}
 slug = lambda d: re.sub(r'[^a-z]+', '-', re.sub(r'^the ', '', d.lower()))
 
 def parse(district, kind, text):
@@ -47,6 +49,7 @@ def main(folder):
         except (OSError, ValueError): old = []
         new = []
         for kind, page in LISTS.items():
+            page = MOVED.get((d, kind), page)
             try:
                 with urllib.request.urlopen(urllib.request.Request(f'https://{SITES[d]}.nic.in/{page}', headers=n.AGENT), timeout=40) as r: got = parse(d, kind, r.read(3000000).decode('utf8', 'replace'))
             except Exception as e: got = None; print(d, kind, str(e)[:100])
