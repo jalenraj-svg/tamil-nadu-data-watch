@@ -10,6 +10,9 @@ export default {async scheduled(event,env,ctx){
   // Only reachable through the SELF binding: public requests always carry the site's own host name.
   if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):u.pathname==='/place'?json({prepared:await preparePlace(env)}):u.pathname==='/nightly'?json(await nightly(env)):json({error:'Not found'},404);
   if(['/api/gos','/api/gazette','/api/status','/api/refresh'].includes(u.pathname))return json({error:'Replaced by /api/records and /api/coverage.'},410);
+  // Searching costs database reads, so one address may search only so often. Ordinary reading is not counted.
+  if(env.SEARCH_LIMIT&&(u.pathname==='/api/deep'||u.pathname.startsWith('/api/partner/')||['/api/records','/api/tenders','/api/deadlines'].includes(u.pathname)&&u.searchParams.get('q'))&&!(await env.SEARCH_LIMIT.limit({key:req.headers.get('cf-connecting-ip')||'unknown'})).success)
+    return new Response(JSON.stringify({error:'Too many searches from this connection. Please wait a minute and try again.'}),{status:429,headers:{...jsonHeaders(0),'retry-after':'60'}});
   const partner=await partnerRoutes(req,env,u);if(partner)return partner;
   const reading=['GET','HEAD'].includes(req.method);if(!reading&&!(u.pathname==='/api/corrections'&&req.method==='POST'))return json({error:'Method not allowed.'},405);
   const special=reading&&await recordRoutes(req,env,u);if(special)return special;

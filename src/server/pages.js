@@ -52,7 +52,8 @@ async function deadlines(env,p){
   // A tender that the archive has since cancelled or awarded is no longer open.
   if(mode==='closing')where.push("(outcome IS NULL OR outcome='relisted')");
   if(p.get('org')){args.push(p.get('org').slice(0,150));where.push('org=?'+args.length)}
-  const q=str(p.get('q')).slice(0,100);if(q){args.push('%'+q.replace(/[%_]/g,' ')+'%');where.push('(title LIKE ?'+args.length+' OR tender_id LIKE ?'+args.length+')')}
+  const q=str(p.get('q')).slice(0,100);// instr, not LIKE: D1 refuses a LIKE pattern over 50 bytes, which a few Tamil words already are.
+  if(q){args.push(q);where.push('(instr(lower(title),lower(?'+args.length+'))>0 OR instr(lower(tender_id),lower(?'+args.length+'))>0)')}
   if(p.get('notices')==='1')where.push('notices>0');
   const limit=whole(p.get('limit'),1,50,20),offset=whole(p.get('offset'),0,20000,0),w=' WHERE '+where.join(' AND ');
   const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+' LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,min(done_at) f FROM jobs WHERE name>='watch:' AND name<'watch;'")]);

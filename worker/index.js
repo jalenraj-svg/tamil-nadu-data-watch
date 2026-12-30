@@ -1065,7 +1065,7 @@ async function seedJobs(env){
   for(const o of Object.keys(OUTCOMES))rows.push(['outcome:'+o,'outcome',o,null,null,2,now]);
   if(CIRCULARS)for(const d of Object.keys(DEPTS))rows.push(['circular:'+d,'circular',d,DEPTS[d],null,4,now]);
   const month=todayIST().slice(0,7);for(const m of [month,nextDay(month+'-01',-1).slice(0,7)])rows.push(['notes:'+m,'notes',m,null,null,0,now],['checks:'+m,'checks',m,null,null,0,now]);
-  rows.push(['read:orders','read','orders',null,null,0,now]);
+  rows.push(['read:orders','read','orders',null,null,0,now],['backup','backup',null,null,null,0,now]);
   // Jobs opened before keep their place in the queue, except these pages, which used to wait for everything else.
   await env.DB.prepare("UPDATE jobs SET prio=1 WHERE kind='watch' AND prio>1").run();
   // Jobs for the parts of older years rest: those years are complete. Nothing is written once they do.
@@ -1864,7 +1864,8 @@ async function deadlines(env,p){
   // A tender that the archive has since cancelled or awarded is no longer open.
   if(mode==='closing')where.push("(outcome IS NULL OR outcome='relisted')");
   if(p.get('org')){args.push(p.get('org').slice(0,150));where.push('org=?'+args.length)}
-  const q=str(p.get('q')).slice(0,100);if(q){args.push('%'+q.replace(/[%_]/g,' ')+'%');where.push('(title LIKE ?'+args.length+' OR tender_id LIKE ?'+args.length+')')}
+  const q=str(p.get('q')).slice(0,100);// instr, not LIKE: D1 refuses a LIKE pattern over 50 bytes, which a few Tamil words already are.
+  if(q){args.push(q);where.push('(instr(lower(title),lower(?'+args.length+'))>0 OR instr(lower(tender_id),lower(?'+args.length+'))>0)')}
   if(p.get('notices')==='1')where.push('notices>0');
   const limit=whole(p.get('limit'),1,50,20),offset=whole(p.get('offset'),0,20000,0),w=' WHERE '+where.join(' AND ');
   const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+' LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,min(done_at) f FROM jobs WHERE name>='watch:' AND name<'watch;'")]);
@@ -1879,6 +1880,30 @@ async function backupCorrections(env){
   const main=(await env.DB.prepare('SELECT count(*) c FROM correction_submissions').first()).c,copy=(await env.BACKUP.prepare('SELECT count(*) c FROM correction_submissions').first()).c;
   return {ok:copy>=main,main,copy};
 }
+// A private copy of everything that could not be collected again, or only with much work: records with their checks and contributor readings,
+// their sources, history and old addresses, and the contributors. A few rows each run, one round a day. Nothing is deleted from the copy,
+// and a row that changes keeps its earlier version. Restoring is described in RESTORE.md.
+const COPIED={records:['n'],record_sources:['record_id','source'],revisions:['record_id','at'],aliases:['old_id'],partners:['code_hash'],partner_tasks:['task']},COPY_ROWS=200;
+JOBS.backup=async function(env,j){
+  if(!env.BACKUP)throw Error('No backup database');
+  let note=j.note?JSON.parse(j.note):{};if(!(note.table in COPIED)){
+    await env.BACKUP.batch(['CREATE TABLE IF NOT EXISTS copy(tbl TEXT NOT NULL,k TEXT NOT NULL,body TEXT NOT NULL,saved_at TEXT NOT NULL,PRIMARY KEY(tbl,k)) WITHOUT ROWID',
+      'CREATE TABLE IF NOT EXISTS earlier(tbl TEXT NOT NULL,k TEXT NOT NULL,saved_at TEXT NOT NULL,body TEXT NOT NULL,PRIMARY KEY(tbl,k,saved_at)) WITHOUT ROWID'].map(s=>env.BACKUP.prepare(s)));
+    note={table:'records',after:null,rows:0,changed:0,finished:note.finished,total:note.total}}
+  const table=note.table,keys=COPIED[table],list=keys.join(','),marks=keys.map((k,i)=>'?'+(i+1)).join(',');
+  const {results}=await env.DB.prepare('SELECT * FROM '+table+(note.after?' WHERE ('+list+')>('+marks+')':'')+' ORDER BY '+list+' LIMIT '+COPY_ROWS).bind(...(note.after||[])).all();
+  let writes=0,bytes=1000;
+  if(results.length){
+    const sent=JSON.stringify(results.map(r=>[JSON.stringify(keys.map(k=>r[k])),JSON.stringify(r)])),now=new Date().toISOString();bytes+=sent.length;
+    const out=await env.BACKUP.batch([
+      env.BACKUP.prepare("INSERT OR IGNORE INTO earlier(tbl,k,saved_at,body) SELECT c.tbl,c.k,c.saved_at,c.body FROM json_each(?2) v CROSS JOIN copy c ON c.tbl=?1 AND c.k=v.value->>0 WHERE c.body<>v.value->>1").bind(table,sent),
+      env.BACKUP.prepare("INSERT INTO copy(tbl,k,body,saved_at) SELECT ?1,value->>0,value->>1,?3 FROM json_each(?2) WHERE true ON CONFLICT(tbl,k) DO UPDATE SET body=excluded.body,saved_at=excluded.saved_at WHERE copy.body<>excluded.body").bind(table,sent,now)]);
+    writes=written(out[1]);note.rows+=results.length;note.changed+=writes;note.after=keys.map(k=>results.at(-1)[k])}
+  let due=later(0);
+  if(results.length<COPY_ROWS){const names=Object.keys(COPIED),next=names[names.indexOf(table)+1];note.after=null;
+    if(next)note.table=next;else{note={finished:new Date().toISOString(),total:note.rows,changed:note.changed};due=nextNight(60)}}
+  // The queue counts writes to the main database only; these go to the copy.
+  return {bytes,writes:0,listed:note.total??null,stored:note.rows??note.total??null,note,due}};
 // What is missing or doubtful in the stored records. Counted in one reading of the table, once a night.
 const QUALITY="SELECT count(*) records,coalesce(sum(same_as IS NOT NULL),0) linked,"+Object.entries({year_only:'length(date)<10',date_invalid:"date NOT GLOB '[12][0-9][0-9][0-9]*' OR date>?1",department_missing:"dept='Not stated'",number_missing:"grp='o' AND kind<>'letter' AND go_key IS NULL",
   link_invalid:"source NOT LIKE 'https://%'",link_to_list_only:'source=archive',amount_too_small:'amount<1000',amount_too_large:'amount>=1e12',amount_ambiguous:'amb=1'}).map(([k,w])=>'coalesce(sum(same_as IS NULL AND ('+w+')),0) '+k).join(',')+' FROM records';
@@ -2050,6 +2075,9 @@ export default {async scheduled(event,env,ctx){
   // Only reachable through the SELF binding: public requests always carry the site's own host name.
   if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):u.pathname==='/place'?json({prepared:await preparePlace(env)}):u.pathname==='/nightly'?json(await nightly(env)):json({error:'Not found'},404);
   if(['/api/gos','/api/gazette','/api/status','/api/refresh'].includes(u.pathname))return json({error:'Replaced by /api/records and /api/coverage.'},410);
+  // Searching costs database reads, so one address may search only so often. Ordinary reading is not counted.
+  if(env.SEARCH_LIMIT&&(u.pathname==='/api/deep'||u.pathname.startsWith('/api/partner/')||['/api/records','/api/tenders','/api/deadlines'].includes(u.pathname)&&u.searchParams.get('q'))&&!(await env.SEARCH_LIMIT.limit({key:req.headers.get('cf-connecting-ip')||'unknown'})).success)
+    return new Response(JSON.stringify({error:'Too many searches from this connection. Please wait a minute and try again.'}),{status:429,headers:{...jsonHeaders(0),'retry-after':'60'}});
   const partner=await partnerRoutes(req,env,u);if(partner)return partner;
   const reading=['GET','HEAD'].includes(req.method);if(!reading&&!(u.pathname==='/api/corrections'&&req.method==='POST'))return json({error:'Method not allowed.'},405);
   const special=reading&&await recordRoutes(req,env,u);if(special)return special;
