@@ -1,0 +1,17 @@
+# Walks the live site in English and Tamil, phone and desktop, and reports only problems. Run by hand from the Actions tab.
+name: Site check
+on: workflow_dispatch
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          pip install playwright
+          python -m playwright install --with-deps chromium
+          sudo apt-get install -y fonts-noto-core
+          npm install --prefix /tmp/axe axe-core
+      - run: python scripts/site-check.py
