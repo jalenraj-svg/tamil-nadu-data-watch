@@ -40,7 +40,7 @@ const DEPT_ART={
   'Water Resources':['water-resources','Engineers checking a canal sluice beside fields','வயல்களுக்கு அருகே கால்வாய் மதகைப் பார்க்கும் பொறியாளர்கள்'],
   'Welfare of Differently Abled Persons':['disability-welfare','A woman using a wheelchair and a man with an artificial leg with their family at home','வீட்டு முற்றத்தில் சக்கர நாற்காலியில் பெண், செயற்கைக் காலுடன் ஆண், குடும்பத்தினர்'],
   'Youth Welfare and Sports Development':['youth-sports','Young people playing running, hockey, kabaddi, silambam and chess','ஓட்டம், ஹாக்கி, கபடி, சிலம்பம், சதுரங்கம் விளையாடும் இளைஞர்கள்']};
-const deptPicture=d=>{const a=DEPT_ART[d];return a?'<img class="deptpic" src="/departments/'+a[0]+'.webp" width="960" height="540" loading="lazy" decoding="async" alt="'+esc(tr(a[1],a[2]))+'">':''};
+const deptPicture=d=>{const a=DEPT_ART[d];return a?'<img class="deptpic" src="/departments/'+a[0]+'.webp" srcset="/departments/small/'+a[0]+'.webp 720w, /departments/'+a[0]+'.webp 960w" sizes="(max-width: 640px) 100vw, 260px" width="960" height="540" loading="lazy" decoding="async" alt="'+esc(tr(a[1],a[2]))+'">':''};
 let policyYear=null;
 const policiesUrl=y=>'/?view=policies'+(y?'&year='+y:''),budgetYear=y=>y+'–'+String(y+1).slice(2);
 function openPolicies(y,save=true){policyYear=y;choose('policies',false);if(save)history.pushState({},'',policiesUrl(y))}
