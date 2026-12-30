@@ -106,6 +106,11 @@ for(const bad of [()=>new Response('',{status:403}),()=>new Response('',{status:
  s.sql.prepare("UPDATE records SET date='2020-01-01',changed_at=? WHERE id='c1'").run(new Date(Date.now()+1000).toISOString());assert.ok((await ids()).includes('c1'),'changed later on the same day');
  // Changed between the comparison and the storing: the comparison is of the old version, so the record stays on the list.
  s.sql.exec("UPDATE records SET date='2020-02-02' WHERE id='c5'");await f.storeChecks(s.env,[{...good(s.rec('c5')),rev:'old'}]);assert.ok((await ids()).includes('c5'))}
+// Eligibility must inspect the PDF path, including URLs with query strings or fragments.
+{const s=site();await store(s,...many(8).map((r,i)=>({...r,id:'pdf-path-'+i,origin:'portal'})));
+ const urls=['https://cms.tn.gov.in/a.pdf','https://cms.tn.gov.in/b.PDF?download=1','https://cms.tn.gov.in/c.pdf#page=2','https://cms.tn.gov.in/d.pdf?x=1#page=2','https://cms.tn.gov.in/list?name=not-a.pdf','https://cms.tn.gov.in/e.pdf.js?download=1','http://cms.tn.gov.in/f.pdf?download=1','https://outside.example/g.pdf?download=1'];
+ urls.forEach((url,i)=>s.sql.prepare('UPDATE records SET source=? WHERE id=?').run(url,'pdf-path-'+i));
+ assert.deepEqual(Array.from(await f.documentsToCheck(s.env),r=>r.id).sort(),['pdf-path-0','pdf-path-1','pdf-path-2','pdf-path-3'],'only official HTTPS PDF paths are queued');}
 // The document itself: one on the list, whole or in part, passed on as it comes; the answers tell the reader whether to go on.
 {const s=site(),before=answer,file='go-"x%"-1',get=(id,range,method='GET')=>f.recordRoutes(new Request('https://site.test/',{method,headers:range?{range}:{}}),s.env,new URL('https://site.test/api/priority/'+encodeURIComponent(id)+'.pdf'));
  await store(s,order({id:file}),order({id:'go-2',ref:'G.O.(Ms) No.2',title:'Loan for metro rail',source:pdf.replace('_12_','_2_')}));s.sql.prepare("INSERT INTO source_cache VALUES('to_check',?,'x')").run(JSON.stringify({results:[{id:file,ref:'go-2'}]}));asked=[];

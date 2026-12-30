@@ -51,7 +51,9 @@ function checkedFinancial(r,x,rev){
 // comparison queue. A legacy comparison without financial extraction is eligible for one new pass.
 const MISSING_FINANCIAL="r.kind='go' AND r.amount IS NULL";
 // Extraordinary Gazette entries are compared by scripts/check-gazette.mjs instead. A document that could not be read is tried again after 3, 6, 12 … days.
-const CHECKABLE="r.kind IN ('go','letter') AND r.same_as IS NULL AND length(r.date)=10 AND r.source LIKE 'https://%.pdf'";
+// Match the URL path before query or fragment, not a .pdf appearing inside query parameters.
+// SQLite LIKE is case-insensitive for ASCII, so .PDF remains eligible.
+const CHECKABLE="r.kind IN ('go','letter') AND r.same_as IS NULL AND length(r.date)=10 AND substr(r.source,1,min(instr(r.source||'?', '?'),instr(r.source||'#', '#'))-1) LIKE 'https://%.pdf'";
 // The list is long enough for several runs between two rebuilds. Only as many rows are worked out as the list takes.
 const CHECK_LIST=600;
 async function documentsToCheck(env,most=CHECK_LIST){
