@@ -19,9 +19,12 @@ function showHome(){
     const top=rest(home?.priority).slice(0,5);$('#prioritySection').hidden=!top.length;$('#homePriority').innerHTML=newestFirst(top).map(r=>priorityItem(r)).join('');
     $('#homeGaz').innerHTML=rest(home?.latest?.gazette).slice(0,3).map(card).join('')||fail}
   if(recentLoaded)$('#homeTenders').innerHTML=recent.slice(0,3).map(card).join('')||'<div class="empty">'+tr('Tender source unavailable. Try again later.','ஒப்பந்தப்புள்ளித் தரவு கிடைக்கவில்லை. பின்னர் முயலவும்.')+'</div>';
-  $('#goCount').textContent=num(countOf('go','letter','cited'));$('#goYears').textContent=yearsText('go','letter','cited')+(home?tr(' · 39 departments',' · 39 துறைகள்'):'');
+  $('#goCount').textContent=num(countOf('go','letter','cited'));$('#goYears').textContent=yearsText('go','letter','cited')+(home?tr(' · includes letters and Gazette references',' · கடிதங்கள், அரசிதழ் குறிப்புகள் உட்பட'):'');
   $('#gazCount').textContent=num(countOf('extraordinary','ordinary'));$('#gazYears').textContent=yearsText('extraordinary','ordinary')+(home?tr(' · official lists',' · அதிகாரப்பூர்வ பட்டியல்'):'');
-  if(home?.tenders)$('#tenderCount').textContent=num(home.tenders);if(home?.awards)$('#awardCount').textContent=num(home.awards);
+  if(home?.tenders!=null&&home?.awards!=null){$('#tenderCount').textContent=num(home.tenders);$('#awardCount').textContent=num(home.awards);
+    const full=home.tenderCountScope==='all',tenderNote=$('#tenderCount').parentElement.querySelector('small'),awardNote=$('#awardCount').parentElement.querySelector('small');
+    tenderNote.textContent=full?tr('All archive records, including undated','தேதி இல்லாதவை உட்பட காப்பகப் பதிவுகள் அனைத்தும்'):tr('Archive records with publication dates','வெளியீட்டுத் தேதி உள்ள காப்பகப் பதிவுகள்');
+    awardNote.textContent=full?tr('All tenders marked awarded in archive','காப்பகத்தில் வழங்கப்பட்டதாகக் குறிக்கப்பட்ட அனைத்தும்'):tr('Awarded tenders with publication dates','வெளியீட்டுத் தேதி உள்ள வழங்கப்பட்ட ஒப்பந்தப்புள்ளிகள்')}
 }
 let recentLoaded=false;
 async function loadRecent(){try{const d=await api('/api/tenders?limit=12&status=live');recent=d.results.filter(r=>!dateConflict(r));$('#homeTenderState').textContent=(d.warning&&warningText(d.warning))||tr('TN eProcurement portal records, via a public archive. Credits are on the sources page.','அரசு மின்-கொள்முதல் தளப் பதிவுகள், பொதுக் காப்பகம் வழியாக. விவரம் ஆதாரங்கள் பக்கத்தில்.')}catch{}recentLoaded=true;if(currentPage==='home')showHome()}

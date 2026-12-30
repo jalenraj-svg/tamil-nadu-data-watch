@@ -288,3 +288,14 @@ function ofDistrict(t,name){
 // The three tender lists of a district page. The server prepares exactly these ahead of time.
 const PLACE_LISTS={soon:'status=live&sort=closing_asc&limit=50',new:'status=live&limit=50',awards:'status=awarded&recent=1&limit=10'};
 const placeQuery=(k,name)=>PLACE_LISTS[k]+'&district='+encodeURIComponent(name);
+
+// One tender snapshot for headline and yearly counts. If unavailable or internally inconsistent,
+ // fall back to the cached dated-only counts and label them explicitly.
+function coverageTenderStats(c,s){
+  const y=s?.years,u=s?.undated,t=s?.totals,valid=n=>Number.isSafeInteger(n)&&n>=0;
+  if(Array.isArray(y)&&y.length&&u&&t&&['all','awarded'].every(k=>valid(t[k])&&valid(u[k])&&y.every(r=>valid(r[k]))&&y.reduce((n,r)=>n+r[k],u[k])===t[k])&&u.awarded<=u.all&&t.awarded<=t.all&&y.every(r=>Number.isInteger(r.year)&&r.awarded<=r.all)&&new Set(y.map(r=>r.year)).size===y.length){
+    return {full:true,all:t.all,awarded:t.awarded,undated:u.all,undatedAwards:u.awarded,years:y.map(r=>({year:r.year,count:r.all,awarded:r.awarded}))};
+  }
+  const years=c.tenders||[],known=years.length&&years.every(r=>valid(r.count)&&valid(r.awarded));
+  return {full:false,all:known?years.reduce((n,r)=>n+r.count,0):null,awarded:known?years.reduce((n,r)=>n+r.awarded,0):null,years};
+}
