@@ -369,7 +369,7 @@ function explain(r,short=false){
 }
 const summary=(r,short)=>(lang==='ta'?r.summaryTa:r.summary&&r.summary!==r.title?r.summary:'')||explain(r,short);
 const dateOf=r=>r.date||(dateConflict(r)?null:r.published_at);
-function applyLanguage(){document.documentElement.lang=lang;$$('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(el.dataset.t==='hero')el.innerHTML=v;else el.textContent=v});$$('[data-ta]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=lang==='ta'?el.dataset.ta:el.dataset.en});$('#language').textContent=lang==='ta'?'English':'தமிழ்';$('#language').setAttribute('aria-label',tr('தமிழ் – switch to Tamil','English – ஆங்கிலத்திற்கு மாற்று'));$('#globalSearch').placeholder=tr('Subject or G.O. number','தலைப்பு அல்லது எண்');$('#query').placeholder=tr('Keyword or reference number','சொல் அல்லது எண்');}
+function applyLanguage(){document.documentElement.lang=lang;$$('[data-t]').forEach(el=>{const v=t(el.dataset.t);if(el.dataset.t==='hero')el.innerHTML=v;else el.textContent=v});$$('[data-ta]').forEach(el=>{el.dataset.en??=el.textContent;el.textContent=lang==='ta'?el.dataset.ta:el.dataset.en});$('#language').textContent=lang==='ta'?'English':'தமிழ்';$('#language').setAttribute('aria-label',tr('தமிழ் – switch to Tamil','English – ஆங்கிலத்திற்கு மாற்று'));$('#globalSearch').placeholder=tr('Subject or number','தலைப்பு, எண்');$('#query').placeholder=tr('Keyword or reference number','சொல் அல்லது எண்');}
 function toast(x){let el=$('#toast');el.textContent=x;el.classList.add('visible-toast');clearTimeout(toast.timer);toast.timer=setTimeout(()=>el.classList.remove('visible-toast'),3000)}
 async function api(path,opts){for(let last=!!opts;;last=true){try{const r=await fetch(path,opts),text=await r.text();let data;try{data=JSON.parse(text)}catch{throw Error(tr('The site is busy. Please try again.','தளத்தில் இப்போது நெரிசல் உள்ளது. மீண்டும் முயலவும்.'))}if(!r.ok)throw Error(data.error||r.statusText);return data}catch(e){if(last)throw e;await new Promise(f=>setTimeout(f,1200))}}}
 const linkTo=(r,cls,text)=>'<a class="'+cls+'" href="'+esc(pathOf(r))+'" data-record="'+esc(rid(r))+'" data-kind="'+kindOf(r)+'">'+text+'</a>';
@@ -528,7 +528,7 @@ async function deepRun(){
   try{
     const p=stored&&view!=='all'?request(view,20,0).split('?')[1]:new URLSearchParams(view==='all'?{q,district:inUse('district'),gov:$('#gov').value}:{q,words:1}).toString();
     d=await api('/api/deep?'+p);
-    if(tenderToo&&d.keywords){const u=new URL(request(view==='all'?'tenders':view,5,0),location.origin);u.searchParams.set('q',d.keywords);
+    if(tenderToo&&(d.keywords||d.district)){const u=new URL(request(view==='all'?'tenders':view,5,0),location.origin);u.searchParams.set('q',d.keywords);if(d.district)u.searchParams.set('district',d.district);
       try{const t=await api(u.pathname+u.search);tenders=t.results||[];if(t.warning)tenderNote=warningText(t.warning)}catch(e){tenderNote=e.message}}
   }catch(e){if(seq===sequence&&currentPage===view)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
   if(seq!==sequence||currentPage!==view)return;shown=[...d.results,...tenders];

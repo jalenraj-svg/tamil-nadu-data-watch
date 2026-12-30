@@ -193,6 +193,7 @@ async function recheckRecords(env,after=0,size=500){
     const first=named?deptRank(r)>deptRank(x):r.date.length===x.date.length?r.n<x.n:r.date.length>x.date.length,[main,copy]=first?[r,x]:[x,r];linked.add(copy.id);
     for(const y of [copy,...near.filter(y=>y.same_as===copy.id)])copies.push({...y,main:main.id})}
   const at=new Date().toISOString(),run=[];
+  if(fixed.length)run.push(env.DB.prepare("INSERT OR IGNORE INTO revisions(record_id,at,before) SELECT r.id,?2,json_object('amount',r.amount) FROM json_each(?1) j CROSS JOIN records r ON r.n=j.value->>'n' WHERE r.amount IS NOT j.value->>'amount'").bind(JSON.stringify(fixed),at));
   for(const key of [0,1]){const rows=fixed.filter(r=>r.key===key);if(rows.length)run.push(env.DB.prepare("UPDATE records SET kind=j.kind,amount=j.amount,amb=j.amb"+(key?',go_key=j.go_key':'')+" FROM (SELECT value->>'n' n,value->>'kind' kind,value->>'amount' amount,value->>'amb' amb,value->>'go_key' go_key FROM json_each(?1)) j WHERE records.n=j.n").bind(JSON.stringify(rows)))}
   if(keys.length)run.push(env.DB.prepare('UPDATE OR IGNORE records SET ukey=j.k FROM (SELECT value->>0 n,value->>1 k FROM json_each(?1)) j WHERE records.n=j.n').bind(JSON.stringify(keys)));
   run.push(...linkCopies(env,copies,at));
