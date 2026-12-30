@@ -135,6 +135,9 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 /* Consistent decorative icons; controls retain their text labels. */
 .ui-icon{width:20px;height:20px;flex:none;vertical-align:middle}.searchico{display:inline-flex;align-items:center}.searchico .ui-icon{width:21px;height:21px}.topic svg{color:#176b5a}.quick svg{color:#176b5a}
 .deep{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:center;margin:14px 0}.deephead{font-size:1.05rem;margin:18px 0 6px}
+
+/* On narrow screens place fact values below their labels so long Tamil words remain readable. */
+@media(max-width:420px){.keyfacts>div{grid-template-columns:minmax(0,1fr);gap:2px}.keyfacts dt,.keyfacts dd{min-width:0;overflow-wrap:anywhere}}
 /* Search filters. They open with the search button; the first few show, the rest are folded. */
 .actions{display:flex;gap:8px;align-items:center}
 #filterNote{margin:0 0 12px;font-size:13px;color:#486250;background:#edf4ee;padding:10px 12px;border-radius:12px}
