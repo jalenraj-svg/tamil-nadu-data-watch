@@ -32,8 +32,8 @@ function deepQuery(q){
   text=text.replace(/\b((?:19|20)\d\d)\s*[-–]\s*(\d{2}|\d{4})\b/g,(_,a,b)=>{fixed.push('"'+a+' '+b.slice(-2)+'"');return ' '});
   const words=[];for(const w of text.split(/[^\p{L}\p{M}\p{N}]+/u)){if(!w||FILLER.has(w))continue;
     if(/^(19|20)\d\d$/.test(w))years.push(+w);else if(/^\d+$/.test(w))fixed.push('"'+w+'"');else if(w.length>1&&!words.includes(w))words.push(w)}
-  const keywords=[],groups=words.slice(0,6).map(w=>{
-    const place=findDistrict(w);if(place){keywords.push(place[0]);return anyOf([w+'*',...place.slice(1)])}
+  let district='';const keywords=[],groups=words.slice(0,6).map(w=>{
+    const place=findDistrict(w);if(place){district||=place[0];return anyOf([w+'*',...place.slice(1)])}
     let en=inEnglish(w)?.split('|')||[];
     if(!isTamil(w)&&w.length>=5&&!KNOWN.includes(w)){const near=KNOWN.find(k=>oneOff(w,k));if(near)en=[near]}
     const base=[w,w.replace(/s$/,''),...en],same=SAME.filter(g=>g.some(x=>base.includes(x))).flat();
@@ -44,23 +44,23 @@ function deepQuery(q){
   // One word may be missing; numbers and years stay.
   if(groups.length>1)tiers.push(['partial',[...fixed,'('+groups.map((_,i)=>'('+groups.filter((_,j)=>i!==j).join(' AND ')+')').join(' OR ')+')'].join(' AND '),years]);
   else if(groups.length&&fixed.length)tiers.push(['partial',all([]),years]);
-  return {tiers:tiers.filter(t=>t[1]),keywords:keywords.slice(0,2).join(' ')};
+  return {tiers:tiers.filter(t=>t[1]),keywords:keywords.slice(0,2).join(' '),district};
 }
 // Answers are kept for a few minutes, and new ones are limited, so that the button cannot be used to run up reads.
 const deepSaved=new Map();let deepMinute=0,deepAsked=0;
 async function deepSearch(env,p){
-  const q=str(p.get('q')).slice(0,150),{tiers,keywords}=deepQuery(q);
-  if(p.get('words')==='1')return {keywords,results:[]};
+  const q=str(p.get('q')).slice(0,150),{tiers,keywords,district}=deepQuery(q);
+  if(p.get('words')==='1')return {keywords,district,results:[]};
   const key=JSON.stringify(['q','district','sector','group','kind','dept','from','to','gov'].map(k=>str(p.get(k)).normalize('NFC').toLowerCase())),now=Date.now(),old=deepSaved.get(key);
   if(old&&old.env===env&&now-old.at<300000)return old.answer;
   const minute=Math.floor(now/60000);if(minute!==deepMinute){deepMinute=minute;deepAsked=0}
-  if(++deepAsked>40)return {busy:true,keywords,results:[]};
+  if(++deepAsked>40)return {busy:true,keywords,district,results:[]};
   const seen=new Set(),results=[];
   for(const [tier,match,years] of tiers){
     if(results.length>=20)break;
     for(const r of (await searchRecords(env,p,{match,years})).results)if(results.length<20&&!seen.has(r.id)){seen.add(r.id);results.push({...r,match:tier})}
   }
-  const answer={keywords,results};deepSaved.set(key,{env,at:now,answer});if(deepSaved.size>100)deepSaved.delete(deepSaved.keys().next().value);
+  const answer={keywords,district,results};deepSaved.set(key,{env,at:now,answer});if(deepSaved.size>100)deepSaved.delete(deepSaved.keys().next().value);
   return answer;
 }
 async function searchRecords(env,p,deep){

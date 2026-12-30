@@ -31,3 +31,7 @@ reads=0;await get('/api/deep?q=school+buildings+today');assert.equal(reads,0,'a 
 assert.equal((await get('/api/deep?q=school&words=1')).body.keywords,'school');
 let busy=false;for(let i=0;i<50&&!busy;i++)busy=(await get('/api/deep?q=water+'+i)).status===429;assert.ok(busy,'new searches are limited');
 console.log('deep search tests passed');
+{const b=(await get('/api/deep?q=school+building+madurai&words=1')).body;assert.equal(b.district,'Madurai','the district goes to the tender archive as a filter');assert.equal(b.keywords,'school building')}
+assert.equal((await worker.fetch(new Request('https://site.test/no-such-page'),env,{waitUntil(){}})).status,404,'an unknown address says so');
+assert.equal((await worker.fetch(new Request('https://site.test/?view=gos'),env,{waitUntil(){}})).status,200);
+console.log('page and district checks passed');
