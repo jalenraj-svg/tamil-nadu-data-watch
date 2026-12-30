@@ -1,35 +1,27 @@
-import json,time,re,urllib.request,urllib.parse,urllib.error
+import urllib.parse,json,subprocess,os,time,urllib.request
+from playwright.sync_api import sync_playwright
+from PIL import Image
 B='https://tamil-nadu-data-watch.tndatawatch.workers.dev'
-def get(p,h={}):
+def j(p):
     t=time.time()
     try:
-        r=urllib.request.urlopen(urllib.request.Request(B+p,headers={'User-Agent':'audit',**h}),timeout=60);b=r.read();s=r.status;hd=dict(r.headers)
-    except urllib.error.HTTPError as e: b=e.read();s=e.code;hd=dict(e.headers)
-    except Exception as e: return 0,str(e).encode(),{},0
-    return s,b,hd,round(time.time()-t,2)
-def out(*a): print('RESULT|',*a)
-s,b,h,t=get('/');out('home headers',{k:v[:200] for k,v in h.items() if k.lower() in('content-security-policy','strict-transport-security','x-content-type-options','referrer-policy','x-frame-options','cache-control','content-encoding','permissions-policy')},len(b),t)
-for p in ['/robots.txt','/sitemap.xml','/sitemap-1.xml','/api/health','/api/home','/feed.xml','/rss.xml','/api/export?group=orders&q=school','/api/coverage','/district/madurai','/record/go-pdsi-e-3-2017']:
-    s,b,h,t=get(p);txt=b.decode('utf-8','replace')
-    extra=re.findall(r'<title>(.*?)</title>|rel="canonical"[^>]*|hreflang="[^"]*"|<html lang="[^"]*"',txt[:4000]) if 'html' in h.get('Content-Type','') else txt[:160]
-    out(p,s,len(b),t,h.get('Content-Type','')[:30],extra)
-for q in ['school','பள்ளி','drinking water','குடிநீர்','G.O. 32','metro','hospital Madurai','drinking watr salem','anna university','road','zzzqqq']:
-    s,b,h,t=get('/api/records?group=orders&limit=5&q='+urllib.parse.quote(q))
-    try: j=json.loads(b);out('search',q,s,t,j.get('count'),[r['title'][:60] for r in j.get('results',[])[:2]])
-    except Exception: out('search',q,s,t,b[:100])
-for p in ['/api/records?dept=Law&limit=1','/api/records?dept=LAW&limit=1','/api/records?dept=Finance&limit=1','/api/records?limit=1','/api/search?status=live&limit=2','/api/awards?limit=2','/api/records?group=orders&q='+urllib.parse.quote('அ'*20),'/api/search?status=live&q='+urllib.parse.quote('குடிநீர் வழங்கல் திட்டப் பணிகள்')]:
-    s,b,h,t=get(p);j=b.decode('utf-8','replace');out(p[:60],s,t,len(b),j[:120])
-from playwright.sync_api import sync_playwright
+        r=urllib.request.urlopen(urllib.request.Request(B+p,headers={'User-Agent':'audit'}),timeout=90);x=json.load(r);return r.status,round(time.time()-t,2),x
+    except Exception as e: return 0,round(time.time()-t,2),str(e)[:100]
+for p in ['/api/tenders?status=live&limit=3','/api/tenders?status=awarded&limit=3&q=madurai','/api/tenders?status=live&q='+urllib.parse.quote('குடிநீர்'),'/api/deep?group=orders&q='+urllib.parse.quote('drinking watr salem'),'/api/records?group=orders&limit=3&q='+urllib.parse.quote('water'),'/api/records?group=orders&limit=3&q=32','/api/records?group=orders&limit=3&q='+urllib.parse.quote('G.O. (Ms) No. 32 Information Technology')]:
+    s,t,x=j(p)
+    print('RESULT|',p[:70],s,t,(x.get('count'),x.get('warning'),x.get('mode'),[str(r.get('ref'))+' '+str(r.get('title'))[:40] for r in (x.get('results') or [])[:2]]) if isinstance(x,dict) else x)
+pages=['/','/?view=tenders','/?view=insights','/?view=numbers','/?view=policies','/district/madurai','/?view=coverage','/record/go-pdsi-e-3-2017']
+os.makedirs('shots',exist_ok=True)
 with sync_playwright() as p:
-    br=p.chromium.launch()
-    for path in ['/','/?view=gos','/?view=tenders','/?view=districts','/record/go-pdsi-e-3-2017']:
-        g=br.new_page(viewport={'width':390,'height':844},is_mobile=True)
-        c=g.context.new_cdp_session(g);c.send('Network.enable');c.send('Network.emulateNetworkConditions',{'offline':False,'latency':150,'downloadThroughput':200000,'uploadThroughput':94000});c.send('Emulation.setCPUThrottlingRate',{'rate':4})
-        n=[]
-        c.on('Network.loadingFinished',lambda e:n.append(e['encodedDataLength']))
-        t=time.time();g.goto(B+path,wait_until='load',timeout=90000);g.wait_for_timeout(5000)
-        m=g.evaluate("""()=>new Promise(r=>{let l=0,s=0;new PerformanceObserver(e=>e.getEntries().forEach(x=>l=x.startTime)).observe({type:'largest-contentful-paint',buffered:true});new PerformanceObserver(e=>e.getEntries().forEach(x=>{if(!x.hadRecentInput)s+=x.value})).observe({type:'layout-shift',buffered:true});setTimeout(()=>r([Math.round(l),+s.toFixed(3),Math.round(performance.getEntriesByType('navigation')[0].domContentLoadedEventEnd)]),300)})""")
-        out('slow phone',path,'LCPms,CLS,DCLms',m,'requests',len(n),'KB',sum(n)//1000);g.close()
-    g=br.new_page(viewport={'width':1280,'height':800});g.goto(B+'/',timeout=60000);g.wait_for_timeout(2000)
-    g.keyboard.press('Tab');out('first tab focus',g.evaluate('document.activeElement.outerHTML.slice(0,100)'))
-    out('lang attr',g.evaluate('document.documentElement.lang'))
+    br=p.chromium.launch();files=[]
+    for lang in ['en','ta']:
+        row=[]
+        for i,u in enumerate(pages):
+            g=br.new_page(viewport={'width':390,'height':844});g.goto(B+u,timeout=60000);g.wait_for_timeout(2500)
+            if lang=='ta':
+                g.evaluate("[...document.querySelectorAll('button,a')].find(b=>b.textContent.trim()==='தமிழ்')?.click()");g.wait_for_timeout(2500)
+            f=f'shots/{lang}{i}.png';g.screenshot(path=f);row.append(f);g.close()
+        sh=Image.new('RGB',(390*4+30,844*2+10),'black')
+        for k,f in enumerate(row): sh.paste(Image.open(f),((k%4)*400,(k//4)*854))
+        sh.resize((1180,1275)).save(f'audit-{lang}.jpg',quality=80)
+subprocess.run("git config user.email bot@example.com; git config user.name probe; git checkout -q --orphan audit-shots; git rm -rfq . ; git add -f audit-en.jpg audit-ta.jpg; git commit -qm shots; git push -qf origin audit-shots",shell=True)
