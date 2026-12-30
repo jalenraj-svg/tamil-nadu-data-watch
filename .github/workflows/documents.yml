@@ -1,5 +1,5 @@
 name: Documents
-# Reads the PDFs of up to 15 priority announcements and large sanctions once a day, and compares up to 600 records a day with their own PDFs.
+# Reads the PDFs of up to 15 priority announcements and large sanctions once a day, and compares up to 2,400 records a day with their own PDFs, about 600 a start.
 # Then up to 150 new or changed Gazette entries are compared with theirs. Each start goes on where the last one stopped, and does nothing when no document is waiting. No AI, no secrets.
 on:
   schedule:
@@ -39,7 +39,7 @@ jobs:
         continue-on-error: true
       # A failure here must not lose the text saved above.
       - if: steps.go.outcome == 'success'
-        run: node --no-warnings scripts/check-documents.mjs 600
+        run: node --no-warnings scripts/check-documents.mjs 2400
         env: { CHECK_MINUTES: "40" }
         continue-on-error: true
       - if: steps.go.outcome == 'success'
