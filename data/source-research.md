@@ -146,3 +146,8 @@ The owner asked for every usable source to be added. The 220 contracts with firm
 - **Open Laws India**: one search did not find a data set matching the description with a clear licence. Not imported.
 - **Reclaim.city** interfaces other than tenders (liquor sales, temple collections, food prices, air quality, transit): statistics rather than public records, and no reuse licence seen for them. Not imported.
 - **State press releases (DIPR)**: the pages could not be opened from the development machine. Not yet tried from the collector.
+
+## Rate books and department orders (30 December 2026)
+- Not in the official order or document lists we collect, seen only as copies on Civil Engineering Hub and listed under "Documents we are looking for": Schedule of Rates 2026–27 and 2025–26, Finance G.O. 07/2026 and 267/2025, Highways G.O. 140/2013.
+- Older editions of the rate books are on official sites (Highways 2021–22 on tnhighways.tn.gov.in, Water Resources 2022–23 on wrd.tn.gov.in). Those sites timed out from GitHub runners. Not yet added as records.
+- cms.tn.gov.in: our records hold 11,287 documents linked from the government's public lists. No public catalogue of files outside those lists was found; file names are never guessed.
