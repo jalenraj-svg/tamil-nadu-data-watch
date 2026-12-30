@@ -18,4 +18,8 @@ assert.deepEqual((await get("?year=2026' OR 1")).results,[]);assert.deepEqual((a
 const u=vm.createContext({});vm.runInContext(shared()+";let lang='en';const tr=(a,b)=>lang==='ta'?b:a,deptLabel=d=>d;"+fs.readFileSync('src/ui/policies.js','utf8')+';globalThis.t={officesInYear,policyDepartments,budgetYear}',u);const t=u.t,who=y=>t.officesInYear(y).map(x=>x.party).join();
 assert.equal(who(2026),'dmk,tvk');assert.equal(who(2021),'aiadmk,dmk');assert.equal(who(2025),'dmk');assert.equal(who(2020),'aiadmk');assert.equal(who(2010),'dmk');assert.equal(t.budgetYear(2026),'2026–27');
 const g=JSON.parse(JSON.stringify(t.policyDepartments([{department:'Water',title:'Policy Note A'},{department:'Energy',title:'Solar Policy'},{department:'Energy',title:'Policy Note B'}])));assert.deepEqual(g.map(x=>[x[0],x[1].map(r=>r.title)]),[['Energy',['Policy Note B','Solar Policy']],['Water',['Policy Note A']]]);
+// Every department picture is a small local file with a description in both languages.
+const art=vm.runInContext('DEPT_ART',u);assert.equal(Object.keys(art).length,38);
+for(const [name,[file,en,ta]] of Object.entries(art)){const size=fs.statSync('public/departments/'+file+'.webp').size;assert.ok(size<200_000,file+' is '+size+' bytes');assert.ok(en&&/[\u0B80-\u0BFF]/.test(ta),name)}
+assert.equal(fs.readdirSync('public/departments').length,38);
 console.log('Policy document checks passed');
