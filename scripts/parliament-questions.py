@@ -3,6 +3,7 @@ Only the subject, ministry, date, number and the link to the official PDF are ke
 subject or its wording names Tamil Nadu or one of its places; an answer that only lists all states in a table is not. One entry for each house,
 session, kind and number. Nothing is removed. No AI and no database."""
 import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 AGENT = {'user-agent': 'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}
 TARGET, DONE = 'public/data/parliament/questions.json', 'data/parliament-checked.json'
@@ -10,6 +11,7 @@ RS = 'https://rsdoc.nic.in/Question/Search_Questions?whereclause='
 LS = 'https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=18&locale=en&pageSize=100&sessionNumber=%d&pageNo=%d'
 FIRST_RS, FIRST_LS = 267, 7  # the first sessions read: from 2025 in the Rajya Sabha, from 2026 in the Lok Sabha
 MOST = int(os.environ.get('MOST_PDFS', '1800'))  # Lok Sabha PDFs opened in one run; the rest follows in the next run
+MINUTES = int(os.environ.get('MINUTES', '40'))  # no PDF is opened after this, so that what was read is always saved
 PLACES = re.compile(r'\b(tamil\s*nadu|chennai|coimbatore|madurai|tiruchirappalli|tiruchi|trichy|salem|tirunelveli|tiruppur|erode|vellore|thoothukudi|tuticorin|thanjavur|dindigul|kanch(?:ee|i)puram|kann?[iy]akumari|krishnagiri|dharmapuri|namakkal|nilgiris|cuddalore|nagapattinam|ramanathapuram|rameswaram|sivaganga[i]?|virudhunagar|theni|tenkasi|ranipet|tirupathur|tiruvallur|tiruvannamalai|tiruvarur|vill?upuram|kallakurichi|chengalpattu|mayiladuthurai|perambalur|ariyalur|pudukkottai|karur|hosur|ennore|kattupalli|kudankulam|kalpakkam|sriperumbudur)(?![a-z])', re.I)
 key = lambda q: f"{q['h']}|{q['s']}|{q['t']}|{q['no']}"
 def mentions(text): return bool(PLACES.search(re.sub(r'<[^>]+>', ' ', text or '')))
@@ -68,22 +70,29 @@ def main():
         except Exception as e: failed.append(f'LS {s}: {str(e)[:80]}'); break
         if not first['listOfQuestions']: break
         sessions.append((s, first)); s += 1
-    opened = 0
+    opened, stop = 0, time.monotonic() + MINUTES * 60
+    def read(q):
+        if time.monotonic() > stop: return q, None, None
+        try: return q, mentions(asked(pdf_text(q['url']))), None
+        except Exception as e: return q, None, str(e)[:60]
     for s, first in reversed(sessions):
         seen = set(done.get(f'LS{s}', [])); page, rows, total = 1, first['listOfQuestions'], int(first.get('totalRecordSize') or 0)
         while rows:
+            unread = []
             for x in rows:
                 q = from_ls(s, x)
                 if not q: continue
                 mark = f"{q['t']}{q['no']}"
-                if mentions(q['title']): new.append(q); seen.add(mark); continue
-                if mark in seen or opened >= MOST: continue
-                opened += 1
-                try:
-                    if mentions(asked(pdf_text(q['url']))): new.append(q)
-                    seen.add(mark)
-                except Exception as e: failed.append(f'LS {s} {mark}: {str(e)[:60]}')
-                time.sleep(0.5)
+                if mentions(q['title']): new.append(q); seen.add(mark)
+                elif mark not in seen and opened + len(unread) < MOST and time.monotonic() < stop: unread.append(q)
+            # Three at a time: the site answers slowly.
+            with ThreadPoolExecutor(3) as pool:
+                for q, hit, error in pool.map(read, unread):
+                    mark = f"{q['t']}{q['no']}"
+                    if error: failed.append(f'LS {s} {mark}: {error}')
+                    if hit is None: continue
+                    opened += 1; seen.add(mark)
+                    if hit: new.append(q)
             if page * 100 >= total: break
             page += 1
             try: rows = json.loads(fetch(LS % (s, page)))[0]['listOfQuestions']
