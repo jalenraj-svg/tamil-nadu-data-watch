@@ -1,0 +1,26 @@
+# Temporary test: can the Parliament question lists be read from here? Not merged.
+name: Parliament probe
+on:
+  push:
+    branches: [claude/parliament-probe]
+permissions: {}
+jobs:
+  probe:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          cat > p.py <<'P'
+          import urllib.request, urllib.parse
+          A={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}
+          def get(u,n=1500):
+              print('=====',u)
+              try:
+                  with urllib.request.urlopen(urllib.request.Request(u,headers=A),timeout=40) as r: print(r.status,r.headers.get('content-type')); print(r.read(n).decode('utf8','replace'))
+              except Exception as e: print('ERR',str(e)[:200])
+          for u in ['https://sansad.in/robots.txt','https://rsdoc.nic.in/robots.txt',
+            'https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=18&sessionNumber=8&pageNo=1&locale=en&pageSize=3',
+            'https://rsdoc.nic.in/Question/Search_Questions?whereclause='+urllib.parse.quote("ses_no=271")]:
+              get(u)
+          P
+          python3 p.py
