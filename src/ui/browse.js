@@ -17,16 +17,17 @@ async function deepRun(){
   $('#records').innerHTML=loading(tenderView(view));$('#pagination').innerHTML='';$('#resultCount').textContent='';$('#resultState').textContent='';
   const stored=!tenderView(view),tenderToo=view==='all'||!stored;let d,tenders=[],tenderNote='';
   try{
-    const p=stored&&view!=='all'?request(view,20,0).split('?')[1]:new URLSearchParams(view==='all'?{q,district:inUse('district'),gov:$('#gov').value}:{q,words:1}).toString();
+    const [from,to]=dateRange(),p=stored&&view!=='all'?request(view,20,0).split('?')[1]:new URLSearchParams(view==='all'?{q,district:inUse('district'),gov:$('#gov').value,from,to}:{q,words:1}).toString();
     d=await api('/api/deep?'+p);
-    if(tenderToo&&d.keywords){const u=new URL(request(view==='all'?'tenders':view,5,0),location.origin);u.searchParams.set('q',d.keywords);
+    const archiveQuery=/\p{N}/u.test(q)?q:d.keywords;
+    if(tenderToo&&archiveQuery){const u=new URL(request(view==='all'?'tenders':view,5,0),location.origin);u.searchParams.set('q',archiveQuery);
       try{const t=await api(u.pathname+u.search);tenders=t.results||[];if(t.warning)tenderNote=warningText(t.warning)}catch(e){tenderNote=e.message}}
   }catch(e){if(seq===sequence&&currentPage===view)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
   if(seq!==sequence||currentPage!==view)return;shown=[...d.results,...tenders];
   const group=(title,list)=>list.length?'<h2 class="deephead">'+title+' <span class="muted">'+list.length+'</span></h2>'+list.map(row).join(''):'',of=m=>d.results.filter(r=>r.match===m);
   $('#resultCount').textContent=tr('Deep search: ','ஆழ்ந்த தேடல்: ')+shown.length+' '+tr('records shown','பதிவுகள்');
   $('#resultState').textContent=tr('Up to 20 closest records; this is not a full count. Each record shows its source and checking status.','மிக நெருங்கிய 20 பதிவுகள் வரை; இது முழு எண்ணிக்கை அல்ல. ஒவ்வொரு பதிவும் அதன் ஆதாரத்தையும் சரிபார்ப்பு நிலையையும் காட்டும்.');
-  const html=group(tr('All your words match','உங்கள் சொற்கள் அனைத்தும் பொருந்துபவை'),of('exact'))+group(tr('Related words or spellings','தொடர்புடைய சொற்கள் அல்லது எழுத்துக்கூட்டல்'),of('related'))+group(tr('Approximate: not every word matches','தோராயமானவை: எல்லாச் சொற்களும் பொருந்தவில்லை'),of('partial'))+group(tr('Tender archive','ஒப்பந்தப்புள்ளிக் காப்பகம்')+(d.keywords?' · “'+esc(d.keywords)+'”':''),tenders);
+  const html=group(tr('All your words match','உங்கள் சொற்கள் அனைத்தும் பொருந்துபவை'),of('exact'))+group(tr('Related words or spellings','தொடர்புடைய சொற்கள் அல்லது எழுத்துக்கூட்டல்'),of('related'))+group(tr('Approximate: not every word matches','தோராயமானவை: எல்லாச் சொற்களும் பொருந்தவில்லை'),of('partial'))+group(tr('Tender archive','ஒப்பந்தப்புள்ளிக் காப்பகம்')+(tenderToo&&tenders.length?' · “'+esc(/\p{N}/u.test(q)?q:d.keywords)+'”':''),tenders);
   $('#records').innerHTML=(tenderNote?'<p class="note">'+esc(tenderNote)+'</p>':'')+(html||'<div class="empty">'+tr('Deep search found nothing either. This does not prove no such record exists.','ஆழ்ந்த தேடலிலும் எதுவும் கிடைக்கவில்லை. அதனால் அத்தகைய பதிவு இல்லை என்று பொருளல்ல.')+'<p><button type="button" class="outline" data-view="corrections">'+tr('Tell us about a missing document','விடுபட்ட ஆவணத்தைத் தெரிவிக்கவும்')+'</button></p></div>');
   $('#resultCount').focus({preventScroll:true})}
 function nextSteps(view){

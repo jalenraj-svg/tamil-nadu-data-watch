@@ -23,7 +23,9 @@ assert.deepEqual(await ids('/api/deep?q='+encodeURIComponent('குடிநீ
 assert.deepEqual(await ids('/api/deep?q=school+buildings+spaceship'),['a:partial','b:partial'],'one word may be missing, and it says so');
 assert.deepEqual(await ids('/api/deep?q=school+buildings+99'),[],'a number is never dropped');
 assert.deepEqual(await ids('/api/deep?q=school+buildings+spaceship+2025'),['b:partial'],'a year stays a filter');
-assert.deepEqual(await ids('/api/deep?q=school+buildings&from=2026-01-01'),['a:exact'],'chosen filters are respected');
+add('e','G.O.(Ms) No.15','School buildings in 2025','2026-02-01');
+assert.deepEqual(await ids('/api/deep?q=school+buildings+2025'),['b:related'],'a year must constrain the exact tier too, even when the title names another year');
+assert.deepEqual(await ids('/api/deep?q=school+buildings&from=2026-01-01'),['e:exact','a:exact'],'chosen filters are respected');
 assert.deepEqual(await ids('/api/deep?q=show+me+orders+about+fishermen'),['d:related'],'filler words are ignored');
 assert.deepEqual(await ids('/api/deep?q=%22%29+OR+%2A'),[],'index syntax typed by a reader does nothing');
 reads=0;await get('/api/deep?q=school+buildings+today');assert.ok(reads<=3,'at most three index queries');

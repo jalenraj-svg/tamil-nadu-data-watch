@@ -39,7 +39,7 @@ function deepQuery(q){
     const base=[w,w.replace(/s$/,''),...en],same=SAME.filter(g=>g.some(x=>base.includes(x))).flat();
     keywords.push(en[0]||w);return anyOf([...new Set([w,...en,...same])].map(x=>x+'*'))});
   const all=list=>[...fixed,...list].join(' AND '),tiers=[];
-  const exact=ftsQuery(q).match;if(exact)tiers.push(['exact',exact,[]]);
+  const exact=ftsQuery(q).match;if(exact)tiers.push(['exact',exact,years]);
   if(groups.length||fixed.length)tiers.push(['related',all(groups),years]);
   // One word may be missing; numbers and years stay.
   if(groups.length>1)tiers.push(['partial',[...fixed,'('+groups.map((_,i)=>'('+groups.filter((_,j)=>i!==j).join(' AND ')+')').join(' OR ')+')'].join(' AND '),years]);
