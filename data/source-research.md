@@ -3,6 +3,22 @@
 Checked on 28 December 2026 with a web search, a page reader and a cloud browser outside India. "Not checked" means exactly that.
 A page marked *stored copy* was read from the page reader's saved copy of unknown date, because the site itself did not answer from abroad; its raw HTML and links were not seen.
 
+## Source access review for #50, 30 December 2026
+
+These are one-time checks of public pages from a contributor's connection. Counts describe links or table rows on those pages. They do not establish the number of unique orders, the contents of any PDF, or what the portal already holds. No files were imported.
+
+| Source | Result on 30 December | Next step |
+|---|---|---|
+| Medical Services Recruitment Board | [Old 2025 address](https://mrb.tn.gov.in/go_2025.html) returned 404. The [current government orders page](https://www.mrb.tn.gov.in/sub_page_content.php?dept_id=ODAw&lang=MQ%3D%3D&menu_id=MTk2&submenu_id=Mzkz) returned 200. Its 17 order tables contained 97 data rows with PDF links after excluding headers. The 180 distinct PDF URLs across the page are not an order count. | Compare order number, date, subject and document identity with Health records before adding anything. |
+| Tamil Nadu Archives | The [old Important Orders URL](https://tamilnaduarchives.tn.gov.in/WEB/EN/RECORDS/IMPGO) returned 404. The [Archives homepage](https://tamilnaduarchives.tn.gov.in/) links to [Significant Records](https://tamilnaduarchives.tn.gov.in/sub_page_content.php?menu_id=NTIy&submenu_id=MTAzMA==&dept_id=377&lang=MQ==), which returned 200. The table has 76 rows, including one header and 75 numbered entries. No PDF links were found. | Keep the listing as the source. Check individual references against the earlier list before treating them as the same orders. |
+| Land Administration | Two requests to [robots.txt](https://cla.tn.gov.in/robots.txt) timed out. The earlier certificate error could not be confirmed or ruled out. | Retry through the existing owner-side check next month with certificate validation enabled. |
+| Rural Development | No request made. The site previously refused automated access. | Leave collection off. |
+| Town and Country Planning | The [orders page](https://tcp.tn.gov.in/gos) returned 200. Its orders table contained 70 PDF links. There were 73 PDF links on the whole page, 72 distinct. | Check the contents and overlap before relying on the links. |
+| Finance | The [root](https://financedept.tn.gov.in/) redirected to the [English page](https://financedept.tn.gov.in/en/), which returned 200 with order links. | Identify the relevant list before counting orders. |
+| Urban Habitat Development Board | The [home page](https://tnuhdb.tn.gov.in/) returned 200 with no PDF links in its initial HTML. | The earlier list of 17 orders remains unconfirmed. |
+
+The Recruitment Board, Archives, Finance and Urban Habitat Development Board returned 404 for robots.txt. Town and Country Planning returned an empty HTML response. These results do not establish permission to collect. The owner should review terms and reachability before enabling any new source.
+
 ## Sources suggested on 30 December 2026
 
 | Source | Result |
