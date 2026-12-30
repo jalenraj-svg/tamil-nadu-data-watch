@@ -1,14 +1,15 @@
-const PAGES=['home','browse','detail','coverage','priority','districts','insights','numbers','wanted','parliament','worldbank','policies','sources','corrections'];
+const PAGES=['home','browse','detail','coverage','priority','districts','insights','numbers','wanted','rules','parliament','worldbank','policies','sources','corrections'];
 function choose(view,save=true,keepPage=false){
   closeMenu(false);currentPage=view;const listing=browseViews.includes(view);if(!listing&&view!=='detail')searching=false;
   document.body.dataset.view=view==='detail'?lastBrowse||'home':view;document.body.classList.toggle('searching',searching&&listing);
   for(const id of PAGES)$('#'+id).hidden=id!==(listing?'browse':view);
   markMenu(view);
-  if(view!=='detail')document.title=(view==='home'?'':(view==='coverage'?t('coveragenav'):view==='insights'?t('insightshead'):view==='numbers'?t('numbershead'):view==='wanted'?t('wantedhead'):view==='worldbank'?t('worldbankhead'):view==='parliament'?t('parliamenthead'):view==='sources'?t('sourcehead'):t(view))+' | ')+'Tamil Nadu Data Watch';
+  if(view!=='detail')document.title=(view==='home'?'':(view==='coverage'?t('coveragenav'):view==='insights'?t('insightshead'):view==='numbers'?t('numbershead'):view==='wanted'?t('wantedhead'):view==='rules'?t('ruleshead'):view==='worldbank'?t('worldbankhead'):view==='parliament'?t('parliamenthead'):view==='sources'?t('sourcehead'):t(view))+' | ')+'Tamil Nadu Data Watch';
   if(view==='home'){showHome();if(save)history.pushState({},'','/')}
   else if(view==='coverage'){loadCoverage();if(save)history.pushState({},'','/?view=coverage')}
   else if(view==='districts'){loadDistrict();if(save)history.pushState({},'',placeUrl(currentPlace))}
   else if(view==='numbers'){loadNumbers();if(save)history.pushState({},'','/?view=numbers')}
+  else if(view==='rules'){loadRules();if(save)history.pushState({},'','/?view=rules')}
   else if(view==='wanted'){loadWanted();if(save)history.pushState({},'','/?view=wanted')}
   else if(view==='worldbank'){loadWorldBank();if(save)history.pushState({},'','/?view=worldbank')}
   else if(view==='parliament'){loadParliament();if(save)history.pushState({},'','/?view=parliament')}
