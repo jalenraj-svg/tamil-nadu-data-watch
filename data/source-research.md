@@ -133,3 +133,7 @@ An [older list](https://financesone.worldbank.org/contract-awards-in-investment-
 
 Rajya Sabha (`rsdoc.nic.in`) and Lok Sabha (`sansad.in`) publish their question lists as open JSON; neither site has a `robots.txt`.
 `scripts/parliament-questions.py` keeps the subject, ministry, date, number and official PDF link of questions that mention Tamil Nadu. No names, no figures.
+
+## World Bank contract awards in use (30 December 2026)
+
+The owner asked for every usable source to be added. The 220 contracts with firms of at least US$100,000 are on the site's World Bank contracts page, kept apart from tender awards, in US dollars, credited under CC BY 4.0. `scripts/worldbank-contracts.py` refreshes them weekly. Individual consultants are left out.

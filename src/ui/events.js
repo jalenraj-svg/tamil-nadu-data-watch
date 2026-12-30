@@ -36,7 +36,7 @@ async function route(){
   const at=location.pathname.match(/^\/district(?:\/([a-z-]+))?\/?$/);if(at)return openPlace(at[1]?placeOf(at[1]):null,false);
   if(p.get('record'))return detail(p.get('record'),p.get('type')||'go',false);
   if(p.get('view')==='policies')return openPolicies(/^(19|20)\d\d$/.test(p.get('year')||'')?Number(p.get('year')):null,false);
-  const view=[...browseViews,'coverage','insights','numbers','wanted','parliament','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';
+  const view=[...browseViews,'coverage','insights','numbers','wanted','parliament','worldbank','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';
   if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view))await loadHome();clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);fillChoices(view);
     for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=p.get(k)||'';if(id==='department'&&v&&![...el.options].some(o=>o.value===v))el.add(new Option(deptLabel(v),v));if(id==='year'&&/^(19|20)\d\d$/.test(v)&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v));el.value=v;if(el.selectedIndex===-1)el.value=''}
     page=Math.max(0,(Number(p.get('page'))||1)-1);searching=!!(p.get('q')||p.get('dept')||p.get('org')||p.get('gov')||p.get('district')||p.get('sector'));return choose(view,false,true)}
