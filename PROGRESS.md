@@ -10,12 +10,14 @@ Newest first. One entry a day. Security details are not recorded here.
 - The home tender total says when it was counted. Deep search forgives a letter missing from a short word. Gazette parts are read nightly.
 - Government orders and the weekly Gazette are up to date to 30 December (checked in a browser).
 
+- Morning run: the midnight refresh finished without failing lists (2 new, 0 updated, 255 unchanged, 0 duplicate rows). The document text and comparisons that a workflow could not publish at night were recovered (#198), the workflows no longer lose such results (#199), and five orders got checked facts (#200).
+
 **Verification numbers:** 188 contributor readings public after a second AI review, 2 held.
 
 **Speed, first search / repeat:** records and deep search about 1 second / under 0.1 seconds; tender searches 2.5 to 6 seconds / under 0.1 seconds (they wait for the third-party archive).
 
 **Remaining**
-- Confirm that the next scheduled publication goes through the protected branch.
+- Automatic publication to the protected branch does not work: GitHub does not count checks that a workflow started. Results are now kept on an `auto/` branch and Claude's morning run publishes them. Owner: decide whether a workflow may publish by itself (this would change the protection).
 - Owner: decide on the off-account backup; the drill database `tndw-restore-drill` may be deleted.
 - Extraordinary Gazette: check the official list for anything after 22 December (#178).
 - PDF verification and Gazette gaps (#152), missing documents on cms.tn.gov.in (#148), circulars (#48), CSV downloads and API notes.
