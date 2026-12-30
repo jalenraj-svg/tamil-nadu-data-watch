@@ -35,6 +35,48 @@
    ]
   },
   {
+   "id": "sor-2026-27",
+   "ref": "Schedule of Rates 2026–2027",
+   "find": "2027",
+   "date": "2026-11-13",
+   "dept": [
+    "Public Works",
+    "பொதுப்பணி"
+   ],
+   "title": [
+    "Schedule of Rates 2026–2027, Volume I",
+    "விலைப்பட்டியல் 2026–2027, தொகுதி I"
+   ],
+   "what": [
+    "The government's common rates for materials and labour, in three volumes. It states it takes effect from 13 November 2026.",
+    "கட்டுமானப் பொருட்கள், கூலிக்கான அரசின் பொது விலைப்பட்டியல், மூன்று தொகுதிகள். 13 நவம்பர் 2026 முதல் நடைமுறை என்று அதில் உள்ளது."
+   ],
+   "seen": [
+    "A copy on a private website for civil engineers.",
+    "கட்டடப் பொறியாளர்களுக்கான தனியார் இணையதளத்தில் ஒரு நகல்."
+   ],
+   "looked": [
+    "Our records, collected from the government's order and document lists, and a web search.",
+    "அரசின் அரசாணை, ஆவணப் பட்டியல்களிலிருந்து திரட்டிய எங்கள் பதிவுகளிலும், இணையத் தேடலிலும்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/11/SOR_2026-2027_Volume_I_Corrected.pdf",
+   "says": [
+    [
+     "Basic rates, without GST and other taxes (Volume I, page 2).",
+     "ஜிஎஸ்டி, பிற வரிகள் இல்லாத அடிப்படை விலைகள் (தொகுதி I, பக்கம் 2)."
+    ],
+    [
+     "Volume I: Public Works, Highways and Water Resources (Volume I, page 2).",
+     "தொகுதி I: பொதுப்பணி, நெடுஞ்சாலை, நீர்வளம் (தொகுதி I, பக்கம் 2)."
+    ],
+    [
+     "Volumes II and III cover water supply, urban housing, temple, horticulture, forest and power agencies (Volume I, page 2).",
+     "தொகுதிகள் II, III: குடிநீர், நகர்ப்புற வீட்டுவசதி, அறநிலையம், தோட்டக்கலை, வனம், மின்துறை அமைப்புகள் (தொகுதி I, பக்கம் 2)."
+    ]
+   ]
+  },
+  {
    "id": "hwy-letter-15989014",
    "ref": "Letter No. 15989014/HN2/2026-1",
    "find": "15989014",
@@ -267,6 +309,66 @@
    ]
   },
   {
+   "id": "fin-go-7-2026",
+   "ref": "G.O. (Ms) No. 07",
+   "find": "07",
+   "date": "2026-01-09",
+   "dept": [
+    "Finance",
+    "நிதி"
+   ],
+   "what": [
+    "An order on the Tamil Nadu Assured Pension Scheme for state government employees.",
+    "மாநில அரசு ஊழியர்களுக்கான தமிழ்நாடு உறுதியளிக்கப்பட்ட ஓய்வூதியத் திட்டம் குறித்த அரசாணை."
+   ],
+   "seen": [
+    "A copy on a private website for civil engineers.",
+    "கட்டடப் பொறியாளர்களுக்கான தனியார் இணையதளத்தில் ஒரு நகல்."
+   ],
+   "looked": [
+    "Our records, collected from the government's order and document lists, and a web search.",
+    "அரசின் அரசாணை, ஆவணப் பட்டியல்களிலிருந்து திரட்டிய எங்கள் பதிவுகளிலும், இணையத் தேடலிலும்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/01/Pension-TAPS-G.O-1.pdf",
+   "says": [
+    [
+     "Orders on implementing the Tamil Nadu Assured Pension Scheme (page 1).",
+     "தமிழ்நாடு உறுதியளிக்கப்பட்ட ஓய்வூதியத் திட்டத்தை நடைமுறைப்படுத்தும் ஆணைகள் (பக்கம் 1)."
+    ]
+   ]
+  },
+  {
+   "id": "fin-go-267-2025",
+   "ref": "G.O. (Ms) No. 267",
+   "find": "267",
+   "date": "2025-12-23",
+   "dept": [
+    "Finance",
+    "நிதி"
+   ],
+   "what": [
+    "An order on the Tamil Nadu Government Pensioners’ Family Security Fund Scheme.",
+    "தமிழ்நாடு அரசு ஓய்வூதியர் குடும்பப் பாதுகாப்பு நிதித் திட்டம் குறித்த அரசாணை."
+   ],
+   "seen": [
+    "A copy on a private website for civil engineers.",
+    "கட்டடப் பொறியாளர்களுக்கான தனியார் இணையதளத்தில் ஒரு நகல்."
+   ],
+   "looked": [
+    "Our records, collected from the government's order and document lists, and a web search.",
+    "அரசின் அரசாணை, ஆவணப் பட்டியல்களிலிருந்து திரட்டிய எங்கள் பதிவுகளிலும், இணையத் தேடலிலும்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/01/G.O.267-Dt-23.12.2025-FSF-Pension-Disbursing-Officer-Level-1.pdf",
+   "says": [
+    [
+     "Permits payment under the scheme to be sanctioned by Pension Disbursing Officers (page 1).",
+     "திட்டத்தின் கீழ் தொகையை ஓய்வூதியம் வழங்கும் அலுவலர் நிலையில் அனுமதிக்க ஒப்புதல் (பக்கம் 1)."
+    ]
+   ]
+  },
+  {
    "id": "home-go-451-2025",
    "ref": "G.O. (Ms) No. 451",
    "find": "451",
@@ -293,6 +395,55 @@
    ],
    "checked": "2026-12-30",
    "copy": "https://civilengghub.in/wp-content/uploads/2026/12/G-O-451-01.09.2025.pdf"
+  },
+  {
+   "id": "sor-2025-26",
+   "ref": "Schedule of Rates 2025–2026",
+   "find": "2026",
+   "date": "2025-07-22",
+   "dept": [
+    "Public Works",
+    "பொதுப்பணி"
+   ],
+   "title": [
+    "Schedule of Rates 2025–2026, Volume I",
+    "விலைப்பட்டியல் 2025–2026, தொகுதி I"
+   ],
+   "what": [
+    "The same rate book for the year before, in effect from 22 July 2025.",
+    "முந்தைய ஆண்டின் விலைப்பட்டியல், 22 ஜூலை 2025 முதல் நடைமுறை."
+   ],
+   "seen": [
+    "A copy on a private website for civil engineers.",
+    "கட்டடப் பொறியாளர்களுக்கான தனியார் இணையதளத்தில் ஒரு நகல்."
+   ],
+   "looked": [
+    "Our records, collected from the government's order and document lists, and a web search.",
+    "அரசின் அரசாணை, ஆவணப் பட்டியல்களிலிருந்து திரட்டிய எங்கள் பதிவுகளிலும், இணையத் தேடலிலும்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2025/08/VOLUME-I-1.pdf",
+   "says": [
+    [
+     "Basic rates, without GST and other taxes (Volume I, page 2).",
+     "ஜிஎஸ்டி, பிற வரிகள் இல்லாத அடிப்படை விலைகள் (தொகுதி I, பக்கம் 2)."
+    ],
+    [
+     "Volume I: Public Works, Highways and Water Resources (Volume I, page 2).",
+     "தொகுதி I: பொதுப்பணி, நெடுஞ்சாலை, நீர்வளம் (தொகுதி I, பக்கம் 2)."
+    ],
+    [
+     "The committee that prepares it was set up by G.O. (Ms) No. 3, Public Works, of 14 March 2024 (preface, page 3).",
+     "இதைத் தயாரிக்கும் குழு 14 மார்ச் 2024 நாளிட்ட பொதுப்பணித் துறை அரசாணை (நிலை) எண் 3 மூலம் அமைக்கப்பட்டது (முன்னுரை, பக்கம் 3)."
+    ]
+   ],
+   "related": [
+    [
+     "go-pwd-e-ms-03-2024",
+     "Order setting up the rates committee",
+     "விலைப்பட்டியல் குழுவை அமைத்த அரசாணை"
+    ]
+   ]
   },
   {
    "id": "hwy-letter-5916-2021",
@@ -385,6 +536,36 @@
    ],
    "checked": "2026-12-30",
    "copy": "https://web.archive.org/web/20191113070002/http://www.stationeryprinting.tn.gov.in:80/extraordinary/2015/97-EX-I-1.pdf"
+  },
+  {
+   "id": "hw-go-140-2013",
+   "ref": "G.O. (Ms) No. 140",
+   "find": "140",
+   "date": "2013-09-12",
+   "dept": [
+    "Highways and Minor Ports",
+    "நெடுஞ்சாலை மற்றும் சிறு துறைமுகங்கள்"
+   ],
+   "what": [
+    "An order revising what is charged for quality tests on roads and materials.",
+    "சாலை, கட்டுமானப் பொருள் தரப் பரிசோதனைக் கட்டணங்களைத் திருத்தும் அரசாணை."
+   ],
+   "seen": [
+    "A copy on a private website for civil engineers.",
+    "கட்டடப் பொறியாளர்களுக்கான தனியார் இணையதளத்தில் ஒரு நகல்."
+   ],
+   "looked": [
+    "Our records, collected from the government's order and document lists, and a web search.",
+    "அரசின் அரசாணை, ஆவணப் பட்டியல்களிலிருந்து திரட்டிய எங்கள் பதிவுகளிலும், இணையத் தேடலிலும்."
+   ],
+   "checked": "2026-12-30",
+   "copy": "https://civilengghub.in/wp-content/uploads/2026/09/GO_NO_140-test-charges-3.pdf",
+   "says": [
+    [
+     "Approves revised test charges of the Quality Assurance and Research wing, with immediate effect (page 1).",
+     "தர உறுதி மற்றும் ஆராய்ச்சிப் பிரிவின் திருத்திய பரிசோதனைக் கட்டணங்களுக்கு உடனடியாக ஒப்புதல் (பக்கம் 1)."
+    ]
+   ]
   },
   {
    "id": "gazette-328-2012",
