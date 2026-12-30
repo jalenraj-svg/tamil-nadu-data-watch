@@ -1,0 +1,32 @@
+name: Parliament questions
+# Once a day: questions in Parliament that mention Tamil Nadu, from Parliament's own lists. Committed only when something is new. No AI, no secrets, no database.
+on:
+  schedule:
+    - cron: "23 1 * * *" # 06:53 IST
+  workflow_dispatch:
+permissions:
+  contents: write
+  actions: write # starts the checks that main requires
+concurrency: parliament
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v7
+        with: { fetch-depth: 0, ref: main }
+      - run: command -v pdftotext || { sudo apt-get update -qq && sudo apt-get install -y -qq poppler-utils; }
+      - id: read
+        run: python scripts/parliament-questions.py
+        continue-on-error: true
+      - name: Save what changed
+        run: |
+          git add public/data/parliament data/parliament-checked.json
+          git diff --cached --quiet && exit 0
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -qm "New Parliament questions"
+          scripts/publish-tested.sh parliament rebase
+        env: { GH_TOKEN: "${{ github.token }}" }
+      - if: steps.read.outcome == 'failure'
+        run: exit 1
