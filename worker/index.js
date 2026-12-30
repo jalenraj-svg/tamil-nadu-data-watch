@@ -1740,7 +1740,8 @@ function deepQuery(q){
   let district='';const keywords=[],groups=words.slice(0,6).map(w=>{
     const place=findDistrict(w);if(place){district||=place[0];return anyOf([w+'*',...place.slice(1)])}
     let en=inEnglish(w)?.split('|')||[];
-    if(!isTamil(w)&&w.length>=5&&!KNOWN.includes(w)){const near=KNOWN.find(k=>oneOff(w,k));if(near)en=[near]}
+    // Four letters can be a longer word with one letter left out ("watr"); the typed word is searched for too.
+    if(!isTamil(w)&&w.length>=4&&!KNOWN.includes(w)){const near=KNOWN.find(k=>oneOff(w,k));if(near)en=[near]}
     const base=[w,w.replace(/s$/,''),...en],same=SAME.filter(g=>g.some(x=>base.includes(x))).flat();
     keywords.push(en[0]||w);return anyOf([...new Set([w,...en,...same])].map(x=>x+'*'))});
   const all=list=>[...fixed,...list].join(' AND '),tiers=[];
