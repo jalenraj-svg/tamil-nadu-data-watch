@@ -733,6 +733,76 @@
       "height": 675,
       "alt_en": "Blank medicine cartons and bottles arranged on clean pharmacy shelves",
       "alt_ta": "தூய்மையான மருந்தக அலமாரிகளில் அடுக்கப்பட்ட எழுத்தில்லாத மருந்துப் பெட்டிகளும் குப்பிகளும்"
+    },
+    "lab-instruments": {
+      "path": "/images/scenes/lab-instruments.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Laboratory instruments arranged in a clean testing room",
+      "alt_ta": "சுத்தமான பரிசோதனைக் கூடத்தில் ஒழுங்காக வைக்கப்பட்ட ஆய்வுக் கருவிகள்"
+    },
+    "shops": {
+      "path": "/images/scenes/shops.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Small shops with shutters and blank boards",
+      "alt_ta": "மூடிய கடைகளும் எழுத்தில்லாத பலகைகளும் கொண்ட சிறிய கடைகள்"
+    },
+    "parking": {
+      "path": "/images/scenes/parking.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A marked parking yard with plain vehicles",
+      "alt_ta": "எளிய வாகனங்கள் நிறுத்தப்பட்ட குறியிடப்பட்ட வாகன நிறுத்துமிடம்"
+    },
+    "fishing-lease": {
+      "path": "/images/scenes/fishing-lease.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Fishing nets and a coracle beside a village tank",
+      "alt_ta": "கிராமக் குளத்தருகே மீன்பிடி வலைகளும் பரிசலும்"
+    },
+    "tree-yield": {
+      "path": "/images/scenes/tree-yield.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Tamarind and coconut trees beside harvested produce",
+      "alt_ta": "அறுவடைப் பொருட்களருகே புளியமரங்களும் தென்னைமரங்களும்"
+    },
+    "lease-auction": {
+      "path": "/images/scenes/lease-auction.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A wooden gavel and blank ledger on a table",
+      "alt_ta": "மேசையில் மரச் சுத்தியும் எழுத்தில்லாத கணக்கேடும்"
+    },
+    "food-supplies": {
+      "path": "/images/scenes/food-supplies.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Sacks of pulses and rice with plain cooking-oil tins",
+      "alt_ta": "பருப்பு, அரிசி மூட்டைகளும் எளிய சமையல் எண்ணெய் டின்களும்"
+    },
+    "milk-dairy": {
+      "path": "/images/scenes/milk-dairy.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Milk cans and a chilling tank at a dairy",
+      "alt_ta": "பால் பண்ணையில் பால் கேன்களும் குளிரூட்டும் தொட்டியும்"
+    },
+    "sugar-mill": {
+      "path": "/images/scenes/sugar-mill.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Sugarcane carts beside sugar-mill machinery",
+      "alt_ta": "சர்க்கரை ஆலை இயந்திரங்களருகே கரும்பு வண்டிகள்"
+    },
+    "paper-mill": {
+      "path": "/images/scenes/paper-mill.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Large paper rolls beside paper-mill machinery",
+      "alt_ta": "காகித ஆலை இயந்திரங்களருகே பெரிய காகிதச் சுருள்கள்"
     }
   }
 }
