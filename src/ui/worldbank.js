@@ -9,10 +9,13 @@ function drawWorldBank(){
   for(const b of $('#worldbankFound').querySelectorAll('[data-project]'))b.onclick=()=>{$('#worldbankQuery').value=b.dataset.project;worldBankShown=50;drawWorldBank();$('#worldbankQuery').focus()};
   const more=$('#worldbankMore');if(more)more.onclick=()=>{worldBankShown+=50;drawWorldBank()};
 }
-async function loadWorldBank(){
+async function loadWorldBank(keep=false){
+  document.title=t('worldbankhead')+' | Tamil Nadu Data Watch';
+  const query=keep?$('#worldbankQuery')?.value||'':'';
   const box=$('#worldbankBody');box.innerHTML=loading(false);
   try{worldBank??=await api('/data/worldbank/contracts.json')}catch(e){box.innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
-  if(currentPage!=='worldbank')return;worldBankShown=50;
+  if(currentPage!=='worldbank')return;if(!keep)worldBankShown=50;
   box.innerHTML='<p class="note">'+tr('Contracts with firms of at least US$ 100,000 in World Bank projects named after Tamil Nadu, signed from July 2019. The amount is the contract commitment in US dollars as the World Bank publishes it: it is not a rupee award value and not money spent. Some of these contracts may also appear among tender awards; the two are not added together. Borrowers enter these details and the World Bank does not guarantee them.','தமிழ்நாட்டின் பெயரிலுள்ள உலக வங்கித் திட்டங்களில் நிறுவனங்களுடன் 2019 ஜூலை முதல் கையெழுத்தான, குறைந்தது 1,00,000 அமெரிக்க டாலர் மதிப்புள்ள ஒப்பந்தங்கள். தொகை, உலக வங்கி வெளியிட்டபடி அமெரிக்க டாலரில் உள்ள ஒப்பந்த உறுதித் தொகை: அது ரூபாயில் வழங்கப்பட்ட ஒப்பந்த மதிப்போ செலவான பணமோ அல்ல. இவற்றில் சில, டெண்டர் ஒப்பந்த முடிவுகளிலும் இருக்கலாம்; இரண்டும் கூட்டப்படுவதில்லை. விவரங்களைக் கடன் பெறுவோர் பதிவிடுகின்றனர்; உலக வங்கி அவற்றுக்கு உத்தரவாதம் தருவதில்லை.')+'</p><p class="small">'+tr('Data of ','தரவு தேதி: ')+esc(niceDate(worldBank.asOf))+' · <a target="_blank" rel="noopener" href="https://financesone.worldbank.org/d/DS00005">'+tr('World Bank source','உலக வங்கி ஆதாரம்')+' ↗</a> · CC BY 4.0</p><p class="parliamentfind"><label for="worldbankQuery">'+tr('Search by work, firm or project','பணி, நிறுவனம் அல்லது திட்டம் மூலம் தேடுக')+'</label> <input id="worldbankQuery" type="search" maxlength="120"></p><div id="worldbankFound"></div>';
+  $('#worldbankQuery').value=query;
   $('#worldbankQuery').oninput=()=>{worldBankShown=50;drawWorldBank()};drawWorldBank();
 }

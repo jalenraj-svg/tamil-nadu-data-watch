@@ -33,3 +33,28 @@ try{run('.','git','init','-q','--bare','s.git');for(const w of ['a','b'])run('.'
   assert.equal(say('b','list').split('\n').length,2);assert.equal(say('a','release','gazette-2012'),'Released');assert.equal(say('b','claim','gazette-2012','Friend'),'Claimed: gazette-2012');
 }finally{fs.rmSync(root,{recursive:true,force:true})}
 console.log('Inbox and claim checks passed');
+
+// A second import on the same day, or with the same explicit name, must preserve earlier chunks.
+{
+  const tmp=fs.mkdtempSync(path.join(os.tmpdir(),'batch-'));
+  const cli=path.resolve('scripts/inbox.mjs');
+  const batch=(from,n,...name)=>{
+    const data=Array.from({length:n},(_,i)=>row({id:'go-dte-test-'+(from+i)}));
+    fs.writeFileSync(path.join(tmp,'input.json'),JSON.stringify(data));
+    return JSON.parse(execFileSync(process.execPath,[cli,'dte','input.json',...name],{cwd:tmp}));
+  };
+  try{
+    assert.equal(batch(0,2).stored,2);
+    assert.equal(batch(0,3).stored,1);
+    assert.equal(batch(3,502,'same').stored,502);
+    assert.equal(batch(504,502,'same').stored,501);
+    assert.equal(batch(0,1006,'same').stored,0);
+    const manifests=JSON.parse(fs.readFileSync(path.join(tmp,INDEX)));
+    const union=manifests.flatMap(m=>{
+      const data=fs.readFileSync(path.join(tmp,DIR,m.file),'utf8');
+      assert.equal(hashOf(data),m.hash);assert.ok(m.rows<=500);
+      return JSON.parse(data).map(r=>r.id);
+    });
+    assert.equal(union.length,1006);assert.equal(new Set(union).size,1006);
+  }finally{fs.rmSync(tmp,{recursive:true,force:true})}
+}

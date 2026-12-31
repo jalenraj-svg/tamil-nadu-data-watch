@@ -9,7 +9,7 @@ const stillCurrent=year=>year>=thisYear()||year===thisYear()-1&&todayIST().slice
 const nextDue=year=>stillCurrent(year)?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
 // Reuse the same job and its write allowance when the subject reader changes.
-const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=1;
+const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=3;
 // Creates every known job once. Safe to repeat each night; it also opens the new year on 1 January.
 async function seedJobs(env){
   const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],[RECHECK_JOB,'recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
@@ -137,11 +137,15 @@ async function readIssueParts(env,j){
   if(!issue)return {...done(null,0,1000),...(Object.keys(seen).length?{}:{due:later(DAY)})}; // the list of issues comes first
   const at=[issue.date,issue.n],was=seen[issue.n];
   // A page that failed three times is passed over, so that it does not hold up the rest of its year.
-  if(j.tries>=3){seen[issue.n]=was||['',0,0];return done(at,0,1000)}
-  const html=await (await fetchSource(issue.source,15000)).text(),hash=(await digest(html.slice(Math.max(0,html.search(/<table/i)),(html.search(/<\/table/i)+1||html.length+1)-1))).slice(0,8);
-  if(was?.[0]===hash)return done(at,(old.same||0)+1,html.length);
-  const p=parseIssue(html,issue);if(!p.listed&&!p.conflict&&was?.[1])throw Error('Issue page came back empty; earlier records kept');
-  const s=await storeRecords(env,p.records);seen[issue.n]=[hash,p.records.length,p.skipped];
+  if(j.tries>=3){seen[issue.n]=['',was?.[1]||0,was?.[2]||0];return done(at,0,1000)}
+  const html=await (await fetchSource(issue.source,15000)).text();
+  const p=parseIssue(html,issue);
+  if(p.conflict)throw Error('Gazette issue number or date differs from listing');
+  // The parser consumes all tables. Checkpoint the parsed rows and counts together.
+  const mark=issue.issue+'|'+issue.date+'|'+await digest(JSON.stringify(p));
+  if(was?.[0]===mark)return done(at,(old.same||0)+1,html.length);
+  if(!p.listed&&was?.[1])throw Error('Issue page came back empty; earlier records kept');
+  const s=await storeRecords(env,p.records);seen[issue.n]=[mark,p.records.length,p.skipped];
   return done(at,0,html.length*3,{stats:s,writes:s.writes});
 }
 // Only this year and last year are read here. The parts of 2008 to 2026 came in through the import inbox (scripts/gazette-pages.mjs).

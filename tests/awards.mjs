@@ -26,8 +26,8 @@ s.saved=[row('2024_A_1_1',75.8),row('2024_A_2_1',9e5),row('2024_A_3_1',0),row('2
 let d=plain(await s.t.tenderSearch(env));assert.deepEqual(d.results.map(r=>r.award_amount),[null,9e5,null,5,null]);assert.deepEqual(d.results.map(r=>r.award_doubt),[{why:'unit_price',value:75.8,as_of:'2026-12-21'},undefined,{why:'zero',value:0},undefined,undefined]);assert.equal(d.count,3);assert.equal(s.saved[0].award_amount,75.8);
 await s.t.tenderSearch(env);assert.equal(reads,1,'the list is read once, not for every visitor');
 // Without the list the search still answers.
-s.t.reset();delete asset['/checks/awards.json'];d=plain(await s.t.tenderSearch(env));assert.deepEqual(d.results.map(r=>r.award_amount),[75.8,9e5,null,5,null]);
-s.t.reset();assert.equal(plain(await s.t.checkedAward({},row('2024_A_1_1',7))).award_amount,7);assert.equal(await s.t.checkedAward(env,null),null);
+s.t.reset();delete asset['/checks/awards.json'];d=plain(await s.t.tenderSearch(env));assert.deepEqual(d.results.map(r=>r.award_amount),[null,null,null,null,null]);
+s.t.reset();assert.equal(plain(await s.t.checkedAward({},row('2024_A_1_1',7))).award_amount,null);assert.equal(await s.t.checkedAward(env,null),null);
 // The record page: as printed, with one sentence, in both languages; a certain value has none.
 const els={},el=q=>els[q]??={dataset:{},style:{},innerHTML:'',classList:{add(){},remove(){}}},read=f=>fs.readFileSync('src/ui/'+f+'.js','utf8');
 const u=vm.createContext({console,setTimeout,clearTimeout,URL,location:{origin:'https://site.test'},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:el,querySelectorAll:()=>[],documentElement:{}},fetch:async()=>({ok:true,json:async()=>({topics:{},records:{}})})});

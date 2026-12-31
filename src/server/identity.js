@@ -36,7 +36,7 @@ function parseGoPage(html,dept,year){
   for(const b of blocks.reverse()){ // oldest first, so an existing record keeps its address when a later entry reuses its file
     const date=isoDMY(b.match(/<b>\s*(\d{2}-\d{2}-\d{4})/)?.[1]),head=b.match(/event-name[^>]*>([\s\S]*?)<\/h4>/i)?.[1]||'',ref=plain(head),title=plain(b.match(/event-detail[^>]*>([\s\S]*?)<\/p>/i)?.[1]);
     const link=allowedLink(unentity(b.match(/href\s*=\s*['"]([^'"]+\.pdf[^'"]*)['"]/i)?.[1]),archive);
-    if(!date||!/^(19|20)/.test(date)||!ref||!title){skipped++;continue}
+    if(!date||!/^(19|20)/.test(date)||new Date(date+'T00:00:00Z').toJSON()?.slice(0,10)!==date||date>todayIST()||!ref||!title){skipped++;continue}
     const alt=slug(ref)+'-'+date;let id='go-'+(slug(docName(link))||dept+'-'+alt);const prior=seen.get(id);
     if(prior){if(prior.has(alt)){repeated++;continue}prior.add(alt);id+='-'+alt}else seen.set(id,new Set([alt]));
     const a=cleanGO({title,summary:'',department:''}),letter=!isOrder(ref);
