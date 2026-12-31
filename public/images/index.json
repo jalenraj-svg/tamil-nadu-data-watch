@@ -424,6 +424,76 @@
       "height": 675,
       "alt_en": "A grain warehouse with stacked sacks and a hand trolley",
       "alt_ta": "அடுக்கப்பட்ட தானிய மூட்டைகளும் கை வண்டியும் கொண்ட கிடங்கு"
+    },
+    "ration-shop": {
+      "path": "/images/scenes/ration-shop.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A simple fair price shop with sacks of grain and a balance scale",
+      "alt_ta": "தானிய மூட்டைகளும் எடை தராசும் கொண்ட எளிய நியாயவிலைக் கடை"
+    },
+    "housing": {
+      "path": "/images/scenes/housing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Small houses at different stages of construction along a village lane",
+      "alt_ta": "கிராமச் சாலையோரம் கட்டுமானத்தின் பல்வேறு நிலைகளில் சிறிய வீடுகள்"
+    },
+    "park": {
+      "path": "/images/scenes/park.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A green neighbourhood park with a walking path, benches and play equipment",
+      "alt_ta": "நடைபாதை, இருக்கைகள் மற்றும் விளையாட்டு உபகரணங்களுடன் பசுமையான பூங்கா"
+    },
+    "sports": {
+      "path": "/images/scenes/sports.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A public sports ground with a running track and field",
+      "alt_ta": "ஓட்டப்பாதையும் விளையாட்டு மைதானமும் கொண்ட பொது விளையாட்டு வளாகம்"
+    },
+    "community-hall": {
+      "path": "/images/scenes/community-hall.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A modest community hall with a shaded courtyard",
+      "alt_ta": "நிழலான முற்றத்துடன் எளிய சமூகக் கூடம்"
+    },
+    "office-building": {
+      "path": "/images/scenes/office-building.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain public office building with a shaded entrance and bicycle parking",
+      "alt_ta": "நிழலான நுழைவாயிலும் மிதிவண்டி நிறுத்துமிடமும் கொண்ட எளிய பொது அலுவலகம்"
+    },
+    "fire-station": {
+      "path": "/images/scenes/fire-station.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain teal fire engine outside a simple fire station",
+      "alt_ta": "எளிய தீயணைப்பு நிலையத்தின் முன் நிறுத்தப்பட்ட நீலப்பச்சை தீயணைப்பு வண்டி"
+    },
+    "power-substation": {
+      "path": "/images/scenes/power-substation.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Transformers and electrical equipment inside a fenced substation",
+      "alt_ta": "வேலியால் சூழப்பட்ட மின்நிலையத்தில் மின்மாற்றிகளும் மின்சாதனங்களும்"
+    },
+    "solar": {
+      "path": "/images/scenes/solar.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Solar panels on a house roof and in an open field",
+      "alt_ta": "வீட்டுக் கூரையிலும் திறந்த வயலிலும் சூரிய மின்தகடுகள்"
+    },
+    "tree-planting": {
+      "path": "/images/scenes/tree-planting.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Young saplings protected by tree guards along a rural path",
+      "alt_ta": "கிராமப் பாதையோரம் மரக்காவல்களால் பாதுகாக்கப்பட்ட இளம் மரக்கன்றுகள்"
     }
   }
 }
