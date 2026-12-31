@@ -112,6 +112,17 @@ function fallbackTenders(p,cached=[]){
   const start=whole(p.get('offset'),0,Number.MAX_SAFE_INTEGER,0),maxPage=status==='awarded'?10:50,limit=whole(p.get('limit'),1,maxPage,Math.min(maxPage,20));
   return {results:a.slice(start,start+limit).map(r=>{const fields=awardInfo(r);return {...r,...fields,award_date:r.award_date||fields.award_date,award_winner:r.award_winner||fields.award_winner,award_amount:r.award_amount??fields.award_amount,...(r.status==='awarded'&&!r.bids&&!r.award_winner&&!fields.award_winner?{award_detail_unavailable:true}:{})}}),count:a.length,mode:'partial cached snapshot',warning:'The tender archive is slow or unavailable. These are only the matching saved records, not the full total. Try again in a minute.'}
 }
+// Search inside tender documents: the archive holds their text, this site asks it and stores nothing. Asked only when a visitor presses
+// the button; the answer may be kept five minutes, as the archive asks. Phone numbers, e-mail addresses and identity numbers are masked.
+const PRIVATE=/[^\s@<>]+@[^\s@<>]+\.[A-Za-z]{2,}|(?:\+?91[\s-]?)?\b[6-9]\d{4}[\s-]?\d{5}\b|\b0\d{2,4}[\s-]\d{6,8}\b|\b\d{4}\s\d{4}\s\d{4}\b|\b[A-Z]{5}\d{4}[A-Z]\b/g;
+const plainExcerpt=s=>str(s).replace(/<\/?mark>/g,'').replace(/&(amp|lt|gt|quot|#39);/g,(_,e)=>({amp:'&',lt:'<',gt:'>',quot:'"','#39':"'"})[e]).replace(/\s+/g,' ').replace(PRIVATE,'[number or address hidden]').trim().slice(0,260);
+let docMinute=0,docAsked=0;
+async function documentSearch(p,now=Date.now()){
+  const q=str(p.get('q')).replace(/\s+/g,' ').trim().slice(0,100),offset=whole(p.get('offset'),0,990,0);if(q.length<3)return {count:0,results:[]};
+  const minute=Math.floor(now/60000);if(minute!==docMinute){docMinute=minute;docAsked=0}if(++docAsked>30)return {busy:true,count:0,results:[]};
+  const data=await (await fetchSource(TENDER_API+'/search/documents?'+new URLSearchParams({q,limit:'10',offset:String(offset)}),SEARCH_TIMEOUT)).json();
+  if(!Array.isArray(data.results))throw Error('Invalid archive response');
+  return {count:data.count,offset,results:data.results.filter(r=>/^\d{4}_[A-Za-z0-9]+_\d+(_\d+)?$/.test(r.tender_id||'')).map(r=>({tender_id:r.tender_id,title:plainExcerpt(r.tender_title),organisation:str(r.organisation).slice(0,120),section:str(r.section).slice(0,60),excerpt:plainExcerpt(r.excerpt)}))}}
 // One tender in full, on request and never stored: bids and papers in a form that cannot be misread. A quoted value is a bid;
 // "awarded_inr" is given only for the bid the archive marks as accepted. The estimate stays in value_inr, the award in award_amount.
 const DOC_STAGES=[[/award of contract/i,null,'award'],[/corrigend/i,null,'amendment'],[/stage summary/i,/^tech/i,'technical'],[/stage summary/i,/^fin|comparative/i,'financial'],[/^nit\b/i,null,'notice'],[/work item/i,null,'tender']];

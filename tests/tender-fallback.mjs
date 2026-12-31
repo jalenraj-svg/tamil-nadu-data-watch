@@ -35,3 +35,8 @@ d=await search('limit=1&sort=closing_asc');assert.deepEqual(ids(d),['2017_A_5_1'
   const live=await t.searchTenders(env,t.safeTenderParams(new URL('https://site.test/?limit=2&offset=0')),{waitUntil(){}});
   assert.deepEqual(ids(live),['2025_B_1_1','2025_B_2_1']);assert.equal(live.mode,'live archive');assert.equal(live.left_out,50);assert.deepEqual(asked,['0','50'])}
 console.log('PASS tender fallback filters, estimated value, award separation, date checks, sort, deduplication and bounded pages');
+// Search inside documents: excerpts are plain text with private numbers masked, and only well-formed tender numbers are linked.
+{const asked=[];c.fetch=async u=>{asked.push(String(u));return Response.json({count:2,results:[{tender_id:'2025_CoC_1_1',tender_title:'Road <mark>work</mark>',organisation:'PWD',section:'Award',excerpt:'<mark>Financial sanction</mark> &amp; call 98765 43210 or a.b@x.gov.in, 044-25619300, Rs. 2500000'},{tender_id:'javascript:1',excerpt:'x'}]})};
+  const run=vm.runInContext('documentSearch',c),d=plain(await run(params('q=financial+sanction')));assert.equal(d.results.length,1);assert.equal(d.results[0].title,'Road work');
+  assert.ok(d.results[0].excerpt.startsWith('Financial sanction & call')&&d.results[0].excerpt.includes('Rs. 2500000'));assert.doesNotMatch(d.results[0].excerpt,/98765|@|25619300|<mark/);
+  assert.match(asked[0],/\/search\/documents\?q=financial\+sanction&limit=10&offset=0$/);assert.equal((await run(params('q=ab'))).results.length,0);assert.equal(asked.length,1)}

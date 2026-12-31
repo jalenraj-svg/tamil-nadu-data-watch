@@ -637,6 +637,15 @@ const loading=slow=>'<div class="skeleton">'+(slow?tr('Loading records… The te
 // Next steps for an empty result, from what is already on the page: no further search is made to suggest them.
 function deepButton(){return $('#query').value.trim()?'<p class="deep"><button type="button" class="primary" data-deep>'+tr('Deep search','ஆழ்ந்த தேடல்')+'</button> <span class="muted">'+tr('Also tries related words and close spellings.','தொடர்புடைய சொற்களையும் நெருங்கிய எழுத்துக்கூட்டல்களையும் தேடும்.')+'</span></p>':''}
 // One press: at most one request for stored records and one to the tender archive.
+const documentButton=()=>$('#query').value.trim().length>2?'<p class="deep"><button type="button" class="outline" data-docsearch>'+tr('Search inside tender documents','ஒப்பந்தப்புள்ளி ஆவணங்களுக்குள் தேடுக')+'</button> <span class="muted">'+tr('Looks in the text of the papers, through the public tender archive.','பொது ஒப்பந்தப்புள்ளிக் காப்பகம் வழியாக ஆவணங்களின் உரையில் தேடும்.')+'</span></p>':'';
+async function documentRun(offset=0){
+  const q=$('#query').value.trim(),seq=++sequence;$('#records').innerHTML=loading(true);$('#pagination').innerHTML='';$('#resultState').textContent='';let d;
+  try{d=await api('/api/tender-documents?'+new URLSearchParams({q,offset}))}catch(e){if(seq===sequence)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
+  if(seq!==sequence||currentPage!=='tenders')return;
+  $('#resultCount').textContent=d.count.toLocaleString('en-IN')+' '+tr('documents with these words','ஆவணங்களில் இச்சொற்கள்');
+  $('#resultState').textContent=tr('Text read by the public tender archive, partly by machine. It can contain errors; open the record to check. Other filters do not apply here.','பொதுக் காப்பகம் படித்த உரை; பிழைகள் இருக்கலாம். பதிவைத் திறந்து சரிபார்க்கவும். பிற வடிகட்டிகள் இங்கு பொருந்தாது.');
+  $('#records').innerHTML=(d.results.map(r=>'<article class="recordrow dochit"><div><h3 lang="en">'+linkTo(r,'',esc(r.title||r.tender_id))+'</h3><p class="small" lang="en">'+esc([r.organisation,r.tender_id,r.section].filter(Boolean).join(' · '))+'</p><p>'+esc(r.excerpt)+'</p></div></article>').join('')||'<div class="empty">'+tr('No document holds these words.','இச்சொற்கள் எந்த ஆவணத்திலும் இல்லை.')+'</div>')
+    +(offset+10<d.count&&offset<990?'<p class="deep"><button type="button" class="outline" data-docsearch="'+(offset+10)+'">'+tr('More documents','மேலும் ஆவணங்கள்')+'</button></p>':'')}
 async function deepRun(){
   const view=currentPage,seq=++sequence,q=$('#query').value.trim();if(!q)return;
   $('#records').innerHTML=loading(tenderView(view));$('#pagination').innerHTML='';$('#resultCount').textContent='';$('#resultState').textContent='';
@@ -691,6 +700,7 @@ async function browse(){
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
   $('#records').innerHTML=shown.map(row).join('')||(view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night from '+niceDate(d.watchingSince)+'.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. '+niceDate(d.watchingSince)+' முதல் ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
   if(shown.length)$('#records').insertAdjacentHTML('beforeend',deepButton());
+  if(view==='tenders')$('#records').insertAdjacentHTML('beforeend',documentButton());
   const last=Math.max(1,Math.ceil(resultTotal/pageSize));
   $('#pagination').innerHTML='<button class="outline" data-page="-1" '+(page===0?'disabled':'')+'>'+tr('Previous','முந்தையது')+'</button><span class="pageno">'+(page+1).toLocaleString('en-IN')+' / '+last.toLocaleString('en-IN')+'</span><button class="outline" data-page="1" '+(page+1>=last||(tenderView(view)&&page>=499)?'disabled':'')+'>'+tr('Next','அடுத்தது')+'</button>'}
 // One search over all four collections. Stored records appear at once; the shared tender archive fills in when it answers.
@@ -1229,6 +1239,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!
   else if(el.dataset.drop)change(()=>{if(el.dataset.drop==='show')showMode=$('#show').value='';else $('#'+el.dataset.drop).value='';if(el.dataset.drop==='year')$('#month').value=''})
   else if(el.dataset.download)downloadRecords(el.dataset.download);
   else if(el.dataset.deep!==undefined)deepRun();
+  else if(el.dataset.docsearch!==undefined)documentRun(Number(el.dataset.docsearch)||0);
   else if(el.dataset.words)change(()=>{$('#query').value=el.dataset.words})
   else if(el.dataset.query){clearFilters();$('#query').value=el.dataset.query;searching=true;choose('all')}
   else if(el.dataset.page){page=Math.max(0,page+Number(el.dataset.page));history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'smooth'})}});
