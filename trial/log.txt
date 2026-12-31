@@ -1,15 +1,1 @@
-$ dig NS in. +short | head -3
-ns4.registry.in.
-ns2.registry.in.
-ns1.registry.in.
-
-$ P=$(dig NS in. +short | head -1); dig NS tndatawatch.in @$P +norecurse +noall +authority +answer
-tndatawatch.in.		900	IN	NS	lnx1.motherdns.in.
-tndatawatch.in.		900	IN	NS	lnx2.motherdns.in.
-
-$ dig NS tndatawatch.in +short @8.8.8.8; dig NS tndatawatch.in +short @1.1.1.1
-lnx2.motherdns.in.
-lnx1.motherdns.in.
-lnx1.motherdns.in.
-lnx2.motherdns.in.
-
+FAILED <urlopen error timed out>
