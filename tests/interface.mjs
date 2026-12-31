@@ -29,7 +29,7 @@ for(const [f,x] of [...mine.map(f=>[f,read(f)]),['index.html',html]])assert.equa
 // The page stand-in: each selector gives one object that keeps what is written to it.
 const els={},el=s=>els[s]??={dataset:{},style:{},hidden:false,innerHTML:'',textContent:'',remove(){},classList:{add(){},remove(){}},focus(){}};
 const c=vm.createContext({console,setTimeout,clearTimeout,URL,encodeURIComponent,location:{origin:'https://site.test'},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:el,querySelectorAll:()=>[],documentElement:{}},fetch:async()=>({ok:true,json:async()=>({topics:{},records:{}})})});
-vm.runInContext(shared()+mine.map(read).join('')+";const orgName=o=>o;let lastBrowse=null;const GROUP={};globalThis.ui={words,metaLine,amountLabel,AMOUNT_KINDS,priorityItem,card,caption,brief,WHY,explain,PRIORITY,VERIFIED,verifiedLabel,loadSources,set:(l,r)=>{lang=l;currentPage='detail';currentRecord=r},draw:renderDetail}",c);
+vm.runInContext(shared()+mine.map(read).join('')+";const orgName=o=>o;let lastBrowse=null;const GROUP={};globalThis.ui={words,metaLine,amountLabel,AMOUNT_KINDS,priorityItem,card,caption,brief,WHY,explain,PRIORITY,VERIFIED,verifiedLabel,loadSources,downloadRecords,set:(l,r)=>{lang=l;currentPage='detail';currentRecord=r},draw:renderDetail}",c);
 const ui=c.ui,text=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),draw=async(l,r)=>{ui.set(l,r);await ui.draw();return els['#detail'].innerHTML};
 {
   const board=vm.runInContext("boardImg",c);
@@ -152,3 +152,11 @@ const css=read('style.css');assert.match(css,/focus-visible/);assert.match(css,/
   const {readFileSync}=await import('node:fs'),h=readFileSync('public/_headers','utf8');for(const f of ['app.js','style.css']){const rule=new RegExp('^/'+f.replace('.','\\.')+'\\n\\s+Cache-Control: (.*)$','m').exec(h);assert.ok(rule&&!/immutable/.test(rule[1])&&+/max-age=(\d+)/.exec(rule[1])[1]<=300,f)}
 }
 console.log('Interface checks passed');
+// Downloaded spreadsheets: every page of the export is gathered, and no cell can run as a formula.
+{const said=el('#downloadState'),saved=[],asked=[];c.Blob=class{constructor(p){this.text=p.join('')}};c.URL=class extends URL{static createObjectURL(b){saved.push(b.text);return 'blob:x'}static revokeObjectURL(){}};
+  c.document.createElement=()=>({click(){},remove(){}});c.document.body={appendChild(){}};
+  const pages={0:{after:7,results:[{id:'a',ref:'=1+1',department:'Home',title:'Say "yes", then\nstop',date:'2026-01-02',amount:5,source:'https://www.tn.gov.in/a.pdf'}]},7:{after:7,results:[]}};
+  c.fetch=async u=>{asked.push(u);return {ok:true,text:async()=>JSON.stringify(pages[u.match(/after=(\d+)/)[1]])}};ui.set('en');await ui.downloadRecords('orders');
+  assert.equal(asked.length,2);assert.ok(asked[0].includes('group=orders'));assert.equal(said.textContent,'Saved 1 records.');
+  assert.ok(saved[0].startsWith('\ufeffid,number,')&&saved[0].includes('a,\'=1+1,Home,"Say ""yes"", then\nstop",2026-01-02,5,as stated in the subject'));
+  c.fetch=async()=>({ok:false,status:500,text:async()=>'x'});await ui.downloadRecords('gazette');assert.equal(saved.length,1);assert.match(said.textContent,/stopped/)}
