@@ -502,6 +502,76 @@
       "height": 675,
       "alt_en": "Young saplings protected by tree guards along a rural path",
       "alt_ta": "கிராமப் பாதையோரம் மரக்காவல்களால் பாதுகாக்கப்பட்ட இளம் மரக்கன்றுகள்"
+    },
+    "farm-equipment": {
+      "path": "/images/scenes/farm-equipment.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A teal tractor beside drip-irrigation lines in a green field",
+      "alt_ta": "பசுமை வயலில் சொட்டுநீர்ப் பாசனக் குழாய்களருகே நீலப்பச்சை டிராக்டர்"
+    },
+    "veterinary": {
+      "path": "/images/scenes/veterinary.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village veterinary clinic with a cow and goats near clean troughs",
+      "alt_ta": "தூய்மையான தீவனத் தொட்டிகளருகே பசுவும் ஆடுகளும் உள்ள கிராம கால்நடை மருத்துவமனை"
+    },
+    "tourism": {
+      "path": "/images/scenes/tourism.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A hillside viewpoint with a walking path and blank signpost",
+      "alt_ta": "நடைபாதையும் எழுத்தில்லாத வழிகாட்டிப் பலகையும் கொண்ட மலைக் காட்சி முனை"
+    },
+    "pothole-patching": {
+      "path": "/images/scenes/pothole-patching.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small road roller beside dark pothole repair patches on a rural road",
+      "alt_ta": "கிராமச் சாலையில் குழி சீரமைப்புத் தடங்களருகே சிறிய சாலை உருளை"
+    },
+    "road-safety": {
+      "path": "/images/scenes/road-safety.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A road with lane markings, crash barriers and blank boards",
+      "alt_ta": "பாதைக் கோடுகள், பாதுகாப்புத் தடுப்புகள் மற்றும் வெற்றுப் பலகைகள் கொண்ட சாலை"
+    },
+    "paver-block": {
+      "path": "/images/scenes/paver-block.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village lane laid with interlocking paver blocks and stacked materials",
+      "alt_ta": "ஒன்றோடொன்று பொருந்தும் கற்கள் பதிக்கப்பட்ட கிராமத் தெருவும் அடுக்கப்பட்ட பொருட்களும்"
+    },
+    "concrete-road": {
+      "path": "/images/scenes/concrete-road.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village street section being laid in concrete with curing barriers",
+      "alt_ta": "கான்கிரீட் சாலை அமைக்கும் கிராமத் தெருப் பகுதியும் தடுப்புகளும்"
+    },
+    "highway-maintenance": {
+      "path": "/images/scenes/highway-maintenance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A highway edge with a road roller and unmarked stone marker",
+      "alt_ta": "சாலை உருளையும் குறியீடில்லாத கல் மைல்கல்லும் உள்ள நெடுஞ்சாலை ஓரம்"
+    },
+    "culvert": {
+      "path": "/images/scenes/culvert.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A concrete box culvert carrying stream water beneath a rural road",
+      "alt_ta": "கிராமச் சாலைக்குக் கீழே ஓடும் நீரோடையுடன் கான்கிரீட் பெட்டிக் கல்வர்ட்"
+    },
+    "road-widening": {
+      "path": "/images/scenes/road-widening.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A rural road being widened with a grader and rollers",
+      "alt_ta": "கிரேடரும் சாலை உருளைகளும் கொண்டு அகலப்படுத்தப்படும் கிராமச் சாலை"
     }
   }
 }
