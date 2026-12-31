@@ -1,8 +1,4 @@
-https://stationeryprinting.tn.gov.in/robots.txt HTTP Error 404: Not Found
-https://www.stationeryprinting.tn.gov.in/robots.txt HTTP Error 404: Not Found
-HEAD extraordinary/2015/89-EX-I-1.pdf HTTP Error 404: Not Found
-GET extraordinary/2015/89-EX-I-1.pdf HTTP Error 404: Not Found
-HEAD extraordinary/2023/387_Ex_V_4_2023.pdf HTTP Error 404: Not Found
-GET extraordinary/2023/387_Ex_V_4_2023.pdf HTTP Error 404: Not Found
-HEAD extraordinary/2014/267-Ex-II-2.pdf HTTP Error 404: Not Found
-GET extraordinary/2014/267-Ex-II-2.pdf HTTP Error 404: Not Found
+Traceback (most recent call last):
+  File "/home/runner/work/tamil-nadu-data-watch/tamil-nadu-data-watch/trial/facts.py", line 5, in <module>
+    import duckdb
+ModuleNotFoundError: No module named 'duckdb'
