@@ -143,6 +143,7 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 .recordrow>div{min-width:0}.recordrow .tag{white-space:normal}
 @media(max-width:640px){.recordrow{grid-template-columns:35px minmax(0,1fr)}.recordrow .amount{white-space:normal}}
 .docicon{display:block;margin:14px auto;opacity:.4}
+.posts{width:100%;border-collapse:collapse;margin:8px 0}.posts th,.posts td{border:1px solid #ddd;padding:6px 8px;text-align:right}.posts th:first-child,.posts td:first-child{text-align:left}
 /* Search filters. They open with the search button; the first few show, the rest are folded. */
 .actions{display:flex;gap:8px;align-items:center}
 #filterNote{margin:0 0 12px;font-size:13px;color:#486250;background:#edf4ee;padding:10px 12px;border-radius:12px}
