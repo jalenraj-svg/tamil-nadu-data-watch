@@ -34,8 +34,8 @@ async function images(env,origin){if(imageIndex&&Date.now()-imageIndexAt<600000)
 // Link previews need a PNG, JPEG or WebP; drawings are used on the page itself.
 async function previewImage(env,origin,r){
   // The same rule as the record page: no scene for portfolio, rule and staff orders, or for an order whose subject matches no topic.
-  if(orderKind(r)||!r.tender_id&&!sceneOf(r)&&topicOf(r)[0]==='public'&&!(await images(env,origin)).records?.[r.id])return null;
-  const list=await images(env,origin),own=list.records?.[r.id||r.tender_id],topic=list.topics?.[topicOf(r)[0]],scene=list.scenes?.[sceneOf(r)],ok=x=>x?.path&&/\.(png|jpe?g|webp)$/i.test(x.path)&&x.width>=600;return ok(own)&&own.rev===(r.rev||revision(r))?own:ok(scene)&&!CARD_GRAVE.test(r.title||'')?scene:ok(topic)?topic:null}
+  if(orderKind(r)||!r.tender_id&&!pictureScene(r)&&topicOf(r)[0]==='public'&&!(await images(env,origin)).records?.[r.id])return null;
+  const list=await images(env,origin),own=list.records?.[r.id||r.tender_id],topic=list.topics?.[topicOf(r)[0]],scene=list.scenes?.[pictureScene(r)],ok=x=>x?.path&&/\.(png|jpe?g|webp)$/i.test(x.path)&&x.width>=600;return ok(own)&&own.rev===(r.rev||revision(r))?own:ok(scene)&&!CARD_GRAVE.test(r.title||'')?scene:ok(topic)?topic:null}
 // A district's page, or the list of districts, with its own title and description for search engines and link previews.
 function districtPage(origin,path){
   const slug=path.slice(10),name=slug?placeOf(slug):null,url=origin+(name?'/district/'+slug:'/district');if(slug&&!name)return new Response(PAGE,{status:404,headers:{...PAGE_HEADERS,'cache-control':'no-store'}});

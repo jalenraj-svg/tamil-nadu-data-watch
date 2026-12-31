@@ -71,4 +71,4 @@ Look for public sources that are not yet in `data/source-research.md`, official 
 
 ## Proposed scene pictures
 
-See `SCENES-PROPOSED.md`. They cannot be uploaded until the site code lists their ids.
+See `SCENES-PROPOSED.md`. Draw only the entries marked `generate`.

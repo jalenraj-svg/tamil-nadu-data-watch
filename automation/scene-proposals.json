@@ -1,11 +1,8 @@
 {
- "status": "proposal-only",
- "publishable_now": false,
- "blocker": "The image check accepts only scene ids listed in automation/SCENES.md, and that table must equal SCENES in src/shared.js. Do not generate or upload these until a code change adds them.",
+ "status": "listed in SCENES.md and src/shared.js; draw only entries with generate true",
  "style_rules": "Same style as the existing topic and scene pictures, Tamil Nadu setting, 1200x675 WebP under 300 KB. No text or numbers (including on papers, signs, clocks and calendars), no real people or leaders, no party colours, flags or symbols, no government emblems or seals, no religious structures or objects, no watermarks, no invented facts. A picture shows a kind of subject, never a particular project, and never shows proposed or sanctioned work as finished.",
  "batch_size": 10,
  "count": 66,
- "subjects_checked": 8572,
  "scenes": [
   {
    "id": "bill-and-act",
@@ -19,8 +16,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "\\bAct,? (?:18|19|20)\\d\\d|ordinance|\\bbill\\b",
-   "matching_subjects": 1296,
+   "match": "\\bacts?,? (?:18|19|20)\\d\\d\\b|\\bordinance\\b|\\b(?:appropriation|amendment) bill\\b|\\bbill no\\b",
+   "generate": true,
    "batch": 1
   },
   {
@@ -35,8 +32,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "co-?operative societ|co-?operative .{0,30}act",
-   "matching_subjects": 450,
+   "match": "co-?operative societ|co-?operative .{0,30}\\bact\\b",
+   "generate": true,
    "batch": 1
   },
   {
@@ -51,8 +48,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "labour (?:welfare|department)|labour and employment|minimum wages|shops and establishments|factories act",
-   "matching_subjects": 361,
+   "match": "labour welfare|labour and employment|labour department|minimum wages|shops and establishments|factories act",
+   "generate": true,
    "batch": 1
   },
   {
@@ -67,8 +64,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "election|State Election Commission|bye.?election",
-   "matching_subjects": 357,
+   "match": "\\b(?:bye.?)?elections?\\b|state election commission",
+   "generate": true,
    "batch": 1
   },
   {
@@ -83,8 +80,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "variations? (?:to|in) the .{0,80}(?:master|development) plan|master plan variations?",
-   "matching_subjects": 352,
+   "match": "variations? (?:to|in) .{0,80}(?:master|development) plan|(?:master|detailed development) plan|local planning (?:area|authority)",
+   "generate": true,
    "batch": 1
   },
   {
@@ -99,8 +96,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "wakf|waqf|endowments?",
-   "matching_subjects": 312,
+   "match": "\\bwa[kq]f\\b|religious (?:and charitable )?endowments?(?! and information)",
+   "generate": true,
    "batch": 1
   },
   {
@@ -115,8 +112,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "commercial tax|value added tax|sales tax|goods and services tax|\\bGST\\b|entry tax",
-   "matching_subjects": 279,
+   "match": "commercial tax(?!es and registration)|value added tax|sales tax|goods and services tax|\\bGST\\b|entry tax",
+   "generate": true,
    "batch": 1
   },
   {
@@ -131,8 +128,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "courts?\\b .{0,40}(?:constitut|establish)|constitution of .{0,30}court|magistrate|magisterial|judge|judicial officer",
-   "matching_subjects": 246,
+   "match": "(?:constitution|establishment|creation) of .{0,60}\\bcourts?\\b|magisterial powers|judicial magistrate|(?:district|civil) judges?\\b|judicial officers?",
+   "generate": true,
    "batch": 1
   },
   {
@@ -147,8 +144,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "acquisition of lands|land acquisition",
-   "matching_subjects": 239,
+   "match": "acquisition of lands?|land acquisition|acqui?sti?on of lands?",
+   "generate": true,
    "batch": 1
   },
   {
@@ -163,8 +160,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "insolvency|\\bI\\.?P\\.? ?No|company jurisdiction|winding up",
-   "matching_subjects": 235,
+   "match": "insolvency|\\bI\\.P\\. ?Nos?\\b|company jurisdiction|companies act",
+   "generate": true,
    "batch": 1
   },
   {
@@ -179,8 +176,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "senate|syndicate|university authorit|academic council",
-   "matching_subjects": 230,
+   "match": "\\bsenate\\b|\\bsyndicate\\b|university authorit|academic council",
+   "generate": true,
    "batch": 2
   },
   {
@@ -195,8 +192,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "stamp act|registration department|sub.?registrar|guideline value|document writers",
-   "matching_subjects": 225,
+   "match": "\\b(?:indian )?stamp act\\b|sub.?registrar|guideline value|document writers",
+   "generate": true,
    "batch": 2
   },
   {
@@ -211,8 +208,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "port trust|chennai port|major ports?|V\\.?O\\.? Chidambaranar",
-   "matching_subjects": 175,
+   "match": "\\bport trust\\b|\\bchennai port\\b|\\bmajor ports?\\b|chidambaranar port",
+   "generate": true,
    "batch": 2
   },
   {
@@ -227,8 +224,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "panchayats? act|panchayat (?:president|chairman|ward|union)|gram sabha|village panchayat",
-   "matching_subjects": 165,
+   "match": "panchayats? acts?\\b|panchayat (?:president|chairman|chairperson|ward member)|gram sabha|disqualification of .{0,60}panchayat",
+   "generate": true,
    "batch": 2
   },
   {
@@ -243,8 +240,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "electricity regulatory|regulatory commission",
-   "matching_subjects": 160,
+   "match": "electricity (?:regulatory|tariff)|electricity grid code|\\bTNERC\\b",
+   "generate": true,
    "batch": 2
   },
   {
@@ -259,8 +256,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "transmission|erection .{0,30}lines?|TANTRANSCO|General Construction Circle",
-   "matching_subjects": 149,
+   "match": "transmission (?:lines?|corporation)|\\bTANTRANSCO\\b|erection of .{0,30}lines\\b|general construction circle",
+   "generate": true,
    "batch": 2
   },
   {
@@ -275,8 +272,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "examinations?\\b",
-   "matching_subjects": 141,
+   "match": "(?<!medical )\\bexaminations?\\b",
+   "generate": true,
    "batch": 2
   },
   {
@@ -291,24 +288,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "consumer (?:protection|disputes|commission)|weights and measures",
-   "matching_subjects": 126,
-   "batch": 2
-  },
-  {
-   "id": "certificate-lost",
-   "subject": "A lost certificate",
-   "serves": "Gazette certificate-loss notices",
-   "why_not_covered": "No art",
-   "prompt": "A blank certificate half out of an open envelope with a magnifying glass",
-   "alt_en": "A blank certificate and magnifying glass",
-   "alt_ta": "வெற்றுச் சான்றிதழும் உருப்பெருக்கியும்",
-   "path": "/images/scenes/certificate-lost.webp",
-   "width": 1200,
-   "height": 675,
-   "format": "webp",
-   "match": "loss of certificates|loss .{0,20}certificate|officers? loss",
-   "matching_subjects": 119,
+   "match": "consumer (?:protection (?:act|rules)|disputes)|weights and measures|legal metrology",
+   "generate": true,
    "batch": 2
   },
   {
@@ -323,8 +304,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "skill (?:develop|train)|\\bITIs?\\b|industrial training|vocational|apprentice",
-   "matching_subjects": 110,
+   "match": "skill (?:development(?! department)|training)|\\bITIs?\\b|industrial training institute|vocational (?:training|education)|apprentice",
+   "generate": true,
    "batch": 2
   },
   {
@@ -339,9 +320,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "legislative assembly|legislature|council of states|prorogation|governor.s address",
-   "matching_subjects": 102,
-   "batch": 3
+   "match": "(?:prorogation|summoning|seats?) .{0,40}legislative (?:assembly|council)|legislative assembly secretariat|council of states|\\bprorogation\\b|governor.?s address",
+   "generate": true,
+   "batch": 2
   },
   {
    "id": "audit-report",
@@ -355,8 +336,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "audit|accountant general",
-   "matching_subjects": 100,
+   "match": "\\baudit report|(?:performance|compliance) audit|accountant general",
+   "generate": true,
    "batch": 3
   },
   {
@@ -371,8 +352,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "prohibition|excise|liquor|de.?addiction",
-   "matching_subjects": 96,
+   "match": "prohibition act|prohibition (?:and|&) excise(?! department)|\\bexcise\\b(?! department)|\\bliquor\\b|de.?addiction",
+   "generate": true,
    "batch": 3
   },
   {
@@ -388,7 +369,7 @@
    "height": 675,
    "format": "webp",
    "match": "legal services|legal aid|lok adalat",
-   "matching_subjects": 92,
+   "generate": true,
    "batch": 3
   },
   {
@@ -403,8 +384,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "information technology|e.?governance|e.?office|digit[iz]|data cent|broadband",
-   "matching_subjects": 79,
+   "match": "information technology (?:department|act)|e.?governance|\\be.?office\\b|digiti[sz]|data cent(?:re|er)|broadband",
+   "generate": true,
    "batch": 3
   },
   {
@@ -419,8 +400,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "grievance|makkal|outreach camp|petitions?\\b .{0,30}(?:redress|camp)",
-   "matching_subjects": 78,
+   "match": "grievance (?:redress\\w*|day|camp|petitions?)|makkal (?:thodarpu|kurai)|outreach camp",
+   "generate": true,
    "batch": 3
   },
   {
@@ -435,8 +416,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "motor vehicles?|permits?\\b|road tax|transport authority",
-   "matching_subjects": 75,
+   "match": "motor vehicles? (?:act|taxation|rules|department)|road tax|transport authority|stage carriage",
+   "generate": true,
    "batch": 3
   },
   {
@@ -451,8 +432,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "medical council|pharmacy council|bar council|nurses and midwives council|registered practitioners|removal of names",
-   "matching_subjects": 71,
+   "match": "(?:medical|pharmacy|bar|dental|midwives|veterinary|acupuncture|siddha) council|registered (?:medical )?practitioners",
+   "generate": true,
    "batch": 3
   },
   {
@@ -467,8 +448,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "labour courts?|industrial tribunal|industrial disputes|adjudication",
-   "matching_subjects": 61,
+   "match": "labour courts?|industrial tribunal|industrial disputes",
+   "generate": true,
    "batch": 3
   },
   {
@@ -483,8 +464,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "museum|archaeolog|excavation|treasure trove|archives",
-   "matching_subjects": 60,
+   "match": "museums?\\b|archaeolog|treasure trove|state archives",
+   "generate": true,
    "batch": 3
   },
   {
@@ -499,9 +480,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "price support|procurement of (?:green ?gram|black ?gram|copra|cotton|groundnut|maize|millet)|regulated market|agricultur\\w* produce market",
-   "matching_subjects": 51,
-   "batch": 4
+   "match": "price support|procurement of (?:green ?gram|black ?gram|copra|cotton|groundnut|maize|millets?)|regulated markets?|agricultural produce .{0,20}market",
+   "generate": true,
+   "batch": 3
   },
   {
    "id": "tribal-welfare",
@@ -515,8 +496,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "tribal|scheduled tribes?|hill (?:villages|area)",
-   "matching_subjects": 44,
+   "match": "scheduled tribes?|\\btribal\\b(?! welfare department)|hill (?:villages|areas?) development",
+   "generate": true,
    "batch": 4
   },
   {
@@ -531,8 +512,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "handloom|weavers?|khadi",
-   "matching_subjects": 42,
+   "match": "handloom(?!s?,)|\\bweavers?\\b|\\bkhadi\\b(?! department)",
+   "generate": true,
    "batch": 4
   },
   {
@@ -547,8 +528,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "tamil (?:development|language|scholar|virtual)|literary|folk arts?",
-   "matching_subjects": 39,
+   "match": "tamil (?:language|scholars?|virtual academy)|literary|folk arts?",
+   "generate": true,
    "batch": 4
   },
   {
@@ -563,8 +544,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "patta|land records|survey (?:and )?settlement|chitta|poramboke|alienation of",
-   "matching_subjects": 35,
+   "match": "\\bpatta\\b|land records|survey and settlement|\\bchitta\\b|poramboke|alienation of (?:government )?lands?",
+   "generate": true,
    "batch": 4
   },
   {
@@ -579,24 +560,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "pension|family (?:security|benefit)|financial assistance|ex.?gratia|solatium",
-   "matching_subjects": 35,
-   "batch": 4
-  },
-  {
-   "id": "disaster-relief",
-   "subject": "Disaster response",
-   "serves": "Relief and disaster orders; keep muted",
-   "why_not_covered": "cheerful art is blocked for loss subjects",
-   "prompt": "Muted scene of stacked relief sacks, tarpaulins and lanterns in a plain shelter",
-   "alt_en": "Relief supplies in a shelter",
-   "alt_ta": "நிவாரண முகாமில் பொருட்கள்",
-   "path": "/images/scenes/disaster-relief.webp",
-   "width": 1200,
-   "height": 675,
-   "format": "webp",
-   "match": "drought|flood|cyclone|disaster|calamit",
-   "matching_subjects": 35,
+   "match": "\\bpension(?:s|ers?)?\\b|family (?:security|benefit) fund|ex.?gratia|solatium",
+   "generate": true,
    "batch": 4
   },
   {
@@ -611,8 +576,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "blood (?:bank|donat|transfusion)",
-   "matching_subjects": 34,
+   "match": "blood (?:banks?|donation|transfusion|storage)",
+   "generate": true,
    "batch": 4
   },
   {
@@ -627,24 +592,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "awards?\\b|prize|medal",
-   "matching_subjects": 33,
-   "batch": 4
-  },
-  {
-   "id": "donation-trust",
-   "subject": "Gifts and donations to public bodies",
-   "serves": "Donation acceptance records",
-   "why_not_covered": "finance art is accounts",
-   "prompt": "Two plain donation boxes with books and a chair given to a school",
-   "alt_en": "Donated books and boxes",
-   "alt_ta": "நன்கொடைப் புத்தகங்களும் பெட்டிகளும்",
-   "path": "/images/scenes/donation-trust.webp",
-   "width": 1200,
-   "height": 675,
-   "format": "webp",
-   "match": "donation|endowment fund|corpus fund",
-   "matching_subjects": 33,
+   "match": "\\bawards?\\b(?! of (?:contract|tender|work))|\\bprizes?\\b|\\bmedals?\\b",
+   "generate": true,
    "batch": 4
   },
   {
@@ -659,9 +608,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "pests?\\b|crop insurance|seeds?\\b|fertili[sz]er|bio.?input",
-   "matching_subjects": 28,
-   "batch": 5
+   "match": "\\bpests?\\b(?! control of india)|(?:certified|quality|paddy) seeds?|seeds? (?:act|testing|certification)|fertili[sz]er|bio.?inputs?",
+   "generate": true,
+   "batch": 4
   },
   {
    "id": "health-insurance",
@@ -675,9 +624,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "insurance|CMCHIS",
-   "matching_subjects": 26,
-   "batch": 5
+   "match": "(?:health|medical|accident|life) insurance|insurance scheme|\\bCMCHIS\\b",
+   "generate": true,
+   "batch": 4
   },
   {
    "id": "industrial-estate",
@@ -691,9 +640,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "industrial (?:park|estate|corridor)|SIPCOT|SIDCO|\\bMSMEs?\\b|micro, small",
-   "matching_subjects": 24,
-   "batch": 5
+   "match": "industrial (?:parks?|estates?|corridor)|\\bSIPCOT\\b|\\bSIDCO\\b|\\bMSMEs?\\b",
+   "generate": true,
+   "batch": 4
   },
   {
    "id": "railway-electrification",
@@ -707,24 +656,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "energisation|overhead equipment",
-   "matching_subjects": 19,
-   "batch": 5
-  },
-  {
-   "id": "women-enterprise",
-   "subject": "Women's enterprise",
-   "serves": "Self-help group and women's schemes",
-   "why_not_covered": "welfare topic shows a meeting only",
-   "prompt": "Baskets, a sewing machine and food packets on a shared work table, no people",
-   "alt_en": "Craft and food products on a work table",
-   "alt_ta": "வேலை மேசையில் கைவினைப் பொருட்கள்",
-   "path": "/images/scenes/women-enterprise.webp",
-   "width": 1200,
-   "height": 675,
-   "format": "webp",
-   "match": "self.?help groups?|women .{0,30}(?:empower|entrepreneur)|magalir",
-   "matching_subjects": 19,
+   "match": "energisation of .{0,60}(?:overhead|equipment)|overhead equipment",
+   "generate": true,
    "batch": 5
   },
   {
@@ -739,8 +672,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "census|enumerat|socio.?economic survey|statistic",
-   "matching_subjects": 19,
+   "match": "\\bcensus\\b|enumerat|socio.?economic survey|department of (?:economics and )?statistics",
+   "generate": true,
    "batch": 5
   },
   {
@@ -755,8 +688,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "public holidays?|negotiable instruments",
-   "matching_subjects": 19,
+   "match": "public holidays?|negotiable instruments act",
+   "generate": true,
    "batch": 5
   },
   {
@@ -771,8 +704,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "scholarship|fee concession|educational assistance",
-   "matching_subjects": 17,
+   "match": "scholarships?\\b|fee concession|educational assistance",
+   "generate": true,
    "batch": 5
   },
   {
@@ -787,24 +720,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "differently abled|disabilit|therapy cent",
-   "matching_subjects": 17,
-   "batch": 5
-  },
-  {
-   "id": "budget-demand",
-   "subject": "The State budget",
-   "serves": "Budget documents and appropriation acts",
-   "why_not_covered": "finance art is shared by all money orders",
-   "prompt": "A closed plain briefcase beside stacked blank budget volumes and coins",
-   "alt_en": "A briefcase beside budget volumes",
-   "alt_ta": "வரவுசெலவுத் தொகுப்புகளும் பெட்டியும்",
-   "path": "/images/scenes/budget-demand.webp",
-   "width": 1200,
-   "height": 675,
-   "format": "webp",
-   "match": "budget|demand no|supplementary (?:demand|estimate)|appropriation",
-   "matching_subjects": 16,
+   "match": "differently abled|persons? with disabilit|therapy cent(?:re|er)",
+   "generate": true,
    "batch": 5
   },
   {
@@ -819,9 +736,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "child (?:protection|welfare committee)|juvenile|POCSO|adoption",
-   "matching_subjects": 15,
-   "batch": 6
+   "match": "child (?:protection|welfare committee)|juvenile|\\bPOCSO\\b|adoption of (?:a )?child|adoption agenc",
+   "generate": true,
+   "batch": 5
   },
   {
    "id": "loan-interest-support",
@@ -835,9 +752,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "interest subvention|loan waiver|debt relief|interest subsidy|crop loans?",
-   "matching_subjects": 11,
-   "batch": 6
+   "match": "interest subvention|interest subsidy|loan waiver|debt relief|\\bcrop loans?\\b",
+   "generate": true,
+   "batch": 5
   },
   {
    "id": "disease-control",
@@ -851,25 +768,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "non.?communicable|vaccin|immuni[sz]ation|tuberculosis|vector borne|dengue|malaria",
-   "matching_subjects": 11,
-   "batch": 6
-  },
-  {
-   "id": "investment-agreement",
-   "subject": "Industrial investment",
-   "serves": "Investment and MoU records",
-   "why_not_covered": "No art; must not show a finished factory",
-   "prompt": "Two blank folders and pens on a table with a small model factory",
-   "alt_en": "Folders and a model factory on a table",
-   "alt_ta": "மேசையில் கோப்புகளும் தொழிற்சாலை மாதிரியும்",
-   "path": "/images/scenes/investment-agreement.webp",
-   "width": 1200,
-   "height": 675,
-   "format": "webp",
-   "match": "investment|memorand|MoU\\b",
-   "matching_subjects": 10,
-   "batch": 6
+   "match": "non.?communicable|vaccin|immuni[sz]ation|tuberculosis|vector.?borne|\\bdengue\\b|\\bmalaria\\b|\\brabies\\b",
+   "generate": true,
+   "batch": 5
   },
   {
    "id": "sericulture",
@@ -883,9 +784,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "sericulture|silk|mulberry",
-   "matching_subjects": 9,
-   "batch": 6
+   "match": "sericulture|silk ?worms?|mulberry",
+   "generate": true,
+   "batch": 5
   },
   {
    "id": "employment-services",
@@ -899,9 +800,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "job fair|placement|employment (?:exchange|office|guarantee|camp)",
-   "matching_subjects": 8,
-   "batch": 6
+   "match": "job (?:fair|drive)|placement drive|employment (?:exchange|office|camp)",
+   "generate": true,
+   "batch": 5
   },
   {
    "id": "ex-servicemen",
@@ -915,8 +816,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "ex.?servicemen|sainik",
-   "matching_subjects": 8,
+   "match": "ex.?servicemen|sainik (?:welfare|board)",
+   "generate": true,
    "batch": 6
   },
   {
@@ -931,8 +832,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "pollution|emission|hazardous waste|biomedical waste",
-   "matching_subjects": 7,
+   "match": "\\bpollution\\b|hazardous waste|bio.?medical waste|\\bemissions?\\b",
+   "generate": true,
    "batch": 6
   },
   {
@@ -947,8 +848,8 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "climate change|carbon|green (?:hydrogen|energy corridor)|wetlands?|ramsar",
-   "matching_subjects": 6,
+   "match": "climate change(?!(?: and forests?)? department)|carbon (?:neutral|emission|credit)|green hydrogen|\\bwetlands?\\b|\\bramsar\\b",
+   "generate": true,
    "batch": 6
   },
   {
@@ -963,25 +864,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "senior citizens?|old age home|elderly",
-   "matching_subjects": 6,
+   "match": "senior citizens?|old age homes?|\\belderly\\b",
+   "generate": true,
    "batch": 6
-  },
-  {
-   "id": "non-resident-welfare",
-   "subject": "Services for migrants and non-residents",
-   "serves": "NRT and migrant worker records",
-   "why_not_covered": "No art",
-   "prompt": "A suitcase, a blank passport-like booklet and a help desk",
-   "alt_en": "A suitcase at a help desk",
-   "alt_ta": "உதவி மேசையில் பயணப்பெட்டி",
-   "path": "/images/scenes/non-resident-welfare.webp",
-   "width": 1200,
-   "height": 675,
-   "format": "webp",
-   "match": "non.?resident|overseas|migrant",
-   "matching_subjects": 6,
-   "batch": 7
   },
   {
    "id": "panchayat-finance-audit",
@@ -995,9 +880,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "finance commission|devolution|grants? to (?:local|rural|urban) bodies|local bodies .{0,30}grant",
-   "matching_subjects": 6,
-   "batch": 7
+   "match": "finance commission|devolution of funds|grants? to (?:rural|urban) local bodies",
+   "generate": true,
+   "batch": 6
   },
   {
    "id": "food-safety",
@@ -1011,9 +896,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "food safety|adulterat",
-   "matching_subjects": 5,
-   "batch": 7
+   "match": "food safety|food adulteration",
+   "generate": true,
+   "batch": 6
   },
   {
    "id": "youth-adventure",
@@ -1027,9 +912,121 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "youth welfare|\\bNCC\\b|national service scheme|scouts",
-   "matching_subjects": 4,
-   "batch": 7
+   "match": "youth welfare and sports|\\bNCC\\b|national service scheme|\\bscouts\\b",
+   "generate": true,
+   "batch": 6
+  },
+  {
+   "id": "certificate-lost",
+   "subject": "A lost certificate",
+   "serves": "Gazette certificate-loss notices",
+   "why_not_covered": "No art",
+   "prompt": "A blank certificate half out of an open envelope with a magnifying glass",
+   "alt_en": "A blank certificate and magnifying glass",
+   "alt_ta": "வெற்றுச் சான்றிதழும் உருப்பெருக்கியும்",
+   "path": "/images/scenes/certificate-lost.webp",
+   "width": 1200,
+   "height": 675,
+   "format": "webp",
+   "match": "loss of certificates?|loss of .{0,20}certificates?|officers? loss",
+   "generate": false,
+   "hold_reason": "Matching subjects say \"loss\", so the loss rule hides the picture; the rest are mixed Gazette headings."
+  },
+  {
+   "id": "disaster-relief",
+   "subject": "Disaster response",
+   "serves": "Relief and disaster orders; keep muted",
+   "why_not_covered": "cheerful art is blocked for loss subjects",
+   "prompt": "Muted scene of stacked relief sacks, tarpaulins and lanterns in a plain shelter",
+   "alt_en": "Relief supplies in a shelter",
+   "alt_ta": "நிவாரண முகாமில் பொருட்கள்",
+   "path": "/images/scenes/disaster-relief.webp",
+   "width": 1200,
+   "height": 675,
+   "format": "webp",
+   "match": "drought|\\bfloods?\\b|cyclone|disaster(?! management department)|calamit",
+   "generate": false,
+   "hold_reason": "Every matching subject is a loss subject, and the site shows no scene picture on those."
+  },
+  {
+   "id": "donation-trust",
+   "subject": "Gifts and donations to public bodies",
+   "serves": "Donation acceptance records",
+   "why_not_covered": "finance art is accounts",
+   "prompt": "Two plain donation boxes with books and a chair given to a school",
+   "alt_en": "Donated books and boxes",
+   "alt_ta": "நன்கொடைப் புத்தகங்களும் பெட்டிகளும்",
+   "path": "/images/scenes/donation-trust.webp",
+   "width": 1200,
+   "height": 675,
+   "format": "webp",
+   "match": "\\bdonations?\\b|endowment fund|corpus fund",
+   "generate": false,
+   "hold_reason": "Hardly any collected subject matches (two or fewer); wait until records need it."
+  },
+  {
+   "id": "women-enterprise",
+   "subject": "Women's enterprise",
+   "serves": "Self-help group and women's schemes",
+   "why_not_covered": "welfare topic shows a meeting only",
+   "prompt": "Baskets, a sewing machine and food packets on a shared work table, no people",
+   "alt_en": "Craft and food products on a work table",
+   "alt_ta": "வேலை மேசையில் கைவினைப் பொருட்கள்",
+   "path": "/images/scenes/women-enterprise.webp",
+   "width": 1200,
+   "height": 675,
+   "format": "webp",
+   "match": "self.?help groups?|women entrepreneur|ma[gh]alir (?:thittam|suya)",
+   "generate": false,
+   "hold_reason": "Hardly any collected subject matches (two or fewer); wait until records need it."
+  },
+  {
+   "id": "budget-demand",
+   "subject": "The State budget",
+   "serves": "Budget documents and appropriation acts",
+   "why_not_covered": "finance art is shared by all money orders",
+   "prompt": "A closed plain briefcase beside stacked blank budget volumes and coins",
+   "alt_en": "A briefcase beside budget volumes",
+   "alt_ta": "வரவுசெலவுத் தொகுப்புகளும் பெட்டியும்",
+   "path": "/images/scenes/budget-demand.webp",
+   "width": 1200,
+   "height": 675,
+   "format": "webp",
+   "match": "demands? for grants?|\\bdemand no\\b|supplementary (?:demands?|estimates?)|appropriation (?:act|bill)|budget estimates",
+   "generate": false,
+   "hold_reason": "Hardly any collected subject matches (two or fewer); wait until records need it."
+  },
+  {
+   "id": "investment-agreement",
+   "subject": "Industrial investment",
+   "serves": "Investment and MoU records",
+   "why_not_covered": "No art; must not show a finished factory",
+   "prompt": "Two blank folders and pens on a table with a small model factory",
+   "alt_en": "Folders and a model factory on a table",
+   "alt_ta": "மேசையில் கோப்புகளும் தொழிற்சாலை மாதிரியும்",
+   "path": "/images/scenes/investment-agreement.webp",
+   "width": 1200,
+   "height": 675,
+   "format": "webp",
+   "match": "investment (?:promotion|summit)|global investors|memorand(?:um|a) of understanding|\\bMoUs?\\b",
+   "generate": false,
+   "hold_reason": "Hardly any collected subject matches (two or fewer); wait until records need it."
+  },
+  {
+   "id": "non-resident-welfare",
+   "subject": "Services for migrants and non-residents",
+   "serves": "NRT and migrant worker records",
+   "why_not_covered": "No art",
+   "prompt": "A suitcase, a blank passport-like booklet and a help desk",
+   "alt_en": "A suitcase at a help desk",
+   "alt_ta": "உதவி மேசையில் பயணப்பெட்டி",
+   "path": "/images/scenes/non-resident-welfare.webp",
+   "width": 1200,
+   "height": 675,
+   "format": "webp",
+   "match": "non.?resident tamil|overseas (?:tamils?|indians?|workers?)|migrant (?:workers?|labour)",
+   "generate": false,
+   "hold_reason": "Hardly any collected subject matches (two or fewer); wait until records need it."
   },
   {
    "id": "organic-millets",
@@ -1043,9 +1040,9 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "organic|millets?|natural farming",
-   "matching_subjects": 3,
-   "batch": 7
+   "match": "organic (?:farming|agriculture)|\\bmillets?\\b|natural farming",
+   "generate": false,
+   "hold_reason": "Hardly any collected subject matches (two or fewer); wait until records need it."
   },
   {
    "id": "horticulture-crops",
@@ -1059,9 +1056,10 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "flowers?|vegetable (?:cultivation|seed)|banana|mango|fruit crops|spices",
-   "matching_subjects": 3,
-   "batch": 7
+   "match": "(?:flower|vegetable|banana|mango|spice|fruit) (?:cultivation|crops?|seeds?|growers?)",
+   "generate": false,
+   "hold_reason": "Hardly any collected subject matches (two or fewer); wait until records need it."
   }
- ]
+ ],
+ "ready_count": 57
 }

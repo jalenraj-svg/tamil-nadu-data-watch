@@ -152,9 +152,82 @@ const SCENES=[
  ['events',/shamiana|pandal|exhibition|decorations?/i],
  ['consultancy-survey',/consultan\w*|\bDPR\b|detailed project report|feasibility/i],
  ['memorial',/memorial|manimandapam/i],
- ['mining-quarry',/quarry|sand\b|mineral/i]];
+ ['mining-quarry',/quarry|sand\b|mineral/i],
+ // Pictures for paperwork and services (third value). Used only when no kind of work matches, never for tenders. Order is precedence.
+ ['certificate-lost',/loss of certificates?|loss of .{0,20}certificates?|officers? loss/i,1],
+ ['railway-electrification',/energisation of .{0,60}(?:overhead|equipment)|overhead equipment/i,1],
+ ['insolvency-papers',/insolvency|\bI\.P\. ?Nos?\b|company jurisdiction|companies act/i,1],
+ ['professional-register',/(?:medical|pharmacy|bar|dental|midwives|veterinary|acupuncture|siddha) council|registered (?:medical )?practitioners/i,1],
+ ['university-governance',/\bsenate\b|\bsyndicate\b|university authorit|academic council/i,1],
+ ['blood-donation',/blood (?:banks?|donation|transfusion|storage)/i,1],
+ ['document-registration',/\b(?:indian )?stamp act\b|sub.?registrar|guideline value|document writers/i,1],
+ ['health-insurance',/(?:health|medical|accident|life) insurance|insurance scheme|\bCMCHIS\b/i,1],
+ ['land-acquisition-survey',/acquisition of lands?|land acquisition|acqui?sti?on of lands?/i,1],
+ ['town-plan-variation',/variations? (?:to|in) .{0,80}(?:master|development) plan|(?:master|detailed development) plan|local planning (?:area|authority)/i,1],
+ ['labour-tribunal',/labour courts?|industrial tribunal|industrial disputes/i,1],
+ ['prohibition-excise',/prohibition act|prohibition (?:and|&) excise(?! department)|\bexcise\b(?! department)|\bliquor\b|de.?addiction/i,1],
+ ['consumer-rights',/consumer (?:protection (?:act|rules)|disputes)|weights and measures|legal metrology/i,1],
+ ['electricity-tariff',/electricity (?:regulatory|tariff)|electricity grid code|\bTNERC\b/i,1],
+ ['transmission-towers',/transmission (?:lines?|corporation)|\bTANTRANSCO\b|erection of .{0,30}lines\b|general construction circle/i,1],
+ ['port-operations',/\bport trust\b|\bchennai port\b|\bmajor ports?\b|chidambaranar port/i,1],
+ ['commercial-tax',/commercial tax(?!es and registration)|value added tax|sales tax|goods and services tax|\bGST\b|entry tax/i,1],
+ ['courtroom',/(?:constitution|establishment|creation) of .{0,60}\bcourts?\b|magisterial powers|judicial magistrate|(?:district|civil) judges?\b|judicial officers?/i,1],
+ ['legal-aid',/legal services|legal aid|lok adalat/i,1],
+ ['audit-report',/\baudit report|(?:performance|compliance) audit|accountant general/i,1],
+ ['skill-training',/skill (?:development(?! department)|training)|\bITIs?\b|industrial training institute|vocational (?:training|education)|apprentice/i,1],
+ ['examinations',/(?<!medical )\bexaminations?\b/i,1],
+ ['local-elections',/\b(?:bye.?)?elections?\b|state election commission/i,1],
+ ['panchayat-meeting',/panchayats? acts?\b|panchayat (?:president|chairman|chairperson|ward member)|gram sabha|disqualification of .{0,60}panchayat/i,1],
+ ['legislature',/(?:prorogation|summoning|seats?) .{0,40}legislative (?:assembly|council)|legislative assembly secretariat|council of states|\bprorogation\b|governor.?s address/i,1],
+ ['religious-endowment-records',/\bwa[kq]f\b|religious (?:and charitable )?endowments?(?! and information)/i,1],
+ ['loan-interest-support',/interest subvention|interest subsidy|loan waiver|debt relief|\bcrop loans?\b/i,1],
+ ['price-support-procurement',/price support|procurement of (?:green ?gram|black ?gram|copra|cotton|groundnut|maize|millets?)|regulated markets?|agricultural produce .{0,20}market/i,1],
+ ['cooperative-society',/co-?operative societ|co-?operative .{0,30}\bact\b/i,1],
+ ['labour-welfare',/labour welfare|labour and employment|labour department|minimum wages|shops and establishments|factories act/i,1],
+ ['employment-services',/job (?:fair|drive)|placement drive|employment (?:exchange|office|camp)/i,1],
+ ['pension-assistance',/\bpension(?:s|ers?)?\b|family (?:security|benefit) fund|ex.?gratia|solatium/i,1],
+ ['scholarship',/scholarships?\b|fee concession|educational assistance/i,1],
+ ['differently-abled-support',/differently abled|persons? with disabilit|therapy cent(?:re|er)/i,1],
+ ['disease-control',/non.?communicable|vaccin|immuni[sz]ation|tuberculosis|vector.?borne|\bdengue\b|\bmalaria\b|\brabies\b/i,1],
+ ['food-safety',/food safety|food adulteration/i,1],
+ ['disaster-relief',/drought|\bfloods?\b|cyclone|disaster(?! management department)|calamit/i,1],
+ ['child-protection',/child (?:protection|welfare committee)|juvenile|\bPOCSO\b|adoption of (?:a )?child|adoption agenc/i,1],
+ ['senior-citizen-care',/senior citizens?|old age homes?|\belderly\b/i,1],
+ ['ex-servicemen',/ex.?servicemen|sainik (?:welfare|board)/i,1],
+ ['non-resident-welfare',/non.?resident tamil|overseas (?:tamils?|indians?|workers?)|migrant (?:workers?|labour)/i,1],
+ ['youth-adventure',/youth welfare and sports|\bNCC\b|national service scheme|\bscouts\b/i,1],
+ ['tribal-welfare',/scheduled tribes?|\btribal\b(?! welfare department)|hill (?:villages|areas?) development/i,1],
+ ['women-enterprise',/self.?help groups?|women entrepreneur|ma[gh]alir (?:thittam|suya)/i,1],
+ ['handloom',/handloom(?!s?,)|\bweavers?\b|\bkhadi\b(?! department)/i,1],
+ ['sericulture',/sericulture|silk ?worms?|mulberry/i,1],
+ ['industrial-estate',/industrial (?:parks?|estates?|corridor)|\bSIPCOT\b|\bSIDCO\b|\bMSMEs?\b/i,1],
+ ['investment-agreement',/investment (?:promotion|summit)|global investors|memorand(?:um|a) of understanding|\bMoUs?\b/i,1],
+ ['organic-millets',/organic (?:farming|agriculture)|\bmillets?\b|natural farming/i,1],
+ ['horticulture-crops',/(?:flower|vegetable|banana|mango|spice|fruit) (?:cultivation|crops?|seeds?|growers?)/i,1],
+ ['crop-protection',/\bpests?\b(?! control of india)|(?:certified|quality|paddy) seeds?|seeds? (?:act|testing|certification)|fertili[sz]er|bio.?inputs?/i,1],
+ ['pollution-control',/\bpollution\b|hazardous waste|bio.?medical waste|\bemissions?\b/i,1],
+ ['climate-action',/climate change(?!(?: and forests?)? department)|carbon (?:neutral|emission|credit)|green hydrogen|\bwetlands?\b|\bramsar\b/i,1],
+ ['information-technology',/information technology (?:department|act)|e.?governance|\be.?office\b|digiti[sz]|data cent(?:re|er)|broadband/i,1],
+ ['grievance-camp',/grievance (?:redress\w*|day|camp|petitions?)|makkal (?:thodarpu|kurai)|outreach camp/i,1],
+ ['motor-vehicle-permits',/motor vehicles? (?:act|taxation|rules|department)|road tax|transport authority|stage carriage/i,1],
+ ['museum-archaeology',/museums?\b|archaeolog|treasure trove|state archives/i,1],
+ ['tamil-culture',/tamil (?:language|scholars?|virtual academy)|literary|folk arts?/i,1],
+ ['land-records',/\bpatta\b|land records|survey and settlement|\bchitta\b|poramboke|alienation of (?:government )?lands?/i,1],
+ ['donation-trust',/\bdonations?\b|endowment fund|corpus fund/i,1],
+ ['census-survey',/\bcensus\b|enumerat|socio.?economic survey|department of (?:economics and )?statistics/i,1],
+ ['public-holiday-calendar',/public holidays?|negotiable instruments act/i,1],
+ ['panchayat-finance-audit',/finance commission|devolution of funds|grants? to (?:rural|urban) local bodies/i,1],
+ ['budget-demand',/demands? for grants?|\bdemand no\b|supplementary (?:demands?|estimates?)|appropriation (?:act|bill)|budget estimates/i,1],
+ ['awards-recognition',/\bawards?\b(?! of (?:contract|tender|work))|\bprizes?\b|\bmedals?\b/i,1],
+ ['bill-and-act',/\bacts?,? (?:18|19|20)\d\d\b|\bordinance\b|\b(?:appropriation|amendment) bill\b|\bbill no\b/i,1]];
 const NOT_WORK=/\b(posts?|posting|promotion|transfer|pay|salary|leave|retire\w*|court case|w\.?p\.?|contempt|amendment|rules|disciplinary|establishment|appointment|land acquisition)\b/i;
-function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>x[1].test(s))?.[0]||null}
+function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>!x[2]&&x[1].test(s))?.[0]||null}
+// Notices and orders about rules, land or elections are not works, so they have their own match. Staff, court and named-person matters stay without.
+const NOT_SUBJECT=/\b(posts?(?!.?(?:matric|harvest))|posting|promotion|transfers?|pay|salary|leave|court case|w\.?p\.?|contempt|disciplinary|appointment|recruitment)\b|^(?:establishment|estt)\b/i;
+function subjectSceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');if(r.tender_id||namesPerson(r)||NOT_SUBJECT.test(s))return null;const found=SCENES.filter(x=>x[2]&&x[1].test(s));
+  // A weekly Gazette heading can list unrelated notices together: no one of them stands for the issue. An Act beside one subject is not a second one.
+  return /^Ordinary Gazette\b/i.test(s)&&found.filter(x=>x[0]!=='bill-and-act').length>1?null:found[0]?.[0]||null}
+const pictureScene=r=>sceneOf(r)||subjectSceneOf(r);
 // What an order is about, where the subject says so plainly. Such orders are not works or purchases: they get no amount of their own
 // unless the subject states one, no tender or work stages and no scene of a work site.
 const ORDER_KINDS=[['ministers',/allocation of (?:subjects|business|portfolios)[^.]{0,30}ministers?|ministers?\s*[-–—,]+\s*(?:appointment and )?allocation of/i],
@@ -199,7 +272,7 @@ const CARD_LABELS={objective:['What it provides','என்ன வழங்க�
 let CARD_LOGO='';
 // A picture with a cheerful scene is not put on a record about a loss.
 const CARD_GRAVE=/drought|damage|flood|cyclone|loss\b|losses|death|died|deceased|suicide|disaster|calamit|pest|disease|compensation|வறட்சி|வெள்ள|புயல்|இறப்பு|சேதம்/i;
-function cardIllustration(list,r){const own=list?.records?.[r.id||r.tender_id],key=topicOf(r)[0],kind=orderKind(r),topic=kind||key==='public'&&!r.tender_id?null:list?.topics?.[key],scene=kind?null:list?.scenes?.[sceneOf(r)],valid=x=>x?.path&&/^\/images\/(?:topics|records|scenes)\/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(x.path)&&!x.path.includes('..');return valid(own)&&own.rev===(r.rev||revision(r))?own:valid(scene)&&!CARD_GRAVE.test(r.title||'')?scene:valid(topic)&&!(topic.mood==='bright'&&CARD_GRAVE.test(r.title||''))?topic:null}
+function cardIllustration(list,r){const own=list?.records?.[r.id||r.tender_id],key=topicOf(r)[0],kind=orderKind(r),topic=kind||key==='public'&&!r.tender_id?null:list?.topics?.[key],scene=kind?null:list?.scenes?.[pictureScene(r)],valid=x=>x?.path&&/^\/images\/(?:topics|records|scenes)\/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(x.path)&&!x.path.includes('..');return valid(own)&&own.rev===(r.rev||revision(r))?own:valid(scene)&&!CARD_GRAVE.test(r.title||'')?scene:valid(topic)&&!(topic.mood==='bright'&&CARD_GRAVE.test(r.title||''))?topic:null}
 function cardCalendarDay(value){const d=String(value||'').slice(0,10),n=new Date(d+'T00:00:00Z');return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(n.getTime())&&n.toISOString().slice(0,10)===d?d:null}
 function cardStory(r,ta){
   const raw=String(r.title||r.short_name||r.shortTitle||r.ref||''),dept=String(r.department||''),parts=raw.split(/\s+[–—-]\s+/);
