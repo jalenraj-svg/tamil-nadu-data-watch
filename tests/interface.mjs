@@ -61,7 +61,7 @@ assert.match(await draw('ta',corrected),/இந்தப் பதிவின�
 let h=await draw('en',order);assert.match(h,/Not stated in the subject/);
 const gazetteBase='https://stationeryprinting.tn.gov.in/extraordinary/2015/';
 for(const file of ['90-Ex-IV-4.pdf','74-EX-II-2.pdf']){
-  const record={...order,gazette:true,source:gazetteBase+file};
+  const record={...order,gazette:true,source:gazetteBase+file,archive:'https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAxNQ%3D%3D'};
   for(const lang of ['en','ta']){
     const page=await draw(lang,record);
     assert.ok(page.includes(record.source)&&page.includes('extra_ordinary_lists.php?id=MjAxNQ'));
@@ -69,6 +69,9 @@ for(const file of ['90-Ex-IV-4.pdf','74-EX-II-2.pdf']){
   }
 }
 assert.doesNotMatch(await draw('en',{...order,gazette:true,source:gazetteBase+'other.pdf'}),/Page not found/);
+const listOnly={...order,gazette:true,noFile:true,source:'https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAyMw%3D%3D'};
+h=await draw('en',listOnly);assert.match(h,/gives no file for this entry/);assert.match(h,/Open the official list/);assert.doesNotMatch(h,/Open the official document/);
+assert.match(await draw('ta',listOnly),/கோப்பு இல்லை/);
 const facts=[{k:'objective',en:'Books',ta:'நூல்கள்',page:1},{k:'amount',en:'₹8 crore',ta:'₹8 கோடி',page:3}];
 h=await draw('en',{...order,facts,document:{pages:4}});assert.ok(!h.includes('Not stated in the subject'));assert.match(h,/Amount in the document<\/dt><dd><strong>₹8 crore<\/strong> <a class="page"[^>]*a\.pdf#page=3"/);
 h=await draw('ta',{...order,facts});assert.ok(!h.includes('தலைப்பில் குறிப்பிடப்படவில்லை'));assert.match(h,/₹8 கோடி/);

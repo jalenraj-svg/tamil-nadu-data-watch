@@ -66,7 +66,10 @@ async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELE
 // What was there when the site first read each list (28 December 2026, Gazette parts a day later) was never new to it.
 const NEW_FOR=2*DAY,FIRST_READ={part:'2026-12-30'};
 function newUntil(r){const at=Date.parse(r.added_at||''),d=Date.parse(str(r.date)+'T00:00:00+05:30');if(!Number.isFinite(at)||!Number.isFinite(d)||r.date.length!==10||at+NEW_FOR<Date.now()||at-d>30*DAY||r.added_at<(FIRST_READ[r.kind]||'2026-12-28T18:00')||!officialLink(r.source))return null;return new Date(at+NEW_FOR).toISOString()}
+const NO_FILE=/\/extraordinary\/\d{4}\/$/i;
 function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.extra):{},g=r.grp==='g',said=r.amount!=null?cleanGO({title:r.title}):{},kind=said.amount===r.amount&&said.amountKind;
+  // Some official Gazette lists link a year's folder instead of a file, which the server refuses. The list page is offered instead; the stored entry is not changed.
+  const noFile=g&&NO_FILE.test(r.source||'');
   // While the queued pass catches up, never show a stale figure over a clear portal subject.
   // Leave missing amounts to the separate PDF evidence checks below.
   if(includeFinancial&&portalOrder(r)&&said.amount!=null&&said.amount!==r.amount){
@@ -74,7 +77,7 @@ function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.
     delete x.check;delete x.story;
     r={...r,amount:said.amount,amb:null};
   }
-  const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:r.amount??null,...(r.amb?{amountAmbiguous:true}:{}),...(kind?{amountKind:kind}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin,verification:verification(r)};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc}else if(x.facts)out.read=true;out.rev=revision(out);
+  const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:r.amount??null,...(r.amb?{amountAmbiguous:true}:{}),...(kind?{amountKind:kind}:{}),source:noFile?r.archive:r.source,...(noFile?{noFile:true}:{}),archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin,verification:verification(r)};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc}else if(x.facts)out.read=true;out.rev=revision(out);
   // What the model read in the PDF and the document's text proved. It belongs to one version of the record only.
   // A reading a contributor sent is public only after the site has checked it against its own copy of the document ("checked").
   if(full&&x.story&&!x.story.none&&x.story.rev===out.rev&&(!x.story.partner||x.story.checked)){const {of,rev,...story}=x.story,s=JSON.stringify(story);out.story=s.search(STRAY)<0?story:JSON.parse(ownScript(s))}
