@@ -188,7 +188,7 @@ const CARD_LABELS={objective:['What it provides','என்ன வழங்க�
 let CARD_LOGO='';
 // A picture with a cheerful scene is not put on a record about a loss.
 const CARD_GRAVE=/drought|damage|flood|cyclone|loss\b|losses|death|died|deceased|suicide|disaster|calamit|pest|disease|compensation|வறட்சி|வெள்ள|புயல்|இறப்பு|சேதம்/i;
-function cardIllustration(list,r){const own=list?.records?.[r.id||r.tender_id],key=topicOf(r)[0],kind=orderKind(r),topic=kind||key==='public'&&!r.tender_id?null:list?.topics?.[key],scene=list?.scenes?.[sceneOf(r)],valid=x=>x?.path&&/^\/images\/(?:topics|records|scenes)\/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(x.path)&&!x.path.includes('..');return valid(own)&&own.rev===(r.rev||revision(r))?own:valid(scene)&&!CARD_GRAVE.test(r.title||'')?scene:valid(topic)&&!(topic.mood==='bright'&&CARD_GRAVE.test(r.title||''))?topic:null}
+function cardIllustration(list,r){const own=list?.records?.[r.id||r.tender_id],key=topicOf(r)[0],kind=orderKind(r),topic=kind||key==='public'&&!r.tender_id?null:list?.topics?.[key],scene=kind?null:list?.scenes?.[sceneOf(r)],valid=x=>x?.path&&/^\/images\/(?:topics|records|scenes)\/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(x.path)&&!x.path.includes('..');return valid(own)&&own.rev===(r.rev||revision(r))?own:valid(scene)&&!CARD_GRAVE.test(r.title||'')?scene:valid(topic)&&!(topic.mood==='bright'&&CARD_GRAVE.test(r.title||''))?topic:null}
 function cardCalendarDay(value){const d=String(value||'').slice(0,10),n=new Date(d+'T00:00:00Z');return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(n.getTime())&&n.toISOString().slice(0,10)===d?d:null}
 function cardStory(r,ta){
   const raw=String(r.title||r.short_name||r.shortTitle||r.ref||''),dept=String(r.department||''),parts=raw.split(/\s+[–—-]\s+/);
