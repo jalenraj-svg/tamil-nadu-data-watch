@@ -48,6 +48,7 @@ async function recordRoutes(req,env,u){
     if(!r)return json({error:'Record not found.'},404);const art=await cardArt(env,u.origin,r),tag='"'+'editorial-v4-'+revision({...r,title:JSON.stringify([r.title,r.shortTitle,r.titleTa,r.summary,r.summaryTa,r.metric,r.metricTa,r.facts,r.story,r.documentAmount,r.amountBreakdown,r.award_winner,r.award_date,r.cancelled_at,art.etag])})+(r.amountKind||'')+(infographicOfficeDay(r)||'')+(u.searchParams.get('lang')==='ta'?'t':'e')+'"',headers={'content-type':'image/svg+xml; charset=utf-8','cache-control':'public, max-age=86400','etag':tag,'x-content-type-options':'nosniff','content-security-policy':"default-src 'none'; style-src 'unsafe-inline'; img-src data:"};
     return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta',art.data),{headers})}
   if(path==='/api/documents-to-check')return storedJson(env,'to_check',300);
+  if(path==='/api/tender-documents'){try{const d=await documentSearch(u.searchParams);return d.busy?json({...d,error:'Too many document searches just now. Try again in a minute.'},429):json(d,200,300)}catch{return json({error:'The document archive did not answer. Try again.'},502,0)}}
   if(path==='/api/sources')return json(sourceList(),200,3600);
   if(path==='/api/policies')return json(await policies(env,u.searchParams.get('year')),200,900);
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
