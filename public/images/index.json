@@ -572,6 +572,76 @@
       "height": 675,
       "alt_en": "A rural road being widened with a grader and rollers",
       "alt_ta": "கிரேடரும் சாலை உருளைகளும் கொண்டு அகலப்படுத்தப்படும் கிராமச் சாலை"
+    },
+    "retaining-wall": {
+      "path": "/images/scenes/retaining-wall.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A stone retaining wall along a green stream bank",
+      "alt_ta": "பசுமையான நீரோடைக் கரையோரம் கற்களால் கட்டப்பட்ட தடுப்புச் சுவர்"
+    },
+    "drain": {
+      "path": "/images/scenes/drain.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A concrete roadside drain beside village houses",
+      "alt_ta": "கிராம வீடுகளருகே கான்கிரீட்டால் அமைக்கப்பட்ட சாலையோர வடிகால்"
+    },
+    "school-toilet": {
+      "path": "/images/scenes/school-toilet.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain clean toilet block beside a school building",
+      "alt_ta": "பள்ளிக் கட்டடத்தின் அருகே எளிய தூய்மையான கழிப்பறைக் கட்டடம்"
+    },
+    "compound-wall": {
+      "path": "/images/scenes/compound-wall.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A low compound wall under construction around a public campus",
+      "alt_ta": "பொது வளாகத்தைச் சுற்றி கட்டப்படும் தாழ்ந்த சுற்றுச்சுவர்"
+    },
+    "fencing": {
+      "path": "/images/scenes/fencing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A simple metal fence around an open green public plot",
+      "alt_ta": "பசுமையான திறந்த பொது நிலத்தைச் சுற்றிய எளிய உலோக வேலி"
+    },
+    "house-tap": {
+      "path": "/images/scenes/house-tap.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A water tap outside a small village house with a steel vessel below",
+      "alt_ta": "சிறிய கிராம வீட்டுக்கு வெளியே கீழே எஃகுப் பாத்திரத்துடன் நீர்க் குழாய்"
+    },
+    "overhead-tank": {
+      "path": "/images/scenes/overhead-tank.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An overhead water tank with a small section of scaffold",
+      "alt_ta": "சிறிய சாரக்கட்டுடன் கட்டப்படும் மேல்நிலை நீர்த்தேக்கத் தொட்டி"
+    },
+    "water-pipeline": {
+      "path": "/images/scenes/water-pipeline.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Blue water pipes being laid in a trench along a village street",
+      "alt_ta": "கிராமத் தெருவோர அகழியில் பதிக்கப்படும் நீலக் குடிநீர்க் குழாய்கள்"
+    },
+    "motor-pump": {
+      "path": "/images/scenes/motor-pump.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Electric motor pumps, blue pipes and valves inside a clean pump room",
+      "alt_ta": "சுத்தமான பம்ப் அறையில் மின்மோட்டார் பம்புகள், நீலக் குழாய்கள் மற்றும் வால்வுகள்"
+    },
+    "water-chemicals": {
+      "path": "/images/scenes/water-chemicals.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Plain sealed drums beside a water treatment filter bed",
+      "alt_ta": "நீர் சுத்திகரிப்பு வடிகட்டிப் படுகையருகே மூடிய எளிய பீப்பாய்கள்"
     }
   }
 }
