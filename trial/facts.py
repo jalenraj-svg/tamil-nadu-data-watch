@@ -1,7 +1,7 @@
 # Counts only: how much the openly licensed award dataset adds, for Tamil Nadu, to the tender archive already in use.
 # No names, addresses or rows are printed or kept.
 import json, subprocess, sys, urllib.request
-subprocess.run([sys.executable,'-m','pip','install','-q','duckdb'],check=True)
+subprocess.run([sys.executable,'-m','pip','install','-q','--target','/tmp/pkgs','duckdb'],check=True); sys.path.insert(0,'/tmp/pkgs')
 import duckdb
 AGENT={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records explorer)'}
 get=lambda u:urllib.request.urlopen(urllib.request.Request(u,headers=AGENT),timeout=900)
