@@ -733,6 +733,76 @@
       "height": 675,
       "alt_en": "Blank medicine cartons and bottles arranged on clean pharmacy shelves",
       "alt_ta": "தூய்மையான மருந்தக அலமாரிகளில் அடுக்கப்பட்ட எழுத்தில்லாத மருந்துப் பெட்டிகளும் குப்பிகளும்"
+    },
+    "goods-transport": {
+      "path": "/images/scenes/goods-transport.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Plain lorries being loaded with sacks",
+      "alt_ta": "எளிய சரக்குந்துகளில் மூட்டைகள் ஏற்றப்படும் காட்சி"
+    },
+    "house-repair": {
+      "path": "/images/scenes/house-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Small old houses under repair",
+      "alt_ta": "சீரமைப்புப் பணியில் உள்ள பழைய சிறிய வீடுகள்"
+    },
+    "staff-quarters": {
+      "path": "/images/scenes/staff-quarters.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain block of staff quarters beside trees",
+      "alt_ta": "மரங்களருகே எளிய பணியாளர் குடியிருப்புக் கட்டடம்"
+    },
+    "playground-gym": {
+      "path": "/images/scenes/playground-gym.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Outdoor exercise equipment in a village playground",
+      "alt_ta": "கிராம விளையாட்டு மைதானத்தில் வெளிப்புற உடற்பயிற்சி உபகரணங்கள்"
+    },
+    "police-prison": {
+      "path": "/images/scenes/police-prison.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain police building and compound wall",
+      "alt_ta": "எளிய காவல் கட்டடமும் சுற்றுச்சுவரும்"
+    },
+    "power-lines": {
+      "path": "/images/scenes/power-lines.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Electric poles and cables along a rural road",
+      "alt_ta": "கிராமச் சாலையோர மின்கம்பங்களும் கம்பிவடங்களும்"
+    },
+    "thermal-plant": {
+      "path": "/images/scenes/thermal-plant.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A thermal power station with chimneys and pipework",
+      "alt_ta": "புகைபோக்கிகளும் குழாய்களும் கொண்ட அனல்மின் நிலையம்"
+    },
+    "forest-works": {
+      "path": "/images/scenes/forest-works.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A forest path, watch tower and shallow trench",
+      "alt_ta": "காட்டுப் பாதை, கண்காணிப்புக் கோபுரம் மற்றும் ஆழமற்ற அகழி"
+    },
+    "nursery": {
+      "path": "/images/scenes/nursery.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Rows of saplings in a plant nursery",
+      "alt_ta": "மரக்கன்றுப் பண்ணையில் வரிசையாக உள்ள கன்றுகள்"
+    },
+    "fodder-cattle": {
+      "path": "/images/scenes/fodder-cattle.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Cattle and goats eating fresh green fodder",
+      "alt_ta": "பசுந்தீவனம் உண்ணும் மாடுகளும் ஆடுகளும்"
     }
   }
 }
