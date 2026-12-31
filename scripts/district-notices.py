@@ -29,6 +29,7 @@ def parse(district, text):
         if about and re.sub(r'\W+', '', about.lower()) != re.sub(r'\W+', '', title.lower()): n['about'] = about
         if re.search(r'tntenders\.gov\.in', c[1]): n['portal'] = 1
         out.append(n)
+    if not out and not re.search(r'Sorry, no notice matched', text, re.I): return None
     return out
 key = lambda n: n['d'] + '|' + (n['url'] if FILE.match(n['url']) and '/uploads/' in n['url'] else n['title'] + '|' + str(n['from']))
 def merge(old, new, today):
@@ -39,7 +40,7 @@ def merge(old, new, today):
 
 def main(target):
     try: old = json.load(open(target))
-    except (OSError, ValueError): old = {'notices': []}
+    except FileNotFoundError: old = {'notices': []}
     today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date().isoformat(); new, failed = [], []
     for d in SITES:
         try:

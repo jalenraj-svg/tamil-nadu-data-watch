@@ -14,7 +14,7 @@ numbers: the 3 or 4 most important, the main amount first. tables: up to 2, only
 const flat=s=>String(s??'').normalize('NFC').toLowerCase().replace(/[^\p{L}\p{M}\p{N}]+/gu,'');
 // Every figure in a piece of text as a plain number: "2,154" and "2,283" are one figure each, dates give their parts.
 const figuresIn=s=>[...String(s??'').matchAll(/\d[\d,]*(?:\.\d+)?/g)].map(m=>Number(m[0].replace(/,/g,'').replace(/\.$/,''))).filter(Number.isFinite);
-const moneyIn=s=>[...String(s??'').matchAll(new RegExp(MONEY.source,'gi'))].map(m=>rupees(m[1],m[2])).filter(v=>v!=null);
+const moneyIn=s=>[...String(s??'').matchAll(new RegExp(MONEY.source,'gi'))].map(m=>rupees(m[1],m[2],m.input.slice(m.index+m[0].length))).filter(v=>v!=null);
 // Lists of addressees and forwarding notes say nothing about the order.
 function orderText(pages){let left=READ_TEXT,out='';for(const p of pages){if(!p.text)continue;const text=p.text.replace(/\n\s*(?:\(\s*BY ORDER OF THE GOVERNOR|To\s*[:,]?\s*\n|பெறுநர்)[\s\S]*$/i,'').trim(),words=text.match(/[\p{L}\p{M}]{3,}/gu)||[];if(words.length<12||words.length<text.split(/\s+/).length*.25)continue;out+='[page '+p.page+'] '+text.slice(0,left)+'\n';left-=text.length;if(left<200)break}return out}
 // The kind of approval is a fact too: "administrative" or "financial" sanction is said only when the document itself uses those words, in either language.
@@ -74,8 +74,10 @@ async function readOrder(env,pages,record,askModel=messages=>askReader(env,messa
 JOBS.read=async function(env,j){
   const old=j.note?JSON.parse(j.note):{},day=new Date().toISOString().slice(0,10),note={day,units:old.day===day?old.units:0,made:old.made||0,none:old.none||0};
   if(!env.AI||note.units+60>READ_UNITS)return {bytes:1000,same:true,due:later(3600000)};
-  const list=JSON.parse(await readAsset(env,'/read/index.json')||'[]');if(!list.length)return {bytes:1000,same:true,due:later(3600000)};
-  const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash'||'"+STORY_RULES+"' AND json_extract(r.extra,'$.story.partner') IS NULL ORDER BY v.key LIMIT 2").bind(JSON.stringify(list)).all();
+  const index=await readAsset(env,'/read/index.json');if(!index)throw Error('Reading index unavailable; retry later');
+  const list=JSON.parse(index);if(!Array.isArray(list))throw Error('Invalid reading index');
+  if(!list.length)return {bytes:1000,same:true,due:later(3600000)};
+  const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash'||'"+STORY_RULES+"' AND json_extract(r.extra,'$.story.partner') IS NULL ORDER BY v.key<?2,v.key LIMIT 2").bind(JSON.stringify(list),old.resume||0).all();
   if(!results.length)return {bytes:20000,same:true,due:later(3600000)};
   let writes=0;
   const askModel=async messages=>{
@@ -86,9 +88,20 @@ JOBS.read=async function(env,j){
     writes+=written(await env.DB.prepare('UPDATE jobs SET note=?1 WHERE name=?2').bind(JSON.stringify(note),j.name).run());
     return reply;
   };
-  for(const r of results){const item=list[r.k],doc=JSON.parse(await readAsset(env,'/read/'+item.file)||'null'),base=shape(r,false,false);const old=r.extra?JSON.parse(r.extra).story:null;let s={story:null,units:0,why:'the record or its link has changed'};
-    if(!doc||!Array.isArray(doc.pages))throw Error('Reading asset unavailable; retry later');
-    if(doc.id===r.id&&doc.source===r.source)s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,base,askModel);if(!old)s.story?note.made++:note.none++;
+  // An unavailable asset stays pending. Rotate past failed entries so later texts can still be read.
+  let unavailable=false;
+  for(const r of results){
+    const item=list[r.k],base=shape(r,false,false),old=r.extra?JSON.parse(r.extra).story:null;
+    let doc,s={story:null,units:0,why:'the record or its link has changed'};
+    try{doc=JSON.parse(await readAsset(env,'/read/'+item.file))}catch{}
+    if(doc?.id!==r.id||!doc.source||!Array.isArray(doc.pages)||!doc.pages.length||doc.pages.some(p=>typeof p?.text!=='string')){
+      unavailable=true;note.resume=r.k+1;continue;
+    }
+    if(doc.source===r.source)s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,base,askModel);if(!old)s.story?note.made++:note.none++;
     const kept={...(s.story?{by:READER_NAME,ocr:doc.pages.some(p=>p.method==='ocr'),...s.story}:{none:s.why}),of:item.hash+STORY_RULES,on:todayIST(),rev:base.rev};
     writes+=written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.story',json(?1)) WHERE n=?2").bind(JSON.stringify(kept),r.n).run());if(note.units+60>READ_UNITS)break}
+  if(unavailable&&!writes){
+    await env.DB.prepare('UPDATE jobs SET note=?1 WHERE name=?2').bind(JSON.stringify(note),j.name).run();
+    throw Error('Reading asset unavailable; retry later');
+  }
   note.units=Math.round(note.units);return {bytes:50000,listed:list.length,stored:note.made,writes,note,due:note.units+60>READ_UNITS?later(3600000):later(0)}};

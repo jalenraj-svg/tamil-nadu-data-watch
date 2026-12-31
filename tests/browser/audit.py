@@ -60,7 +60,32 @@ async def check(browser):
         await articles.first.wait_for()
         ids.extend(await articles.evaluate_all('a=>a.map(x=>x.pathname)'))
     assert len(ids) == len(set(ids)) == 40
+    await p.goto(SITE + '?view=awards&year=2021')
+    await articles.first.wait_for()
+    assert await p.input_value('#year') == '2021'
+    await p.click('[data-page="1"]')
+    await articles.first.wait_for()
+    assert 'year=2021' in p.url
     await p.unroute('**/api/tenders?*', archive)
+
+    async def deep_link(route):
+        q = parse_qs(urlparse(route.request.url).query)
+        if q.get('status') == ['live']:
+            return await route.continue_()
+        assert q['offset'] == ['1000']
+        if 'cursor' not in q:
+            return await route.fulfill(json={'count': 200, 'results': [], 'more': True, 'partial': True,
+                                             'seeking': True, 'cursor': '200.200.800'})
+        assert q['cursor'] == ['200.200.800']
+        await route.fulfill(json={'count': 1001, 'results': [
+            dict(tender_id='2021_HW_1000_1', title='Work 1000', status='closed', published_at='2021-02-01')]})
+
+    await p.route('**/api/tenders?*', deep_link)
+    await p.goto(SITE + '?view=tenders&page=51')
+    await p.click('[data-page="0"]')
+    await articles.first.wait_for()
+    assert 'page=51' in p.url and '1000' in await articles.first.get_attribute('href')
+    await p.unroute('**/api/tenders?*', deep_link)
     await p.goto(SITE + '?view=all&year=1995&q=water')
     async with p.expect_request('**/api/deep?*') as response:
         await p.locator('[data-deep]').first.click()

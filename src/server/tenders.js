@@ -10,7 +10,7 @@ function safeTenderParams(u){let p=new URLSearchParams();const gov=govRanges(u.s
   }else{
     if(!p.has('sort'))p.set('sort','published_desc');
     if(!p.has('published_to')||p.get('published_to')>todayIST())p.set('published_to',todayIST());
-    if(newestFirst(p)&&/^\d{1,7}(?:\.\d{1,7})?$/.test(u.searchParams.get('cursor')||''))p.set('cursor',u.searchParams.get('cursor'));
+    if(newestFirst(p)&&/^\d{1,7}(?:\.\d{1,7}){0,2}$/.test(u.searchParams.get('cursor')||''))p.set('cursor',u.searchParams.get('cursor'));
   }
   if(gov){
     const [a,b]=gov;
@@ -40,11 +40,12 @@ async function tenderList(p,timeout=SEARCH_TIMEOUT,known=new Map()){if(p.has('pu
 const newestFirst=p=>p.get('status')!=='awarded'&&(p.get('sort')||'published_desc')==='published_desc'&&!/^\d{4}_[A-Za-z0-9]+_\d+/.test(p.get('q')||'');
 async function newestPage(p,timeout){
   // Cursor is the first unconsumed archive position. Re-read one overlap for duplicate IDs at a boundary.
-  const offset=+p.get('offset')||0,limit=+p.get('limit')||20,[resume,accepted=offset]=(p.get('cursor')||'0').split('.').map(Number);
+  const offset=+p.get('offset')||0,limit=+p.get('limit')||20,[resume,accepted=offset,remaining=0]=(p.get('cursor')||'0').split('.').map(Number);
   const seen=new Set(),results=[],wrong=[],today=todayIST(),ask=new URLSearchParams(p);
   ask.delete('cursor');ask.set('limit','50');
-  let at=Math.max(0,resume-20),skip=resume?0:offset,total=0,omitted=0;
-  const priorCount=resume?accepted:offset;
+  let at=Math.max(0,resume-20),skip=resume?remaining:offset,total=0,omitted=0;
+  // Old bookmarks may need several bounded scans before reaching the requested page.
+  const seeking=skip>0,target=resume?accepted+remaining:offset;
   for(let page=0;page<4&&results.length<limit;page++){
     ask.set('offset',String(at));
     const data=await (await fetchSource(TENDER_API+'/tenders?'+ask,timeout)).json();
@@ -64,11 +65,14 @@ async function newestPage(p,timeout){
       results.push(r);
       if(results.length===limit)break;
     }
-    if(at>=total||data.results.length<50)break;
+    if(at>=total||!data.results.length||at>resume&&data.results.length<50)break;
   }
   const more=at<total,partial=more&&results.length<limit;
-  if(!more&&!results.length&&!offset&&!resume&&p.get('q')&&!p.has('published_from')&&wrong.length)return {count:wrong.length,results:wrong.slice(0,limit)};
-  const count=priorCount-skip+results.length;
+  if(!more&&!results.length&&!resume&&skip===offset&&p.get('q')&&!p.has('published_from')&&
+     p.get('published_to')===today&&wrong.length)return {count:wrong.length,results:wrong.slice(offset,offset+limit)};
+  const count=target-skip+results.length;
+  if(more&&at>resume&&!results.length&&seeking)
+    return {count,results,more,partial,seeking:true,cursor:at+'.'+count+'.'+skip};
   return {count,results,more,partial,...(more&&at>resume?{cursor:at+'.'+count}:{}),...(omitted?{left_out:omitted}:{})};
 }
 // Winners found on earlier nights are reused, so the lookup limit only affects new awards.
@@ -89,7 +93,7 @@ async function saveNewestTenders(env){
   }catch(e){console.error('Tender copy',e.message)}
 }
 async function saveSearch(env,key,data){try{await writeCache(env,key,data);await env.DB.prepare("DELETE FROM source_cache WHERE name LIKE 'search:%' AND name NOT IN (SELECT name FROM source_cache WHERE name LIKE 'search:%' ORDER BY updated_at DESC LIMIT 450)").run()}catch{}}
-const searchKey=p=>{const k=new URLSearchParams(p);if(k.get('status')!=='awarded'&&k.get('published_to')===todayIST())k.delete('published_to');k.sort();return 'search:v2:'+k};
+const searchKey=p=>{const k=new URLSearchParams(p);if(k.get('status')!=='awarded'&&k.get('published_to')===todayIST())k.delete('published_to');k.sort();return 'search:v3:'+k};
 // The searches offered on the front page are prepared every three hours, one at a time.
 async function prepareSearches(env){for(const q of ['road','water','school'])for(const more of ['limit=5','limit=20','limit=5&status=awarded']){const p=safeTenderParams(new URL('https://x/?offset=0&q='+q+'&'+more)),old=await readCache(env,searchKey(p));if(old&&Date.now()-Date.parse(old.updated)<5*3600000)continue;
   try{const d=await tenderList(p,100000);await saveSearch(env,searchKey(p),d)}catch(e){console.error('Prepared search',q,e.message)}}}
@@ -128,7 +132,7 @@ async function searchTenders(env,p,ctx){
     if(ctx&&!plain&&age<86400000){if(admitTenderRefresh(key))ctx.waitUntil(tenderList(p).then(d=>d.results.some(r=>r.award_detail_unavailable)?null:saveSearch(env,key,d)).catch(()=>{}));return {...saved.data,mode:'saved copy',updated:saved.updated}}}
   // Very common words ("road") can take the archive longer than a visitor should wait. The full search then goes on behind the scenes,
   // and the last few months, which the archive answers quickly, are shown with a clear note.
-  const narrow=ctx&&!awards&&p.get('q')&&!p.get('published_from')?new URLSearchParams(p):null;if(narrow)narrow.set('published_from',daysAgo(RECENT_MONTHS*30));
+  const narrow=ctx&&!awards&&!offset&&!p.has('cursor')&&p.get('q')&&!p.get('published_from')&&p.get('published_to')===todayIST()?new URLSearchParams(p):null;if(narrow)narrow.set('published_from',daysAgo(RECENT_MONTHS*30));
   const recentSaved=narrow?await readCache(env,searchKey(narrow)):null,ready=recentSaved&&Date.now()-Date.parse(recentSaved.updated)<86400000;
   try{const store=(q,k)=>async d=>{if(!d.results.some(r=>r.award_detail_unavailable))await saveSearch(env,k,d);return d};
     const run=tenderList(p,ctx?SLOW_SEARCH:SEARCH_TIMEOUT).then(store(p,key)),settled=run.catch(()=>{});if(ctx)ctx.waitUntil(settled);

@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {shared,server} from '../scripts/assemble.mjs';
 import {redact} from '../scripts/read-documents.mjs';
-const code='const PAGE="";'+shared()+server()+'\nexport {JOBS,backupCorrections,parseGoPage,cleanGO,storeRecords,readIssueParts,saveNewestTenders,recordCounts,parseIssue,storeChecks,todayIST}';
+const code='const PAGE="";'+shared()+server()+'\nexport {JOBS,backupCorrections,parseGoPage,cleanGO,storeRecords,readIssueParts,saveNewestTenders,buildCoverage,recordCounts,parseIssue,storeChecks,todayIST}';
 const w=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 function db(){
   const sql=new DatabaseSync(':memory:');
@@ -84,6 +84,12 @@ assert.equal(after.shortTitle,undefined);assert.equal(after.titleTa,undefined);
 assert.equal((await get('record/go-replacement')).id,before.id);
 assert.equal((await get('records?group=orders')).count,2);
 assert.equal(after.sources[0].source,before.source);
+const compared=async()=> (await w.buildCoverage(env,false,true)).compared;
+assert.deepEqual(await compared(),{waiting:2});
+await w.storeChecks(env,[{...check('2026-03-01','official'),rev:after.rev}]);
+assert.deepEqual(await compared(),{official:1,waiting:1});
+save('priority',{results:[before]});
+assert.equal((await detail()).verification.status,'official');
 let fetched;
 globalThis.fetch=async u=>{fetched=u;return new Response('%PDF-1.4',{headers:{'content-type':'application/pdf'}})};
 assert.equal((await request('priority/go-17.pdf?rev='+before.rev)).status,404);
@@ -124,6 +130,41 @@ assert.equal((await get('record/'+original.id)).source,original.source);
 await w.storeRecords(env,[{...original,id:original.id+'-other',date:'2025-12-17',archive:issue.source+'2'}]);
 assert.equal((await get('record/'+original.id)).verification.status,'conflict');
 assert.equal((await get('records?kind=part')).count,3);
+// A comparison may arrive before its matching row. Reuse the unchanged monthly file.
+const laterCheck=check('2026-02-28','conflict');
+laterCheck.id='go-late';
+laterCheck.rev=after.rev;
+env.ASSETS.fetch=async()=>Response.json([laterCheck]);
+const firstMonth=await w.JOBS.checks(env,monthly);
+sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin,amount) SELECT 'go-late',grp,kind,ref,dept,title,date,source,archive,origin,amount FROM records WHERE id='go-17'");
+const retryMonth=await w.JOBS.checks(env,{...monthly,hash:firstMonth.hash,note:JSON.stringify(firstMonth.note)});
+assert.equal(retryMonth.writes,1);
+assert.equal((await get('record/go-late')).verification.status,'conflict');
+assert.equal((await w.JOBS.checks(env,{...monthly,hash:retryMonth.hash,note:JSON.stringify(retryMonth.note)})).same,true);
+const queue=['missing-a','missing-b','go-late'].map(id=>({id,hash:'read-'+id,file:id+'.json'}));
+for(const {id} of queue.slice(0,2))sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin,amount) SELECT '"+id+"',grp,kind,ref,dept,title,date,source,archive,origin,amount FROM records WHERE id='go-17'");
+env.ASSETS.fetch=async r=>r.url.endsWith('index.json')?Response.json(queue):r.url.endsWith('go-late.json')?Response.json({...doc,id:'go-late'}):new Response('',{status:503});
+for(let k=0;k<2;k++){
+  j.note=sql.prepare("SELECT note FROM jobs WHERE name='read:test'").get().note;
+  await w.JOBS.read(env,j).catch(e=>assert.match(e.message,/unavailable/));
+}
+assert.equal(sql.prepare("SELECT json_extract(extra,'$.story.of') AS done FROM records WHERE id='go-late'").get().done,'read-go-late-3');
+// The parser reads every table. A change confined to a later table must invalidate the checkpoint.
+sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,issue,source,archive,origin) VALUES('issue-50','g','ordinary','Issue 50','Gazette','Issue 50','2025-12-16',50,'https://stationeryprinting.tn.gov.in/example','a','gazette')");
+let issueHtml='Issue No : 50 Dated : 16-12-2025<table>'+a+'</table><table>'+b+'</table>';
+globalThis.fetch=async()=>new Response(issueHtml);
+const partsJob={year:2025,tries:0};
+async function runParts(){
+  const result=await w.readIssueParts(env,partsJob);
+  partsJob.note=JSON.stringify({seen:result.note.seen});
+  return result;
+}
+assert.equal((await runParts()).stored,2);
+issueHtml=issueHtml.replace('50 Dated','51 Dated');
+await assert.rejects(runParts(),/differs/);
+issueHtml=issueHtml.replace('51 Dated','50 Dated').replace('</table><table>', '</table><table>'+row('d','New regional development regulations'));
+assert.equal((await runParts()).stored,3);
+assert.equal((await runParts()).note.same,1);
 console.log('Audit regressions passed: private backup, revisions, dates, identity, reader, comparisons and Gazette');
 
 // Newest-first pagination, including duplicate IDs and a block of overwritten dates.
@@ -148,6 +189,22 @@ for(let page=0,d=warm;page<20;page++){
 }
 assert.deepEqual(ids,[...new Set(tenders.filter((_,i)=>i!==1).map(r=>r.tender_id))]);
 for(const offset of [140,160])assert.deepEqual((await get(path+offset)).results.map(r=>r.tender_id),ids.slice(offset,offset+20));
+let deep=await get(path+220);
+assert.ok(deep.seeking);assert.equal(deep.count,198);
+assert.equal((await get(path+'220&cursor='+deep.cursor)).results[0].tender_id,ids[220]);
+const long=Array.from({length:2000},(_,i)=>({...tenders[0],tender_id:'2025_HW_'+i+'_1'})),normal=globalThis.fetch;
+globalThis.fetch=async url=>{
+  const p=new URL(url).searchParams,at=+p.get('offset');
+  return Response.json({count:long.length,results:long.slice(at,at+50)});
+};
+deep=await get(path+'1000&q=road');
+for(let n=0;n<7&&deep.seeking;n++){
+  assert.equal(deep.results.length,0);assert.ok(deep.more);
+  deep=await get(path+'1000&q=road&cursor='+deep.cursor);
+}
+assert.equal(deep.results[0].tender_id,long[1000].tender_id);
+assert.equal(deep.count,1020);
+globalThis.fetch=normal;
 for(const r of tenders.slice(0,210))r.closing_at='2024-01-01';
 asks=0;
 const sparse=await get(path+'0&q=bad');
@@ -197,4 +254,7 @@ const changed=await get('deadlines?mode=changed');
 assert.equal(changed.results[0].status,'closed');assert.equal(changed.results[0].deadline_changed_at,changed.watchingSince);
 sql.exec("UPDATE tender_watch SET outcome='cancelled'");
 assert.equal((await get('deadlines?mode=changed')).results[0].status,'cancelled');
+assert.equal(w.cleanGO({title:'Rs. 2 crore 50 lakh 25 thousand'}).amount,25025000);
+for(const title of ['Rs. 2 crore 50 lakh and 25,000','Rs. 1 lakh 5 hundred','Rs. 2 trillion','ரூ. 2 கோடி 15 ஆயிரம்'])
+  assert.equal(w.cleanGO({title}).amount,undefined,title);
 console.log('Tender audit regressions passed');

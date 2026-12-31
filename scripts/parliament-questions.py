@@ -50,7 +50,7 @@ def merge(old, new, today):
     return sorted(have.values(), key=lambda q: (q['d'], q['h'], q['t'], q['no']), reverse=True)
 def load(path, empty):
     try: return json.load(open(path))
-    except (OSError, ValueError): return empty
+    except FileNotFoundError: return empty
 def main():
     old, done = load(TARGET, {'questions': []})['questions'], load(DONE, {})
     today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date().isoformat(); new, failed = [], []
@@ -75,7 +75,10 @@ def main():
         return hashlib.sha256(json.dumps(q, sort_keys=True).encode()).hexdigest()[:24]
     def read(q):
         if time.monotonic() > stop: return q, None, None
-        try: return q, mentions(asked(pdf_text(q['url']))), None
+        try:
+            text = asked(pdf_text(q['url']))
+            if not text.strip(): raise ValueError('empty question text')
+            return q, mentions(text), None
         except Exception as e: return q, None, str(e)[:60]
     for s, first in reversed(sessions):
         # Old checkpoints held only IDs. Revisit those gradually under the same PDF budget.

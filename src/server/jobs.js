@@ -44,15 +44,19 @@ const JOBS={
     const old=JSON.parse(j.note||'{}'),today=todayIST(),current=j.part===today.slice(0,7);
     const due=[later(3*3600000),nextNight(30)].sort()[0],res=await env.ASSETS.fetch(new Request('https://assets.local/checks/'+j.part+'.json'));
     if(!res.ok&&res.status!==404)throw Error('Checks HTTP '+res.status);
-    const text=res.ok?await res.text():'[]',hash=await digest('checks-v2:'+text);
-    const start=hash===j.hash?old.next||0:0,fresh=hash!==j.hash||start>0;
-    const rows=fresh?JSON.parse(text):[],batch=rows.slice(start,start+200);
-    const applied=await storeChecks(env,batch),next=start+batch.length<rows.length?start+batch.length:0;
+    const text=res.ok?await res.text():'[]',hash=await digest('checks-v3:'+text);
+    // Missing records can arrive after their comparison. Keep positions only for this exact file.
+    const changed=hash!==j.hash,start=changed?0:old.next||0,pending=changed?[]:old.pending||[];
+    const scan=changed||start>0,fresh=scan||pending.length>0,rows=fresh?JSON.parse(text):[];
+    const positions=scan?rows.slice(start,start+200).map((_,i)=>start+i):pending.splice(0,200);
+    const missing=new Set(),applied=await storeChecks(env,positions.map(i=>rows[i]),missing);
+    for(const i of positions)if(missing.has(rows[i].id))pending.push(i);
+    const next=scan&&start+positions.length<rows.length?start+positions.length:0;
     const refresh=current&&(old.day!==today||applied>0);
     if(refresh)await writeCache(env,'to_check',{day:today,results:await documentsToCheck(env)});
     if(!fresh&&!refresh)return {bytes:1000,same:true,due};
-    const stored=fresh?(start?j.stored||0:0)+applied:j.stored||0;
-    return {bytes:text.length,listed:fresh?rows.length:j.listed||0,stored,hash,writes:applied+Number(refresh),note:{day:refresh?today:old.day,next},due:next?later(0):due};
+    const stored=(changed?0:j.stored||0)+applied;
+    return {bytes:text.length,listed:fresh?rows.length:j.listed||0,stored,hash,writes:applied+Number(refresh),note:{day:refresh?today:old.day,next,...(pending.length?{pending}:{})},due:next?later(0):due};
   },
   // Twenty random source links a day. Only a clear "not found" counts as broken; a slow server does not.
   async links(env){

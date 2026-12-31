@@ -29,9 +29,9 @@ async function tenderCoverage(env){try{
 async function buildCoverage(env,working=false,fresh=false){
   const {years,yearsList,depts,orderDepartments,watch}=await recordCounts(env,working,fresh),batch=await env.DB.batch([
     env.DB.prepare("SELECT * FROM records WHERE grp='o' AND same_as IS NULL ORDER BY date DESC,n LIMIT 6"),
-    env.DB.prepare("SELECT * FROM records WHERE grp='g' AND kind<>'part' ORDER BY date DESC,n LIMIT 6"),
+    env.DB.prepare("SELECT * FROM records WHERE grp='g' AND same_as IS NULL AND kind<>'part' ORDER BY date DESC,n LIMIT 6"),
     env.DB.prepare("SELECT name,kind,part,label,year,listed,stored,note,error,done_at FROM jobs WHERE kind<>'watch'"),
-    env.DB.prepare("SELECT coalesce(json_extract(r.extra,'$.check.s'),'waiting') s,count(*) c FROM records r WHERE "+CHECKABLE+" GROUP BY 1")]),[latestO,latestG,jobs,compared]=batch.map(r=>r.results),orderLists=jobs.filter(j=>j.kind==='go'),latestMeta=batch.at(-1).meta;
+    env.DB.prepare("SELECT CASE WHEN json_extract(r.extra,'$.check.stale')=1 THEN 'waiting' ELSE coalesce(json_extract(r.extra,'$.check.s'),'waiting') END s,count(*) c FROM records r WHERE "+CHECKABLE+" GROUP BY 1")]),[latestO,latestG,jobs,compared]=batch.map(r=>r.results),orderLists=jobs.filter(j=>j.kind==='go'),latestMeta=batch.at(-1).meta;
   for(const j of jobs)if(j.error===RUNNING)j.error=null; // being read at this moment
   // Newest open tenders from the copy refreshed every three hours, so the home page never waits for the archive.
   const copy=await readCache(env,'tenders'),nowIST=new Date(Date.now()+19800000).toISOString().slice(0,19),newest=(copy?.data?.results||[]).filter(t=>t.closing_at>nowIST&&!publishedWrong(t)).slice(0,3).map(t=>({tender_id:t.tender_id,title:str(t.title).slice(0,400),short_name:t.short_name||undefined,organisation:t.organisation,status:'live',value_inr:t.value_inr??null,published_at:t.published_at,closing_at:t.closing_at}));
@@ -42,7 +42,7 @@ async function buildCoverage(env,working=false,fresh=false){
     orders:orderLists.map(j=>({dept:j.label,year:j.year,state:listState(j),listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     ...(await tenderCoverage(env)),
     pending:jobs.filter(j=>!j.done_at&&!['docs','notes','links','dedupe','plan','recheck','outcome','verify'].includes(j.kind)).length,failing:jobs.filter(j=>j.error).length};
-  const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 AND same_as IS NULL UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(r=>shape(r));
+  const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 AND same_as IS NULL UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 AND same_as IS NULL ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(r=>shape(r));
   const listed=(await withGazetteChecks(env,recent)).map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),series=new Map();
   // One entry per document and at most two from a run of near-identical subjects.
   const top=listed.filter(x=>{const key=x.title.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff]+/g,'').slice(0,45),n=series.get(key)||0;if(docs.has(x.source)||n>=2)return false;docs.add(x.source);series.set(key,n+1);return true}).slice(0,20);
@@ -54,7 +54,7 @@ async function buildCoverage(env,working=false,fresh=false){
   if(!await env.DB.prepare('SELECT 1 FROM source_cache WHERE name=?').bind(day).first())await writeCache(env,day,{years:data.years,pending:data.pending,watch:data.watch,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),storage:size});
   await writeCache(env,'coverage',data);
   // Orders whose comparison needs a person: the differing ones first, then those whose document could not be read.
-  const review=(await env.DB.prepare("SELECT r.id,r.ref,r.date,substr(r.title,1,160) title,json_extract(r.extra,'$.check') c FROM records r WHERE "+CHECKABLE+" AND json_extract(r.extra,'$.check.s') IN ('conflict','unread') ORDER BY json_extract(r.extra,'$.check.s'),r.date DESC LIMIT 300").all()).results;
+  const review=(await env.DB.prepare("SELECT r.id,r.ref,r.date,substr(r.title,1,160) title,json_extract(r.extra,'$.check') c FROM records r WHERE "+CHECKABLE+" AND json_extract(r.extra,'$.check.stale') IS NOT 1 AND json_extract(r.extra,'$.check.s') IN ('conflict','unread') ORDER BY json_extract(r.extra,'$.check.s'),r.date DESC LIMIT 300").all()).results;
   await writeCache(env,'review',{orders:review.map(({c,...r})=>{const k=JSON.parse(c);return {...r,s:k.s,f:k.f,docRef:k.docRef,docDate:k.docDate}})});
   // Home uses the same full snapshot totals as Coverage. A fallback is labelled dated-only.
   await writeCache(env,'home',{total:years.reduce((n,y)=>n+y.c,0),years:data.years.reduce((m,y)=>{const k=m[y.kind]??={count:0,from:9999,to:0};k.count+=y.c;k.from=Math.min(k.from,y.y);k.to=Math.max(k.to,y.y);return m},{}),yearsList,depts,latest:data.latest,priority:data.priority,...(data.tenderArchive?{tenders:data.tenderArchive.all,awards:data.tenderArchive.awarded,tenderCountScope:'all',tenderCountAt:data.tenderArchive.checked}:data.tenders.length&&data.tenders.every(t=>t.count!=null&&t.awarded!=null)?{tenders:data.tenders.reduce((n,t)=>n+t.count,0),awards:data.tenders.reduce((n,t)=>n+t.awarded,0),tenderCountScope:'dated'}:{}),watch:data.watch,working,pending:data.pending},true);

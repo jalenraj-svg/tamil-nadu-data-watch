@@ -69,7 +69,7 @@ async function readPage(file,work,n){
 export function findCandidates(pages,{MONEY,rupees}){
   const amounts=[],numbers=[],dates=[],add=(list,most,x)=>{if(list.length<most&&!list.some(y=>y.page===x.page&&y.text===x.text))list.push(x)},one=t=>t.replace(/\s+/g,' ').trim();
   for(const {page,method,text} of pages){
-    for(const m of text.matchAll(new RegExp(MONEY.source,'gi'))){const garbled=!m[2]&&/^\s*(?:கோ|இல|லட|cr|la[kc])/i.test(text.slice(m.index+m[0].length)),value=garbled?null:rupees(m[1],m[2]);if(m[2]||garbled||value>=1000)add(amounts,60,{text:one(m[0]),value,page,method,near:one(text.slice(Math.max(0,m.index-60),m.index+m[0].length+40))})}
+    for(const m of text.matchAll(new RegExp(MONEY.source,'gi'))){const garbled=!m[2]&&/^\s*(?:கோ|இல|லட|cr|la[kc])/i.test(text.slice(m.index+m[0].length)),value=garbled?null:rupees(m[1],m[2],text.slice(m.index+m[0].length));if(m[2]||garbled||value>=1000)add(amounts,60,{text:one(m[0]),value,page,method,near:one(text.slice(Math.max(0,m.index-60),m.index+m[0].length+40))})}
     for(const m of text.matchAll(/(?<![a-z])G\s?\.?\s?[O0]\s?\.?\s?\(?\s?(?:M\.?s|R\.?t|[1-4]?\s?D|P)?\.?\s?\)?\s?\.?\s?No\s?\.?\s?\d+/gi))add(numbers,20,{text:one(m[0]),page,method});
     for(const m of text.matchAll(/(?:dated?|நாள்)\s*[:.]?\s*(\d{1,2})[.\/-](\d{1,2})[.\/-]((?:19|20)\d\d)(?!\d)/gi)){const d=m[3]+'-'+m[2].padStart(2,'0')+'-'+m[1].padStart(2,'0');if(new Date(d+'T00:00:00Z').toJSON()?.slice(0,10)===d)add(dates,20,{text:one(m[0]),value:d,page,method})}
   }

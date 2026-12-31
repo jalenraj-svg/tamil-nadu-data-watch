@@ -201,9 +201,11 @@ async function storeRecords(env,records,again=false){
   // So the rows are written in groups that name only what changed: a corrected link costs 2 writes with its history line, not 8.
   for(let g=0;g<4;g++){const rows=changed.filter(r=>(r.touch??3)===g);if(!rows.length)continue;
     const set=[...new Set(['source','archive','origin','amount','amb',...(g&1?TEXTS:[]),...(g&2?['dept','date','go_key',...(schema?['link_key']:[])]:[])])];
-    run.push(env.DB.prepare('UPDATE records SET '+set.map(c=>c+'=j.'+c).join(',')+',changed_at=?2'+(g&2?',ukey=CASE WHEN j.ukey IS NULL OR EXISTS(SELECT 1 FROM records o WHERE o.ukey=j.ukey AND o.id<>records.id) THEN records.ukey ELSE j.ukey END':'')+' FROM (SELECT '+pick(['id','ukey',...set])+' FROM json_each(?1)) j WHERE records.id=j.id').bind(JSON.stringify(rows),at))}
+    // Keep the comparison for auditing, but exclude it from coverage until the new facts are checked.
+    const stale=",extra=CASE WHEN json_extract(records.extra,'$.check.rev') IS NOT NULL THEN json_set(records.extra,'$.check.stale',1,'$.check.next',substr(?2,1,10)) ELSE records.extra END";
+    run.push(env.DB.prepare('UPDATE records SET '+set.map(c=>c+'=j.'+c).join(',')+stale+',changed_at=?2'+(g&2?',ukey=CASE WHEN j.ukey IS NULL OR EXISTS(SELECT 1 FROM records o WHERE o.ukey=j.ukey AND o.id<>records.id) THEN records.ukey ELSE j.ukey END':'')+' FROM (SELECT '+pick(['id','ukey',...set])+' FROM json_each(?1)) j WHERE records.id=j.id').bind(JSON.stringify(rows),at))}
   const revised=changed.filter(r=>r.revisedAmount);
-  if(revised.length)run.push(env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.revisedAmount',1,'$.check.next',?2) WHERE id IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(revised.map(r=>r.id)),todayIST()));
+  if(revised.length)run.push(env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.revisedAmount',1) WHERE id IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(revised.map(r=>r.id))));
   run.push(...reconcileParts(env,[...parts,...fresh.filter(r=>r.kind==='part')],at));
   if(sources.length)run.push(env.DB.prepare(ADD_SOURCES).bind(JSON.stringify(sources),at));
   if(names.length)run.push(env.DB.prepare('INSERT OR IGNORE INTO aliases(old_id,id) SELECT value->>0,value->>1 FROM json_each(?1)').bind(JSON.stringify(names)));
@@ -265,7 +267,7 @@ async function recheckRecords(env,after=0,size=500){
     if(rows.length)run.push(env.DB.prepare(`UPDATE records SET kind=j.kind,amount=j.amount,amb=j.amb${key?',go_key=j.go_key':''},
       extra=CASE WHEN records.amount IS NOT j.amount AND records.kind IN ('go','letter')
         AND json_extract(records.extra,'$.check.s')<>'unread'
-        THEN json_set(records.extra,'$.check.next',?2) ELSE records.extra END
+        THEN json_set(records.extra,'$.check.stale',1,'$.check.next',?2) ELSE records.extra END
       FROM (SELECT value->>'n' n,value->>'kind' kind,value->>'amount' amount,value->>'amb' amb,value->>'go_key' go_key FROM json_each(?1)) j
       WHERE records.n=j.n`).bind(JSON.stringify(rows),todayIST()));
   }

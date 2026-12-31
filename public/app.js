@@ -555,7 +555,7 @@ let searching=false,lastBrowse=null,showMode='7';
 const browseViews=['all','gos','gazette','tenders','awards','deadlines','documents'],GROUP={gos:'orders',gazette:'gazette',documents:'documents'},tenderView=v=>['tenders','awards','deadlines'].includes(v);
 // Month and year options. Tender years follow the archive (2010 onwards); other years come from the records themselves.
 function fillDates(view,keep=false){const locale=lang==='ta'?'ta-IN':'en-IN',m=$('#month').value,y=$('#year').value,now=new Date(Date.now()+19800000).getUTCFullYear();
- const from=view==='tenders'?2010:view==='gazette'?2008:home?.years?.go?.from||1963,every=start=>Array.from({length:now-start+1},(_,i)=>now-i),lists=home?.yearsList,known=view==='all'?[lists?.o,lists?.g,lists?.d].flatMap(x=>x||[]):lists?.[{gos:'o',gazette:'g',documents:'d'}[view]];
+ const from=view==='tenders'||view==='awards'?2010:view==='gazette'?2008:home?.years?.go?.from||1963,every=start=>Array.from({length:now-start+1},(_,i)=>now-i),lists=home?.yearsList,known=view==='all'?[lists?.o,lists?.g,lists?.d].flatMap(x=>x||[]):lists?.[{gos:'o',gazette:'g',documents:'d'}[view]];
  // Only years that have records, and only those of the chosen government. A year alone cannot be placed when the government changed during it.
  const years=[...new Set(known?.length?[...known,...(view==='all'?every(2010):[])]:every(from))].map(Number).sort((a,b)=>b-a).map(String).filter(x=>govYear($('#gov').value,x,view==='documents'));if(keep&&y&&!years.includes(y))years.push(y);
  $('#month').innerHTML='<option value="">'+tr('All months','அனைத்து மாதங்கள்')+'</option>'+Array.from({length:12},(_,i)=>'<option value="'+String(i+1).padStart(2,'0')+'">'+new Date(Date.UTC(2026,i,1)).toLocaleString(locale,{month:'long',timeZone:'UTC'})+'</option>').join('');
@@ -568,7 +568,7 @@ function dateRange(){const y=$('#year').value,m=$('#month').value;if(!y)return [
 // Address of the current list, so that a search can be shared, bookmarked and reopened.
 const FIELDS={q:'query',gov:'gov',dept:'department',org:'org',bidder:'bidder',status:'status',month:'month',year:'year',kind:'kind',district:'district',sector:'sector'};
 function listUrl(view){const p=new URLSearchParams({view});for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=el.value.trim(),hidden=el.closest('.field,label').hidden;if(v&&!hidden&&!(k==='status'&&view==='awards'))p.set(k,v)}if(view==='deadlines')p.set('show',showMode||'open');if(page)p.set('page',page+1);
-  if(view==='tenders'&&page&&cursors[page]&&cursorFor===request(view,pageSize,0))p.set('cursor',cursors[page]);
+  if((view==='tenders'||view==='deadlines'&&showMode==='cancelled')&&page&&cursors[page]&&cursorFor===request(view,pageSize,0))p.set('cursor',cursors[page]);
   return '/?'+p}
 // Kinds inside one collection, by the names already used on the records.
 const KINDS={gos:['go','letter','cited'],gazette:['extraordinary','ordinary','part'],documents:['act','policy','budget','charter','audit']};
@@ -590,7 +590,7 @@ function filterNote(view){const d=inUse('district'),s=inUse('sector'),name=d&&$(
   if(s)parts.push(tr('Sector is found from words in the subject and the department name, so some records may be missing.','தலைப்பு மற்றும் துறைப் பெயரில் உள்ள சொற்களைக் கொண்டு பிரிவு கண்டறியப்படுகிறது; சில பதிவுகள் விடுபடலாம்.'));
   $('#filterNote').textContent=parts.join(' ');$('#filterNote').hidden=!parts.length}
 function fillDepartments(view){const chosen=$('#department').value,g={gazette:'g',documents:'d'}[view]||'o',names=(home?.depts||[]).filter(d=>d.grp===g).map(d=>d.dept).sort((a,b)=>deptLabel(a).localeCompare(deptLabel(b)));if(chosen&&!names.includes(chosen))names.unshift(chosen);$('#department').innerHTML='<option value="">'+tr('All departments','அனைத்து துறைகள்')+'</option>'+names.map(d=>'<option value="'+esc(d)+'">'+esc(deptLabel(d))+'</option>').join('');$('#department').value=chosen}
-const INTRO={all:()=>tr('One search across orders, Gazette, tenders and awards.','அரசாணை, அரசிதழ், ஒப்பந்தப்புள்ளி, முடிவுகள் அனைத்திலும் ஒரே தேடல்.'),gos:()=>tr('Orders and letters published on the official portal. Not every order is published online.','அதிகாரப்பூர்வ தளத்தில் வெளியான ஆணைகள், கடிதங்கள். எல்லா ஆணைகளும் இணையத்தில் வெளியாவதில்லை.'),documents:()=>tr('Acts, policy notes, performance budgets and citizen charters. Most are listed by year only.','சட்டங்கள், கொள்கை விளக்கக் குறிப்புகள், செயல்திறன் வரவு செலவுத் திட்டங்கள், மக்கள் சாசனங்கள். பெரும்பாலானவை ஆண்டு வாரியாக மட்டுமே உள்ளன.'),gazette:()=>tr('Entries from the official Extraordinary and Ordinary Gazette lists.','அதிகாரப்பூர்வ சிறப்பு மற்றும் வழக்கமான அரசிதழ் பட்டியல்கள்.'),tenders:()=>tr('Search the public tender archive by organisation, bidder and status.','துறை, ஏலதாரர் மற்றும் நிலை அடிப்படையில் பொது ஒப்பந்தத் தரவுத்தளத்தைத் தேடுக.'),awards:()=>tr('Latest tender closing dates first; this is not award-date order. Only explicit award dates are shown.','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை; வழங்கப்பட்ட தேதி வரிசை அல்ல. உறுதிப்படுத்தப்பட்ட தேதிகள் மட்டும் காட்டப்படும்.'),deadlines:()=>tr('Open tenders by closing time, changed deadlines and cancellations. Confirm on the official portal before bidding.','முடிவு நேர வரிசையில் திறந்த ஒப்பந்தப்புள்ளிகள், மாற்றப்பட்ட தேதிகள், ரத்துகள். ஏலத்திற்கு முன் அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யவும்.')};
+const INTRO={all:()=>tr('One search across orders, Gazette, tenders and awards.','அரசாணை, அரசிதழ், ஒப்பந்தப்புள்ளி, முடிவுகள் அனைத்திலும் ஒரே தேடல்.'),gos:()=>tr('Orders and letters published on the official portal. Not every order is published online.','அதிகாரப்பூர்வ தளத்தில் வெளியான ஆணைகள், கடிதங்கள். எல்லா ஆணைகளும் இணையத்தில் வெளியாவதில்லை.'),documents:()=>tr('Acts, policy notes, performance budgets and citizen charters. Most are listed by year only.','சட்டங்கள், கொள்கை விளக்கக் குறிப்புகள், செயல்திறன் வரவு செலவுத் திட்டங்கள், மக்கள் சாசனங்கள். பெரும்பாலானவை ஆண்டு வாரியாக மட்டுமே உள்ளன.'),gazette:()=>tr('Entries from the official Extraordinary and Ordinary Gazette lists.','அதிகாரப்பூர்வ சிறப்பு மற்றும் வழக்கமான அரசிதழ் பட்டியல்கள்.'),tenders:()=>tr('Search the public tender archive by organisation, bidder and status.','துறை, ஏலதாரர் மற்றும் நிலை அடிப்படையில் பொது ஒப்பந்தத் தரவுத்தளத்தைத் தேடுக.'),awards:()=>tr('Year and month filter the tender publication date. Results are sorted by closing date. Only explicit award dates are shown.','ஆண்டும் மாதமும் ஒப்பந்தப்புள்ளி வெளியீட்டுத் தேதிக்கானவை. ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை; வழங்கப்பட்ட தேதி வரிசை அல்ல. உறுதிப்படுத்தப்பட்ட தேதிகள் மட்டும் காட்டப்படும்.'),deadlines:()=>tr('Open tenders by closing time, changed deadlines and cancellations. Confirm on the official portal before bidding.','முடிவு நேர வரிசையில் திறந்த ஒப்பந்தப்புள்ளிகள், மாற்றப்பட்ட தேதிகள், ரத்துகள். ஏலத்திற்கு முன் அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யவும்.')};
 const PAGES=['home','browse','detail','coverage','priority','districts','insights','numbers','wanted','rules','parliament','worldbank','policies','sources','corrections'];
 function choose(view,save=true,keepPage=false){
   closeMenu(false);currentPage=view;const listing=browseViews.includes(view);if(!listing&&view!=='detail')searching=false;
@@ -613,7 +613,7 @@ function choose(view,save=true,keepPage=false){
   else if(view==='corrections'){if(save)history.pushState({},'','/?view=corrections')}
   else if(listing){
     const tender=tenderView(view);$('#browseTitle').textContent=t(view);$('#browseIntro').textContent=INTRO[view]();lastBrowse=view;if(tender)fillOrgs();else fillDepartments(view);
-    $('#monthWrap').hidden=$('#yearWrap').hidden=view==='awards'||view==='deadlines';$('#showWrap').hidden=view!=='deadlines';pageSize=view==='awards'?10:20;
+    $('#monthWrap').hidden=$('#yearWrap').hidden=view==='deadlines';$('#showWrap').hidden=view!=='deadlines';pageSize=view==='awards'?10:20;
     // Documents are listed by year only. Deadlines come from a list without a district; the tender archive has no sector.
     if(view==='documents'){$('#monthWrap').hidden=true;$('#month').value=''}$('#kindWrap').hidden=!KINDS[view];$('#districtWrap').hidden=view==='deadlines';$('#sectorWrap').hidden=tender||view==='all';fillChoices(view);
     const first={documents:'kindWrap',deadlines:'showWrap',awards:'orgWrap'}[view]||'yearWrap';for(const el of $$('#filters .field,#filters>label'))el.classList.toggle('extra',!['queryWrap','typeWrap',first].includes(el.id));
@@ -688,7 +688,7 @@ function request(view,limit,offset){
   if(GROUP[view]){p.set('group',GROUP[view]);set('kind',inUse('kind'));set('sector',inUse('sector'));set('dept',$('#department').value);set('from',from);set('to',to);return '/api/records?'+p}
   set('org',$('#org').value);
   if(view==='deadlines'&&showMode!=='cancelled'){if(showMode==='changed')p.set('mode','changed');else if(showMode==='notices')p.set('notices','1');else set('days',showMode);return '/api/deadlines?'+p}
-  set('bidder',view==='deadlines'?'':$('#bidder').value.trim());set('status',view==='awards'?'awarded':view==='deadlines'?'cancelled':$('#status').value);if(view==='tenders'||view==='awards'&&currentPage==='all'){set('published_from',from);set('published_to',to)}return '/api/tenders?'+p}
+  set('bidder',view==='deadlines'?'':$('#bidder').value.trim());set('status',view==='awards'?'awarded':view==='deadlines'?'cancelled':$('#status').value);if(view==='tenders'||view==='awards'){set('published_from',from);set('published_to',to)}return '/api/tenders?'+p}
 function sourceNote(view,d){
   if(view==='documents'){
     const origins=new Set((d.results||[]).map(r=>r.origin));
@@ -709,13 +709,20 @@ async function browse(){
   $('#records').innerHTML=loading(tenderView(view));$('#resultCount').textContent='';$('#resultState').textContent='';$('#pagination').innerHTML='';let d;
   const base=request(view,pageSize,0);if(base!==cursorFor){cursorFor=base;cursors={}}
   const linked=new URLSearchParams(location.search).get('cursor');
-  if(view==='tenders'&&page&&/^\d{1,7}(?:\.\d{1,7})?$/.test(linked||''))cursors[page]=linked;
+  if((view==='tenders'||view==='deadlines'&&showMode==='cancelled')&&page&&/^\d{1,7}(?:\.\d{1,7}){0,2}$/.test(linked||''))cursors[page]=linked;
   try{d=await api(request(view,pageSize,page*pageSize)+(cursors[page]?'&cursor='+cursors[page]:''))}catch(e){if(seq===sequence&&currentPage===view)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
   if(seq!==sequence||currentPage!==view)return;
+  if(d.seeking&&d.cursor){
+    // Continue a deep bookmark on this same page, without skipping any matches.
+    cursors[page]=d.cursor;
+    $('#records').innerHTML='<p class="note">'+tr('Still locating this page in the archive.','காப்பகத்தில் இந்தப் பக்கத்தைத் தேடுகிறோம்.')+'</p>';
+    $('#pagination').innerHTML='<button class="outline" data-page="-1">'+tr('Previous','முந்தையது')+'</button><button class="outline" data-page="0">'+tr('Continue search','தேடலைத் தொடரவும்')+'</button>';
+    return;
+  }
   if(d.cursor)cursors[page+1]=d.cursor;else delete cursors[page+1];
   digestRows(d.results||[]);resultTotal=d.count??shown.length;
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
-  $('#records').innerHTML=shown.map(row).join('')||(view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
+  $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
   if(shown.length)$('#records').insertAdjacentHTML('beforeend',deepButton());
   if(view==='tenders')$('#records').insertAdjacentHTML('beforeend',documentButton());
   const last=Math.max(page+1,Math.ceil(resultTotal/pageSize));
@@ -725,7 +732,7 @@ async function browseAll(seq){
   const parts=['gos','gazette','documents','tenders','awards'],groups=new Map();$('#pagination').innerHTML='';$('#resultCount').textContent=$('#query').value.trim()?'“'+$('#query').value.trim()+'”':t('all');$('#resultState').textContent='';
   $('#records').innerHTML='<div class="jump" role="group" aria-label="'+tr('Record type','பதிவு வகை')+'">'+parts.map(v=>'<button class="chip c-'+v+'" data-more="'+v+'">'+esc(t(v))+' <b id="n-'+v+'">…</b></button>').join('')+'</div>'+parts.map(v=>'<section class="group" aria-labelledby="h-'+v+'"><div class="sectionheading"><h2 id="h-'+v+'">'+esc(t(v))+'</h2><button class="outline" data-more="'+v+'">'+t('viewall')+'</button></div><div class="recordlist" id="g-'+v+'">'+loading(tenderView(v))+'</div></section>').join('');
   $('#org').value='';$('#bidder').value='';$('#status').value='';$('#department').value='';
-  const filled=await Promise.all(parts.map(async v=>{let html,count='—',empty=false;try{const d=await api(request(v,5,0));groups.set(v,d.results||[]);empty=!d.count&&!d.warning;count=(d.count??0).toLocaleString('en-IN')+(d.more?'+':'');html=(d.results||[]).map(row).join('')||'<p class="muted">'+tr('No matching records in this source.','இந்த ஆதாரத்தில் பொருந்தும் பதிவு இல்லை.')+'</p>';if(d.warning)html='<p class="note">'+esc(warningText(d.warning))+'</p>'+html;if(d.scope==='recent')count+=' '+tr('recent','சமீபத்தியவை')}catch(e){html='<p class="muted">'+esc(e.message)+'</p>'}
+  const filled=await Promise.all(parts.map(async v=>{let html,count='—',empty=false;try{const d=await api(request(v,5,0));groups.set(v,d.results||[]);empty=!d.count&&!d.warning&&!d.more;count=(d.count??0).toLocaleString('en-IN')+(d.more?'+':'');html=(d.results||[]).map(row).join('')||(d.partial?'<p class="note">'+tr('Search incomplete. Open this collection to continue.','தேடல் முழுமையடையவில்லை. தொடர இந்தத் தொகுப்பைத் திறக்கவும்.')+'</p>':'<p class="muted">'+tr('No matching records in this source.','இந்த ஆதாரத்தில் பொருந்தும் பதிவு இல்லை.')+'</p>');if(d.warning)html='<p class="note">'+esc(warningText(d.warning))+'</p>'+html;if(d.scope==='recent')count+=' '+tr('recent','சமீபத்தியவை')}catch(e){html='<p class="muted">'+esc(e.message)+'</p>'}
     if(seq!==sequence||currentPage!=='all')return;digestRows(parts.flatMap(k=>groups.get(k)||[]));$('#n-'+v).textContent=count;$('#g-'+v).innerHTML=html;return empty}));
   if(seq===sequence&&currentPage==='all'&&filled.every(Boolean))$('#records').innerHTML=nothing(nextSteps('all'))}
 // Official Gazette file links that answered "Page not found", with the day each was seen.

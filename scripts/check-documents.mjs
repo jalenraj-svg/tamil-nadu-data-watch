@@ -92,7 +92,7 @@ export function documentFinancial(pages,total,t,identity){
       // No crossing a sentence or a paragraph number to match an unrelated amount.
       if(lead.length>280||/[.!?;]\s+(?:[A-Z]|\d)/.test(lead)||NOT_GRANT.test(lead)||!/(?:^\s*(?:of|for)\s+(?:a\s+)?(?:sum\s+of\s+|amount\s+of\s+)?$|\b(?:at|of|for|to)\s+(?:a\s+)?(?:(?:total|project)\s+)*(?:cost|sum|amount|claim)\s+of\s*$|\b(?:cost|sum|amount|claim)\s+of\s*$)/i.test(lead))continue;
       if(!/^(?:Rs|₹|ரூ)/i.test(money[0])||/^\s*(?:\/-\s*|[-/]\s*)?(?:for\s+(?:each|release)|per\b|each\b|x\s*\d|to\s+Rs|to\s+₹|[\d,]+\d)/i.test(end)){ambiguous=true;continue}
-      const value=t.rupees(money[1],money[2]);if(!Number.isSafeInteger(value)||value<=0||!money[2]&&/^\s*(?:cr|la[kc]|கோ|இல|லட)/i.test(end)){ambiguous=true;continue}
+      const value=t.rupees(money[1],money[2],end);if(!Number.isSafeInteger(value)||value<=0||!money[2]&&/^\s*(?:cr|la[kc]|கோ|இல|லட)/i.test(end)){ambiguous=true;continue}
       const inWords=end.match(/^\s*(?:\/-\s*|\/\s*|-\s*)?\(\s*(?:Rupees\s+)?([a-z\s-]+?)\s+only\s*\)/i);
       const agrees=inWords?wordsAmount(inWords[1])===value:false;
       if(inWords&&!agrees){ambiguous=true;continue}
@@ -147,7 +147,7 @@ export function checkDocument(r,pages,t,total){
       if(h.date){const same=again.filter(x=>x.key===h.key&&x.date===h.date).length;out.date=h.date===r.date||r.date.length===4&&h.date.startsWith(r.date)?'ok':sure(same)?'differs':'missing';if(out.date==='differs')extra.docDate=h.date}
       else if(out.ref==='ok'&&datedLine(top)===r.date)out.date='ok'}
   }
-  if(r.amount!=null)for(const m of all.matchAll(new RegExp(t.MONEY.source,'gi'))){const v=t.rupees(m[1],m[2]);if(v!=null&&Math.abs(v-r.amount)<1){out.amount='ok';break}}
+  if(r.amount!=null)for(const m of all.matchAll(new RegExp(t.MONEY.source,'gi'))){const v=t.rupees(m[1],m[2],all.slice(m.index+m[0].length));if(v!=null&&Math.abs(v-r.amount)<1){out.amount='ok';break}}
   if(r.edition==='extraordinary'){if(gazetteSubject(r,read,t))out.subject='ok'}
   else if(share(t.titleWords(r.title),t.titleWords(all))>=.6)out.subject='ok';
   if(r.recordType==='go'&&r.amount==null){

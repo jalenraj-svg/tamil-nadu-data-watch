@@ -3,7 +3,10 @@
 const SCALE='lakh crores?|crores?|cores?|cres?|cr|lakhs?|laksh|lacs?|billions?|millions?|thousands?|கோடியே|கோடி|இலட்சம்|லட்சம்';
 const UNIT='(?:'+SCALE+')(?:[ ,]+(?:and +)?\\d+(?:\\.\\d+)? +(?:'+SCALE+'))*',DIGITS='(\\d[\\d,.]*(?:(?<=\\d,) \\d[\\d,.]*)?(?: (?:\\d\\d|\\.\\d+)(?=\\s*(?:crore|lakh)))?)';
 const MONEY=new RegExp('(?:(?:(?<![a-z])Rs|₹|ரூ)\\s*[.,]?\\s*|(?<![a-z])Ps\\.\\s*(?=[\\d.,]+\\s*(?:crore|lakh))|\\b(?:cost|sum|amount) of\\s+(?=[\\d.,]+\\s*(?:crore|lakh)))'+DIGITS+'(?:(?:\\s*|(?<!,\\d{3})\\/-\\s*)('+UNIT+')(?![a-z]))?','gi');
-function rupees(raw,unit=''){
+function rupees(raw,unit='',tail=''){
+  // Never publish the prefix of a longer, unparsed denomination or grouped remainder.
+  if(unit&&/^[\s,]+(?:and\s+)?(?:\d{1,3}(?:,\d{2})*,\d{3}\b|\d+(?:\.\d+)?\s*(?:hundred|thousand|lakh|lac|crore|million|billion|கோடி|லட்ச|இலட்ச|ஆயிர))/i.test(tail))return null;
+  if(!unit&&/^\s*(?:hundreds?\b|trillions?\b|mn\b|bn\b|ஆயிர)/i.test(tail))return null;
   let s=raw.replace(/[.,\s]+$/,'');unit=unit.toLowerCase();
   if(/^\d+ \d\d$/.test(s))s=s.replace(' ','.'); // "57 00 crore": the point was lost
   if(/^\d+ \.\d+$/.test(s))s=s.replace(' ',''); // "272 .18crore"
@@ -28,7 +31,7 @@ function rupees(raw,unit=''){
 const EACH=/^[\s\-\/,.]*(?:\([^)]*\)\s*)?(?:[a-z]+\s+){0,2}?(?:each|per(?!\s*(?:cent|annum|year)))\b|^\s*x\s*[\d(]/i,RATE=/(?:\bunit cost|\brate)(?:\s+(?:of|at|is))?\s*$|\d\s*x\s*$|\d\s*பயனாளிகளுக்கு\s*$/i,SUM=/(?:totall?ing|\btotally|\bin total|\baltogether)\W*(?:of\W*)?$/i;
 // The one figure a subject states for the whole order. "rate" marks an amount for each person or unit.
 function statedAmount(title){
-  const all=[...title.matchAll(MONEY)].map(m=>({v:rupees(m[1],m[2]),unit:m[2],at:m.index,end:m.index+m[0].length})),whole=[];
+  const all=[...title.matchAll(MONEY)].map(m=>({v:rupees(m[1],m[2],title.slice(m.index+m[0].length)),unit:m[2],at:m.index,end:m.index+m[0].length})),whole=[];
   all.forEach((a,i)=>{const before=title.slice(Math.max(0,a.at-40),a.at),after=title.slice(a.end,a.end+70),next=all[i+1];
     if(next&&/^[\s\-\/,.]*(?:to|லிருந்து)\s*$/i.test(title.slice(a.end,next.at)))a.change=next.change=true;
     a.rate=EACH.test(after)||RATE.test(before);a.sum=SUM.test(before);
@@ -61,7 +64,7 @@ function subjectFinancial(title){
   const hits=[...title.matchAll(MONEY)],facts=[];
   if(hits.length<2||hits.length>12||/\b(?:revised|additional|previous|earlier|already|withdraw|cancel|reimburse|balance|reduction|amendment|instead of|from time to time)\b/i.test(title))return null;
   for(let i=0;i<hits.length;i++){
-    const m=hits[i],value=rupees(m[1],m[2]),before=title.slice(i?hits[i-1].index+hits[i-1][0].length:0,m.index),after=title.slice(m.index+m[0].length);
+    const m=hits[i],value=rupees(m[1],m[2],title.slice(m.index+m[0].length)),before=title.slice(i?hits[i-1].index+hits[i-1][0].length:0,m.index),after=title.slice(m.index+m[0].length);
     if(!Number.isSafeInteger(value)||value<=0||EACH.test(after)||RATE.test(before)||/^\s*(?:to|or|plus|and)\s+(?:Rs|₹|ரூ)/i.test(after))return null;
     const tag=before.match(/\b(financial\s+sanction|administrative\s+sanction|estimated\s+(?:project\s+)?cost|release\s+of\s+funds)\s*(?:[-–—:]\s*)?(?:(?:of|for|at)\s+)?(?:a\s+)?(?:(?:total\s+)?(?:sum|amount|claim)\s+of\s+)?$/i)?.[1]?.toLowerCase();
     const kind=tag?.startsWith('financial')?'financial-sanction':tag?.startsWith('administrative')?'administrative-sanction':tag?.startsWith('estimated')?'estimate':tag?'release':null;

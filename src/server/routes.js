@@ -5,7 +5,7 @@ async function waitingSource(env,id,rev){
   const d=(await readCache(env,'priority'))?.data,priority=[...(d?.results||[]),...(d?.sanctions||[])].some(x=>x.id===id);
   const row=await env.DB.prepare(`SELECT * FROM records r WHERE r.id=?1 AND same_as IS NULL AND
     (?2 OR (json_extract(extra,'$.story.partner')=1 AND json_extract(extra,'$.story.checked') IS NULL)
-     OR json_extract(extra,'$.check.s')='conflict'
+     OR (json_extract(extra,'$.check.s')='conflict' AND json_extract(extra,'$.check.stale') IS NOT 1)
      OR EXISTS(SELECT 1 FROM source_cache c,json_each(c.body,'$.results') j WHERE c.name='to_check' AND j.value->>'id'=?1))`).bind(id,Number(priority)).first();
   if(!row||rev&&shape(row,false,false).rev!==rev&&shape(row).rev!==rev)return null;
   return row.source;

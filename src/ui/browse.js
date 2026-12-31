@@ -60,7 +60,7 @@ function request(view,limit,offset){
   if(GROUP[view]){p.set('group',GROUP[view]);set('kind',inUse('kind'));set('sector',inUse('sector'));set('dept',$('#department').value);set('from',from);set('to',to);return '/api/records?'+p}
   set('org',$('#org').value);
   if(view==='deadlines'&&showMode!=='cancelled'){if(showMode==='changed')p.set('mode','changed');else if(showMode==='notices')p.set('notices','1');else set('days',showMode);return '/api/deadlines?'+p}
-  set('bidder',view==='deadlines'?'':$('#bidder').value.trim());set('status',view==='awards'?'awarded':view==='deadlines'?'cancelled':$('#status').value);if(view==='tenders'||view==='awards'&&currentPage==='all'){set('published_from',from);set('published_to',to)}return '/api/tenders?'+p}
+  set('bidder',view==='deadlines'?'':$('#bidder').value.trim());set('status',view==='awards'?'awarded':view==='deadlines'?'cancelled':$('#status').value);if(view==='tenders'||view==='awards'){set('published_from',from);set('published_to',to)}return '/api/tenders?'+p}
 function sourceNote(view,d){
   if(view==='documents'){
     const origins=new Set((d.results||[]).map(r=>r.origin));
@@ -81,13 +81,20 @@ async function browse(){
   $('#records').innerHTML=loading(tenderView(view));$('#resultCount').textContent='';$('#resultState').textContent='';$('#pagination').innerHTML='';let d;
   const base=request(view,pageSize,0);if(base!==cursorFor){cursorFor=base;cursors={}}
   const linked=new URLSearchParams(location.search).get('cursor');
-  if(view==='tenders'&&page&&/^\d{1,7}(?:\.\d{1,7})?$/.test(linked||''))cursors[page]=linked;
+  if((view==='tenders'||view==='deadlines'&&showMode==='cancelled')&&page&&/^\d{1,7}(?:\.\d{1,7}){0,2}$/.test(linked||''))cursors[page]=linked;
   try{d=await api(request(view,pageSize,page*pageSize)+(cursors[page]?'&cursor='+cursors[page]:''))}catch(e){if(seq===sequence&&currentPage===view)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
   if(seq!==sequence||currentPage!==view)return;
+  if(d.seeking&&d.cursor){
+    // Continue a deep bookmark on this same page, without skipping any matches.
+    cursors[page]=d.cursor;
+    $('#records').innerHTML='<p class="note">'+tr('Still locating this page in the archive.','காப்பகத்தில் இந்தப் பக்கத்தைத் தேடுகிறோம்.')+'</p>';
+    $('#pagination').innerHTML='<button class="outline" data-page="-1">'+tr('Previous','முந்தையது')+'</button><button class="outline" data-page="0">'+tr('Continue search','தேடலைத் தொடரவும்')+'</button>';
+    return;
+  }
   if(d.cursor)cursors[page+1]=d.cursor;else delete cursors[page+1];
   digestRows(d.results||[]);resultTotal=d.count??shown.length;
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
-  $('#records').innerHTML=shown.map(row).join('')||(view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
+  $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
   if(shown.length)$('#records').insertAdjacentHTML('beforeend',deepButton());
   if(view==='tenders')$('#records').insertAdjacentHTML('beforeend',documentButton());
   const last=Math.max(page+1,Math.ceil(resultTotal/pageSize));
@@ -97,6 +104,6 @@ async function browseAll(seq){
   const parts=['gos','gazette','documents','tenders','awards'],groups=new Map();$('#pagination').innerHTML='';$('#resultCount').textContent=$('#query').value.trim()?'“'+$('#query').value.trim()+'”':t('all');$('#resultState').textContent='';
   $('#records').innerHTML='<div class="jump" role="group" aria-label="'+tr('Record type','பதிவு வகை')+'">'+parts.map(v=>'<button class="chip c-'+v+'" data-more="'+v+'">'+esc(t(v))+' <b id="n-'+v+'">…</b></button>').join('')+'</div>'+parts.map(v=>'<section class="group" aria-labelledby="h-'+v+'"><div class="sectionheading"><h2 id="h-'+v+'">'+esc(t(v))+'</h2><button class="outline" data-more="'+v+'">'+t('viewall')+'</button></div><div class="recordlist" id="g-'+v+'">'+loading(tenderView(v))+'</div></section>').join('');
   $('#org').value='';$('#bidder').value='';$('#status').value='';$('#department').value='';
-  const filled=await Promise.all(parts.map(async v=>{let html,count='—',empty=false;try{const d=await api(request(v,5,0));groups.set(v,d.results||[]);empty=!d.count&&!d.warning;count=(d.count??0).toLocaleString('en-IN')+(d.more?'+':'');html=(d.results||[]).map(row).join('')||'<p class="muted">'+tr('No matching records in this source.','இந்த ஆதாரத்தில் பொருந்தும் பதிவு இல்லை.')+'</p>';if(d.warning)html='<p class="note">'+esc(warningText(d.warning))+'</p>'+html;if(d.scope==='recent')count+=' '+tr('recent','சமீபத்தியவை')}catch(e){html='<p class="muted">'+esc(e.message)+'</p>'}
+  const filled=await Promise.all(parts.map(async v=>{let html,count='—',empty=false;try{const d=await api(request(v,5,0));groups.set(v,d.results||[]);empty=!d.count&&!d.warning&&!d.more;count=(d.count??0).toLocaleString('en-IN')+(d.more?'+':'');html=(d.results||[]).map(row).join('')||(d.partial?'<p class="note">'+tr('Search incomplete. Open this collection to continue.','தேடல் முழுமையடையவில்லை. தொடர இந்தத் தொகுப்பைத் திறக்கவும்.')+'</p>':'<p class="muted">'+tr('No matching records in this source.','இந்த ஆதாரத்தில் பொருந்தும் பதிவு இல்லை.')+'</p>');if(d.warning)html='<p class="note">'+esc(warningText(d.warning))+'</p>'+html;if(d.scope==='recent')count+=' '+tr('recent','சமீபத்தியவை')}catch(e){html='<p class="muted">'+esc(e.message)+'</p>'}
     if(seq!==sequence||currentPage!=='all')return;digestRows(parts.flatMap(k=>groups.get(k)||[]));$('#n-'+v).textContent=count;$('#g-'+v).innerHTML=html;return empty}));
   if(seq===sequence&&currentPage==='all'&&filled.every(Boolean))$('#records').innerHTML=nothing(nextSteps('all'))}

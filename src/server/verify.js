@@ -27,7 +27,7 @@ function verification(r,q=null){
 }
 // Adds the comparison with the document (scripts/check-documents.mjs), when it was made for the record as it stands now.
 // "docRef" in the reviewed notes means that a person read the number in the original: the list's number is then the known mistake, not an open question.
-function withDocument(v,x,rev,ref,date){const c=x.check;if(!c||c.rev!==rev||c.s==='unread')return v;
+function withDocument(v,x,rev,ref,date){const c=x.check;if(!c||c.stale||c.rev!==rev||c.s==='unread')return v;
   const settled=x.docRef&&c.f.ref==='differs'&&goKey(x.docRef,date.slice(0,4))===goKey(c.docRef,date.slice(0,4)),f=settled?{...c.f,ref:'ok'}:c.f,all=Object.values(f),s=all.includes('differs')?'conflict':all.every(k=>k==='ok'||k==='none')?'official':'partial';
   return {...v,status:v.status==='conflict'?'conflict':s,facts:f,checkedAt:c.on,method:c.m,...(c.docRef?{documentRef:c.docRef}:{}),...(c.docDate?{documentDate:c.docDate}:{}),...(settled?{listRef:ref}:{})}}
 // Financial results are separate from the official index and apply only to the exact revision of that
@@ -35,7 +35,7 @@ function withDocument(v,x,rev,ref,date){const c=x.check;if(!c||c.rev!==rev||c.s=
 // sanction found after matching the document's identity can fill a missing single amount.
 function checkedFinancial(r,x,rev){
   const c=x.check,f=c?.financial;
-  if(r.kind!=='go'||r.amount!=null||!officialLink(r.source)||!c||c.rev!==rev||c.s==='unread'||!f)return null;
+  if(r.kind!=='go'||r.amount!=null||!officialLink(r.source)||!c||c.stale||c.rev!==rev||c.s==='unread'||!f)return null;
   const pages={pagesChecked:f.pagesChecked,pagesTotal:f.pagesTotal};
   if(f.status==='found'&&c.f?.ref==='ok'&&c.f?.date==='ok'&&c.f?.subject==='ok'&&c.f?.amount==='ok'&&
     c.s!=='conflict'&&Number.isSafeInteger(f.value)&&f.value>0&&Number.isInteger(f.page)&&f.page>0&&
@@ -60,23 +60,23 @@ async function documentsToCheck(env,most=CHECK_LIST){
   const first=((await readCache(env,'priority'))?.data?.results||[]).map(r=>r.id),today=todayIST();
   const {results}=await env.DB.prepare("SELECT r.* FROM records r WHERE "+CHECKABLE+" AND (r.extra IS NULL OR json_extract(r.extra,'$.check') IS NULL OR json_extract(r.extra,'$.check.next')<=?1 OR substr(r.changed_at,1,10)>=date(json_extract(r.extra,'$.check.on'),'-1 day') AND r.changed_at IS NOT json_extract(r.extra,'$.check.at') OR ("+MISSING_FINANCIAL+" AND json_extract(r.extra,'$.check.s')<>'unread' AND json_extract(r.extra,'$.check.financial') IS NULL)) ORDER BY r.id IN (SELECT value FROM json_each(?2)) DESC,("+MISSING_FINANCIAL+") DESC,coalesce(r.amount,0) DESC,r.grp='g',r.date DESC,r.n LIMIT ?3").bind(today,JSON.stringify(first),most+100).all(),out=[];
   for(const r of results){if(out.length>=most)break;if(!officialLink(r.source))continue;
-    const x=r.extra?JSON.parse(r.extra).check:null,s=shape(r,false,false);if(x&&x.s!=='unread'&&x.rev===s.rev&&!(s.recordType==='go'&&s.amount==null&&!x.financial))continue;
+    const x=r.extra?JSON.parse(r.extra).check:null,s=shape(r,false,false);if(x&&!x.stale&&x.s!=='unread'&&x.rev===s.rev&&!(s.recordType==='go'&&s.amount==null&&!x.financial))continue;
     out.push(Object.fromEntries(['id','ref','title','date','amount','amountAmbiguous','recordType','edition','issueNumber','source','rev'].filter(k=>s[k]!=null).map(k=>[k,k==='ref'?s.verification.listRef||s.ref:s[k]])))}
   return out;
 }
 // Stores new comparisons, one write for each record whose result changed. A record that was added or changed around the day of its check (days here are Indian, the stored times are UTC) keeps
 // the time of that change ("at") when the comparison is of its present version, or it would stay in the list above for ever.
 // The list leads and finds each record by its id: joined the other way round, every comparison reads the whole table (tests/plans.mjs).
-async function storeChecks(env,rows){
+async function storeChecks(env,rows,missing=new Set()){
   if(!rows.length)return 0;const old=new Map((await env.DB.prepare("SELECT r.* FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value").bind(JSON.stringify([...new Set(rows.map(r=>r.id))])).all()).results.map(r=>[r.id,r])),list=[];
   for(const {id,...c} of rows){
-    const r=old.get(id);if(!r)continue;const k=(r.extra?JSON.parse(r.extra).check:null)||{},{at,...same}=k;
+    const r=old.get(id);if(!r){missing.add(id);continue}const k=(r.extra?JSON.parse(r.extra).check:null)||{},{at,...same}=k;
     const current=shape(r,false,false).rev;
     if(c.rev!==current)continue;
-    if(k.rev===current&&(k.on>c.on||k.on===c.on&&(
+    if(!k.stale&&k.rev===current&&(k.on>c.on||k.on===c.on&&(
       k.s==='conflict'&&c.s!=='conflict'||k.s!=='unread'&&c.s==='unread')))continue;
-    if(c.s==='unread'?k.rev===current&&k.on===c.on:JSON.stringify(same)===JSON.stringify(c))continue;
-    if(c.s==='unread'){c.tries=(k.tries||0)+1;c.next=nextDay(c.on,Math.min(60,3*2**(c.tries-1)))}
+    if(c.s==='unread'?!k.stale&&k.rev===current&&k.on===c.on:JSON.stringify(same)===JSON.stringify(c))continue;
+    if(c.s==='unread'){c.tries=(k.rev===current?k.tries||0:0)+1;c.next=nextDay(c.on,Math.min(60,3*2**(c.tries-1)))}
     else if((r.changed_at||'').slice(0,10)>=nextDay(c.on,-1)&&shape(r,false,false).rev===c.rev)c.at=r.changed_at;
     list.push({id,c,previous:r.extra?JSON.parse(r.extra).check||null:null})}
   if(!list.length)return 0;
