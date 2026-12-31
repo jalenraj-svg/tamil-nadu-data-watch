@@ -46,5 +46,6 @@ for(const f of walk(dir)){const rel='/images/'+path.relative(dir,f).split(path.s
 const base=process.argv.includes('--only-images')&&process.argv[process.argv.indexOf('--only-images')+1];
 if(base){const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}),changed=git('diff','--name-status','--no-renames',base+'...HEAD').trim().split('\n').filter(Boolean).map(l=>l.split('\t'));if(!changed.length)bad('No changes');
   for(const [s,f] of changed){if(!f.startsWith('public/images/'))bad('Image branches may only change public/images/: '+f);else if(s==='D')bad('Existing pictures may not be deleted: '+f)}
-  const old=JSON.parse(git('show',base+':public/images/index.json'));for(const g of ['topics','records','scenes'])for(const id of Object.keys(old[g]||{}))if(!index[g]?.[id])bad('Existing entry removed: '+g+'/'+id)}
+  // Compared with the point where the branch left main: what others added since then was not removed by this branch.
+  const old=JSON.parse(git('show',git('merge-base',base,'HEAD').trim()+':public/images/index.json'));for(const g of ['topics','records','scenes'])for(const id of Object.keys(old[g]||{}))if(!index[g]?.[id])bad('Existing entry removed: '+g+'/'+id)}
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}console.log('Images valid: '+Object.keys(index.topics||{}).length+' topics, '+Object.keys(index.records||{}).length+' records, '+Object.keys(index.scenes||{}).length+' scenes');

@@ -22,6 +22,8 @@ jobs:
           node "$RUNNER_TEMP/validate-images.mjs" --only-images origin/main
       - name: Merge into main
         run: |
+          # main takes a branch by itself only when the branch already contains the latest main.
+          git merge-base --is-ancestor origin/main HEAD || { echo "::error::The pictures are fine, but main has moved on. Run: node scripts/join-images.mjs   and push again. Nothing is lost."; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           source=$(git rev-parse HEAD)
