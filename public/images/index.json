@@ -143,5 +143,77 @@
       "alt_en": "Street work area marked for water and sewer improvements with manholes and a rolled plan",
       "alt_ta": "குடிநீர் மற்றும் கழிவுநீர் மேம்பாட்டுக்காகக் குறியிடப்பட்ட சாலைப் பகுதி, ஆய்வுக் குழிகள் மற்றும் சுருட்டிய வரைபடம்"
     }
+  },
+  "scenes": {
+    "check-dam": {
+      "path": "/images/scenes/check-dam.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small check dam holding water across a rural stream",
+      "alt_ta": "கிராமப்புற ஓடையின் குறுக்கே நீரைத் தேக்கி நிறுத்தும் சிறிய தடுப்பணை"
+    },
+    "dam": {
+      "path": "/images/scenes/dam.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A reservoir dam with spillway gates and hills behind",
+      "alt_ta": "நீர்த்தேக்க அணையும் நீர்வழி மதகுகளும் பின்னணியில் மலைகளும்"
+    },
+    "flood-drain": {
+      "path": "/images/scenes/flood-drain.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A wide stormwater drain being built beside a city street",
+      "alt_ta": "நகரச் சாலையோரம் அமைக்கப்படும் அகலமான மழைநீர் வடிகால்"
+    },
+    "sewage": {
+      "path": "/images/scenes/sewage.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Sewer pipes being laid in a marked trench beside manhole covers",
+      "alt_ta": "ஆய்வுக் குழிகளருகே குறியிடப்பட்ட அகழியில் பதிக்கப்படும் கழிவுநீர் குழாய்கள்"
+    },
+    "sea-wall": {
+      "path": "/images/scenes/sea-wall.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A rock seawall protecting a fishing village shoreline",
+      "alt_ta": "மீனவக் கிராமக் கரையைப் பாதுகாக்கும் பாறைக் கடற்கரைத் தடுப்பு"
+    },
+    "drinking-water": {
+      "path": "/images/scenes/drinking-water.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village water tank connected to a pipeline and public tap",
+      "alt_ta": "குழாய் மற்றும் பொதுக் குடிநீர்க் குழாயுடன் இணைக்கப்பட்ட கிராம நீர்த்தொட்டி"
+    },
+    "borewell": {
+      "path": "/images/scenes/borewell.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A borewell pump and pipe beside a village field",
+      "alt_ta": "கிராம வயலருகே ஆழ்துளைக் கிணற்றுப் பம்பும் குழாயும்"
+    },
+    "ro-water": {
+      "path": "/images/scenes/ro-water.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A water treatment plant with settling tanks and pipes",
+      "alt_ta": "தொட்டிகளும் குழாய்களும் கொண்ட குடிநீர் சுத்திகரிப்பு நிலையம்"
+    },
+    "toilet": {
+      "path": "/images/scenes/toilet.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A simple public toilet block with an overhead water tank",
+      "alt_ta": "மேல்நிலை நீர்த்தொட்டியுடன் கூடிய எளிய பொதுக் கழிப்பறை"
+    },
+    "solid-waste": {
+      "path": "/images/scenes/solid-waste.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Covered waste sorting sheds and collection carts in a clean yard",
+      "alt_ta": "சுத்தமான வளாகத்தில் மூடப்பட்ட கழிவு வகைப்படுத்தும் கூடங்களும் சேகரிப்பு வண்டிகளும்"
+    }
   }
 }
