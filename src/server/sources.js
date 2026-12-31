@@ -4,7 +4,9 @@ const DAY=86400000;
 // Next 00:01 IST, or some minutes later. Older years change rarely, so they are checked weekly or monthly.
 function nextNight(minutes=0){const d=new Date();d.setUTCHours(18,31+minutes,0,0);if(d.getTime()<=Date.now())d.setTime(d.getTime()+DAY);return d.toISOString()}
 // In January the year just ended is still being filled, so it is read nightly too.
-const nextDue=year=>year>=thisYear()||year===thisYear()-1&&todayIST().slice(5,7)==='01'?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
+// The year just ended counts as current through January: departments file December orders and Gazette issues late.
+const stillCurrent=year=>year>=thisYear()||year===thisYear()-1&&todayIST().slice(5,7)==='01';
+const nextDue=year=>stillCurrent(year)?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
 // Reuse the same job and its write allowance when the subject reader changes.
 const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=1;
@@ -128,7 +130,7 @@ async function storeCirculars(env,p){
 // The parts of the ordinary issues of one year, one issue at each step, newest first. The note keeps the place and, for each issue, its hash,
 // the parts stored and the parts left out. A later pass ends after four unchanged issues, unless a page could not be read before.
 async function readIssueParts(env,j){
-  const old=j.note?JSON.parse(j.note):{},seen=old.seen||{},[day,n]=old.at||[j.year+'-12-31',1e12],recent=j.year>=thisYear();
+  const old=j.note?JSON.parse(j.note):{},seen=old.seen||{},[day,n]=old.at||[j.year+'-12-31',1e12],recent=stillCurrent(j.year);
   const done=(at,same,bytes,more={})=>{const all=Object.values(seen),failed=all.some(x=>!x[0]),end=!at||same>=4&&!failed;
     return {bytes,listed:all.reduce((a,x)=>a+x[1]+x[2],0),stored:all.reduce((a,x)=>a+x[1],0),note:{seen,...(end?{}:{at,same})},due:end?(recent&&!failed?nextNight(20):later((failed?1:90)*DAY)):later(0),...more}};
   const issue=(await env.DB.prepare("SELECT n,issue,date,source FROM records WHERE grp='g' AND kind='ordinary' AND origin='gazette' AND date BETWEEN ?1 AND ?2 AND (date<?2 OR n<?3) ORDER BY date DESC,n DESC LIMIT 1").bind(j.year+'-01-01',day,n).first());

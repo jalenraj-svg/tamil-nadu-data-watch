@@ -142,3 +142,4 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 /* Long Tamil labels and words wrap instead of making a phone page scroll sideways. */
 .recordrow>div{min-width:0}.recordrow .tag{white-space:normal}
 @media(max-width:640px){.recordrow{grid-template-columns:35px minmax(0,1fr)}.recordrow .amount{white-space:normal}}
+.docicon{display:block;margin:14px auto;opacity:.4}
