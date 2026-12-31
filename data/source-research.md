@@ -173,3 +173,6 @@ The owner asked for every usable source to be added. The 220 contracts with firm
 - #50, from GitHub's runners: financedept, tnuhdb, cla, mrb (go_2025) and tcp (gos) timed out; tnarchives fails certificate checking. None is collected.
 - #48, circulars: the collector and its test exist but stay off until the address of the portal's circulars page is confirmed. The page could not be opened from here.
 - #148, cms.tn.gov.in: see the note on rate books above.
+
+## Wider research, 31 December 2026
+The full register with licence, access rules, limits and a ranked backlog is in `data/source-registry.json`. Read it before researching a source again.
