@@ -41,6 +41,63 @@ function citedDate(text){const s=String(text||''),n=s.match(/\b(\d{1,2})[.\/-](\
 const TOPICS=[['health','health',/health|hospital|medical|clinic|nurs/i,'Health','சுகாதாரம்'],['water','water',/water|drought|borewell|sewer|sewage|irrigation|dam\b|canal/i,'Water','நீர்'],['agriculture','water',/agri|farm|crop|fisher|dairy|animal husbandry|veterinar/i,'Agriculture','வேளாண்மை'],['education','education',/school|educat|college|universit|student|librar/i,'Education','கல்வி'],['transport','road',/transport|\bbus|metro|railway|\bports?\b|airport|harbour/i,'Transport','போக்குவரத்து'],['road','road',/road|highway|bridge/i,'Roads','சாலைகள்'],['housing','public',/housing|slum|house site|patta|land acquisition/i,'Housing and land','வீட்டுவசதி, நிலம்'],['energy','finance',/energy|electric|\bpower\b|solar|tneb|tangedco/i,'Energy','எரிசக்தி'],['environment','water',/environment|forest|climate|wildlife|pollution/i,'Environment','சுற்றுச்சூழல்'],['welfare','health',/welfare|pension|women|child|differently abled|social justice|adi dravidar/i,'Welfare','நலத்திட்டங்கள்'],['finance','finance',/\bfinance\b|\btax|\bgst\b|budget|borrowing|treasury|registration|\bloans?\b/i,'Finance','நிதி'],['works','road',/civil works|construction|building|municipal|corporations|improvement works/i,'Public works','பொதுப்பணிகள்'],['public','public',/./,'Public administration','பொது நிர்வாகம்']];
 // The subject decides. The department is used only when the subject gives no hint.
 const topicOf=r=>{const find=list=>TOPICS.find(t=>t[2].test(list.filter(Boolean).join(' ')||'.')),a=find([r.title,r.shortTitle,r.short_name,r.product_category]);return a[0]!=='public'?a:find([String(r.department||r.organisation||'').replace(/municipal administration and water supply/i,'municipal')])};
+// Kinds of work that have their own picture. The subject must name the thing; staff, court and law matters never match. The first match wins.
+const SCENES=[
+ ['street-light',/street ?lights?|high ?mast|LED (?:lamps?|lights?)/i],
+ ['cctv',/CCTV|surveillance camera/i],
+ ['road-bridge',/over ?bridge|fly ?over|road bridge|ROB\b|RUB\b/i],
+ ['bridge-repair',/(?:repair|rehabilitat|reconstruct|strengthen)\w*[^.]{0,40}bridge|bridge[^.]{0,30}repair/i],
+ ['bridge',/\bbridges?\b|culvert/i],
+ ['footpath',/foot ?path|pavement|pedestrian/i],
+ ['road-repair',/(?:repair|renewal|resurfac|strengthen|improv)\w*[^.]{0,60}roads?\b|roads?\b[^.]{0,40}(?:repair|strengthen|improv)\w*/i],
+ ['new-road',/(?:form|lay|construct|widen)\w*[^.]{0,60}roads?\b|bypass|four.?lan/i],
+ ['lake-desilting',/desilt\w*|(?:restor|rejuvenat)\w*[^.]{0,40}(?:lake|tank|pond|eri)\b/i],
+ ['canal',/canals?\b|channels? lining/i],
+ ['check-dam',/check ?dams?|anicut/i],
+ ['dam',/\bdams?\b|reservoir|sluice/i],
+ ['flood-drain',/storm ?water|flood (?:mitigat|protect)\w*/i],
+ ['sewage',/sewer\w*|sewage|septage|under ?ground drainage|UGD\b/i],
+ ['sea-wall',/sea ?wall|coastal (?:protect|erosion)\w*|groyne/i],
+ ['drinking-water',/drinking water|water supply|combined water/i],
+ ['borewell',/bore ?wells?|open wells?|hand ?pumps?/i],
+ ['ro-water',/RO plant|reverse osmosis|desalinat\w*/i],
+ ['toilet',/toilets?|sanitary complex|latrines?/i],
+ ['solid-waste',/solid waste|garbage|compost|bio.?mining/i],
+ ['crematorium',/cremat\w*|burial ground/i],
+ ['new-school',/(?:construct|new)\w*[^.]{0,50}(?:school|class ?rooms?)/i],
+ ['school-repair',/(?:repair|renovat)\w*[^.]{0,50}(?:school|class ?rooms?)/i],
+ ['smart-class',/smart class\w*|hi.?tech lab|computer lab/i],
+ ['college',/colleges?\b[^.]{0,40}(?:building|construct)|(?:building|construct)\w*[^.]{0,40}colleges?\b/i],
+ ['library',/librar(?:y|ies)/i],
+ ['hostel',/hostels?\b/i],
+ ['anganwadi',/anganwadi|child(?:ren)? cent(?:re|er)/i],
+ ['noon-meal',/noon meal|breakfast scheme|nutritious meal/i],
+ ['hospital',/(?:construct|building|block)\w*[^.]{0,50}hospital|hospital[^.]{0,40}(?:building|block)/i],
+ ['phc',/primary health|health (?:sub.?)?cent(?:re|er)/i],
+ ['medical-equipment',/(?:medical|hospital) equipments?|scan(?:ner)?\b|ventilator|dialysis/i],
+ ['ambulance',/ambulances?\b/i],
+ ['bus-stand',/bus (?:stand|terminus|shelter)s?/i],
+ ['new-buses',/(?:purchas|procur)\w*[^.]{0,40}\bbus(?:es)?\b|new bus(?:es)?\b/i],
+ ['metro',/metro rail/i],
+ ['railway',/railway (?:crossing|station|line)|level crossing/i],
+ ['fishing-harbour',/fishing harbour|fish landing/i],
+ ['market',/market (?:complex|building|shed)|daily market|shandy/i],
+ ['godown',/godowns?|storage (?:shed|facility)|paddy procurement/i],
+ ['ration-shop',/ration shop|fair price shop|public distribution shop/i],
+ ['housing',/(?:construct)\w*[^.]{0,50}(?:houses?\b|tenements?)|housing (?:units?|scheme)/i],
+ ['park',/\bparks?\b|play ?field/i],
+ ['sports',/stadium|sports (?:complex|ground|facility)/i],
+ ['community-hall',/community hall|marriage hall/i],
+ ['office-building',/(?:construct)\w*[^.]{0,60}(?:office|taluk|collectorate|court|police station|fire station)[^.]{0,20}building|(?:office|court) (?:complex|building)/i],
+ ['fire-station',/fire (?:station|tender|service)/i],
+ ['power-substation',/sub.?station|transformer/i],
+ ['solar',/solar/i],
+ ['tree-planting',/tree plant\w*|afforestation|green cover|mangrove/i],
+ ['farm-equipment',/farm (?:machinery|equipment)|agricultur\w* (?:machinery|implement)\w*|tractor|drip irrigation/i],
+ ['veterinary',/veterinary (?:hospital|dispensary|institution)|cattle shed/i],
+ ['tourism',/tourism|tourist (?:facility|facilities|amenit\w*)/i]];
+const NOT_WORK=/\b(posts?|posting|promotion|transfer|pay|salary|leave|retire\w*|court case|w\.?p\.?|contempt|amendment|rules|disciplinary|establishment|appointment|land acquisition)\b/i;
+function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>x[1].test(s))?.[0]||null}
 // Titles of address followed by a name. Such pages stay readable here but are kept out of search engines and rankings.
 const namesPerson=r=>/\b(Thiru|Tmt|Selvi|Mrs|Mr|Dr|Thirumathi)\b\.?\s*[A-Z]|திரு(மதி)?\.\s*\S/.test(r.title||'');
 // Priority announcements. The same published points apply to every record whichever government issued it; the party is never an input.
@@ -68,7 +125,7 @@ const CARD_LABELS={objective:['What it provides','என்ன வழங்க�
 let CARD_LOGO='';
 // A picture with a cheerful scene is not put on a record about a loss.
 const CARD_GRAVE=/drought|damage|flood|cyclone|loss\b|losses|death|died|deceased|suicide|disaster|calamit|pest|disease|compensation|வறட்சி|வெள்ள|புயல்|இறப்பு|சேதம்/i;
-function cardIllustration(list,r){const own=list?.records?.[r.id||r.tender_id],topic=list?.topics?.[topicOf(r)[0]],valid=x=>x?.path&&/^\/images\/(?:topics|records)\/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(x.path)&&!x.path.includes('..');return valid(own)&&own.rev===(r.rev||revision(r))?own:valid(topic)&&!(topic.mood==='bright'&&CARD_GRAVE.test(r.title||''))?topic:null}
+function cardIllustration(list,r){const own=list?.records?.[r.id||r.tender_id],topic=list?.topics?.[topicOf(r)[0]],scene=list?.scenes?.[sceneOf(r)],valid=x=>x?.path&&/^\/images\/(?:topics|records|scenes)\/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(x.path)&&!x.path.includes('..');return valid(own)&&own.rev===(r.rev||revision(r))?own:valid(scene)&&!CARD_GRAVE.test(r.title||'')?scene:valid(topic)&&!(topic.mood==='bright'&&CARD_GRAVE.test(r.title||''))?topic:null}
 function cardCalendarDay(value){const d=String(value||'').slice(0,10),n=new Date(d+'T00:00:00Z');return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(n.getTime())&&n.toISOString().slice(0,10)===d?d:null}
 function cardStory(r,ta){
   const raw=String(r.title||r.short_name||r.shortTitle||r.ref||''),dept=String(r.department||''),parts=raw.split(/\s+[–—-]\s+/);
