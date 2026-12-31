@@ -712,6 +712,27 @@
       "height": 675,
       "alt_en": "Desktop computers, printer and server cabinet in a clean room",
       "alt_ta": "சுத்தமான அறையில் கணினிகள், அச்சுப்பொறி மற்றும் சேவையகப் பெட்டி"
+    },
+    "printing": {
+      "path": "/images/scenes/printing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A printing press with a stack of blank paper sheets",
+      "alt_ta": "வெற்றுக் காகிதத் தாள்களின் அடுக்குடன் அச்சுப் பொறி"
+    },
+    "uniforms-textiles": {
+      "path": "/images/scenes/uniforms-textiles.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Folded uniforms, fabric, school bags and shoes on shelves",
+      "alt_ta": "அலமாரிகளில் மடித்து வைக்கப்பட்ட சீருடைகள், துணிகள், பள்ளிப் பைகள் மற்றும் காலணிகள்"
+    },
+    "medicines": {
+      "path": "/images/scenes/medicines.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Blank medicine cartons and bottles arranged on clean pharmacy shelves",
+      "alt_ta": "தூய்மையான மருந்தக அலமாரிகளில் அடுக்கப்பட்ட எழுத்தில்லாத மருந்துப் பெட்டிகளும் குப்பிகளும்"
     }
   }
 }
