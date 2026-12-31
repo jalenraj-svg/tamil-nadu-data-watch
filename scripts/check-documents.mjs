@@ -174,7 +174,7 @@ const indianDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10),file
 // One document. The pages are read one after another until all facts are found: most orders state them on the first page.
 async function compare(r,t,ask,work,texts){
   try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.rev===r.rev&&s.source===r.source)return checkDocument(r,s.text,t,s.pages)}catch{}
-  const pdf=await ask(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf');if(!pdf.ok)throw Object.assign(Error('HTTP '+pdf.status),{again:pdf.status>=500&&pdf.status!==503});
+  const pdf=await ask(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf?rev='+encodeURIComponent(r.rev));if(!pdf.ok)throw Object.assign(Error('HTTP '+pdf.status),{again:pdf.status>=500&&pdf.status!==503});
   if(pdf.body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
   const local=path.join(work,'d.pdf');fs.writeFileSync(local,pdf.body);
   // An order without a listed amount is read up to its eighth page: a second grant further on changes what the first one means.

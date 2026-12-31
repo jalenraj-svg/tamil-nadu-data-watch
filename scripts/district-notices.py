@@ -47,7 +47,13 @@ def main(target):
         except Exception as e: got = None; print(d, str(e)[:100])
         failed.append(d) if got is None else new.extend(got); time.sleep(1)
     notices = merge(old['notices'], new, today); print(len(new), 'on the sites,', len(notices), 'kept,', 'not read:', failed or 'none')
-    if notices != old['notices']: os.makedirs(os.path.dirname(target), exist_ok=True); open(target, 'w').write('{"notices":[\n' + ',\n'.join(json.dumps(n, ensure_ascii=False, separators=(',', ':')) for n in notices) + '\n]}\n')
+    previous = old.get('coverage', {})
+    coverage = {d: {'ok': d not in failed, 'last': previous.get(d, {}).get('last') if d in failed else today} for d in SITES}
+    if notices != old['notices'] or coverage != previous:
+        os.makedirs(os.path.dirname(target) or '.', exist_ok=True)
+        with open(target, 'w') as out:
+            out.write('{"coverage":' + json.dumps(coverage, separators=(',', ':')) + ',"notices":[\n')
+            out.write(',\n'.join(json.dumps(n, ensure_ascii=False, separators=(',', ':')) for n in notices) + '\n]}\n')
     if len(failed) > len(SITES) / 3: raise SystemExit('More than a third of the sites could not be read')
 
 if __name__ == '__main__':

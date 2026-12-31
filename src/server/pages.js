@@ -5,7 +5,7 @@ async function getRecord(env,id,related=true){
   let r=await find(id);if(!r){const a=await env.DB.prepare('SELECT id FROM aliases WHERE old_id=?').bind(id).first();if(a)r=await find(a.id)}
   if(r?.same_as)r=await find(r.same_as)||r;
   if(!r)return null;const out=shape(r,true);await withGazetteChecks(env,[out]);
-  if(related)out.verification={...await verificationOf(env,r),...(out.verification.facts?out.verification:{})};
+  if(related)out.verification={...await verificationOf(env,r),...(out.verification.facts||out.verification.status==='conflict'&&out.verification.fields?out.verification:{})};
   if(related){const [also,past]=(await env.DB.batch([env.DB.prepare('SELECT source,ref,title,date,origin,archive FROM record_sources WHERE record_id=? LIMIT 10').bind(r.id),env.DB.prepare('SELECT at,before FROM revisions WHERE record_id=? ORDER BY at DESC LIMIT 10').bind(r.id)])).map(x=>x.results);if(also.length)out.sources=also;if(past.length)out.revisions=past.map(x=>({at:x.at,before:JSON.parse(x.before)}))}
   if(related&&r.go_key){const {results}=await env.DB.prepare('SELECT * FROM records WHERE go_key=? AND n<>? AND same_as IS NULL LIMIT 20').bind(r.go_key,r.n).all();const same=results.filter(x=>sameDept(x.dept+' '+(x.go_ref||''),r.dept+' '+(r.go_ref||''))).slice(0,6).map(r=>shape(r));if(same.length)out.related=await withGazetteChecks(env,same)}
   return out;
@@ -56,7 +56,7 @@ async function deadlines(env,p){
   if(q){args.push(q);where.push('(instr(lower(title),lower(?'+args.length+'))>0 OR instr(lower(tender_id),lower(?'+args.length+'))>0)')}
   if(p.get('notices')==='1')where.push('notices>0');
   const limit=whole(p.get('limit'),1,50,20),offset=whole(p.get('offset'),0,20000,0),w=' WHERE '+where.join(' AND ');
-  const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+' LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,min(done_at) f FROM jobs WHERE name>='watch:' AND name<'watch;'")]);
-  return {count:total.results[0].c,updated:last.results[0].d,watchingSince:last.results[0].f,results:list.results.map(t=>({tender_id:t.tender_id,title:t.title,organisation:t.org,value_inr:t.value,published_at:t.published_at,closing_at:t.closing_at,first_closing_at:t.first_closing_at,deadline_changed_at:t.changed_at,notices:t.notices,...(t.outcome&&t.outcome!=='relisted'?{status:t.outcome,outcome_at:t.outcome_at}:{status:'live'})}))};
+  const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+',tender_id LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,(SELECT min(changed_at) FROM tender_watch) f FROM jobs WHERE name>='watch:' AND name<'watch;'")]);
+  return {count:total.results[0].c,updated:last.results[0].d,watchingSince:last.results[0].f,results:list.results.map(t=>({tender_id:t.tender_id,title:t.title,organisation:t.org,value_inr:t.value,published_at:t.published_at,closing_at:t.closing_at,first_closing_at:t.first_closing_at,deadline_changed_at:t.changed_at,notices:t.notices,...(t.outcome&&t.outcome!=='relisted'?{status:t.outcome,outcome_at:t.outcome_at}:{status:t.closing_at>now?'live':'closed'})}))};
 }
 async function deadlineHistory(env,id){try{const w=await env.DB.prepare('SELECT first_closing_at,closing_at,changed_at FROM tender_watch WHERE tender_id=? AND changed_at IS NOT NULL').bind(id).first();return w?{first:w.first_closing_at,current:w.closing_at,noticed:w.changed_at}:null}catch{return null}}

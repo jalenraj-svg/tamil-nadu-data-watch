@@ -6,6 +6,9 @@ import {merge,main} from '../scripts/merge-checks.mjs';
 const r=(id,on,s='official',x={})=>({id,rev:'1',on,s,...x});
 let m=merge([r('a','2026-12-28'),r('b','2026-12-28','unread')],[r('a','2026-12-28'),r('b','2026-12-28'),r('c','2026-12-27')]);assert.equal(m.added,2);assert.deepEqual(m.rows.map(x=>x.id+x.s),['aofficial','bofficial','cofficial']);
 assert.equal(merge([r('a','2026-12-29')],[r('a','2026-12-28','conflict')]).added,0);assert.equal(merge([r('a','2026-12-28','unread')],[r('a','2026-12-29')]).rows.length,1);
+for(const [a,b] of [['official','conflict'],['conflict','official']]){
+  assert.equal(merge([r('a','2026-12-28',a)],[r('a','2026-12-28',b)]).rows[0].s,'conflict');
+}
 const d=fs.mkdtempSync(os.tmpdir()+'/checks-'),log=console.log;console.log=()=>{};
 try{fs.mkdirSync(d+'/kept');assert.equal(main(d+'/none',d+'/pub'),0);fs.writeFileSync(d+'/kept/2026-12.json',JSON.stringify([r('a','2026-12-28')]));fs.writeFileSync(d+'/kept/notes.txt','x');assert.equal(main(d+'/kept',d+'/pub'),1);assert.equal(main(d+'/kept',d+'/pub'),0);
   const was=fs.readFileSync(d+'/pub/2026-12.json','utf8');fs.writeFileSync(d+'/kept/2026-12.json','{broken');assert.equal(main(d+'/kept',d+'/pub'),0);assert.equal(fs.readFileSync(d+'/pub/2026-12.json','utf8'),was)}finally{console.log=log;fs.rmSync(d,{recursive:true,force:true})}

@@ -71,12 +71,16 @@ async function storeChecks(env,rows){
   if(!rows.length)return 0;const old=new Map((await env.DB.prepare("SELECT r.* FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value").bind(JSON.stringify([...new Set(rows.map(r=>r.id))])).all()).results.map(r=>[r.id,r])),list=[];
   for(const {id,...c} of rows){
     const r=old.get(id);if(!r)continue;const k=(r.extra?JSON.parse(r.extra).check:null)||{},{at,...same}=k;
-    if(c.s==='unread'?k.on===c.on:JSON.stringify(same)===JSON.stringify(c))continue;
+    const current=shape(r,false,false).rev;
+    if(c.rev!==current)continue;
+    if(k.rev===current&&(k.on>c.on||k.on===c.on&&(
+      k.s==='conflict'&&c.s!=='conflict'||k.s!=='unread'&&c.s==='unread')))continue;
+    if(c.s==='unread'?k.rev===current&&k.on===c.on:JSON.stringify(same)===JSON.stringify(c))continue;
     if(c.s==='unread'){c.tries=(k.tries||0)+1;c.next=nextDay(c.on,Math.min(60,3*2**(c.tries-1)))}
     else if((r.changed_at||'').slice(0,10)>=nextDay(c.on,-1)&&shape(r,false,false).rev===c.rev)c.at=r.changed_at;
-    list.push({id,c})}
+    list.push({id,c,previous:r.extra?JSON.parse(r.extra).check||null:null})}
   if(!list.length)return 0;
-  return written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(records.extra,'{}'),'$.check',json(j.c)) FROM (SELECT value->>'id' id,value->'c' c FROM json_each(?1)) j WHERE records.id=j.id AND records.extra IS NOT json_set(coalesce(records.extra,'{}'),'$.check',json(j.c))").bind(JSON.stringify(list)).run())}
+  return written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(records.extra,'{}'),'$.check',json(j.c)) FROM (SELECT value->>'id' id,value->'c' c,value->>'previous' previous FROM json_each(?1)) j WHERE records.id=j.id AND json_extract(records.extra,'$.check') IS j.previous AND records.extra IS NOT json_set(coalesce(records.extra,'{}'),'$.check',json(j.c))").bind(JSON.stringify(list)).run())}
 // The same with the date of the last check and the differing facts, for a record's own page.
 async function verificationOf(env,r){let q=null;try{q=await env.DB.prepare('SELECT checked_at,result FROM verify_queue WHERE record_id=?').bind(r.id).first()}catch(e){if(!noSchema(e))throw e}return verification(r,q)}
 // 0 priority announcements, 1 large amounts and conflicts, 2 awards, 3 the rest. The party in office is never an input.

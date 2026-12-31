@@ -32,13 +32,13 @@ jobs:
       - id: today
         run: node --no-warnings scripts/check-documents.mjs waiting >> "$GITHUB_OUTPUT" || true
       - id: go
-        if: github.event_name != 'schedule' || steps.today.outputs.waiting != '0'
+        # Gazette has its own queue. Priority reads run on the first scheduled slot even on an idle G.O. day.
         run: sudo apt-get update -q && sudo apt-get install -yq poppler-utils tesseract-ocr tesseract-ocr-tam tesseract-ocr-osd
-      - if: steps.go.outcome == 'success' && (github.event_name != 'schedule' || steps.today.outputs.made == '0')
+      - if: steps.go.outcome == 'success' && (github.event_name != 'schedule' || github.event.schedule == '23 20 * * *')
         run: node scripts/read-documents.mjs
         continue-on-error: true
       # A failure here must not lose the text saved above.
-      - if: steps.go.outcome == 'success'
+      - if: steps.go.outcome == 'success' && (github.event_name != 'schedule' || steps.today.outputs.waiting != '0')
         run: node --no-warnings scripts/check-documents.mjs 2400
         env: { CHECK_MINUTES: "40" }
         continue-on-error: true

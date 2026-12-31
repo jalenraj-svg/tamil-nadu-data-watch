@@ -64,21 +64,31 @@ function checkStory(raw,pages,record){
   return {story:title&&numbers.length+points.length>=3?{title,...(subtitle?{subtitle}:{}),...(status&&approvalStated(status,text)?{status}:{}),numbers:numbers.slice(0,4),tables:tables.slice(0,2),points}:null,wrong}}
 async function askReader(env,messages){const r=await env.AI.run(READER,{messages,max_tokens:4000,temperature:.1,response_format:{type:'json_object'},chat_template_kwargs:{enable_thinking:false}}),text=str(r?.choices?.[0]?.message?.content??r?.response).replace(/^```(?:json)?|```$/g,'').trim();let raw=null;try{raw=JSON.parse(text)}catch{}return {raw,text,units:Number(r?.usage?.neurons)||60}}
 // One order: read, checked, and read once more only when something did not hold.
-async function readOrder(env,pages,record){
+async function readOrder(env,pages,record,askModel=messages=>askReader(env,messages)){
   const said=orderText(pages);if(said.length<300)return {story:null,units:0,why:'too little text'};
-  const ask=[{role:'system',content:READER_RULES},{role:'user',content:said}],a=await askReader(env,ask);let best=a.raw?checkStory(a.raw,pages,record):{story:null,wrong:['The reply was not one JSON object.']},units=a.units;
-  if(best.wrong.length){const b=await askReader(env,[...ask,{role:'assistant',content:a.text.slice(0,6000)},{role:'user',content:'Correct this and reply with the whole JSON object again:\n'+best.wrong.join('\n')}]),c=b.raw&&checkStory(b.raw,pages,record);units+=b.units;
+  const ask=[{role:'system',content:READER_RULES},{role:'user',content:said}],a=await askModel(ask);let best=a.raw?checkStory(a.raw,pages,record):{story:null,wrong:['The reply was not one JSON object.']},units=a.units;
+  if(best.wrong.length){const b=await askModel([...ask,{role:'assistant',content:a.text.slice(0,6000)},{role:'user',content:'Correct this and reply with the whole JSON object again:\n'+best.wrong.join('\n')}]),c=b.raw&&checkStory(b.raw,pages,record);units+=b.units;
     if(c?.story&&(!best.story||c.wrong.length<=best.wrong.length))best=c}
   return {story:best.story,units,why:best.story?'':best.wrong[0]?.slice(0,120)||'nothing could be proved'}}
 // The texts published by the Documents workflow (public/read), two in each run. "units" is the free allowance used today; it starts again at 05:30 IST.
 JOBS.read=async function(env,j){
   const old=j.note?JSON.parse(j.note):{},day=new Date().toISOString().slice(0,10),note={day,units:old.day===day?old.units:0,made:old.made||0,none:old.none||0};
-  if(!env.AI||note.units>=READ_UNITS)return {bytes:1000,same:true,due:later(3600000)};
+  if(!env.AI||note.units+60>READ_UNITS)return {bytes:1000,same:true,due:later(3600000)};
   const list=JSON.parse(await readAsset(env,'/read/index.json')||'[]');if(!list.length)return {bytes:1000,same:true,due:later(3600000)};
   const {results}=await env.DB.prepare("SELECT r.*,v.key k FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value->>'id' WHERE json_extract(r.extra,'$.story.of') IS NOT v.value->>'hash'||'"+STORY_RULES+"' AND json_extract(r.extra,'$.story.partner') IS NULL ORDER BY v.key LIMIT 2").bind(JSON.stringify(list)).all();
   if(!results.length)return {bytes:20000,same:true,due:later(3600000)};
-  let writes=0;for(const r of results){const item=list[r.k],doc=JSON.parse(await readAsset(env,'/read/'+item.file)||'null'),base=shape(r,false,false);const old=r.extra?JSON.parse(r.extra).story:null;let s={story:null,units:0,why:'the record or its link has changed'};
-    if(doc&&doc.id===r.id&&doc.source===r.source)s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,base);note.units+=s.units;if(!old)s.story?note.made++:note.none++;
+  let writes=0;
+  const askModel=async messages=>{
+    if(note.units+60>READ_UNITS)throw Error('Reader allowance reserved until next UTC day');
+    const reply=await askReader(env,messages);
+    // Persist each successful call before attempting a second pass or another document.
+    note.units+=Math.ceil(reply.units);
+    writes+=written(await env.DB.prepare('UPDATE jobs SET note=?1 WHERE name=?2').bind(JSON.stringify(note),j.name).run());
+    return reply;
+  };
+  for(const r of results){const item=list[r.k],doc=JSON.parse(await readAsset(env,'/read/'+item.file)||'null'),base=shape(r,false,false);const old=r.extra?JSON.parse(r.extra).story:null;let s={story:null,units:0,why:'the record or its link has changed'};
+    if(!doc||!Array.isArray(doc.pages))throw Error('Reading asset unavailable; retry later');
+    if(doc.id===r.id&&doc.source===r.source)s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,base,askModel);if(!old)s.story?note.made++:note.none++;
     const kept={...(s.story?{by:READER_NAME,ocr:doc.pages.some(p=>p.method==='ocr'),...s.story}:{none:s.why}),of:item.hash+STORY_RULES,on:todayIST(),rev:base.rev};
-    writes+=written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.story',json(?1)) WHERE n=?2").bind(JSON.stringify(kept),r.n).run());if(note.units>=READ_UNITS)break}
-  note.units=Math.round(note.units);return {bytes:50000,listed:list.length,stored:note.made,writes,note,due:note.units>=READ_UNITS?later(3600000):later(0)}};
+    writes+=written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.story',json(?1)) WHERE n=?2").bind(JSON.stringify(kept),r.n).run());if(note.units+60>READ_UNITS)break}
+  note.units=Math.round(note.units);return {bytes:50000,listed:list.length,stored:note.made,writes,note,due:note.units+60>READ_UNITS?later(3600000):later(0)}};

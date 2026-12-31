@@ -35,7 +35,9 @@ const govYear=(gov,y,yearOnly)=>!gov||govRanges(gov).some(([a,b])=>yearOnly?y>=a
 function dateRange(){const y=$('#year').value,m=$('#month').value;if(!y)return ['',''];if(!m)return [y+'-01-01',y+'-12-31'];return [y+'-'+m+'-01',y+'-'+m+'-'+new Date(Date.UTC(+y,+m,0)).getUTCDate()]}
 // Address of the current list, so that a search can be shared, bookmarked and reopened.
 const FIELDS={q:'query',gov:'gov',dept:'department',org:'org',bidder:'bidder',status:'status',month:'month',year:'year',kind:'kind',district:'district',sector:'sector'};
-function listUrl(view){const p=new URLSearchParams({view});for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=el.value.trim(),hidden=el.closest('.field,label').hidden;if(v&&!hidden&&!(k==='status'&&view==='awards'))p.set(k,v)}if(view==='deadlines')p.set('show',showMode||'open');if(page)p.set('page',page+1);return '/?'+p}
+function listUrl(view){const p=new URLSearchParams({view});for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=el.value.trim(),hidden=el.closest('.field,label').hidden;if(v&&!hidden&&!(k==='status'&&view==='awards'))p.set(k,v)}if(view==='deadlines')p.set('show',showMode||'open');if(page)p.set('page',page+1);
+  if(view==='tenders'&&page&&cursors[page]&&cursorFor===request(view,pageSize,0))p.set('cursor',cursors[page]);
+  return '/?'+p}
 // Kinds inside one collection, by the names already used on the records.
 const KINDS={gos:['go','letter','cited'],gazette:['extraordinary','ordinary','part'],documents:['act','policy','budget','charter','audit']};
 const kindLabel=k=>k==='extraordinary'?tr('Extraordinary Gazette','சிறப்பு அரசிதழ்'):k==='ordinary'?tr('Ordinary Gazette','வழக்கமான அரசிதழ்'):k==='part'?tr('Part of an ordinary issue','வழக்கமான அரசிதழின் பகுதி'):statusText({recordType:k,documentRecord:KINDS.documents.includes(k)});

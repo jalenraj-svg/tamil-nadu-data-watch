@@ -7,7 +7,7 @@ async function recordCounts(env,working,fresh){
     env.DB.prepare("SELECT * FROM (WITH g AS MATERIALIZED (SELECT grp,kind,dept,CAST(substr(date,1,4) AS INTEGER) y,count(*) c FROM records WHERE same_as IS NULL GROUP BY 1,2,3,4) SELECT 1 years,grp,kind name,y,sum(c) c,NULL order_c,NULL first_y,NULL last_y FROM g GROUP BY grp,kind,y UNION ALL SELECT 0,grp,dept,NULL,sum(c),sum(CASE WHEN grp='o' AND kind IN ('go','letter','cited') THEN c ELSE 0 END),min(CASE WHEN grp='o' AND kind IN ('go','letter','cited') AND y>0 THEN y END),max(CASE WHEN grp='o' AND kind IN ('go','letter','cited') AND y>0 THEN y END) FROM g GROUP BY grp,dept) ORDER BY years DESC,c DESC LIMIT 4000"),
     env.DB.prepare("SELECT count(*) c,sum(changed_at IS NOT NULL) changed,min(first_closing_at) f FROM tender_watch")])).map(r=>r.results);
   const byYear=counted.filter(r=>r.years),variants={o:{},g:{},d:{}},totals={o:{},g:{},d:{}},yearsList={o:[],g:[],d:[]},orderStats=new Map();
-  for(const r of byYear)if(r.y>1900&&!yearsList[r.grp].includes(r.y))yearsList[r.grp].push(r.y);for(const l of Object.values(yearsList))l.sort((a,b)=>b-a);
+  for(const r of byYear)if(r.y>=1800&&!yearsList[r.grp].includes(r.y))yearsList[r.grp].push(r.y);for(const l of Object.values(yearsList))l.sort((a,b)=>b-a);
   for(const d of counted)if(!d.years){const name=canonDept(d.name);(variants[d.grp][name]??=[]).push(d.name);totals[d.grp][name]=(totals[d.grp][name]||0)+d.c;
     if(d.grp==='o'&&d.order_c>0){const o=orderStats.get(name)||{dept:name,count:0,from:null,to:null};o.count+=d.order_c;if(d.first_y!=null)o.from=o.from==null?d.first_y:Math.min(o.from,d.first_y);if(d.last_y!=null)o.to=o.to==null?d.last_y:Math.max(o.to,d.last_y);orderStats.set(name,o)}}
   await writeCache(env,'deptmap',variants,true);
@@ -77,6 +77,11 @@ function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.
     delete x.check;delete x.story;
     r={...r,amount:said.amount,amb:null};
   }
+  if(x.review){
+    for(const key of ['short','summary','titleTa','summaryTa','metric','metricTa','facts','doc','docRef'])delete x[key];
+    const rev=revision({...r,department:canonDept(r.dept),source:noFile?r.archive:r.source});
+    if(x.review.rev===rev)Object.assign(x,x.review.data);
+  }
   const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:r.amount??null,...(r.amb?{amountAmbiguous:true}:{}),...(kind?{amountKind:kind}:{}),source:noFile?r.archive:r.source,...(noFile?{noFile:true}:{}),archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin,verification:verification(r)};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc}else if(x.facts)out.read=true;out.rev=revision(out);
   // What the model read in the PDF and the document's text proved. It belongs to one version of the record only.
   // A reading a contributor sent is public only after the site has checked it against its own copy of the document ("checked").
@@ -91,5 +96,8 @@ function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.
     if(r.kind==='go'&&r.amb&&out.amount==null&&officialLink(r.source)){
       const a=subjectFinancial(r.title);if(a&&out.verification.status!=='conflict'){out.indexAmount=null;out.amount=a.primary.value;out.amountKind=a.primary.kind;delete out.amountAmbiguous;out.amountBreakdown={source:'source_subject',items:a.items};out.rev=revision(out)}
     }
+  }
+  if(x.dateConflict||x.revisedAmount&&out.verification.status!=='official'){
+    out.verification={...out.verification,status:'conflict',fields:[x.dateConflict?'date':'amount']};
   }
   if(out.verification.listRef)out.ref=x.docRef;const fresh=newUntil(r);if(fresh)out.newUntil=fresh;return out}

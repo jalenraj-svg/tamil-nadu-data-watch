@@ -2,6 +2,9 @@
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
+// These portal pages and nightly jobs describe December 2026 in India.
+import {mock} from 'node:test';
+mock.timers.enable({apis:['Date'],now:Date.parse('2026-12-30T12:01:00Z')});
 const open=files=>{const s=new DatabaseSync(':memory:');for(const f of files)s.exec(fs.readFileSync('drizzle/'+f+'.sql','utf8'));return s};
 const d1=sql=>{const stmt=(q,args=[])=>({bind:(...a)=>stmt(q,a),async run(){const s=sql.prepare(q),n=()=>sql.prepare('SELECT total_changes() c').get().c,b=n(),read=/^\s*(SELECT|WITH)/i.test(q),results=read?s.all(...args):(s.run(...args),[]);return {results,meta:{rows_written:n()-b}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});return {prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}}};
 const sql=open(['0000_cache','0001_corrections','0002_records','0003_change_dates','0004_integrity','0005_tender_outcome']),priv=open(['0001_corrections']);
@@ -14,7 +17,7 @@ const get=async(path,opts)=>worker.fetch(new Request('https://site.test'+path,op
 const one=(q,...a)=>sql.prepare(q).get(...a),count=(w='1')=>one('SELECT count(*) c FROM records WHERE '+w).c,again=w=>sql.exec("UPDATE jobs SET due='2000-01-01'"+(w?' WHERE '+w:''));
 const go=(date,ref,title,file)=>`<div class="row go-list"><p class="Day"><center><b>${date}</b></center></p><h4 class="event-name"><a target='_blank' href='${file?'https://cms.tn.gov.in/cms_migrated/document/GO/'+file:''}'>${ref}</a></h4><p class="event-detail">
  ${title}<a href="x"><img src="pdf_img.png"></a></p></div>`;
-const page=(rows,years=[])=>'<div class="swiper">News</div>'+rows.join('')+years.map(y=>`<a href='go.php?dep_id=Ng==&year=${btoa(String(y))}'>`).join('');
+const page=(rows,years=[])=>(rows.length?'':'No Data Found for current Year')+'<div class="swiper">News</div>'+rows.join('')+years.map(y=>`<a href='go.php?dep_id=Ng==&year=${btoa(String(y))}'>`).join('');
 let ctax=[go('28-10-2026','G.O.(Ms) No.164','Model Registration Hubs &amp; sanction of Rs. 5 crore','ctax_e_164_2026.pdf'),go('02-01-2026','G.O.(Ms) No.2','Second order','ctax_e_2_2026.pdf'),go('02-01-2026','G.O.(Ms) No.2','Second order','ctax_e_2_2026.pdf'),go('01-01-2026','G.O.(Ms) No.1','First order, same file','ctax_e_2_2026.pdf'),
  go('05-03-2026','G.O.(Ms).No.30','Constitution of advisory committee for stamp duty','a30.pdf'),go('05-03-2026','GO (Ms) No. 030','Constitution of the advisory committee for stamp duty - Orders','b30.pdf'),go('06-03-2026','G.O.(Ms).No.31','Constitution of advisory committee for stamp duty','a31.pdf'),
  go('07-03-2026','G.O.(D) No.9','Lease of godown space at Madurai','d9.pdf'),go('07-03-2026','G.O.(D) No.9','Retirement benefits revised pension scale','d9x.pdf'),go('','G.O. 9','No date','x.pdf')];
@@ -78,7 +81,7 @@ closing='2999-02-05T15:00:00';again("name='watch:0'");await tick();d=await (awai
 {sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin,amount) VALUES('fix1','o','go','G.O.(Ms) No.9001','Finance','Sanction of Rs.109.75 crore - Orders','2019-01-02','s','a','portal',109)");again("kind='recheck'");sql.exec("UPDATE jobs SET note=NULL WHERE kind='recheck'");for(let i=0;i<4;i++)await tick();
  assert.equal(one("SELECT amount a FROM records WHERE id='fix1'").a,1097500000);assert.ok(one("SELECT due d FROM jobs WHERE kind='recheck'").d>'2030');sql.exec("DELETE FROM records WHERE id='fix1'")}
 // The daily write budget holds back older years but not current ones.
-sql.exec("UPDATE source_cache SET body='{\"day\":\"'||date('now')||'\",\"n\":1050000}' WHERE name='writes'");sql.exec("UPDATE jobs SET due='2000-01-01',done_at=NULL");await tick();
+sql.exec("UPDATE source_cache SET body='{\"day\":\"2026-12-30\",\"n\":1050000}' WHERE name='writes'");sql.exec("UPDATE jobs SET due='2000-01-01',done_at=NULL");await tick();
 assert.ok(one("SELECT count(*) c FROM jobs WHERE prio=0 AND done_at IS NOT NULL").c>0);assert.equal(one("SELECT count(*) c FROM jobs WHERE kind IN ('go','docs') AND prio>0 AND done_at IS NOT NULL").c,0);
 // Pages continue from the last record without gaps or repeats.
 const all=[];let cur='';for(let i=0;i<60;i++){const x=await search('group=orders&limit=3'+(cur?'&cursor='+cur:''));all.push(...x.results.map(r=>r.id));cur=x.cursor;if(!cur)break}
@@ -123,7 +126,7 @@ const homeNow=await (await get('/api/home')).json(),yearsOf=g=>sql.prepare("SELE
 assert.equal(homeNow.total,count('same_as IS NULL'));assert.deepEqual(homeNow.yearsList,{o:yearsOf('o'),g:yearsOf('g'),d:yearsOf('d')});assert.ok(homeNow.yearsList.o.length>1);
 // While the backfill is paused, waiting lists are looked through once in some minutes, not each minute; when allowed again, they go on at once.
 sql.exec("UPDATE jobs SET due='2000-01-01' WHERE prio>0 AND kind IN ('go','docs')");sql.exec("UPDATE jobs SET due='2999' WHERE NOT(prio>0 AND kind IN ('go','docs'))");
-sql.exec("INSERT INTO source_cache VALUES('writes','{\"day\":\"'||date('now')||'\",\"n\":1050000}','x') ON CONFLICT(name) DO UPDATE SET body=excluded.body");seen.length=0;for(let i=0;i<5;i++)await tick();
+sql.exec("INSERT INTO source_cache VALUES('writes','{\"day\":\"2026-12-30\",\"n\":1050000}','x') ON CONFLICT(name) DO UPDATE SET body=excluded.body");seen.length=0;for(let i=0;i<5;i++)await tick();
 assert.equal(times('row_number()'),1);assert.equal(times('SELECT * FROM jobs'),0);const left=()=>one("SELECT count(*) c FROM jobs WHERE due='2000-01-01'").c,waitingLists=left();assert.ok(waitingLists>5);
 sql.exec("UPDATE source_cache SET body=json_set(body,'$.n',0) WHERE name='writes'");await tick();assert.ok(left()<waitingLists,'the backfill goes on when allowed');
 seen.length=0;for(let i=0;i<200&&left();i++)await tick();assert.equal(left(),0,'every waiting list is reached');assert.ok(times('row_number()')<=30);

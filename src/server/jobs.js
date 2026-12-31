@@ -21,18 +21,38 @@ const JOBS={
   async plan(env){const y=thisYear(),fy=Number(todayIST().slice(5,7))>=4?y:y-1,now=new Date().toISOString(),rows=[];for(let f=fy;f>=DOCS_FIRST_YEAR;f--)for(const d of Object.keys(DEPTS))rows.push(['docs:'+d+':'+f,'docs',d,DEPTS[d],f,4,now]);return {bytes:500000,listed:rows.length,stored:rows.length,writes:await addJobs(env,rows),due:later(30*DAY)}},
   // Reviewed wording and document facts published with the site as notes/YYYY-MM.json.
   async notes(env,j){
-    const res=await env.ASSETS.fetch(new Request('https://assets.local/notes/'+j.part+'.json'));if(res.status===404)return {bytes:1000,same:true,due:later(3*3600000)};const text=await res.text(),hash=await digest(text);if(hash===j.hash)return {bytes:1000,same:true,due:later(3*3600000)};
-    const list=JSON.parse(text),rows=Object.entries(list).map(([id,note])=>({id,note:JSON.stringify(note)}));
-    const w=written(await env.DB.prepare("UPDATE records SET extra=json_patch(coalesce(extra,'{}'),j.note) FROM (SELECT value->>'id' id,value->>'note' note FROM json_each(?1)) j WHERE records.id=j.id AND json_patch(coalesce(records.extra,'{}'),j.note) IS NOT records.extra").bind(JSON.stringify(rows)).run());
-    return {bytes:50000,listed:rows.length,stored:rows.length,hash,writes:w,due:later(3*3600000)};
+    const due=later(3*3600000),res=await env.ASSETS.fetch(new Request('https://assets.local/notes/'+j.part+'.json'));
+    if(res.status===404)return {bytes:1000,same:true,due};
+    if(!res.ok)throw Error('Notes HTTP '+res.status);
+    const text=await res.text(),hash=await digest('reviews-v2:'+text),old=JSON.parse(j.note||'{}');
+    if(hash===j.hash&&!old.missing?.length)return {bytes:1000,same:true,due};
+    const list=JSON.parse(text),ids=Object.keys(list),pending=hash===j.hash?old.missing:ids;
+    const {results}=await env.DB.prepare('SELECT * FROM records WHERE id IN (SELECT value FROM json_each(?1))').bind(JSON.stringify(pending)).all();
+    const missing=new Set(pending),updates=[];
+    for(const r of results){
+      missing.delete(r.id);
+      const data=list[r.id],prev=JSON.parse(r.extra||'{}').review;
+      // An unrelated edit to the month must never certify an unchanged note against a new revision.
+      if(prev&&JSON.stringify(prev.data)===JSON.stringify(data))continue;
+      updates.push({id:r.id,review:{data,rev:data.rev||shape(r,false,false).rev}});
+    }
+    const writes=updates.length?written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.review',json(j.review)) FROM (SELECT value->>'id' id,value->'review' review FROM json_each(?1)) j WHERE records.id=j.id").bind(JSON.stringify(updates)).run()):0;
+    return {bytes:text.length,listed:ids.length,stored:ids.length-missing.size,hash,writes,due,note:{missing:[...missing]}};
   },
-  // Comparisons made by the Documents workflow, and once a day the list of the next documents to compare.
+  // Walk each changed file by position. Recovered older comparisons can occur anywhere in it.
   async checks(env,j){
-    const old=j.note?JSON.parse(j.note):{},today=todayIST(),current=j.part===today.slice(0,7),due=[later(3*3600000),nextNight(30)].sort()[0],res=await env.ASSETS.fetch(new Request('https://assets.local/checks/'+j.part+'.json')),text=res.ok?await res.text():'[]',hash=await digest(text),fresh=hash!==j.hash;
-    let w=0,rows=[];if(fresh){rows=JSON.parse(text).filter(r=>r.on>=(old.last||''));w=await storeChecks(env,rows)}
-    const list=current&&(old.day!==today||w>0);if(list){await writeCache(env,'to_check',{day:today,results:await documentsToCheck(env)});w++}
-    if(!fresh&&!list)return {bytes:1000,same:true,due};
-    return {bytes:50000,listed:rows.length,stored:rows.length,hash,writes:w,note:{day:list?today:old.day,last:rows.reduce((a,r)=>r.on>a?r.on:a,old.last||'')},due};
+    const old=JSON.parse(j.note||'{}'),today=todayIST(),current=j.part===today.slice(0,7);
+    const due=[later(3*3600000),nextNight(30)].sort()[0],res=await env.ASSETS.fetch(new Request('https://assets.local/checks/'+j.part+'.json'));
+    if(!res.ok&&res.status!==404)throw Error('Checks HTTP '+res.status);
+    const text=res.ok?await res.text():'[]',hash=await digest('checks-v2:'+text);
+    const start=hash===j.hash?old.next||0:0,fresh=hash!==j.hash||start>0;
+    const rows=fresh?JSON.parse(text):[],batch=rows.slice(start,start+200);
+    const applied=await storeChecks(env,batch),next=start+batch.length<rows.length?start+batch.length:0;
+    const refresh=current&&(old.day!==today||applied>0);
+    if(refresh)await writeCache(env,'to_check',{day:today,results:await documentsToCheck(env)});
+    if(!fresh&&!refresh)return {bytes:1000,same:true,due};
+    const stored=fresh?(start?j.stored||0:0)+applied:j.stored||0;
+    return {bytes:text.length,listed:fresh?rows.length:j.listed||0,stored,hash,writes:applied+Number(refresh),note:{day:refresh?today:old.day,next},due:next?later(0):due};
   },
   // Twenty random source links a day. Only a clear "not found" counts as broken; a slow server does not.
   async links(env){
@@ -63,14 +83,17 @@ const JOBS={
     return {bytes:html.length*1.5,...await storeCirculars(env,p),due:later(7*DAY)};
   },
   async go(env,j){
-    const html=await (await fetchSource(goPage(j.part,j.year),12000)).text(),from=html.indexOf('go-list'),hash=await digest(html.slice(Math.max(0,from)));
+    const html=await (await fetchSource(goPage(j.part,j.year),12000)).text(),from=html.indexOf('go-list'),hash=await digest('portal-v2:'+html.slice(Math.max(0,from)));
     if(from<0&&j.stored)throw Error('Official list came back empty; earlier records kept');
     if(hash===j.hash)return {bytes:html.length,same:true};
-    const p=parseGoPage(html,j.part,j.year),stats=await storeRecords(env,p.records);let writes=stats.writes;
+    const p=parseGoPage(html,j.part,j.year);
+    if(!p.records.length&&(j.stored||p.listed||!/No Data Found for current Year/i.test(html)))throw Error('Official list empty or unreadable; earlier records kept');
+    if(!p.skipped)for(const r of p.records)r.completeList=true;
+    const stats=await storeRecords(env,p.records);let writes=stats.writes;
     const known=p.years.filter(y=>y!==j.year&&y<=thisYear());if(known.length)writes+=await addJobs(env,known.map(y=>['go:'+j.part+':'+y,'go',j.part,j.label,y,1,new Date().toISOString()]));
-    // An empty page that links to no year may be a changed layout: it is not called an empty list.
-    const note={...(p.skipped||p.repeated?{skipped:p.skipped,repeated:p.repeated}:{}),...(p.listed||p.years.length?{}:{unconfirmed:true})};
-    return {bytes:html.length*1.5,stats,writes,listed:p.listed,stored:p.records.length,hash,note:Object.keys(note).length?note:null};
+    // Revisit partially readable pages, including dates which may become valid later.
+    const note=p.skipped||p.repeated?{skipped:p.skipped,repeated:p.repeated}:null;
+    return {bytes:html.length*1.5,stats,writes,listed:p.listed,stored:p.records.length,hash:p.skipped?null:hash,note};
   },
   async gazette(env,j){
     const extra=j.kind==='extraordinary',url=yearUrl(extra?GAZETTE:ORDINARY,j.year),html=await (await fetchSource(url,20000)).text(),hash=await digest(html);
@@ -90,9 +113,12 @@ const JOBS={
   async watch(env,j){
     const p=new URLSearchParams({status:'live',sort:'closing_asc',limit:'100',offset:String(Number(j.part)*100)}),d=await (await fetchSource(TENDER_API+'/tenders?'+p,28000)).json();if(!Array.isArray(d.results))throw Error('Invalid archive response');
     const rows=d.results.filter(t=>/^[a-zA-Z0-9_-]{1,100}$/.test(t.tender_id)&&t.closing_at).map(t=>({id:t.tender_id,t:str(t.short_name||t.title).slice(0,300),o:t.organisation||null,v:t.value_inr??null,p:t.published_at||null,c:t.closing_at,n:t.corrigendum_count??t.corrigenda?.length??0}));
-    let writes=rows.length?written(await env.DB.prepare("INSERT INTO tender_watch(tender_id,title,org,value,published_at,closing_at,first_closing_at,notices) SELECT value->>'id',value->>'t',value->>'o',value->>'v',value->>'p',value->>'c',value->>'c',value->>'n' FROM json_each(?1) WHERE true ON CONFLICT(tender_id) DO UPDATE SET changed_at=CASE WHEN closing_at<>excluded.closing_at THEN ?2 ELSE changed_at END,closing_at=excluded.closing_at,notices=excluded.notices,title=excluded.title,value=excluded.value WHERE closing_at<>excluded.closing_at OR notices IS NOT excluded.notices").bind(JSON.stringify(rows),new Date().toISOString()).run()):0;
+    let writes=rows.length?written(await env.DB.prepare("INSERT INTO tender_watch(tender_id,title,org,value,published_at,closing_at,first_closing_at,notices) SELECT value->>'id',value->>'t',value->>'o',value->>'v',value->>'p',value->>'c',value->>'c',value->>'n' FROM json_each(?1) WHERE true ON CONFLICT(tender_id) DO UPDATE SET changed_at=CASE WHEN closing_at<>excluded.closing_at THEN ?2 ELSE changed_at END,closing_at=excluded.closing_at,notices=excluded.notices,title=excluded.title,value=excluded.value,org=excluded.org,published_at=excluded.published_at WHERE closing_at<>excluded.closing_at OR notices IS NOT excluded.notices OR title IS NOT excluded.title OR value IS NOT excluded.value OR org IS NOT excluded.org OR published_at IS NOT excluded.published_at").bind(JSON.stringify(rows),new Date().toISOString()).run()):0;
     // Open again after a cancellation: the earlier date is kept, the tender counts as open. Not possible before migration 0005.
     if(rows.length)try{writes+=written(await env.DB.prepare("UPDATE tender_watch SET outcome='relisted' WHERE outcome IN ('cancelled','awarded') AND tender_id IN (SELECT value->>'id' FROM json_each(?1))").bind(JSON.stringify(rows.map(r=>({id:r.id})))).run())}catch(e){if(!/no such column/i.test(e.message))throw e}
+    // Continue one page at a time under the same queue budget, even above the initial seed.
+    const next=Number(j.part)+1;
+    if(next>=WATCH_PAGES&&next*100<d.count&&rows.length)writes+=await addJobs(env,[['watch:'+next,'watch',String(next),null,null,1,new Date().toISOString()]]);
     return {bytes:300000,writes,listed:d.count,stored:rows.length};
   },
   // What the archive says became of watched tenders, 100 at a time by month of invitation. A tender costs one write when its outcome
