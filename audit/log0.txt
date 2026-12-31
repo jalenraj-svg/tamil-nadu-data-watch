@@ -1,0 +1,16 @@
+unique links 13970
+0 3493 {'ok': 1}
+250 3493 {'ok': 250, 'missing': 1}
+500 3493 {'ok': 497, 'missing': 4}
+750 3493 {'ok': 697, 'missing': 54}
+1000 3493 {'ok': 943, 'missing': 58}
+1250 3493 {'ok': 1186, 'missing': 64, 'no-answer': 1}
+1500 3493 {'ok': 1431, 'missing': 69, 'no-answer': 1}
+1750 3493 {'ok': 1674, 'missing': 76, 'no-answer': 1}
+2000 3493 {'ok': 1924, 'missing': 76, 'no-answer': 1}
+2250 3493 {'ok': 2170, 'missing': 80, 'no-answer': 1}
+2500 3493 {'ok': 2419, 'missing': 81, 'no-answer': 1}
+2750 3493 {'ok': 2667, 'missing': 83, 'no-answer': 1}
+3000 3493 {'ok': 2916, 'missing': 84, 'no-answer': 1}
+3250 3493 {'ok': 3165, 'missing': 85, 'no-answer': 1}
+done 3493 of 3493 {'ok': 3407, 'missing': 85, 'no-answer': 1}
