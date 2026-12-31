@@ -25,6 +25,8 @@ function verification(r,q=null){
   if(q&&(status==='conflict'||status==='partial')){const notes=notesOf(q),n=noted(r,notes);if(n?.status===status){out.fields=n.fields;out.values=notes.flatMap(([origin,x])=>n.fields.filter(k=>x[k]!=null).map(field=>({field,value:x[field],origin})))}}
   return out;
 }
+// True when the only difference is the number, and a person has read the same number in the original.
+function settledNumber({c,person,date}){const k=JSON.parse(c);return !!(person&&k.docRef&&k.f?.ref==='differs'&&!Object.entries(k.f).some(([n,v])=>n!=='ref'&&v!=='ok'&&v!=='none')&&goKey(person,String(date).slice(0,4))===goKey(k.docRef,String(date).slice(0,4)))}
 // Adds the comparison with the document (scripts/check-documents.mjs), when it was made for the record as it stands now.
 // "docRef" in the reviewed notes means that a person read the number in the original: the list's number is then the known mistake, not an open question.
 function withDocument(v,x,rev,ref,date){const c=x.check;if(!c||c.stale||c.rev!==rev||c.s==='unread')return v;

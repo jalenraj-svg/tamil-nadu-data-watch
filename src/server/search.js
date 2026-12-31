@@ -72,9 +72,6 @@ async function searchRecords(env,p,deep){
   const match=[f.match&&'('+f.match+')',place&&'({title} : ('+anyOf(place.slice(1))+(NOT_DISTRICT[place[0]]?' NOT '+anyOf(NOT_DISTRICT[place[0]]):'')+'))',sector&&'({title} : '+anyOf(sector[0])+' OR {dept} : '+anyOf(sector[1])+')'].filter(Boolean).join(' AND ');
   if(match){from='records_fts f JOIN records r ON r.n=f.rowid';where.push('records_fts MATCH '+bind(match))}
   where.push('r.same_as IS NULL');
-  const scope=where.slice(),scopeArgs=args.slice();
-  if(grp)where.push('r.grp='+bind(grp));if(/^[a-z]{2,15}$/.test(kind||''))where.push('r.kind='+bind(kind));
-  if(p.get('dept')){const name=p.get('dept').slice(0,150),m=(await readCache(env,'deptmap'))?.data||{},all=[...new Set([name,...(!grp||grp==='o'?m.o?.[name]||[]:[]),...(!grp||grp==='g'?m.g?.[name]||[]:[]),...(!grp||grp==='d'?m.d?.[name]||[]:[])])].slice(0,60);where.push('r.dept IN ('+all.map(bind).join(',')+')')}
   // A year-only date represents the whole year. Include it only if both bounds cover it.
   const start=p.get('from'),through=p.get('to');
   if(isDate(start))where.push('r.date>='+bind(start.replace(/-01-01$/,'')));
@@ -84,6 +81,10 @@ async function searchRecords(env,p,deep){
   }
   const gov=govRanges(p.get('gov'));if(p.get('gov')){if(!gov.length)return {count:0,results:[]};// A record with only a year, in a year when the government changed, belongs to no term.
     where.push('('+gov.map(([a,b])=>'(r.date>='+bind(a)+(b?' AND r.date<='+bind(b)+' AND r.date<>'+bind(b.slice(0,4)):'')+')').join(' OR ')+')')}
+  // Category counts follow the dates chosen, not the category, kind or department.
+  const scope=where.slice(),scopeArgs=args.slice();
+  if(grp)where.push('r.grp='+bind(grp));if(/^[a-z]{2,15}$/.test(kind||''))where.push('r.kind='+bind(kind));
+  if(p.get('dept')){const name=p.get('dept').slice(0,150),m=(await readCache(env,'deptmap'))?.data||{},all=[...new Set([name,...(!grp||grp==='o'?m.o?.[name]||[]:[]),...(!grp||grp==='g'?m.g?.[name]||[]:[]),...(!grp||grp==='d'?m.d?.[name]||[]:[])])].slice(0,60);where.push('r.dept IN ('+all.map(bind).join(',')+')')}
   if(deep){
     if(!match)return {results:[]};
     if(deep.years.length)where.push('('+deep.years.map(y=>'(r.date>='+bind(String(y))+' AND r.date<'+bind(String(y+1))+')').join(' OR ')+')');
