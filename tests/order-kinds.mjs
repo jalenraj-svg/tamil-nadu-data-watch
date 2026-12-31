@@ -14,4 +14,8 @@ const note=JSON.parse(fs.readFileSync('public/notes/2026-12.json','utf8'))['go-p
 
 const g240={title:'Municipal Administration and Water Supply Department - Recruitment of certain posts by Direct Recruitment - Medical Services Recruitment Board - Permitted - Amendment to the Tamil Nadu Urban Local Bodies Rules, 2023 - Orders - Issued.',amount:null,department:'Municipal Administration and Water Supply'};
 assert.equal(orderKind(g240),'rules');assert.equal(cardIllustration({topics:{health:pic,water:pic}},g240),null,'no clinic picture on a recruitment rule');
+// A word in the subject must not bring in a kind-of-work scene either: the real list, and every scene.
+const real=JSON.parse(fs.readFileSync('public/images/index.json','utf8'));
+for(const title of ['MINISTERS - Allocation of Subjects among Ministers - Municipal Administration, Urban and Water Supply - Orders - Issued',g240.title])
+  assert.equal(cardIllustration(real,{title,amount:null,id:'t'}),null,title);
 console.log('Order kind checks passed');
