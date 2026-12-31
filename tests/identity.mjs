@@ -1,0 +1,11 @@
+import assert from 'node:assert/strict';import fs from 'node:fs';import vm from 'node:vm';
+const t=vm.createContext({console,URL});vm.runInContext(fs.readFileSync('src/shared.js','utf8')+';globalThis.x={storyOffTopic}',t);
+const off=t.x.storyOffTopic,story=(title,...points)=>({title:[title,''],points:points.map(p=>({x:[p,'']}))});
+const vaccine='Announcement, National Health Mission Tamil Nadu, Construction of Regional Vaccine Store with Walk in Cooler, cold storage room and DG power backup at Tiruchirappalli, Administrative and financial sanction, Accorded, Orders, Issued.';
+assert.equal(off(vaccine,story('Construction of new kitchen buildings in 7 health institutions','Modern kitchen buildings with equipment')),true);
+assert.equal(off(vaccine,story('Construction of Regional Vaccine Store, Tiruchirappalli')),false);
+assert.equal(off('Highways Department – Construction of ROB in between Chengalpattu and Thirumani Railway stations at Sadhurangapattinam – Kanchipuram road',story('Construction of Grade Separator at Kattupakkam','Kattupakkam in Poonamallee')),true);
+assert.equal(off('Dairying Announcement made by the Honourable Minister during the Agriculture Budget speech Mini Dairy Scheme Sanction towards providing interest subvention',story('Interest subsidy sanctioned for mini dairies')),false);
+assert.equal(off('Orders - Issued',story('Anything else')),false,'too few words to judge');
+assert.equal(off('மின் அலுவலக முறை',story('Digital office')),false);
+assert.equal(off(vaccine,null),false);

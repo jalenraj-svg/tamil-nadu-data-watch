@@ -80,10 +80,13 @@ function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.
   const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:r.amount??null,...(r.amb?{amountAmbiguous:true}:{}),...(kind?{amountKind:kind}:{}),source:noFile?r.archive:r.source,...(noFile?{noFile:true}:{}),archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin,verification:verification(r)};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc;if(x.posts)out.posts=x.posts}else if(x.facts)out.read=true;out.rev=revision(out);
   // What the model read in the PDF and the document's text proved. It belongs to one version of the record only.
   // A reading a contributor sent is public only after the site has checked it against its own copy of the document ("checked").
-  if(full&&x.story&&!x.story.none&&x.story.rev===out.rev&&(!x.story.partner||x.story.checked)){const {of,rev,...story}=x.story,s=JSON.stringify(story);out.story=s.search(STRAY)<0?story:JSON.parse(ownScript(s))}
+  const offTopic=!!x.story&&!x.story.none&&storyOffTopic(r.title,x.story);
+  if(full&&!offTopic&&x.story&&!x.story.none&&x.story.rev===out.rev&&(!x.story.partner||x.story.checked)){const {of,rev,...story}=x.story,s=JSON.stringify(story);out.story=s.search(STRAY)<0?story:JSON.parse(ownScript(s))}
   // The number printed in the document, when a person has read it there and the official list shows another one.
   out.verification=withDocument(out.verification,r.kind==='extraordinary'?{}:x,out.rev,r.ref,r.date);
-  if(includeFinancial){const f=checkedFinancial(r,x,out.rev);
+  // The linked file reads as a different subject: nothing from it is shown, and both are kept for a person to compare.
+  if(offTopic){out.identityConflict=true;out.verification={...out.verification,status:'conflict',facts:{...out.verification.facts,subject:'differs'}}}
+  if(includeFinancial&&!offTopic){const f=checkedFinancial(r,x,out.rev);
     if(f){out.documentAmount=f;if(f.status==='found'){out.indexAmount=null;out.amount=f.value;out.amountKind=f.kind;delete out.amountAmbiguous;if(f.items){const listed=subjectFinancial(r.title),items=f.items.map(a=>({...a,source:'official_pdf'}));for(const a of listed?.items||[])if(!items.some(b=>a.kind===b.kind))items.push({...a,source:'source_subject'});out.amountBreakdown={source:items.some(a=>a.source==='source_subject')?'mixed':'official_pdf',items}};out.rev=revision(out)}}
     else if(r.kind==='go'&&r.amount==null&&officialLink(r.source)&&/\.pdf(?:$|[?#])/i.test(r.source))out.documentAmount={status:'pending'};
     // Until the PDF has been verified, explicitly labelled subject figures remain list-sourced.
