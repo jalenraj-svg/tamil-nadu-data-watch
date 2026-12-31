@@ -2,10 +2,11 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import {execFileSync} from 'node:child_process';
-import vm from 'node:vm';
-import {shared} from './assemble.mjs';
 const root=process.cwd(),dir=path.join(root,'public/images'),errors=[],bad=m=>errors.push(m);
-const SCENE_IDS=(c=>{vm.runInContext(shared()+';globalThis.ids=SCENES.map(x=>x[0])',c);return c.ids})(vm.createContext({URL,URLSearchParams,TextEncoder,btoa,atob}));
+// The kinds of work are the rows of automation/SCENES.md. The Images workflow runs a copy of this file on its own, so it imports nothing
+// from the project, and for a picture branch the list is the one on main.
+const listBase=process.argv.includes('--only-images')&&process.argv[process.argv.indexOf('--only-images')+1];
+const SCENE_IDS=[...(listBase?execFileSync('git',['show',listBase+':automation/SCENES.md'],{encoding:'utf8'}):fs.readFileSync(path.join(root,'automation/SCENES.md'),'utf8')).matchAll(/^\| ([a-z0-9-]+) \|/gm)].map(m=>m[1]).filter(x=>x!=='id');
 const TOPICS=['health','water','agriculture','education','transport','road','housing','energy','environment','welfare','finance','works','public'];
 const LIMIT={'.svg':100_000,'.webp':300_000,'.png':300_000,'.jpg':300_000,'.jpeg':300_000};
 const magic={'.png':b=>b.subarray(0,4).toString('hex')==='89504e47','.jpg':b=>b.subarray(0,2).toString('hex')==='ffd8','.jpeg':b=>b.subarray(0,2).toString('hex')==='ffd8','.webp':b=>b.subarray(0,4).toString()==='RIFF'&&b.subarray(8,12).toString()==='WEBP','.svg':b=>/<svg[\s>]/i.test(b.subarray(0,2000).toString())};
@@ -45,5 +46,6 @@ for(const f of walk(dir)){const rel='/images/'+path.relative(dir,f).split(path.s
 const base=process.argv.includes('--only-images')&&process.argv[process.argv.indexOf('--only-images')+1];
 if(base){const git=(...a)=>execFileSync('git',a,{encoding:'utf8'}),changed=git('diff','--name-status','--no-renames',base+'...HEAD').trim().split('\n').filter(Boolean).map(l=>l.split('\t'));if(!changed.length)bad('No changes');
   for(const [s,f] of changed){if(!f.startsWith('public/images/'))bad('Image branches may only change public/images/: '+f);else if(s==='D')bad('Existing pictures may not be deleted: '+f)}
-  const old=JSON.parse(git('show',base+':public/images/index.json'));for(const g of ['topics','records','scenes'])for(const id of Object.keys(old[g]||{}))if(!index[g]?.[id])bad('Existing entry removed: '+g+'/'+id)}
+  // Compared with the point where the branch left main: what others added since then was not removed by this branch.
+  const old=JSON.parse(git('show',git('merge-base',base,'HEAD').trim()+':public/images/index.json'));for(const g of ['topics','records','scenes'])for(const id of Object.keys(old[g]||{}))if(!index[g]?.[id])bad('Existing entry removed: '+g+'/'+id)}
 if(errors.length){console.error(errors.join('\n'));process.exit(1)}console.log('Images valid: '+Object.keys(index.topics||{}).length+' topics, '+Object.keys(index.records||{}).length+' records, '+Object.keys(index.scenes||{}).length+' scenes');

@@ -7,6 +7,7 @@ One picture for each kind of work, shared by every record whose subject names it
 - Same illustration style as the topic pictures. Tamil Nadu setting.
 - No text or numbers, no real people or leaders, no party colours, flags or symbols, no government emblems, no temple, church, mosque or other religious structure.
 - The picture shows a kind of work, not a particular project.
+- Before pushing a batch, run `node scripts/join-images.mjs`. It brings in the latest `main` and keeps the picture lists of both sides. A batch that lacks the latest `main` is checked but not published.
 
 | id | Draw |
 |---|---|
