@@ -354,6 +354,76 @@
       "height": 675,
       "alt_en": "A lined irrigation canal through green paddy fields",
       "alt_ta": "பசுமையான நெல்வயல்களின் வழியே செல்லும் சிமெண்ட் கால்வாய்"
+    },
+    "phc": {
+      "path": "/images/scenes/phc.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small village health centre with a veranda and shade trees",
+      "alt_ta": "திண்ணையும் நிழல் தரும் மரங்களும் கொண்ட சிறிய கிராம சுகாதார நிலையம்"
+    },
+    "medical-equipment": {
+      "path": "/images/scenes/medical-equipment.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Hospital bed, monitor and diagnostic equipment in a clean room",
+      "alt_ta": "சுத்தமான அறையில் மருத்துவப் படுக்கை, கண்காணிப்புக் கருவி மற்றும் பரிசோதனை உபகரணங்கள்"
+    },
+    "ambulance": {
+      "path": "/images/scenes/ambulance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain ambulance parked on a quiet village road",
+      "alt_ta": "அமைதியான கிராமச் சாலையில் நிறுத்தப்பட்ட எளிய அவசர ஊர்தி"
+    },
+    "bus-stand": {
+      "path": "/images/scenes/bus-stand.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A rural bus stand with shaded shelters and waiting buses",
+      "alt_ta": "நிழற்கூரைகளும் காத்திருக்கும் பேருந்துகளும் கொண்ட கிராமப் பேருந்து நிலையம்"
+    },
+    "new-buses": {
+      "path": "/images/scenes/new-buses.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A row of plain new buses parked at a depot",
+      "alt_ta": "பேருந்து பணிமனையில் வரிசையாக நிறுத்தப்பட்ட புதிய எளிய பேருந்துகள்"
+    },
+    "metro": {
+      "path": "/images/scenes/metro.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A metro train on an elevated track above an urban avenue",
+      "alt_ta": "நகரச் சாலைக்கு மேலுள்ள உயர்த்தப்பட்ட தடத்தில் செல்லும் மெட்ரோ ரயில்"
+    },
+    "railway": {
+      "path": "/images/scenes/railway.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small railway station with platforms, tracks and a distant train",
+      "alt_ta": "மேடைகள், தண்டவாளங்கள் மற்றும் தொலைவில் ரயிலுடன் சிறிய ரயில் நிலையம்"
+    },
+    "fishing-harbour": {
+      "path": "/images/scenes/fishing-harbour.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Fishing boats tied at a jetty beside a calm coast",
+      "alt_ta": "அமைதியான கடற்கரையோரத் துறையில் கட்டப்பட்ட மீன்பிடிப் படகுகள்"
+    },
+    "market": {
+      "path": "/images/scenes/market.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A covered vegetable market with baskets of fresh produce",
+      "alt_ta": "புதிய காய்கறிக் கூடைகளுடன் கூடிய மூடப்பட்ட சந்தை"
+    },
+    "godown": {
+      "path": "/images/scenes/godown.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A grain warehouse with stacked sacks and a hand trolley",
+      "alt_ta": "அடுக்கப்பட்ட தானிய மூட்டைகளும் கை வண்டியும் கொண்ட கிடங்கு"
     }
   }
 }
