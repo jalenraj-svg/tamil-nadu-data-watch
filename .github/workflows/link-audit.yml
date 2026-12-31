@@ -1,0 +1,29 @@
+name: Gazette link audit
+on: { push: { branches: [claude/link-audit], paths: ["audit/start"] } }
+permissions: { contents: write }
+concurrency: { group: link-audit }
+jobs:
+  part:
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    strategy: { max-parallel: 1, fail-fast: false, matrix: { i: [0, 1, 2, 3] } }
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: claude/link-audit }
+      - run: python3 -u audit/check.py part ${{ matrix.i }} | tee audit/log${{ matrix.i }}.txt
+      - if: always()
+        run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit; git commit -qm "Link audit: part ${{ matrix.i }}" && git pull -q --rebase && git push -q
+  confirm:
+    needs: part
+    if: always()
+    runs-on: ubuntu-latest
+    timeout-minutes: 350
+    steps:
+      - uses: actions/checkout@v7
+        with: { ref: claude/link-audit }
+      - run: python3 -u audit/check.py confirm | tee audit/log-confirm.txt
+      - run: |
+          git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add audit; git commit -qm "Link audit: result" && git pull -q --rebase && git push -q
