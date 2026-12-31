@@ -1,4 +1,13 @@
-Traceback (most recent call last):
-  File "/home/runner/work/tamil-nadu-data-watch/tamil-nadu-data-watch/trial/facts.py", line 5, in <module>
-    import duckdb
-ModuleNotFoundError: No module named 'duckdb'
+award files 7
+rows [(4921960,)]
+portal types [('1', 2916702), ('0', 2005258)]
+state org names like tamil [('Tamil Nadu', 139936), ('IndianOil||Marketing||Southern Region and Tamilnadu State Office||Contracts Cell', 3827), ('NLC TAMILNADU POWER LIMITED', 1039), ('Southern Region and Tamilnadu State Office||Contracts Cell', 683), ('Department of Posts||Tamil Nadu Circle,Dept.of  Posts||CPMG,Tamil Nadu Circle,Chennai,POST||EE(Civil),Postal Civil Dn,Chennai,POST', 298), ('IndianOil||Marketing||Southern Region and Tamilnadu State Office||LPG', 269), ('Southern Region and Tamilnadu State Office||LPG', 198), ('Food Corporation of India||Regional Office,Tamilnadu,FCI,MFPD', 168), ('IndianOil||Marketing||Southern Region and Tamilnadu State Office||Lubes', 98), ('IndianOil||Marketing||Southern Region and Tamilnadu State Office||Operations', 86), ('Food Corporation of India||Regional Office,Tamilnadu,FCI,MFPD||Engineering Dn,TN,FCI', 66), ('Southern Region and Tamilnadu State Office||Operations', 62), ('NH Tamilnadu||SE-Chennai', 58), ('Southern Region and Tamilnadu State Office||Engineering', 57), ('Munitions India Limited||Cordite Factory Aruvankadu Aruvankadu Tamil Nadu', 54)]
+TN state award rows, distinct tender ids, with winner, with value [(139937, 94893, 138280, 138222)]
+TN by year published [(2011, 5), (2012, 154), (2013, 418), (2014, 794), (2015, 842), (2017, 1), (2018, 2480), (2019, 3579), (2020, 3799), (2021, 2521), (2022, 7681), (2023, 23038), (2024, 35156), (2025, 45898), (2026, 11914), (None, 1657)]
+archive tenders [(770770,)]
+TN tender ids: in archive, not in archive [(92875, 2018)]
+matched where archive lacks winner / lacks value, and dataset has it [(1840, 81690)]
+of those, single-row awards only: winner, value [(1325, 51499)]
+both have value: agree within 1 rupee, disagree [(5551, 1335)]
+ids not in archive by year published [(2011, 5), (2012, 131), (2013, 294), (2014, 513), (2015, 576), (2017, 1), (2018, 107), (2019, 8), (2020, 6), (2022, 27), (2025, 9), (None, 816)]
+central awards naming Tamil Nadu or Chennai in title or organisation [(0, 0)]
