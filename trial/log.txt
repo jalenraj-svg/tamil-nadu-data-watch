@@ -1,18 +1,8 @@
-export gazette 18801
-export orders 10636
-export documents 1861
-export keys ['count', 'after', 'results'] ['id', 'ref', 'department', 'title', 'shortTitle', 'summary', 'titleTa', 'summaryTa', 'metric', 'metricTa', 'date', 'amount', 'amountKind', 'source', 'archive', 'recordType', 'gazette', 'edition', 'issueNumber', 'goReference', 'origin', 'verification', 'read', 'rev']
-total exported 31298
-odd titles 0 []
-pictures 130
-districts 0
-sitemap entries 7
-home headers {'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self' 'uns", 'referrer-policy': 'strict-origin-when-cross-origin', 'x-content-type-options': 'nosniff'}
-robots 200 b'User-agent: *\nDisallow: /api/\nAllow: /\nSitemap: https://tamil-nadu-data-watch.tndatawatch.workers.dev/sitemap.xml\n'
-coverage keys ['updated', 'working', 'years', 'depts', 'orderDepartments', 'latest', 'watch', 'gazette', 'sites', 'documents', 'lists', 'compared', 'comparedGazette', 'orders', 'tenders', 'tenderArchive', 'pending', 'failing', 'priority', 'storage'] {"updated": "2026-12-31T05:55:56.673Z", "working": false, "years": [{"kind": "extraordinary", "y": 2022, "c": 1032}, {"kind": "go", "y": 2018, "c": 955}, {"kind": "extraordinary", "y": 2020, "c": 901}, {"kind": "extraordinary", "y": 2025, "c": 878}, {"kind": "go", "y": 2019, "c": 854}, {"kind": "extraordinary", "y": 2021, "c": 837}, {"kind": "go", "y": 2020, "c": 822}, {"kind": "go", "y": 2022, "c": 820}, {"kind": "extraordinary", "y": 2011, "c": 800}, {"kind": "go", "y": 2024, "c": 799}, {"kind": "go", "y": 2025, "c": 785}, {"kind": "extraordinary", "y": 2017, "c": 778}, {"kind": "extraordinary", "y": 2018, "c": 768}, {"kind": "go", "y": 2026, "c": 723}, {"kind": "go", "y": 2015, "c": 718}, {"kind": "extraordinary", "y": 2019, "c": 706}, {"kind": "go", "y": 2021, "c": 694}, {"kind": "extraordinary", "y": 2023, "c": 689}, {"kind": "extraordinary", "y": 2012, "c": 686}, {"kind": "extraord
-folder links left 0 offered as list 55
-list page 200 https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAyMw%3D%3D
-list page 200 https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAxMw%3D%3D
-list page 200 https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAxMw%3D%3D
-new notice live True
-requests 378 failures 0
+https://stationeryprinting.tn.gov.in/robots.txt HTTP Error 404: Not Found
+https://www.stationeryprinting.tn.gov.in/robots.txt HTTP Error 404: Not Found
+HEAD extraordinary/2015/89-EX-I-1.pdf HTTP Error 404: Not Found
+GET extraordinary/2015/89-EX-I-1.pdf HTTP Error 404: Not Found
+HEAD extraordinary/2023/387_Ex_V_4_2023.pdf HTTP Error 404: Not Found
+GET extraordinary/2023/387_Ex_V_4_2023.pdf HTTP Error 404: Not Found
+HEAD extraordinary/2014/267-Ex-II-2.pdf HTTP Error 404: Not Found
+GET extraordinary/2014/267-Ex-II-2.pdf HTTP Error 404: Not Found
