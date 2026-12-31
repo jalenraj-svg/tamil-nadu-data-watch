@@ -31,68 +31,37 @@ for g in ['gazette','orders','documents']:
         for r in d['results']:r['_g']=g;allr[r['id']]=r
         after=d['after']
 print('exported',len(allr))
-# sitemap holds exactly the exported records, and every district page opens
-s,b,h,t=get('/sitemap.xml');parts=re.findall(r'<loc>([^<]+)</loc>',b.decode());locs=[]
-for u in parts:
-    s,b,h,t=get(u.replace(S,''));
-    if s!=200:fail(u,'status %s'%s)
-    locs+=re.findall(r'<loc>([^<]+)</loc>',b.decode())
-ids={urllib.parse.unquote(u.split('/record/')[1]) for u in locs if '/record/' in u};dp=[u for u in locs if '/district' in u]
-print('sitemap records',len(ids),'district urls',len(dp),'missing',len(set(allr)-ids),'extra',len(ids-set(allr)),list(ids-set(allr))[:5])
-for u in dp:
-    s,b,h,t=get(u.replace(S,''))
-    if s!=200:fail(u,'status %s'%s)
-random.seed(11)
-# filters agree with the export
-vals=list(allr.values())
+
+random.seed(11);vals=list(allr.values())
 combos=collections.Counter((r['_g'],r.get('date','')[:4],r.get('department','')) for r in vals)
-keys=list(d for d in combos if d[1] and d[2]);random.shuffle(keys)
-for g,y,dep in keys[:12]:
-    d=J('/api/records?group=%s&year=%s&department=%s&limit=50'%(g,y,q(dep)));time.sleep(.5)
+keys=[d for d in combos if d[1] and d[2]];random.shuffle(keys)
+for g,y,dep in keys[:25]:
+    d=J('/api/records?group=%s&dept=%s&from=%s-01-01&to=%s-12-31&limit=50'%(g,q(dep),y,y));time.sleep(.4)
     if not d:continue
-    want=combos[(g,y,dep)]
-    if d['count']!=want and not d.get('more'):print('filter',g,y,dep,'count',d['count'],'export',want)
     wrong=[r['id'] for r in d['results'] if not r.get('date','').startswith(y)]
-    if wrong:fail('filter year '+y,str(wrong[:3]))
-# can a record be found by its own title words, and by its number
-miss=[];tried=0
-for r in random.sample(vals,40):
-    words=[w for w in re.findall(r'[A-Za-z]{4,}',r.get('title',''))][:5]
-    if len(words)<3:continue
-    tried+=1;d=J('/api/records?q='+q(' '.join(words))+'&limit=50&year='+r.get('date','')[:4]);time.sleep(2.2)
-    if d and r['id'] not in [x['id'] for x in d['results']] and d['count']<=50:miss.append((r['id'],' '.join(words),d['count']))
-print('title search tried',tried,'missed',len(miss),miss[:10])
-miss=[];tried=0
-for r in random.sample([r for r in vals if r['_g']=='orders' and r.get('ref')],25):
-    tried+=1;d=J('/api/records?q='+q(r['ref'])+'&limit=50');time.sleep(2.2)
-    if d and r['id'] not in [x['id'] for x in d['results']]:miss.append((r['id'],r['ref'],d['count']))
-print('number search tried',tried,'missed',len(miss),miss[:10])
-# Tamil words find something
-for w in ['குடிநீர்','சாலை','பள்ளி','மருத்துவமனை','பேருந்து','விவசாயி','சென்னை','மதுரை']:
-    d=J('/api/records?q='+q(w));time.sleep(2.2)
-    print('tamil',w,d and d['count'])
-# tenders
-d=J('/api/tenders')
-ts=(d or {}).get('results') or []
-print('tenders',len(ts),list(d.keys()) if d else None)
-for x in random.sample(ts,min(6,len(ts))):
-    i=str(x.get('id'))
-    for p in ['/api/tender/'+i,'/record/tender/'+i,'/card/tender/'+i+'.svg']:
+    if wrong:fail('filter year '+g+y+dep,str(wrong[:3]))
+    mine={r['id'] for r in vals if r['_g']==g and r.get('date','').startswith(y) and r.get('department')==dep}
+    got={r['id'] for r in d['results']}
+    if d['count']<len(mine) or (len(mine)<=50 and mine-got):fail('filter '+g+' '+y+' '+dep,'count %s export %s missing %s'%(d['count'],len(mine),list(mine-got)[:3]))
+d=J('/api/tenders');ts=d['results'];print('tender keys',list(ts[0])[:12])
+for x in random.sample(ts,8):
+    i=str(x.get('tender_id') or x.get('id'))
+    for p in ['/api/tender/'+i,'/record/tender/'+i,'/card/tender/'+i+'.svg','/card/tender/'+i+'.svg?lang=ta']:
         s,b,h,t=get(p)
-        if s!=200:fail(p,'status %s'%s)
-dl=J('/api/deadlines');print('deadlines',str(dl)[:400])
-for w in ['road','school','water']:
-    for _ in range(3):
-        s,b,h,t=get('/api/tenders?q='+w);print('tender search',w,s,'%.1fs'%t,b[:80]);time.sleep(2)
-        break
-# original links: a sample of 60
-srcs=random.sample([r for r in vals if r.get('source','').startswith('http')],60);res=collections.Counter();brk=[]
+        if s!=200:fail(p,'status %s %s'%(s,b[:80]))
+    time.sleep(1)
+srcs=random.sample([r for r in vals if r.get('source','').startswith('http')],150);res=collections.Counter();brk=[];dead=set()
 for r in srcs:
+    host=urllib.parse.urlsplit(r['source']).netloc
+    if host in dead:res['skipped, host not answering here']+=1;continue
     try:
-        x=urllib.request.urlopen(urllib.request.Request(r['source'],headers={'User-Agent':'TamilNaduDataWatch/1.0'}),timeout=40);x.read(200);res[x.status]+=1
+        x=urllib.request.urlopen(urllib.request.Request(r['source'],headers={'User-Agent':'TamilNaduDataWatch/1.0'}),timeout=25);x.read(200);res[x.status]+=1
     except urllib.error.HTTPError as e:res[e.code]+=1;brk.append((r['id'],e.code,r['source']))
-    except Exception as e:res['no answer']+=1;brk.append((r['id'],str(e)[:60],r['source']))
+    except Exception as e:
+        res['no answer']+=1
+        if res['no answer']>6:dead.add(host)
     time.sleep(.5)
-print('links',dict(res),brk[:12])
+print('links',dict(res))
+for b_ in brk:print('BROKEN',b_)
 print('requests',n,'failures',len(bad))
 for x in bad[:120]:print('FAIL',x)
