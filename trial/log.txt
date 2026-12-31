@@ -1,32 +1,15 @@
-$ dig +short NS tndatawatch.in; echo DS:; dig +short DS tndatawatch.in
+$ dig NS in. +short | head -3
+ns4.registry.in.
+ns2.registry.in.
+ns1.registry.in.
+
+$ P=$(dig NS in. +short | head -1); dig NS tndatawatch.in @$P +norecurse +noall +authority +answer
+tndatawatch.in.		900	IN	NS	lnx1.motherdns.in.
+tndatawatch.in.		900	IN	NS	lnx2.motherdns.in.
+
+$ dig NS tndatawatch.in +short @8.8.8.8; dig NS tndatawatch.in +short @1.1.1.1
+lnx2.motherdns.in.
+lnx1.motherdns.in.
 lnx1.motherdns.in.
 lnx2.motherdns.in.
-DS:
 
-tndatawatch.in.		3600	IN	A	94.136.190.169
-tndatawatch.in.		3600	IN	MX	10 mail.tndatawatch.in.
-tndatawatch.in.		3600	IN	TXT	"v=spf1 +a +mx +a:lnx.motherdns.in -all"
-www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-tndatawatch.in.		3600	IN	A	94.136.190.169
-www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-tndatawatch.in.		3600	IN	MX	10 mail.tndatawatch.in.
-www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-tndatawatch.in.		3600	IN	TXT	"v=spf1 +a +mx +a:lnx.motherdns.in -all"
-www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-mail.tndatawatch.in.	3600	IN	A	94.136.190.169
-webmail.tndatawatch.in.	3600	IN	A	94.136.190.169
-ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-tndatawatch.in.		3600	IN	A	94.136.190.169
-ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-tndatawatch.in.		3600	IN	MX	10 mail.tndatawatch.in.
-ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-tndatawatch.in.		3600	IN	TXT	"v=spf1 +a +mx +a:lnx.motherdns.in -all"
-ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
-_dmarc.tndatawatch.in.	3600	IN	TXT	"v=DMARC1; p=quarantine; adkim=s; aspf=s"
-default._domainkey.tndatawatch.in. 3600	IN TXT	"v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsWjwgBWX2f1mWUdGu9dDDXldNWtOzMrN7UrNHrsd+wPEFi93gthujnu1z6M8H92CKRzK8NTjm6MrlhjRJF4GYDcvYwa7+kdxQyj1mWsPR9TNOYm6CZO8nJLobGoXJW4mCQviZCgoaEx+qxeB5sQzaGejlDqolJtndytBdRlZ5fm/2ey0DBr4mypqECNe3kL89SX0l2mm" "c7B8XWib8FyHFPi8dzZI4X90MeZ+UYpUKXX8QbSM0pX65rxLdY925J7GSqmfAU/wdV5Ykp/cy3K6h8236dU3KfMqHSoK5ZC6Pd/c7eUUAoZMXNlG3bnX6+YYROzEROQ0kP6blx81JIsAEQIDAQAB;"
