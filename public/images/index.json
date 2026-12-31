@@ -642,6 +642,76 @@
       "height": 675,
       "alt_en": "Plain sealed drums beside a water treatment filter bed",
       "alt_ta": "நீர் சுத்திகரிப்பு வடிகட்டிப் படுகையருகே மூடிய எளிய பீப்பாய்கள்"
+    },
+    "hostel-repair": {
+      "path": "/images/scenes/hostel-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A student hostel building with one wing under repair and scaffolding",
+      "alt_ta": "சாரக்கட்டு அமைத்து ஒரு பகுதி சீரமைக்கப்படும் மாணவர் விடுதிக் கட்டடம்"
+    },
+    "roof-waterproofing": {
+      "path": "/images/scenes/roof-waterproofing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A public-building roof with waterproofing material and tools laid out",
+      "alt_ta": "நீர்க்கசிவு தடுப்பு அடுக்கு மற்றும் கருவிகள் வைக்கப்பட்ட பொது கட்டடக் கூரை"
+    },
+    "flooring": {
+      "path": "/images/scenes/flooring.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Floor tiles being laid in an empty public room",
+      "alt_ta": "காலியான பொது அறையில் பதிக்கப்படும் தரை ஓடுகள்"
+    },
+    "painting": {
+      "path": "/images/scenes/painting.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain public building with one wall section being painted",
+      "alt_ta": "பொது கட்டடத்தின் ஒரு சுவர் பகுதி வண்ணம் பூசப்படும் காட்சி"
+    },
+    "doors-windows": {
+      "path": "/images/scenes/doors-windows.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "New doors, windows and metal grills ready at a public-building entrance",
+      "alt_ta": "பொது கட்டட நுழைவாயிலருகே பொருத்தத் தயாராக உள்ள கதவுகள், ஜன்னல்கள், உலோகக் கம்பிகள்"
+    },
+    "electrical-works": {
+      "path": "/images/scenes/electrical-works.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Wiring, conduits and an open switchboard cabinet inside a public building",
+      "alt_ta": "பொது கட்டடத்திற்குள் மின்கம்பிகள், குழாய்கள் மற்றும் திறந்த மின்பலகைப் பெட்டி"
+    },
+    "lift-aircon": {
+      "path": "/images/scenes/lift-aircon.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A passenger lift beside air-conditioning units in a public building",
+      "alt_ta": "பொது கட்டடத்தில் குளிரூட்டும் கருவிகளருகே பயணிகள் மின்தூக்கி"
+    },
+    "generator-ups": {
+      "path": "/images/scenes/generator-ups.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A backup power room with a generator and battery racks",
+      "alt_ta": "மின்உற்பத்தி இயந்திரமும் மின்கல அடுக்குகளும் உள்ள காப்பு மின்சார அறை"
+    },
+    "furniture": {
+      "path": "/images/scenes/furniture.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "New desks, benches, cots and shelves arranged in a school room",
+      "alt_ta": "பள்ளி அறையில் அடுக்கப்பட்ட புதிய மேசைகள், பெஞ்சுகள், கட்டில்கள் மற்றும் அலமாரிகள்"
+    },
+    "computers": {
+      "path": "/images/scenes/computers.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Desktop computers, printer and server cabinet in a clean room",
+      "alt_ta": "சுத்தமான அறையில் கணினிகள், அச்சுப்பொறி மற்றும் சேவையகப் பெட்டி"
     }
   }
 }
