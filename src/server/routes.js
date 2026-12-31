@@ -2,7 +2,11 @@
 // The longer list is searched by the database, not unpacked here, so a request stays far below the free processor time.
 async function waitingSource(env,id){
   const d=(await readCache(env,'priority'))?.data,r=[...(d?.results||[]),...(d?.sanctions||[])].find(x=>x.id===id);if(r)return r.source;
-  return (await env.DB.prepare("SELECT r.source FROM source_cache c CROSS JOIN records r ON r.id=?1 WHERE c.name='to_check' AND instr(c.body,?2)>0").bind(id,'"id":'+JSON.stringify(id)+',').first())?.source}
+  return (await env.DB.prepare("SELECT r.source FROM source_cache c CROSS JOIN records r ON r.id=?1 WHERE c.name='to_check' AND instr(c.body,?2)>0").bind(id,'"id":'+JSON.stringify(id)+',').first())?.source
+    // And an order whose contributor reading still has to be compared with the official file.
+    ||(await env.DB.prepare("SELECT source FROM records WHERE id=?1 AND json_extract(extra,'$.story.partner')=1 AND json_extract(extra,'$.story.checked') IS NULL").bind(id).first())?.source
+    // And an order whose file was found to differ from the official list, so that the difference can be looked at again.
+    ||(await env.DB.prepare("SELECT source FROM records WHERE id=?1 AND json_extract(extra,'$.check.s')='conflict'").bind(id).first())?.source}
 const PDF_MOST=15e6;
 // One range from the start or the middle of a file, so that a very large document need not be fetched whole.
 const onePart=h=>{const m=/^bytes=(\d{1,10})-(\d{1,10})$/.exec(h||'');return m&&+m[2]>=+m[1]&&m[2]-m[1]<PDF_MOST?m[0]:null};
@@ -23,10 +27,17 @@ async function priorityDocument(env,id,method='GET',range=null){
 }
 // The same reusable raster illustration used for the on-page PNG. No remote image calls or database writes.
 async function cardArt(env,origin,r){try{const pic=cardIllustration(await images(env,origin),r);if(!pic||!env.ASSETS)return {data:'',etag:''};const res=await env.ASSETS.fetch(new Request(origin+pic.path));if(!res.ok)return {data:'',etag:''};const mime=res.headers.get('content-type')?.split(';')[0];if(!/^image\/(?:png|jpeg|webp)$/.test(mime||'')||Number(res.headers.get('content-length')||0)>400000)return {data:'',etag:''};const bytes=new Uint8Array(await res.arrayBuffer());if(bytes.length>400000)return {data:'',etag:''};let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));return {data:'data:'+mime+';base64,'+btoa(bin),etag:pic.path+(res.headers.get('etag')||'')};}catch{return {data:'',etag:''}}}
+// Policy documents: the years with their counts, and all documents of one year. Few rows (under 2,000), read by the index on group and date.
+async function policies(env,year){
+  const own="FROM records WHERE grp='d' AND kind='policy' AND same_as IS NULL",y=/^(19|20)\d\d$/.test(year||'')?Number(year):null;
+  const [a,b]=await env.DB.batch([env.DB.prepare("SELECT substr(date,1,4) y,dept,count(*) c "+own+" GROUP BY y,dept"),env.DB.prepare("SELECT id,dept,title,source "+own+" AND date>=?1 AND date<?2 ORDER BY dept,title LIMIT 500").bind(String(y||0),String((y||0)+1))]),by=new Map();
+  for(const r of a.results){const x=by.get(r.y)||by.set(r.y,{count:0,depts:new Set()}).get(r.y);x.count+=r.c;x.depts.add(canonDept(r.dept))}
+  return {years:[...by].filter(([k])=>/^\d{4}$/.test(k)).map(([k,x])=>({year:Number(k),count:x.count,departments:x.depts.size})).sort((p,q)=>q.year-p.year),year:y,results:y?b.results.map(r=>({id:r.id,department:canonDept(r.dept),title:unentity(r.title),source:r.source})):[]}}
 // Routes for this module; null lets the main handler continue.
 async function recordRoutes(req,env,u){
   const path=u.pathname;
   if(path==='/api/records')return json(await searchRecords(env,u.searchParams),200,300);
+  if(path==='/api/deep'){const d=await deepSearch(env,u.searchParams);return d.busy?json({...d,error:'Too many deep searches just now. Try again in a minute.'},429):json(d,200,300)}
   if(path.startsWith('/api/record/')){const r=await getRecord(env,decodePath(path.slice(12)));return r?json(r,200,300):json({error:'Record not found.'},404)}
   if(path==='/api/home')return storedJson(env,'home',300);
   if(path==='/api/priority')return storedJson(env,'priority',900);
@@ -38,7 +49,9 @@ async function recordRoutes(req,env,u){
     return req.headers.get('if-none-match')===tag?new Response(null,{status:304,headers}):new Response(infographic(r,u.searchParams.get('lang')==='ta',art.data),{headers})}
   if(path==='/api/documents-to-check')return storedJson(env,'to_check',300);
   if(path==='/api/sources')return json(sourceList(),200,3600);
+  if(path==='/api/policies')return json(await policies(env,u.searchParams.get('year')),200,900);
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
+  if(path==='/api/review')return storedJson(env,'review',900);
   if(path==='/api/deadlines')return json(await deadlines(env,u.searchParams),200,300);
   if(path==='/district'||path.startsWith('/district/'))return districtPage(u.origin,path.replace(/\/$/,''));
   if(path==='/sitemap.xml')return sitemap(env,u.origin,0);

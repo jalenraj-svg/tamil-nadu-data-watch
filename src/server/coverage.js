@@ -2,15 +2,16 @@
 // During a long load they are renewed about once an hour.
 async function recordCounts(env,working,fresh){
   const last=await env.DB.prepare('SELECT day,added,updated FROM daily ORDER BY day DESC LIMIT 1').first(),mark=last?[last.day,last.added,last.updated].join():'',old=fresh?null:await readCache(env,'counts'),age=old?Date.now()-Date.parse(old.updated):Infinity;
-  if(age<(old?.data.mark===mark?DAY:working?55*60000:0))return old.data;
+  if(Array.isArray(old?.data.orderDepartments)&&age<(old.data.mark===mark?DAY:working?55*60000:0))return old.data;
   const [counted,watch]=(await env.DB.batch([
-    env.DB.prepare("SELECT * FROM (WITH g AS MATERIALIZED (SELECT grp,kind,dept,CAST(substr(date,1,4) AS INTEGER) y,count(*) c FROM records WHERE same_as IS NULL GROUP BY 1,2,3,4) SELECT 1 years,grp,kind name,y,sum(c) c FROM g GROUP BY grp,kind,y UNION ALL SELECT 0,grp,dept,NULL,sum(c) FROM g GROUP BY grp,dept) ORDER BY years DESC,c DESC LIMIT 4000"),
+    env.DB.prepare("SELECT * FROM (WITH g AS MATERIALIZED (SELECT grp,kind,dept,CAST(substr(date,1,4) AS INTEGER) y,count(*) c FROM records WHERE same_as IS NULL GROUP BY 1,2,3,4) SELECT 1 years,grp,kind name,y,sum(c) c,NULL order_c,NULL first_y,NULL last_y FROM g GROUP BY grp,kind,y UNION ALL SELECT 0,grp,dept,NULL,sum(c),sum(CASE WHEN grp='o' AND kind IN ('go','letter','cited') THEN c ELSE 0 END),min(CASE WHEN grp='o' AND kind IN ('go','letter','cited') AND y>0 THEN y END),max(CASE WHEN grp='o' AND kind IN ('go','letter','cited') AND y>0 THEN y END) FROM g GROUP BY grp,dept) ORDER BY years DESC,c DESC LIMIT 4000"),
     env.DB.prepare("SELECT count(*) c,sum(changed_at IS NOT NULL) changed,min(first_closing_at) f FROM tender_watch")])).map(r=>r.results);
-  const byYear=counted.filter(r=>r.years),variants={o:{},g:{},d:{}},totals={o:{},g:{},d:{}},yearsList={o:[],g:[],d:[]};
+  const byYear=counted.filter(r=>r.years),variants={o:{},g:{},d:{}},totals={o:{},g:{},d:{}},yearsList={o:[],g:[],d:[]},orderStats=new Map();
   for(const r of byYear)if(r.y>1900&&!yearsList[r.grp].includes(r.y))yearsList[r.grp].push(r.y);for(const l of Object.values(yearsList))l.sort((a,b)=>b-a);
-  for(const d of counted)if(!d.years){const name=canonDept(d.name);(variants[d.grp][name]??=[]).push(d.name);totals[d.grp][name]=(totals[d.grp][name]||0)+d.c}
+  for(const d of counted)if(!d.years){const name=canonDept(d.name);(variants[d.grp][name]??=[]).push(d.name);totals[d.grp][name]=(totals[d.grp][name]||0)+d.c;
+    if(d.grp==='o'&&d.order_c>0){const o=orderStats.get(name)||{dept:name,count:0,from:null,to:null};o.count+=d.order_c;if(d.first_y!=null)o.from=o.from==null?d.first_y:Math.min(o.from,d.first_y);if(d.last_y!=null)o.to=o.to==null?d.last_y:Math.max(o.to,d.last_y);orderStats.set(name,o)}}
   await writeCache(env,'deptmap',variants,true);
-  const data={mark,yearsList,years:byYear.map(r=>({kind:r.name,y:r.y,c:r.c})),depts:['o','g','d'].flatMap(grp=>Object.entries(totals[grp]).filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,150).map(([dept,c])=>({grp,dept,c}))),watch:watch[0]};
+  const data={mark,yearsList,orderDepartments:[...orderStats.values()].sort((a,b)=>b.count-a.count||a.dept.localeCompare(b.dept)),years:byYear.map(r=>({kind:r.name,y:r.y,c:r.c})),depts:['o','g','d'].flatMap(grp=>Object.entries(totals[grp]).filter(([,c])=>c>1).sort((a,b)=>b[1]-a[1]).slice(0,150).map(([dept,c])=>({grp,dept,c}))),watch:watch[0]};
   await writeCache(env,'counts',data);return data;
 }
 // One order list is one department and one year. A list that fails now may have been read before; its records stay and it still counts as read.
@@ -18,23 +19,28 @@ const listState=j=>j.error?'failing':!j.done_at?'unread':j.listed?'read':'empty'
 // The share is rounded down, so 100% means every known list. Years still unknown to this site cannot be counted.
 function listSummary(jobs){const n={total:jobs.length,read:0,empty:0,failing:0,unread:0,everRead:0};for(const j of jobs){n[listState(j)]++;if(j.done_at)n.everRead++}return {...n,percent:n.total?Math.floor(1000*n.everRead/n.total)/10:0}}
 // Yearly tender counts from the archive's bulk file (scripts/refresh-tenders.mjs), renewed weekly without a database job. If the file cannot be read, the last counts stay.
-async function tenderYears(env){try{const s=JSON.parse(await readAsset(env,'/data/tenders/summary.json')),checked=new Date(s.made+'+05:30').toISOString();return s.years.map(y=>({year:y.year,count:y.all,checked,awarded:y.awarded,cancelled:y.cancelled}))}catch{return (await readCache(env,'coverage'))?.data.tenders||[]}}
+async function tenderCoverage(env){try{
+  const s=JSON.parse(await readAsset(env,'/data/tenders/summary.json')),checked=new Date(s.made+'+05:30').toISOString(),{years,...stats}=coverageTenderStats({},s);
+  if(!stats.full)throw Error('Inconsistent tender snapshot');
+  return {tenders:s.years.map(y=>({year:y.year,count:y.all,checked,awarded:y.awarded,cancelled:y.cancelled})),tenderArchive:{...stats,checked}};
+}catch{return {tenders:(await readCache(env,'coverage'))?.data.tenders||[],tenderArchive:null}}}
+
 // Counts, department lists and latest entries, prepared once so that visits need no counting.
 async function buildCoverage(env,working=false,fresh=false){
-  const {years,yearsList,depts,watch}=await recordCounts(env,working,fresh),batch=await env.DB.batch([
+  const {years,yearsList,depts,orderDepartments,watch}=await recordCounts(env,working,fresh),batch=await env.DB.batch([
     env.DB.prepare("SELECT * FROM records WHERE grp='o' AND same_as IS NULL ORDER BY date DESC,n LIMIT 6"),
     env.DB.prepare("SELECT * FROM records WHERE grp='g' AND kind<>'part' ORDER BY date DESC,n LIMIT 6"),
     env.DB.prepare("SELECT name,kind,part,label,year,listed,stored,note,error,done_at FROM jobs WHERE kind<>'watch'"),
     env.DB.prepare("SELECT coalesce(json_extract(r.extra,'$.check.s'),'waiting') s,count(*) c FROM records r WHERE "+CHECKABLE+" GROUP BY 1")]),[latestO,latestG,jobs,compared]=batch.map(r=>r.results),orderLists=jobs.filter(j=>j.kind==='go'),latestMeta=batch.at(-1).meta;
   for(const j of jobs)if(j.error===RUNNING)j.error=null; // being read at this moment
   // Newest open tenders from the copy refreshed every three hours, so the home page never waits for the archive.
-  const copy=await readCache(env,'tenders'),nowIST=new Date(Date.now()+19800000).toISOString().slice(0,19),newest=(copy?.data?.results||[]).filter(t=>t.closing_at>nowIST&&!(t.published_at&&t.closing_at<t.published_at)).slice(0,3).map(t=>({tender_id:t.tender_id,title:str(t.title).slice(0,400),short_name:t.short_name||undefined,organisation:t.organisation,status:'live',value_inr:t.value_inr??null,published_at:t.published_at,closing_at:t.closing_at}));
-  const data={working,years,depts,latest:{orders:latestO.map(r=>shape(r)),gazette:await withGazetteChecks(env,latestG.map(r=>shape(r))),tenders:newest,tendersAt:copy?.updated||null},watch,
+  const copy=await readCache(env,'tenders'),nowIST=new Date(Date.now()+19800000).toISOString().slice(0,19),newest=(copy?.data?.results||[]).filter(t=>t.closing_at>nowIST&&!publishedWrong(t)).slice(0,3).map(t=>({tender_id:t.tender_id,title:str(t.title).slice(0,400),short_name:t.short_name||undefined,organisation:t.organisation,status:'live',value_inr:t.value_inr??null,published_at:t.published_at,closing_at:t.closing_at}));
+  const data={working,years,depts,orderDepartments,latest:{orders:latestO.map(r=>shape(r)),gazette:await withGazetteChecks(env,latestG.map(r=>shape(r))),tenders:newest,tendersAt:copy?.updated||null},watch,
     gazette:jobs.filter(j=>j.kind==='extraordinary'||j.kind==='ordinary').map(j=>({edition:j.kind,year:j.year,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
     sites:jobs.filter(j=>j.kind==='site').map(j=>({site:j.part,listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),documents:jobs.filter(j=>j.kind==='docs').reduce((n,j)=>({lists:n.lists+1,read:n.read+(j.done_at?1:0)}),{lists:0,read:0}),
     lists:listSummary(orderLists),compared:Object.fromEntries(compared.map(x=>[x.s,x.c])),comparedGazette:await gazetteTally(env,years.reduce((n,y)=>n+(y.kind==='extraordinary'?y.c:0),0)),
     orders:orderLists.map(j=>({dept:j.label,year:j.year,state:listState(j),listed:j.listed,stored:j.stored,checked:j.done_at,error:j.error||undefined,...(j.note?JSON.parse(j.note):{})})),
-    tenders:await tenderYears(env),
+    ...(await tenderCoverage(env)),
     pending:jobs.filter(j=>!j.done_at&&!['docs','notes','links','dedupe','plan','recheck','outcome','verify'].includes(j.kind)).length,failing:jobs.filter(j=>j.error).length};
   const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 AND same_as IS NULL UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(r=>shape(r));
   const listed=(await withGazetteChecks(env,recent)).map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),series=new Map();
@@ -42,13 +48,16 @@ async function buildCoverage(env,working=false,fresh=false){
   const top=listed.filter(x=>{const key=x.title.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff]+/g,'').slice(0,45),n=series.get(key)||0;if(docs.has(x.source)||n>=2)return false;docs.add(x.source);series.set(key,n+1);return true}).slice(0,20);
   // Documents to read after these: the largest sums sanctioned in the same days, one entry for each document.
   const listedDocs=new Set(top.map(x=>x.source)),sums=recent.filter(x=>x.recordType==='go'&&x.amount>=1e7&&['sanction','release','revised'].includes(x.amountKind)).sort((a,b)=>b.amount-a.amount||b.date.localeCompare(a.date)).filter(x=>!listedDocs.has(x.source)&&listedDocs.add(x.source)).slice(0,20);
-  await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top,sanctions:sums.map(x=>({id:x.id,ref:x.ref,title:x.title,date:x.date,amount:x.amount,source:x.source,rev:x.rev}))},true);data.priority=top.slice(0,5);
+  await writeCache(env,'priority',{since:daysAgo(30),considered:recent.length,results:top,sanctions:sums.map(x=>({id:x.id,ref:x.ref,title:x.title,date:x.date,amount:x.amount,source:x.source,rev:x.rev}))},true);data.priority=top.slice(0,10);
   // One checkpoint a day: the first counts after midnight, for before-and-after reports.
   const day='checkpoint:'+todayIST(),size=latestMeta?.size_after||null;data.storage=size;
   if(!await env.DB.prepare('SELECT 1 FROM source_cache WHERE name=?').bind(day).first())await writeCache(env,day,{years:data.years,pending:data.pending,watch:data.watch,tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),storage:size});
   await writeCache(env,'coverage',data);
-  // A total appears on the home page only once every year has been counted.
-  await writeCache(env,'home',{total:years.reduce((n,y)=>n+y.c,0),years:data.years.reduce((m,y)=>{const k=m[y.kind]??={count:0,from:9999,to:0};k.count+=y.c;k.from=Math.min(k.from,y.y);k.to=Math.max(k.to,y.y);return m},{}),yearsList,depts,latest:data.latest,priority:data.priority,...(data.tenders.length&&data.tenders.every(t=>t.count!=null)?{tenders:data.tenders.reduce((n,t)=>n+(t.count||0),0),awards:data.tenders.reduce((n,t)=>n+(t.awarded||0),0)}:{}),watch:data.watch,working,pending:data.pending},true);
+  // Orders whose comparison needs a person: the differing ones first, then those whose document could not be read.
+  const review=(await env.DB.prepare("SELECT r.id,r.ref,r.date,substr(r.title,1,160) title,json_extract(r.extra,'$.check') c FROM records r WHERE "+CHECKABLE+" AND json_extract(r.extra,'$.check.s') IN ('conflict','unread') ORDER BY json_extract(r.extra,'$.check.s'),r.date DESC LIMIT 300").all()).results;
+  await writeCache(env,'review',{orders:review.map(({c,...r})=>{const k=JSON.parse(c);return {...r,s:k.s,f:k.f,docRef:k.docRef,docDate:k.docDate}})});
+  // Home uses the same full snapshot totals as Coverage. A fallback is labelled dated-only.
+  await writeCache(env,'home',{total:years.reduce((n,y)=>n+y.c,0),years:data.years.reduce((m,y)=>{const k=m[y.kind]??={count:0,from:9999,to:0};k.count+=y.c;k.from=Math.min(k.from,y.y);k.to=Math.max(k.to,y.y);return m},{}),yearsList,depts,latest:data.latest,priority:data.priority,...(data.tenderArchive?{tenders:data.tenderArchive.all,awards:data.tenderArchive.awarded,tenderCountScope:'all',tenderCountAt:data.tenderArchive.checked}:data.tenders.length&&data.tenders.every(t=>t.count!=null&&t.awarded!=null)?{tenders:data.tenders.reduce((n,t)=>n+t.count,0),awards:data.tenders.reduce((n,t)=>n+t.awarded,0),tenderCountScope:'dated'}:{}),watch:data.watch,working,pending:data.pending},true);
   return data;
 }
 async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELECT body,updated_at FROM source_cache WHERE name=?').bind(name).first();if(!row)return json({error:'This page is being prepared. Please try again in a few minutes.'},503);return new Response(row.body.replace(/^\{/,'{"updated":"'+row.updated_at+'",'),{headers:jsonHeaders(seconds)})}
@@ -57,9 +66,18 @@ async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELE
 // What was there when the site first read each list (28 December 2026, Gazette parts a day later) was never new to it.
 const NEW_FOR=2*DAY,FIRST_READ={part:'2026-12-30'};
 function newUntil(r){const at=Date.parse(r.added_at||''),d=Date.parse(str(r.date)+'T00:00:00+05:30');if(!Number.isFinite(at)||!Number.isFinite(d)||r.date.length!==10||at+NEW_FOR<Date.now()||at-d>30*DAY||r.added_at<(FIRST_READ[r.kind]||'2026-12-28T18:00')||!officialLink(r.source))return null;return new Date(at+NEW_FOR).toISOString()}
-function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.extra):{},g=r.grp==='g',said=r.amount!=null?cleanGO({title:r.title}):{},kind=said.amount===r.amount&&said.amountKind;const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:r.amount??null,...(r.amb?{amountAmbiguous:true}:{}),...(kind?{amountKind:kind}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin,verification:verification(r)};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc}else if(x.facts)out.read=true;out.rev=revision(out);
+function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.extra):{},g=r.grp==='g',said=r.amount!=null?cleanGO({title:r.title}):{},kind=said.amount===r.amount&&said.amountKind;
+  // While the queued pass catches up, never show a stale figure over a clear portal subject.
+  // Leave missing amounts to the separate PDF evidence checks below.
+  if(includeFinancial&&portalOrder(r)&&said.amount!=null&&said.amount!==r.amount){
+    // An earlier comparison or summary must not validate a display-only correction.
+    delete x.check;delete x.story;
+    r={...r,amount:said.amount,amb:null};
+  }
+  const out={id:r.id,ref:r.ref,department:canonDept(r.dept),title:r.title,...(x.short?{shortTitle:x.short}:{}),...(x.summary?{summary:x.summary}:{}),...(x.titleTa?{titleTa:x.titleTa}:{}),...(x.summaryTa?{summaryTa:x.summaryTa}:{}),...(x.metric?{metric:x.metric,metricTa:x.metricTa}:{}),...(r.grp==='d'?{documentRecord:true}:{}),date:r.date,amount:r.amount??null,...(r.amb?{amountAmbiguous:true}:{}),...(kind?{amountKind:kind}:{}),source:r.source,archive:r.archive,recordType:g?'gazette':r.kind,...(g?{gazette:true,edition:r.kind,issueNumber:r.issue,...(r.go_ref?{goReference:r.go_ref}:{})}:{}),origin:r.origin,verification:verification(r)};if(full){if(x.facts)out.facts=x.facts;if(x.doc)out.document=x.doc}else if(x.facts)out.read=true;out.rev=revision(out);
   // What the model read in the PDF and the document's text proved. It belongs to one version of the record only.
-  if(full&&x.story&&!x.story.none&&x.story.rev===out.rev){const {of,rev,...story}=x.story;out.story=story}
+  // A reading a contributor sent is public only after the site has checked it against its own copy of the document ("checked").
+  if(full&&x.story&&!x.story.none&&x.story.rev===out.rev&&(!x.story.partner||x.story.checked)){const {of,rev,...story}=x.story,s=JSON.stringify(story);out.story=s.search(STRAY)<0?story:JSON.parse(ownScript(s))}
   // The number printed in the document, when a person has read it there and the official list shows another one.
   out.verification=withDocument(out.verification,r.kind==='extraordinary'?{}:x,out.rev,r.ref,r.date);
   if(includeFinancial){const f=checkedFinancial(r,x,out.rev);

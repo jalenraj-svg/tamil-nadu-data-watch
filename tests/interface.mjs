@@ -31,13 +31,44 @@ const els={},el=s=>els[s]??={dataset:{},style:{},hidden:false,innerHTML:'',textC
 const c=vm.createContext({console,setTimeout,clearTimeout,URL,encodeURIComponent,location:{origin:'https://site.test'},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:el,querySelectorAll:()=>[],documentElement:{}},fetch:async()=>({ok:true,json:async()=>({topics:{},records:{}})})});
 vm.runInContext(shared()+mine.map(read).join('')+";const orgName=o=>o;let lastBrowse=null;const GROUP={};globalThis.ui={words,metaLine,amountLabel,AMOUNT_KINDS,priorityItem,card,caption,brief,WHY,explain,PRIORITY,VERIFIED,verifiedLabel,loadSources,set:(l,r)=>{lang=l;currentPage='detail';currentRecord=r},draw:renderDetail}",c);
 const ui=c.ui,text=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),draw=async(l,r)=>{ui.set(l,r);await ui.draw();return els['#detail'].innerHTML};
+{
+  const board=vm.runInContext("boardImg",c);
+  const labels={Villupuram:'விழுப்புரம்',Sivagangai:'சிவகங்கை'};
+  c.placeLabel=n=>n;
+  for(const n of ['Villupuram','Sivagangai']){
+    const markup=board(n);
+    assert.ok(markup.includes('/district-boards/'+n.toLowerCase()+'.webp'));
+    assert.ok(markup.includes('>'+n.toUpperCase()+'</textPath>'));
+    assert.ok(markup.includes('aria-label="District name board (AI-made drawing): '+n+'"'));
+  }
+  assert.match(board('Chennai'),/^<img /);
+  ui.set('ta');
+  c.placeLabel=n=>labels[n];
+  for(const [n,label] of Object.entries(labels))assert.ok(board(n).includes('மாவட்டப் பெயர்ப் பலகை (AI வரைபடம்): '+label));
+  ui.set('en');
+  delete c.placeLabel;
+}
 for(const [k,v] of Object.entries(ui.words))assert.ok(v.length===2&&v[0]&&v[1],k+' needs both languages');
 const order={id:'go-1',ref:'G.O.(Ms) No.9',department:'Finance',title:'Purchase of books - Orders - Issued',date:'2026-11-11',amount:null,source:'https://cms.tn.gov.in/a.pdf',archive:'https://www.tn.gov.in/go.php',recordType:'go',origin:'portal'};
 const act={id:'act-1',ref:'Act or notification, 2024',department:'Not stated',title:'Test Act, 2024',date:'2024',amount:null,source:'https://cms.tn.gov.in/act.pdf',recordType:'act',documentRecord:true};
 const award={tender_id:'2026_X_1_1',title:'Road work',organisation:'Highways',status:'awarded',published_at:'2026-10-20T10:00:00',closing_at:'2026-11-05T15:00:00',value_inr:2500000,award_amount:2400000,award_winner:'Firm A',award_date:null,bids:[{bidder:'Firm A',status:'Accepted-AOC',rank:1,value_inr:2400000}]};
 
+// A parser correction does not imply that the official list was changed.
+const corrected={...order,amount:9050000,revisions:[{at:'2026-12-30',before:{amount:90.5}}]};
+assert.match(await draw('en',corrected),/Previous values in this record.*amount was “₹90.5”/);
+assert.match(await draw('ta',corrected),/இந்தப் பதிவின் முந்தைய விவரங்கள்.*தொகை முன்பு “₹90.5”/);
 // Amount: the order's own subject, or else the document with its page; never a gap shown beside a known figure.
 let h=await draw('en',order);assert.match(h,/Not stated in the subject/);
+const gazetteBase='https://stationeryprinting.tn.gov.in/extraordinary/2015/';
+for(const file of ['90-Ex-IV-4.pdf','74-EX-II-2.pdf']){
+  const record={...order,gazette:true,source:gazetteBase+file};
+  for(const lang of ['en','ta']){
+    const page=await draw(lang,record);
+    assert.ok(page.includes(record.source)&&page.includes('extra_ordinary_lists.php?id=MjAxNQ'));
+    assert.ok(page.includes(lang==='en'?'Page not found':'பக்கம் கிடைக்கவில்லை'));
+  }
+}
+assert.doesNotMatch(await draw('en',{...order,gazette:true,source:gazetteBase+'other.pdf'}),/Page not found/);
 const facts=[{k:'objective',en:'Books',ta:'நூல்கள்',page:1},{k:'amount',en:'₹8 crore',ta:'₹8 கோடி',page:3}];
 h=await draw('en',{...order,facts,document:{pages:4}});assert.ok(!h.includes('Not stated in the subject'));assert.match(h,/Amount in the document<\/dt><dd><strong>₹8 crore<\/strong> <a class="page"[^>]*a\.pdf#page=3"/);
 h=await draw('ta',{...order,facts});assert.ok(!h.includes('தலைப்பில் குறிப்பிடப்படவில்லை'));assert.match(h,/₹8 கோடி/);
@@ -114,4 +145,7 @@ for(const [k,,rule] of ui.PRIORITY)for(const n of rule.replace(/₹[\d,]+/g,'').
 const cap=ui.caption({...order,amount:5e7});assert.match(cap,/₹5 கோடி/);assert.match(cap,/₹5 crore/);assert.match(cap,/G\.O\.\(Ms\) No\.9/);assert.ok(ui.brief(act).endsWith('2024'));
 // Thumb-sized controls and visible focus stay in the style sheet, and nothing drawn is missing its style.
 const css=read('style.css');assert.match(css,/focus-visible/);assert.match(css,/min-height:40px/);assert.ok(!/outline:0/.test(css));
+{ // During a release the new page can arrive with the old program file. A browser must not keep that pair: it asks again after a few minutes.
+  const {readFileSync}=await import('node:fs'),h=readFileSync('public/_headers','utf8');for(const f of ['app.js','style.css']){const rule=new RegExp('^/'+f.replace('.','\\.')+'\\n\\s+Cache-Control: (.*)$','m').exec(h);assert.ok(rule&&!/immutable/.test(rule[1])&&+/max-age=(\d+)/.exec(rule[1])[1]<=300,f)}
+}
 console.log('Interface checks passed');

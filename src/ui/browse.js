@@ -1,7 +1,7 @@
 let recentWait=null;
 function row(r){
   const isAward=awarded(r),live=isTender(r)&&(r.status==='live'||r.deadline_changed_at),meta=metaLine(r).map(esc);const day=isTender(r)&&dateConflict(r)?null:dateOf(r);// An audit report examines earlier years: who was in office when it was laid before the Assembly says nothing about it.
-  if(!r.documentRecord&&inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(!isAward&&dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
+  if(!r.documentRecord&&inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
   let extra='';
   if(isAward)extra='<p class="meta"><strong>'+tr('Winning bidder: ','வெற்றி பெற்ற ஏலதாரர்: ')+'</strong>'+esc(awardWinner(r))+'</p>';
   else if(live&&r.closing_at)extra='<p class="meta due"><strong>'+esc(closesIn(r.closing_at))+'</strong> · '+esc(dateTime(r.closing_at))+(r.deadline_changed_at?'<br><s>'+esc(dateTime(r.first_closing_at))+'</s> → <strong>'+esc(dateTime(r.closing_at))+'</strong>':'')+(r.notices?' · <span class="tag amber">'+tr('Amendment notice','திருத்த அறிவிப்பு')+'</span>':'')+'</p>';
@@ -10,13 +10,32 @@ function row(r){
   return '<article class="recordrow"><div class="topic" aria-hidden="true">'+themeIcon(r)+'</div><div>'+newTag(r)+'<span class="tag '+badgeClass(r)+'">'+esc(statusText(r))+'</span> '+verifiedTag(listVerified(r))+'<h3'+langOf(title(r))+'>'+linkTo(r,'plain clamp',esc(title(r)))+'</h3><div class="meta">'+meta.join(' · ')+'</div>'+extra+'</div><div class="amount">'+amount+'</div>'+linkTo(r,'outline view',tr('View record','காண்க'))+'</article>'}
 const loading=slow=>'<div class="skeleton">'+(slow?tr('Loading records… The tender archive can take up to 30 seconds.','பதிவுகள் ஏற்றப்படுகின்றன… ஒப்பந்தப்புள்ளிக் காப்பகம் 30 விநாடிகள் வரை எடுக்கலாம்.'):tr('Loading records…','பதிவுகள் ஏற்றப்படுகின்றன…'))+'</div>';
 // Next steps for an empty result, from what is already on the page: no further search is made to suggest them.
+function deepButton(){return $('#query').value.trim()?'<p class="deep"><button type="button" class="primary" data-deep>'+tr('Deep search','ஆழ்ந்த தேடல்')+'</button> <span class="muted">'+tr('Also tries related words and close spellings.','தொடர்புடைய சொற்களையும் நெருங்கிய எழுத்துக்கூட்டல்களையும் தேடும்.')+'</span></p>':''}
+// One press: at most one request for stored records and one to the tender archive.
+async function deepRun(){
+  const view=currentPage,seq=++sequence,q=$('#query').value.trim();if(!q)return;
+  $('#records').innerHTML=loading(tenderView(view));$('#pagination').innerHTML='';$('#resultCount').textContent='';$('#resultState').textContent='';
+  const stored=!tenderView(view),tenderToo=view==='all'||!stored;let d,tenders=[],tenderNote='';
+  try{
+    const p=stored&&view!=='all'?request(view,20,0).split('?')[1]:new URLSearchParams(view==='all'?{q,district:inUse('district'),gov:$('#gov').value}:{q,words:1}).toString();
+    d=await api('/api/deep?'+p);
+    if(tenderToo&&(d.keywords||d.district)){const u=new URL(request(view==='all'?'tenders':view,5,0),location.origin);u.searchParams.set('q',d.keywords);if(d.district)u.searchParams.set('district',d.district);
+      try{const t=await api(u.pathname+u.search);tenders=t.results||[];if(t.warning)tenderNote=warningText(t.warning)}catch(e){tenderNote=e.message}}
+  }catch(e){if(seq===sequence&&currentPage===view)$('#records').innerHTML='<div class="empty">'+esc(e.message)+'</div>';return}
+  if(seq!==sequence||currentPage!==view)return;shown=[...d.results,...tenders];
+  const group=(title,list)=>list.length?'<h2 class="deephead">'+title+' <span class="muted">'+list.length+'</span></h2>'+list.map(row).join(''):'',of=m=>d.results.filter(r=>r.match===m);
+  $('#resultCount').textContent=tr('Deep search: ','ஆழ்ந்த தேடல்: ')+shown.length+' '+tr('records shown','பதிவுகள்');
+  $('#resultState').textContent=tr('Up to 20 closest records; this is not a full count. Each record shows its source and checking status.','மிக நெருங்கிய 20 பதிவுகள் வரை; இது முழு எண்ணிக்கை அல்ல. ஒவ்வொரு பதிவும் அதன் ஆதாரத்தையும் சரிபார்ப்பு நிலையையும் காட்டும்.');
+  const html=group(tr('All your words match','உங்கள் சொற்கள் அனைத்தும் பொருந்துபவை'),of('exact'))+group(tr('Related words or spellings','தொடர்புடைய சொற்கள் அல்லது எழுத்துக்கூட்டல்'),of('related'))+group(tr('Approximate: not every word matches','தோராயமானவை: எல்லாச் சொற்களும் பொருந்தவில்லை'),of('partial'))+group(tr('Tender archive','ஒப்பந்தப்புள்ளிக் காப்பகம்')+(d.keywords?' · “'+esc(d.keywords)+'”':''),tenders);
+  $('#records').innerHTML=(tenderNote?'<p class="note">'+esc(tenderNote)+'</p>':'')+(html||'<div class="empty">'+tr('Deep search found nothing either. This does not prove no such record exists.','ஆழ்ந்த தேடலிலும் எதுவும் கிடைக்கவில்லை. அதனால் அத்தகைய பதிவு இல்லை என்று பொருளல்ல.')+'<p><button type="button" class="outline" data-view="corrections">'+tr('Tell us about a missing document','விடுபட்ட ஆவணத்தைத் தெரிவிக்கவும்')+'</button></p></div>');
+  $('#resultCount').focus({preventScroll:true})}
 function nextSteps(view){
   const q=$('#query').value.trim(),w=q.split(/\s+/),steps=activeFilters().map(f=>['data-drop="'+f.id+'"',tr('Without ','நீக்கு: ')+f.label+': '+f.text]);
   if(view==='deadlines'&&showMode)steps.push(['data-drop="show"',tr('All open tenders','திறந்துள்ள அனைத்தும்')]);
   const shorter=w.length>1?w.slice(0,-1).join(' '):!tenderView(view)&&/^[a-z]{6,}$/i.test(q)?q.slice(0,Math.ceil(q.length*.7)):'';
   if(shorter)steps.push(['data-words="'+esc(shorter)+'"',tr('Shorter search: ','சுருக்கமான தேடல்: ')+'“'+shorter+'”']);
   if(q&&view!=='all')steps.push(['data-more="all"',tr('Search all record types','அனைத்து வகைப் பதிவுகளிலும் தேடு')]);
-  return steps.length?'<div class="steps"><p><strong>'+tr('You can try','இவற்றை முயலலாம்')+'</strong></p>'+steps.map(([a,n])=>'<button type="button" class="outline" '+a+'>'+esc(n)+'</button>').join('')+'</div>':''}
+  return deepButton()+(steps.length?'<div class="steps"><p><strong>'+tr('You can try','இவற்றை முயலலாம்')+'</strong></p>'+steps.map(([a,n])=>'<button type="button" class="outline" '+a+'>'+esc(n)+'</button>').join('')+'</div>':'')}
 const nothing=(steps='')=>'<div class="empty"><img src="/no-results.webp" alt="" width="150" height="110">'+tr('No records found in the available source. This does not prove no such record exists.','கிடைக்கும் ஆதாரத்தில் பதிவுகள் இல்லை. அதனால் அத்தகைய பதிவு இல்லை என்று பொருளல்ல.')+steps+'</div>';
 const savedAt=d=>d?new Date(d).toLocaleString(lang==='ta'?'ta-IN':'en-IN',{timeZone:'Asia/Kolkata',dateStyle:'medium',timeStyle:'short'})+' IST':'';
 // Request for one list.
@@ -45,6 +64,7 @@ async function browse(){
   if(seq!==sequence||currentPage!==view)return;shown=d.results||[];resultTotal=d.count??shown.length;
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
   $('#records').innerHTML=shown.map(row).join('')||(view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night from '+niceDate(d.watchingSince)+'.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. '+niceDate(d.watchingSince)+' முதல் ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
+  if(shown.length)$('#records').insertAdjacentHTML('beforeend',deepButton());
   const last=Math.max(1,Math.ceil(resultTotal/pageSize));
   $('#pagination').innerHTML='<button class="outline" data-page="-1" '+(page===0?'disabled':'')+'>'+tr('Previous','முந்தையது')+'</button><span class="pageno">'+(page+1).toLocaleString('en-IN')+' / '+last.toLocaleString('en-IN')+'</span><button class="outline" data-page="1" '+(page+1>=last||(tenderView(view)&&page>=499)?'disabled':'')+'>'+tr('Next','அடுத்தது')+'</button>'}
 // One search over all four collections. Stored records appear at once; the shared tender archive fills in when it answers.

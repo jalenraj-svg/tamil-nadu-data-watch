@@ -1,30 +1,927 @@
 {
- "version": 1,
- "topics": {
-  "public": {
-   "path": "/images/topics/public.webp",
-   "width": 1200,
-   "height": 675,
-   "alt_en": "A village road, school building, water tank and hills",
-   "alt_ta": "கிராமச் சாலை, பள்ளிக் கட்டடம், குடிநீர்த் தொட்டி மற்றும் மலைகள்"
+  "version": 1,
+  "topics": {
+    "public": {
+      "path": "/images/topics/public.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village road, school building, water tank and hills",
+      "alt_ta": "கிராமச் சாலை, பள்ளிக் கட்டடம், குடிநீர்த் தொட்டி மற்றும் மலைகள்"
+    },
+    "agriculture": {
+      "path": "/images/topics/agriculture.webp",
+      "width": 725,
+      "height": 318,
+      "mood": "bright",
+      "alt_en": "A farmer holding a sheaf of paddy in a green field at sunrise",
+      "alt_ta": "பசுமையான வயலில் நெற்கதிர்களை ஏந்திய விவசாயி"
+    },
+    "health": {
+      "path": "/images/topics/health.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A rural clinic and ambulance",
+      "alt_ta": "ஊரக மருத்துவமனையும் அவசர ஊர்தியும்"
+    },
+    "water": {
+      "path": "/images/topics/water.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "People collecting water at a village tap",
+      "alt_ta": "கிராமக் குழாயில் குடிநீர் சேகரிக்கும் மக்கள்"
+    },
+    "education": {
+      "path": "/images/topics/education.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Teacher and children in a classroom",
+      "alt_ta": "வகுப்பறையில் ஆசிரியரும் குழந்தைகளும்"
+    },
+    "transport": {
+      "path": "/images/topics/transport.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Passengers travelling on a bus",
+      "alt_ta": "பேருந்தில் பயணிக்கும் மக்கள்"
+    },
+    "road": {
+      "path": "/images/topics/road.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Workers repairing a rural road",
+      "alt_ta": "கிராமச் சாலையைச் சீரமைக்கும் பணியாளர்கள்"
+    },
+    "housing": {
+      "path": "/images/topics/housing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Homes and a community garden",
+      "alt_ta": "குடியிருப்புகளும் பொதுத் தோட்டமும்"
+    },
+    "energy": {
+      "path": "/images/topics/energy.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Solar panels, wind turbines and an electricity worker",
+      "alt_ta": "சூரிய மின்தகடுகள், காற்றாலைகள் மற்றும் மின்பணியாளர்"
+    },
+    "environment": {
+      "path": "/images/topics/environment.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "People planting a sapling near a forest",
+      "alt_ta": "காடு அருகே மரக்கன்று நடும் மக்கள்"
+    },
+    "welfare": {
+      "path": "/images/topics/welfare.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Women meeting as a community group",
+      "alt_ta": "சமூகக் குழுவாகக் கூடும் பெண்கள்"
+    },
+    "finance": {
+      "path": "/images/topics/finance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Account books, calculator and public office",
+      "alt_ta": "கணக்குப் புத்தகங்கள், கணிப்பான் மற்றும் பொது அலுவலகம்"
+    },
+    "works": {
+      "path": "/images/topics/works.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Engineers planning a public building",
+      "alt_ta": "பொதுக் கட்டடத்தைத் திட்டமிடும் பொறியாளர்கள்"
+    }
   },
-  "agriculture": {
-   "path": "/images/topics/agriculture.webp",
-   "width": 725,
-   "height": 318,
-   "mood": "bright",
-   "alt_en": "A farmer holding a sheaf of paddy in a green field at sunrise",
-   "alt_ta": "பசுமையான வயலில் நெற்கதிர்களை ஏந்திய விவசாயி"
+  "records": {
+    "go-cfcp-e-113-2026-ms": {
+      "path": "/images/records/go-cfcp-e-113-2026-ms.webp",
+      "rev": "09f09853c97a",
+      "width": 1165,
+      "height": 318,
+      "alt_en": "A farmer holding a sheaf of paddy in front of a co-operative bank",
+      "alt_ta": "கூட்டுறவு வங்கியின் முன் நெற்கதிர்களை ஏந்திய விவசாயி"
+    },
+    "gazette-extra-2026-12-22-538-PartII-Section1-1": {
+      "path": "/images/records/gazette-extra-2026-12-22-538-partii-section1-1.webp",
+      "width": 1200,
+      "height": 675,
+      "rev": "9f31b25c4c91",
+      "alt_en": "Cracked dry pond and fields beside a hand pump",
+      "alt_ta": "கைபம்புடன் வறண்ட குளமும் வயல்களும்"
+    },
+    "go-rd-e-ms-207-2026": {
+      "path": "/images/records/go-rd-e-ms-207-2026.webp",
+      "width": 1200,
+      "height": 675,
+      "rev": "c64b1e204139",
+      "alt_en": "Village school and water tank beside a surveyed rural road and blank plan",
+      "alt_ta": "கிராமப் பள்ளியும் குடிநீர்த் தொட்டியும்; ஆய்வுக்குட்பட்ட சாலையும் வெற்றுத் திட்ட வரைபடமும்"
+    },
+    "go-maws-e-696-2026": {
+      "path": "/images/records/go-maws-e-696-2026.webp",
+      "width": 1200,
+      "height": 675,
+      "rev": "e1f18c676577",
+      "alt_en": "Worn rural road with survey equipment beside green fields",
+      "alt_ta": "பசுமை வயலருகே ஆய்வுக் கருவியுடன் சேதமடைந்த கிராமச் சாலை"
+    },
+    "go-g-o-4d-n0-46-dated-23-12-2026": {
+      "path": "/images/records/go-g-o-4d-n0-46-dated-23-12-2026.webp",
+      "width": 1200,
+      "height": 675,
+      "rev": "7f3d44bfac92",
+      "alt_en": "Unmarked planning desk with scale models of public spaces and drainage by a coast",
+      "alt_ta": "கடற்கரையருகே பொது இடங்கள் மற்றும் வடிகால் திட்டங்களின் மாதிரிகள் வைக்கப்பட்ட திட்ட மேசை"
+    },
+    "go-g-o-4d-no-40-date-15-12-2026": {
+      "path": "/images/records/go-g-o-4d-no-40-date-15-12-2026.webp",
+      "width": 1200,
+      "height": 675,
+      "rev": "9766a294eca5",
+      "alt_en": "Street work area marked for water and sewer improvements with manholes and a rolled plan",
+      "alt_ta": "குடிநீர் மற்றும் கழிவுநீர் மேம்பாட்டுக்காகக் குறியிடப்பட்ட சாலைப் பகுதி, ஆய்வுக் குழிகள் மற்றும் சுருட்டிய வரைபடம்"
+    },
+    "go-maws-e-239-2026": {
+      "path": "/images/records/go-maws-e-239-2026.webp",
+      "width": 1200,
+      "height": 522,
+      "rev": "bb5bda4feb34",
+      "alt_en": "Sewer pipes being laid along a town street, with a sewage treatment plant under construction behind",
+      "alt_ta": "நகரத் தெருவோரம் பதிக்கப்படும் கழிவுநீர் குழாய்கள்; பின்னணியில் கட்டப்படும் கழிவுநீர் சுத்திகரிப்பு நிலையம்"
+    }
+  },
+  "scenes": {
+    "crematorium": {
+      "path": "/images/scenes/crematorium.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain crematorium service shed in a tree-lined compound",
+      "alt_ta": "மரங்கள் சூழ்ந்த வளாகத்தில் எளிய தகன சேவை மண்டபம்"
+    },
+    "new-school": {
+      "path": "/images/scenes/new-school.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A new Tamil Nadu school building nearing completion",
+      "alt_ta": "நிறைவடையும் நிலையில் உள்ள புதிய தமிழ்நாட்டுப் பள்ளிக் கட்டடம்"
+    },
+    "school-repair": {
+      "path": "/images/scenes/school-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An older school building under repair with scaffolding",
+      "alt_ta": "சாரத்துடன் சீரமைக்கப்படும் பழைய பள்ளிக் கட்டடம்"
+    },
+    "smart-class": {
+      "path": "/images/scenes/smart-class.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An empty smart classroom with display screen and computers",
+      "alt_ta": "திரைக் காட்சிப் பலகையும் கணினிகளும் கொண்ட காலியான நவீன வகுப்பறை"
+    },
+    "college": {
+      "path": "/images/scenes/college.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A college building with a campus path and shade trees",
+      "alt_ta": "வளாகப் பாதையும் நிழல் மரங்களும் கொண்ட கல்லூரிக் கட்டடம்"
+    },
+    "library": {
+      "path": "/images/scenes/library.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A public library with bookshelves and reading tables",
+      "alt_ta": "புத்தக அலமாரிகளும் வாசிப்பு மேசைகளும் கொண்ட பொது நூலகம்"
+    },
+    "hostel": {
+      "path": "/images/scenes/hostel.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A student hostel building with garden paths",
+      "alt_ta": "தோட்டப் பாதைகளுடன் கூடிய மாணவர் விடுதிக் கட்டடம்"
+    },
+    "anganwadi": {
+      "path": "/images/scenes/anganwadi.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A child care centre with outdoor toys and a painted wall",
+      "alt_ta": "வெளிப்புற விளையாட்டுப் பொருட்களும் வண்ணச் சுவரும் கொண்ட குழந்தைகள் மையம்"
+    },
+    "noon-meal": {
+      "path": "/images/scenes/noon-meal.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A school kitchen with steel vessels, rice and vegetables",
+      "alt_ta": "எஃகுப் பாத்திரங்கள், அரிசி, காய்கறிகளுடன் பள்ளிச் சமையலறை"
+    },
+    "hospital": {
+      "path": "/images/scenes/hospital.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain public hospital block with entrance canopy and gardens",
+      "alt_ta": "நுழைவுக் கூரையும் தோட்டங்களும் கொண்ட எளிய பொது மருத்துவமனைக் கட்டடம்"
+    },
+    "check-dam": {
+      "path": "/images/scenes/check-dam.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small check dam holding water across a rural stream",
+      "alt_ta": "கிராமப்புற ஓடையின் குறுக்கே நீரைத் தேக்கி நிறுத்தும் சிறிய தடுப்பணை"
+    },
+    "dam": {
+      "path": "/images/scenes/dam.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A reservoir dam with spillway gates and hills behind",
+      "alt_ta": "நீர்த்தேக்க அணையும் நீர்வழி மதகுகளும் பின்னணியில் மலைகளும்"
+    },
+    "flood-drain": {
+      "path": "/images/scenes/flood-drain.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A wide stormwater drain being built beside a city street",
+      "alt_ta": "நகரச் சாலையோரம் அமைக்கப்படும் அகலமான மழைநீர் வடிகால்"
+    },
+    "sewage": {
+      "path": "/images/scenes/sewage.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Sewer pipes being laid in a marked trench beside manhole covers",
+      "alt_ta": "ஆய்வுக் குழிகளருகே குறியிடப்பட்ட அகழியில் பதிக்கப்படும் கழிவுநீர் குழாய்கள்"
+    },
+    "sea-wall": {
+      "path": "/images/scenes/sea-wall.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A rock seawall protecting a fishing village shoreline",
+      "alt_ta": "மீனவக் கிராமக் கரையைப் பாதுகாக்கும் பாறைக் கடற்கரைத் தடுப்பு"
+    },
+    "drinking-water": {
+      "path": "/images/scenes/drinking-water.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village water tank connected to a pipeline and public tap",
+      "alt_ta": "குழாய் மற்றும் பொதுக் குடிநீர்க் குழாயுடன் இணைக்கப்பட்ட கிராம நீர்த்தொட்டி"
+    },
+    "borewell": {
+      "path": "/images/scenes/borewell.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A borewell pump and pipe beside a village field",
+      "alt_ta": "கிராம வயலருகே ஆழ்துளைக் கிணற்றுப் பம்பும் குழாயும்"
+    },
+    "ro-water": {
+      "path": "/images/scenes/ro-water.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A water treatment plant with settling tanks and pipes",
+      "alt_ta": "தொட்டிகளும் குழாய்களும் கொண்ட குடிநீர் சுத்திகரிப்பு நிலையம்"
+    },
+    "toilet": {
+      "path": "/images/scenes/toilet.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A simple public toilet block with an overhead water tank",
+      "alt_ta": "மேல்நிலை நீர்த்தொட்டியுடன் கூடிய எளிய பொதுக் கழிப்பறை"
+    },
+    "solid-waste": {
+      "path": "/images/scenes/solid-waste.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Covered waste sorting sheds and collection carts in a clean yard",
+      "alt_ta": "சுத்தமான வளாகத்தில் மூடப்பட்ட கழிவு வகைப்படுத்தும் கூடங்களும் சேகரிப்பு வண்டிகளும்"
+    },
+    "street-light": {
+      "path": "/images/scenes/street-light.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "LED street lamps lighting a quiet Tamil Nadu street at dusk",
+      "alt_ta": "அந்தியில் ஒளிரும் எல்.இ.டி. தெருவிளக்குகளுடன் அமைதியான தமிழ்நாட்டுத் தெரு"
+    },
+    "cctv": {
+      "path": "/images/scenes/cctv.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "CCTV cameras mounted on a pole beside a Tamil Nadu street junction",
+      "alt_ta": "தமிழ்நாட்டுத் தெருச் சந்திப்பருகே கம்பத்தில் பொருத்தப்பட்ட கண்காணிப்புக் கேமராக்கள்"
+    },
+    "road-bridge": {
+      "path": "/images/scenes/road-bridge.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A concrete road flyover crossing above a local road",
+      "alt_ta": "உள்ளூர் சாலைக்கு மேலாகச் செல்லும் கான்கிரீட் மேம்பாலம்"
+    },
+    "bridge-repair": {
+      "path": "/images/scenes/bridge-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small rural bridge undergoing repair with scaffolding and materials",
+      "alt_ta": "சாரமும் பழுதுபார்ப்புப் பொருட்களும் கொண்ட சிறிய கிராமப் பாலம் சீரமைக்கப்படுகிறது"
+    },
+    "bridge": {
+      "path": "/images/scenes/bridge.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A concrete bridge over a stream in green Tamil Nadu countryside",
+      "alt_ta": "பசுமையான தமிழ்நாட்டுக் கிராமப்புற ஓடையின் குறுக்கே கான்கிரீட் பாலம்"
+    },
+    "footpath": {
+      "path": "/images/scenes/footpath.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A paved footpath with kerbs and shade trees beside a road",
+      "alt_ta": "சாலையோரம் தடுப்புக் கரைகளும் நிழல் மரங்களும் கொண்ட நடைபாதை"
+    },
+    "road-repair": {
+      "path": "/images/scenes/road-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A road roller resurfacing a worn village road",
+      "alt_ta": "சாலை உருளை மூலம் சீரமைக்கப்படும் சேதமடைந்த கிராமச் சாலை"
+    },
+    "new-road": {
+      "path": "/images/scenes/new-road.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A paver and roller laying a new rural road with gravel",
+      "alt_ta": "சரளைக் கற்களுடன் புதிய கிராமச் சாலை அமைக்கும் இயந்திரங்கள்"
+    },
+    "lake-desilting": {
+      "path": "/images/scenes/lake-desilting.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An excavator removing silt from a village lake",
+      "alt_ta": "கிராம ஏரியிலிருந்து வண்டலை அகற்றும் அகழ்வியந்திரம்"
+    },
+    "canal": {
+      "path": "/images/scenes/canal.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A lined irrigation canal through green paddy fields",
+      "alt_ta": "பசுமையான நெல்வயல்களின் வழியே செல்லும் சிமெண்ட் கால்வாய்"
+    },
+    "phc": {
+      "path": "/images/scenes/phc.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small village health centre with a veranda and shade trees",
+      "alt_ta": "திண்ணையும் நிழல் தரும் மரங்களும் கொண்ட சிறிய கிராம சுகாதார நிலையம்"
+    },
+    "medical-equipment": {
+      "path": "/images/scenes/medical-equipment.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Hospital bed, monitor and diagnostic equipment in a clean room",
+      "alt_ta": "சுத்தமான அறையில் மருத்துவப் படுக்கை, கண்காணிப்புக் கருவி மற்றும் பரிசோதனை உபகரணங்கள்"
+    },
+    "ambulance": {
+      "path": "/images/scenes/ambulance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain ambulance parked on a quiet village road",
+      "alt_ta": "அமைதியான கிராமச் சாலையில் நிறுத்தப்பட்ட எளிய அவசர ஊர்தி"
+    },
+    "bus-stand": {
+      "path": "/images/scenes/bus-stand.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A rural bus stand with shaded shelters and waiting buses",
+      "alt_ta": "நிழற்கூரைகளும் காத்திருக்கும் பேருந்துகளும் கொண்ட கிராமப் பேருந்து நிலையம்"
+    },
+    "new-buses": {
+      "path": "/images/scenes/new-buses.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A row of plain new buses parked at a depot",
+      "alt_ta": "பேருந்து பணிமனையில் வரிசையாக நிறுத்தப்பட்ட புதிய எளிய பேருந்துகள்"
+    },
+    "metro": {
+      "path": "/images/scenes/metro.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A metro train on an elevated track above an urban avenue",
+      "alt_ta": "நகரச் சாலைக்கு மேலுள்ள உயர்த்தப்பட்ட தடத்தில் செல்லும் மெட்ரோ ரயில்"
+    },
+    "railway": {
+      "path": "/images/scenes/railway.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small railway station with platforms, tracks and a distant train",
+      "alt_ta": "மேடைகள், தண்டவாளங்கள் மற்றும் தொலைவில் ரயிலுடன் சிறிய ரயில் நிலையம்"
+    },
+    "fishing-harbour": {
+      "path": "/images/scenes/fishing-harbour.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Fishing boats tied at a jetty beside a calm coast",
+      "alt_ta": "அமைதியான கடற்கரையோரத் துறையில் கட்டப்பட்ட மீன்பிடிப் படகுகள்"
+    },
+    "market": {
+      "path": "/images/scenes/market.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A covered vegetable market with baskets of fresh produce",
+      "alt_ta": "புதிய காய்கறிக் கூடைகளுடன் கூடிய மூடப்பட்ட சந்தை"
+    },
+    "godown": {
+      "path": "/images/scenes/godown.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A grain warehouse with stacked sacks and a hand trolley",
+      "alt_ta": "அடுக்கப்பட்ட தானிய மூட்டைகளும் கை வண்டியும் கொண்ட கிடங்கு"
+    },
+    "ration-shop": {
+      "path": "/images/scenes/ration-shop.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A simple fair price shop with sacks of grain and a balance scale",
+      "alt_ta": "தானிய மூட்டைகளும் எடை தராசும் கொண்ட எளிய நியாயவிலைக் கடை"
+    },
+    "housing": {
+      "path": "/images/scenes/housing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Small houses at different stages of construction along a village lane",
+      "alt_ta": "கிராமச் சாலையோரம் கட்டுமானத்தின் பல்வேறு நிலைகளில் சிறிய வீடுகள்"
+    },
+    "park": {
+      "path": "/images/scenes/park.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A green neighbourhood park with a walking path, benches and play equipment",
+      "alt_ta": "நடைபாதை, இருக்கைகள் மற்றும் விளையாட்டு உபகரணங்களுடன் பசுமையான பூங்கா"
+    },
+    "sports": {
+      "path": "/images/scenes/sports.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A public sports ground with a running track and field",
+      "alt_ta": "ஓட்டப்பாதையும் விளையாட்டு மைதானமும் கொண்ட பொது விளையாட்டு வளாகம்"
+    },
+    "community-hall": {
+      "path": "/images/scenes/community-hall.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A modest community hall with a shaded courtyard",
+      "alt_ta": "நிழலான முற்றத்துடன் எளிய சமூகக் கூடம்"
+    },
+    "office-building": {
+      "path": "/images/scenes/office-building.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain public office building with a shaded entrance and bicycle parking",
+      "alt_ta": "நிழலான நுழைவாயிலும் மிதிவண்டி நிறுத்துமிடமும் கொண்ட எளிய பொது அலுவலகம்"
+    },
+    "fire-station": {
+      "path": "/images/scenes/fire-station.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain teal fire engine outside a simple fire station",
+      "alt_ta": "எளிய தீயணைப்பு நிலையத்தின் முன் நிறுத்தப்பட்ட நீலப்பச்சை தீயணைப்பு வண்டி"
+    },
+    "power-substation": {
+      "path": "/images/scenes/power-substation.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Transformers and electrical equipment inside a fenced substation",
+      "alt_ta": "வேலியால் சூழப்பட்ட மின்நிலையத்தில் மின்மாற்றிகளும் மின்சாதனங்களும்"
+    },
+    "solar": {
+      "path": "/images/scenes/solar.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Solar panels on a house roof and in an open field",
+      "alt_ta": "வீட்டுக் கூரையிலும் திறந்த வயலிலும் சூரிய மின்தகடுகள்"
+    },
+    "tree-planting": {
+      "path": "/images/scenes/tree-planting.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Young saplings protected by tree guards along a rural path",
+      "alt_ta": "கிராமப் பாதையோரம் மரக்காவல்களால் பாதுகாக்கப்பட்ட இளம் மரக்கன்றுகள்"
+    },
+    "farm-equipment": {
+      "path": "/images/scenes/farm-equipment.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A teal tractor beside drip-irrigation lines in a green field",
+      "alt_ta": "பசுமை வயலில் சொட்டுநீர்ப் பாசனக் குழாய்களருகே நீலப்பச்சை டிராக்டர்"
+    },
+    "veterinary": {
+      "path": "/images/scenes/veterinary.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village veterinary clinic with a cow and goats near clean troughs",
+      "alt_ta": "தூய்மையான தீவனத் தொட்டிகளருகே பசுவும் ஆடுகளும் உள்ள கிராம கால்நடை மருத்துவமனை"
+    },
+    "tourism": {
+      "path": "/images/scenes/tourism.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A hillside viewpoint with a walking path and blank signpost",
+      "alt_ta": "நடைபாதையும் எழுத்தில்லாத வழிகாட்டிப் பலகையும் கொண்ட மலைக் காட்சி முனை"
+    },
+    "pothole-patching": {
+      "path": "/images/scenes/pothole-patching.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small road roller beside dark pothole repair patches on a rural road",
+      "alt_ta": "கிராமச் சாலையில் குழி சீரமைப்புத் தடங்களருகே சிறிய சாலை உருளை"
+    },
+    "road-safety": {
+      "path": "/images/scenes/road-safety.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A road with lane markings, crash barriers and blank boards",
+      "alt_ta": "பாதைக் கோடுகள், பாதுகாப்புத் தடுப்புகள் மற்றும் வெற்றுப் பலகைகள் கொண்ட சாலை"
+    },
+    "paver-block": {
+      "path": "/images/scenes/paver-block.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village lane laid with interlocking paver blocks and stacked materials",
+      "alt_ta": "ஒன்றோடொன்று பொருந்தும் கற்கள் பதிக்கப்பட்ட கிராமத் தெருவும் அடுக்கப்பட்ட பொருட்களும்"
+    },
+    "concrete-road": {
+      "path": "/images/scenes/concrete-road.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A village street section being laid in concrete with curing barriers",
+      "alt_ta": "கான்கிரீட் சாலை அமைக்கும் கிராமத் தெருப் பகுதியும் தடுப்புகளும்"
+    },
+    "highway-maintenance": {
+      "path": "/images/scenes/highway-maintenance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A highway edge with a road roller and unmarked stone marker",
+      "alt_ta": "சாலை உருளையும் குறியீடில்லாத கல் மைல்கல்லும் உள்ள நெடுஞ்சாலை ஓரம்"
+    },
+    "culvert": {
+      "path": "/images/scenes/culvert.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A concrete box culvert carrying stream water beneath a rural road",
+      "alt_ta": "கிராமச் சாலைக்குக் கீழே ஓடும் நீரோடையுடன் கான்கிரீட் பெட்டிக் கல்வர்ட்"
+    },
+    "road-widening": {
+      "path": "/images/scenes/road-widening.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A rural road being widened with a grader and rollers",
+      "alt_ta": "கிரேடரும் சாலை உருளைகளும் கொண்டு அகலப்படுத்தப்படும் கிராமச் சாலை"
+    },
+    "retaining-wall": {
+      "path": "/images/scenes/retaining-wall.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A stone retaining wall along a green stream bank",
+      "alt_ta": "பசுமையான நீரோடைக் கரையோரம் கற்களால் கட்டப்பட்ட தடுப்புச் சுவர்"
+    },
+    "drain": {
+      "path": "/images/scenes/drain.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A concrete roadside drain beside village houses",
+      "alt_ta": "கிராம வீடுகளருகே கான்கிரீட்டால் அமைக்கப்பட்ட சாலையோர வடிகால்"
+    },
+    "school-toilet": {
+      "path": "/images/scenes/school-toilet.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain clean toilet block beside a school building",
+      "alt_ta": "பள்ளிக் கட்டடத்தின் அருகே எளிய தூய்மையான கழிப்பறைக் கட்டடம்"
+    },
+    "compound-wall": {
+      "path": "/images/scenes/compound-wall.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A low compound wall under construction around a public campus",
+      "alt_ta": "பொது வளாகத்தைச் சுற்றி கட்டப்படும் தாழ்ந்த சுற்றுச்சுவர்"
+    },
+    "fencing": {
+      "path": "/images/scenes/fencing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A simple metal fence around an open green public plot",
+      "alt_ta": "பசுமையான திறந்த பொது நிலத்தைச் சுற்றிய எளிய உலோக வேலி"
+    },
+    "house-tap": {
+      "path": "/images/scenes/house-tap.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A water tap outside a small village house with a steel vessel below",
+      "alt_ta": "சிறிய கிராம வீட்டுக்கு வெளியே கீழே எஃகுப் பாத்திரத்துடன் நீர்க் குழாய்"
+    },
+    "overhead-tank": {
+      "path": "/images/scenes/overhead-tank.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An overhead water tank with a small section of scaffold",
+      "alt_ta": "சிறிய சாரக்கட்டுடன் கட்டப்படும் மேல்நிலை நீர்த்தேக்கத் தொட்டி"
+    },
+    "water-pipeline": {
+      "path": "/images/scenes/water-pipeline.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Blue water pipes being laid in a trench along a village street",
+      "alt_ta": "கிராமத் தெருவோர அகழியில் பதிக்கப்படும் நீலக் குடிநீர்க் குழாய்கள்"
+    },
+    "motor-pump": {
+      "path": "/images/scenes/motor-pump.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Electric motor pumps, blue pipes and valves inside a clean pump room",
+      "alt_ta": "சுத்தமான பம்ப் அறையில் மின்மோட்டார் பம்புகள், நீலக் குழாய்கள் மற்றும் வால்வுகள்"
+    },
+    "water-chemicals": {
+      "path": "/images/scenes/water-chemicals.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Plain sealed drums beside a water treatment filter bed",
+      "alt_ta": "நீர் சுத்திகரிப்பு வடிகட்டிப் படுகையருகே மூடிய எளிய பீப்பாய்கள்"
+    },
+    "hostel-repair": {
+      "path": "/images/scenes/hostel-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A student hostel building with one wing under repair and scaffolding",
+      "alt_ta": "சாரக்கட்டு அமைத்து ஒரு பகுதி சீரமைக்கப்படும் மாணவர் விடுதிக் கட்டடம்"
+    },
+    "roof-waterproofing": {
+      "path": "/images/scenes/roof-waterproofing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A public-building roof with waterproofing material and tools laid out",
+      "alt_ta": "நீர்க்கசிவு தடுப்பு அடுக்கு மற்றும் கருவிகள் வைக்கப்பட்ட பொது கட்டடக் கூரை"
+    },
+    "flooring": {
+      "path": "/images/scenes/flooring.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Floor tiles being laid in an empty public room",
+      "alt_ta": "காலியான பொது அறையில் பதிக்கப்படும் தரை ஓடுகள்"
+    },
+    "painting": {
+      "path": "/images/scenes/painting.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain public building with one wall section being painted",
+      "alt_ta": "பொது கட்டடத்தின் ஒரு சுவர் பகுதி வண்ணம் பூசப்படும் காட்சி"
+    },
+    "doors-windows": {
+      "path": "/images/scenes/doors-windows.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "New doors, windows and metal grills ready at a public-building entrance",
+      "alt_ta": "பொது கட்டட நுழைவாயிலருகே பொருத்தத் தயாராக உள்ள கதவுகள், ஜன்னல்கள், உலோகக் கம்பிகள்"
+    },
+    "electrical-works": {
+      "path": "/images/scenes/electrical-works.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Wiring, conduits and an open switchboard cabinet inside a public building",
+      "alt_ta": "பொது கட்டடத்திற்குள் மின்கம்பிகள், குழாய்கள் மற்றும் திறந்த மின்பலகைப் பெட்டி"
+    },
+    "lift-aircon": {
+      "path": "/images/scenes/lift-aircon.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A passenger lift beside air-conditioning units in a public building",
+      "alt_ta": "பொது கட்டடத்தில் குளிரூட்டும் கருவிகளருகே பயணிகள் மின்தூக்கி"
+    },
+    "generator-ups": {
+      "path": "/images/scenes/generator-ups.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A backup power room with a generator and battery racks",
+      "alt_ta": "மின்உற்பத்தி இயந்திரமும் மின்கல அடுக்குகளும் உள்ள காப்பு மின்சார அறை"
+    },
+    "furniture": {
+      "path": "/images/scenes/furniture.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "New desks, benches, cots and shelves arranged in a school room",
+      "alt_ta": "பள்ளி அறையில் அடுக்கப்பட்ட புதிய மேசைகள், பெஞ்சுகள், கட்டில்கள் மற்றும் அலமாரிகள்"
+    },
+    "computers": {
+      "path": "/images/scenes/computers.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Desktop computers, printer and server cabinet in a clean room",
+      "alt_ta": "சுத்தமான அறையில் கணினிகள், அச்சுப்பொறி மற்றும் சேவையகப் பெட்டி"
+    },
+    "printing": {
+      "path": "/images/scenes/printing.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A printing press with a stack of blank paper sheets",
+      "alt_ta": "வெற்றுக் காகிதத் தாள்களின் அடுக்குடன் அச்சுப் பொறி"
+    },
+    "uniforms-textiles": {
+      "path": "/images/scenes/uniforms-textiles.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Folded uniforms, fabric, school bags and shoes on shelves",
+      "alt_ta": "அலமாரிகளில் மடித்து வைக்கப்பட்ட சீருடைகள், துணிகள், பள்ளிப் பைகள் மற்றும் காலணிகள்"
+    },
+    "medicines": {
+      "path": "/images/scenes/medicines.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Blank medicine cartons and bottles arranged on clean pharmacy shelves",
+      "alt_ta": "தூய்மையான மருந்தக அலமாரிகளில் அடுக்கப்பட்ட எழுத்தில்லாத மருந்துப் பெட்டிகளும் குப்பிகளும்"
+    },
+    "lab-instruments": {
+      "path": "/images/scenes/lab-instruments.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Laboratory instruments arranged in a clean testing room",
+      "alt_ta": "சுத்தமான பரிசோதனைக் கூடத்தில் ஒழுங்காக வைக்கப்பட்ட ஆய்வுக் கருவிகள்"
+    },
+    "shops": {
+      "path": "/images/scenes/shops.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Small shops with shutters and blank boards",
+      "alt_ta": "மூடிய கடைகளும் எழுத்தில்லாத பலகைகளும் கொண்ட சிறிய கடைகள்"
+    },
+    "parking": {
+      "path": "/images/scenes/parking.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A marked parking yard with plain vehicles",
+      "alt_ta": "எளிய வாகனங்கள் நிறுத்தப்பட்ட குறியிடப்பட்ட வாகன நிறுத்துமிடம்"
+    },
+    "fishing-lease": {
+      "path": "/images/scenes/fishing-lease.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Fishing nets and a coracle beside a village tank",
+      "alt_ta": "கிராமக் குளத்தருகே மீன்பிடி வலைகளும் பரிசலும்"
+    },
+    "tree-yield": {
+      "path": "/images/scenes/tree-yield.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Tamarind and coconut trees beside harvested produce",
+      "alt_ta": "அறுவடைப் பொருட்களருகே புளியமரங்களும் தென்னைமரங்களும்"
+    },
+    "lease-auction": {
+      "path": "/images/scenes/lease-auction.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A wooden gavel and blank ledger on a table",
+      "alt_ta": "மேசையில் மரச் சுத்தியும் எழுத்தில்லாத கணக்கேடும்"
+    },
+    "food-supplies": {
+      "path": "/images/scenes/food-supplies.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Sacks of pulses and rice with plain cooking-oil tins",
+      "alt_ta": "பருப்பு, அரிசி மூட்டைகளும் எளிய சமையல் எண்ணெய் டின்களும்"
+    },
+    "milk-dairy": {
+      "path": "/images/scenes/milk-dairy.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Milk cans and a chilling tank at a dairy",
+      "alt_ta": "பால் பண்ணையில் பால் கேன்களும் குளிரூட்டும் தொட்டியும்"
+    },
+    "sugar-mill": {
+      "path": "/images/scenes/sugar-mill.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Sugarcane carts beside sugar-mill machinery",
+      "alt_ta": "சர்க்கரை ஆலை இயந்திரங்களருகே கரும்பு வண்டிகள்"
+    },
+    "paper-mill": {
+      "path": "/images/scenes/paper-mill.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Large paper rolls beside paper-mill machinery",
+      "alt_ta": "காகித ஆலை இயந்திரங்களருகே பெரிய காகிதச் சுருள்கள்"
+    },
+    "goods-transport": {
+      "path": "/images/scenes/goods-transport.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Plain lorries being loaded with sacks",
+      "alt_ta": "எளிய சரக்குந்துகளில் மூட்டைகள் ஏற்றப்படும் காட்சி"
+    },
+    "house-repair": {
+      "path": "/images/scenes/house-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Small old houses under repair",
+      "alt_ta": "சீரமைப்புப் பணியில் உள்ள பழைய சிறிய வீடுகள்"
+    },
+    "staff-quarters": {
+      "path": "/images/scenes/staff-quarters.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain block of staff quarters beside trees",
+      "alt_ta": "மரங்களருகே எளிய பணியாளர் குடியிருப்புக் கட்டடம்"
+    },
+    "playground-gym": {
+      "path": "/images/scenes/playground-gym.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Outdoor exercise equipment in a village playground",
+      "alt_ta": "கிராம விளையாட்டு மைதானத்தில் வெளிப்புற உடற்பயிற்சி உபகரணங்கள்"
+    },
+    "police-prison": {
+      "path": "/images/scenes/police-prison.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain police building and compound wall",
+      "alt_ta": "எளிய காவல் கட்டடமும் சுற்றுச்சுவரும்"
+    },
+    "power-lines": {
+      "path": "/images/scenes/power-lines.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Electric poles and cables along a rural road",
+      "alt_ta": "கிராமச் சாலையோர மின்கம்பங்களும் கம்பிவடங்களும்"
+    },
+    "thermal-plant": {
+      "path": "/images/scenes/thermal-plant.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A thermal power station with chimneys and pipework",
+      "alt_ta": "புகைபோக்கிகளும் குழாய்களும் கொண்ட அனல்மின் நிலையம்"
+    },
+    "forest-works": {
+      "path": "/images/scenes/forest-works.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A forest path, watch tower and shallow trench",
+      "alt_ta": "காட்டுப் பாதை, கண்காணிப்புக் கோபுரம் மற்றும் ஆழமற்ற அகழி"
+    },
+    "nursery": {
+      "path": "/images/scenes/nursery.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Rows of saplings in a plant nursery",
+      "alt_ta": "மரக்கன்றுப் பண்ணையில் வரிசையாக உள்ள கன்றுகள்"
+    },
+    "fodder-cattle": {
+      "path": "/images/scenes/fodder-cattle.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Cattle and goats eating fresh green fodder",
+      "alt_ta": "பசுந்தீவனம் உண்ணும் மாடுகளும் ஆடுகளும்"
+    },
+    "vehicle-spares": {
+      "path": "/images/scenes/vehicle-spares.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Tyres and spare parts beside a plain workshop vehicle",
+      "alt_ta": "பயிற்சிப் பணிமனை வாகனத்தருகே டயர்களும் உதிரிப்பாகங்களும்"
+    },
+    "heavy-machinery": {
+      "path": "/images/scenes/heavy-machinery.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An excavator and road roller in a work yard",
+      "alt_ta": "பணிமனை வளாகத்தில் அகழ்வாராய்ச்சிக் கருவியும் சாலை உருளையும்"
+    },
+    "manpower-services": {
+      "path": "/images/scenes/manpower-services.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Cleaning tools, safety helmets and a gate cabin",
+      "alt_ta": "துப்புரவுக் கருவிகள், பாதுகாப்புத் தலைக்கவசங்கள் மற்றும் வாயில் அறை"
+    },
+    "events": {
+      "path": "/images/scenes/events.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A festive pandal with chairs and string lights",
+      "alt_ta": "நாற்காலிகளும் மின்விளக்குத் தொடர்களும் கொண்ட விழாப் பந்தல்"
+    },
+    "consultancy-survey": {
+      "path": "/images/scenes/consultancy-survey.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A survey instrument, blank drawings and scale on a table",
+      "alt_ta": "மேசையில் ஆய்வுக் கருவி, வெற்றுத் திட்ட வரைபடங்கள் மற்றும் அளவுகோல்"
+    },
+    "memorial": {
+      "path": "/images/scenes/memorial.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain pillar in a quiet memorial garden",
+      "alt_ta": "அமைதியான நினைவுத் தோட்டத்தில் எளிய நினைவுத் தூண்"
+    },
+    "mining-quarry": {
+      "path": "/images/scenes/mining-quarry.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A stone quarry with a plain lorry",
+      "alt_ta": "எளிய சரக்குந்துடன் கல் குவாரி"
+    }
   }
- },
- "records": {
-  "go-cfcp-e-113-2026-ms": {
-   "path": "/images/records/go-cfcp-e-113-2026-ms.webp",
-   "rev": "09f09853c97a",
-   "width": 1165,
-   "height": 318,
-   "alt_en": "A farmer holding a sheaf of paddy in front of a co-operative bank",
-   "alt_ta": "கூட்டுறவு வங்கியின் முன் நெற்கதிர்களை ஏந்திய விவசாயி"
-  }
- }
 }

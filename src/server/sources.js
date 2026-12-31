@@ -5,9 +5,11 @@ const DAY=86400000;
 function nextNight(minutes=0){const d=new Date();d.setUTCHours(18,31+minutes,0,0);if(d.getTime()<=Date.now())d.setTime(d.getTime()+DAY);return d.toISOString()}
 const nextDue=year=>year>=thisYear()?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
+// Reuse the same job and its write allowance when the subject reader changes.
+const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=1;
 // Creates every known job once. Safe to repeat each night; it also opens the new year on 1 January.
 async function seedJobs(env){
-  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],['recheck','recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
+  const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],[RECHECK_JOB,'recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];
   for(const d of Object.keys(DEPTS))rows.push(['go:'+d+':'+y,'go',d,DEPTS[d],y,0,now]);
   for(let g=y;g>=GAZETTE_FIRST_YEAR;g--)for(const k of ['extraordinary','ordinary'])rows.push([k+':'+g,k,null,null,g,g===y?0:1,now]);
   // The 2,000 tenders closing soonest come first. The others take turns with the older orders: a changed deadline is noticed only once a tender is known.
@@ -17,17 +19,21 @@ async function seedJobs(env){
   for(const o of Object.keys(OUTCOMES))rows.push(['outcome:'+o,'outcome',o,null,null,2,now]);
   if(CIRCULARS)for(const d of Object.keys(DEPTS))rows.push(['circular:'+d,'circular',d,DEPTS[d],null,4,now]);
   const month=todayIST().slice(0,7);for(const m of [month,nextDay(month+'-01',-1).slice(0,7)])rows.push(['notes:'+m,'notes',m,null,null,0,now],['checks:'+m,'checks',m,null,null,0,now]);
-  rows.push(['read:orders','read','orders',null,null,0,now]);
+  rows.push(['read:orders','read','orders',null,null,0,now],['backup','backup',null,null,null,0,now]);
   // Jobs opened before keep their place in the queue, except these pages, which used to wait for everything else.
   await env.DB.prepare("UPDATE jobs SET prio=1 WHERE kind='watch' AND prio>1").run();
   // Jobs for the parts of older years rest: those years are complete. Nothing is written once they do.
   await env.DB.prepare("UPDATE jobs SET due='9999-01-01T00:00:00.000Z' WHERE kind='parts' AND year<?1 AND due<'9999'").bind(y-1).run();
+  // An older completed pass may already exist. Never disturb a running pass or a retry.
+  await env.DB.prepare(`UPDATE jobs SET due=?1 WHERE name=?2 AND done_at IS NOT NULL AND error IS NULL
+    AND due>?1 AND coalesce(json_extract(note,'$.next'),0)=0
+    AND coalesce(json_extract(note,'$.amountRules'),0)<?3`).bind(now,RECHECK_JOB,AMOUNT_RULES).run();
   return addJobs(env,rows);
 }
 // What became of watched tenders: how many months of invitations are looked at, and the days between two passes.
 const OUTCOMES={cancelled:[3,1],awarded:[7,7]},OUTCOME_FROM='2026-10';
 const monthBefore=(m,n=1)=>{const d=new Date(m+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-n);return d.toISOString().slice(0,7)};
-// Switched off: the address and layout of the portal's circulars page have to be confirmed first. Expected form: dept=>address.
+// Owner activation only. The directory links selected departments, not every department.
 const CIRCULARS=null;
 async function digest(text){const h=await crypto.subtle.digest('SHA-1',new TextEncoder().encode(text));return [...new Uint8Array(h)].slice(0,8).map(b=>b.toString(16).padStart(2,'0')).join('')}
 const AGENT='TamilNaduDataWatch/1.0 (public-interest records explorer)';
@@ -78,14 +84,52 @@ function parseDocs(html,url,dept,year){
   if(!listed&&html.length>200&&!/document\.php|dep_id|go-list/i.test(html))throw Error('Not the expected list page');
   return {records:out,listed,skipped};
 }
-// Circulars are expected in the same blocks as orders. A file already stored as an order keeps its address and is not stored again.
-function parseCirculars(html,url,dept){const p=parseGoPage(html,dept,thisYear());return {...p,records:p.records.filter(r=>/\.pdf/i.test(r.source)).map(r=>({...r,archive:url,kind:r.kind==='go'?'go':'circular'}))}}
+// The portal also lists notifications and forms. A navigation year is not a document date.
+function parseCirculars(html,url,dept){
+  const page=html.replace(/<!--[\s\S]*?-->/g,'');
+  const p=parseGoPage(page,dept,thisYear()),records=[],seen=new Set(),years=new Set();
+  for(const r of p.records){
+    if(!/\.pdf(?:$|[?#])/i.test(r.source)){p.skipped++;continue}
+    records.push({...r,archive:url,kind:r.kind==='go'?'go':'circular'});
+    seen.add(linkKey(r.source));
+  }
+  for(const m of page.matchAll(/<a\b[^>]*?\shref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
+    const label=plain(m[2]);
+    if(!/^(19|20)\d\d$/.test(label))continue;
+    const href=allowedLink(unentity(m[1]),url);if(!href)continue;
+    const u=new URL(href);
+    if(u.origin===new URL(url).origin&&u.pathname==='/circular_and_notifications.php'&&
+      u.searchParams.get('dep_id')===btoa(String(dept))&&u.searchParams.get('year')===btoa(label))years.add(+label);
+  }
+  // Match the department document icon and its own link, never the unrelated PDF in the header.
+  for(const m of page.matchAll(/<img\b[^>]*\bsrc\s*=\s*["'][^"']*\/department_doc\.png["'][^>]*>\s*<a\b[^>]*?\shref\s*=\s*["']([^"']+)["'][^>]*>([\s\S]*?)<\/a>/gi)){
+    p.listed++;
+    const source=allowedLink(unentity(m[1]),url),title=plain(m[2]),path=pdfPath(source);
+    if(!/^\/(?:cms_migrated\/)?document\/circular\//i.test(path)||!officialLink(source)||!title){p.skipped++;continue}
+    const key=linkKey(source);
+    if(seen.has(key)){p.repeated++;continue}
+    seen.add(key);
+    records.push({id:'doc-circular-'+slug(docName(source)).slice(0,70)+'-'+revision({source:key}),
+      grp:'d',kind:'circular',ref:'',date:'',title,dept:DEPTS[dept]||'Not stated',source,archive:url,origin:'portal'});
+  }
+  if(!p.listed&&!/No Data Found for current Year/i.test(page))throw Error('Unexpected circular list layout');
+  return {...p,records,years:[...years]};
+}
+async function storeCirculars(env,p){
+  const documents=p.records.filter(r=>r.grp==='d');
+  const existing=await sameFiles(env,documents);
+  const orders=new Set(existing.filter(r=>r.grp==='o').map(r=>linkKey(r.source)));
+  const rows=p.records.filter(r=>r.grp!=='d'||!orders.has(linkKey(r.source)));
+  const stats=await storeRecords(env,rows);
+  return {stats,writes:stats.writes,listed:p.listed,stored:rows.length,
+    note:{skipped:p.skipped,repeated:p.repeated,alreadyListed:p.records.length-rows.length,years:p.years}};
+}
 // The parts of the ordinary issues of one year, one issue at each step, newest first. The note keeps the place and, for each issue, its hash,
 // the parts stored and the parts left out. A later pass ends after four unchanged issues, unless a page could not be read before.
 async function readIssueParts(env,j){
   const old=j.note?JSON.parse(j.note):{},seen=old.seen||{},[day,n]=old.at||[j.year+'-12-31',1e12],recent=j.year>=thisYear();
   const done=(at,same,bytes,more={})=>{const all=Object.values(seen),failed=all.some(x=>!x[0]),end=!at||same>=4&&!failed;
-    return {bytes,listed:all.reduce((a,x)=>a+x[1]+x[2],0),stored:all.reduce((a,x)=>a+x[1],0),note:{seen,...(end?{}:{at,same})},due:end?later((failed?1:recent?7:90)*DAY):later(0),...more}};
+    return {bytes,listed:all.reduce((a,x)=>a+x[1]+x[2],0),stored:all.reduce((a,x)=>a+x[1],0),note:{seen,...(end?{}:{at,same})},due:end?(recent&&!failed?nextNight(20):later((failed?1:90)*DAY)):later(0),...more}};
   const issue=(await env.DB.prepare("SELECT n,issue,date,source FROM records WHERE grp='g' AND kind='ordinary' AND origin='gazette' AND date BETWEEN ?1 AND ?2 AND (date<?2 OR n<?3) ORDER BY date DESC,n DESC LIMIT 1").bind(j.year+'-01-01',day,n).first());
   if(!issue)return {...done(null,0,1000),...(Object.keys(seen).length?{}:{due:later(DAY)})}; // the list of issues comes first
   const at=[issue.date,issue.n],was=seen[issue.n];

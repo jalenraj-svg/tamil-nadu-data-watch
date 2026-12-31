@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {shared,server} from '../scripts/assemble.mjs';
-const w=await import('data:text/javascript;base64,'+Buffer.from('const PAGE="";\n'+shared()+server()+'\nexport {parseIssue,readIssueParts,partJobs,parseDocs,parseCirculars,parseGoPage,storeRecords,statedYear,docsPage,seedJobs,runQueue,JOBS,monthBefore}').toString('base64'));
+const w=await import('data:text/javascript;base64,'+Buffer.from('const PAGE="";\n'+shared()+server()+'\nexport {parseIssue,readIssueParts,partJobs,parseDocs,parseCirculars,storeCirculars,parseGoPage,storeRecords,statedYear,docsPage,seedJobs,runQueue,JOBS,monthBefore}').toString('base64'));
 const open=files=>{const s=new DatabaseSync(':memory:');for(const f of files)s.exec(fs.readFileSync('drizzle/'+f,'utf8'));return s},files=fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort();
 const d1=sql=>{const stmt=(q,args=[])=>({bind:(...a)=>stmt(q,a),async run(){const s=sql.prepare(q),n=()=>sql.prepare('SELECT total_changes() c').get().c,b=n(),read=/^\s*SELECT/i.test(q),results=read?s.all(...args):(s.run(...args),[]);return {results,meta:{rows_written:n()-b}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});return {prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}}};
 const realFetch=globalThis.fetch;let route;globalThis.fetch=async u=>route(new URL(String(u?.url||u)));
@@ -34,6 +34,28 @@ assert.throws(()=>docs([1,2,3,4].map(n=>block(`<a href="${file}${n}.pdf"><img></
   const c=w.parseCirculars(go('G.O.(Ms).No.30','GO/a30','Committee for stamp duty revision')+go('G.O.(Ms) No.030','circular/c30','Committee for stamp duty revision')+go('Circular No.5/2026','circular/c5','Closing of accounts'),'https://www.tn.gov.in/x',6);
   const s=await w.storeRecords(env,c.records);assert.equal(s.added,1);assert.deepEqual(sql.prepare('SELECT kind,count(*) c FROM records GROUP BY 1 ORDER BY 1').all().map(r=>r.kind+r.c),['circular1','go1']);
   await w.seedJobs(env);assert.equal(sql.prepare("SELECT count(*) c FROM jobs WHERE kind='circular'").get().c,0,'switched off');
+}
+{ // The department pages link to earlier years even when this year's list is empty.
+  const sql=open(files),env={DB:d1(sql)},archive='https://www.tn.gov.in/circular_and_notifications.php?dep_id=MTY=&year=MjAwOA==';
+  const nav='<a href="circular_and_notifications.php?dep_id=MTY=&amp;year=MjAwOA==">2008</a><a href="?dep_id=MjQ=&year=MjAxMw==">2013</a>';
+  const parse=body=>w.parseCirculars(nav+body,archive,16);
+  assert.deepEqual(parse('No Data Found for current Year.').years,[2008]);
+  assert.throws(()=>parse('Site maintenance'),/layout/);
+  const src='https://cms.tn.gov.in/cms_migrated/document/circular/';
+  const item=(url,title)=>`<li class='d-flex'><img src='sites/default/icons/department_doc.png'> <a class='d-flex' href='${url}' target='_blank'>${title}<img src='pdf_img.png'></a></li>`;
+  const sample='<a href="sites/default/song.pdf">Header</a>'+item(src+'notice.PDF?lang=ta','விண்ணப்பம் &amp; இணைப்பு')+
+    item(src+'notice.PDF?lang=ta','Repeated')+item(src+'existing.pdf','Also an order')+item(src+'form.pdf','Application form')+
+    item(src+'empty.pdf','')+item('https://example.org/document/circular/test.pdf','Other site')+item(src+'../GO/x.pdf','Orders')+
+    '<!--'+item(src+'hidden.pdf','Old link')+'-->';
+  const p=parse(sample);
+  assert.deepEqual([p.listed,p.skipped,p.repeated,p.records.length],[7,3,1,3]);
+  const r=p.records[0];
+  assert.deepEqual([r.grp,r.kind,r.ref,r.date,r.title,r.source,r.archive],['d','circular','','','விண்ணப்பம் & இணைப்பு',src+'notice.PDF?lang=ta',archive]);
+  await w.storeRecords(env,[{id:'go-existing',origin:'portal',grp:'o',kind:'go',ref:'G.O. No.5',title:'Order already stored',date:'2008-01-01',source:src+'existing.pdf',archive:'https://www.tn.gov.in/go.php',dept:r.dept}]);
+  const result=await w.storeCirculars(env,p);
+  assert.deepEqual([result.stored,result.note.alreadyListed,result.stats.added],[2,1,2]);
+  assert.equal((await w.storeCirculars(env,parse(sample))).writes,0);
+  assert.equal(sql.prepare('SELECT count(*) n FROM records').get().n,3);
 }
 // Open tenders, then their outcome.
 const month=new Date(Date.now()+19800000).toISOString().slice(0,7),past=month+'-01T09:00:00',tender=(n,x={})=>({tender_id:'T_'+n,title:'Work '+n,organisation:'Highways',status:'live',published_at:past,closing_at:'2999-01-05T15:00:00',corrigendum_count:0,cancelled_at:null,awarded_at:null,...x});

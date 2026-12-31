@@ -3,6 +3,59 @@
 Checked on 28 December 2026 with a web search, a page reader and a cloud browser outside India. "Not checked" means exactly that.
 A page marked *stored copy* was read from the page reader's saved copy of unknown date, because the site itself did not answer from abroad; its raw HTML and links were not seen.
 
+## Source access review for #50, 30 December 2026
+
+These are one-time checks of public pages from a contributor's connection. Counts describe links or table rows on those pages. They do not establish the number of unique orders, the contents of any PDF, or what the portal already holds. No files were imported.
+
+| Source | Result on 30 December | Next step |
+|---|---|---|
+| Medical Services Recruitment Board | [Old 2025 address](https://mrb.tn.gov.in/go_2025.html) returned 404. The [current government orders page](https://www.mrb.tn.gov.in/sub_page_content.php?dept_id=ODAw&lang=MQ%3D%3D&menu_id=MTk2&submenu_id=Mzkz) returned 200. Its 17 order tables contained 97 data rows with PDF links after excluding headers. The 180 distinct PDF URLs across the page are not an order count. | Compare order number, date, subject and document identity with Health records before adding anything. |
+| Tamil Nadu Archives | The [old Important Orders URL](https://tamilnaduarchives.tn.gov.in/WEB/EN/RECORDS/IMPGO) returned 404. The [Archives homepage](https://tamilnaduarchives.tn.gov.in/) links to [Significant Records](https://tamilnaduarchives.tn.gov.in/sub_page_content.php?menu_id=NTIy&submenu_id=MTAzMA==&dept_id=377&lang=MQ==), which returned 200. The table has 76 rows, including one header and 75 numbered entries. No PDF links were found. | Keep the listing as the source. Check individual references against the earlier list before treating them as the same orders. |
+| Land Administration | Two requests to [robots.txt](https://cla.tn.gov.in/robots.txt) timed out. The earlier certificate error could not be confirmed or ruled out. | Retry through the existing owner-side check next month with certificate validation enabled. |
+| Rural Development | No request made. The site previously refused automated access. | Leave collection off. |
+| Town and Country Planning | The [orders page](https://tcp.tn.gov.in/gos) returned 200. Its orders table contained 70 PDF links. There were 73 PDF links on the whole page, 72 distinct. | Check the contents and overlap before relying on the links. |
+| Finance | The [root](https://financedept.tn.gov.in/) redirected to the [English page](https://financedept.tn.gov.in/en/), which returned 200 with order links. | Identify the relevant list before counting orders. |
+| Urban Habitat Development Board | The [home page](https://tnuhdb.tn.gov.in/) returned 200 with no PDF links in its initial HTML. | The earlier list of 17 orders remains unconfirmed. |
+
+The Recruitment Board, Archives, Finance and Urban Habitat Development Board returned 404 for robots.txt. Town and Country Planning returned an empty HTML response. These results do not establish permission to collect. The owner should review terms and reachability before enabling any new source.
+
+## Sources suggested on 30 December 2026
+
+| Source | Result |
+|---|---|
+| [TN Gazette Archiver](https://github.com/DigitalIndiaArchiver/TNGazette) (code under the MIT licence, links and metadata) | Compared record by record, see below. Used to find official files that the present official site no longer lists or describes |
+| [Civil Engineering Hub](https://civilengghub.in/) | About 50 orders and letters as its own copies, no official links, no terms stated. Used for leads only: ten copies are linked from "Documents we are looking for" after reading their first page. Left out: transfers, seniority and staff lists, single persons' court cases, contact lists, pictures from messengers |
+| Reclaim Chennai tender archive, PRS Acts | Already in use |
+| [Tamil Nadu Data](https://www.tamilnadudata.org/government/government-orders/) | 472 orders and letters since 10 May 2026, each with the government's own link. All 472 are in our records, matched by file. Its robots file allows the page and closes the CSV files, which were not opened. Checked daily |
+| [Arappor Tender Transparency Watch](https://tntenders.arappor.org/guide) | States 2,47,246 tenders; no robots file, no download and no licence, so only a sample was read. Of 100 tenders drawn at random from six pages (2022-2026), 99 are in the tender archive we use. Missing: 2025_EB_526062_1 (Tuticorin thermal station, published 19 February 2025). In three awarded tenders opened on both sides, neither side names the winner or the value. Its older entries hold only the notice, dates and one file |
+| Staff associations | Municipal engineers (tnmea.in): two staff files. TNEB Employees' Federation: board proceedings on staffing, downloads closed by its robots file. TNEB Engineers' Sangam, Medical Officers (tnmoa.com): no public orders found on the pages read. Revenue officials, PWD engineers, draughtsmen, government doctors: no website of their own found in one search each |
+| Education and staff blogs | Teachers' friendly blog, Namakkal teachers' mandram, Department News, Tamil Aruvi: answered "too many requests" after the first pages and were left alone. Kalvichudar: no orders on the first page. Five order numbers with a day were seen that we do not hold, without an official file; two of the days belong to the news, not to the order |
+| Arappor Iyakkam, CAG (Chennai), Poovulagin Nanbargal | No orders with number and day on the pages read. TN Differently Abled Federation: closed by its robots file |
+| Commercial tender lists | Not used |
+
+### Gazette, record by record (30 December 2026)
+
+Not complete, and not to be called so. Matching is by issue number, day, subject, notification number and file, not by totals.
+
+| | Extraordinary | Ordinary issues | Ordinary parts |
+|---|---|---|---|
+| In the independent archive | 18,216 rows: 12,176 entries, 6,040 without subject | 934 | 8,337 rows, 8,167 files |
+| Repeats there | 6,033 of the rows without subject | 0 | 170 |
+| Matched | 12,176 of 12,176 | 919 | 4,962 |
+| Only with us | 9 | 1 | 1 |
+| Recovered now | 4 | 18 | 687 |
+| Still open | 3 issues without an official file | none listed | 25 (file does not open, or number and day not confirmed) |
+| Left out on purpose | – | – | Part I (appointments), Part VI Section 4 (name changes), lost certificates, insolvency, headings without a subject |
+
+Reasons for the differences:
+- **Seven issues without a subject on the official list.** Our reader passes over entries without a subject. 237 of 2010, 239 and 453 of 2011 and 146 of 2018 open; the subject was taken from the printed issue. 97 and 213 of 2015 exist only as copies at the Internet Archive, 328 of 2012 nowhere: all three stand in "Documents we are looking for".
+- **Issue 47 of every year from 2008 to 2025** is missing on the official yearly lists, though its page opens. All 18 were read from those pages.
+- **Parts without a subject.** The present official pages show only the general heading for many parts whose subject stood on the older official list. The archive had kept those subjects. Each file was opened: issue number and day were read in the document (for Tamil supplements in the old font: number and year). 584 were taken this way, less 6 that we already held under another day.
+- **Two wrong days on the official list**: 471 is of 24 December 2019 (list: 24 January 2020), 187 of 29 March 2022 (list: 29 March 2021). Read in the printed issues and corrected in `parseExtra`.
+- Issue numbers that neither list has stay visible as gaps on the coverage page.
+
+Every day `scripts/source-watch.mjs` compares this year's Gazette and the orders with both lists and writes what we lack into `data/source-watch.json`. Nothing on that list is a record; the nightly check opens the official file first.
+
 ## Main sources
 
 | Source | Holds | Count and years | Format | Terms | Limits | Overlap and use |
@@ -91,3 +144,32 @@ An [older list](https://financesone.worldbank.org/contract-awards-in-investment-
 - **A bid is not an award.** In tender 2024_TWAD_411238_1 the winner quoted ₹129.46 crore and the award is ₹112.80 crore, against an estimate of ₹97.30 crore.
 - **Evaluation papers** are often marked "released": the file is no longer offered, but its text can still be read. Papers marked "lost" have neither here.
 - **Left out on purpose** from the Gazette parts: name changes and private notices (Part VI, Section 4), appointments of named people (Part I), and parts whose subject says nothing beyond its weekly heading.
+
+## Parliament question lists (added 30 December 2026)
+
+Rajya Sabha (`rsdoc.nic.in`) and Lok Sabha (`sansad.in`) publish their question lists as open JSON; neither site has a `robots.txt`.
+`scripts/parliament-questions.py` keeps the subject, ministry, date, number and official PDF link of questions that mention Tamil Nadu. No names, no figures.
+
+## World Bank contract awards in use (30 December 2026)
+
+The owner asked for every usable source to be added. The 220 contracts with firms of at least US$100,000 are on the site's World Bank contracts page, kept apart from tender awards, in US dollars, credited under CC BY 4.0. `scripts/worldbank-contracts.py` refreshes them weekly. Individual consultants are left out.
+
+## Other suggested sources, looked at on 30 December 2026
+
+- **ADB** ([Operational Procurement Database](https://data.adb.org/node/1081), Open Data Commons Attribution): the files listed are totals by nationality and origin, 2014 to June 2024, not a list of contracts. Not imported.
+- **AIIB** contract award notices for Chennai Metro are official PDFs on aiib.org (four seen in a search). Few in number; not yet read.
+- **Chennai Metro (CMRL)** tenders from the central portal are already in the tender archive. No separate awards list was found.
+- **Open Laws India**: one search did not find a data set matching the description with a clear licence. Not imported.
+- **Reclaim.city** interfaces other than tenders (liquor sales, temple collections, food prices, air quality, transit): statistics rather than public records, and no reuse licence seen for them. Not imported.
+- **State press releases (DIPR)**: the pages could not be opened from the development machine. Not yet tried from the collector.
+
+## Rate books and department orders (30 December 2026)
+- Not in the official order or document lists we collect, seen only as copies on Civil Engineering Hub and listed under "Documents we are looking for": Schedule of Rates 2026–27 and 2025–26, Finance G.O. 07/2026 and 267/2025, Highways G.O. 140/2013.
+- Older editions of the rate books are on official sites (Highways 2021–22 on tnhighways.tn.gov.in, Water Resources 2022–23 on wrd.tn.gov.in). Those sites timed out from GitHub runners. Not yet added as records.
+- cms.tn.gov.in: our records hold 11,287 documents linked from the government's public lists. No public catalogue of files outside those lists was found; file names are never guessed.
+
+## Checks of 30 December 2026 (evening)
+- #47, first run of policy notes, budgets and charters: 507 lists read, 978 entries listed, 975 documents stored. The difference of 3 (Highways 2016: 2, Public 2024: 1) is the same file listed twice; the parser keeps one. No stored document lacks a title or year and no address repeats.
+- #50, from GitHub's runners: financedept, tnuhdb, cla, mrb (go_2025) and tcp (gos) timed out; tnarchives fails certificate checking. None is collected.
+- #48, circulars: the collector and its test exist but stay off until the address of the portal's circulars page is confirmed. The page could not be opened from here.
+- #148, cms.tn.gov.in: see the note on rate books above.

@@ -1,198 +1,10 @@
 {
  "version": 1,
- "generated_ist": "2026-12-29T04:12:06+05:30",
+ "generated_ist": "2026-12-31T04:15:43+05:30",
  "report_status": "complete",
  "daily_limit": 5,
  "instructions": "See automation/README.md. Topic illustrations first: each one serves thousands of records.",
- "topics": [
-  {
-   "id": "topic:health",
-   "kind": "topic",
-   "topic": "health",
-   "title_en": "Health",
-   "title_ta": "சுகாதாரம்",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about health in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/health.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 1,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:water",
-   "kind": "topic",
-   "topic": "water",
-   "title_en": "Water",
-   "title_ta": "நீர்",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about water in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/water.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 2,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:education",
-   "kind": "topic",
-   "topic": "education",
-   "title_en": "Education",
-   "title_ta": "கல்வி",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about education in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/education.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 3,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:transport",
-   "kind": "topic",
-   "topic": "transport",
-   "title_en": "Transport",
-   "title_ta": "போக்குவரத்து",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about transport in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/transport.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 4,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:road",
-   "kind": "topic",
-   "topic": "road",
-   "title_en": "Roads",
-   "title_ta": "சாலைகள்",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about roads in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/road.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 5,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:housing",
-   "kind": "topic",
-   "topic": "housing",
-   "title_en": "Housing and land",
-   "title_ta": "வீட்டுவசதி, நிலம்",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about housing and land in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/housing.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 6,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:energy",
-   "kind": "topic",
-   "topic": "energy",
-   "title_en": "Energy",
-   "title_ta": "எரிசக்தி",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about energy in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/energy.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 7,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:environment",
-   "kind": "topic",
-   "topic": "environment",
-   "title_en": "Environment",
-   "title_ta": "சுற்றுச்சூழல்",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about environment in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/environment.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 8,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:welfare",
-   "kind": "topic",
-   "topic": "welfare",
-   "title_en": "Welfare",
-   "title_ta": "நலத்திட்டங்கள்",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about welfare in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/welfare.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 9,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:finance",
-   "kind": "topic",
-   "topic": "finance",
-   "title_en": "Finance",
-   "title_ta": "நிதி",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about finance in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/finance.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 10,
-   "readiness": "ready"
-  },
-  {
-   "id": "topic:works",
-   "kind": "topic",
-   "topic": "works",
-   "title_en": "Public works",
-   "title_ta": "பொதுப்பணிகள்",
-   "purpose": "Shared by every record on this topic, on record pages, infographics and link previews",
-   "subject": "A simple, calm scene about public works in Tamil Nadu, with no people’s faces, text, logos, flags or party colours",
-   "output": {
-    "path": "/images/topics/works.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "priority": 11,
-   "readiness": "ready"
-  }
- ],
+ "topics": [],
  "records": [
   {
    "id": "gazette-extra-2026-12-22-538-PartII-Section1-1",
@@ -286,19 +98,56 @@
    "date": "2026-12-23",
    "department": "Rural Development and Panchayat Raj",
    "government_in_office_on_date": "TVK",
-   "title_en": "Schemes – State Government Scheme – Implementation of “Tamil Nadu Village Empowerment, Transformation and Rejuvenation Initiatives (TN-VETRI)” Scheme at an estimated cost of Rs.6000 Crore – Financial Sanction for Rs.2,283 Crore from the State Fund for the year 2026-2027 – Sanctioned - Orders – Issued",
+   "title_en": "TN-VETRI village scheme: ₹2,283 crore from the State Fund",
    "official_subject": "Schemes – State Government Scheme – Implementation of “Tamil Nadu Village Empowerment, Transformation and Rejuvenation Initiatives (TN-VETRI)” Scheme at an estimated cost of Rs.6000 Crore – Financial Sanction for Rs.2,283 Crore from the State Fund for the year 2026-2027 – Sanctioned - Orders – Issued",
-   "title_ta": null,
-   "title_ta_note": "No reviewed Tamil title yet; do not invent one",
-   "summary_en": null,
-   "summary_ta": null,
+   "title_ta": "TN-VETRI ஊராட்சித் திட்டம்: மாநில நிதியிலிருந்து ₹2,283 கோடி",
+   "title_ta_note": "Reviewed",
+   "summary_en": "Orders the TN-VETRI village infrastructure scheme at an estimated cost of ₹6,000 crore for 2026–27, with a financial sanction of ₹2,283 crore from the State Fund.",
+   "summary_ta": "2026–27 ஆம் ஆண்டுக்கு ₹6,000 கோடி மதிப்பீட்டில் TN-VETRI ஊராட்சி உட்கட்டமைப்புத் திட்டத்தைச் செயல்படுத்த ஆணை; மாநில நிதியிலிருந்து ₹2,283 கோடிக்கு நிதி அனுமதி.",
    "verified_figures": [
     {
      "label": "Amount stated in the document (not spending)",
      "inr": 22830000000
     }
    ],
-   "facts_from_document": [],
+   "facts_from_document": [
+    {
+     "kind": "objective",
+     "en": "Brings the State’s rural infrastructure schemes together in one scheme for basic amenities in villages",
+     "ta": "மாநிலத்தின் ஊரக உட்கட்டமைப்புத் திட்டங்களை ஒரே திட்டமாக இணைத்து, ஊராட்சிகளில் அடிப்படை வசதிகளை ஏற்படுத்துதல்",
+     "page": 2
+    },
+    {
+     "kind": "amount",
+     "en": "Estimated cost of ₹6,000 crore; financial sanction of ₹2,283 crore from the State Fund",
+     "ta": "மதிப்பீட்டுச் செலவு ₹6,000 கோடி; மாநில நிதியிலிருந்து ₹2,283 கோடிக்கு நிதி அனுமதி",
+     "page": 1
+    },
+    {
+     "kind": "funding",
+     "en": "State Fund ₹2,283 crore, Capital Grant Fund ₹1,405 crore, Fund for Priority Schemes ₹1,167.96 crore, NABARD (roads and bridges) ₹835.06 crore, OMDGF ₹159 crore and NABARD-assisted water tanks ₹149.98 crore",
+     "ta": "மாநில நிதி ₹2,283 கோடி, மூலதன மானிய நிதி ₹1,405 கோடி, முன்னுரிமைத் திட்ட நிதி ₹1,167.96 கோடி, நபார்டு (சாலை மற்றும் பாலங்கள்) ₹835.06 கோடி, OMDGF ₹159 கோடி, நபார்டு உதவியுடன் குடிநீர்த் தொட்டிகள் ₹149.98 கோடி",
+     "page": 6
+    },
+    {
+     "kind": "implementation",
+     "en": "Works are chosen from the development plan of each Village Panchayat.",
+     "ta": "ஒவ்வொரு ஊராட்சியின் வளர்ச்சித் திட்டத்திலிருந்து பணிகள் தேர்வு செய்யப்படும்.",
+     "page": 8
+    },
+    {
+     "kind": "timeline",
+     "en": "To be implemented in phases from 2026–27 to 2030–31",
+     "ta": "2026–27 முதல் 2030–31 வரை கட்டம் கட்டமாகச் செயல்படுத்தப்படும்",
+     "page": 1
+    },
+    {
+     "kind": "condition",
+     "en": "2% of the State Fund share is set apart for information, education and communication.",
+     "ta": "மாநில நிதிப் பங்கில் 2% தகவல், கல்வி மற்றும் தொடர்புப் பணிகளுக்கு ஒதுக்கப்படுகிறது.",
+     "page": 10
+    }
+   ],
    "purpose_and_benefits": null,
    "purpose_note": "Only the official subject and facts_from_document are verified",
    "status": "Published by the government; completion not verified",

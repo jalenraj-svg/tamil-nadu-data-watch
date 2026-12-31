@@ -22,6 +22,8 @@ jobs:
           node "$RUNNER_TEMP/validate-images.mjs" --only-images origin/main
       - name: Merge into main
         run: |
+          # main takes a branch by itself only when the branch already contains the latest main.
+          git merge-base --is-ancestor origin/main HEAD || { echo "::error::The pictures are fine, but main has moved on. Run: node scripts/join-images.mjs   and push again. Nothing is lost."; exit 1; }
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           source=$(git rev-parse HEAD)
@@ -29,5 +31,7 @@ jobs:
           git merge --no-ff -m "Add images from ${GITHUB_REF_NAME}" "$source"
           node "$RUNNER_TEMP/validate-images.mjs"
           git show origin/main:scripts/publish-tested.sh > "$RUNNER_TEMP/publish-tested.sh"
-          bash "$RUNNER_TEMP/publish-tested.sh" images merge "$source"
+          # Up to date with main: the tests started by this very push count. Otherwise it needs a pull request.
+          how=merge; git merge-base --is-ancestor origin/main "$source" && how=direct
+          bash "$RUNNER_TEMP/publish-tested.sh" images "$how" "$source"
         env: { GH_TOKEN: "${{ github.token }}" }

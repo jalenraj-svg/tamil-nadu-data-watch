@@ -1,72 +1,64 @@
 {
  "version": 1,
- "run_date_ist": "2026-12-29",
- "started_ist": "2026-12-29T03:52:36+05:30",
- "finished_ist": "2026-12-29T04:12:06+05:30",
+ "run_date_ist": "2026-12-31",
+ "started_ist": "2026-12-31T03:52:28+05:30",
+ "finished_ist": "2026-12-31T04:15:43+05:30",
  "status": "complete",
- "latest_commit": "bc2d78db0d329dc78cf686eff22d6d6d07e2991d",
+ "latest_commit": "ffbcf6b50837cb646fd2319d4689531edd302c7c",
  "database": {
   "before": {
-   "records": 14571,
-   "shown": 14549,
-   "linked_duplicates": 22,
-   "orders": 1306,
-   "letters": 67,
-   "cited": 172,
-   "extraordinary": 12138,
-   "ordinary": 858,
-   "acts": 30
+   "shown": 31296,
+   "linked_duplicates": 29,
+   "orders": 9935,
+   "letters": 541,
+   "cited": 159,
+   "extraordinary": 12189,
+   "ordinary": 938,
+   "gazette_parts": 5673,
+   "acts": 672,
+   "policy_notes": 648,
+   "budgets": 118,
+   "charters": 117,
+   "audit_reports": 105,
+   "other_documents": 201,
+   "records": 31325
   },
   "after": {
-   "records": 14591,
-   "shown": 14569,
-   "linked_duplicates": 22,
-   "orders": 1324,
-   "letters": 67,
-   "cited": 172,
-   "extraordinary": 12140,
-   "ordinary": 858,
-   "acts": 30
+   "shown": 31298,
+   "linked_duplicates": 29,
+   "orders": 9936,
+   "letters": 541,
+   "cited": 159,
+   "extraordinary": 12189,
+   "ordinary": 939,
+   "gazette_parts": 5673,
+   "acts": 672,
+   "policy_notes": 648,
+   "budgets": 118,
+   "charters": 117,
+   "audit_reports": 105,
+   "other_documents": 201,
+   "records": 31327
   }
  },
  "records": {
-  "new": 20,
-  "updated": 1,
+  "new": 2,
+  "updated": 0,
   "new_ids": [
-   "gazette-extra-2026-12-10-524-PartVI-Section1-1",
-   "gazette-extra-2026-12-10-523-PartVI-Section1-1",
-   "go-rd-e-ms-197-2026",
-   "go-rd-e-ms-207-2026",
-   "go-cma-go-ms-no-94-ma1-maws-dept-2500-to-3500-2024-07-18",
-   "go-cma-g-o3d-no-16-dt-09-10-2023-5-2023-10-09",
-   "go-cma-go-45-dated-12-04-23-0001-2-2023-04-12",
-   "go-cma-go10-2023-01-23",
-   "go-cma-g-o-no-152-2022-10-20",
-   "go-cma-g-o-105-19-10-2020-funeral-rites-grant-increased-2020-10-19",
-   "go-cma-b-section-5-2019-10-15",
-   "go-cma-ws-2019-10-24",
-   "go-cma-g-o-73-general-rev-2018-07-26",
-   "go-cma-g-o-73-gen-rev-amendment-1-2018-07-19",
-   "go-cma-g-o-no-51-madurai-corporation-amrut-2018-05-23",
-   "go-cma-g-o-no-5-ugss-2018-01-22",
-   "go-cma-g-o-166-2014-12-31",
-   "go-cma-g-o-no-293-2010-11-26",
-   "go-cma-go-no-18-dt-16-02-2009-2009-02-16",
-   "go-cma-g-o-37-1999-05-14"
+   "gazette-ordinary-2026-12-30-52",
+   "go-maws-e-239-2026"
   ],
-  "updated_ids": [
-   "gazette-ordinary-2026-12-02-48"
-  ],
+  "updated_ids": [],
   "note": "At most 200 IDs of each are listed."
  },
  "counts": {
-  "day": "2026-12-29",
-  "new": 20,
-  "updated": 1,
-  "unchanged_skipped": 592,
-  "duplicates_prevented": 0,
-  "lists_read": 5,
-  "lists_unchanged": 46
+  "day": "2026-12-30",
+  "new": 746,
+  "updated": 3,
+  "unchanged_skipped": 4857,
+  "duplicates_prevented": 77,
+  "lists_read": 34,
+  "lists_unchanged": 151
  },
  "corrections": {
   "new_24h": 0,
@@ -78,25 +70,28 @@
   "reason": null
  },
  "data_check": {
-  "linked_duplicates": 22,
+  "linked_duplicates": 29,
   "possible_duplicates": 0,
   "failing_lists": 0,
   "links": {
    "checked": 20,
-   "ok": 18,
+   "ok": 19,
    "unknown": 0,
-   "broken_today": 2
+   "broken": 3,
+   "broken_ids": [
+    "gazette-extra-2022-03-31-196-PartVI--Section1-2",
+    "gazette-extra-2015-04-15-90-PartIV--Section4-1",
+    "gazette-extra-2015-03-30-74-PartII--Section2-1"
+   ]
   }
  },
  "source_failures": [],
- "tests": "All checks passed",
- "deployment": "success",
+ "tests": "npm test, build and validate passed; GitHub test and browser checks passed",
+ "deployment": "Live version 2b1a3756 from commit ffbcf6b; the GitHub site check (English and Tamil, phone and desktop) passed",
  "notes": [
-  "Storing 120 PDF comparisons read 3.56 million database rows in one minute (free limit: 5 million a day). Fixed: records are found by id. tests/plans.mjs guards every list update.",
-  "Facts with page numbers added for five orders: go-hud-4d-48-2026, go-short-term-training-rs-50-crore, go-msme-a-40-ms-2026, go-schedu-e-226-2026, go-rd-e-ms-197-2026.",
-  "Orders read by the open model could show \"Administrative sanction issued\" where the document does not say so. The type of approval is now shown only when the document uses those words (approvalStated in src/server/reader.js). PR 88 changes the same lines: keep this rule and its tests when merging.",
-  "Two 2015 Gazette links did not open in the nightly link check: gazette-extra-2015-04-15-90-PartIV--Section4-1 and gazette-extra-2015-03-30-74-PartII--Section2-1. The records are kept.",
-  "Read tonight, facts still to be written (five a day): go-rd-e-ms-207-2026 and go-cfcp-e-113-2026-ms first, then the other saved texts without facts.",
-  "Backfill paused at the daily write limit; 476 older order lists wait. It resumes after 05:30 IST. No policy note, budget or charter list has been read yet."
+  "Since midnight on 31 December: 2 new, 0 updated, 255 unchanged and 0 duplicate rows. 'counts' is the last full day.",
+  "Workflows could not publish to the protected main branch: GitHub does not count checks started by a workflow. Last night's document text and comparisons went in through a pull request.",
+  "Pictures: start the images/ branch from the latest main. Its own checks now count. If main still refuses it, open a pull request and leave it for Claude.",
+  "Document facts added for five orders: go-maws-e-239-2026, go-hhtk-e-g-o-ms-202-dt-08-12-2026, go-msme-e-38-ms-2026, go-msme-e-41-ms-2026, go-hrce-t-12-2026."
  ]
 }

@@ -26,7 +26,7 @@ async function main(){
   await list('Tamil Nadu Data',async()=>{const [t,o]=[tndRows(await get(TND)),await ours('group=orders&from=2026-01-01')];return compare(t,o.map(r=>fileKey(r.source)),r=>fileKey(r.link))});
   const gazette=await ours('group=gazette'+from);
   await list('Extraordinary Gazette, '+year,async()=>{const t=csv(await get(CSV+'ExtraOrdinaryGazattes_'+year+'.csv')).map(r=>({ref:'Extraordinary Gazette '+r['Issue No'],date:dmy(r['Issue Date']),part:r['Extraordinary Part & Section'],link:official(r['PDF Link'])})).filter(r=>r.link),files=new Map(t.map(r=>[fileKey(r.link),r]));return compare([...files.values()],gazette.map(r=>fileKey(r.source)),r=>fileKey(r.link))});
-  await list('Ordinary Gazette issues, '+year,async()=>compare(csv(await get(CSV+'GazatteIssues_'+year+'.csv')).map(r=>({ref:'Ordinary Gazette '+Number(r['Issue No']),date:dmy(r.Date),link:official(r.URL)})),gazette.filter(r=>r.recordType==='ordinary').map(r=>r.ref+'|'+r.date),r=>r.ref+'|'+r.date));
+  await list('Ordinary Gazette issues, '+year,async()=>compare(csv(await get(CSV+'GazatteIssues_'+year+'.csv')).map(r=>({ref:'Ordinary Gazette '+Number(r['Issue No']),date:dmy(r.Date),link:official(r.URL)})),gazette.filter(r=>/^Ordinary Gazette \d+$/.test(r.ref)).map(r=>r.ref+'|'+r.date),r=>r.ref+'|'+r.date));
   const next=JSON.stringify({about:'Documents that two independent lists have and our records do not. For checking against the official file; nothing here is a record.',lists},null,1)+'\n';
   if(!fs.existsSync(FILE)||fs.readFileSync(FILE,'utf8')!==next)fs.writeFileSync(FILE,next);if(failed)process.exitCode=1}
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await main();

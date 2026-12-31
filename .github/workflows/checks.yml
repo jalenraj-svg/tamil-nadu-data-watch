@@ -3,7 +3,7 @@ name: Checks
 on:
   pull_request:
   push:
-    branches: [main]
+    branches: [main, "images/**"] # a picture branch may go to main only with its own passed tests
   workflow_dispatch: # started by scripts/publish-tested.sh for the nightly workflows
 permissions:
   contents: read
@@ -15,7 +15,7 @@ jobs:
       - uses: actions/setup-node@v7
         with: { node-version: 22 }
       - run: npm test
-      - run: node scripts/assemble.mjs && git diff --exit-code worker public/app.js public/style.css
+      - run: node scripts/assemble.mjs && git diff --exit-code worker public/app.js public/card-art.js public/style.css
       - run: npm run build && npm run validate
   browser:
     runs-on: ubuntu-latest

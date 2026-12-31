@@ -10,6 +10,9 @@ export default {async scheduled(event,env,ctx){
   // Only reachable through the SELF binding: public requests always carry the site's own host name.
   if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):u.pathname==='/place'?json({prepared:await preparePlace(env)}):u.pathname==='/nightly'?json(await nightly(env)):json({error:'Not found'},404);
   if(['/api/gos','/api/gazette','/api/status','/api/refresh'].includes(u.pathname))return json({error:'Replaced by /api/records and /api/coverage.'},410);
+  // Searching costs database reads, so one address may search only so often. Ordinary reading is not counted.
+  if(env.SEARCH_LIMIT&&(u.pathname==='/api/deep'||u.pathname.startsWith('/api/partner/')||['/api/records','/api/tenders','/api/deadlines'].includes(u.pathname)&&u.searchParams.get('q'))&&!(await env.SEARCH_LIMIT.limit({key:req.headers.get('cf-connecting-ip')||'unknown'})).success)
+    return new Response(JSON.stringify({error:'Too many searches from this connection. Please wait a minute and try again.'}),{status:429,headers:{...jsonHeaders(0),'retry-after':'60'}});
   const partner=await partnerRoutes(req,env,u);if(partner)return partner;
   const reading=['GET','HEAD'].includes(req.method);if(!reading&&!(u.pathname==='/api/corrections'&&req.method==='POST'))return json({error:'Method not allowed.'},405);
   const special=reading&&await recordRoutes(req,env,u);if(special)return special;
@@ -26,5 +29,6 @@ export default {async scheduled(event,env,ctx){
     const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO correction_submissions(id,created_at,record_ref,description,evidence_url) VALUES(?,?,?,?,?)').bind(id,new Date().toISOString(),record,description,evidence||null).run();ctx?.waitUntil?.(backupCorrections(env).catch(()=>{}));return json({id,status:'pending'},201)
   }
   if(u.pathname==='/favicon.ico')return new Response(null,{status:204});
+  if(u.pathname!=='/'&&u.pathname!=='/index.html')return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Tamil Nadu Data Watch</title><main><h1>Page not found</h1><p lang="ta">பக்கம் கிடைக்கவில்லை.</p><p><a href="/">Go to the home page · <span lang="ta">முகப்புக்குச் செல்ல</span></a></p></main></html>',{status:404,headers:{...PAGE_HEADERS,'cache-control':'public, max-age=300'}});
   return new Response(PAGE,{headers:{...PAGE_HEADERS,'cache-control':'public, max-age=300'}});
 }catch(e){if(e instanceof BadRequest)return json({error:e.message},400);console.error(u.pathname,str(e.message).slice(0,300));return json({error:'Service temporarily unavailable'},503)}}}

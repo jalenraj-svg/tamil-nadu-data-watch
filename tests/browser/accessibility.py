@@ -12,7 +12,7 @@ SITE = 'http://localhost:' + PORT
 AXE = pathlib.Path(os.environ.get('AXE', '/tmp/axe/node_modules/axe-core/axe.min.js')).read_text()
 CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 PAGES = ['/', '/?view=all&q=water', '/?view=gos', '/?view=tenders', '/?view=awards', '/?view=gazette', '/?view=documents', '/?view=deadlines',
-         '/?view=priority', '/?view=coverage', '/?view=insights', '/district', '/district/villupuram', '/?view=sources', '/?view=corrections', '/record/go-d2-e-101-2026', '/record/tender/2026_AW_1_1']
+         '/?view=priority', '/?view=coverage', '/?view=insights', '/?view=numbers', '/?view=wanted', '/?view=rules', '/?view=policies', '/?view=policies&year=2021', '/district', '/district/villupuram', '/?view=sources', '/?view=corrections', '/record/go-d2-e-101-2026', '/record/go-d17-e-102-2026', '/record/tender/2026_AW_1_1']
 # The same pages once more with what the sample data lacks: verification labels, a very long official subject and the register of sources.
 MARKED = ['/', '/?view=gos', '/?view=tenders', '/?view=priority', '/?view=sources', '/record/go-d2-e-101-2026', '/record/tender/2026_AW_1_1']
 STATUSES = ['pending', 'partial', 'conflict', 'unavailable', 'official']
@@ -119,6 +119,15 @@ def main():
                         wide = page.evaluate(WIDE)
                         if wide:
                             note(wide)
+                        if width <= 420 and lang == 'ta' and path.startswith('/record/'):
+                            overlap = page.evaluate("""() => [...document.querySelectorAll('.keyfacts > div')].some(row => {
+                                const label = row.querySelector(':scope > dt'), value = row.querySelector(':scope > dd');
+                                if (!label || !value) return false;
+                                const a = label.getBoundingClientRect(), b = value.getBoundingClientRect();
+                                return a.width > 0 && b.width > 0 && a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top;
+                            })""")
+                            if overlap:
+                                note('a Tamil fact label overlaps its value')
                         if width < 500:  # and once more as on a phone whose letters are wider
                             page.evaluate("document.body.style.letterSpacing = '.07em'")
                             wide = page.evaluate(WIDE)

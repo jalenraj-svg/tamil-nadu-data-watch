@@ -1,6 +1,13 @@
 const JOBS={
   // Once after the reading rules improved: stored subjects and references are read again, 500 rows a minute. Nothing is deleted.
-  async recheck(env,j){const s=await recheckRecords(env,j.note?JSON.parse(j.note).next||0:0);return {bytes:400000,listed:s.read,stored:s.changed,writes:s.writes,due:s.done?later(3650*DAY):later(0),note:{next:s.done?0:s.next}}},
+  async recheck(env,j){
+    const cursor=j.note?JSON.parse(j.note):{};
+    // A resumed pass only certifies the rules it started with.
+    const amountRules=cursor.next?(cursor.amountRules??0):AMOUNT_RULES;
+    const s=await recheckRecords(env,cursor.next||0);
+    return {bytes:400000,listed:s.read,stored:s.changed,writes:s.writes,due:s.done?later(3650*DAY):later(0),
+      note:{next:s.done?0:s.next,amountRules}};
+  },
   // Links orders stored twice before identities were checked. Rows stay; the copy points to the main record.
   async dedupe(env){
     const {results}=await env.DB.prepare("SELECT n,id,kind,ref,dept,title,date,source,origin,archive,go_key,ukey FROM records WHERE grp='o' AND same_as IS NULL ORDER BY kind='cited',n").all(),main=new Map(results.filter(r=>r.ukey).map(r=>[r.ukey,r])),keys=[],copies=[];
@@ -53,7 +60,7 @@ const JOBS={
   },
   async circular(env,j){
     const url=CIRCULARS(j.part),html=await (await fetchSource(url,12000)).text(),p=parseCirculars(html,url,j.part);if(!p.records.length&&(p.listed||j.stored))throw Error('No readable circulars; earlier records kept');
-    const s=await storeRecords(env,p.records);return {bytes:html.length*1.5,stats:s,writes:s.writes,listed:p.listed,stored:p.records.length,due:later(7*DAY)};
+    return {bytes:html.length*1.5,...await storeCirculars(env,p),due:later(7*DAY)};
   },
   async go(env,j){
     const html=await (await fetchSource(goPage(j.part,j.year),12000)).text(),from=html.indexOf('go-list'),hash=await digest(html.slice(Math.max(0,from)));
@@ -69,8 +76,10 @@ const JOBS={
     const extra=j.kind==='extraordinary',url=yearUrl(extra?GAZETTE:ORDINARY,j.year),html=await (await fetchSource(url,20000)).text(),hash=await digest(html);
     if(hash===j.hash)return {bytes:html.length,same:true};
     const p=(extra?parseExtra:parseOrdinary)(parseRows(html,url),url,0);if(!p.records.length&&j.stored)throw Error('Official list came back empty; earlier records kept');
-    const rows=p.records.map(gazetteRow),stats=await storeRecords(env,rows);
-    return {bytes:html.length*3,stats,writes:stats.writes,listed:p.observedRows,stored:rows.length,hash,note:{...issueGaps(rows),...(p.blank?{blank:p.blank}:{})}};
+    const rows=p.records.map(gazetteRow),stats=await storeRecords(env,rows),seen=issueGaps(rows);
+    // An issue that the official list leaves out but that was taken from its own page or file is no gap.
+    if(seen.gaps.length){const held=new Set((await env.DB.prepare('SELECT DISTINCT issue FROM records WHERE kind=?1 AND archive=?2').bind(j.kind,url).all()).results.map(r=>r.issue));seen.gaps=seen.gaps.filter(n=>!held.has(n))}
+    return {bytes:html.length*3,stats,writes:stats.writes,listed:p.observedRows,stored:rows.length,hash,note:{...seen,...(p.blank?{blank:p.blank}:{})}};
   },
   async depts(env,j){
     const html=await (await fetchSource(GO_DEPTS,20000)).text(),y=thisYear(),rows=[];

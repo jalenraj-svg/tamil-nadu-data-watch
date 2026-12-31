@@ -8,7 +8,9 @@ const read=f=>fs.readFileSync(f,'utf8'),files=execFileSync('git',['ls-files','--
 const branch=process.env.GITHUB_HEAD_REF;if(branch)assert.match(branch,/^[A-Za-z0-9_-]+\/[A-Za-z0-9._/-]+$/,'Name the branch owner/short-name, for example claude/faster-search');
 // No secrets, databases or private exports.
 const banned=files.filter(f=>/\.(sqlite3?|db|pem|key|p12)$|(^|\/)\.(env|dev\.vars)(\.|$)|corrections?[-_]?(export|dump|submissions).*\.(json|csv|sql)$/i.test(f)&&!f.startsWith('drizzle/'));assert.deepEqual(banned,[],'These files must not be in a public repository');
-const secret=/gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|sk-(?:ant-|proj-)?[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|(?:api[_-]?token|secret|password)["']?\s*[:=]\s*["'][A-Za-z0-9_\-]{24,}["']/i;
+const secret=/gh[pousr]_[A-Za-z0-9]{30,}|github_pat_[A-Za-z0-9_]{30,}|(?<![A-Za-z0-9])sk-(?:ant-|proj-)?[A-Za-z0-9_-]{30,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY|(?:api[_-]?token|secret|password)["']?\s*[:=]\s*["'][A-Za-z0-9_\-]{24,}["']/i;
+// A key starts a word: "task-force-..." in a web address is not one.
+assert.ok(secret.test('key=sk-ant-'+'a'.repeat(40))&&secret.test('"sk-'+'b'.repeat(40)+'"')&&!secret.test('https://x.in/district-ta'+'sk-forces-and-bonded-labour-monitoring-committee-meeting'));
 for(const f of files)if(/\.(m?js|jsonc?|ya?ml|md|sql|sh|html|css|txt|toml)$/.test(f)&&f!=='tests/guard.mjs')assert.ok(!secret.test(read(f)),'Looks like a credential: '+f);
 // Migrations are numbered once and only add.
 const sql=files.filter(f=>/^drizzle\/.*\.sql$/.test(f)).sort(),numbers=sql.map(f=>f.slice(8,12));assert.equal(new Set(numbers).size,numbers.length,'Two migrations share a number: rename the newer one');

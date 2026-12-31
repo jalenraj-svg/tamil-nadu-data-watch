@@ -35,16 +35,16 @@ const c=vm.createContext({console,setTimeout,clearTimeout,URL,location:{origin:'
 vm.runInContext(shared()+['base','filters','browse','coverage'].map(f=>fs.readFileSync('src/ui/'+f+'.js','utf8').replace(/^\$\(.*$/gm,'')).join('')+";globalThis.ui={loadTenderSummary,tenderOrgRows,tenderOrgPicker,tenderOrgLink,problems:TENDER_PROBLEMS,set:(l,p)=>{lang=l;currentPage=p}}",c);
 const ui=c.ui,plain=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),n=x=>x.toLocaleString('en-IN'),box=el('#tenderSummary');
 assert.deepEqual([...ui.problems.map(p=>p[0])],PROBLEMS);for(const p of ui.problems)assert.ok(p.length===3&&/[\u0b80-\u0bff]/.test(p[2]),p[0]);
-ui.set('en','home');await ui.loadTenderSummary(null);assert.ok(box.hidden,'nothing is drawn on another page');
-ui.set('en','coverage');await ui.loadTenderSummary({all:763936,awarded:213865});let h=box.innerHTML;assert.ok(!box.hidden);
-for(const x of [n(S.totals.all),n(S.undated.all),n(S.totals.all-S.undated.all),'7,63,936','2,13,865','Third-party sourced, pending verification','Reclaim Chennai','https://tenders.reclaimchennai.city/','No outcome recorded','Do not compare governments'])assert.ok(h.includes(x),x);
+ui.set('en','home');await ui.loadTenderSummary(S);assert.ok(box.hidden,'nothing is drawn on another page');
+ui.set('en','coverage');await ui.loadTenderSummary(S);let h=box.innerHTML;assert.ok(!box.hidden);
+for(const x of [n(S.totals.all),n(S.undated.all),n(S.totals.all-S.undated.all),'The headline includes all archive rows','Third-party sourced, pending verification','Reclaim Chennai','https://tenders.reclaimchennai.city/','No outcome recorded','Do not compare governments'])assert.ok(h.includes(x),x);
 assert.ok(!/undefined|NaN|null/.test(h));assert.ok(!asked.some(u=>u.includes('organisations')),'the second file waits until it is opened');
 const part=el('#tenderOrgs');part.open=true;part.querySelector('div select').value='PWD';await part.ontoggle();assert.ok(asked.at(-1).includes('organisations'));const t=el('#tenderOrgs div div').innerHTML;assert.ok(t.includes('<th scope="row">Total</th>')&&!/undefined|NaN/.test(t));
 const org=ui.tenderOrgRows(O,'PWD');assert.equal(org.at(-1).all,O.list.PWD.reduce((a,r)=>a+r[1],0));assert.ok(!ui.tenderOrgPicker(O).includes('undefined'));
-ui.set('ta','coverage');await ui.loadTenderSummary({all:763936,awarded:213865});h=plain(box.innerHTML);assert.match(h,/மூன்றாம் தரப்பு/);assert.ok(!/\b(the|not|and|from|of|with)\b/i.test(h),h.match(/.{30}\b(the|not|and|from|of|with)\b.{30}/i)?.[0]);
-ui.set('en','coverage');await ui.loadTenderSummary({all:S.totals.all-S.undated.all,awarded:S.totals.awarded-S.undated.awarded});assert.match(box.innerHTML,/comes from the same file/);assert.ok(!box.innerHTML.includes('asked from the archive'));
+ui.set('ta','coverage');await ui.loadTenderSummary(S);h=plain(box.innerHTML);assert.match(h,/மூன்றாம் தரப்பு/);assert.ok(!/\b(the|not|and|from|of|with)\b/i.test(h),h.match(/.{30}\b(the|not|and|from|of|with)\b.{30}/i)?.[0]);
+ui.set('en','coverage');
 assert.match(ui.tenderOrgLink('PWD'),/\?view=tenders&amp;org=PWD"/);assert.equal(ui.tenderOrgLink('TEST ORG'),'');
-fail=true;box.hidden=true;await ui.loadTenderSummary(null);assert.ok(box.hidden);
+box.hidden=true;await ui.loadTenderSummary(null);assert.ok(box.hidden);
 
 { // The weekly renewal: nothing is fetched while the hash is the same; a damaged, shrunken or differently built file changes nothing.
   const out=fs.mkdtempSync(os.tmpdir()+'/tndw-'),make=(n,at)=>{const h=Object.keys(row({})),body=zlib.gzipSync([h.join(),...Array.from({length:n},(_,i)=>Object.values(row({tender_id:'2025_A_'+i+'_1',value_raw:'100000',emd_raw:'1000'})).join())].join('\r\n')+'\r\n');

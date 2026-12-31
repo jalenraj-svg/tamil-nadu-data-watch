@@ -16,7 +16,7 @@ const longDate=d=>isDate(str(d).slice(0,10))?new Date(d.slice(0,10)+'T00:00:00Z'
 // The normal page with this record's own title, description and content, so links preview correctly and work without scripts.
 function recordPage(origin,path,r,kind,status=200,picture=null){
   let html=PAGE;
-  if(r){const tender=kind==='tender',name=tender?(r.short_name||r.title):r.shortTitle||r.title,ref=r.ref||r.tender_id,by=r.department||r.organisation||'',date=longDate(r.date||r.published_at),type=tender?'Tender':r.gazette?'Gazette':r.documentRecord?'Official document':r.recordType==='letter'?'Government letter':'Government order';
+  if(r){const tender=kind==='tender',name=tender?(r.short_name||r.title):r.shortTitle||r.title,ref=r.ref||r.tender_id,by=r.department||r.organisation||'',date=longDate(r.date||(tender?invitedDay(r):r.published_at)),type=tender?'Tender':r.gazette?'Gazette':r.documentRecord?'Official document':r.recordType==='letter'?'Government letter':'Government order';
     const heading=clip(name,110),about=clip([type,ref,by,date].filter(Boolean).join(' · ')+'. '+(r.summary||(tender?r.work_description:'')||name),250),url=origin+path;
     const put=(p,v)=>{html=html.replace(p,(_,a,b)=>a+attr(v)+b)};
     html=html.replace(/<title>[^<]*<\/title>/,()=>'<title>'+attr(heading)+' | Tamil Nadu Data Watch</title><link rel="canonical" href="'+attr(url)+'">');
@@ -32,7 +32,7 @@ function recordPage(origin,path,r,kind,status=200,picture=null){
 let imageIndex=null,imageIndexAt=0;
 async function images(env,origin){if(imageIndex&&Date.now()-imageIndexAt<600000)return imageIndex;try{const r=await env.ASSETS.fetch(new Request(origin+'/images/index.json'));if(r.ok){imageIndex=await r.json();imageIndexAt=Date.now()}}catch{}return imageIndex||{topics:{},records:{}}}
 // Link previews need a PNG, JPEG or WebP; drawings are used on the page itself.
-async function previewImage(env,origin,r){const list=await images(env,origin),own=list.records?.[r.id||r.tender_id],topic=list.topics?.[topicOf(r)[0]],ok=x=>x?.path&&/\.(png|jpe?g|webp)$/i.test(x.path)&&x.width>=600;return ok(own)&&own.rev===(r.rev||revision(r))?own:ok(topic)?topic:null}
+async function previewImage(env,origin,r){const list=await images(env,origin),own=list.records?.[r.id||r.tender_id],topic=list.topics?.[topicOf(r)[0]],scene=list.scenes?.[sceneOf(r)],ok=x=>x?.path&&/\.(png|jpe?g|webp)$/i.test(x.path)&&x.width>=600;return ok(own)&&own.rev===(r.rev||revision(r))?own:ok(scene)&&!CARD_GRAVE.test(r.title||'')?scene:ok(topic)?topic:null}
 // A district's page, or the list of districts, with its own title and description for search engines and link previews.
 function districtPage(origin,path){
   const slug=path.slice(10),name=slug?placeOf(slug):null,url=origin+(name?'/district/'+slug:'/district');if(slug&&!name)return new Response(PAGE,{status:404,headers:{...PAGE_HEADERS,'cache-control':'no-store'}});
@@ -52,7 +52,8 @@ async function deadlines(env,p){
   // A tender that the archive has since cancelled or awarded is no longer open.
   if(mode==='closing')where.push("(outcome IS NULL OR outcome='relisted')");
   if(p.get('org')){args.push(p.get('org').slice(0,150));where.push('org=?'+args.length)}
-  const q=str(p.get('q')).slice(0,100);if(q){args.push('%'+q.replace(/[%_]/g,' ')+'%');where.push('(title LIKE ?'+args.length+' OR tender_id LIKE ?'+args.length+')')}
+  const q=str(p.get('q')).slice(0,100);// instr, not LIKE: D1 refuses a LIKE pattern over 50 bytes, which a few Tamil words already are.
+  if(q){args.push(q);where.push('(instr(lower(title),lower(?'+args.length+'))>0 OR instr(lower(tender_id),lower(?'+args.length+'))>0)')}
   if(p.get('notices')==='1')where.push('notices>0');
   const limit=whole(p.get('limit'),1,50,20),offset=whole(p.get('offset'),0,20000,0),w=' WHERE '+where.join(' AND ');
   const [list,total,last]=await env.DB.batch([env.DB.prepare('SELECT * FROM tender_watch'+w+' ORDER BY '+(mode==='changed'?'changed_at DESC':'closing_at')+' LIMIT '+limit+' OFFSET '+offset).bind(...args),env.DB.prepare('SELECT count(*) c FROM tender_watch'+w).bind(...args),env.DB.prepare("SELECT max(done_at) d,min(done_at) f FROM jobs WHERE name>='watch:' AND name<'watch;'")]);

@@ -9,6 +9,8 @@ vm.runInContext(shared()+server().replace(/^export default /m,()=>'const handler
 const f=context.test,read=title=>{const a=f.cleanGO({title});return a.amountAmbiguous?'many':a.amount??null},kind=title=>f.cleanGO({title}).amountKind;
 // Spellings, digits and units as the lists write them.
 for(const [title,amount] of [
+  ['for a sum of Rs.272 .18crore to take up works for 21 packages',2721800000],['at a cost of Rs.60/- lakhs - Administrative and Financial Sanction',6000000],['at a total cost of Rs.11,332.7/- lakhs under National Health Mission',1133270000],['Sanction for Rs.121.27 cores as share capital',1212700000],['Sanction of a sum of Rs.90.50 laksh as the second Installment',9050000],
+  ['consolidated pay of Rs.75 000/- per month',null],['at a cost of Rs 895 4844 crore Ph I as ODR',null],['தொகை மொத்தம் ரூ.4565 720-க்கு நிதி ஒப்பளிப்பு',null],['2nd installment amount of Rs.486.690',null],['Orders Issued. (Erode Rs.480.02)',null],['Special Incentive at Rs.195 per Metric Tonne',195],['sale of milk at Rs.2.50 per litre',2.5],['for Rs.5,00,000/- lakhs of rupees',500000],
   ['Release of a sum of Rs .6.7 crore from the Fund',67000000],['at a cost of Rs.35, 17,500- - Sanctioned',3517500],['sanction for a sum of Rs.2,02,72, 120 being 40 percentage State Share',20272120],
   ['at a total cost of Rs.87.74 cre - Administrative Sanction',877400000],['Creation of Fund of Rs.1.50 cres',15000000],['at a total cost of Rs.57 00 crore during the year 2026-2027',570000000],['at a total cost of Rs 523 70 lakh during',52370000],
   ['An amount of Rs.2.50,00,000 to Tamil Virtual Academy',25000000],['for a sum of Rs.5,36,65740 - Orders',53665740],['for Rs.643,00,09,766 Approved',6430009766],['Sanction of Rs.5. crore towards',50000000],['for an amount of Rs.1000 lakh',100000000],
@@ -38,6 +40,8 @@ assert.equal(f.cleanGO({title:'Rs.5 crore and Rs.7 crore'}).amountKind,undefined
 const row=x=>({id:'a',grp:'o',kind:'go',ref:'G.O.(Ms) No.1',dept:'Finance',title:'Financial sanction for a sum of Rs.5 crore',date:'2026-01-01',amount:50000000,source:'s',archive:'a',origin:'portal',...x});
 assert.equal(f.shape(row({})).amountKind,'sanction');assert.ok(!('amountKind' in f.shape(row({amount:5}))),'no label when the stored figure is not the one in the subject');assert.ok(!('amountKind' in f.shape(row({title:'Rules',amount:null}))));
 assert.equal(f.shape(row({extra:'{"amount":109}'})).amount,50000000,'an old automatic reading does not replace the figure in the subject');
+// A saved caption with letters of another script is shown without them.
+{const r=row({}),rev=f.shape(r).rev,x=f.shape({...r,extra:JSON.stringify({story:{rev,of:'h',title:['A','அ'],numbers:[{l:['Sanction','2026-2027年度 நிதி அனுமதி'],p:1}]}})},true);assert.equal(x.story.numbers[0].l[1],'2026-2027 நிதி அனுமதி');assert.equal(x.story.of,undefined)}
 // Order references.
 for(const [ref,key] of [['G.O.(Ms).No.45','ms-45'],['G.O Ms. .No. 9','ms-9'],['G.0.(Ms).No.030','ms-30'],['GO(D) No 7','d-7'],['G.O.(4D) No. 45','4d-45'],['Go.2D.94','2d-94'],['G.O. (2-D) No. 9','2d-9'],['Go.Ms.No85','ms-85'],['G.O.(Ms) N0.12','ms-12'],['G.O. No.Ms. 102','ms-102'],['G. O. (Rt.) No.3','rt-3'],['G.O 238','x-238'],
   ['G.O.(Ms).No. 12/2026','ms-12'],['G.O.(Ms).No.33,Municipal Administration(ME.3)Department','ms-33'],['G.O.(D) No. 5 Dated: 1.2.2026','d-5'],['அரசாணை (நிலை) எண். 166','ms-166'],['அரசாணை(நிலை)எண். 109','ms-109'],['அரசாணை (நி) எண். 105','ms-105'],['அரசாணை (டி) எண்.72','d-72']])assert.equal(f.goKey(ref,'2026'),key+'-2026',ref);
@@ -73,6 +77,13 @@ const add=(id,x)=>{const r={...order(id,'G.O.(Ms)No.1','Old row','2024-01-01'),a
 add('o1',{title:'Works at a cost of Rs.87.74 cre - Administrative Sanction',amount:87.74});add('o2',{ref:'அரசாணை (நிலை) எண். 166',kind:'letter',go_key:null,title:'சட்டத்துறை',dept:'Law'});
 add('o3',{ref:'G.O.(Rt) No.15',go_key:'rt-15-2024',title:posts,ukey:'a'});add('o4',{ref:'G.O.(Ms) No.15',go_key:'ms-15-2024',title:posts,ukey:'b'});add('o5',{ref:'G.O 7',go_key:'x-7-2024',title:posts,date:'2024'});add('o6',{ref:'G.O 7',go_key:'x-7-2024',title:posts,date:'2024-03-01'});
 add('g1',{grp:'g',kind:'extraordinary',go_ref:'G.O. Ms. No. 4, Finance, 6th January 2024, Thiruvalluvar Aandu-2055.',go_key:'ms-4-2055'});add('g2',{grp:'g',kind:'extraordinary',go_ref:'Notification '.repeat(24).slice(0,300).padEnd(300,'x'),go_key:'ms-74-2024'});
+// #163: the list is unchanged, but the parser now understands the unit.
+const reread=()=>order('reread','G.O.(Ms) No.910','Sanction of Rs.2.90/- lakh for settlement of bills','2015-03-02',{amount:290000});
+add('reread',{...reread(),amount:2.9});
+assert.equal((await f.storeRecords(env,[reread()])).updated,1);
+assert.equal(one("SELECT amount FROM records WHERE id='reread'").amount,290000);
+assert.deepEqual(JSON.parse(one("SELECT before FROM revisions WHERE record_id='reread'").before),{amount:2.9});
+assert.equal((await f.storeRecords(env,[reread()])).writes,0);
 const total=one('SELECT count(*) c FROM records').c,facts=()=>JSON.stringify(sql.prepare('SELECT id,ref,dept,title,date,source,archive,go_ref,added_at,changed_at FROM records ORDER BY n').all()),was=facts();
 let at=0,done=false,writes=0;while(!done){const r=await f.recheckRecords(env,at,4);at=r.next;done=r.done;writes+=r.writes}
 assert.ok(writes>0);assert.equal(facts(),was,'official facts are untouched');assert.equal(one('SELECT count(*) c FROM records').c,total);const get=(id,k)=>one('SELECT '+k+' v FROM records WHERE id=?',id).v;

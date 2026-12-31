@@ -16,6 +16,7 @@ let r=plain(t.checkStory(plan(),pages,{amount:105000000}));assert.deepEqual(r.wr
 assert.deepEqual(r.story.tables[0].rows.map(x=>x.rs),[25000000,80000000]);assert.equal(r.story.tables[0].total,105000000);assert.equal(r.story.tables[1].rows.length,2);
 // The page comes from the text, whatever the model said.
 assert.equal(r.story.points[0].p,1);assert.equal(r.story.numbers[0].rs,105000000);assert.equal(r.story.numbers[1].v,'20');
+assert.equal(plain(t.checkStory(plan({title:['Approval for 20 projects','2026-27年度 அனுமதி']}),pages,{amount:105000000})).story.title[1],'2026-27 அனுமதி','letters of another script are cut out');
 const only=(x,k)=>plain(t.checkStory(plan(x),pages,{amount:105000000})).story?.[k];
 // Invented or altered figures, quotes that are not in the document, praise, a missing Tamil text and marks of code are dropped.
 for(const n of [{v:'₹12 crore',l:ta('Cost'),p:1,q:'total cost of Rs.10.50 crore'},{v:'₹10.50 lakh',l:ta('Cost'),p:1,q:'total cost of Rs.10.50 crore'},{v:'21',l:ta('Projects'),p:1,q:'20 projects'},{v:'₹10.50 crore',l:ta('Cost'),p:1,q:'at a cost of Rs.10.50 crore only'},{v:'20',l:['Projects',''],p:1,q:'20 projects'},{v:'20',l:ta('<b>Projects'),p:1,q:'20 projects'}])assert.equal(only({numbers:[n]},'numbers')?.length||0,0,JSON.stringify(n));
