@@ -15,3 +15,25 @@ for(const c of d.contracts){assert.ok(c.usd>=d.leastUsd&&c.by.length&&/^\d{4}-\d
 assert.deepEqual(d.contracts.map(c=>c.d),d.contracts.map(c=>c.d).sort().reverse());
 assert.ok(fs.readFileSync('public/app.js','utf8').includes('function loadWorldBank'));
 console.log('World Bank contract checks passed');
+execFileSync('python3',['-IB','-c',`
+import json,pathlib,subprocess,sys,tempfile
+script=pathlib.Path('scripts/worldbank-contracts.py').resolve()
+with tempfile.TemporaryDirectory() as temp:
+    t=pathlib.Path(temp)
+    def run(amounts):
+        rows=[dict(wb_contract_number=str(n),procurement_method='Request for Bids',project_name='Tamil Nadu X Project',project_id='P1',contract_signing_date='03-Feb-2026',supplier='Example',supplier_contract_amount_usd=money,as_of_date='01-Mar-2026') for n,money in amounts]
+        (t/'rows.json').write_text(json.dumps(rows))
+        subprocess.run([sys.executable,'-B',script,'rows.json'],cwd=t,check=True)
+        return json.loads((t/'public/data/worldbank/contracts.json').read_text())
+    run([(1,120000),(2,110000)])
+    low=run([(1,80000)])
+    assert [x['no'] for x in low['contracts']]==['2']
+    assert low['belowThreshold'][0]['was'][0]['usd']==120000
+    assert run([(1,80000)])==low
+    edge=run([(1,99999.95)])
+    assert edge['belowThreshold'][0]['usd']==99999.95
+    assert run([(1,99999.95),(1,None),(2,110000)])==edge
+    high=run([(1,110000)])
+    assert not high['belowThreshold'] and len(high['contracts'])==2
+    assert high['contracts'][1]['was'][-1]['usd']==99999.95
+`]);
