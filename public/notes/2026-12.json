@@ -928,7 +928,172 @@
  "go-go-ms-no-240": {
   "short": "Urban local body posts: direct recruitment through TNPSC and MRB permitted by rule amendment",
   "titleTa": "நகர்ப்புற உள்ளாட்சிப் பணியிடங்கள்: TNPSC, MRB வழியாக நேரடி நியமனத்திற்கு விதித் திருத்தம்",
-  "summary": "Amends the Tamil Nadu Urban Local Bodies Rules, 2023, so that certain posts in all urban local bodies are filled by direct recruitment with selection through the Tamil Nadu Public Service Commission and the Medical Services Recruitment Board. This is taken from the official subject line.",
-  "summaryTa": "அனைத்து நகர்ப்புற உள்ளாட்சி அமைப்புகளிலும் சில பணியிடங்களை, தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையம் மற்றும் மருத்துவப் பணியாளர் தேர்வு வாரியம் வழியாகத் தேர்வு செய்து நேரடியாக நியமிக்க, தமிழ்நாடு நகர்ப்புற உள்ளாட்சி அமைப்புகள் விதிகள், 2023 திருத்தப்படுகின்றன. இது அதிகாரப்பூர்வத் தலைப்பிலிருந்து எடுக்கப்பட்டது."
+  "summary": "Adds Rule 191-A to the Tamil Nadu Urban Local Bodies Rules, 2023. Direct recruitment to the listed posts in the four urban local body services is to be made through the Tamil Nadu Public Service Commission (TNPSC), and to the listed medical and para-medical posts through the Medical Services Recruitment Board (MRB). The appendix lists 54 post entries for TNPSC and 22 for MRB. These are not vacancy numbers.",
+  "summaryTa": "தமிழ்நாடு நகர்ப்புற உள்ளாட்சி அமைப்புகள் விதிகள், 2023-இல் விதி 191-A சேர்க்கப்படுகிறது. நான்கு நகர்ப்புற உள்ளாட்சிப் பணிகளில் பட்டியலிடப்பட்ட பணியிடங்களுக்கான நேரடி நியமனம் தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையம் (TNPSC) வழியாகவும், பட்டியலிடப்பட்ட மருத்துவ, துணை மருத்துவப் பணியிடங்களுக்கான நியமனம் மருத்துவப் பணியாளர் தேர்வு வாரியம் (MRB) வழியாகவும் நடைபெறும். பின்னிணைப்பில் TNPSC-க்கு 54, MRB-க்கு 22 பணியிடப் பதிவுகள் உள்ளன. இவை காலிப்பணியிட எண்ணிக்கை அல்ல.",
+  "doc": {
+   "pages": 6,
+   "read": 6,
+   "how": "text"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Inserts Rule 191-A after Rule 191, which it applies notwithstanding, for direct recruitment to posts in the Municipal, Municipal Corporation, Municipal Council and Town Panchayat Services.",
+    "ta": "விதி 191-இல் என்ன இருந்தாலும் பொருந்தும் வகையில், அதன்பின் விதி 191-A சேர்க்கப்படுகிறது. இது நகராட்சி, மாநகராட்சி, நகர்மன்ற, பேரூராட்சிப் பணிகளின் பணியிடங்களுக்கான நேரடி நியமனத்தைப் பற்றியது.",
+    "page": 3
+   },
+   {
+    "k": "implementation",
+    "en": "TNPSC recruits to the posts in the first table of the appendix.",
+    "ta": "பின்னிணைப்பின் முதல் அட்டவணையில் உள்ள பணியிடங்களுக்கு TNPSC நியமனம் செய்யும்.",
+    "page": 3
+   },
+   {
+    "k": "implementation",
+    "en": "MRB recruits to the medical and para-medical posts in the second table.",
+    "ta": "இரண்டாம் அட்டவணையில் உள்ள மருத்துவ, துணை மருத்துவப் பணியிடங்களுக்கு MRB நியமனம் செய்யும்.",
+    "page": 5
+   },
+   {
+    "k": "timeline",
+    "en": "The notification was to be published in an Extraordinary Gazette dated 30 December 2026.",
+    "ta": "அறிவிக்கை 30 டிசம்பர் 2026 தேதியிட்ட சிறப்பு அரசிதழில் வெளியிடப்பட வேண்டும்.",
+    "page": 2
+   }
+  ],
+  "posts": [
+   {
+    "via": "TNPSC",
+    "service": "Municipal Service",
+    "serviceTa": "நகராட்சிப் பணி",
+    "page": "3",
+    "names": [
+     "Senior Law Officer",
+     "Veterinary Medical Officer",
+     "System Analyst"
+    ]
+   },
+   {
+    "via": "TNPSC",
+    "service": "Municipal Corporation Service",
+    "serviceTa": "மாநகராட்சிப் பணி",
+    "page": "3–4",
+    "names": [
+     "Reporter",
+     "Personal Clerk",
+     "Short hand Typist, Grade-III",
+     "Junior Assistant",
+     "Tax Collector",
+     "Typist",
+     "Assistant Law Officer",
+     "Assistant Engineer",
+     "Junior Engineer (Automobile)",
+     "Draughtsman",
+     "Technical Assistant",
+     "Skilled Assistant, Grade-I",
+     "Assistant Draughtsman",
+     "Skilled Assistant, Grade-II",
+     "Assistant Engineer (Electrical)",
+     "Supervisor (Electrical)",
+     "Electrical Superintendent",
+     "Skilled Assistant, Grade-II",
+     "Play Ground Instructor",
+     "Park Overseer",
+     "Urban Planning Inspector (Assistant Engineer, Planning)",
+     "Statistical Assistant",
+     "Statistical Supervisor",
+     "Sanitary Inspector",
+     "Programmer",
+     "Assistant Programmer",
+     "Data Entry Operator"
+    ]
+   },
+   {
+    "via": "TNPSC",
+    "service": "Municipal Council Service",
+    "serviceTa": "நகர்மன்றப் பணி",
+    "page": "4",
+    "names": [
+     "Steno Typist",
+     "Junior Assistant",
+     "Revenue Assistant",
+     "Typist",
+     "Assistant Engineer",
+     "Overseer",
+     "Draughtsman",
+     "Electrician, Grade-II",
+     "Fitter, Grade-II",
+     "Wireman",
+     "Work Inspector",
+     "Tap Inspector",
+     "Assistant Engineer (Planning) / Town Planning Officer, Grade-II / Urban planning Inspector",
+     "Junior Engineer (Planning) / Town Planning Inspector / Assistant Urban Planning Inspector",
+     "Assistant Programmer",
+     "Data Entry Operator",
+     "Sanitary Inspector",
+     "Sanitary Supervisor"
+    ]
+   },
+   {
+    "via": "TNPSC",
+    "service": "Town Panchayat Service",
+    "serviceTa": "பேரூராட்சிப் பணி",
+    "page": "5",
+    "names": [
+     "Assistant Engineer",
+     "Overseer",
+     "Work Inspector",
+     "Skilled Assistant",
+     "Junior Engineer (Planning) / Assistant Urban Planning Inspector",
+     "Sanitary Supervisor"
+    ]
+   },
+   {
+    "via": "MRB",
+    "service": "Municipal Service",
+    "serviceTa": "நகராட்சிப் பணி",
+    "page": "5",
+    "names": [
+     "Zonal Medical Officer",
+     "Medical Officer",
+     "Anaesthetist",
+     "Obstetrician",
+     "City Health Officer Grade-IV",
+     "Assistant City Health Officer",
+     "Medical Officer (Allopathy)",
+     "Medical Officer (Homeopathy)",
+     "Medical Officer (Unani)",
+     "Medical Officer (Siddha)",
+     "Medical Officer (Ayurvedic)",
+     "Medical Officer (Tuberculosis)"
+    ]
+   },
+   {
+    "via": "MRB",
+    "service": "Municipal Corporation Service",
+    "serviceTa": "மாநகராட்சிப் பணி",
+    "page": "5",
+    "names": [
+     "Staff Nurse",
+     "Lab Technician, Grade-II",
+     "Pharmacist",
+     "Urban Health Nurse",
+     "Entomologist",
+     "Basic Health worker"
+    ]
+   },
+   {
+    "via": "MRB",
+    "service": "Municipal Council Service",
+    "serviceTa": "நகர்மன்றப் பணி",
+    "page": "6",
+    "names": [
+     "Staff Nurse",
+     "Pharmacist",
+     "Urban Health Nurse",
+     "Field Assistant"
+    ]
+   }
+  ]
  }
 }

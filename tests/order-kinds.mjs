@@ -19,3 +19,7 @@ const real=JSON.parse(fs.readFileSync('public/images/index.json','utf8'));
 for(const title of ['MINISTERS - Allocation of Subjects among Ministers - Municipal Administration, Urban and Water Supply - Orders - Issued',g240.title])
   assert.equal(cardIllustration(real,{title,amount:null,id:'t'}),null,title);
 console.log('Order kind checks passed');
+// The post table of G.O. 240, as counted from pages 3-6 of the official PDF.
+const posts=JSON.parse(fs.readFileSync('public/notes/2026-12.json','utf8'))['go-go-ms-no-240'].posts,sum=(v,s)=>posts.filter(x=>x.via===v&&(!s||x.service===s)).reduce((n,x)=>n+x.names.length,0);
+assert.deepEqual([sum('TNPSC'),sum('MRB')],[54,22]);
+assert.deepEqual(['Municipal Service','Municipal Corporation Service','Municipal Council Service','Town Panchayat Service'].map(s=>[sum('TNPSC',s),sum('MRB',s)]),[[3,12],[27,6],[18,4],[6,0]]);
