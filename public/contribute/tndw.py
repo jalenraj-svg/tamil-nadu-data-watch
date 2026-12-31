@@ -16,7 +16,7 @@ For PDFs it uses pdftotext and pdftoppm (Poppler) and tesseract (languages eng a
   python tndw.py done <task> "note"           finish a task that has nothing more to give
 """
 import hashlib, json, os, re, shutil, subprocess, sys, tempfile, time, urllib.error, urllib.parse, urllib.request, urllib.robotparser
-SITE = os.environ.get('TNDW_SITE', 'https://tamil-nadu-data-watch.tndatawatch.workers.dev')
+SITE = os.environ.get('TNDW_SITE', 'https://tndatawatch.in')
 AGENT = 'TamilNaduDataWatch/1.0 (public-interest records explorer; contributor)'
 WORK, PAUSE, MOST_PAGES, MOST_BYTES = 'work', 2.0, 40, 60_000_000
 

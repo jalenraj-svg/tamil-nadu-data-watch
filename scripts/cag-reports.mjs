@@ -3,7 +3,7 @@
 // editions are separate documents and are named so. Reading stops at the first page that holds nothing new. New rows go through the import inbox.
 import {pathToFileURL} from 'node:url';
 export const LIST='https://cag.gov.in/en/audit-report?gt=49&state%5B0%5D=88',FILES='https://d1jmc0u14z2tmp.cloudfront.net/uploads/download_audit_report/';
-const AGENT={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'};
+const AGENT={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records; +https://tndatawatch.in)'};
 const MONTHS='January February March April May June July August September October November December'.split(' ');
 const text=s=>s.replace(/<[^>]+>/g,' ').replace(/&nbsp;/g,' ').replace(/&amp;/g,'&').replace(/&#0?39;|&rsquo;|&lsquo;/g,'’').replace(/&quot;|&ldquo;|&rdquo;/g,'"').replace(/&ndash;/g,'–').replace(/\s+/g,' ').trim();
 const iso=s=>{const m=/(\d{1,2}) ([A-Z][a-z]+) (\d{4})/.exec(s),k=m?MONTHS.indexOf(m[2])+1:0;return k?m[3]+'-'+String(k).padStart(2,'0')+'-'+m[1].padStart(2,'0'):null};

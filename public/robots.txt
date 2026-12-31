@@ -1,4 +1,4 @@
 User-agent: *
 Disallow: /api/
 Allow: /
-Sitemap: https://tamil-nadu-data-watch.tndatawatch.workers.dev/sitemap.xml
+Sitemap: https://tndatawatch.in/sitemap.xml

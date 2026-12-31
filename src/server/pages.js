@@ -10,6 +10,8 @@ async function getRecord(env,id,related=true){
   if(related&&r.go_key){const {results}=await env.DB.prepare('SELECT * FROM records WHERE go_key=? AND n<>? AND same_as IS NULL LIMIT 20').bind(r.go_key,r.n).all();const same=results.filter(x=>sameDept(x.dept+' '+(x.go_ref||''),r.dept+' '+(r.go_ref||''))).slice(0,6).map(r=>shape(r));if(same.length)out.related=await withGazetteChecks(env,same)}
   return out;
 }
+// The address search engines and link previews are given, whichever address the reader came by.
+const homeOf=u=>u.hostname.endsWith('.workers.dev')?'https://tndatawatch.in':u.origin;
 const attr=s=>str(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
 const clip=(s,n)=>{s=str(s).replace(/\s+/g,' ');return s.length>n?s.slice(0,n-1).replace(/\s+\S*$/,'')+'…':s};
 const longDate=d=>isDate(str(d).slice(0,10))?new Date(d.slice(0,10)+'T00:00:00Z').toLocaleDateString('en-IN',{timeZone:'UTC',day:'numeric',month:'long',year:'numeric'}):'';

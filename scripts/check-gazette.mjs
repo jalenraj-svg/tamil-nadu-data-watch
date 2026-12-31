@@ -13,7 +13,7 @@ import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
 import {checkDocument,rules} from './check-documents.mjs';
 import {tidy} from './read-documents.mjs';
-const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',HOST='https://stationeryprinting.tn.gov.in/',AGENT='TamilNaduDataWatch/1.0 (public-interest records explorer)';
+const SITE='https://tndatawatch.in',HOST='https://stationeryprinting.tn.gov.in/',AGENT='TamilNaduDataWatch/1.0 (public-interest records explorer)';
 const MOST_PAGES=60,OCR_PAGES=2,MOST_BYTES=40e6,FIRST=2009,AGAIN=14,sleep=ms=>new Promise(ok=>setTimeout(ok,ms)),hash=s=>createHash('sha256').update(s).digest('hex');
 const run=async(cmd,args)=>(await promisify(execFile)(cmd,args.map(String),{encoding:'utf8',maxBuffer:64e6,timeout:60000,killSignal:'SIGKILL',env:{...process.env,OMP_THREAD_LIMIT:'1'}})).stdout;
 export async function listYear(year){

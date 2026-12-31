@@ -4,7 +4,7 @@
 //  - TN Gazette Archiver (MIT licence): this year's extraordinary Gazette and the ordinary issues and parts, with links to the official files.
 import fs from 'node:fs';
 import {pathToFileURL} from 'node:url';
-export const FILE='data/source-watch.json',TND='https://www.tamilnadudata.org/government/government-orders/',CSV='https://raw.githubusercontent.com/DigitalIndiaArchiver/TNGazette/main/data/',SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev';
+export const FILE='data/source-watch.json',TND='https://www.tamilnadudata.org/government/government-orders/',CSV='https://raw.githubusercontent.com/DigitalIndiaArchiver/TNGazette/main/data/',SITE='https://tndatawatch.in';
 const AGENT={'user-agent':'TamilNaduDataWatch/1.0 (public-interest records; +'+SITE+')'};
 // The same file is written with and without www, %20 or a space, / or a backslash. The folder stays, because "26.pdf" exists more than once.
 export const fileKey=u=>{let s=String(u||'');try{s=decodeURIComponent(s)}catch{}return s.replace(/\\/g,'/').replace(/^https?:\/\/(www\.)?/i,'').replace(/[?#].*$/,'').replace(/\s+/g,' ').trim().toLowerCase()};

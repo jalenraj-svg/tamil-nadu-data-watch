@@ -2,7 +2,7 @@
 
 An independent, politically neutral, bilingual (Tamil and English) site for Tamil Nadu's public records: government orders, Gazette notifications, Acts, tenders and awards, each with its original source. Not a government website.
 
-**Website:** https://tamil-nadu-data-watch.tndatawatch.workers.dev (public beta)
+**Website:** https://tndatawatch.in (public beta)
 
 ## Start
 Node.js 22 or later. Nothing to install, no keys needed.

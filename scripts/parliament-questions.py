@@ -5,7 +5,7 @@ session, kind and number. Nothing is removed. No AI and no database."""
 import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
-AGENT = {'user-agent': 'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}
+AGENT = {'user-agent': 'TamilNaduDataWatch/1.0 (public-interest records; +https://tndatawatch.in)'}
 TARGET, DONE = 'public/data/parliament/questions.json', 'data/parliament-checked.json'
 RS = 'https://rsdoc.nic.in/Question/Search_Questions?whereclause='
 LS = 'https://sansad.in/api_ls/question/qetFilteredQuestionsAns?loksabhaNo=18&locale=en&pageSize=100&sessionNumber=%d&pageNo=%d'

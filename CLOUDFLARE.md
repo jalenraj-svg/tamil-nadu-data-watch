@@ -2,7 +2,7 @@
 
 `wrangler.jsonc` runs the same Worker without ChatGPT Sites: a D1 database (`DB`), a private backup database (`BACKUP`) and three schedules (every minute, 00:04 IST, every three hours).
 
-Address: https://tamil-nadu-data-watch.tndatawatch.workers.dev
+Address: https://tndatawatch.in
 
 The D1 database exists and its tables are created. Cloudflare Workers Builds is linked to this repository, so a merge to `main` deploys the site.
 

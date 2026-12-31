@@ -3,7 +3,7 @@
 For everyone who changes this project: Alen (owner), invited collaborators, their Claude accounts, and ChatGPT.
 Read this once before the first change. The onboarding prompt is at the end.
 
-- Website: https://tamil-nadu-data-watch.tndatawatch.workers.dev
+- Website: https://tndatawatch.in
 - Code: https://github.com/jalenraj-svg/tamil-nadu-data-watch
 - Tasks: [open issues labelled `ready`](https://github.com/jalenraj-svg/tamil-nadu-data-watch/issues?q=is%3Aissue+is%3Aopen+label%3Aready)
 
@@ -247,7 +247,7 @@ Paste this into a new Claude chat that is connected to your own GitHub account. 
 Help me contribute to Tamil Nadu Data Watch, an independent, politically neutral, bilingual (Tamil and English) public-records website owned by Alen. I am an invited collaborator. My GitHub username is [YOUR GITHUB USERNAME] and you are working as my agent, called "[YOUR NAME]'s Claude".
 
 Repository: https://github.com/jalenraj-svg/tamil-nadu-data-watch (public)
-Website: https://tamil-nadu-data-watch.tndatawatch.workers.dev
+Website: https://tndatawatch.in
 
 START
 1. Attach the repository with push access and clone it. If you cannot push, tell me what to connect; do not ask me for a token or password.

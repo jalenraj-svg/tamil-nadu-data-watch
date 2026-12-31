@@ -9,7 +9,7 @@ import {createHash} from 'node:crypto';
 import {execFile} from 'node:child_process';
 import {promisify} from 'node:util';
 import {pathToFileURL} from 'node:url';
-const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',DIR='data/documents',MAX_PAGES=40;
+const SITE='https://tndatawatch.in',DIR='data/documents',MAX_PAGES=40;
 // The workflow has 40 minutes, and installing and publishing need some of them: no document is started after 20, and one document gets at most 6.
 const RUN_TIME=20*60000,DOC_TIME=6*60000,STEP_TIME=90000;
 // The site does not publish personal contact or identity details, so the saved text drops them too.

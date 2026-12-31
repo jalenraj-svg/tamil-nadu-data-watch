@@ -4,7 +4,7 @@ It never submits the corrections form. Exit code 1 when a problem is found."""
 import os, re, sys
 from playwright.sync_api import sync_playwright
 
-SITE = os.environ.get('SITE', 'https://tamil-nadu-data-watch.tndatawatch.workers.dev')
+SITE = os.environ.get('SITE', 'https://tndatawatch.in')
 AXE = os.environ.get('AXE', '/tmp/axe/node_modules/axe-core/axe.min.js')
 BAD_TEXT = re.compile(r'\bundefined\b|\bNaN\b|\[object |\bnull\b(?! and void)|Invalid Date|&amp;|&#\d+;|\uFFFD')
 found = {}

@@ -54,12 +54,12 @@ async function recordRoutes(req,env,u){
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
   if(path==='/api/review')return storedJson(env,'review',900);
   if(path==='/api/deadlines')return json(await deadlines(env,u.searchParams),200,300);
-  if(path==='/district'||path.startsWith('/district/'))return districtPage(u.origin,path.replace(/\/$/,''));
-  if(path==='/sitemap.xml')return sitemap(env,u.origin,0);
-  const sm=path.match(/^\/sitemap-(\d{1,3})\.xml$/);if(sm)return sitemap(env,u.origin,Number(sm[1]));
+  if(path==='/district'||path.startsWith('/district/'))return districtPage(homeOf(u),path.replace(/\/$/,''));
+  if(path==='/sitemap.xml')return sitemap(env,homeOf(u),0);
+  const sm=path.match(/^\/sitemap-(\d{1,3})\.xml$/);if(sm)return sitemap(env,homeOf(u),Number(sm[1]));
   const old=path==='/'&&u.searchParams.get('record');
   if(old)return Response.redirect(u.origin+'/record/'+(u.searchParams.get('type')==='tender'?'tender/':'')+encodeURIComponent(old),302);
-  if(path.startsWith('/record/tender/')){const id=decodePath(path.slice(15));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return recordPage(u.origin,path,null,'tender',404);let r=null;try{r=await fullTender(env,id,DETAIL_TIMEOUT)}catch{}return recordPage(u.origin,path,r,'tender',200,r&&await previewImage(env,u.origin,r))}
-  if(path.startsWith('/record/')){const r=await getRecord(env,decodePath(path.slice(8)));return recordPage(u.origin,r?'/record/'+encodeURIComponent(r.id):path,r,r?.gazette?'gazette':'go',r?200:404,r&&await previewImage(env,u.origin,r))}
+  if(path.startsWith('/record/tender/')){const id=decodePath(path.slice(15));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return recordPage(homeOf(u),path,null,'tender',404);let r=null;try{r=await fullTender(env,id,DETAIL_TIMEOUT)}catch{}return recordPage(homeOf(u),path,r,'tender',200,r&&await previewImage(env,u.origin,r))}
+  if(path.startsWith('/record/')){const r=await getRecord(env,decodePath(path.slice(8)));return recordPage(homeOf(u),r?'/record/'+encodeURIComponent(r.id):path,r,r?.gazette?'gazette':'go',r?200:404,r&&await previewImage(env,u.origin,r))}
   return null;
 }

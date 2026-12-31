@@ -12,7 +12,7 @@ def fetch(projects):
     where = urllib.parse.quote('project_id in (%s)' % ','.join("'%s'" % p for p in projects))
     rows = []
     for skip in range(0, 40000, 1000):
-        with urllib.request.urlopen(urllib.request.Request(API % skip + where, headers={'User-Agent': 'TamilNaduDataWatch/1.0 (+https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}), timeout=90) as r:
+        with urllib.request.urlopen(urllib.request.Request(API % skip + where, headers={'User-Agent': 'TamilNaduDataWatch/1.0 (+https://tndatawatch.in)'}), timeout=90) as r:
             got = json.load(r)
         got = got if isinstance(got, list) else got.get('data', [])
         rows += got

@@ -11,7 +11,7 @@ import {readPdf,fileFor,fetchPdf} from './read-documents.mjs';
 import {publishText} from './read-texts.mjs';
 import {datesIn,datedLine,headings,MONTHS,isoOf} from './headings.mjs';
 export {datesIn};
-const SITE='https://tamil-nadu-data-watch.tndatawatch.workers.dev',DIR='public/checks',PAGES=3,DOC_TIME=2*60000,DAY_MOST=2400;
+const SITE='https://tndatawatch.in',DIR='public/checks',PAGES=3,DOC_TIME=2*60000,DAY_MOST=2400;
 // Measured on 28 December 2026: a document takes 2 seconds to fetch and 4 seconds of one processor for each page read. The source is asked by two
 // readers at a time, each at most once every two seconds; the processors read meanwhile, so more machines would only wait for the source.
 const AT_ONCE=2,PAUSE=2000;

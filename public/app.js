@@ -346,7 +346,7 @@ function infographic(r,ta=false,art=''){
   if(safeArt){const note=ta?'விளக்கப்படம் · உண்மைப் பணியின் புகைப்படம் அல்ல':'Illustration · not a photograph of the actual work',ns=sizeFor(note,560,17),nw=Math.round(emWidth(note)*ns*1.05)+28;body+='<rect x="'+(1064-nw)+'" y="'+(foot-38)+'" width="'+nw+'" height="28" rx="14" fill="#0e4a35" fill-opacity=".86"/>'+text(note,1064-nw/2,foot-18,ns,650,'#fff',mid)}
   body+=rect(0,foot,1080,100,0,DARK)+rect(0,foot,1080,5,0,GOLD)
     +one(tender?(ta?'மதிப்பீடு அல்லது ஒப்பந்தத் தொகை, செலவு அல்ல':'Estimates and awards are not actual spending'):r.story?(ta?'விவரங்கள் PDF-இலிருந்து AI மூலம் படிக்கப்பட்டு, ஆவண உரையுடன் ஒப்பிடப்பட்டவை':'Facts read from the PDF by AI and matched with its text'):(ta?'ஆணை அல்லது ஒப்புதல், செலவிற்கோ பணி நிறைவிற்கோ ஆதாரம் அல்ல':'An order or sanction is not proof of spending or completed work'),540,foot+39,1000,23,'#fff',700,mid)
-    +one((ta?'அசல் ஆவணத்தைச் சரிபார்க்கவும்':'Check the original record')+' · '+(tender?'TN eProcurement via Reclaim Chennai · ':'')+'tamil-nadu-data-watch.tndatawatch.workers.dev',540,foot+74,1000,21,'#ffe9a0',600,mid);
+    +one((ta?'அசல் ஆவணத்தைச் சரிபார்க்கவும்':'Check the original record')+' · '+(tender?'TN eProcurement via Reclaim Chennai · ':'')+'tndatawatch.in',540,foot+74,1000,21,'#ffe9a0',600,mid);
   return '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 '+(foot+100)+'" width="1080" height="'+(foot+100)+'" font-family=\''+font+'\' role="img" aria-label="'+svgText(story.title)+'">'+body+'</svg>';
 }
 // Districts as official subjects write them: the name first, then the usual English spelling, other spellings and former names, and Tamil word beginnings.
