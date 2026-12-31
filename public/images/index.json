@@ -873,6 +873,55 @@
       "height": 675,
       "alt_en": "Cattle and goats eating fresh green fodder",
       "alt_ta": "பசுந்தீவனம் உண்ணும் மாடுகளும் ஆடுகளும்"
+    },
+    "vehicle-spares": {
+      "path": "/images/scenes/vehicle-spares.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Tyres and spare parts beside a plain workshop vehicle",
+      "alt_ta": "பயிற்சிப் பணிமனை வாகனத்தருகே டயர்களும் உதிரிப்பாகங்களும்"
+    },
+    "heavy-machinery": {
+      "path": "/images/scenes/heavy-machinery.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An excavator and road roller in a work yard",
+      "alt_ta": "பணிமனை வளாகத்தில் அகழ்வாராய்ச்சிக் கருவியும் சாலை உருளையும்"
+    },
+    "manpower-services": {
+      "path": "/images/scenes/manpower-services.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Cleaning tools, safety helmets and a gate cabin",
+      "alt_ta": "துப்புரவுக் கருவிகள், பாதுகாப்புத் தலைக்கவசங்கள் மற்றும் வாயில் அறை"
+    },
+    "events": {
+      "path": "/images/scenes/events.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A festive pandal with chairs and string lights",
+      "alt_ta": "நாற்காலிகளும் மின்விளக்குத் தொடர்களும் கொண்ட விழாப் பந்தல்"
+    },
+    "consultancy-survey": {
+      "path": "/images/scenes/consultancy-survey.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A survey instrument, blank drawings and scale on a table",
+      "alt_ta": "மேசையில் ஆய்வுக் கருவி, வெற்றுத் திட்ட வரைபடங்கள் மற்றும் அளவுகோல்"
+    },
+    "memorial": {
+      "path": "/images/scenes/memorial.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain pillar in a quiet memorial garden",
+      "alt_ta": "அமைதியான நினைவுத் தோட்டத்தில் எளிய நினைவுத் தூண்"
+    },
+    "mining-quarry": {
+      "path": "/images/scenes/mining-quarry.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A stone quarry with a plain lorry",
+      "alt_ta": "எளிய சரக்குந்துடன் கல் குவாரி"
     }
   }
 }
