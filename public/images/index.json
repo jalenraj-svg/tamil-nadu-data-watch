@@ -95,7 +95,14 @@
     }
   },
   "records": {
-    "go-go-ms-no-240": {"path": "/images/records/go-go-ms-no-240.webp", "width": 1200, "height": 675, "rev": "3b9e7c40f559", "alt_en": "Applicants reading papers beside engineering and health folders, with paths leading to a public office", "alt_ta": "பொறியியல், சுகாதாரக் கோப்புகளுக்கு அருகே ஆவணங்களைப் படிக்கும் விண்ணப்பதாரர்கள்; அரசு அலுவலகத்தை நோக்கிச் செல்லும் பாதைகள்"},
+    "go-go-ms-no-240": {
+      "path": "/images/records/go-go-ms-no-240.webp",
+      "width": 1200,
+      "height": 675,
+      "rev": "3b9e7c40f559",
+      "alt_en": "Applicants reading papers beside engineering and health folders, with paths leading to a public office",
+      "alt_ta": "பொறியியல், சுகாதாரக் கோப்புகளுக்கு அருகே ஆவணங்களைப் படிக்கும் விண்ணப்பதாரர்கள்; அரசு அலுவலகத்தை நோக்கிச் செல்லும் பாதைகள்"
+    },
     "go-cfcp-e-113-2026-ms": {
       "path": "/images/records/go-cfcp-e-113-2026-ms.webp",
       "rev": "09f09853c97a",
@@ -151,6 +158,22 @@
       "rev": "bb5bda4feb34",
       "alt_en": "Sewer pipes being laid along a town street, with a sewage treatment plant under construction behind",
       "alt_ta": "நகரத் தெருவோரம் பதிக்கப்படும் கழிவுநீர் குழாய்கள்; பின்னணியில் கட்டப்படும் கழிவுநீர் சுத்திகரிப்பு நிலையம்"
+    },
+    "go-rd-e-ms-197-2026": {
+      "path": "/images/records/go-rd-e-ms-197-2026.webp",
+      "width": 1200,
+      "height": 675,
+      "rev": "0a3f9ca82ee1",
+      "alt_en": "A public help office with a reception desk and accessible visitor seating",
+      "alt_ta": "மக்கள் உதவி மேசையும் அணுகத்தக்க காத்திருப்பு இருக்கைகளும் கொண்ட பொது அலுவலகம்"
+    },
+    "go-hfw-e-459-ms-2026": {
+      "path": "/images/records/go-hfw-e-459-ms-2026.webp",
+      "width": 1200,
+      "height": 675,
+      "rev": "e50d8a6399cb",
+      "alt_en": "Screening samples and laboratory equipment for newborn health checks",
+      "alt_ta": "பச்சிளம் குழந்தை நலப் பரிசோதனைக்கான மாதிரிகளும் ஆய்வகக் கருவிகளும்"
     }
   },
   "scenes": {
