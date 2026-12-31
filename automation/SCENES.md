@@ -63,3 +63,60 @@ One picture for each kind of work, shared by every record whose subject names it
 | farm-equipment | A tractor and drip irrigation lines in a field |
 | veterinary | A veterinary clinic with a cow and goats in a shed |
 | tourism | A viewpoint with a path, signpost without text and hills |
+| pothole-patching | A road crew filling potholes with hot mix |
+| road-safety | A road with fresh lane markings, blank sign boards and crash barriers |
+| paver-block | A lane being laid with interlocking paver blocks |
+| concrete-road | A village street being laid with cement concrete |
+| highway-maintenance | A highway edge being maintained, with roller and kilometre stone without numbers |
+| culvert | A box culvert being built under a village road |
+| road-widening | A two lane road being widened into a broader road |
+| retaining-wall | A stone retaining wall being built along a bank |
+| drain | A roadside drain being built beside village houses |
+| school-toilet | A clean toilet block beside a school building |
+| compound-wall | A compound wall being built around a public campus |
+| fencing | A new metal fence around public land |
+| house-tap | A new tap connection outside a village house |
+| overhead-tank | A new overhead water tank being completed |
+| water-pipeline | Water pipes being laid along a village street |
+| motor-pump | A pump room with electric motor pumps and valves |
+| water-chemicals | Water treatment chemicals in drums beside a filter bed |
+| hostel-repair | A student hostel under repair |
+| roof-waterproofing | Workers water proofing a building roof |
+| flooring | Floor tiles being laid in an empty room |
+| painting | Painters on a scaffold painting a public building |
+| doors-windows | New doors, windows and grills being fitted to a building |
+| electrical-works | An electrician fitting wiring and a switch board in a public building |
+| lift-aircon | A passenger lift and air conditioning units in a public building |
+| generator-ups | A generator and battery backup room |
+| furniture | New desks, benches, cots and shelves stacked in a room |
+| computers | Computers, a printer and a server cabinet on a desk |
+| printing | A printing press with blank paper stacks |
+| uniforms-textiles | Folded cloth, school bags and footwear on shelves |
+| medicines | Medicine cartons and bottles on pharmacy shelves, no readable labels |
+| lab-instruments | A testing laboratory with instruments, no people |
+| shops | A row of small shops with shutters and blank boards |
+| parking | A marked vehicle parking yard |
+| fishing-lease | A village tank with fishing nets and a coracle |
+| tree-yield | Tamarind and coconut trees along a road with harvested produce |
+| lease-auction | A wooden gavel and blank ledger on an office table |
+| food-supplies | Sacks of pulses, rice and tins of cooking oil |
+| milk-dairy | A dairy with milk cans and a chilling tank, no brand |
+| sugar-mill | A sugar mill with sugarcane loaded on carts |
+| paper-mill | A paper mill with large paper rolls |
+| goods-transport | Plain lorries being loaded with sacks |
+| house-repair | Old small houses under repair |
+| staff-quarters | A block of plain staff quarters |
+| playground-gym | A village playground with exercise equipment |
+| police-prison | A plain police building with a compound, no emblem or uniformed people |
+| power-lines | New electric poles and cables along a rural road |
+| thermal-plant | A thermal power station with chimneys and pipework |
+| forest-works | A forest path with a watch tower and trench |
+| nursery | A plant nursery with rows of saplings |
+| fodder-cattle | Cattle and goats with green fodder |
+| vehicle-spares | A workshop with tyres, spare parts and a plain vehicle |
+| heavy-machinery | A yard with an excavator and a road roller |
+| manpower-services | Cleaning tools, safety helmets and a gate cabin, no people |
+| events | A festive pandal with chairs and lights, no banners |
+| consultancy-survey | A survey instrument, blank drawings and a scale on a table |
+| memorial | A memorial garden with a plain pillar, no statue or portrait |
+| mining-quarry | A stone quarry with a lorry |
