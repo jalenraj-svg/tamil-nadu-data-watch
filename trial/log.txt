@@ -1,17 +1,10 @@
-award files 7
-rows [(4921960,)]
-portal types [('1', 2916702), ('0', 2005258)]
-state org names like tamil [('Tamil Nadu', 139936), ('IndianOil||Marketing||Southern Region and Tamilnadu State Office||Contracts Cell', 3827), ('NLC TAMILNADU POWER LIMITED', 1039), ('Southern Region and Tamilnadu State Office||Contracts Cell', 683), ('Department of Posts||Tamil Nadu Circle,Dept.of  Posts||CPMG,Tamil Nadu Circle,Chennai,POST||EE(Civil),Postal Civil Dn,Chennai,POST', 298), ('IndianOil||Marketing||Southern Region and Tamilnadu State Office||LPG', 269), ('Southern Region and Tamilnadu State Office||LPG', 198), ('Food Corporation of India||Regional Office,Tamilnadu,FCI,MFPD', 168), ('IndianOil||Marketing||Southern Region and Tamilnadu State Office||Lubes', 98), ('IndianOil||Marketing||Southern Region and Tamilnadu State Office||Operations', 86), ('Food Corporation of India||Regional Office,Tamilnadu,FCI,MFPD||Engineering Dn,TN,FCI', 66), ('Southern Region and Tamilnadu State Office||Operations', 62), ('NH Tamilnadu||SE-Chennai', 58), ('Southern Region and Tamilnadu State Office||Engineering', 57), ('Munitions India Limited||Cordite Factory Aruvankadu Aruvankadu Tamil Nadu', 54)]
-TN state award rows, distinct tender ids, with winner, with value [(139937, 94893, 138280, 138222)]
-TN by year published [(2011, 5), (2012, 154), (2013, 418), (2014, 794), (2015, 842), (2017, 1), (2018, 2480), (2019, 3579), (2020, 3799), (2021, 2521), (2022, 7681), (2023, 23038), (2024, 35156), (2025, 45898), (2026, 11914), (None, 1657)]
-archive tenders [(770770,)]
-TN tender ids: in archive, not in archive [(92875, 2018)]
-matched where archive lacks winner / lacks value, and dataset has it [(1840, 81690)]
-of those, single-row awards only: winner, value [(1325, 51499)]
-both have value: agree within 1 rupee, disagree [(5551, 1335)]
-ids not in archive by year published [(2011, 5), (2012, 131), (2013, 294), (2014, 513), (2015, 576), (2017, 1), (2018, 107), (2019, 8), (2020, 6), (2022, 27), (2025, 9), (None, 816)]
-central awards naming a Tamil Nadu place: rows, distinct tenders, with winner, with value [(119320, 50577, 102056, 72855)]
-central: by year [(2011, 2), (2012, 150), (2013, 339), (2014, 6233), (2015, 9702), (2016, 10065), (2017, 10872), (2018, 15933), (2019, 13480), (2020, 10705), (2021, 4854), (2022, 5794), (2023, 4892), (2024, 4082), (2025, 4195), (2026, 768), (None, 17254)]
-TN exact repeated rows (same tender, winner, value, contract date) [(44177,)]
-value agreement within 1 percent, single row, both present [(5678, 6886)]
-values that would be new: under 100 rupees, over 100 crore [(139, 103)]
+bitumen 0.8 s public, max-age=300
+top keys ['count', 'limit', 'offset', 'next', 'results'] 39809 https://api.reclaim.city/tenders/v1/search/documents?limit=2&q=bitumen&offset=2
+{'document_id': ('int', '5211049'), 'tender_id': ('str', '2026_CoC_712915_1'), 'filename': ('str', '2833.pdf'), 'section': ('str', 'Work Item Documents'), 'tender_title': ('str', 'Proposed construction of 1 Nos Modern Stainless Steel Bus Shelter 6m x 2.5m at R'), 'organisation': ('str', 'Corporation of Chennai'), 'excerpt': ('str', 319), 'excerpt_kind': ('str', 'opening'), 'api_url': ('str', 'https://api.reclaim.city/tenders/v1/documents/5211049'), 'tender_api_url': ('str', 'https://api.reclaim.city/tenders/v1/tenders/2026_CoC_712915_1')}
+{'document_id': ('int', '4250304'), 'tender_id': ('str', '2026_CoC_704018_1'), 'filename': ('str', '2198.pdf'), 'section': ('str', 'Work Item Documents'), 'tender_title': ('str', 'Restoration of Road cut made by CMWSSB at EswaranKoil Main Road ETRP Approach Ma'), 'organisation': ('str', 'Corporation of Chennai'), 'excerpt': ('str', 321), 'excerpt_kind': ('str', 'opening'), 'api_url': ('str', 'https://api.reclaim.city/tenders/v1/documents/4250304'), 'tender_api_url': ('str', 'https://api.reclaim.city/tenders/v1/tenders/2026_CoC_704018_1')}
+excerpt sample chars B, R, R,C. No. B 9 I 9999 I 9999 Greater Chennai CorPoration Bus Route Roads DePartment r( ote forSu erintendin En ln BRR) N D GreaterChennaiCorporation-BusRouteRoadsDepartment- Sub: Proposed construc
+%22financial+sanction%22 0.5 s public, max-age=300
+top keys ['count', 'limit', 'offset', 'next', 'results'] 463 https://api.reclaim.city/tenders/v1/search/documents?limit=2&q=%22financial+sanction%22&offset=2
+{'document_id': ('int', '314095'), 'tender_id': ('str', '2025_CoC_585212_1'), 'filename': ('str', '114aworkorder.pdf'), 'section': ('str', 'Award of Contract'), 'tender_title': ('str', 'R.D.C.S.M.E.D.C.No S1/114A/2025'), 'organisation': ('str', 'Corporation of Chennai'), 'excerpt': ('str', 343), 'excerpt_kind': ('str', 'text'), 'api_url': ('str', 'https://api.reclaim.city/tenders/v1/documents/314095'), 'tender_api_url': ('str', 'https://api.reclaim.city/tenders/v1/tenders/2025_CoC_585212_1')}
+{'document_id': ('int', '507061'), 'tender_id': ('str', '2025_DoTE_623571_1'), 'filename': ('str', 'finsummary_745599.pdf'), 'section': ('str', 'Stage summary'), 'tender_title': ('str', 'PURCHASE OF FURNITURES'), 'organisation': ('str', 'Directorate of Technical Education'), 'excerpt': ('str', 333), 'excerpt_kind': ('str', 'text'), 'api_url': ('str', 'https://api.reclaim.city/tenders/v1/documents/507061'), 'tender_api_url': ('str', 'https://api.reclaim.city/tenders/v1/tenders/2025_DoTE_623571_1')}
+excerpt sample chars … - Technical &amp; Finance bids opened - called for negotiation - final rates accepted - <mark>Financial sanction</mark> orders obtained - Letter of acceptance - reg Ref: <mark>Financial Sanction</ma
