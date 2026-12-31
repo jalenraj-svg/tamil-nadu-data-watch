@@ -52,7 +52,7 @@ for g in ['gazette','orders','documents']:
             if r['id'] in allr:fail('export '+g,'repeated id '+r['id'])
             allr[r['id']]=r
         c+=len(rows)
-        nxt=d.get('next') or d.get('next_after')
+        nxt=d.get('after') if d.get('after')!=after else None
         if not rows or not nxt:break
         after=nxt
     print('export',g,c)
