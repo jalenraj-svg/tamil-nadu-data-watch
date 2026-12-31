@@ -893,5 +893,42 @@
     "page": 4
    }
   ]
+ },
+ "go-pub-e-802-2026": {
+  "short": "Municipal Administration, Urban and Water Supply moves from the Chief Minister to Thiru Aadhav Arjuna",
+  "titleTa": "நகராட்சி நிர்வாகம், நகர்ப்புற மற்றும் குடிநீர் வழங்கல் துறைப் பொறுப்பு முதலமைச்சரிடமிருந்து திரு. ஆதவ் அர்ஜுனாவுக்கு ஒதுக்கீடு",
+  "summary": "The subjects Municipal Administration, Urban and Water Supply, until now handled by the Chief Minister, are allocated to Thiru Aadhav Arjuna, Minister for Public Works and Sports Development. He is re-designated as Minister for Municipal Administration, Public Works and Sports Development.",
+  "summaryTa": "இதுவரை முதலமைச்சர் கவனித்து வந்த நகராட்சி நிர்வாகம், நகர்ப்புற மற்றும் குடிநீர் வழங்கல் பொறுப்புகள், பொதுப்பணித்துறை மற்றும் விளையாட்டு மேம்பாட்டுத் துறை அமைச்சர் திரு. ஆதவ் அர்ஜுனாவுக்கு ஒதுக்கப்படுகின்றன. அவர் நகராட்சி நிர்வாகம், பொதுப்பணிகள் மற்றும் விளையாட்டு மேம்பாட்டுத் துறை அமைச்சர் என மறுபெயரிடப்படுகிறார்.",
+  "doc": {
+   "pages": 2,
+   "read": 2,
+   "how": "text"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Allocates the subjects Municipal Administration, Urban and Water Supply, until now with the Chief Minister, to Thiru Aadhav Arjuna.",
+    "ta": "முதலமைச்சரிடம் இருந்த நகராட்சி நிர்வாகம், நகர்ப்புற மற்றும் குடிநீர் வழங்கல் பொறுப்புகள் திரு. ஆதவ் அர்ஜுனாவுக்கு ஒதுக்கப்படுகின்றன.",
+    "page": 1
+   },
+   {
+    "k": "implementation",
+    "en": "New designation: Minister for Municipal Administration, Public Works and Sports Development.",
+    "ta": "புதிய பதவிப்பெயர்: நகராட்சி நிர்வாகம், பொதுப்பணிகள் மற்றும் விளையாட்டு மேம்பாட்டுத் துறை அமைச்சர்.",
+    "page": 1
+   },
+   {
+    "k": "condition",
+    "en": "Made under Article 166(3) of the Constitution. Issued by the Public (Special-B) Department; earlier orders read: G.O.Ms. Nos. 329, 338 and 366 of 2026.",
+    "ta": "அரசியலமைப்பின் 166(3) பிரிவின் கீழ். பொது (சிறப்பு-பி) துறை வெளியிட்டது; பார்வையில் உள்ள முந்தைய ஆணைகள்: அரசாணை (நிலை) எண். 329, 338, 366 (2026).",
+    "page": 1
+   }
+  ]
+ },
+ "go-go-ms-no-240": {
+  "short": "Urban local body posts: direct recruitment through TNPSC and MRB permitted by rule amendment",
+  "titleTa": "நகர்ப்புற உள்ளாட்சிப் பணியிடங்கள்: TNPSC, MRB வழியாக நேரடி நியமனத்திற்கு விதித் திருத்தம்",
+  "summary": "Amends the Tamil Nadu Urban Local Bodies Rules, 2023, so that certain posts in all urban local bodies are filled by direct recruitment with selection through the Tamil Nadu Public Service Commission and the Medical Services Recruitment Board. This is taken from the official subject line.",
+  "summaryTa": "அனைத்து நகர்ப்புற உள்ளாட்சி அமைப்புகளிலும் சில பணியிடங்களை, தமிழ்நாடு அரசுப் பணியாளர் தேர்வாணையம் மற்றும் மருத்துவப் பணியாளர் தேர்வு வாரியம் வழியாகத் தேர்வு செய்து நேரடியாக நியமிக்க, தமிழ்நாடு நகர்ப்புற உள்ளாட்சி அமைப்புகள் விதிகள், 2023 திருத்தப்படுகின்றன. இது அதிகாரப்பூர்வத் தலைப்பிலிருந்து எடுக்கப்பட்டது."
  }
 }

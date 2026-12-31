@@ -3,7 +3,8 @@ const later=ms=>new Date(Date.now()+ms).toISOString();
 const DAY=86400000;
 // Next 00:01 IST, or some minutes later. Older years change rarely, so they are checked weekly or monthly.
 function nextNight(minutes=0){const d=new Date();d.setUTCHours(18,31+minutes,0,0);if(d.getTime()<=Date.now())d.setTime(d.getTime()+DAY);return d.toISOString()}
-const nextDue=year=>year>=thisYear()?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
+// In January the year just ended is still being filled, so it is read nightly too.
+const nextDue=year=>year>=thisYear()||year===thisYear()-1&&todayIST().slice(5,7)==='01'?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
 // Reuse the same job and its write allowance when the subject reader changes.
 const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=1;

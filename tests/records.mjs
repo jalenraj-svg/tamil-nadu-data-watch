@@ -5,6 +5,9 @@ import {DatabaseSync} from 'node:sqlite';
 const open=files=>{const s=new DatabaseSync(':memory:');for(const f of files)s.exec(fs.readFileSync('drizzle/'+f+'.sql','utf8'));return s};
 const d1=sql=>{const stmt=(q,args=[])=>({bind:(...a)=>stmt(q,a),async run(){const s=sql.prepare(q),n=()=>sql.prepare('SELECT total_changes() c').get().c,b=n(),read=/^\s*(SELECT|WITH)/i.test(q),results=read?s.all(...args):(s.run(...args),[]);return {results,meta:{rows_written:n()-b}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});return {prepare:q=>stmt(q),batch:async l=>{const o=[];for(const s of l)o.push(await s.run());return o}}};
 const sql=open(['0000_cache','0001_corrections','0002_records','0003_change_dates','0004_integrity','0005_tender_outcome']),priv=open(['0001_corrections']);
+// The fixtures describe the lists as they stood in 2026, so the clock is held there.
+const RealDate=Date,shift=RealDate.parse('2026-12-20T06:00:00Z')-RealDate.now();
+globalThis.Date=class extends RealDate{constructor(...a){if(a.length)super(...a);else super(RealDate.now()+shift)}static now(){return RealDate.now()+shift}};
 const month=new Date(Date.now()+19800000).toISOString().slice(0,7);let notes={};
 const env={DB:d1(sql),BACKUP:d1(priv),ASSETS:{fetch:async r=>{const p=new URL(r.url).pathname;return p==='/notes/'+month+'.json'?Response.json(notes):p==='/images/index.json'?new Response(fs.readFileSync('public/images/index.json')):new Response('',{status:404})}}};
 const realFetch=globalThis.fetch;let route=()=>new Response('',{status:404});globalThis.fetch=async u=>route(String(u?.url||u));
@@ -78,7 +81,7 @@ closing='2999-02-05T15:00:00';again("name='watch:0'");await tick();d=await (awai
 {sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin,amount) VALUES('fix1','o','go','G.O.(Ms) No.9001','Finance','Sanction of Rs.109.75 crore - Orders','2019-01-02','s','a','portal',109)");again("kind='recheck'");sql.exec("UPDATE jobs SET note=NULL WHERE kind='recheck'");for(let i=0;i<4;i++)await tick();
  assert.equal(one("SELECT amount a FROM records WHERE id='fix1'").a,1097500000);assert.ok(one("SELECT due d FROM jobs WHERE kind='recheck'").d>'2030');sql.exec("DELETE FROM records WHERE id='fix1'")}
 // The daily write budget holds back older years but not current ones.
-sql.exec("UPDATE source_cache SET body='{\"day\":\"'||date('now')||'\",\"n\":1050000}' WHERE name='writes'");sql.exec("UPDATE jobs SET due='2000-01-01',done_at=NULL");await tick();
+sql.exec("UPDATE source_cache SET body='{\"day\":\"'||'"+new Date().toISOString().slice(0,10)+"'||'\",\"n\":1050000}' WHERE name='writes'");sql.exec("UPDATE jobs SET due='2000-01-01',done_at=NULL");await tick();
 assert.ok(one("SELECT count(*) c FROM jobs WHERE prio=0 AND done_at IS NOT NULL").c>0);assert.equal(one("SELECT count(*) c FROM jobs WHERE kind IN ('go','docs') AND prio>0 AND done_at IS NOT NULL").c,0);
 // Pages continue from the last record without gaps or repeats.
 const all=[];let cur='';for(let i=0;i<60;i++){const x=await search('group=orders&limit=3'+(cur?'&cursor='+cur:''));all.push(...x.results.map(r=>r.id));cur=x.cursor;if(!cur)break}
@@ -123,7 +126,7 @@ const homeNow=await (await get('/api/home')).json(),yearsOf=g=>sql.prepare("SELE
 assert.equal(homeNow.total,count('same_as IS NULL'));assert.deepEqual(homeNow.yearsList,{o:yearsOf('o'),g:yearsOf('g'),d:yearsOf('d')});assert.ok(homeNow.yearsList.o.length>1);
 // While the backfill is paused, waiting lists are looked through once in some minutes, not each minute; when allowed again, they go on at once.
 sql.exec("UPDATE jobs SET due='2000-01-01' WHERE prio>0 AND kind IN ('go','docs')");sql.exec("UPDATE jobs SET due='2999' WHERE NOT(prio>0 AND kind IN ('go','docs'))");
-sql.exec("INSERT INTO source_cache VALUES('writes','{\"day\":\"'||date('now')||'\",\"n\":1050000}','x') ON CONFLICT(name) DO UPDATE SET body=excluded.body");seen.length=0;for(let i=0;i<5;i++)await tick();
+sql.exec("INSERT INTO source_cache VALUES('writes','{\"day\":\"'||'"+new Date().toISOString().slice(0,10)+"'||'\",\"n\":1050000}','x') ON CONFLICT(name) DO UPDATE SET body=excluded.body");seen.length=0;for(let i=0;i<5;i++)await tick();
 assert.equal(times('row_number()'),1);assert.equal(times('SELECT * FROM jobs'),0);const left=()=>one("SELECT count(*) c FROM jobs WHERE due='2000-01-01'").c,waitingLists=left();assert.ok(waitingLists>5);
 sql.exec("UPDATE source_cache SET body=json_set(body,'$.n',0) WHERE name='writes'");await tick();assert.ok(left()<waitingLists,'the backfill goes on when allowed');
 seen.length=0;for(let i=0;i<200&&left();i++)await tick();assert.equal(left(),0,'every waiting list is reached');assert.ok(times('row_number()')<=30);

@@ -25,7 +25,7 @@ const title=r=>(lang==='ta'?r.titleTa:'')||r.short_name||r.shortTitle||r.title||
 const value=r=>isTender(r)?r.value_inr:r.amount;
 // Missing from the subject is not the same as missing from the official document.
 const documentAmountStatus=r=>({pending:tr('PDF verification pending','PDF சரிபார்ப்பு நிலுவையில் உள்ளது'),partial:tr('PDF partly checked','PDF பகுதியளவு சரிபார்க்கப்பட்டது'),not_found:tr('No sanction located in PDF','PDF-இல் நிதி அனுமதித் தொகை கண்டறியப்படவில்லை'),review:tr('Amount needs PDF review','தொகையை PDF-இல் சரிபார்க்க வேண்டும்')})[r.documentAmount?.status];
-const displayValue=r=>r.amountAmbiguous?tr('Multiple amounts — see order','பல தொகைகள் — ஆணையைக் காண்க'):value(r)==null&&!isTender(r)?documentAmountStatus(r)||tr('Not stated in the subject','தலைப்பில் குறிப்பிடப்படவில்லை'):fmt(value(r));
+const displayValue=r=>orderKind(r)==='ministers'?tr('Not applicable','பொருந்தாது'):r.amountAmbiguous?tr('Multiple amounts — see order','பல தொகைகள் — ஆணையைக் காண்க'):value(r)==null&&!isTender(r)?documentAmountStatus(r)||tr('Not stated in the subject','தலைப்பில் குறிப்பிடப்படவில்லை'):fmt(value(r));
 const documentAmountPage=r=>r.documentAmount?.status==='found'?tr('PDF p. '+r.documentAmount.page,'PDF பக். '+r.documentAmount.page):'';
 const bidValue=b=>b.quoted_value_inr??b.bid_value_inr??b.value_inr??b.quoted_value;
 const awardDate=r=>r.award_date?niceDate(r.award_date):tr('Award date unknown','ஒப்பந்த முடிவுத் தேதி தெரியவில்லை');
@@ -62,6 +62,10 @@ function explain(r,short=false){
   if(r.recordType==='audit')return tr('Audit report on Tamil Nadu by the Comptroller and Auditor General of India. It examines earlier years; the findings are the auditor’s.','தமிழ்நாடு குறித்த இந்தியக் கணக்குத் தணிக்கைத் தலைவரின் அறிக்கை. இது முந்தைய ஆண்டுகளை ஆய்வு செய்கிறது; கண்டறிதல்கள் தணிக்கையாளருடையவை.');
   if(r.documentRecord)return tr(statusText(r)+' listed by the government for '+recordDate(r)+(known?', under '+d:'')+'.',(known?d+' பட்டியலில் உள்ள ':'அரசுப் பட்டியலில் உள்ள ')+statusText(r)+', ஆண்டு '+recordDate(r)+'.');
   const kind=r.gazette?null:r.recordType==='letter'?['A government letter','அரசுக் கடிதம்']:['A government order','அரசாணை'];
+  const about=!r.gazette&&orderKind(r);
+  if(about){const said={ministers:['An order on which subjects the Ministers handle. The subject line does not say who or what changes; the official document does.','அமைச்சர்களிடையே துறைப் பொறுப்புகள் ஒதுக்கீடு குறித்த ஆணை. யார், எந்தப் பொறுப்பு மாறுகிறது என்பது தலைப்பில் இல்லை; அதிகாரப்பூர்வ ஆவணத்தில் உள்ளது.'],
+    rules:['An order about government rules or an amendment to them. The official document gives the old and new wording.','அரசு விதிகள் அல்லது அவற்றின் திருத்தம் குறித்த ஆணை. பழைய, புதிய வாசகங்கள் அதிகாரப்பூர்வ ஆவணத்தில் உள்ளன.'],
+    staff:['An order on government staff or service matters. The official document gives the details.','அரசுப் பணியாளர் அல்லது பணி விவகாரம் குறித்த ஆணை. விவரங்கள் அதிகாரப்பூர்வ ஆவணத்தில் உள்ளன.']}[about];return tr(said[0],said[1])}
   const first=r.gazette?(short?tr('A notification in the Tamil Nadu Government Gazette.','தமிழ்நாடு அரசிதழில் வெளியான அறிவிப்பு.'):tr('A notification in the Tamil Nadu Government '+(ordinary?'':'Extraordinary ')+'Gazette, issue '+r.issueNumber+', published on '+on+'.'+(known?' Department: '+d+'.':''),'தமிழ்நாடு அரசு '+(ordinary?'அரசிதழ்':'சிறப்பு அரசிதழ்')+' எண் '+r.issueNumber+', '+on+' அன்று வெளியானது.'+(known?' துறை: '+d+'.':'')))
     :short?tr(kind[0]+'.',kind[1]+'.'):tr(kind[0]+' ('+ref+')'+(known?' listed under '+d:'')+', dated '+on+'.',(known?d+' பட்டியலில் உள்ள ':'')+kind[1]+' ('+ref+'), தேதி '+on+'.');
   return first+(found.length?tr(' Its subject line mentions: '+found.map(f=>f[1]).join(', ')+'.',' தலைப்பில் குறிப்பிடப்படுபவை: '+found.map(f=>f[2]).join(', ')+'.'):'')+(!short&&value(r)!=null?tr(' It mentions '+fmt(value(r))+'.',' குறிப்பிடப்பட்ட தொகை: '+fmt(value(r))+'.'):'');
