@@ -143,5 +143,77 @@
       "alt_en": "Street work area marked for water and sewer improvements with manholes and a rolled plan",
       "alt_ta": "குடிநீர் மற்றும் கழிவுநீர் மேம்பாட்டுக்காகக் குறியிடப்பட்ட சாலைப் பகுதி, ஆய்வுக் குழிகள் மற்றும் சுருட்டிய வரைபடம்"
     }
+  },
+  "scenes": {
+    "crematorium": {
+      "path": "/images/scenes/crematorium.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain crematorium service shed in a tree-lined compound",
+      "alt_ta": "மரங்கள் சூழ்ந்த வளாகத்தில் எளிய தகன சேவை மண்டபம்"
+    },
+    "new-school": {
+      "path": "/images/scenes/new-school.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A new Tamil Nadu school building nearing completion",
+      "alt_ta": "நிறைவடையும் நிலையில் உள்ள புதிய தமிழ்நாட்டுப் பள்ளிக் கட்டடம்"
+    },
+    "school-repair": {
+      "path": "/images/scenes/school-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An older school building under repair with scaffolding",
+      "alt_ta": "சாரத்துடன் சீரமைக்கப்படும் பழைய பள்ளிக் கட்டடம்"
+    },
+    "smart-class": {
+      "path": "/images/scenes/smart-class.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An empty smart classroom with display screen and computers",
+      "alt_ta": "திரைக் காட்சிப் பலகையும் கணினிகளும் கொண்ட காலியான நவீன வகுப்பறை"
+    },
+    "college": {
+      "path": "/images/scenes/college.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A college building with a campus path and shade trees",
+      "alt_ta": "வளாகப் பாதையும் நிழல் மரங்களும் கொண்ட கல்லூரிக் கட்டடம்"
+    },
+    "library": {
+      "path": "/images/scenes/library.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A public library with bookshelves and reading tables",
+      "alt_ta": "புத்தக அலமாரிகளும் வாசிப்பு மேசைகளும் கொண்ட பொது நூலகம்"
+    },
+    "hostel": {
+      "path": "/images/scenes/hostel.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A student hostel building with garden paths",
+      "alt_ta": "தோட்டப் பாதைகளுடன் கூடிய மாணவர் விடுதிக் கட்டடம்"
+    },
+    "anganwadi": {
+      "path": "/images/scenes/anganwadi.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A child care centre with outdoor toys and a painted wall",
+      "alt_ta": "வெளிப்புற விளையாட்டுப் பொருட்களும் வண்ணச் சுவரும் கொண்ட குழந்தைகள் மையம்"
+    },
+    "noon-meal": {
+      "path": "/images/scenes/noon-meal.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A school kitchen with steel vessels, rice and vegetables",
+      "alt_ta": "எஃகுப் பாத்திரங்கள், அரிசி, காய்கறிகளுடன் பள்ளிச் சமையலறை"
+    },
+    "hospital": {
+      "path": "/images/scenes/hospital.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain public hospital block with entrance canopy and gardens",
+      "alt_ta": "நுழைவுக் கூரையும் தோட்டங்களும் கொண்ட எளிய பொது மருத்துவமனைக் கட்டடம்"
+    }
   }
 }
