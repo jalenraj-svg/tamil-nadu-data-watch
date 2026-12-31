@@ -1,10 +1,32 @@
-bitumen 0.8 s public, max-age=300
-top keys ['count', 'limit', 'offset', 'next', 'results'] 39809 https://api.reclaim.city/tenders/v1/search/documents?limit=2&q=bitumen&offset=2
-{'document_id': ('int', '5211049'), 'tender_id': ('str', '2026_CoC_712915_1'), 'filename': ('str', '2833.pdf'), 'section': ('str', 'Work Item Documents'), 'tender_title': ('str', 'Proposed construction of 1 Nos Modern Stainless Steel Bus Shelter 6m x 2.5m at R'), 'organisation': ('str', 'Corporation of Chennai'), 'excerpt': ('str', 319), 'excerpt_kind': ('str', 'opening'), 'api_url': ('str', 'https://api.reclaim.city/tenders/v1/documents/5211049'), 'tender_api_url': ('str', 'https://api.reclaim.city/tenders/v1/tenders/2026_CoC_712915_1')}
-{'document_id': ('int', '4250304'), 'tender_id': ('str', '2026_CoC_704018_1'), 'filename': ('str', '2198.pdf'), 'section': ('str', 'Work Item Documents'), 'tender_title': ('str', 'Restoration of Road cut made by CMWSSB at EswaranKoil Main Road ETRP Approach Ma'), 'organisation': ('str', 'Corporation of Chennai'), 'excerpt': ('str', 321), 'excerpt_kind': ('str', 'opening'), 'api_url': ('str', 'https://api.reclaim.city/tenders/v1/documents/4250304'), 'tender_api_url': ('str', 'https://api.reclaim.city/tenders/v1/tenders/2026_CoC_704018_1')}
-excerpt sample chars B, R, R,C. No. B 9 I 9999 I 9999 Greater Chennai CorPoration Bus Route Roads DePartment r( ote forSu erintendin En ln BRR) N D GreaterChennaiCorporation-BusRouteRoadsDepartment- Sub: Proposed construc
-%22financial+sanction%22 0.5 s public, max-age=300
-top keys ['count', 'limit', 'offset', 'next', 'results'] 463 https://api.reclaim.city/tenders/v1/search/documents?limit=2&q=%22financial+sanction%22&offset=2
-{'document_id': ('int', '314095'), 'tender_id': ('str', '2025_CoC_585212_1'), 'filename': ('str', '114aworkorder.pdf'), 'section': ('str', 'Award of Contract'), 'tender_title': ('str', 'R.D.C.S.M.E.D.C.No S1/114A/2025'), 'organisation': ('str', 'Corporation of Chennai'), 'excerpt': ('str', 343), 'excerpt_kind': ('str', 'text'), 'api_url': ('str', 'https://api.reclaim.city/tenders/v1/documents/314095'), 'tender_api_url': ('str', 'https://api.reclaim.city/tenders/v1/tenders/2025_CoC_585212_1')}
-{'document_id': ('int', '507061'), 'tender_id': ('str', '2025_DoTE_623571_1'), 'filename': ('str', 'finsummary_745599.pdf'), 'section': ('str', 'Stage summary'), 'tender_title': ('str', 'PURCHASE OF FURNITURES'), 'organisation': ('str', 'Directorate of Technical Education'), 'excerpt': ('str', 333), 'excerpt_kind': ('str', 'text'), 'api_url': ('str', 'https://api.reclaim.city/tenders/v1/documents/507061'), 'tender_api_url': ('str', 'https://api.reclaim.city/tenders/v1/tenders/2025_DoTE_623571_1')}
-excerpt sample chars … - Technical &amp; Finance bids opened - called for negotiation - final rates accepted - <mark>Financial sanction</mark> orders obtained - Letter of acceptance - reg Ref: <mark>Financial Sanction</ma
+$ dig +short NS tndatawatch.in; echo DS:; dig +short DS tndatawatch.in
+lnx1.motherdns.in.
+lnx2.motherdns.in.
+DS:
+
+tndatawatch.in.		3600	IN	A	94.136.190.169
+tndatawatch.in.		3600	IN	MX	10 mail.tndatawatch.in.
+tndatawatch.in.		3600	IN	TXT	"v=spf1 +a +mx +a:lnx.motherdns.in -all"
+www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+tndatawatch.in.		3600	IN	A	94.136.190.169
+www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+tndatawatch.in.		3600	IN	MX	10 mail.tndatawatch.in.
+www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+tndatawatch.in.		3600	IN	TXT	"v=spf1 +a +mx +a:lnx.motherdns.in -all"
+www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+www.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+mail.tndatawatch.in.	3600	IN	A	94.136.190.169
+webmail.tndatawatch.in.	3600	IN	A	94.136.190.169
+ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+tndatawatch.in.		3600	IN	A	94.136.190.169
+ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+tndatawatch.in.		3600	IN	MX	10 mail.tndatawatch.in.
+ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+tndatawatch.in.		3600	IN	TXT	"v=spf1 +a +mx +a:lnx.motherdns.in -all"
+ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+ftp.tndatawatch.in.	3600	IN	CNAME	tndatawatch.in.
+_dmarc.tndatawatch.in.	3600	IN	TXT	"v=DMARC1; p=quarantine; adkim=s; aspf=s"
+default._domainkey.tndatawatch.in. 3600	IN TXT	"v=DKIM1; p=MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAsWjwgBWX2f1mWUdGu9dDDXldNWtOzMrN7UrNHrsd+wPEFi93gthujnu1z6M8H92CKRzK8NTjm6MrlhjRJF4GYDcvYwa7+kdxQyj1mWsPR9TNOYm6CZO8nJLobGoXJW4mCQviZCgoaEx+qxeB5sQzaGejlDqolJtndytBdRlZ5fm/2ey0DBr4mypqECNe3kL89SX0l2mm" "c7B8XWib8FyHFPi8dzZI4X90MeZ+UYpUKXX8QbSM0pX65rxLdY925J7GSqmfAU/wdV5Ykp/cy3K6h8236dU3KfMqHSoK5ZC6Pd/c7eUUAoZMXNlG3bnX6+YYROzEROQ0kP6blx81JIsAEQIDAQAB;"
