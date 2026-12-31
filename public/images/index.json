@@ -143,5 +143,77 @@
       "alt_en": "Street work area marked for water and sewer improvements with manholes and a rolled plan",
       "alt_ta": "குடிநீர் மற்றும் கழிவுநீர் மேம்பாட்டுக்காகக் குறியிடப்பட்ட சாலைப் பகுதி, ஆய்வுக் குழிகள் மற்றும் சுருட்டிய வரைபடம்"
     }
+  },
+  "scenes": {
+    "street-light": {
+      "path": "/images/scenes/street-light.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "LED street lamps lighting a quiet Tamil Nadu street at dusk",
+      "alt_ta": "அந்தியில் ஒளிரும் எல்.இ.டி. தெருவிளக்குகளுடன் அமைதியான தமிழ்நாட்டுத் தெரு"
+    },
+    "cctv": {
+      "path": "/images/scenes/cctv.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "CCTV cameras mounted on a pole beside a Tamil Nadu street junction",
+      "alt_ta": "தமிழ்நாட்டுத் தெருச் சந்திப்பருகே கம்பத்தில் பொருத்தப்பட்ட கண்காணிப்புக் கேமராக்கள்"
+    },
+    "road-bridge": {
+      "path": "/images/scenes/road-bridge.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A concrete road flyover crossing above a local road",
+      "alt_ta": "உள்ளூர் சாலைக்கு மேலாகச் செல்லும் கான்கிரீட் மேம்பாலம்"
+    },
+    "bridge-repair": {
+      "path": "/images/scenes/bridge-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A small rural bridge undergoing repair with scaffolding and materials",
+      "alt_ta": "சாரமும் பழுதுபார்ப்புப் பொருட்களும் கொண்ட சிறிய கிராமப் பாலம் சீரமைக்கப்படுகிறது"
+    },
+    "bridge": {
+      "path": "/images/scenes/bridge.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A concrete bridge over a stream in green Tamil Nadu countryside",
+      "alt_ta": "பசுமையான தமிழ்நாட்டுக் கிராமப்புற ஓடையின் குறுக்கே கான்கிரீட் பாலம்"
+    },
+    "footpath": {
+      "path": "/images/scenes/footpath.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A paved footpath with kerbs and shade trees beside a road",
+      "alt_ta": "சாலையோரம் தடுப்புக் கரைகளும் நிழல் மரங்களும் கொண்ட நடைபாதை"
+    },
+    "road-repair": {
+      "path": "/images/scenes/road-repair.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A road roller resurfacing a worn village road",
+      "alt_ta": "சாலை உருளை மூலம் சீரமைக்கப்படும் சேதமடைந்த கிராமச் சாலை"
+    },
+    "new-road": {
+      "path": "/images/scenes/new-road.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A paver and roller laying a new rural road with gravel",
+      "alt_ta": "சரளைக் கற்களுடன் புதிய கிராமச் சாலை அமைக்கும் இயந்திரங்கள்"
+    },
+    "lake-desilting": {
+      "path": "/images/scenes/lake-desilting.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An excavator removing silt from a village lake",
+      "alt_ta": "கிராம ஏரியிலிருந்து வண்டலை அகற்றும் அகழ்வியந்திரம்"
+    },
+    "canal": {
+      "path": "/images/scenes/canal.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A lined irrigation canal through green paddy fields",
+      "alt_ta": "பசுமையான நெல்வயல்களின் வழியே செல்லும் சிமெண்ட் கால்வாய்"
+    }
   }
 }
