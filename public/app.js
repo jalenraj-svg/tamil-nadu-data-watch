@@ -946,21 +946,53 @@ async function loadCoverage(){
 // Records whose comparison with their own PDF needs a person. Nothing is corrected here: both readings are shown.
 const REVIEW_FACTS={ref:['number','எண்'],date:['date','தேதி'],amount:['amount','தொகை'],subject:['subject','பொருள்']};
 const differing=f=>Object.keys(REVIEW_FACTS).filter(k=>f?.[k]==='differs').map(k=>tr(...REVIEW_FACTS[k])).join(', ');
-// The differing lines of one year's Gazette comparison file (see src/server/gazette-checks.js).
-const gazetteDiffers=text=>text.split('\n').map(l=>l.split('|')).filter(p=>/^[odmn]{4}$/.test(p[4]||'')&&p[4].includes('d')).map(([id,,,,f,docDate,docRef])=>({id,f:Object.fromEntries(Object.keys(REVIEW_FACTS).map((k,i)=>[k,f[i]==='d'?'differs':''])),docDate,docRef,date:id.match(/\d{4}-\d\d-\d\d/)?.[0]||'',issue:id.match(/\d{4}-\d\d-\d\d-(\d+)/)?.[1]||''}));
+// The actionable lines of a year's Gazette comparison file (see src/server/gazette-checks.js).
+function gazetteReview(text){
+  const rows=[];
+  for(const line of text.split('\n')){
+    const [id,,on,method,f,docDate,docRef]=line.split('|'),m=id.match(/^gazette-extra-(\d{4}-\d\d-\d\d)-(\d+)-/);
+    if(!m)continue;
+    const row={id,on,date:m[1],issue:m[2]};
+    if(method==='-'&&f)rows.push({...row,s:'unread',why:f});
+    else if(/^[odmn]{4}$/.test(f||'')&&f.includes('d'))rows.push({...row,s:'conflict',f:Object.fromEntries(Object.keys(REVIEW_FACTS).map((k,i)=>[k,f[i]==='d'?'differs':''])),docDate,docRef});
+  }
+  return rows;
+}
+async function loadGazetteReview(){
+  const index=await api('/checks/gazette/index.json');
+  if(!index?.years||typeof index.years!=='object'||Array.isArray(index.years))throw Error('Invalid Gazette index');
+  const years=Object.keys(index.years).filter(y=>/^\d{4}$/.test(y)&&(index.years[y].conflict||index.years[y].unread));
+  const files=await Promise.allSettled(years.map(async y=>{
+    const r=await fetch('/checks/gazette/'+y+'.txt');
+    if(!r.ok)throw Error('Gazette file '+y);
+    const rows=gazetteReview(await r.text());
+    if(rows.filter(x=>x.s==='conflict').length!==index.years[y].conflict||rows.filter(x=>x.s==='unread').length!==index.years[y].unread)throw Error('Gazette count '+y);
+    return rows;
+  }));
+  return {rows:files.flatMap(x=>x.status==='fulfilled'?x.value:[]).sort((a,b)=>b.date.localeCompare(a.date)),failed:years.filter((_,i)=>files[i].status==='rejected')};
+}
 async function loadReview(part){
   if(!part.open||part.dataset.ready)return;part.dataset.ready=1;const into=part.querySelector('div');into.innerHTML=loading(false);
-  let d,gaz=[];try{d=await api('/api/review');const index=await api('/checks/gazette/index.json');const years=Object.keys(index.years).filter(y=>index.years[y].conflict);
-    gaz=(await Promise.all(years.map(y=>fetch('/checks/gazette/'+y+'.txt').then(r=>{if(!r.ok)throw Error('Gazette file '+y);return r.text()})))).flatMap(gazetteDiffers).sort((a,b)=>b.date.localeCompare(a.date))}
-  catch(e){delete part.dataset.ready;into.innerHTML='<div class="empty">'+tr('The list could not be loaded. Try again later.','பட்டியலைப் பெற முடியவில்லை. பின்னர் முயலவும்.')+'</div>';return}
+  // The order queue and the static Gazette comparisons are independent. Never hide a successful result because another source failed.
+  const [orders,gazette]=await Promise.allSettled([api('/api/review').then(d=>{if(!Array.isArray(d?.orders))throw Error('Invalid order review');return d.orders}),loadGazetteReview()]);
   const link=(id,label)=>'<a href="/record/'+encodeURIComponent(id)+'">'+esc(label)+'</a>';
   const read=x=>(x.docRef?' · '+tr('Number read in the document: ','ஆவணத்தில் படித்த எண்: ')+esc(x.docRef):'')+(x.docDate?' · '+tr('Date read in the document: ','ஆவணத்தில் படித்த தேதி: ')+esc(niceDate(x.docDate)):'');
-  const order=x=>'<li>'+link(x.id,x.ref+' · '+niceDate(x.date))+(differing(x.f)?' · <strong>'+tr('Differs: ','வேறுபடுவது: ')+esc(differing(x.f))+'</strong>':'')+read(x)+'<br><span class="small" lang="en">'+esc(x.title)+'</span></li>';
-  const list=(name,rows)=>'<h3>'+name+' ('+rows.length+')</h3><ul class="ruleslist">'+rows.join('')+'</ul>';
+  const attempt=x=>x.on?' · '+tr('Last attempt: ','கடைசி முயற்சி: ')+esc(niceDate(x.on)):'';
+  const order=x=>'<li>'+link(x.id,x.ref+' · '+niceDate(x.date))+(differing(x.f)?' · <strong>'+tr('Differs: ','வேறுபடுவது: ')+esc(differing(x.f))+'</strong>':'')+read(x)+attempt(x)+'<br><span class="small" lang="en">'+esc(x.title)+'</span></li>';
+  const list=(name,rows)=>'<h3>'+name+' ('+rows.length+' '+tr('shown','காட்டப்பட்டவை')+')</h3><ul class="ruleslist">'+rows.join('')+'</ul>';
+  const error=msg=>'<p class="note">'+msg+' '+tr('Close and reopen this list to try again.','மீண்டும் முயல, இப்பட்டியலை மூடித் திறக்கவும்.')+'</p>';
+  const gazLink=x=>link(x.id,tr('Gazette ','அரசிதழ் ')+x.issue+' · '+niceDate(x.date));
+  const why=x=>({ 'no pages':tr('No pages','பக்கங்கள் இல்லை'),'not a PDF':tr('Not a PDF','PDF அல்ல'),'not legible':tr('Not legible','தெளிவாகப் படிக்க முடியவில்லை') }[x]||x);
+  const rows=orders.status==='fulfilled'?orders.value:null,g=gazette.status==='fulfilled'?gazette.value:null;
+  if(!rows||!g||g.failed.length)delete part.dataset.ready;
   into.innerHTML='<p class="small">'+tr('Software compared the official list with the PDF. It can misread a scanned page, so a difference is not proof of an error. Nothing has been changed.','அதிகாரப்பூர்வப் பட்டியலை PDF ஆவணத்துடன் மென்பொருள் ஒப்பிட்டது. ஸ்கேன் பக்கத்தைத் தவறாகப் படிக்கக்கூடும்; வேறுபாடு பிழைக்கான சான்று அல்ல. எதுவும் மாற்றப்படவில்லை.')+'</p>'
-  +list(tr('Orders that differ','வேறுபடும் ஆணைகள்'),d.orders.filter(x=>x.s==='conflict').map(order))
-  +list(tr('Orders whose document could not be read','ஆவணத்தைப் படிக்க முடியாத ஆணைகள்'),d.orders.filter(x=>x.s==='unread').map(order))
-  +list(tr('Extraordinary Gazette entries that differ','வேறுபடும் சிறப்பு அரசிதழ் பதிவுகள்'),gaz.map(x=>'<li>'+link(x.id,tr('Gazette ','அரசிதழ் ')+x.issue+' · '+niceDate(x.date))+' · <strong>'+tr('Differs: ','வேறுபடுவது: ')+esc(differing(x.f))+'</strong>'+read(x)+'</li>'))}
+  +(rows?list(tr('Orders that differ','வேறுபடும் ஆணைகள்'),rows.filter(x=>x.s==='conflict').map(order))
+    +list(tr('Orders whose document could not be read','ஆவணத்தைப் படிக்க முடியாத ஆணைகள்'),rows.filter(x=>x.s==='unread').map(order))
+    +(rows.length>=300?'<p class="note">'+tr('Up to 300 order records are shown here; more may be waiting for review.','இங்கு அதிகபட்சம் 300 ஆணைப் பதிவுகள் காட்டப்படுகின்றன; மேலும் பதிவுகள் ஆய்வுக்காகக் காத்திருக்கலாம்.')+'</p>':''):error(tr('The order review list could not be loaded.','ஆணை ஆய்வுப் பட்டியலைப் பெற முடியவில்லை.')))
+  +(g?(g.failed.length?error(tr('Gazette comparison files unavailable for: ','அரசிதழ் ஒப்பீட்டுக் கோப்புகள் கிடைக்காத ஆண்டுகள்: ')+esc(g.failed.join(', '))):'')
+    +list(tr('Extraordinary Gazette entries that differ','வேறுபடும் சிறப்பு அரசிதழ் பதிவுகள்'),g.rows.filter(x=>x.s==='conflict').map(x=>'<li>'+gazLink(x)+' · <strong>'+tr('Differs: ','வேறுபடுவது: ')+esc(differing(x.f))+'</strong>'+read(x)+attempt(x)+'</li>'))
+    +list(tr('Extraordinary Gazette entries that could not be read','படிக்க முடியாத சிறப்பு அரசிதழ் பதிவுகள்'),g.rows.filter(x=>x.s==='unread').map(x=>'<li>'+gazLink(x)+' · '+esc(why(x.why))+attempt(x)+'</li>')):error(tr('The Gazette review list could not be loaded.','அரசிதழ் ஆய்வுப் பட்டியலைப் பெற முடியவில்லை.')));
+}
 
 // The tender archive's own bulk file, counted once by scripts/tender-summary.mjs. Two small files; no tender is copied.
 const TENDER_PROBLEMS=[['noPublished','No publication date. They are in the totals but in no year.','வெளியீட்டுத் தேதி இல்லை. மொத்தத்தில் உள்ளன; எந்த ஆண்டிலும் சேர்க்கப்படவில்லை.'],['future','Published after the file itself was made','கோப்பு உருவான பிறகான வெளியீட்டுத் தேதி'],['oldNumber','The tender number carries an earlier year than the publication date. Around the new year this is normal; in 2026 most of these are old tenders with a new date.','ஒப்பந்தப்புள்ளி எண்ணில் உள்ள ஆண்டு வெளியீட்டுத் தேதிக்கு முந்தையது. புத்தாண்டை ஒட்டி இது இயல்பு; 2026-இல் பெரும்பாலானவை புதிய தேதியுடன் உள்ள பழைய ஒப்பந்தப்புள்ளிகள்.'],['closingFirst','Bids close before the tender was published','வெளியீட்டுத் தேதிக்கு முன்பே ஏலக் கடைசித் தேதி'],['openingFirst','Bids opened before the deadline','கடைசித் தேதிக்கு முன்பே ஏலம் திறப்பு'],['longOpen','More than a year between publication and deadline','வெளியீட்டுக்கும் கடைசித் தேதிக்கும் இடையே ஓர் ஆண்டுக்கு மேல்'],['zeroEstimate','Estimate given as ₹0, counted here as no estimate','ஒப்பந்த மதிப்பீடு ₹0 என உள்ளது; இங்கு மதிப்பீடு இல்லாததாகக் கணக்கிடப்படுகிறது'],['tinyEstimate','Estimate below ₹100, possibly a rate or a placeholder','ஒப்பந்த மதிப்பீடு ₹100-க்குக் கீழ்; அலகு விலையாகவோ தற்காலிக எண்ணாகவோ இருக்கலாம்'],['depositAbove','Earnest money (EMD) equal to or above the estimate','முன்வைப்புத் தொகை (EMD) மதிப்பீட்டுக்குச் சமம் அல்லது அதிகம்'],['hugeEstimate','Estimate of ₹1,000 crore or more. This can be right, but needs a check.','ஒப்பந்த மதிப்பீடு ₹1,000 கோடி அல்லது அதற்கு மேல். சரியாகவும் இருக்கலாம்; சரிபார்க்க வேண்டும்.']];
