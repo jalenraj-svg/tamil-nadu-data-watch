@@ -1,4 +1,11 @@
-FAIL 464 <urlopen error timed out>
-FAIL 463 <urlopen error timed out>
-FAIL 114 <urlopen error timed out>
-INDEX FAIL <urlopen error timed out>
+FAIL 464 HTTP Error 404: Not Found
+FAIL 463 HTTP Error 404: Not Found
+FAIL 114 HTTP Error 404: Not Found
+FAIL 41 HTTP Error 404: Not Found
+FAIL 92 HTTP Error 404: Not Found
+FAIL 454 HTTP Error 404: Not Found
+FAIL 458 HTTP Error 404: Not Found
+FAIL 270 HTTP Error 404: Not Found
+FAIL 447 HTTP Error 404: Not Found
+FAIL 441 HTTP Error 404: Not Found
+FAIL 28 HTTP Error 404: Not Found
