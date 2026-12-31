@@ -1,14 +1,54 @@
-export gazette 18801
-export orders 10636
-export documents 1861
-export keys ['count', 'after', 'results'] ['id', 'ref', 'department', 'title', 'shortTitle', 'summary', 'titleTa', 'summaryTa', 'metric', 'metricTa', 'date', 'amount', 'amountKind', 'source', 'archive', 'recordType', 'gazette', 'edition', 'issueNumber', 'goReference', 'origin', 'verification', 'read', 'rev']
-total exported 31298
-odd titles 0 []
-pictures 130
-districts 0
-sitemap entries 7
-home headers {'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self' 'uns", 'referrer-policy': 'strict-origin-when-cross-origin', 'x-content-type-options': 'nosniff'}
-robots 200 b'User-agent: *\nDisallow: /api/\nAllow: /\nSitemap: https://tamil-nadu-data-watch.tndatawatch.workers.dev/sitemap.xml\n'
-coverage keys ['updated', 'working', 'years', 'depts', 'orderDepartments', 'latest', 'watch', 'gazette', 'sites', 'documents', 'lists', 'compared', 'comparedGazette', 'orders', 'tenders', 'tenderArchive', 'pending', 'failing', 'priority', 'storage'] {"updated": "2026-12-31T05:25:57.309Z", "working": false, "years": [{"kind": "extraordinary", "y": 2022, "c": 1032}, {"kind": "go", "y": 2018, "c": 955}, {"kind": "extraordinary", "y": 2020, "c": 901}, {"kind": "extraordinary", "y": 2025, "c": 878}, {"kind": "go", "y": 2019, "c": 854}, {"kind": "extraordinary", "y": 2021, "c": 837}, {"kind": "go", "y": 2020, "c": 822}, {"kind": "go", "y": 2022, "c": 820}, {"kind": "extraordinary", "y": 2011, "c": 800}, {"kind": "go", "y": 2024, "c": 799}, {"kind": "go", "y": 2025, "c": 785}, {"kind": "extraordinary", "y": 2017, "c": 778}, {"kind": "extraordinary", "y": 2018, "c": 768}, {"kind": "go", "y": 2026, "c": 723}, {"kind": "go", "y": 2015, "c": 718}, {"kind": "extraordinary", "y": 2019, "c": 706}, {"kind": "go", "y": 2021, "c": 694}, {"kind": "extraordinary", "y": 2023, "c": 689}, {"kind": "extraordinary", "y": 2012, "c": 686}, {"kind": "extraord
-requests 374 failures 1
-FAIL /api/tenders?q='-1' :: slow 11.3s
+exported 31298
+sitemap records 31298 district urls 39 missing 0 extra 0 []
+filter orders 2026 Municipal Administration and Water Supply count 10636 export 96
+filter orders 2017 Youth Welfare and Sports Development count 10636 export 2
+filter documents 2022 Environment, Climate Change and Forests count 1861 export 6
+filter gazette 2021 Director of Municipal Administration count 18801 export 2
+filter orders 2020 Rural Development and Panchayat Raj count 10636 export 44
+filter orders 1997 Human Resources Management count 10636 export 1
+filter orders 2022 Welfare of Differently Abled Persons count 10636 export 9
+filter orders 2013 Co-operation, Food and Consumer Protection count 10636 export 10
+filter gazette 2020 Commissioner of Food Safety and Drug Administration, Tamil Nadu count 18801 export 1
+filter documents 2017 Revenue and Disaster Management count 1861 export 1
+filter gazette 2017 Tamil Nadu Housing Board count 18801 export 1
+filter orders 2013 BC, MBC & Minorities Welfare count 10636 export 3
+title search tried 33 missed 0 []
+number search tried 25 missed 2 [('go-it-e-16-2019-d', 'G.O.(D) No.16', 694), ('go-hfw-e-32-2015', 'G.O.(MS).No.32', 212)]
+tamil குடிநீர் 1579
+tamil சாலை 636
+tamil பள்ளி 474
+tamil மருத்துவமனை 671
+tamil பேருந்து 257
+tamil விவசாயி 997
+tamil சென்னை 3594
+tamil மதுரை 628
+tenders 20 ['count', 'results', 'mode', 'updated']
+deadlines {'count': 8641, 'updated': '2026-12-30T19:19:55.124Z', 'watchingSince': '2026-12-30T18:55:54.980Z', 'results': [{'tender_id': '2026_DMER_733496_1', 'title': 'Procurement of surgical items', 'organisation': 'Directorate Of Medical Education and Research(DMER)', 'value_inr': None, 'published_at': '2026-12-08T17:00:00', 'closing_at': '2026-12-31T12:00:00', 'first_closing_at': '2026-12-31T12:00:00', '
+tender search road 200 18.2s b'{"count":8676,"limit":20,"offset":0,"next":"https://api.reclaim.city/tenders/v1/'
+tender search school 200 0.5s b'{"count":47990,"results":[{"tender_id":"2022_DTP_277281_1","reference_number":"6'
+tender search water 200 0.5s b'{"count":58227,"results":[{"tender_id":"2022_RDTN_277249_1","reference_number":"'
+links {'no answer': 16, 200: 40, 404: 3, 403: 1} [('go-ctax-e-48-2020', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/ctax_e_48_2020.pdf'), ('go-hw-e-158-2019-ms', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/hw_e_158_2019_Ms.pdf'), ('go-hfw-e-11360419-2026', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/hfw_e_11360419_2026.pdf'), ('go-fin-e-11741-2022-lr', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/fin_e_11741_2022_lr.pdf'), ('go-spi-e-3-2022', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/spi_e_3_2022.pdf'), ('go-rural-e-ms-117-2018', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/rural_e_ms_117_2018.pdf'), ('go-hfw-e-310-d-2014', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/hfw_e_310_D_2014.pdf'), ('go-pdsi-e-94-2016', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/pdsi_e_94_2016.pdf'), ('doc-docfiles-eng-vol-1', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/docfiles/eng_vol_1.pdf'), ('go-par-e-362-1992', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/par_e_362_1992.pdf'), ('go-msme-e-53-2014', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/msme_e_53_2014.pdf'), ('go-ahf-e-318-2013', '<urlopen error timed out>', 'https://cms.tn.gov.in/cms_migrated/document/GO/ahf_e_318_2013.pdf')]
+requests 215 failures 23
+FAIL filter year 2017 :: ['go-maws-e-239-2026', 'go-go-4d-no-45-dated-23-12-2026', 'go-g-o-4d-n0-46-dated-23-12-2026']
+FAIL filter year 2022 :: ['doc-gcc-press-release-842-2026-12-23', 'doc-cma-road-milling-circular-2026-11-04', 'cag-123412']
+FAIL filter year 2021 :: ['gazette-ordinary-2026-12-30-52', 'gazette-ordinary-2026-12-23-51', 'gazette-extra-2026-12-22-538-PartII-Section1-1']
+FAIL filter year 2020 :: ['go-maws-e-239-2026', 'go-go-4d-no-45-dated-23-12-2026', 'go-g-o-4d-n0-46-dated-23-12-2026']
+FAIL filter year 1997 :: ['go-maws-e-239-2026', 'go-go-4d-no-45-dated-23-12-2026', 'go-g-o-4d-n0-46-dated-23-12-2026']
+FAIL filter year 2022 :: ['go-maws-e-239-2026', 'go-go-4d-no-45-dated-23-12-2026', 'go-g-o-4d-n0-46-dated-23-12-2026']
+FAIL filter year 2013 :: ['go-maws-e-239-2026', 'go-go-4d-no-45-dated-23-12-2026', 'go-g-o-4d-n0-46-dated-23-12-2026']
+FAIL filter year 2020 :: ['gazette-ordinary-2026-12-30-52', 'gazette-ordinary-2026-12-23-51', 'gazette-extra-2026-12-22-538-PartII-Section1-1']
+FAIL filter year 2017 :: ['doc-gcc-press-release-842-2026-12-23', 'doc-cma-road-milling-circular-2026-11-04', 'cag-123412']
+FAIL filter year 2017 :: ['gazette-ordinary-2026-12-30-52', 'gazette-ordinary-2026-12-23-51', 'gazette-extra-2026-12-22-538-PartII-Section1-1']
+FAIL filter year 2013 :: ['go-maws-e-239-2026', 'go-go-4d-no-45-dated-23-12-2026', 'go-g-o-4d-n0-46-dated-23-12-2026']
+FAIL /api/tender/None :: status 503
+FAIL /card/tender/None.svg :: status 404
+FAIL /api/tender/None :: status 503
+FAIL /card/tender/None.svg :: status 404
+FAIL /api/tender/None :: status 503
+FAIL /card/tender/None.svg :: status 404
+FAIL /api/tender/None :: status 503
+FAIL /card/tender/None.svg :: status 404
+FAIL /api/tender/None :: status 503
+FAIL /card/tender/None.svg :: status 404
+FAIL /api/tender/None :: status 503
+FAIL /card/tender/None.svg :: status 404
