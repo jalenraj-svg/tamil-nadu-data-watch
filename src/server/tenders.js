@@ -5,11 +5,25 @@ function safeTenderParams(u){let p=new URLSearchParams();const gov=govRanges(u.s
   // Government filter: tenders invited during that term. Narrower dates already chosen are kept.
   if(gov){const [a,b]=gov;if(awards||!(p.get('published_from')>a))p.set('published_from',a);if(b&&!(p.get('published_to')<b&&!awards))p.set('published_to',b)}return p}
 async function tenderList(p,timeout=SEARCH_TIMEOUT,known=new Map()){const query=p.get('q')||'';if(p.get('status')==='awarded'&&/^\d{4}_[A-Za-z0-9]+_\d+_\d+$/.test(query)&&!p.get('org')&&!p.get('bidder')){const r=await (await fetchSource(TENDER_API+'/tenders/'+query)).json();return {count:r.status==='awarded'?1:0,results:r.status==='awarded'?[{...r,...awardInfo(r)}]:[]}}// Many of the latest closing dates are such edited tenders, so a district's recent awards are picked from a longer list.
+  if(newestFirst(p))return newestPage(p,timeout);
   const wide=p.get('status')==='awarded'&&p.get('q')&&p.get('published_from')===daysAgo(RECENT_DAYS)&&!+p.get('offset'),ask=new URLSearchParams(p);if(wide)ask.set('limit','50');let data=await (await fetchSource(TENDER_API+'/tenders?'+ask,timeout)).json();if(!Array.isArray(data.results))throw Error('Invalid archive response');
   // The archive sometimes lists one tender twice on a page.
   const seen=new Set();data.results=data.results.filter(r=>!r.tender_id||!seen.has(r.tender_id)&&seen.add(r.tender_id));const awards=p.get('status')==='awarded';if(!awards)data.results=data.results.filter(r=>!r.published_at||r.published_at.slice(0,10)<=todayIST());
   // A date filter (also the government filter and "recent awards") cannot place a tender whose publication date is wrong.
   if(p.has('published_from'))data.results=data.results.filter(r=>!publishedWrong(r));if(awards&&wide)data.results=data.results.slice(0,10);if(awards){let lookups=0;const queue=[...data.results];await Promise.all(Array.from({length:10},async()=>{for(let r;r=queue.shift();){let fields=awardInfo(r);const k=known.get(r.tender_id);if(k&&k.awarded_at===r.awarded_at&&!fields.award_winner)fields={award_date:fields.award_date,award_winner:k.award_winner,award_amount:fields.award_amount??k.award_amount,award_date_field:fields.award_date_field};if(!fields.award_winner||fields.award_amount==null||!fields.award_date){try{if(++lookups>MAX_LOOKUPS)throw Error('Lookup limit');if(/^[a-zA-Z0-9_-]{1,100}$/.test(r.tender_id)){let d=await (await fetchSource(TENDER_API+'/tenders/'+r.tender_id,DETAIL_TIMEOUT)).json();fields=awardInfo({...r,...d})}}catch{r.award_detail_unavailable=true}}Object.assign(r,fields)}}))}return data;}
+// Newest first by publication date. The portal overwrites that date when an office edits an old tender, so a 2022 tender can
+// stand above today's. Those are left out of these lists, and further archive pages are read to fill the page. A tender number
+// still finds any tender, and a word search with nothing else shows them, labelled.
+const newestFirst=p=>p.get('status')!=='awarded'&&(p.get('sort')||'published_desc')==='published_desc'&&!/^\d{4}_[A-Za-z0-9]+_\d+/.test(p.get('q')||'');
+async function newestPage(p,timeout){
+  const offset=Number(p.get('offset')||0),limit=Number(p.get('limit')||20),want=offset+limit,walk=offset<150,seen=new Set(),good=[],wrong=[],today=todayIST();let count=0;
+  for(let page=0;page<(walk?4:1)&&good.length<(walk?want:limit);page++){const ask=new URLSearchParams(p);if(walk){ask.set('offset',String(page*50));ask.set('limit','50')}
+    const data=await (await fetchSource(TENDER_API+'/tenders?'+ask,timeout)).json();if(!Array.isArray(data.results))throw Error('Invalid archive response');count=data.count;
+    for(const r of data.results){if(r.tender_id&&seen.has(r.tender_id)||r.published_at&&r.published_at.slice(0,10)>today)continue;seen.add(r.tender_id);(publishedWrong(r)?wrong:good).push(r)}
+    if(data.results.length<Number(ask.get('limit')))break}
+  const results=walk?good.slice(offset,want):good;
+  if(!results.length&&!offset&&p.get('q')&&!p.has('published_from'))return {count,results:wrong.slice(0,limit)};
+  return {count,results,...(wrong.length?{left_out:wrong.length}:{})}}
 // Winners found on earlier nights are reused, so the lookup limit only affects new awards.
 // The unfiltered award list means recent tenders. In the whole archive, many of the latest closing dates belong to tenders
 // published years ago, which look like source errors, and that query can take over a minute. Any search or filter covers everything.
@@ -21,7 +35,7 @@ async function topUpAwards(env){const old=await readCache(env,'awards_recent');i
 async function preparePlace(env,minute=Math.floor(Date.now()/60000)){
   const kinds=Object.keys(PLACE_LISTS),i=Math.floor(minute/2)%(DISTRICTS.length*kinds.length),name=DISTRICTS[i%DISTRICTS.length][0],kind=kinds[Math.floor(i/DISTRICTS.length)],p=safeTenderParams(new URL('https://x/?'+placeQuery(kind,name)));
   try{const d=await tenderList(p);if(d.results.some(r=>r.award_detail_unavailable))return null;await saveSearch(env,searchKey(p),{count:d.count,results:d.results});return name+' '+kind}catch(e){console.error('District list',name,kind,str(e.message).slice(0,100));return null}}
-async function saveNewestTenders(env){try{const d=await tenderList(new URLSearchParams({limit:50,sort:'published_desc',published_to:todayIST()}));if(d.results.length)await writeCache(env,'tenders',{count:d.count,results:d.results})}catch(e){console.error('Tender copy',e.message)}}
+async function saveNewestTenders(env){try{const d=await tenderList(new URLSearchParams({limit:50,sort:'published_desc',published_to:todayIST()}));if(d.results.length)await writeCache(env,'tenders',{count:d.count,results:d.results});if(d.results.length)await saveSearch(env,'search:offset=0&limit=20',{count:d.count,results:d.results.slice(0,20)})}catch(e){console.error('Tender copy',e.message)}}
 async function saveSearch(env,key,data){try{await writeCache(env,key,data);await env.DB.prepare("DELETE FROM source_cache WHERE name LIKE 'search:%' AND name NOT IN (SELECT name FROM source_cache WHERE name LIKE 'search:%' ORDER BY updated_at DESC LIMIT 450)").run()}catch{}}
 const searchKey=p=>{const k=new URLSearchParams(p);if(k.get('published_to')===todayIST())k.delete('published_to');if(k.get('published_from')===daysAgo(RECENT_DAYS))k.set('published_from','recent');return 'search:'+k};
 // The searches offered on the front page are prepared every three hours, one at a time.
@@ -52,10 +66,14 @@ async function searchTenders(env,p,ctx){
   const recentOnly=awards&&!['q','org','bidder','category','value_min','value_max'].some(k=>p.get(k))&&p.has('published_from')&&!p.has('published_to')&&p.get('published_from')===daysAgo(RECENT_DAYS);
   if(recentOnly){const s=await readCache(env,'awards_recent');if(s&&offset>=0&&offset+limit<=s.data.results.length)return {count:s.data.count,scope:'recent',results:[...s.data.results].sort((a,b)=>String(b.award_date||'').localeCompare(String(a.award_date||''))).slice(offset,offset+limit),mode:'saved copy',updated:s.updated}}
   // Today's date is not part of the name, so yesterday's copy can still answer first after midnight.
-  const key=searchKey(p),saved=await readCache(env,key);
+  const key=searchKey(p),kept=await readCache(env,key),newest=newestFirst(p),
+    // A newest-first copy made before such tenders were left out is not used.
+    saved=kept&&newest&&!p.get('q')&&kept.data.results.some(publishedWrong)?null:kept,
+    // The plain list of newest tenders is never answered from an old copy while the archive can be asked.
+    plain=newest&&!['q','org','bidder','category','status','value_min','value_max','published_from','published_to'].some(k=>p.get(k)&&!(k==='published_to'&&p.get(k)===todayIST()));
   if(saved){const age=Date.now()-Date.parse(saved.updated);if(age<SEARCH_FRESH)return {...saved.data,mode:'saved copy',updated:saved.updated};
     // Up to a day old: answer now and renew the copy for the next visitor.
-    if(ctx&&age<86400000){if(admitTenderRefresh(key))ctx.waitUntil(tenderList(p).then(d=>d.results.some(r=>r.award_detail_unavailable)?null:saveSearch(env,key,{count:d.count,results:d.results})).catch(()=>{}));return {...saved.data,mode:'saved copy',updated:saved.updated}}}
+    if(ctx&&!plain&&age<86400000){if(admitTenderRefresh(key))ctx.waitUntil(tenderList(p).then(d=>d.results.some(r=>r.award_detail_unavailable)?null:saveSearch(env,key,{count:d.count,results:d.results})).catch(()=>{}));return {...saved.data,mode:'saved copy',updated:saved.updated}}}
   // Very common words ("road") can take the archive longer than a visitor should wait. The full search then goes on behind the scenes,
   // and the last few months, which the archive answers quickly, are shown with a clear note.
   const narrow=ctx&&!awards&&p.get('q')&&!p.get('published_from')?new URLSearchParams(p):null;if(narrow)narrow.set('published_from',daysAgo(RECENT_MONTHS*30));
@@ -89,6 +107,8 @@ function fallbackTenders(p,cached=[]){
   });
   const sorts={published_asc:['published_at',1],published_desc:['published_at',-1],closing_asc:['closing_at',1],closing_desc:['closing_at',-1],value_asc:['value_inr',1],value_desc:['value_inr',-1]},sort=p.get('sort')||(status==='awarded'?'closing_desc':'published_desc'),[field,dir]=Object.hasOwn(sorts,sort)?sorts[sort]:sorts.published_desc;
   a.sort((x,y)=>{const v=field==='value_inr'?number(x[field]):str(x[field])||null,w=field==='value_inr'?number(y[field]):str(y[field])||null;return v==null?(w==null?0:1):w==null?-1:dir*(typeof v==='number'?v-w:v.localeCompare(w))});
+  // As in the live list, an overwritten publication date does not put a tender on top.
+  if(newestFirst(p))a.sort((x,y)=>publishedWrong(x)-publishedWrong(y));
   const start=whole(p.get('offset'),0,Number.MAX_SAFE_INTEGER,0),maxPage=status==='awarded'?10:50,limit=whole(p.get('limit'),1,maxPage,Math.min(maxPage,20));
   return {results:a.slice(start,start+limit).map(r=>{const fields=awardInfo(r);return {...r,...fields,award_date:r.award_date||fields.award_date,award_winner:r.award_winner||fields.award_winner,award_amount:r.award_amount??fields.award_amount,...(r.status==='awarded'&&!r.bids&&!r.award_winner&&!fields.award_winner?{award_detail_unavailable:true}:{})}}),count:a.length,mode:'partial cached snapshot',warning:'The tender archive is slow or unavailable. These are only the matching saved records, not the full total. Try again in a minute.'}
 }
