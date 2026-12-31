@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import {pathToFileURL} from 'node:url';
 import {server,shared} from './assemble.mjs';
 import {readPdf,fileFor,fetchPdf} from './read-documents.mjs';
+import {comparisonKey,readChecks as stored} from './merge-checks.mjs';
 import {publishText} from './read-texts.mjs';
 import {datesIn,datedLine,headings,MONTHS,isoOf} from './headings.mjs';
 export {datesIn};
@@ -170,10 +171,10 @@ export function checkDocument(r,pages,t,total){
 }
 // How many documents were really compared on a day; a day on which the source was down does not count.
 export const madeOn=(rows,day)=>rows.filter(x=>x.on===day&&x.s!=='unread').length;
-const indianDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10),fileOf=(day,dir=DIR)=>path.join(dir,day.slice(0,7)+'.json'),stored=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch{return []}};
+const indianDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10),fileOf=(day,dir=DIR)=>path.join(dir,day.slice(0,7)+'.json');
 // One document. The pages are read one after another until all facts are found: most orders state them on the first page.
 async function compare(r,t,ask,work,texts){
-  try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.rev===r.rev&&s.source===r.source)return checkDocument(r,s.text,t,s.pages)}catch{}
+  try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.id===r.id&&!s.more&&s.rev===r.rev&&s.source===r.source)return checkDocument(r,s.text,t,s.pages)}catch{}
   const pdf=await ask(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf?rev='+encodeURIComponent(r.rev));if(!pdf.ok)throw Object.assign(Error('HTTP '+pdf.status),{again:pdf.status>=500&&pdf.status!==503});
   if(pdf.body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
   const local=path.join(work,'d.pdf');fs.writeFileSync(local,pdf.body);
@@ -183,7 +184,7 @@ async function compare(r,t,ask,work,texts){
   publishText(r,pages,{dir:texts});return checkDocument(r,pages,t,total)}
 // What is still to do on the site's list. The same version of a record is not compared twice, in whichever month's file it stands, unless it could
 // not be read before today or its amount was never looked for.
-export function waiting(list,rows,today){const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[x.id+x.rev,x]));return list.filter(r=>{const d=done.get(r.id+r.rev);return !d||r.recordType==='go'&&r.amount==null&&!d.financial&&d.s!=='unread'})}
+export function waiting(list,rows,today){const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[comparisonKey(x),x]));return list.filter(r=>{const d=done.get(comparisonKey(r));return !d||r.recordType==='go'&&r.amount==null&&!d.financial&&d.s!=='unread'})}
 const everything=dir=>fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>/^\d{4}-\d\d\.json$/.test(f)).flatMap(f=>stored(path.join(dir,f))):[];
 const siteList=async()=>{const a=await fetch(SITE+'/api/documents-to-check');if(a.status===503||a.status===404)return null;if(!a.ok)throw Error('List HTTP '+a.status);return (await a.json()).results};
 export async function main(limit,minutes=40,{pause=PAUSE,readers=os.availableParallelism()+AT_ONCE,dir=DIR}={}){
@@ -207,7 +208,7 @@ export async function main(limit,minutes=40,{pause=PAUSE,readers=os.availablePar
       if(e.again&&!retried.has(r.id)){retried.add(r.id);list.push(r);continue}
       result={s:'unread',why:e.message.slice(0,60)}}
     finally{fs.rmSync(work,{recursive:true,force:true})}
-    tally[result.s]=(tally[result.s]||0)+1;if(result.financial)tally['financial_'+result.financial.status]=(tally['financial_'+result.financial.status]||0)+1;rows=rows.filter(x=>x.id!==r.id);rows.push({id:r.id,rev:r.rev,on:today,...result});save()}}));
+    tally[result.s]=(tally[result.s]||0)+1;if(result.financial)tally['financial_'+result.financial.status]=(tally['financial_'+result.financial.status]||0)+1;rows=rows.filter(x=>x.id!==r.id||x.rev!==r.rev);rows.push({id:r.id,rev:r.rev,on:today,...result});save()}}));
   console.log('Compared with the document:',JSON.stringify({...tally,left,...stats,seconds:Math.round((Date.now()-began)/1000)}));
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){

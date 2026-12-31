@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {shared,server} from '../scripts/assemble.mjs';
 import {redact} from '../scripts/read-documents.mjs';
-const code='const PAGE="";'+shared()+server()+'\nexport {JOBS,backupCorrections,parseGoPage,cleanGO,storeRecords,readIssueParts,saveNewestTenders,buildCoverage,recordCounts,parseIssue,storeChecks,todayIST}';
+const code='const PAGE="";'+shared()+server()+'\nexport {JOBS,shape,backupCorrections,parseGoPage,cleanGO,storeRecords,readIssueParts,saveNewestTenders,buildCoverage,recordCounts,parseIssue,storeChecks,todayIST,saveRecentAwards}';
 const w=await import('data:text/javascript;base64,'+Buffer.from(code).toString('base64'));
 function db(){
   const sql=new DatabaseSync(':memory:');
@@ -77,7 +77,13 @@ assert.equal(await w.storeChecks(env,[check('2026-02-27','official')]),1);
 assert.equal((await detail()).verification.status,'official');
 html=block('02-02-2026','tax/17','Registration staff training - Rs. 8 lakh');await go('6');await go('6');
 assert.equal((await get('records?q=training')).count,1);
-html=order('replacement',9);await go('2');await go('2');
+// A comparison can precede the collection of a revised order under an existing ID.
+html=order('replacement',9);
+const upcoming=w.parseGoPage(html,'2',2026).records[0];
+rows=[check('2026-02-27','official'),{...check('2026-02-27','conflict'),rev:w.shape(upcoming,false,false).rev}];
+const pendingRev=await w.JOBS.checks(env,monthly);
+assert.deepEqual(pendingRev.note.pending,[1]);
+await go('2');await go('2');
 const after=await detail();
 assert.equal(after.amount,9e7);assert.equal(after.verification.status,'conflict');
 assert.equal(after.shortTitle,undefined);assert.equal(after.titleTa,undefined);
@@ -86,6 +92,10 @@ assert.equal((await get('records?group=orders')).count,2);
 assert.equal(after.sources[0].source,before.source);
 const compared=async()=> (await w.buildCoverage(env,false,true)).compared;
 assert.deepEqual(await compared(),{waiting:2});
+const retriedRev=await w.JOBS.checks(env,{...monthly,hash:pendingRev.hash,note:JSON.stringify(pendingRev.note)});
+assert.equal(retriedRev.writes,1);
+assert.equal(retriedRev.note.pending,undefined);
+assert.equal((await detail()).verification.checkedAt,'2026-02-27');
 await w.storeChecks(env,[{...check('2026-03-01','official'),rev:after.rev}]);
 assert.deepEqual(await compared(),{official:1,waiting:1});
 save('priority',{results:[before]});
@@ -141,6 +151,12 @@ const retryMonth=await w.JOBS.checks(env,{...monthly,hash:firstMonth.hash,note:J
 assert.equal(retryMonth.writes,1);
 assert.equal((await get('record/go-late')).verification.status,'conflict');
 assert.equal((await w.JOBS.checks(env,{...monthly,hash:retryMonth.hash,note:JSON.stringify(retryMonth.note)})).same,true);
+// Changing only the revision cannot let an old text overwrite the existing story.
+const story=()=>sql.prepare("SELECT json_extract(extra,'$.story') AS s FROM records WHERE id='go-17'").get().s;
+const previousStory=story(),askedBefore=calls;
+env.ASSETS.fetch=async r=>r.url.endsWith('index.json')?Response.json([{id:doc.id,hash:'stale',file:'a.json'}]):Response.json({...doc,rev:before.rev});
+await w.JOBS.read(env,j);
+assert.equal(story(),previousStory);assert.equal(calls,askedBefore);
 const queue=['missing-a','missing-b','go-late'].map(id=>({id,hash:'read-'+id,file:id+'.json'}));
 for(const {id} of queue.slice(0,2))sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin,amount) SELECT '"+id+"',grp,kind,ref,dept,title,date,source,archive,origin,amount FROM records WHERE id='go-17'");
 env.ASSETS.fetch=async r=>r.url.endsWith('index.json')?Response.json(queue):r.url.endsWith('go-late.json')?Response.json({...doc,id:'go-late'}):new Response('',{status:503});
@@ -241,6 +257,23 @@ for(let i=0;i<40;i+=10)pages.push(...(await get(awards+'&offset='+i)).results);
 assert.equal(new Set(pages.map(r=>r.tender_id)).size,40);
 assert.equal(pages[0].award_amount,null);
 
+// The saved hundred and the following live page use the same raw archive offsets.
+const lastWeek=new Date(Date.now()-7*86400000).toISOString().slice(0,10),today=w.todayIST();
+const recent=Array.from({length:120},(_,i)=>({...award(i),tender_id:'T_'+i,
+  published_at:lastWeek,closing_at:i===2?'2020-01-01':today,awarded_at:today}));
+globalThis.fetch=async url=>{
+  const p=new URL(url).searchParams,at=Number(p.get('offset'));
+  return Response.json({count:recent.length,results:recent.slice(at,at+Number(p.get('limit')))});
+};
+await w.saveRecentAwards(env);
+const mixed=[];
+for(let i=0;i<120;i+=10)mixed.push(...(await get('tenders?status=awarded&offset='+i)).results.map(r=>r.tender_id));
+assert.deepEqual(mixed,recent.filter((_,i)=>i!==2).map(r=>r.tender_id));
+const searched=[];
+for(const at of [0,10])searched.push(...(await get('tenders?status=awarded&recent=1&q=road&offset='+at)).results.map(r=>r.tender_id));
+assert.deepEqual(searched,mixed.slice(0,19));
+globalThis.fetch=async()=>Response.json({count:2,results:[{...award(72),published_at:'2021-02-29'},award(73)]});
+assert.deepEqual((await get(awards+'&q=calendar')).results.map(r=>r.tender_id),[award(73).tender_id]);
 const live={tender_id:'TEST',title:'Old',organisation:'A',published_at:'2026-01-01',closing_at:'2099-01-01T12:00:00',value_inr:100};
 globalThis.fetch=async()=>Response.json({count:10001,results:[live]});
 const watch=()=>w.JOBS.watch(env,{part:'99'});

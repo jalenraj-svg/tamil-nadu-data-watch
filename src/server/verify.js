@@ -69,10 +69,16 @@ async function documentsToCheck(env,most=CHECK_LIST){
 // The list leads and finds each record by its id: joined the other way round, every comparison reads the whole table (tests/plans.mjs).
 async function storeChecks(env,rows,missing=new Set()){
   if(!rows.length)return 0;const old=new Map((await env.DB.prepare("SELECT r.* FROM json_each(?1) v CROSS JOIN records r ON r.id=v.value").bind(JSON.stringify([...new Set(rows.map(r=>r.id))])).all()).results.map(r=>[r.id,r])),list=[];
-  for(const {id,...c} of rows){
-    const r=old.get(id);if(!r){missing.add(id);continue}const k=(r.extra?JSON.parse(r.extra).check:null)||{},{at,...same}=k;
+  for(const row of rows){
+    const {id,...c}=row,r=old.get(id);if(!r){missing.add(row);continue}const k=(r.extra?JSON.parse(r.extra).check:null)||{},{at,...same}=k;
     const current=shape(r,false,false).rev;
-    if(c.rev!==current)continue;
+    // A new comparison may arrive before a replacement under the same ID. Track
+    // individual rows so retrying this revision does not queue every older one.
+    if(c.rev!==current){
+      // Two replacements on the same day have no reliable time ordering.
+      if(c.rev&&(k.stale||k.rev!==current||k.on<=c.on))missing.add(row);
+      continue;
+    }
     if(!k.stale&&k.rev===current&&(k.on>c.on||k.on===c.on&&(
       k.s==='conflict'&&c.s!=='conflict'||k.s!=='unread'&&c.s==='unread')))continue;
     if(c.s==='unread'?!k.stale&&k.rev===current&&k.on===c.on:JSON.stringify(same)===JSON.stringify(c))continue;

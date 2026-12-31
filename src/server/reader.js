@@ -92,16 +92,22 @@ JOBS.read=async function(env,j){
   let unavailable=false;
   for(const r of results){
     const item=list[r.k],base=shape(r,false,false),old=r.extra?JSON.parse(r.extra).story:null;
-    let doc,s={story:null,units:0,why:'the record or its link has changed'};
+    let doc;
     try{doc=JSON.parse(await readAsset(env,'/read/'+item.file))}catch{}
     if(doc?.id!==r.id||!doc.source||!Array.isArray(doc.pages)||!doc.pages.length||doc.pages.some(p=>typeof p?.text!=='string')){
       unavailable=true;note.resume=r.k+1;continue;
     }
-    if(doc.source===r.source)s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,base,askModel);if(!old)s.story?note.made++:note.none++;
-    const kept={...(s.story?{by:READER_NAME,ocr:doc.pages.some(p=>p.method==='ocr'),...s.story}:{none:s.why}),of:item.hash+STORY_RULES,on:todayIST(),rev:base.rev};
-    writes+=written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.story',json(?1)) WHERE n=?2").bind(JSON.stringify(kept),r.n).run());if(note.units+60>READ_UNITS)break}
+    // A previous deployment can still have a text for this ID. Never replace a good story with it.
+    const current=shape(r);
+    if(doc.source!==r.source||doc.rev&&doc.rev!==base.rev&&doc.rev!==current.rev){
+      note.resume=r.k+1;continue;
+    }
+    const s=old?.title&&old.of?.split('-')[0]===item.hash?{story:settleStory(old,doc.pages),units:0,why:'the title is not in English'}:await readOrder(env,doc.pages,current,askModel);
+    if(!old)s.story?note.made++:note.none++;
+    const kept={...(s.story?{by:READER_NAME,ocr:doc.pages.some(p=>p.method==='ocr'),...s.story}:{none:s.why}),of:item.hash+STORY_RULES,on:todayIST(),rev:current.rev};
+    writes+=written(await env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.story',json(?1)) WHERE n=?2 AND changed_at IS ?3 AND json_extract(extra,'$.story.partner') IS NULL").bind(JSON.stringify(kept),r.n,r.changed_at??null).run());if(note.units+60>READ_UNITS)break}
   if(unavailable&&!writes){
     await env.DB.prepare('UPDATE jobs SET note=?1 WHERE name=?2').bind(JSON.stringify(note),j.name).run();
     throw Error('Reading asset unavailable; retry later');
   }
-  note.units=Math.round(note.units);return {bytes:50000,listed:list.length,stored:note.made,writes,note,due:note.units+60>READ_UNITS?later(3600000):later(0)}};
+  note.units=Math.round(note.units);return {bytes:50000,listed:list.length,stored:note.made,writes,note,due:!writes||note.units+60>READ_UNITS?later(3600000):later(0)}};

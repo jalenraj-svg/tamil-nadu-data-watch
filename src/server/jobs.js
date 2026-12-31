@@ -44,13 +44,13 @@ const JOBS={
     const old=JSON.parse(j.note||'{}'),today=todayIST(),current=j.part===today.slice(0,7);
     const due=[later(3*3600000),nextNight(30)].sort()[0],res=await env.ASSETS.fetch(new Request('https://assets.local/checks/'+j.part+'.json'));
     if(!res.ok&&res.status!==404)throw Error('Checks HTTP '+res.status);
-    const text=res.ok?await res.text():'[]',hash=await digest('checks-v3:'+text);
-    // Missing records can arrive after their comparison. Keep positions only for this exact file.
+    const text=res.ok?await res.text():'[]',hash=await digest('checks-v4:'+text);
+    // Missing records or revisions can arrive after their comparison. Keep positions only for this exact file.
     const changed=hash!==j.hash,start=changed?0:old.next||0,pending=changed?[]:old.pending||[];
     const scan=changed||start>0,fresh=scan||pending.length>0,rows=fresh?JSON.parse(text):[];
     const positions=scan?rows.slice(start,start+200).map((_,i)=>start+i):pending.splice(0,200);
     const missing=new Set(),applied=await storeChecks(env,positions.map(i=>rows[i]),missing);
-    for(const i of positions)if(missing.has(rows[i].id))pending.push(i);
+    for(const i of positions)if(missing.has(rows[i]))pending.push(i);
     const next=scan&&start+positions.length<rows.length?start+positions.length:0;
     const refresh=current&&(old.day!==today||applied>0);
     if(refresh)await writeCache(env,'to_check',{day:today,results:await documentsToCheck(env)});

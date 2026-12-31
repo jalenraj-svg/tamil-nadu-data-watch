@@ -71,7 +71,7 @@ function sourceNote(view,d){
   if(view==='deadlines'&&d.updated)parts.push(tr('checked ','சரிபார்த்தது ')+savedAt(d.updated),...(showMode==='changed'&&d.watchingSince?[tr('changes noticed since ','மாற்றங்கள் கவனிக்கப்படுவது: ')+niceDate(d.watchingSince)]:[]));
   else parts.push(warningText(d.warning)||(d.updated?tr('saved copy, ','சேமித்த நகல், ')+savedAt(d.updated):tr('live archive','நேரடிக் காப்பகம்')));
   if(d.partial)parts.push(tr('Only part of the archive could be checked. Continue with Next.','காப்பகத்தின் ஒரு பகுதியை மட்டுமே சரிபார்க்க முடிந்தது. அடுத்து என்பதைத் தேர்ந்தெடுக்கவும்.'));
-  if(d.left_out)parts.push(tr('Old tenders whose publication date was overwritten are not listed here; search by tender number','வெளியீட்டுத் தேதி மாற்றி எழுதப்பட்ட பழைய ஒப்பந்தப்புள்ளிகள் இங்கு இல்லை; ஒப்பந்தப்புள்ளி எண் கொண்டு தேடவும்'));
+  if(d.left_out)parts.push(tr('Duplicates or records with unreliable publication dates were omitted. Try searching by tender number.','நகல் பதிவுகள் அல்லது நம்பகமற்ற வெளியீட்டுத் தேதிகளைக் கொண்ட பதிவுகள் நீக்கப்பட்டுள்ளன. ஒப்பந்தப்புள்ளி எண் கொண்டு தேடவும்.'));
   if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
 let cursors={},cursorFor='';
 async function browse(){

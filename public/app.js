@@ -16,7 +16,7 @@ const CM_NAMES={"vijay":["C. Joseph Vijay","சி. ஜோசப் விஜய
 const CM_DATES=[['1952-04-10','rajaji'],['1954-04-13','kamaraj'],['1963-10-02','bhaktavatsalam'],['1967-03-06','annadurai'],['1969-02-03','nedunchezhiyan'],['1969-02-10','karunanidhi'],['1976-01-31',null],['1977-06-30','mgr'],['1980-02-17',null],['1980-06-09','mgr'],['1987-12-24','nedunchezhiyan'],['1988-01-07','janaki'],['1988-01-30',null],['1989-01-27','karunanidhi'],['1991-01-30',null],['1991-06-24','jayalalithaa'],['1996-05-13','karunanidhi'],['2001-05-14','jayalalithaa'],['2001-09-21','ops'],['2002-03-02','jayalalithaa'],['2006-05-13','karunanidhi'],['2011-05-16','jayalalithaa'],['2014-09-27',null],['2014-09-29','ops'],['2015-05-23','jayalalithaa'],['2016-12-05',null],['2016-12-06','ops'],['2017-02-16','eps'],['2021-05-07','stalin'],['2026-05-10','vijay']];
 // The five owner-supplied portraits are embedded once for offline SVG and PNG rendering, not stored on each record.
 let CM_PORTRAITS={};
-function validCardDay(value){const d=String(value||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const n=new Date(d+'T00:00:00Z');return Number.isFinite(n.getTime())&&n.toISOString().slice(0,10)===d&&d<=new Date(Date.now()+19800000).toISOString().slice(0,10)?d:null}
+function validCardDay(value){const d=validDay(value);return d&&d<=new Date(Date.now()+19800000).toISOString().slice(0,10)?d:null}
 function cmOnDate(value){const d=validCardDay(value);if(!d||d>new Date(Date.now()+19800000).toISOString().slice(0,10))return null;const t=CM_DATES.findLast(([from])=>from<=d);if(!t||t[0]===d||!t[1])return null;return {id:t[1],name:CM_NAMES[t[1]],photo:CM_PORTRAITS[t[1]]||null}}
 // The portal overwrites a tender's publication date, and often its deadline, when an office edits an old tender: one opened in 2024 and awarded in
 // 2025 can say 2026. The number begins with the year the tender was entered and later stages keep their dates, so a publication date that is
@@ -24,11 +24,14 @@ function cmOnDate(value){const d=validCardDay(value);if(!d||d>new Date(Date.now(
 function publishedWrong(r){const p=r&&r.published_at;if(!p)return false;const day=validDay(p),open=validDay(r.opening_at),award=validDay(r.awarded_at),end=r.closing_at,year=/^(20\d\d)_/.exec(r.tender_id||'')?.[1];
   return !day||!!end&&end<=p||!!open&&day>open||!!award&&day>award||!!year&&+day.slice(0,4)>+year+1}
 function deadlineWrong(r){const end=validDay(r&&r.closing_at),open=validDay(r&&r.opening_at),award=validDay(r&&r.awarded_at);return !!end&&(!!open&&end>open||!!award&&end>award)}
-const invitedDay=r=>publishedWrong(r)?null:validDay(r.published_at);
+const invitedDay=r=>publishedWrong(r)?null:validCardDay(r.published_at);
 // The day of a cancellation. The archive's cancelled_at is the day it noticed: for older tenders that is years later, so it counts only within
 // 30 days of the bid deadline. The date on the official cancellation notice comes first.
 function cancelDay(r){const own=validCardDay(r.cancel_notice_at),seen=validCardDay(r.cancelled_at),from=validDay(r.published_at),end=validDay(r.closing_at);if(own)return own;return seen&&end&&seen<=nextDay(end,30)&&(!from||seen>=from)?seen:null}
-const validDay=v=>/^\d{4}-\d{2}-\d{2}/.test(v||'')&&Number.isFinite(Date.parse(String(v).slice(0,10)+'T00:00:00Z'))?String(v).slice(0,10):null;
+function validDay(value){
+  const d=String(value||'').slice(0,10);
+  return /^\d{4}-\d{2}-\d{2}$/.test(d)&&new Date(d+'T00:00:00Z').toJSON()?.slice(0,10)===d?d:null;
+}
 // Some notices give "WORK" or "NA" as the place.
 const placeName=v=>/^(?:works?|site|office|na|n\/a|nil|none|as per .*|[-.\s\d]*)$/i.test(String(v||'').trim())?null:v;
 function infographicOfficeDay(r){if(r.documentRecord)return null;if(!r.tender_id)return validCardDay(r.date);
@@ -699,7 +702,7 @@ function sourceNote(view,d){
   if(view==='deadlines'&&d.updated)parts.push(tr('checked ','சரிபார்த்தது ')+savedAt(d.updated),...(showMode==='changed'&&d.watchingSince?[tr('changes noticed since ','மாற்றங்கள் கவனிக்கப்படுவது: ')+niceDate(d.watchingSince)]:[]));
   else parts.push(warningText(d.warning)||(d.updated?tr('saved copy, ','சேமித்த நகல், ')+savedAt(d.updated):tr('live archive','நேரடிக் காப்பகம்')));
   if(d.partial)parts.push(tr('Only part of the archive could be checked. Continue with Next.','காப்பகத்தின் ஒரு பகுதியை மட்டுமே சரிபார்க்க முடிந்தது. அடுத்து என்பதைத் தேர்ந்தெடுக்கவும்.'));
-  if(d.left_out)parts.push(tr('Old tenders whose publication date was overwritten are not listed here; search by tender number','வெளியீட்டுத் தேதி மாற்றி எழுதப்பட்ட பழைய ஒப்பந்தப்புள்ளிகள் இங்கு இல்லை; ஒப்பந்தப்புள்ளி எண் கொண்டு தேடவும்'));
+  if(d.left_out)parts.push(tr('Duplicates or records with unreliable publication dates were omitted. Try searching by tender number.','நகல் பதிவுகள் அல்லது நம்பகமற்ற வெளியீட்டுத் தேதிகளைக் கொண்ட பதிவுகள் நீக்கப்பட்டுள்ளன. ஒப்பந்தப்புள்ளி எண் கொண்டு தேடவும்.'));
   if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
 let cursors={},cursorFor='';
 async function browse(){
@@ -1279,13 +1282,18 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!
   else if(el.dataset.page){page=Math.max(0,page+Number(el.dataset.page));history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'smooth'})}});
 let embedded=$('#recordData');
 async function route(){
+  const visit=++sequence,href=location.href;
   const m=location.pathname.match(/^\/record\/(tender\/)?(.+)$/),p=new URLSearchParams(location.search);
   if(m){if(embedded){const x=JSON.parse(embedded.textContent);embedded.remove();embedded=null;currentRecord=x.record;currentKind=x.kind;choose('detail',false);return renderDetail()}return detail(decodeURIComponent(m[2]),m[1]?'tender':'go',false)}
   const at=location.pathname.match(/^\/district(?:\/([a-z-]+))?\/?$/);if(at)return openPlace(at[1]?placeOf(at[1]):null,false);
   if(p.get('record'))return detail(p.get('record'),p.get('type')||'go',false);
   if(p.get('view')==='policies')return openPolicies(/^(19|20)\d\d$/.test(p.get('year')||'')?Number(p.get('year')):null,false);
   const view=[...browseViews,'coverage','insights','numbers','wanted','rules','parliament','worldbank','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';
-  if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view))await loadHome();clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);fillChoices(view);
+  if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view)){
+      await loadHome();
+      if(visit!==sequence||location.href!==href)return;
+    }
+    clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);fillChoices(view);
     for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=p.get(k)||'';if(id==='department'&&v&&![...el.options].some(o=>o.value===v))el.add(new Option(deptLabel(v),v));if(id==='year'&&/^(18|19|20)\d\d$/.test(v)&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v));el.value=v;if(el.selectedIndex===-1)el.value=''}
     page=Math.max(0,(Number(p.get('page'))||1)-1);searching=!!(p.get('q')||p.get('dept')||p.get('org')||p.get('gov')||p.get('district')||p.get('sector'));return choose(view,false,true)}
   choose(view,false)}

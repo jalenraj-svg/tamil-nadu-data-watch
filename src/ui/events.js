@@ -34,13 +34,18 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!
   else if(el.dataset.page){page=Math.max(0,page+Number(el.dataset.page));history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'smooth'})}});
 let embedded=$('#recordData');
 async function route(){
+  const visit=++sequence,href=location.href;
   const m=location.pathname.match(/^\/record\/(tender\/)?(.+)$/),p=new URLSearchParams(location.search);
   if(m){if(embedded){const x=JSON.parse(embedded.textContent);embedded.remove();embedded=null;currentRecord=x.record;currentKind=x.kind;choose('detail',false);return renderDetail()}return detail(decodeURIComponent(m[2]),m[1]?'tender':'go',false)}
   const at=location.pathname.match(/^\/district(?:\/([a-z-]+))?\/?$/);if(at)return openPlace(at[1]?placeOf(at[1]):null,false);
   if(p.get('record'))return detail(p.get('record'),p.get('type')||'go',false);
   if(p.get('view')==='policies')return openPolicies(/^(19|20)\d\d$/.test(p.get('year')||'')?Number(p.get('year')):null,false);
   const view=[...browseViews,'coverage','insights','numbers','wanted','rules','parliament','worldbank','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';
-  if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view))await loadHome();clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);fillChoices(view);
+  if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view)){
+      await loadHome();
+      if(visit!==sequence||location.href!==href)return;
+    }
+    clearFilters();if(p.has('show'))showMode=p.get('show')==='open'?'':p.get('show');if(tenderView(view))fillOrgs();else fillDepartments(view);fillDates(view);fillGovernments(view);fillChoices(view);
     for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=p.get(k)||'';if(id==='department'&&v&&![...el.options].some(o=>o.value===v))el.add(new Option(deptLabel(v),v));if(id==='year'&&/^(18|19|20)\d\d$/.test(v)&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v));el.value=v;if(el.selectedIndex===-1)el.value=''}
     page=Math.max(0,(Number(p.get('page'))||1)-1);searching=!!(p.get('q')||p.get('dept')||p.get('org')||p.get('gov')||p.get('district')||p.get('sector'));return choose(view,false,true)}
   choose(view,false)}

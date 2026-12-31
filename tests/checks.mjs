@@ -71,7 +71,12 @@ assert.deepEqual(datesIn('31.02.2026 and 22nd December 2026').map(x=>x.v),['2026
  globalThis.fetch=async url=>{if(/to-check$/.test(url))return Response.json({results:given});asked.push(url);return new Response('',{status})};console.log=()=>{};
  try{const run=most=>main(most,1,{pause:0,readers:1,dir});await run(2);assert.deepEqual(rows().map(x=>x.id+x.s),[s.id+'conflict','far1unread']);assert.equal(asked.length,2);assert.equal(madeOn(rows(),day),1);
   asked=[];await run(2);assert.equal(asked.length,0,'the day is full');await run(3);assert.equal(asked.length,2);assert.equal(rows().length,3);await run(600);assert.equal(asked.length,2,'nothing is left');
-  asked=[];status=503;given=[3,4,5,6,7].map(far);await run(600);assert.equal(asked.length,2,'refused twice');assert.ok(!rows().some(x=>x.id==='far5'))}finally{globalThis.fetch=real;console.log=log;fs.rmSync(dir,{recursive:true,force:true})}}
+  asked=[];status=503;given=[3,4,5,6,7].map(far);await run(600);assert.equal(asked.length,2,'refused twice');assert.ok(!rows().some(x=>x.id==='far5'));
+  given=[{...far(1),rev:'2'}];await run(600);
+  assert.deepEqual(rows().filter(x=>x.id==='far1').map(x=>x.rev),['1','2']);
+  fs.writeFileSync(file,'{broken');await assert.rejects(run(600),SyntaxError);
+  assert.equal(fs.readFileSync(file,'utf8'),'{broken');
+}finally{globalThis.fetch=real;console.log=log;fs.rmSync(dir,{recursive:true,force:true})}}
 // What waits: not the same version again in any month, except an unread one of an earlier day and an order whose amount was never looked for.
 {const r=(id,amount=1)=>({id,rev:'1',recordType:'go',...(amount?{amount}:{})}),x=(id,s,on='2026-12-29',more={})=>({id,rev:'1',s,on,...more}),left=(l,rows)=>waiting(l,rows,'2026-12-29').map(y=>y.id).join();
  assert.equal(left([r('a'),r('b'),r('c'),r('d')],[x('a','official','2026-11-01'),x('b','unread'),x('c','unread','2026-12-28')]),'c,d');assert.equal(left([r('a',0),r('b',0)],[x('a','official'),x('b','official','2026-12-29',{financial:{status:'review'}})]),'a');assert.equal(left([{...r('a'),rev:'2'}],[x('a','official')]),'a')}

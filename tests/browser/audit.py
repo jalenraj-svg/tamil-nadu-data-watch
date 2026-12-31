@@ -108,6 +108,26 @@ async def check(browser):
     async def go(view):
         await p.locator('#nav button[data-view=' + view + ']').first.click()
 
+    # On a cold link, loading the department list must not supersede later navigation.
+    home_held, home_release = asyncio.Event(), asyncio.Event()
+    async def delay_home(route):
+        response = await route.fetch()
+        home_held.set()
+        await home_release.wait()
+        await route.fulfill(response=response)
+
+    await p.route('**/api/home', delay_home)
+    await p.goto(SITE + '?view=gos')
+    await asyncio.wait_for(home_held.wait(), 7)
+    await go('worldbank')
+    await p.wait_for_selector('#worldbankQuery')
+    home_release.set()
+    await p.wait_for_function('homeLoaded')
+    await p.unroute('**/api/home', delay_home)
+    assert 'view=worldbank' in p.url
+    assert await p.evaluate('currentPage') == 'worldbank'
+    assert await p.is_visible('#worldbankQuery')
+
     async def fail(route):
         await route.fulfill(status=503, json={'error': 'offline'})
     await p.route('**/api/records?*', fail)

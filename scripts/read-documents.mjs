@@ -16,7 +16,21 @@ const RUN_TIME=20*60000,DOC_TIME=6*60000,STEP_TIME=90000;
 export function redact(text){return text.replace(/[\w.+-]+@[\w-]+(?:\.[\w-]+)+/g,'[email removed]').replace(/(?<![\d,.])(?:\+?91[\s-]?)?[6-9]\d{4}[\s-]?\d{5}(?![\d,])/g,'[phone removed]').replace(/(?<!\d)\d{4}[ -]?\d{4}[ -]?\d{4}(?!\d)/g,'[number removed]').replace(/\b[A-Z]{5}\d{4}[A-Z]\b/g,'[number removed]')}
 // Text recognition puts invisible joiners into Tamil words ("எண்\u200c.10"); they carry no meaning and would hide the word from a search.
 export const tidy=t=>redact(t.replace(/[\f\u200B-\u200D\uFEFF]/g,'').replace(/[ \t]+/g,' ').replace(/ *\n */g,'\n').replace(/\n{3,}/g,'\n\n').trim());
-export const fileFor=id=>path.join(DIR,id.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,100)+'.json');
+// Keep existing addresses. Slugging and shortening can give two different IDs one filename.
+export function fileFor(id,dir=DIR,entries=[]){
+  const base=id.toLowerCase().replace(/[^a-z0-9]+/g,'-').slice(0,100);
+  const own=entries.find(e=>e.id===id)?.file;
+  const suffix=createHash('sha256').update(id).digest('hex').slice(0,16);
+  const first=base+'.json',other=base+'-'+suffix+'.json';
+  const available=name=>{
+    if(name==='index.json'||entries.some(e=>e.file===name&&e.id!==id))return false;
+    const f=path.join(dir,name);
+    return !fs.existsSync(f)||JSON.parse(fs.readFileSync(f,'utf8')).id===id;
+  };
+  for(const name of (own===other||fs.existsSync(path.join(dir,other))?[other,first]:[first,other]))
+    if(available(name))return path.join(dir,name);
+  throw Error('No free document filename for '+id);
+}
 export const alreadyRead=(saved,record,rev)=>!!saved&&saved.source===record.source&&saved.rev===rev;
 // The file behind an unchanged link is asked for its size and date at most once a week. A figure the server does not give decides nothing.
 export const checkDue=(saved,today)=>Date.parse(today)-Date.parse(saved.checked_on||saved.read_on||0)>=7*86400000;
@@ -96,7 +110,7 @@ export async function main(limit,began=Date.now(),wait=20000){
      
       const body=Buffer.from(await pdf.arrayBuffer());if(body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
       const sha256=createHash('sha256').update(body).digest('hex'),facts={size:body.length,modified:fileFacts(pdf.headers).modified};
-      if(saved?.sha256===sha256&&!saved.more){save(withText(saved,{source:r.source,rev,...facts,checked_on:today}));tally.skipped++;continue}
+      if(saved?.sha256===sha256&&!saved.more){save(withText(saved,{ref:r.ref,date:r.date,source:r.source,rev,...facts,checked_on:today,...(saved.rev!==rev?{read_on:today}:{})}));tally.skipped++;continue}
       const local=path.join(work,'d.pdf');fs.writeFileSync(local,body);const again=saved?.sha256===sha256,{total,pages,more}=await readPdf(local,work,again?saved.text:[],Date.now()+DOC_TIME),good=pages.filter(p=>p.method!=='failed').length;if(!good&&pages.length)throw Error('no page could be read');
       if(saved&&!again)console.log('::warning::Document changed, check its published facts again: '+r.id);
       save({id:r.id,ref:r.ref,date:r.date,source:r.source,rev,sha256,...facts,...(again?saved.previous_sha256?{previous_sha256:saved.previous_sha256}:{}:saved?{previous_sha256:saved.sha256}:{}),pages:total,read:good,...(more?{more}:{}),read_on:today,note:'Machine-read text. OCR can misread figures: check the page before using one.',candidates:findCandidates(pages,ctx.s),text:pages});tally.read++;
