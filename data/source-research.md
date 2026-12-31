@@ -176,3 +176,19 @@ The owner asked for every usable source to be added. The 220 contracts with firm
 
 ## Wider research, 31 December 2026
 The full register with licence, access rules, limits and a ranked backlog is in `data/source-registry.json`. Read it before researching a source again.
+
+### National award dataset, measured 31 December 2026 (counts only, nothing imported)
+[rumourscape/tenders](https://huggingface.co/datasets/rumourscape/tenders) (CC BY 4.0 as declared by the uploader; the upstream page states no licence), against the Reclaim Chennai bulk files. Run on branch `claude/run-facts`.
+
+| | |
+|---|---|
+| Award rows, India | 49,21,960 |
+| Tamil Nadu State rows / distinct tender IDs | 1,39,937 / 94,893 |
+| Repeated rows (same tender, winner, value, contract day) | 44,177 |
+| Tender IDs also in our archive / not in it | 92,875 / 2,018 (816 of these undated) |
+| In both, archive has no value, dataset has one | 81,690 (51,499 with a single award row) |
+| In both, archive has no winner, dataset has one | 1,840 (1,325 single row) |
+| Single-row awards with a value on both sides: within 1% | 5,678 of 6,886 (82%) |
+| Central award rows naming a Tamil Nadu place (rough text match) | 1,19,320 rows, 50,577 tender IDs |
+
+Not to be imported until the owner accepts provenance and licence. If accepted: single-row awards only, marked third-party and unverified, never over an existing value, no bidder addresses. About one value in five disagrees with the archive.
