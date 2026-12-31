@@ -1,12 +1,18 @@
-exported 31298
-tender keys ['tender_id', 'reference_number', 'title', 'short_name', 'organisation', 'organisation_path', 'category', 'tender_type', 'product_category', 'location', 'pincode', 'value_inr']
-links {200: 94, 'no answer': 7, 404: 6, 'skipped, host not answering here': 41, 403: 2}
-BROKEN ('gazette-extra-2015-04-13-89-PartI-1', 404, 'https://stationeryprinting.tn.gov.in/extraordinary/2015/89-EX-I-1.pdf')
-BROKEN ('gazette-extra-2015-05-29-115-PartII--Section2-4', 404, 'https://stationeryprinting.tn.gov.in/extraordinary/2015/115-Ex-II-2.pdf')
-BROKEN ('gazette-extra-2010-05-10-133-PartIV--Section1-2', 403, 'https://stationeryprinting.tn.gov.in/extraordinary/2010/')
-BROKEN ('gazette-extra-2017-12-08-390-PartII--Section2-1', 404, 'https://stationeryprinting.tn.gov.in/extraordinary/2017/390_EX_II_2.pdf')
-BROKEN ('gazette-extra-2015-03-19-60-PartII--Section2-2', 404, 'https://stationeryprinting.tn.gov.in/extraordinary/2015/60-Ex-II-2.pdf')
-BROKEN ('gazette-extra-2014-12-16-267-PartII--Section2-1', 404, 'https://stationeryprinting.tn.gov.in/extraordinary/2014/267-Ex-II-2.pdf')
-BROKEN ('gazette-extra-2023-02-21-68-PartVI--Section1-3', 403, 'https://stationeryprinting.tn.gov.in/extraordinary/2023/')
-BROKEN ('gazette-extra-2023-11-18-387-PartV--Section4-1', 404, 'https://stationeryprinting.tn.gov.in/extraordinary/2023/387_Ex_V_4_2023.pdf')
-requests 125 failures 0
+export gazette 18801
+export orders 10636
+export documents 1861
+export keys ['count', 'after', 'results'] ['id', 'ref', 'department', 'title', 'shortTitle', 'summary', 'titleTa', 'summaryTa', 'metric', 'metricTa', 'date', 'amount', 'amountKind', 'source', 'archive', 'recordType', 'gazette', 'edition', 'issueNumber', 'goReference', 'origin', 'verification', 'read', 'rev']
+total exported 31298
+odd titles 0 []
+pictures 130
+districts 0
+sitemap entries 7
+home headers {'content-security-policy': "default-src 'none'; script-src 'self'; style-src 'self' 'uns", 'referrer-policy': 'strict-origin-when-cross-origin', 'x-content-type-options': 'nosniff'}
+robots 200 b'User-agent: *\nDisallow: /api/\nAllow: /\nSitemap: https://tamil-nadu-data-watch.tndatawatch.workers.dev/sitemap.xml\n'
+coverage keys ['updated', 'working', 'years', 'depts', 'orderDepartments', 'latest', 'watch', 'gazette', 'sites', 'documents', 'lists', 'compared', 'comparedGazette', 'orders', 'tenders', 'tenderArchive', 'pending', 'failing', 'priority', 'storage'] {"updated": "2026-12-31T05:55:56.673Z", "working": false, "years": [{"kind": "extraordinary", "y": 2022, "c": 1032}, {"kind": "go", "y": 2018, "c": 955}, {"kind": "extraordinary", "y": 2020, "c": 901}, {"kind": "extraordinary", "y": 2025, "c": 878}, {"kind": "go", "y": 2019, "c": 854}, {"kind": "extraordinary", "y": 2021, "c": 837}, {"kind": "go", "y": 2020, "c": 822}, {"kind": "go", "y": 2022, "c": 820}, {"kind": "extraordinary", "y": 2011, "c": 800}, {"kind": "go", "y": 2024, "c": 799}, {"kind": "go", "y": 2025, "c": 785}, {"kind": "extraordinary", "y": 2017, "c": 778}, {"kind": "extraordinary", "y": 2018, "c": 768}, {"kind": "go", "y": 2026, "c": 723}, {"kind": "go", "y": 2015, "c": 718}, {"kind": "extraordinary", "y": 2019, "c": 706}, {"kind": "go", "y": 2021, "c": 694}, {"kind": "extraordinary", "y": 2023, "c": 689}, {"kind": "extraordinary", "y": 2012, "c": 686}, {"kind": "extraord
+folder links left 0 offered as list 55
+list page 200 https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAyMw%3D%3D
+list page 200 https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAxMw%3D%3D
+list page 200 https://stationeryprinting.tn.gov.in/extra_ordinary_lists.php?id=MjAxMw%3D%3D
+new notice live True
+requests 378 failures 0
