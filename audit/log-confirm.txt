@@ -1,0 +1,5 @@
+second look at 351
+0 351 {'missing': 1}
+250 351 {'missing': 251}
+done 351 of 351 {'missing': 350, 'ok': 1}
+RESULT {'working': 13620, 'broken (404/410 twice)': 350}
