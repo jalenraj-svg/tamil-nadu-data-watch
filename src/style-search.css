@@ -28,3 +28,4 @@
 @media print{.topin #nav,.topin .menu{display:none}body{padding-left:0}.top{margin-left:0}}
 /* Tamil Nadu in numbers */
 .numbers{margin-bottom:16px}.numbers td{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}.numbers thead th:not(:first-child){text-align:right}.numbers tbody th{text-align:left;font-weight:600}.numbers tbody th a{display:inline-block;padding:6px 0;font-weight:400;font-size:12.5px}
+.recordrow.dochit{display:block;overflow-wrap:anywhere}
