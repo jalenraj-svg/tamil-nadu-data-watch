@@ -21,94 +21,78 @@ def J(p,want=200):
     try:return json.loads(b)
     except Exception:fail(p,'not JSON '+str(b[:80]));return None
 q=urllib.parse.quote
-# 1 basic endpoints
-for p in ['/api/home','/api/priority','/api/coverage','/api/review','/api/sources','/api/documents-to-check','/api/policies','/api/policies?year=2025','/api/deadlines','/api/records','/api/tenders']:J(p)
-# 2 odd inputs: never a server error
-odd=["'",'"',';DROP TABLE records;--','<script>alert(1)</script>','%','_','*','(',')','AND','OR','NOT','NEAR','a'*600,'   ','சென்னை','குடிநீர்','G.O. 239','G.O.(Ms) No.239','2026-13-45','-1','😀',"O'Brien",'road:bridge','"unclosed','\\','\x00','12345678901234567890']
-for i,x in enumerate(odd):
-    for base in ['/api/records?q=','/api/deadlines?q=','/api/deep?q=','/api/tenders?q=']:
-        if base in('/api/deep?q=','/api/tenders?q=') and i%4:continue
-        s,b,h,t=get(base+q(x));time.sleep(1.2)
-        if s>=500 or s==0:fail(base+repr(x[:30]),'status %s %s'%(s,b[:160]))
-        elif t>10:fail(base+repr(x[:30]),'slow %.1fs'%t)
-for p in ['/api/records?page=-1','/api/records?page=abc','/api/records?page=999999','/api/records?limit=100000','/api/records?year=abc','/api/records?from=bad&to=worse','/api/records?group=nope','/api/records?kind=nope','/api/records?dept=nope','/api/records?district=nope','/api/records?sort=nope','/api/records?export=1&limit=-5','/api/records?export=1&after=abc','/api/policies?year=abc','/api/deadlines?page=-3','/api/record/%E0%A4%A','/api/record/nope','/record/nope','/record/%','/card/nope.svg','/card/%E0%A4.svg','/api/tender/%3Cx%3E','/api/tender/999999999','/record/tender/999999999','/district/nope','/sitemap-999.xml','/nope','/api/nope','/api/priority/nope.pdf','/api/partner/nope','/index.html','/?record=abc']:
-    s,b,h,t=get(p)
-    if s>=500 or s==0:
-        if not(p.startswith('/api/tender/') and s==503):fail(p,'status %s %s'%(s,b[:120]))
-    if p in('/nope','/record/nope','/district/nope','/api/record/nope') and s!=404:fail(p,'expected 404 got %s'%s)
-# 3 writes are refused (no valid submission is sent)
-for p,m,d,want in [('/api/records','POST',b'{}',(405,)),('/api/records','DELETE',None,(405,403)),('/api/corrections','POST',b'{}',(403,)),('/api/gos','GET',None,(410,))]:
-    s,*_=get(p,m,d)
-    if s not in want:fail(m+' '+p,'status %s'%s)
-# 4 export everything and reconcile
+
 allr={}
 for g in ['gazette','orders','documents']:
-    after=0;c=0
+    after=0
     for _ in range(200):
         d=J('/api/records?export=1&limit=500&after=%s&group=%s'%(after,g))
-        if not d:break
-        rows=d.get('results') or d.get('records') or []
-        for r in rows:
-            if r['id'] in allr:fail('export '+g,'repeated id '+r['id'])
-            allr[r['id']]=r
-        c+=len(rows)
-        nxt=d.get('after') if d.get('after')!=after else None
-        if not rows or not nxt:break
-        after=nxt
-    print('export',g,c)
-print('export keys',list(d.keys()) if d else None, list(next(iter(allr.values())).keys()) if allr else None)
-print('total exported',len(allr))
-kinds=collections.defaultdict(list)
-for r in allr.values():
-    kinds[r.get('kind') or r.get('type')].append(r)
-    t=r.get('title') or ''
-    if re.search(r'&amp;|&#\d+;|&quot;|\ufffd|<[a-z/]+>|â€',t):kinds['_odd'].append(r)
-    for k in('date',):
-        v=r.get(k) or ''
-        if v and v>'2026-12-31':fail('record '+r['id'],'future date '+v)
-odd_t=kinds.pop('_odd',[])
-print('odd titles',len(odd_t),[(r['id'],r['title'][:120]) for r in odd_t[:12]])
-# 5 sample pages and cards
-random.seed(7)
-for k,l in kinds.items():
-    for r in random.sample(l,min(8,len(l))):
-        i=q(r['id'],safe='')
-        d=J('/api/record/'+i)
-        s,b,h,t=get('/record/'+i)
-        if s!=200:fail('/record/'+i,'status %s'%s)
-        for lang in('','?lang=ta'):
-            s,b,h,t=get('/card/'+i+'.svg'+lang)
-            if s!=200:fail('/card/'+i+lang,'status %s'%s);continue
-            try:xml.dom.minidom.parseString(b)
-            except Exception as e:fail('/card/'+i+lang,'bad SVG '+str(e))
-            txt=b.decode('utf8','replace')
-            if re.search(r'>[^<]*(undefined|NaN|\[object )[^<]*<',txt):fail('/card/'+i+lang,'odd text in card')
-# 6 every picture
-idx=J('/images/index.json')
-if idx:
-    paths=set(re.findall(r'"(/?images/[^"]+\.(?:webp|png|jpe?g|svg))"',json.dumps(idx)))
-    for p in sorted(paths):
-        p='/'+p.lstrip('/')
-        s,b,h,t=get(p,'HEAD')
-        if s!=200 or not h.get('content-type','').startswith('image/'):fail(p,'picture %s %s'%(s,h.get('content-type')))
-    print('pictures',len(paths))
-    for e in idx.get('records',[]) if isinstance(idx.get('records'),list) else []:
-        pass
-# 7 districts, sitemap, links on the home page
-s,b,h,t=get('/district');ds=sorted(set(re.findall(r'href="(/district/[^"#?]+)"',b.decode('utf8','replace'))));print('districts',len(ds))
-for p in ds:
-    s,*_=get(p)
-    if s!=200:fail(p,'status %s'%s)
-s,b,h,t=get('/sitemap.xml');locs=re.findall(r'<loc>([^<]+)</loc>',b.decode());print('sitemap entries',len(locs))
-for u in locs[:5]+random.sample(locs,min(25,len(locs))):
-    s,*_=get(u.replace(S,'').replace('&amp;','&'))
-    if s!=200:fail(u,'sitemap link %s'%s)
-s,b,h,t=get('/');html=b.decode()
-for p in sorted(set(re.findall(r'(?:src|href)="(/[^"#]*)"',html))):
-    s,*_=get(p)
-    if s!=200:fail(p,'home asset %s'%s)
-print('home headers',{k:h[k][:60] for k in h if k in('content-security-policy','strict-transport-security','x-content-type-options','referrer-policy','x-frame-options')})
-s,b,h,t=get('/robots.txt');print('robots',s,b[:120])
-cov=J('/api/coverage');print('coverage keys',list(cov)[:20] if cov else None,json.dumps(cov)[:900])
+        if not d or not d['results']:break
+        for r in d['results']:r['_g']=g;allr[r['id']]=r
+        after=d['after']
+print('exported',len(allr))
+# sitemap holds exactly the exported records, and every district page opens
+s,b,h,t=get('/sitemap.xml');parts=re.findall(r'<loc>([^<]+)</loc>',b.decode());locs=[]
+for u in parts:
+    s,b,h,t=get(u.replace(S,''));
+    if s!=200:fail(u,'status %s'%s)
+    locs+=re.findall(r'<loc>([^<]+)</loc>',b.decode())
+ids={urllib.parse.unquote(u.split('/record/')[1]) for u in locs if '/record/' in u};dp=[u for u in locs if '/district' in u]
+print('sitemap records',len(ids),'district urls',len(dp),'missing',len(set(allr)-ids),'extra',len(ids-set(allr)),list(ids-set(allr))[:5])
+for u in dp:
+    s,b,h,t=get(u.replace(S,''))
+    if s!=200:fail(u,'status %s'%s)
+random.seed(11)
+# filters agree with the export
+vals=list(allr.values())
+combos=collections.Counter((r['_g'],r.get('date','')[:4],r.get('department','')) for r in vals)
+keys=list(d for d in combos if d[1] and d[2]);random.shuffle(keys)
+for g,y,dep in keys[:12]:
+    d=J('/api/records?group=%s&year=%s&department=%s&limit=50'%(g,y,q(dep)));time.sleep(.5)
+    if not d:continue
+    want=combos[(g,y,dep)]
+    if d['count']!=want and not d.get('more'):print('filter',g,y,dep,'count',d['count'],'export',want)
+    wrong=[r['id'] for r in d['results'] if not r.get('date','').startswith(y)]
+    if wrong:fail('filter year '+y,str(wrong[:3]))
+# can a record be found by its own title words, and by its number
+miss=[];tried=0
+for r in random.sample(vals,40):
+    words=[w for w in re.findall(r'[A-Za-z]{4,}',r.get('title',''))][:5]
+    if len(words)<3:continue
+    tried+=1;d=J('/api/records?q='+q(' '.join(words))+'&limit=50&year='+r.get('date','')[:4]);time.sleep(2.2)
+    if d and r['id'] not in [x['id'] for x in d['results']] and d['count']<=50:miss.append((r['id'],' '.join(words),d['count']))
+print('title search tried',tried,'missed',len(miss),miss[:10])
+miss=[];tried=0
+for r in random.sample([r for r in vals if r['_g']=='orders' and r.get('ref')],25):
+    tried+=1;d=J('/api/records?q='+q(r['ref'])+'&limit=50');time.sleep(2.2)
+    if d and r['id'] not in [x['id'] for x in d['results']]:miss.append((r['id'],r['ref'],d['count']))
+print('number search tried',tried,'missed',len(miss),miss[:10])
+# Tamil words find something
+for w in ['குடிநீர்','சாலை','பள்ளி','மருத்துவமனை','பேருந்து','விவசாயி','சென்னை','மதுரை']:
+    d=J('/api/records?q='+q(w));time.sleep(2.2)
+    print('tamil',w,d and d['count'])
+# tenders
+d=J('/api/tenders')
+ts=(d or {}).get('results') or []
+print('tenders',len(ts),list(d.keys()) if d else None)
+for x in random.sample(ts,min(6,len(ts))):
+    i=str(x.get('id'))
+    for p in ['/api/tender/'+i,'/record/tender/'+i,'/card/tender/'+i+'.svg']:
+        s,b,h,t=get(p)
+        if s!=200:fail(p,'status %s'%s)
+dl=J('/api/deadlines');print('deadlines',str(dl)[:400])
+for w in ['road','school','water']:
+    for _ in range(3):
+        s,b,h,t=get('/api/tenders?q='+w);print('tender search',w,s,'%.1fs'%t,b[:80]);time.sleep(2)
+        break
+# original links: a sample of 60
+srcs=random.sample([r for r in vals if r.get('source','').startswith('http')],60);res=collections.Counter();brk=[]
+for r in srcs:
+    try:
+        x=urllib.request.urlopen(urllib.request.Request(r['source'],headers={'User-Agent':'TamilNaduDataWatch/1.0'}),timeout=40);x.read(200);res[x.status]+=1
+    except urllib.error.HTTPError as e:res[e.code]+=1;brk.append((r['id'],e.code,r['source']))
+    except Exception as e:res['no answer']+=1;brk.append((r['id'],str(e)[:60],r['source']))
+    time.sleep(.5)
+print('links',dict(res),brk[:12])
 print('requests',n,'failures',len(bad))
 for x in bad[:120]:print('FAIL',x)
