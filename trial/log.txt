@@ -1,1 +1,15 @@
-FAIL <urlopen error timed out>
+2010 list opens; still lists 3 of 3
+2011 list opens; still lists 10 of 10
+2012 list opens; still lists 2 of 2
+2013 list opens; still lists 3 of 3
+2014 list opens; still lists 14 of 14
+2015 list opens; still lists 146 of 146
+2016 list opens; still lists 17 of 17
+2017 list opens; still lists 12 of 12
+2018 list opens; still lists 19 of 19
+2019 list opens; still lists 18 of 18
+2020 list opens; still lists 14 of 14
+2021 list opens; still lists 11 of 11
+2022 list opens; still lists 11 of 11
+2023 list opens; still lists 32 of 32
+2024 list opens; still lists 2 of 2
