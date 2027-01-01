@@ -17,7 +17,8 @@ async function recordCounts(env,working,fresh){
 // One order list is one department and one year. A list that fails now may have been read before; its records stay and it still counts as read.
 const listState=j=>j.error?'failing':!j.done_at?'unread':j.listed?'read':'empty';
 // The share is rounded down, so 100% means every known list. Years still unknown to this site cannot be counted.
-function listSummary(jobs){const n={total:jobs.length,read:0,empty:0,failing:0,unread:0,everRead:0};for(const j of jobs){n[listState(j)]++;if(j.done_at)n.everRead++}return {...n,percent:n.total?Math.floor(1000*n.everRead/n.total)/10:0}}
+function listSummary(jobs){const n={total:jobs.length,read:0,empty:0,failing:0,unread:0,everRead:0};for(const j of jobs){n[listState(j)]++;if(j.done_at)n.everRead++}// A list of the new year that has not been read yet is counted apart in words, so it does not read like a broken old list.
+  const year=new Date(Date.now()+198e5).getUTCFullYear(),failingNew=jobs.filter(j=>j.error&&!j.done_at&&+j.year===year).length;return {...n,...(failingNew?{failingNew,newYear:year}:{}),percent:n.total?Math.floor(1000*n.everRead/n.total)/10:0}}
 // Yearly tender counts from the archive's bulk file (scripts/refresh-tenders.mjs), renewed weekly without a database job. If the file cannot be read, the last counts stay.
 async function tenderCoverage(env){try{
   const s=JSON.parse(await readAsset(env,'/data/tenders/summary.json')),checked=new Date(s.made+'+05:30').toISOString(),{years,...stats}=coverageTenderStats({},s);

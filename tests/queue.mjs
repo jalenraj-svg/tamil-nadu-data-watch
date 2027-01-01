@@ -159,3 +159,7 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   assert.deepEqual(jobState(),done,'nightly setup leaves the completed pass alone');
 }
 globalThis.Date=RealDate;globalThis.fetch=realFetch;console.log('Queue checks passed');
+{ // An unread list of the new year is counted apart from an older list that fails. The test clock may be moved, so the year is read from it.
+  const y=new Date(Date.now()+198e5).getUTCFullYear(),w2=await load('\nexport{listSummary as summary};'),n=w2.summary([{error:'x',year:y},{error:'x',year:y-1},{error:'x',year:y,done_at:'d'}]);
+  assert.equal(n.failing,3);assert.equal(n.failingNew,1);assert.equal(n.newYear,y);
+}
