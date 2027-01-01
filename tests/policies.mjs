@@ -19,14 +19,14 @@ const u=vm.createContext({});vm.runInContext(shared()+";let lang='en';const tr=(
 assert.equal(who(2026),'dmk,tvk');assert.equal(who(2021),'aiadmk,dmk');assert.equal(who(2025),'dmk');assert.equal(who(2020),'aiadmk');assert.equal(who(2010),'dmk');assert.equal(t.budgetYear(2026),'2026–27');
 const g=JSON.parse(JSON.stringify(t.policyDepartments([{department:'Water',title:'Policy Note A'},{department:'Energy',title:'Solar Policy'},{department:'Energy',title:'Policy Note B'}])));assert.deepEqual(g.map(x=>[x[0],x[1].map(r=>r.title)]),[['Energy',['Policy Note B','Solar Policy']],['Water',['Policy Note A']]]);
 // Every department picture is a small local file with a description in both languages.
-const art=vm.runInContext('DEPT_ART',u);assert.equal(Object.keys(art).length,38);
+const art=vm.runInContext('DEPT_ART',u);assert.equal(Object.keys(art).length,39);
 for(const [name,[file,en,ta]] of Object.entries(art)){const size=fs.statSync('public/departments/'+file+'.webp').size;assert.ok(size<200_000,file+' is '+size+' bytes');assert.ok(en&&/[\u0B80-\u0BFF]/.test(ta),name)}
 // Phones load a smaller copy of each department picture and district cover.
 for(const d of ['departments','district-covers'])for(const n of fs.readdirSync('public/'+d).filter(n=>n.endsWith('.webp'))){const s='public/'+d+'/small/'+n;assert.ok(fs.existsSync(s),s+' is missing');assert.ok(fs.statSync(s).size<fs.statSync('public/'+d+'/'+n).size,s+' is not smaller')}
-assert.equal(fs.readdirSync('public/departments').filter(n=>n.endsWith('.webp')).length,38);
+assert.equal(fs.readdirSync('public/departments').filter(n=>n.endsWith('.webp')).length,39);
 // Every district has its own name board, a small local file.
-const names=vm.runInContext('DISTRICTS.map(d=>placeSlug(d[0]))',u);assert.equal(names.length,38);
-for(const n of names)assert.ok(fs.statSync('public/district-boards/'+n+'.webp').size<100_000,n);assert.equal(fs.readdirSync('public/district-boards').length,38);
+const names=vm.runInContext('DISTRICTS.map(d=>placeSlug(d[0]))',u);assert.equal(names.length,39);
+for(const n of names)assert.ok(fs.statSync('public/district-boards/'+n+'.webp').size<100_000,n);assert.equal(fs.readdirSync('public/district-boards').length,39);
 // Every district with a cover has its picture, and every picture is listed.
 const covers=fs.readFileSync('src/ui/district.js','utf8').match(/const COVERS=new Set\(\[(.*?)\]\)/)[1].split(',').map(x=>x.slice(1,-1));
 assert.deepEqual(fs.readdirSync('public/district-covers').filter(n=>n.endsWith('.webp')).sort(),covers.map(n=>n+'.webp').sort());for(const n of covers){assert.ok(names.includes(n),n);assert.ok(fs.statSync('public/district-covers/'+n+'.webp').size<250_000,n)}

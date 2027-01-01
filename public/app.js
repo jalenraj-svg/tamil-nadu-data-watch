@@ -1336,6 +1336,7 @@ const DEPT_ART={
   'Health and Family Welfare':['health','A doctor examining a child held by the mother','தாயின் மடியில் உள்ள குழந்தையைப் பரிசோதிக்கும் மருத்துவர்'],
   'Higher Education':['higher-education','Students and a teacher in a laboratory','ஆய்வகத்தில் மாணவர்களும் ஆசிரியரும்'],
   'Highways and Minor Ports':['highways-ports','Road work near a bridge and a harbour','பாலம், துறைமுகம் அருகே சாலைப் பணி'],
+  'Hindu Religious and Charitable Endowments':['hrce','Office staff checking account books while meals are served, with a temple beyond','கணக்குப் புத்தகங்களைப் பார்க்கும் பணியாளர்கள், உணவு பரிமாறுதல், பின்னால் கோயில்'],
   'Home, Prohibition and Excise':['home','Police helping at a road crossing, with a firefighter','சாலைக் கடவில் உதவும் காவலர்களும் தீயணைப்பு வீரரும்'],
   'Housing and Urban Development':['housing-urban','A family shown a plan in front of new apartments','புதிய குடியிருப்புகள் முன் வரைபடம் காணும் குடும்பம்'],
   'Human Resources Management':['human-resources','A staff training session and an interview','பணியாளர் பயிற்சியும் நேர்காணலும்'],
