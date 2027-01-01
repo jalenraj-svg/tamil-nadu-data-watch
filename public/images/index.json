@@ -1086,6 +1086,76 @@
       "height": 675,
       "alt_en": "Empty seats in an assembly chamber",
       "alt_ta": "சட்டமன்ற அரங்கின் காலி இருக்கைகள்"
+    },
+    "audit-report": {
+      "path": "/images/scenes/audit-report.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A magnifying glass over a ledger",
+      "alt_ta": "கணக்கேட்டின் மீது உருப்பெருக்கி"
+    },
+    "prohibition-excise": {
+      "path": "/images/scenes/prohibition-excise.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A padlock and ledger at a checkpoint",
+      "alt_ta": "சோதனைச் சாவடியில் பூட்டும் பதிவேடும்"
+    },
+    "legal-aid": {
+      "path": "/images/scenes/legal-aid.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A legal help desk with two chairs",
+      "alt_ta": "இரு நாற்காலிகளுடன் சட்ட உதவி மேசை"
+    },
+    "information-technology": {
+      "path": "/images/scenes/information-technology.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Files beside a laptop",
+      "alt_ta": "கோப்புகளும் மடிக்கணினியும்"
+    },
+    "grievance-camp": {
+      "path": "/images/scenes/grievance-camp.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A petition desk under a tent",
+      "alt_ta": "கூடாரத்தில் மனு பெறும் மேசை"
+    },
+    "motor-vehicle-permits": {
+      "path": "/images/scenes/motor-vehicle-permits.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A licensing counter",
+      "alt_ta": "உரிம மேசை"
+    },
+    "professional-register": {
+      "path": "/images/scenes/professional-register.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A register with a stethoscope and pen",
+      "alt_ta": "பதிவேடு, இதயத்துடிப்புமானி, பேனா"
+    },
+    "labour-tribunal": {
+      "path": "/images/scenes/labour-tribunal.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A meeting table with a helmet and files",
+      "alt_ta": "மேசையில் தலைக்கவசமும் கோப்புகளும்"
+    },
+    "museum-archaeology": {
+      "path": "/images/scenes/museum-archaeology.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Pottery pieces in an excavation trench",
+      "alt_ta": "அகழாய்வுக் குழியில் பானை ஓடுகள்"
+    },
+    "price-support-procurement": {
+      "path": "/images/scenes/price-support-procurement.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Sacks on a weighing platform",
+      "alt_ta": "எடைமேடையில் விளைபொருள் மூட்டைகள்"
     }
   }
 }
