@@ -1,7 +1,7 @@
 // The daily comparison with independent lists: same file in another spelling is the same, only official links are taken, nothing goes into the records.
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import {fileKey,csv,tndRows,compare,leftOut} from '../scripts/source-watch.mjs';
+import {fileKey,csv,tndRows,compare,leftOut,carried} from '../scripts/source-watch.mjs';
 assert.equal(fileKey('https://www.cms.tn.gov.in/document/GO/GO%204D%20NO%2045.pdf'),fileKey('http://cms.tn.gov.in/document/GO/GO 4D NO 45.pdf'));assert.equal(fileKey('https://a.tn.gov.in/gazette\\2022\\31_I.pdf'),fileKey('https://a.tn.gov.in/gazette/2022/31_I.pdf'));
 assert.notEqual(fileKey('https://a.tn.gov.in/x/26.pdf'),fileKey('https://a.tn.gov.in/y/26.pdf'));assert.equal(fileKey('https://a.tn.gov.in/100%.pdf'),'a.tn.gov.in/100%.pdf');
 const row=(link,extra='')=>'<tr data-q="x"><td><a href="https://other.example/1">G.O.(Ms) No.1</a></td><td>Finance &amp; Planning</td><td>Text</td><td>1 June 2026</td><td><a href="'+link+'">PDF</a></td>'+extra+'</tr>';
@@ -18,3 +18,4 @@ const cell=(text,link)=>({text,links:link?[link]:[]}),entry=(no,day,file)=>[cell
 const e=c.t.parseExtra([entry('187','29-03-2021','2022/187_Ex_VI_1.pdf'),entry('187','31-03-2021','2021/187_Ex_VI_1.pdf')]).records;
 assert.deepEqual([e[0].date,e[0].id,e[0].source],['2022-03-29','gazette-extra-2021-03-29-187-PartVI--Section1-1','https://stationeryprinting.tn.gov.in/extraordinary/2022/187_VI_1.pdf']);assert.ok(e[1].date==='2021-03-31'&&e[1].source.endsWith('/2021/187_Ex_VI_1.pdf'));
 console.log('Source watch checks passed');
+assert.deepEqual(carried({'Extraordinary Gazette, 2026':[1],'Ordinary Gazette issues, 2025':[2],'Tamil Nadu Data':[3]},{'Tamil Nadu Data':[]},'2027'),{'Extraordinary Gazette, 2026':[1]},'last year is kept over the new year');

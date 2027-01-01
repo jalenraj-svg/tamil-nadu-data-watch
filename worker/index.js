@@ -1904,7 +1904,7 @@ const JOBS={
     if(from<0&&j.stored)throw Error('Official list came back empty; earlier records kept');
     if(hash===j.hash)return {bytes:html.length,same:true};
     const p=parseGoPage(html,j.part,j.year);
-    if(!p.records.length&&(j.stored||p.listed||!/No Data Found for current Year/i.test(html)))throw Error('Official list empty or unreadable; earlier records kept');
+    if(!p.records.length&&(j.stored||p.listed||!/No Data Found for current Year/i.test(html)))throw Error('Official list empty or unreadable; earlier records kept (entries on page '+p.listed+', unreadable '+p.skipped+', list markup '+(from<0?'absent':'present')+')');
     if(!p.skipped)for(const r of p.records)r.completeList=true;
     const stats=await storeRecords(env,p.records);let writes=stats.writes;
     const known=p.years.filter(y=>y!==j.year&&y<=thisYear());if(known.length)writes+=await addJobs(env,known.map(y=>['go:'+j.part+':'+y,'go',j.part,j.label,y,1,new Date().toISOString()]));

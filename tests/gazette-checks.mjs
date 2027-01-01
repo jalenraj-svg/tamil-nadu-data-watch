@@ -44,6 +44,7 @@ assert.equal((await show('',{...row,extra:JSON.stringify({check:{s:'read',rev:w.
   try{process.env.PATH=dir+'/bin:'+PATH;console.log=()=>{};globalThis.setTimeout=(f,ms,...a)=>wait(f,0,...a);
     globalThis.fetch=async u=>{u=String(u);if(u.includes('/api/records'))return Response.json({results:list});got.push(u.split('/').pop());return u.includes('dead')?new Response('',{status:404}):u.includes('slow')?new Response('',{status:503}):new Response('%PDF-1.4')};
     const go=()=>main(['2023','--static='+dir+'/out']),read=()=>fs.readFileSync(dir+'/out/2023.txt','utf8');
+    const all=list.splice(0);await go();assert.ok(!fs.existsSync(dir+'/out/2023.txt'),'a year with no entries has no file');list.push(...all);
     await go();assert.deepEqual(got,['320.pdf','dead.pdf','slow.pdf']);assert.deepEqual(read().trim().split('\n').map(l=>l.split('|')[0]+' '+stateOf(l)),['gazette-b unread','gazette-extra-2023-08-25-320-PartII-1 official']);
     assert.deepEqual(JSON.parse(fs.readFileSync(dir+'/out/index.json','utf8')).total,{official:1,partial:0,conflict:0,unread:1});
     const before=read();got=[];await go();assert.deepEqual(got,['slow.pdf'],'only what is still open');assert.equal(read(),before);

@@ -16,6 +16,7 @@ const official=u=>{try{const h=new URL(u);return h.protocol==='https:'&&/(^|\.)t
 export function tndRows(html){const out=[];for(const b of html.split(/<tr\b/i).slice(1)){const tr=b.split(/<\/tr>/i)[0],link=official(text(/href="(https:\/\/[^"]+\.pdf)"/i.exec(tr)?.[1]||'')),cells=[...tr.matchAll(/<td\b[^>]*>([\s\S]*?)<\/td>/gi)].map(m=>text(m[1]));if(link&&cells.length>=4)out.push({ref:cells[0].slice(0,80),dept:cells[1].slice(0,90),said:cells[3].slice(0,30),link})}return out}
 const dmy=s=>/^\d{4}-/.test(s)?s:s.split('-').reverse().join('-');
 export function compare(theirs,ours,key){const have=new Set(ours),seen=new Set(),missing=[];let matched=0,repeated=0;for(const r of theirs){const k=key(r);if(seen.has(k)){repeated++;continue}seen.add(k);if(have.has(k))matched++;else missing.push(r)}return {listed:theirs.length,matched,repeated,missing}}
+export const carried=(old,now,year)=>Object.fromEntries(Object.entries(old).filter(([k])=>!(k in now)&&k.endsWith(', '+(year-1))));
 // Left out of our records on purpose: appointments of named people (Part I) and private notices (Part VI, Section 4).
 export const leftOut=part=>/Part\s*[-–—]*\s*(?:I|1)\s*$/i.test(part)||/VI\W*Section\W*4/i.test(part);
 const get=async u=>{const r=await fetch(u,{headers:AGENT,signal:AbortSignal.timeout(90000)});if(!r.ok)throw Error('HTTP '+r.status+' '+u);return r.text()},wait=ms=>new Promise(f=>setTimeout(f,ms));
@@ -27,6 +28,8 @@ async function main(){
   const gazette=await ours('group=gazette'+from);
   await list('Extraordinary Gazette, '+year,async()=>{const t=csv(await get(CSV+'ExtraOrdinaryGazattes_'+year+'.csv')).map(r=>({ref:'Extraordinary Gazette '+r['Issue No'],date:dmy(r['Issue Date']),part:r['Extraordinary Part & Section'],link:official(r['PDF Link'])})).filter(r=>r.link),files=new Map(t.map(r=>[fileKey(r.link),r]));return compare([...files.values()],gazette.map(r=>fileKey(r.source)),r=>fileKey(r.link))});
   await list('Ordinary Gazette issues, '+year,async()=>compare(csv(await get(CSV+'GazatteIssues_'+year+'.csv')).map(r=>({ref:'Ordinary Gazette '+Number(r['Issue No']),date:dmy(r.Date),link:official(r.URL)})),gazette.filter(r=>/^Ordinary Gazette \d+$/.test(r.ref)).map(r=>r.ref+'|'+r.date),r=>r.ref+'|'+r.date));
+  // Late entries of last year are still unchecked in January: its lists stay when the names move to the new year.
+  Object.assign(lists,carried(old.lists,lists,year));
   const next=JSON.stringify({about:'Documents that two independent lists have and our records do not. For checking against the official file; nothing here is a record.',lists},null,1)+'\n';
   if(!fs.existsSync(FILE)||fs.readFileSync(FILE,'utf8')!==next)fs.writeFileSync(FILE,next);if(failed)process.exitCode=1}
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href)await main();

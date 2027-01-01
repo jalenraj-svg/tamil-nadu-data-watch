@@ -45,7 +45,8 @@ export async function main(argv,began=Date.now()){
     const file=path.join(dir,year+'.txt'),lines=linesOf(file),list=await listYear(year),bySource=new Map(),n={listed:list.length,due:0,fetched:0,bytes:0,ocr:0,left:0,official:0,partial:0,conflict:0,unread:0};stats[year]=n;
     for(const r of list){if(!r.source?.startsWith(HOST)||!/\.pdf$/i.test(r.source))continue;r.key=t.gazetteKey(r);
       const old=lines.get(r.id)?.split('|');if(old?.[1]===r.key&&(old[3]!=='-'||!/^HTTP|^not a PDF/.test(old[4])||daysBetween(old[2],today)<AGAIN))continue;n.due++;bySource.set(r.source,[...bySource.get(r.source)||[],r])}
-    const save=()=>write(file,[...lines].sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]+'\n').join(''));
+    // A new year has no entries yet. An empty file is not a published result, so none is written.
+    const save=()=>lines.size&&write(file,[...lines].sort((a,b)=>a[0]<b[0]?-1:1).map(x=>x[1]+'\n').join(''));
     for(const source of [...bySource.keys()].sort()){
       if(stop||Date.now()>until||files<=0){n.left++;continue}
       const saved=opt.texts&&path.join(opt.texts,hash(source).slice(0,24)+'.json');let pages=null,why='';try{pages=JSON.parse(fs.readFileSync(saved,'utf8'));if(pages[0].method==='text'&&!legible(pages[0].text))pages=null}catch{}
