@@ -224,10 +224,12 @@ const SCENES=[
  ['awards-recognition',/\bawards?\b(?! of (?:contract|tender|work))|\bprizes?\b|\bmedals?\b/i,1],
  ['bill-and-act',/\bacts?,? (?:18|19|20)\d\d\b|\bordinance\b|\b(?:appropriation|amendment) bill\b|\bbill no\b/i,1]];
 const NOT_WORK=/\b(posts?|posting|promotion|transfer|pay|salary|leave|retire\w*|court case|w\.?p\.?|contempt|amendment|rules|disciplinary|establishment|appointment|land acquisition)\b/i;
-function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>!x[2]&&x[1].test(s))?.[0]||null}
+// A rule must start at the start of a word: "release" is not a lease, "thousand" is not sand and "medal" is not dal.
+const AT_WORD=new Map(),says=(re,s)=>{let x=AT_WORD.get(re);if(!x)AT_WORD.set(re,x=new RegExp('(?<![a-z])(?:'+re.source+')',re.flags));return x.test(s)};
+function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>!x[2]&&says(x[1],s))?.[0]||null}
 // Notices and orders about rules, land or elections are not works, so they have their own match. Staff, court and named-person matters stay without.
 const NOT_SUBJECT=/\b(posts?(?!.?(?:matric|harvest))|posting|promotion|transfers?|pay|salary|leave|court case|w\.?p\.?|contempt|disciplinary|appointment|recruitment)\b|^(?:establishment|estt)\b/i;
-function subjectSceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');if(r.tender_id||namesPerson(r)||NOT_SUBJECT.test(s))return null;const found=SCENES.filter(x=>x[2]&&x[1].test(s));
+function subjectSceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');if(r.tender_id||namesPerson(r)||NOT_SUBJECT.test(s))return null;const found=SCENES.filter(x=>x[2]&&says(x[1],s));
   // A weekly Gazette heading can list unrelated notices together: no one of them stands for the issue. An Act beside one subject is not a second one.
   return /^Ordinary Gazette\b/i.test(s)&&found.filter(x=>x[0]!=='bill-and-act').length>1?null:found[0]?.[0]||null}
 const pictureScene=r=>sceneOf(r)||subjectSceneOf(r);
