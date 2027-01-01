@@ -88,23 +88,23 @@ const SCENES=[
  ['roof-waterproofing',/water ?proof\w*|weathering course|roof\w* (?:repair|sheet|work)|leak\w*/i],
  ['flooring',/flooring|floor tiles?/i],
  ['painting',/painting|white ?wash\w*/i],
- ['doors-windows',/doors?\b|windows?\b|grills?\b|weld ?mesh/i],
+ ['doors-windows',/doors?\b|(?<!single )windows?\b|grills?\b|weld ?mesh/i],
  ['new-school',/(?:construct|new)\w*[^.]{0,50}(?:school|class ?rooms?)/i],
  ['electrical-works',/electrical (?:works?|installation|arrangement)|wiring|E\.?I\.? (?:and|arrangement)|plug point/i],
  ['lift-aircon',/\blifts?\b|elevator|air ?condition\w*/i],
  ['generator-ups',/generators?\b|\bUPS\b|batter(?:y|ies)/i],
  ['school-repair',/(?:repair|renovat)\w*[^.]{0,50}(?:school|class ?rooms?)/i],
  ['smart-class',/smart class\w*|hi.?tech lab|computer lab/i],
- ['furniture',/furniture|cots?\b|desks?\b|bench\w*|chairs?\b|almirah|racks?\b/i],
+ ['furniture',/furniture|cots?\b|desks?\b|bench(?:es)?\b|chairs?\b|almirah|racks?\b/i],
  ['computers',/computers?|laptops?|printers?|servers?\b|software|website|toner/i],
  ['printing',/printing|stationery/i],
- ['uniforms-textiles',/uniforms?|cloth\b|textile|footwear|blankets?|bed ?sheets?/i],
+ ['uniforms-textiles',/uniforms?\b|cloth\b|textile|footwear|blankets?|bed ?sheets?/i],
  ['college',/colleges?\b[^.]{0,40}(?:building|construct)|(?:building|construct)\w*[^.]{0,40}colleges?\b/i],
  ['library',/librar(?:y|ies)/i],
  ['hostel',/hostels?\b/i],
  ['anganwadi',/anganwadi|child(?:ren)? cent(?:re|er)/i],
  ['noon-meal',/noon meal|breakfast scheme|nutritious meal/i],
- ['medicines',/drugs?\b|medicines?|surgicals?|reagents?|consumables?/i],
+ ['medicines',/(?<!narcotic )drugs?\b(?! abuse)|(?<!(?:indian|system of|systems of) )medicines?\b|surgicals?|reagents?|consumables?/i],
  ['lab-instruments',/chromatograph\w*|analy[sz]er|spectro\w*|laboratory equipment/i],
  ['hospital',/(?:construct|building|block)\w*[^.]{0,50}hospital|hospital[^.]{0,40}(?:building|block)/i],
  ['phc',/primary health|health (?:sub.?)?cent(?:re|er)/i],
@@ -119,12 +119,12 @@ const SCENES=[
  ['parking',/parking/i],
  ['fishing-lease',/fishery|fishing rights?/i],
  ['tree-yield',/usufruct|tree yield|yield of (?:trees|tamarind|coconut)/i],
- ['lease-auction',/auction|leas(?:e|ing)\b|licen[cs]e fee|collection of fees?/i],
+ ['lease-auction',/^(?!.*(?:borrowing|government stock|securities)).*auction|leas(?:e|ing)\b|licen[cs]e fee|collection of fees?/i],
  ['market',/market (?:complex|building|shed)|daily market|shandy/i],
- ['food-supplies',/dh?all?\b|palm ?oil|sugar\b|\brice\b|\beggs?\b|provisions?|grocer\w*/i],
+ ['food-supplies',/dh?all?\b|palm ?oil|sugar\b|\brice\b|\beggs?\b|provisions\b|grocer\w*/i],
  ['milk-dairy',/aavin|dairy|milk\b|chilling/i],
  ['sugar-mill',/sugar mill|sugarcane/i],
- ['paper-mill',/TNPL|paper (?:mill|machine)|pulp/i],
+ ['paper-mill',/TNPL|paper (?:mill|machine)|(?<!mango )pulp(?! (?:units?|industr))/i],
  ['goods-transport',/transport(?:ation)? of|loading|unloading|handling contract/i],
  ['godown',/godowns?|storage (?:shed|facility)|paddy procurement/i],
  ['ration-shop',/ration shop|fair price shop|public distribution shop/i],
@@ -139,7 +139,7 @@ const SCENES=[
  ['office-building',/(?:construct)\w*[^.]{0,60}(?:office|taluk|collectorate|court|police station|fire station)[^.]{0,20}building|(?:office|court) (?:complex|building)/i],
  ['fire-station',/fire (?:station|tender|service)/i],
  ['power-lines',/conductors?\b|cables?\b|electric poles?|energy meters?/i],
- ['thermal-plant',/thermal power|TTPS|NCTPS|MTPS|turbine|boiler/i],
+ ['thermal-plant',/thermal power|TTPS|NCTPS|MTPS|turbine(?! fuel)|boiler/i],
  ['power-substation',/sub.?station|transformer/i],
  ['solar',/solar/i],
  ['forest-works',/forest|fire ?line|elephant[- ]proof/i],
@@ -149,7 +149,7 @@ const SCENES=[
  ['fodder-cattle',/fodder|cattle|poultry|goats?\b/i],
  ['veterinary',/veterinary (?:hospital|dispensary|institution)|cattle shed/i],
  ['tourism',/tourism|tourist (?:facility|facilities|amenit\w*)/i],
- ['vehicle-spares',/tyres?\b|spares?\b|lubricants?|diesel|fuel\b/i],
+ ['vehicle-spares',/tyres?\b|spares?\b|lubricants?|diesel|(?<!turbine )fuel\b/i],
  ['heavy-machinery',/JCB|excavator|earth ?mover|road roller/i],
  ['manpower-services',/man ?power|outsourc\w*|security (?:guard|services)|house ?keeping/i],
  ['events',/shamiana|pandal|exhibition|decorations?/i],
@@ -256,7 +256,8 @@ const ART={water:'<path d="M24 6C17 16 11 22 11 30a13 13 0 0 0 26 0C37 22 31 16 
 const svgText=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c])).replace(/[\u0000-\u0008\u000b\u000c\u000e-\u001f]/g,'');
 // Width estimate in ems, deliberately a little wide so that text never runs off the card.
 const emWidth=s=>{let w=0;for(const c of s)w+=/[\u0bbe-\u0bcd\u0bd7]/.test(c)?.42:/[\u0b80-\u0bff]/.test(c)?.88:/[mwMW]/.test(c)?.88:/[A-Z₹&%@]/.test(c)?.7:/[ilj.,:;'|()\[\]!]/.test(c)?.32:c===' '?.28:.57;return w};
-function wrapText(text,width,maxLines,big,small){text=String(text||'').replace(/\s+/g,' ').trim();let lines=[],size=big;for(;;size-=2){lines=[];let line='';for(const word of text.split(' ')){const next=line?line+' '+word:word;if(emWidth(next)*size>width&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);if(lines.length<=maxLines||size<=small)break}if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…'}return {lines,size}}
+// Tamil fonts differ more in width than Latin ones, so a Tamil line gets a little more room.
+function wrapText(text,width,maxLines,big,small){text=String(text||'').replace(/\s+/g,' ').trim();if(/[\u0b80-\u0bff]/.test(text))width/=1.12;let lines=[],size=big;for(;;size-=2){lines=[];let line='';for(const word of text.split(' ')){const next=line?line+' '+word:word;if(emWidth(next)*size>width&&line){lines.push(line);line=word}else line=next}if(line)lines.push(line);if(lines.length<=maxLines||size<=small)break}if(lines.length>maxLines){lines=lines.slice(0,maxLines);lines[maxLines-1]=lines[maxLines-1].replace(/\s*\S*$/,'')+'…'}return {lines,size}}
 const cardMoney=(n,ta)=>n==null?null:n>=1e7?'₹'+(n/1e7).toLocaleString('en-IN',{maximumFractionDigits:2})+(ta?' கோடி':' crore'):n>=1e5?'₹'+(n/1e5).toLocaleString('en-IN',{maximumFractionDigits:2})+(ta?' லட்சம்':' lakh'):'₹'+Number(n).toLocaleString('en-IN');
 const cardDate=(d,ta)=>/^\d{4}-\d{2}-\d{2}/.test(d||'')?Number(d.slice(8,10))+' '+(ta?['ஜனவரி','பிப்ரவரி','மார்ச்','ஏப்ரல்','மே','ஜூன்','ஜூலை','ஆகஸ்ட்','செப்டம்பர்','அக்டோபர்','நவம்பர்','டிசம்பர்']:['January','February','March','April','May','June','July','August','September','October','November','December'])[Number(d.slice(5,7))-1]+' '+d.slice(0,4):null;
 // What the subject calls the amount. Without a clear word in the subject the neutral label stays.
@@ -378,7 +379,7 @@ function cardAmounts(r){
 // A short headline from the official subject: file headings, sanction wording and the amount (shown in its own box) are left out. Words are only dropped, never added.
 const CARD_FILLER=/^(?:orders?|issued|orders?\s+issued|regarding|reg|(?:revised\s+)?(?:administrative|financial)(?:\s+(?:and|&)\s+(?:administrative|financial))?\s+sanctions?(?:\s+(?:accorded|issued|for|of)\b.{0,40})?|announcements?\b.*|budget\s+announcements?\b.*|housing for all|(?:19|20)\d\d\s*[–—-]\s*(?:19|20)?\d\d)\.?$/i;
 function cardHeadline(clean,dept=''){
-  const parts=clean.split(/\s*[–—]\s*|\s+-\s*|\s*-\s+/).map(x=>x.trim()).filter(x=>x&&!CARD_FILLER.test(x)&&!/\bDepartment$/i.test(x)&&x.toLowerCase()!==dept.toLowerCase()),best=parts.find(x=>x.length>=32)||[...parts].sort((a,b)=>b.length-a.length)[0]||clean;
+  const parts=clean.split(/(?<!\d)\s*[–—]\s*|\s*[–—]\s*(?!\d)|\s+-\s*|\s*-\s+/).map(x=>x.trim()).filter(x=>x&&!CARD_FILLER.test(x)&&!/\bDepartment$/i.test(x)&&x.toLowerCase()!==dept.toLowerCase()),best=parts.find(x=>x.length>=32)||[...parts].sort((a,b)=>b.length-a.length)[0]||clean;
   const s=best.replace(/^(?:(?:revised|administrative|financial|and|&)\s+)*sanction\s+(?:accorded\s+)?(?:for|to|towards)\s+(?:the\s+)?/i,'').replace(/[\s,]+(?:at|for|with)\s+(?:a|an|the)\s+(?:(?:total|estimated|project)\s+)*(?:cost|sum|amount)\s+of\b.*$/i,'').replace(/,\s*constitution of\b.*$/i,'').trim();
   return s.length>11?s[0].toUpperCase()+s.slice(1):clean;
 }

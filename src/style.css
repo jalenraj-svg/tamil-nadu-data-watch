@@ -144,3 +144,5 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 @media(max-width:640px){.recordrow{grid-template-columns:35px minmax(0,1fr)}.recordrow .amount{white-space:normal}}
 .docicon{display:block;margin:14px auto;opacity:.4}
 .posts{width:100%;border-collapse:collapse;margin:8px 0}.posts th,.posts td{border:1px solid #ddd;padding:6px 8px;text-align:right}.posts th:first-child,.posts td:first-child{text-align:left}
+/* Room is kept while the figures load, so that the foot of the page does not jump. */
+#insightsBody:not(:has(.years)){min-height:160vh}

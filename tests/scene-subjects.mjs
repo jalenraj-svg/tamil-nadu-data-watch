@@ -102,3 +102,8 @@ for(const [title,wrong] of [['Release of Rs.20 lakh to the State Haj Committee',
   assert.notEqual(pictureScene({title}),wrong,title);
 assert.equal(pictureScene({title:'Lease of government land by public auction'}),'lease-auction');
 console.log('Word start checks passed');
+
+// Words that only look like goods or works.
+for(const title of ['Market Borrowing Programme - Sale of Tamil Nadu Government Stock by Auction','Provision of insurance cover','Persons with Benchmark Disability','Prospectus for Indian Medicine and Homoeopathy','Aviation Turbine Fuel tax','Uniformed Services Recruitment Board','Single Window Portal','Price support for mango pulp'])assert.equal(sceneOf({title}),null,title);
+for(const [title,id] of [['Purchase of medicines','medicines'],['Supply of desks and benches','furniture'],['Auction of cashew trees','lease-auction'],['Supply of uniforms','uniforms-textiles']])assert.equal(sceneOf({title}),id,title);
+{ const h=vm.runInContext('cardHeadline',c);assert.equal(h('Policy note 2026–27, Animal Husbandry Department'),'Policy note 2026–27, Animal Husbandry Department');assert.equal(h('Construction of bridge at Salem – Administrative sanction – Orders issued'),'Construction of bridge at Salem'); }
