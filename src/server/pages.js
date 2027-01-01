@@ -48,7 +48,7 @@ const SITEMAP_SIZE=5000,xml=body=>new Response('<?xml version="1.0" encoding="UT
 async function sitemap(env,origin,part){
   if(!part){const top=(await env.DB.prepare('SELECT max(n) m FROM records').first())?.m||0,pages=Math.ceil(top/SITEMAP_SIZE);return xml('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Array.from({length:pages},(_,i)=>'<sitemap><loc>'+origin+'/sitemap-'+(i+1)+'.xml</loc></sitemap>').join('')+'</sitemapindex>')}
   const {results}=await env.DB.prepare('SELECT id FROM records WHERE n>? AND n<=? AND same_as IS NULL').bind((part-1)*SITEMAP_SIZE,part*SITEMAP_SIZE).all();
-  return xml('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+(part===1?'<url><loc>'+origin+'/</loc></url>'+['',...DISTRICTS.map(d=>'/'+placeSlug(d[0]))].map(s=>'<url><loc>'+origin+'/district'+s+'</loc></url>').join(''):'')+results.map(r=>'<url><loc>'+attr(origin+'/record/'+encodeURIComponent(r.id))+'</loc></url>').join('')+'</urlset>');
+  return xml('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+(part===1?'<url><loc>'+origin+'/</loc></url>'+Object.keys(VIEWS).filter(v=>v!=='corrections').map(v=>'<url><loc>'+origin+'/?view='+v+'</loc></url>').join('')+['',...DISTRICTS.map(d=>'/'+placeSlug(d[0]))].map(s=>'<url><loc>'+origin+'/district'+s+'</loc></url>').join(''):'')+results.map(r=>'<url><loc>'+attr(origin+'/record/'+encodeURIComponent(r.id))+'</loc></url>').join('')+'</urlset>');
 }
 async function deadlines(env,p){
   const mode=p.get('mode')==='changed'?'changed':'closing',now=new Date(Date.now()+19800000).toISOString().slice(0,19),where=[],args=[];
