@@ -535,7 +535,9 @@ const isTender=r=>!!r.tender_id;
 const title=r=>(lang==='ta'?r.titleTa:'')||r.short_name||r.shortTitle||r.title||r.ref;
 const value=r=>isTender(r)?r.value_inr:r.amount;
 // Missing from the subject is not the same as missing from the official document.
-const documentAmountStatus=r=>({pending:tr('PDF verification pending','PDF சரிபார்ப்பு நிலுவையில் உள்ளது'),partial:tr('PDF partly checked','PDF பகுதியளவு சரிபார்க்கப்பட்டது'),not_found:tr('No sanction located in PDF','PDF-இல் நிதி அனுமதித் தொகை கண்டறியப்படவில்லை'),review:tr('Amount needs PDF review','தொகையை PDF-இல் சரிபார்க்க வேண்டும்')})[r.documentAmount?.status];
+const documentAmountStatus=r=>({pending:tr('PDF verification pending','PDF சரிபார்ப்பு நிலுவையில் உள்ளது'),partial:tr('PDF partly checked','PDF பகுதியளவு சரிபார்க்கப்பட்டது'),not_found:costOnly(r)?tr('No sanction located; the PDF states a cost (see below)','நிதி அனுமதி கண்டறியப்படவில்லை; PDF ஒரு மதிப்பீட்டுத் தொகையைக் கூறுகிறது (கீழே காண்க)'):tr('No sanction located in PDF','PDF-இல் நிதி அனுமதித் தொகை கண்டறியப்படவில்லை'),review:tr('Amount needs PDF review','தொகையை PDF-இல் சரிபார்க்க வேண்டும்')})[r.documentAmount?.status];
+// A document can state a programme cost without sanctioning money. Say so, instead of only that no sanction was found.
+const costOnly=r=>r.documentAmount?.status==='not_found'&&!!r.story?.numbers?.some(n=>n.rs);
 const displayValue=r=>orderKind(r)==='ministers'?tr('Not applicable','பொருந்தாது'):r.amountAmbiguous?tr('Multiple amounts — see order','பல தொகைகள் — ஆணையைக் காண்க'):value(r)==null&&!isTender(r)?documentAmountStatus(r)||tr('Not stated in the subject','தலைப்பில் குறிப்பிடப்படவில்லை'):fmt(value(r));
 const documentAmountPage=r=>r.documentAmount?.status==='found'?tr('PDF p. '+r.documentAmount.page,'PDF பக். '+r.documentAmount.page):'';
 const bidValue=b=>b.quoted_value_inr??b.bid_value_inr??b.value_inr??b.quoted_value;
@@ -550,7 +552,7 @@ function gapHtml(r){const g=awardGap(r);if(!g)return '';if(Math.abs(g.d)<1)retur
   return '<span class="gap '+(low?'low':'high')+'">'+(low?'−':'+')+esc(fmt(Math.abs(g.d)))+' <span>('+(low?tr(p+' below estimate','மதிப்பீட்டைவிட '+p+' குறைவு'):tr(p+' above estimate','மதிப்பீட்டைவிட '+p+' அதிகம்'))+')</span></span>'}
 const awardAmount=r=>r.award_doubt?tr('Doubtful — open the record','ஐயத்திற்குரியது — பதிவைத் திறக்கவும்'):r.award_amount==null&&r.award_detail_unavailable?notChecked():fmt(r.award_amount);
 // Documents are listed by year, and the reference already holds it ("Policy note 2025–26"), so the year is read from there.
-const recordDate=r=>r.recordType==='audit'?(r.date?.length===10?niceDate(r.date):r.date||missing()):r.documentRecord?String(r.ref||'').match(/\d{4}(–\d\d)?/)?.[0]||r.date||missing():awarded(r)?tr('Award date: ','ஒப்பந்த முடிவுத் தேதி: ')+awardDate(r):dateConflict(r)?null:niceDate(dateOf(r));
+const recordDate=r=>r.recordType==='audit'?(r.date?.length===10?niceDate(r.date):r.date||missing()):r.documentRecord?(/^circular/i.test(r.ref||'')&&r.date?.length===10?niceDate(r.date):String(r.ref||'').match(/\b(?:19|20)\d\d(–\d\d)?\b/)?.[0]||r.date||missing()):awarded(r)?tr('Award date: ','ஒப்பந்த முடிவுத் தேதி: ')+awardDate(r):dateConflict(r)?null:niceDate(dateOf(r));
 // Department, number and date for one line under a title, as plain text to be escaped. An unknown department is left out and a year appears once.
 const metaLine=(r,date=true)=>[hasDept(r)&&dept(r),(!r.documentRecord||r.recordType==='audit')&&(r.ref||r.tender_id),date&&recordDate(r)].filter(Boolean);
 const dateConflict=r=>isTender(r)&&publishedWrong(r);
@@ -1014,7 +1016,7 @@ const DOCUMENT_ICON='<svg class="docicon" viewBox="0 0 64 80" width="64" height=
 const cardSvg=(r,art)=>infographic({...r,...(r.documentRecord?{date:null}:{}),...(hasDept(r)?{}:{department:''}),departmentTa:DEPT_TA[r.department]},lang==='ta',art);
 let cardArtWait=null;const cardArtReady=()=>cardArtWait??=new Promise((ok,no)=>{const s=document.createElement('script');s.src='/card-art.js?v=014a4caed4';s.onload=ok;s.onerror=()=>{cardArtWait=null;s.remove();no(Error('Card art did not load'))};document.head.append(s)});
 async function artFor(r){const x=cardIllustration(await imagesReady(),r);if(!x?.path)return '';try{const res=await fetch(x.path);if(!res.ok)return '';const b=await res.blob();if(b.size>400000||!/^image\/(?:png|jpeg|webp)$/.test(b.type))return '';return await new Promise(f=>{const q=new FileReader();q.onload=()=>f(q.result);q.onerror=()=>f('');q.readAsDataURL(b)})}catch{return ''}}
-async function cardPng(r){await cardArtReady();const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardSvg(r,await artFor(r)));await img.decode();const c=document.createElement('canvas');c.width=1080;c.height=img.naturalHeight||1350;c.getContext('2d').drawImage(img,0,0,1080,c.height);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('No image')),'image/png'))}
+async function cardPng(r){await cardArtReady();const img=new Image();img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardSvg(r,await artFor(r)));await img.decode();const c=document.createElement('canvas');c.width=1080;c.height=1350;const g=c.getContext('2d'),h=img.naturalHeight||1350,k=Math.min(1,1350/h);g.fillStyle='#0e4a35';g.fillRect(0,0,1080,1350);g.drawImage(img,(1080-1080*k)/2,0,1080*k,h*k);return new Promise((ok,no)=>c.toBlob(b=>b?ok(b):no(Error('No image')),'image/png'))}
 async function showPictures(r){
   const box=$('#infographic');await cardArtReady().catch(()=>{});if(currentRecord!==r||!box.isConnected)return;box.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(cardSvg(r,''));
   const list=await imagesReady(),topic=cardIllustration(list,r),pic=pictureOf(r);if(currentRecord!==r)return;
