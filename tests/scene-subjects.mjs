@@ -96,3 +96,9 @@ assert.deepEqual(proposals.map(x=>x.id).sort(),Array.from(subjects,x=>x[0]).sort
 for(const x of proposals){assert.equal(x.path,'/images/scenes/'+x.id+'.webp');assert.equal(x.match,subjects.find(s=>s[0]===x.id)[1].source.replace(/\\\//g,'/'),x.id);
   assert.ok(table.includes('| '+x.id+' | '+x.prompt+' | '+x.path+' | '+x.alt_en+' | '+x.alt_ta+' |'),x.id+' row')}
 console.log('Subject picture checks passed: '+subjects.length);
+
+// A rule starts at the start of a word. These subjects were once given a picture from inside a word.
+for(const [title,wrong] of [['Release of Rs.20 lakh to the State Haj Committee','lease-auction'],['Rupees Nine crore Forty two thousand only','mining-quarry'],['Award of the Home Guards Medal','food-supplies'],['New revenue circle with headquarters at Vanapuram','staff-quarters'],['Electrical Contractors Industrial Co-operative Society','farm-equipment'],['Unconditional and irrevocable guarantee','power-lines'],['Arcot Panchayat Union matter','furniture']])
+  assert.notEqual(pictureScene({title}),wrong,title);
+assert.equal(pictureScene({title:'Lease of government land by public auction'}),'lease-auction');
+console.log('Word start checks passed');
