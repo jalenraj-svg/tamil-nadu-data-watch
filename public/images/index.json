@@ -1226,6 +1226,34 @@
       "height": 675,
       "alt_en": "Small industrial sheds along a road",
       "alt_ta": "சாலையோரத் தொழிற்கூடங்கள்"
+    },
+    "differently-abled-support": {
+      "path": "/images/scenes/differently-abled-support.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An accessible therapy room",
+      "alt_ta": "அணுகத்தக்க சிகிச்சை அறை"
+    },
+    "loan-interest-support": {
+      "path": "/images/scenes/loan-interest-support.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A passbook and paddy on a bank counter",
+      "alt_ta": "வங்கி மேசையில் கணக்குப்புத்தகமும் நெற்கதிரும்"
+    },
+    "public-holiday-calendar": {
+      "path": "/images/scenes/public-holiday-calendar.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A blank wall calendar",
+      "alt_ta": "வெற்று நாள்காட்டி"
+    },
+    "railway-electrification": {
+      "path": "/images/scenes/railway-electrification.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Railway track with overhead electric wires",
+      "alt_ta": "மேல்நிலை மின்கம்பிகளுடன் ரயில் பாதை"
     }
   }
 }
