@@ -1016,6 +1016,76 @@
       "height": 675,
       "alt_en": "Petition files on a desk",
       "alt_ta": "மேசையில் மனுக் கோப்புகள்"
+    },
+    "university-governance": {
+      "path": "/images/scenes/university-governance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A university meeting table",
+      "alt_ta": "பல்கலைக்கழகக் கூட்ட மேசை"
+    },
+    "document-registration": {
+      "path": "/images/scenes/document-registration.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A blank deed and stamp on a counter",
+      "alt_ta": "மேசையில் வெற்றுப் பத்திரமும் முத்திரையும்"
+    },
+    "port-operations": {
+      "path": "/images/scenes/port-operations.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Cranes and containers at a cargo port",
+      "alt_ta": "சரக்குத் துறைமுகத்தில் பளுதூக்கிகள்"
+    },
+    "panchayat-meeting": {
+      "path": "/images/scenes/panchayat-meeting.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Benches under a tree for a village meeting",
+      "alt_ta": "மரத்தடியில் ஊர்க் கூட்டத்துக்கான இருக்கைகள்"
+    },
+    "electricity-tariff": {
+      "path": "/images/scenes/electricity-tariff.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A meter, balance scale and papers",
+      "alt_ta": "மின்மானி, தராசு, ஆவணங்கள்"
+    },
+    "transmission-towers": {
+      "path": "/images/scenes/transmission-towers.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Transmission towers across farmland",
+      "alt_ta": "வயல்வெளியைக் கடக்கும் உயர் மின் கோபுரங்கள்"
+    },
+    "examinations": {
+      "path": "/images/scenes/examinations.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Desks set out in an exam hall",
+      "alt_ta": "தேர்வுக்கூடத்தில் வரிசையான மேசைகள்"
+    },
+    "consumer-rights": {
+      "path": "/images/scenes/consumer-rights.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A balance scale and basket",
+      "alt_ta": "தராசும் கூடையும்"
+    },
+    "skill-training": {
+      "path": "/images/scenes/skill-training.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Tools on workshop benches",
+      "alt_ta": "பயிற்சிக்கூடத்தில் கருவிகள்"
+    },
+    "legislature": {
+      "path": "/images/scenes/legislature.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Empty seats in an assembly chamber",
+      "alt_ta": "சட்டமன்ற அரங்கின் காலி இருக்கைகள்"
     }
   }
 }
