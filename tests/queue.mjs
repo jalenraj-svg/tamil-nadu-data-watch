@@ -91,7 +91,7 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   clock=RealDate.parse('2026-12-30T18:04:00Z');
   await seedJobs(env);
   db.exec(`UPDATE jobs SET due='2099-01-01';
-    UPDATE jobs SET done_at='2026-12-01',note='{"next":0}' WHERE kind='recheck'`);
+    UPDATE jobs SET done_at='2026-12-01',note='{"next":0,"amountRules":3}' WHERE kind='recheck'`);
   const insert=db.prepare(`INSERT INTO records(id,grp,kind,ref,dept,title,date,amount,source,archive,origin,go_key)
     VALUES(?1,'o','go','G.O.(Ms) No.'||?2,'Finance',?3,'2015-01-01',?4,'https://cms.tn.gov.in/'||?1||'.pdf','list',?5,'ms-'||?2||'-2015')`);
   const cases=[
@@ -101,13 +101,18 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
     ['Sanction of Rs.1,250 lakh',1250,125000000],
     ['Monthly subscription of Rs.70',70,70],
     ['Sanction of Rs.5 crore',50000000,50000000],
-    ['Sanction of Rs.5 crore',5,5,'contributor']
+    ['Sanction of Rs.5 crore',5,5,'contributor'],
+    ['Sanction of Rs.2 crore 50 lakh 25 thousand',20000000,25025000],
+    ['Sanction of Rs.2 trillion',2,null],
+    ['Sanction of Rs.5 crore and Rs.7 crore',50000000,null]
   ];
   for(let i=0;i<499;i++)insert.run('other'+i,String(i+1),'Guidelines',null,'portal');
   cases.forEach(([title,old,,origin='portal'],i)=>insert.run('case'+i,String(500+i),title,old,origin));
   const oldRev=shape(one(x,"SELECT * FROM records WHERE id='case0'"),false,false).rev;
   db.prepare("UPDATE records SET extra=? WHERE id='case0'").run(JSON.stringify({check:{rev:oldRev,s:'official',on:'2026-12-01'}}));
   db.prepare("UPDATE records SET extra=? WHERE id='case1'").run(JSON.stringify({check:{s:'unread',next:'2027-01-10'}}));
+  const rejectedRev=shape(one(x,"SELECT * FROM records WHERE id='case8'"),false,false).rev;
+  db.prepare("UPDATE records SET extra=? WHERE id='case8'").run(JSON.stringify({check:{rev:rejectedRev,s:'official',on:'2026-12-01',f:{ref:'ok',date:'ok',subject:'ok',amount:'ok'}}}));
   const jobState=()=>one(x,"SELECT * FROM jobs WHERE kind='recheck'");
   await seedJobs(env);
   assert.equal(one(x,"SELECT count(*) n FROM jobs WHERE kind='recheck'").n,1);
@@ -118,6 +123,12 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   assert.equal((await getRecord(env,'case0')).verification.status,'listed');
   assert.equal(one(x,"SELECT amount FROM records WHERE id='case0'").amount,90.5,'reading does not edit the record');
   assert.equal((await getRecord(env,'case6')).amount,5,'no reinterpretation of third-party values');
+  assert.equal((await getRecord(env,'case7')).amount,25025000,'new compound rules apply before repair');
+  const rejected=await getRecord(env,'case8');
+  assert.equal(rejected.amount,null,'never show an unsupported scale as rupees while writes are paused');
+  assert.equal(rejected.verification.status,'listed','old verification must not certify the held amount');
+  assert.equal((await getRecord(env,'case9')).amountAmbiguous,true,'ambiguous subjects must not show an old single amount');
+  assert.equal(one(x,"SELECT amount FROM records WHERE id='case8'").amount,2,'the public hold does not mutate the stored evidence');
   clock=RealDate.parse('2026-12-31T00:01:00Z');
   await runQueue(env);
   assert.equal(JSON.parse(jobState().note).next,500,jobState().error);
@@ -128,7 +139,8 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   clock+=60000;
   await runQueue(env);
   assert.equal(jobState().error,null);
-  assert.equal(one(x,'SELECT count(*) n FROM revisions').n,4);
+  assert.equal(one(x,'SELECT count(*) n FROM revisions').n,7);
+  assert.equal(JSON.parse(one(x,"SELECT extra FROM records WHERE id='case8'").extra).check.stale,1,'retain and invalidate the old comparison');
   const pending=await documentsToCheck(env);
   assert.ok(pending.some(r=>r.id==='case0'&&r.amount===9050000&&r.rev!==oldRev));
   assert.ok(!pending.some(r=>r.id==='case1'),'respect the existing unread retry date');
@@ -142,6 +154,7 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   }
   const done=jobState();
   assert.ok(done.due>'2030');
+  assert.equal(JSON.parse(done.note).amountRules,4,'the new parser revision is recorded only on completion');
   await seedJobs(env);
   assert.deepEqual(jobState(),done,'nightly setup leaves the completed pass alone');
 }

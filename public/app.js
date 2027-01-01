@@ -155,9 +155,82 @@ const SCENES=[
  ['events',/shamiana|pandal|exhibition|decorations?/i],
  ['consultancy-survey',/consultan\w*|\bDPR\b|detailed project report|feasibility/i],
  ['memorial',/memorial|manimandapam/i],
- ['mining-quarry',/quarry|sand\b|mineral/i]];
+ ['mining-quarry',/quarry|sand\b|mineral/i],
+ // Pictures for paperwork and services (third value). Used only when no kind of work matches, never for tenders. Order is precedence.
+ ['certificate-lost',/loss of certificates?|loss of .{0,20}certificates?|officers? loss/i,1],
+ ['railway-electrification',/energisation of .{0,60}(?:overhead|equipment)|overhead equipment/i,1],
+ ['insolvency-papers',/insolvency|\bI\.P\. ?Nos?\b|company jurisdiction|companies act/i,1],
+ ['professional-register',/(?:medical|pharmacy|bar|dental|midwives|veterinary|acupuncture|siddha) council|registered (?:medical )?practitioners/i,1],
+ ['university-governance',/\bsenate\b|\bsyndicate\b|university authorit|academic council/i,1],
+ ['blood-donation',/blood (?:banks?|donation|transfusion|storage)/i,1],
+ ['document-registration',/\b(?:indian )?stamp act\b|sub.?registrar|guideline value|document writers/i,1],
+ ['health-insurance',/(?:health|medical|accident|life) insurance|insurance scheme|\bCMCHIS\b/i,1],
+ ['land-acquisition-survey',/acquisition of lands?|land acquisition|acqui?sti?on of lands?/i,1],
+ ['town-plan-variation',/variations? (?:to|in) .{0,80}(?:master|development) plan|(?:master|detailed development) plan|local planning (?:area|authority)/i,1],
+ ['labour-tribunal',/labour courts?|industrial tribunal|industrial disputes/i,1],
+ ['prohibition-excise',/prohibition act|prohibition (?:and|&) excise(?! department)|\bexcise\b(?! department)|\bliquor\b|de.?addiction/i,1],
+ ['consumer-rights',/consumer (?:protection (?:act|rules)|disputes)|weights and measures|legal metrology/i,1],
+ ['electricity-tariff',/electricity (?:regulatory|tariff)|electricity grid code|\bTNERC\b/i,1],
+ ['transmission-towers',/transmission (?:lines?|corporation)|\bTANTRANSCO\b|erection of .{0,30}lines\b|general construction circle/i,1],
+ ['port-operations',/\bport trust\b|\bchennai port\b|\bmajor ports?\b|chidambaranar port/i,1],
+ ['commercial-tax',/commercial tax(?!es and registration)|value added tax|sales tax|goods and services tax|\bGST\b|entry tax/i,1],
+ ['courtroom',/(?:constitution|establishment|creation) of .{0,60}\bcourts?\b|magisterial powers|judicial magistrate|(?:district|civil) judges?\b|judicial officers?/i,1],
+ ['legal-aid',/legal services|legal aid|lok adalat/i,1],
+ ['audit-report',/\baudit report|(?:performance|compliance) audit|accountant general/i,1],
+ ['skill-training',/skill (?:development(?! department)|training)|\bITIs?\b|industrial training institute|vocational (?:training|education)|apprentice/i,1],
+ ['examinations',/(?<!medical )\bexaminations?\b/i,1],
+ ['local-elections',/\b(?:bye.?)?elections?\b|state election commission/i,1],
+ ['panchayat-meeting',/panchayats? acts?\b|panchayat (?:president|chairman|chairperson|ward member)|gram sabha|disqualification of .{0,60}panchayat/i,1],
+ ['legislature',/(?:prorogation|summoning|seats?) .{0,40}legislative (?:assembly|council)|legislative assembly secretariat|council of states|\bprorogation\b|governor.?s address/i,1],
+ ['religious-endowment-records',/\bwa[kq]f\b|religious (?:and charitable )?endowments?(?! and information)/i,1],
+ ['loan-interest-support',/interest subvention|interest subsidy|loan waiver|debt relief|\bcrop loans?\b/i,1],
+ ['price-support-procurement',/price support|procurement of (?:green ?gram|black ?gram|copra|cotton|groundnut|maize|millets?)|regulated markets?|agricultural produce .{0,20}market/i,1],
+ ['cooperative-society',/co-?operative societ|co-?operative .{0,30}\bact\b/i,1],
+ ['labour-welfare',/labour welfare|labour and employment|labour department|minimum wages|shops and establishments|factories act/i,1],
+ ['employment-services',/job (?:fair|drive)|placement drive|employment (?:exchange|office|camp)/i,1],
+ ['pension-assistance',/\bpension(?:s|ers?)?\b|family (?:security|benefit) fund|ex.?gratia|solatium/i,1],
+ ['scholarship',/scholarships?\b|fee concession|educational assistance/i,1],
+ ['differently-abled-support',/differently abled|persons? with disabilit|therapy cent(?:re|er)/i,1],
+ ['disease-control',/non.?communicable|vaccin|immuni[sz]ation|tuberculosis|vector.?borne|\bdengue\b|\bmalaria\b|\brabies\b/i,1],
+ ['food-safety',/food safety|food adulteration/i,1],
+ ['disaster-relief',/drought|\bfloods?\b|cyclone|disaster(?! management department)|calamit/i,1],
+ ['child-protection',/child (?:protection|welfare committee)|juvenile|\bPOCSO\b|adoption of (?:a )?child|adoption agenc/i,1],
+ ['senior-citizen-care',/senior citizens?|old age homes?|\belderly\b/i,1],
+ ['ex-servicemen',/ex.?servicemen|sainik (?:welfare|board)/i,1],
+ ['non-resident-welfare',/non.?resident tamil|overseas (?:tamils?|indians?|workers?)|migrant (?:workers?|labour)/i,1],
+ ['youth-adventure',/youth welfare and sports|\bNCC\b|national service scheme|\bscouts\b/i,1],
+ ['tribal-welfare',/scheduled tribes?|\btribal\b(?! welfare department)|hill (?:villages|areas?) development/i,1],
+ ['women-enterprise',/self.?help groups?|women entrepreneur|ma[gh]alir (?:thittam|suya)/i,1],
+ ['handloom',/handloom(?!s?,)|\bweavers?\b|\bkhadi\b(?! department)/i,1],
+ ['sericulture',/sericulture|silk ?worms?|mulberry/i,1],
+ ['industrial-estate',/industrial (?:parks?|estates?|corridor)|\bSIPCOT\b|\bSIDCO\b|\bMSMEs?\b/i,1],
+ ['investment-agreement',/investment (?:promotion|summit)|global investors|memorand(?:um|a) of understanding|\bMoUs?\b/i,1],
+ ['organic-millets',/organic (?:farming|agriculture)|\bmillets?\b|natural farming/i,1],
+ ['horticulture-crops',/(?:flower|vegetable|banana|mango|spice|fruit) (?:cultivation|crops?|seeds?|growers?)/i,1],
+ ['crop-protection',/\bpests?\b(?! control of india)|(?:certified|quality|paddy) seeds?|seeds? (?:act|testing|certification)|fertili[sz]er|bio.?inputs?/i,1],
+ ['pollution-control',/\bpollution\b|hazardous waste|bio.?medical waste|\bemissions?\b/i,1],
+ ['climate-action',/climate change(?!(?: and forests?)? department)|carbon (?:neutral|emission|credit)|green hydrogen|\bwetlands?\b|\bramsar\b/i,1],
+ ['information-technology',/information technology (?:department|act)|e.?governance|\be.?office\b|digiti[sz]|data cent(?:re|er)|broadband/i,1],
+ ['grievance-camp',/grievance (?:redress\w*|day|camp|petitions?)|makkal (?:thodarpu|kurai)|outreach camp/i,1],
+ ['motor-vehicle-permits',/motor vehicles? (?:act|taxation|rules|department)|road tax|transport authority|stage carriage/i,1],
+ ['museum-archaeology',/museums?\b|archaeolog|treasure trove|state archives/i,1],
+ ['tamil-culture',/tamil (?:language|scholars?|virtual academy)|literary|folk arts?/i,1],
+ ['land-records',/\bpatta\b|land records|survey and settlement|\bchitta\b|poramboke|alienation of (?:government )?lands?/i,1],
+ ['donation-trust',/\bdonations?\b|endowment fund|corpus fund/i,1],
+ ['census-survey',/\bcensus\b|enumerat|socio.?economic survey|department of (?:economics and )?statistics/i,1],
+ ['public-holiday-calendar',/public holidays?|negotiable instruments act/i,1],
+ ['panchayat-finance-audit',/finance commission|devolution of funds|grants? to (?:rural|urban) local bodies/i,1],
+ ['budget-demand',/demands? for grants?|\bdemand no\b|supplementary (?:demands?|estimates?)|appropriation (?:act|bill)|budget estimates/i,1],
+ ['awards-recognition',/\bawards?\b(?! of (?:contract|tender|work))|\bprizes?\b|\bmedals?\b/i,1],
+ ['bill-and-act',/\bacts?,? (?:18|19|20)\d\d\b|\bordinance\b|\b(?:appropriation|amendment) bill\b|\bbill no\b/i,1]];
 const NOT_WORK=/\b(posts?|posting|promotion|transfer|pay|salary|leave|retire\w*|court case|w\.?p\.?|contempt|amendment|rules|disciplinary|establishment|appointment|land acquisition)\b/i;
-function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>x[1].test(s))?.[0]||null}
+function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>!x[2]&&x[1].test(s))?.[0]||null}
+// Notices and orders about rules, land or elections are not works, so they have their own match. Staff, court and named-person matters stay without.
+const NOT_SUBJECT=/\b(posts?(?!.?(?:matric|harvest))|posting|promotion|transfers?|pay|salary|leave|court case|w\.?p\.?|contempt|disciplinary|appointment|recruitment)\b|^(?:establishment|estt)\b/i;
+function subjectSceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');if(r.tender_id||namesPerson(r)||NOT_SUBJECT.test(s))return null;const found=SCENES.filter(x=>x[2]&&x[1].test(s));
+  // A weekly Gazette heading can list unrelated notices together: no one of them stands for the issue. An Act beside one subject is not a second one.
+  return /^Ordinary Gazette\b/i.test(s)&&found.filter(x=>x[0]!=='bill-and-act').length>1?null:found[0]?.[0]||null}
+const pictureScene=r=>sceneOf(r)||subjectSceneOf(r);
 // What an order is about, where the subject says so plainly. Such orders are not works or purchases: they get no amount of their own
 // unless the subject states one, no tender or work stages and no scene of a work site.
 const ORDER_KINDS=[['ministers',/allocation of (?:subjects|business|portfolios)[^.]{0,30}ministers?|ministers?\s*[-–—,]+\s*(?:appointment and )?allocation of/i],
@@ -202,7 +275,7 @@ const CARD_LABELS={objective:['What it provides','என்ன வழங்க�
 let CARD_LOGO='';
 // A picture with a cheerful scene is not put on a record about a loss.
 const CARD_GRAVE=/drought|damage|flood|cyclone|loss\b|losses|death|died|deceased|suicide|disaster|calamit|pest|disease|compensation|வறட்சி|வெள்ள|புயல்|இறப்பு|சேதம்/i;
-function cardIllustration(list,r){const own=list?.records?.[r.id||r.tender_id],key=topicOf(r)[0],kind=orderKind(r),topic=kind||key==='public'&&!r.tender_id?null:list?.topics?.[key],scene=kind?null:list?.scenes?.[sceneOf(r)],valid=x=>x?.path&&/^\/images\/(?:topics|records|scenes)\/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(x.path)&&!x.path.includes('..');return valid(own)&&own.rev===(r.rev||revision(r))?own:valid(scene)&&!CARD_GRAVE.test(r.title||'')?scene:valid(topic)&&!(topic.mood==='bright'&&CARD_GRAVE.test(r.title||''))?topic:null}
+function cardIllustration(list,r){const own=list?.records?.[r.id||r.tender_id],key=topicOf(r)[0],kind=orderKind(r),topic=kind||key==='public'&&!r.tender_id?null:list?.topics?.[key],scene=kind?null:list?.scenes?.[pictureScene(r)],valid=x=>x?.path&&/^\/images\/(?:topics|records|scenes)\/[a-zA-Z0-9_.-]+\.(?:webp|png|jpe?g)$/i.test(x.path)&&!x.path.includes('..');return valid(own)&&own.rev===(r.rev||revision(r))?own:valid(scene)&&!CARD_GRAVE.test(r.title||'')?scene:valid(topic)&&!(topic.mood==='bright'&&CARD_GRAVE.test(r.title||''))?topic:null}
 function cardCalendarDay(value){const d=String(value||'').slice(0,10),n=new Date(d+'T00:00:00Z');return /^\d{4}-\d{2}-\d{2}$/.test(d)&&Number.isFinite(n.getTime())&&n.toISOString().slice(0,10)===d?d:null}
 function cardStory(r,ta){
   const raw=String(r.title||r.short_name||r.shortTitle||r.ref||''),dept=String(r.department||''),parts=raw.split(/\s+[–—-]\s+/);
@@ -973,21 +1046,53 @@ async function loadCoverage(){
 // Records whose comparison with their own PDF needs a person. Nothing is corrected here: both readings are shown.
 const REVIEW_FACTS={ref:['number','எண்'],date:['date','தேதி'],amount:['amount','தொகை'],subject:['subject','பொருள்']};
 const differing=f=>Object.keys(REVIEW_FACTS).filter(k=>f?.[k]==='differs').map(k=>tr(...REVIEW_FACTS[k])).join(', ');
-// The differing lines of one year's Gazette comparison file (see src/server/gazette-checks.js).
-const gazetteDiffers=text=>text.split('\n').map(l=>l.split('|')).filter(p=>/^[odmn]{4}$/.test(p[4]||'')&&p[4].includes('d')).map(([id,,,,f,docDate,docRef])=>({id,f:Object.fromEntries(Object.keys(REVIEW_FACTS).map((k,i)=>[k,f[i]==='d'?'differs':''])),docDate,docRef,date:id.match(/\d{4}-\d\d-\d\d/)?.[0]||'',issue:id.match(/\d{4}-\d\d-\d\d-(\d+)/)?.[1]||''}));
+// The actionable lines of a year's Gazette comparison file (see src/server/gazette-checks.js).
+function gazetteReview(text){
+  const rows=[];
+  for(const line of text.split('\n')){
+    const [id,,on,method,f,docDate,docRef]=line.split('|'),m=id.match(/^gazette-extra-(\d{4}-\d\d-\d\d)-(\d+)-/);
+    if(!m)continue;
+    const row={id,on,date:m[1],issue:m[2]};
+    if(method==='-'&&f)rows.push({...row,s:'unread',why:f});
+    else if(/^[odmn]{4}$/.test(f||'')&&f.includes('d'))rows.push({...row,s:'conflict',f:Object.fromEntries(Object.keys(REVIEW_FACTS).map((k,i)=>[k,f[i]==='d'?'differs':''])),docDate,docRef});
+  }
+  return rows;
+}
+async function loadGazetteReview(){
+  const index=await api('/checks/gazette/index.json');
+  if(!index?.years||typeof index.years!=='object'||Array.isArray(index.years))throw Error('Invalid Gazette index');
+  const years=Object.keys(index.years).filter(y=>/^\d{4}$/.test(y)&&(index.years[y].conflict||index.years[y].unread));
+  const files=await Promise.allSettled(years.map(async y=>{
+    const r=await fetch('/checks/gazette/'+y+'.txt');
+    if(!r.ok)throw Error('Gazette file '+y);
+    const rows=gazetteReview(await r.text());
+    if(rows.filter(x=>x.s==='conflict').length!==index.years[y].conflict||rows.filter(x=>x.s==='unread').length!==index.years[y].unread)throw Error('Gazette count '+y);
+    return rows;
+  }));
+  return {rows:files.flatMap(x=>x.status==='fulfilled'?x.value:[]).sort((a,b)=>b.date.localeCompare(a.date)),failed:years.filter((_,i)=>files[i].status==='rejected')};
+}
 async function loadReview(part){
   if(!part.open||part.dataset.ready)return;part.dataset.ready=1;const into=part.querySelector('div');into.innerHTML=loading(false);
-  let d,gaz=[];try{d=await api('/api/review');const index=await api('/checks/gazette/index.json');const years=Object.keys(index.years).filter(y=>index.years[y].conflict);
-    gaz=(await Promise.all(years.map(y=>fetch('/checks/gazette/'+y+'.txt').then(r=>{if(!r.ok)throw Error('Gazette file '+y);return r.text()})))).flatMap(gazetteDiffers).sort((a,b)=>b.date.localeCompare(a.date))}
-  catch(e){delete part.dataset.ready;into.innerHTML='<div class="empty">'+tr('The list could not be loaded. Try again later.','பட்டியலைப் பெற முடியவில்லை. பின்னர் முயலவும்.')+'</div>';return}
+  // The order queue and the static Gazette comparisons are independent. Never hide a successful result because another source failed.
+  const [orders,gazette]=await Promise.allSettled([api('/api/review').then(d=>{if(!Array.isArray(d?.orders))throw Error('Invalid order review');return d.orders}),loadGazetteReview()]);
   const link=(id,label)=>'<a href="/record/'+encodeURIComponent(id)+'">'+esc(label)+'</a>';
   const read=x=>(x.docRef?' · '+tr('Number read in the document: ','ஆவணத்தில் படித்த எண்: ')+esc(x.docRef):'')+(x.docDate?' · '+tr('Date read in the document: ','ஆவணத்தில் படித்த தேதி: ')+esc(niceDate(x.docDate)):'');
-  const order=x=>'<li>'+link(x.id,x.ref+' · '+niceDate(x.date))+(differing(x.f)?' · <strong>'+tr('Differs: ','வேறுபடுவது: ')+esc(differing(x.f))+'</strong>':'')+read(x)+'<br><span class="small" lang="en">'+esc(x.title)+'</span></li>';
-  const list=(name,rows)=>'<h3>'+name+' ('+rows.length+')</h3><ul class="ruleslist">'+rows.join('')+'</ul>';
+  const attempt=x=>x.on?' · '+tr('Last attempt: ','கடைசி முயற்சி: ')+esc(niceDate(x.on)):'';
+  const order=x=>'<li>'+link(x.id,x.ref+' · '+niceDate(x.date))+(differing(x.f)?' · <strong>'+tr('Differs: ','வேறுபடுவது: ')+esc(differing(x.f))+'</strong>':'')+read(x)+attempt(x)+'<br><span class="small" lang="en">'+esc(x.title)+'</span></li>';
+  const list=(name,rows)=>'<h3>'+name+' ('+rows.length+' '+tr('shown','காட்டப்பட்டவை')+')</h3><ul class="ruleslist">'+rows.join('')+'</ul>';
+  const error=msg=>'<p class="note">'+msg+' '+tr('Close and reopen this list to try again.','மீண்டும் முயல, இப்பட்டியலை மூடித் திறக்கவும்.')+'</p>';
+  const gazLink=x=>link(x.id,tr('Gazette ','அரசிதழ் ')+x.issue+' · '+niceDate(x.date));
+  const why=x=>({ 'no pages':tr('No pages','பக்கங்கள் இல்லை'),'not a PDF':tr('Not a PDF','PDF அல்ல'),'not legible':tr('Not legible','தெளிவாகப் படிக்க முடியவில்லை') }[x]||x);
+  const rows=orders.status==='fulfilled'?orders.value:null,g=gazette.status==='fulfilled'?gazette.value:null;
+  if(!rows||!g||g.failed.length)delete part.dataset.ready;
   into.innerHTML='<p class="small">'+tr('Software compared the official list with the PDF. It can misread a scanned page, so a difference is not proof of an error. Nothing has been changed.','அதிகாரப்பூர்வப் பட்டியலை PDF ஆவணத்துடன் மென்பொருள் ஒப்பிட்டது. ஸ்கேன் பக்கத்தைத் தவறாகப் படிக்கக்கூடும்; வேறுபாடு பிழைக்கான சான்று அல்ல. எதுவும் மாற்றப்படவில்லை.')+'</p>'
-  +list(tr('Orders that differ','வேறுபடும் ஆணைகள்'),d.orders.filter(x=>x.s==='conflict').map(order))
-  +list(tr('Orders whose document could not be read','ஆவணத்தைப் படிக்க முடியாத ஆணைகள்'),d.orders.filter(x=>x.s==='unread').map(order))
-  +list(tr('Extraordinary Gazette entries that differ','வேறுபடும் சிறப்பு அரசிதழ் பதிவுகள்'),gaz.map(x=>'<li>'+link(x.id,tr('Gazette ','அரசிதழ் ')+x.issue+' · '+niceDate(x.date))+' · <strong>'+tr('Differs: ','வேறுபடுவது: ')+esc(differing(x.f))+'</strong>'+read(x)+'</li>'))}
+  +(rows?list(tr('Orders that differ','வேறுபடும் ஆணைகள்'),rows.filter(x=>x.s==='conflict').map(order))
+    +list(tr('Orders whose document could not be read','ஆவணத்தைப் படிக்க முடியாத ஆணைகள்'),rows.filter(x=>x.s==='unread').map(order))
+    +(rows.length>=300?'<p class="note">'+tr('Up to 300 order records are shown here; more may be waiting for review.','இங்கு அதிகபட்சம் 300 ஆணைப் பதிவுகள் காட்டப்படுகின்றன; மேலும் பதிவுகள் ஆய்வுக்காகக் காத்திருக்கலாம்.')+'</p>':''):error(tr('The order review list could not be loaded.','ஆணை ஆய்வுப் பட்டியலைப் பெற முடியவில்லை.')))
+  +(g?(g.failed.length?error(tr('Gazette comparison files unavailable for: ','அரசிதழ் ஒப்பீட்டுக் கோப்புகள் கிடைக்காத ஆண்டுகள்: ')+esc(g.failed.join(', '))):'')
+    +list(tr('Extraordinary Gazette entries that differ','வேறுபடும் சிறப்பு அரசிதழ் பதிவுகள்'),g.rows.filter(x=>x.s==='conflict').map(x=>'<li>'+gazLink(x)+' · <strong>'+tr('Differs: ','வேறுபடுவது: ')+esc(differing(x.f))+'</strong>'+read(x)+attempt(x)+'</li>'))
+    +list(tr('Extraordinary Gazette entries that could not be read','படிக்க முடியாத சிறப்பு அரசிதழ் பதிவுகள்'),g.rows.filter(x=>x.s==='unread').map(x=>'<li>'+gazLink(x)+' · '+esc(why(x.why))+attempt(x)+'</li>')):error(tr('The Gazette review list could not be loaded.','அரசிதழ் ஆய்வுப் பட்டியலைப் பெற முடியவில்லை.')));
+}
 
 // The tender archive's own bulk file, counted once by scripts/tender-summary.mjs. Two small files; no tender is copied.
 const TENDER_PROBLEMS=[['noPublished','No publication date. They are in the totals but in no year.','வெளியீட்டுத் தேதி இல்லை. மொத்தத்தில் உள்ளன; எந்த ஆண்டிலும் சேர்க்கப்படவில்லை.'],['future','Published after the file itself was made','கோப்பு உருவான பிறகான வெளியீட்டுத் தேதி'],['oldNumber','The tender number carries an earlier year than the publication date. Around the new year this is normal; in 2026 most of these are old tenders with a new date.','ஒப்பந்தப்புள்ளி எண்ணில் உள்ள ஆண்டு வெளியீட்டுத் தேதிக்கு முந்தையது. புத்தாண்டை ஒட்டி இது இயல்பு; 2026-இல் பெரும்பாலானவை புதிய தேதியுடன் உள்ள பழைய ஒப்பந்தப்புள்ளிகள்.'],['closingFirst','Bids close before the tender was published','வெளியீட்டுத் தேதிக்கு முன்பே ஏலக் கடைசித் தேதி'],['openingFirst','Bids opened before the deadline','கடைசித் தேதிக்கு முன்பே ஏலம் திறப்பு'],['longOpen','More than a year between publication and deadline','வெளியீட்டுக்கும் கடைசித் தேதிக்கும் இடையே ஓர் ஆண்டுக்கு மேல்'],['zeroEstimate','Estimate given as ₹0, counted here as no estimate','ஒப்பந்த மதிப்பீடு ₹0 என உள்ளது; இங்கு மதிப்பீடு இல்லாததாகக் கணக்கிடப்படுகிறது'],['tinyEstimate','Estimate below ₹100, possibly a rate or a placeholder','ஒப்பந்த மதிப்பீடு ₹100-க்குக் கீழ்; அலகு விலையாகவோ தற்காலிக எண்ணாகவோ இருக்கலாம்'],['depositAbove','Earnest money (EMD) equal to or above the estimate','முன்வைப்புத் தொகை (EMD) மதிப்பீட்டுக்குச் சமம் அல்லது அதிகம்'],['hugeEstimate','Estimate of ₹1,000 crore or more. This can be right, but needs a check.','ஒப்பந்த மதிப்பீடு ₹1,000 கோடி அல்லது அதற்கு மேல். சரியாகவும் இருக்கலாம்; சரிபார்க்க வேண்டும்.']];

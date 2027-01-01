@@ -70,12 +70,13 @@ const NO_FILE=/\/extraordinary\/\d{4}\/$/i;
 function shape(r,full=false,includeFinancial=true){const x=r.extra?JSON.parse(r.extra):{},g=r.grp==='g',said=r.amount!=null?cleanGO({title:r.title}):{},kind=said.amount===r.amount&&said.amountKind;
   // Some official Gazette lists link a year's folder instead of a file, which the server refuses. The list page is offered instead; the stored entry is not changed.
   const noFile=g&&NO_FILE.test(r.source||'');
-  // While the queued pass catches up, never show a stale figure over a clear portal subject.
+  // While the queued pass catches up, never show an obsolete subject-derived figure,
+  // even if the new reader rejects it. Never reinterpret third-party records.
   // Leave missing amounts to the separate PDF evidence checks below.
-  if(includeFinancial&&portalOrder(r)&&said.amount!=null&&said.amount!==r.amount){
+  if(includeFinancial&&portalOrder(r)&&r.amount!=null&&(said.amount??null)!==r.amount){
     // An earlier comparison or summary must not validate a display-only correction.
     delete x.check;delete x.story;
-    r={...r,amount:said.amount,amb:null};
+    r={...r,amount:said.amount??null,amb:said.amountAmbiguous?1:null};
   }
   if(x.review){
     for(const key of ['short','summary','titleTa','summaryTa','metric','metricTa','facts','doc','docRef','posts'])delete x[key];
