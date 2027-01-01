@@ -131,4 +131,9 @@ sql.exec("INSERT INTO source_cache VALUES('writes','{\"day\":\"2026-12-30\",\"n\
 assert.equal(times('row_number()'),1);assert.equal(times('SELECT * FROM jobs'),0);const left=()=>one("SELECT count(*) c FROM jobs WHERE due='2000-01-01'").c,waitingLists=left();assert.ok(waitingLists>5);
 sql.exec("UPDATE source_cache SET body=json_set(body,'$.n',0) WHERE name='writes'");await tick();assert.ok(left()<waitingLists,'the backfill goes on when allowed');
 seen.length=0;for(let i=0;i<200&&left();i++)await tick();assert.equal(left(),0,'every waiting list is reached');assert.ok(times('row_number()')<=30);
+// Category counts keep to the dates chosen; a tender the archive does not know is a page not found, an archive that fails is not.
+{const g=await (await get('/api/records?q=order&groups=1&from=2030-01-01&to=2030-01-31')).json();assert.equal(g.count,0);assert.deepEqual(g.groups,{},'no category counts from outside the dates');
+ assert.ok(Object.keys((await (await get('/api/records?q=order&groups=1')).json()).groups).length,'the same word is found without dates');
+ route=()=>new Response('',{status:404});assert.equal((await get('/record/tender/2030_NONE_1_1')).status,404);
+ route=()=>new Response('',{status:503});assert.equal((await get('/record/tender/2030_DOWN_1_1')).status,200);}
 globalThis.fetch=realFetch;console.log('Records database checks passed');
