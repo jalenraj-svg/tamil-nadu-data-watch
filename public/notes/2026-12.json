@@ -1095,5 +1095,333 @@
     ]
    }
   ]
+ },
+ "go-hfw-e-463-ms-2026": {
+  "short": "Regional Vaccine Store, Tiruchirappalli: ₹228.80 lakh approved, ₹114.40 lakh first instalment",
+  "titleTa": "திருச்சிராப்பள்ளி மண்டல தடுப்பூசிக் கிடங்கு: ₹228.80 லட்சம் நிர்வாக அனுமதி, ₹114.40 லட்சம் முதல் தவணை",
+  "summary": "Administrative sanction of ₹228.80 lakh for a new Regional Vaccine Store at Tiruchirappalli, and financial sanction of ₹114.40 lakh as the first instalment for 2026-27. The second figure is part of the first, not extra money, and neither shows money spent.",
+  "summaryTa": "திருச்சிராப்பள்ளியில் புதிய மண்டல தடுப்பூசிக் கிடங்குக்கு ₹228.80 லட்சம் நிர்வாக அனுமதி, 2026-27-க்கான முதல் தவணையாக ₹114.40 லட்சம் நிதி அனுமதி. இரண்டாவது தொகை முதலாவதன் ஒரு பகுதி; கூடுதல் தொகை அல்ல. இரண்டும் செலவழிக்கப்பட்ட தொகையைக் காட்டவில்லை.",
+  "doc": {
+   "pages": 4,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "amount",
+    "en": "Administrative sanction: ₹228.80 lakh.",
+    "ta": "நிர்வாக அனுமதி: ₹228.80 லட்சம்.",
+    "page": 3
+   },
+   {
+    "k": "amount",
+    "en": "Financial sanction: ₹114.40 lakh, first instalment for 2026-27.",
+    "ta": "நிதி அனுமதி: ₹114.40 லட்சம், 2026-27-க்கான முதல் தவணை.",
+    "page": 3
+   },
+   {
+    "k": "implementation",
+    "en": "The works are to be done through the Public Works Department.",
+    "ta": "பணிகள் பொதுப்பணித் துறை வழியாக நடைபெறும்.",
+    "page": 3
+   }
+  ]
+ },
+ "go-cfcp-e-114-2026-ms": {
+  "short": "Animal husbandry loans: ₹157.601 crore sanctioned for interest support; the order states two year ranges",
+  "titleTa": "கால்நடை வளர்ப்புக் கடன்: வட்டி உதவிக்கு ₹157.601 கோடி அனுமதி; ஆணையில் ஆண்டுக் காலம் இருவிதமாக உள்ளது",
+  "summary": "Financial sanction of ₹157.601 crore towards 1.5% interest subvention and 7% prompt repayment incentive claims. The abstract says the claims are for 2022-2023 to 2025-2026, but the sanction paragraph says financial years 2022-2023 to 2024-2025. The claims table includes a 2025-2026 row, and the ₹157.601 crore total includes it. The order does not explain the difference. This is a sanction, not recorded spending.",
+  "summaryTa": "1.5% வட்டி உதவி, 7% உரிய காலத் திருப்பிச் செலுத்தும் ஊக்கத்தொகைக் கோரிக்கைகளுக்கு ₹157.601 கோடி நிதி அனுமதி. சுருக்கத்தில் 2022-2023 முதல் 2025-2026 வரை என்றும், அனுமதிப் பத்தியில் 2022-2023 முதல் 2024-2025 வரை என்றும் உள்ளது. கோரிக்கை அட்டவணையில் 2025-2026 வரிசை உள்ளது; ₹157.601 கோடி மொத்தத்தில் அதுவும் அடங்கும். இந்த வேறுபாட்டை ஆணை விளக்கவில்லை. இது அனுமதித் தொகை; செலவு விவரம் அல்ல.",
+  "doc": {
+   "pages": 3,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "status",
+    "en": "Abstract: claims for “the years 2022-2023 to 2025-2026”.",
+    "ta": "சுருக்கம்: “2022-2023 முதல் 2025-2026 வரை” உள்ள கோரிக்கைகள்.",
+    "page": 1
+   },
+   {
+    "k": "status",
+    "en": "Sanction paragraph: “financial years from 2022-2023 to 2024-2025”.",
+    "ta": "அனுமதிப் பத்தி: “2022-2023 முதல் 2024-2025 வரையிலான நிதியாண்டுகள்”.",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "Sanctioned: ₹157.601 crore (₹146.7362 crore for farmers other than SC/ST, ₹10.8648 crore for SC/ST farmers).",
+    "ta": "அனுமதி: ₹157.601 கோடி (SC/ST அல்லாத விவசாயிகளுக்கு ₹146.7362 கோடி, SC/ST விவசாயிகளுக்கு ₹10.8648 கோடி).",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "The claims table includes ₹25.82 crore for 1 April 2025 to 30 September 2025.",
+    "ta": "1 ஏப்ரல் 2025 முதல் 30 செப்டம்பர் 2025 வரை ₹25.82 கோடி கோரிக்கை அட்டவணையில் உள்ளது.",
+    "page": 1
+   }
+  ]
+ },
+ "go-g-o-4d-no-41-date-15-12-2026": {
+  "short": "Chennai: three CMIUDM works approved for ₹11.41 crore; two park works dropped",
+  "titleTa": "சென்னை: ₹11.41 கோடியில் மூன்று CMIUDM பணிகளுக்கு ஒப்புதல்; இரண்டு பூங்காப் பணிகள் நீக்கம்",
+  "summary": "Approves two school buildings and one pond rejuvenation in Greater Chennai Corporation at ₹11.41 crore (₹10.269 crore CMIUDM share, ₹1.141 crore Corporation share). Two park works costing ₹1.28 crore are dropped. The dropped amount is not part of the approved total.",
+  "summaryTa": "பெருநகர சென்னை மாநகராட்சியில் இரண்டு பள்ளிக் கட்டடங்கள், ஒரு குளச் சீரமைப்புக்கு ₹11.41 கோடி ஒப்புதல் (CMIUDM பங்கு ₹10.269 கோடி, மாநகராட்சிப் பங்கு ₹1.141 கோடி). ₹1.28 கோடி மதிப்பிலான இரண்டு பூங்காப் பணிகள் நீக்கப்பட்டன. நீக்கப்பட்ட தொகை ஒப்புதல் மொத்தத்தில் சேராது.",
+  "doc": {
+   "pages": 7,
+   "read": 7,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "status",
+    "en": "Approved: new academic block, Chennai Middle School, Moorthinagar Street, Vyasarpadi (Zone 4, Division 46): ₹5.38 crore.",
+    "ta": "ஒப்புதல்: சென்னை நடுநிலைப் பள்ளி புதிய கல்விக் கட்டடம், மூர்த்திநகர் தெரு, வியாசர்பாடி (மண்டலம் 4, பிரிவு 46): ₹5.38 கோடி.",
+    "page": 5
+   },
+   {
+    "k": "status",
+    "en": "Approved: Chennai Middle School building, Angalamman Koil Street, Choolai (Zone 6, Division 76): ₹4.00 crore.",
+    "ta": "ஒப்புதல்: சென்னை நடுநிலைப் பள்ளிக் கட்டடம், அங்காளம்மன் கோயில் தெரு, சூளை (மண்டலம் 6, பிரிவு 76): ₹4.00 கோடி.",
+    "page": 5
+   },
+   {
+    "k": "status",
+    "en": "Approved: rejuvenation of Vyasarpadi pond (Zone 4, Division 46): ₹2.03 crore.",
+    "ta": "ஒப்புதல்: வியாசர்பாடி குளச் சீரமைப்பு (மண்டலம் 4, பிரிவு 46): ₹2.03 கோடி.",
+    "page": 6
+   },
+   {
+    "k": "status",
+    "en": "Dropped: park at Nedunchezhiyan Street (Zone 2, Division 18): ₹0.82 crore.",
+    "ta": "நீக்கம்: நெடுஞ்செழியன் தெரு பூங்கா (மண்டலம் 2, பிரிவு 18): ₹0.82 கோடி.",
+    "page": 7
+   },
+   {
+    "k": "status",
+    "en": "Dropped: park at Chettimedu Bhai Nagar (Zone 2, Division 17): ₹0.46 crore.",
+    "ta": "நீக்கம்: செட்டிமேடு பாய் நகர் பூங்கா (மண்டலம் 2, பிரிவு 17): ₹0.46 கோடி.",
+    "page": 7
+   }
+  ]
+ },
+ "go-hmp-e-ms-92-2026": {
+  "short": "Mamallapuram–Puducherry sea link: ₹1.91 crore for a feasibility study, not construction",
+  "titleTa": "மாமல்லபுரம்–புதுச்சேரி கடல் பாலம்: சாத்தியக்கூறு ஆய்வுக்கு ₹1.91 கோடி; கட்டுமான அனுமதி அல்ல",
+  "summary": "Administrative sanction of ₹191 lakh to prepare a feasibility report for an elevated sea link from Mamallapuram to Puducherry. It does not approve construction. A detailed project report follows only if the environmental impact assessment finds the project feasible.",
+  "summaryTa": "மாமல்லபுரம் முதல் புதுச்சேரி வரை உயர்மட்டக் கடல் பாலத்துக்கான சாத்தியக்கூறு அறிக்கை தயாரிக்க ₹191 லட்சம் நிர்வாக அனுமதி. இது கட்டுமான அனுமதி அல்ல. சுற்றுச்சூழல் தாக்க மதிப்பீட்டில் திட்டம் சாத்தியம் என்றால் மட்டுமே விரிவான திட்ட அறிக்கை தொடரும்.",
+  "doc": {
+   "pages": 4,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "amount",
+    "en": "Sanctioned for the feasibility report: ₹191 lakh (the estimate on page 2 is ₹191.07 lakh).",
+    "ta": "சாத்தியக்கூறு அறிக்கைக்கு அனுமதி: ₹191 லட்சம் (பக்கம் 2-இல் மதிப்பீடு ₹191.07 லட்சம்).",
+    "page": 3
+   },
+   {
+    "k": "funding",
+    "en": "The ₹20 crore mentioned is a revolving fund for project reports set up by an earlier order, not money for this work.",
+    "ta": "₹20 கோடி என்பது முந்தைய ஆணையில் திட்ட அறிக்கைகளுக்காக அமைக்கப்பட்ட சுழல் நிதி; இப்பணிக்கான தொகை அல்ல.",
+    "page": 1
+   },
+   {
+    "k": "condition",
+    "en": "Spending starts only after the revolving fund is recouped.",
+    "ta": "சுழல் நிதி ஈடுசெய்யப்பட்ட பிறகே செலவு செய்யலாம்.",
+    "page": 3
+   }
+  ]
+ },
+ "go-hfw-e-454-ms-2026": {
+  "short": "NCD medicines: ₹100 crore additional sanction",
+  "titleTa": "தொற்றா நோய் மருந்துகள்: ₹100 கோடி கூடுதல் அனுமதி",
+  "summary": "Additional sanction of ₹100 crore to buy drugs under the programme for non-communicable diseases. It is not spending, and not the whole need: the order records an estimated requirement of ₹191.96 crore against ₹73.15 crore approved under the National Health Mission, a shortfall of ₹118.81 crore.",
+  "summaryTa": "தொற்றா நோய்கள் திட்டத்தில் மருந்து கொள்முதலுக்கு ₹100 கோடி கூடுதல் அனுமதி. இது செலவழித்த தொகையும் அல்ல, முழுத் தேவையும் அல்ல: மதிப்பிடப்பட்ட தேவை ₹191.96 கோடி, தேசிய சுகாதாரத் திட்டத்தில் ஒப்புதல் ₹73.15 கோடி, பற்றாக்குறை ₹118.81 கோடி.",
+  "doc": {
+   "pages": 4,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "amount",
+    "en": "Additional sanction: ₹100 crore.",
+    "ta": "கூடுதல் அனுமதி: ₹100 கோடி.",
+    "page": 2
+   },
+   {
+    "k": "amount",
+    "en": "Estimated requirement ₹191.96 crore; approved ₹73.15 crore; shortfall ₹118.81 crore.",
+    "ta": "மதிப்பிடப்பட்ட தேவை ₹191.96 கோடி; ஒப்புதல் ₹73.15 கோடி; பற்றாக்குறை ₹118.81 கோடி.",
+    "page": 2
+   },
+   {
+    "k": "condition",
+    "en": "Treated as a “New Service” needing the Legislature’s approval; it may first be met by an advance from the Contingency Fund.",
+    "ta": "சட்டமன்ற ஒப்புதல் தேவைப்படும் “புதிய பணி”; அதுவரை எதிர்பாராச் செலவு நிதியிலிருந்து முன்பணம் பெறலாம்.",
+    "page": 3
+   }
+  ]
+ },
+ "go-hfw-e-458-ms-2026": {
+  "short": "Health staff quarters in Erode and Dharmapuri: ₹1.81 crore",
+  "titleTa": "ஈரோடு, தருமபுரி சுகாதாரப் பணியாளர் குடியிருப்புகள்: ₹1.81 கோடி",
+  "summary": "Sanction of ₹181 lakh for Medical Officer and Staff Nurse quarters at Primary Health Centres in Gudiyalathur and Hongalvady (Erode) and Vathalmalai (Dharmapuri). Staff Nurse quarters at Valparai and Perumparai are cancelled, and ₹41 lakh from the ₹80 lakh saved covers higher costs of the remaining works.",
+  "summaryTa": "குடியாலத்தூர், ஹொங்கல்வாடி (ஈரோடு), வத்தல்மலை (தருமபுரி) ஆரம்ப சுகாதார நிலையங்களில் மருத்துவ அலுவலர், செவிலியர் குடியிருப்புகளுக்கு ₹181 லட்சம் அனுமதி. வால்பாறை, பெரும்பாறை செவிலியர் குடியிருப்புப் பணிகள் ரத்து; சேமித்த ₹80 லட்சத்தில் ₹41 லட்சம் மீதிப் பணிகளின் கூடுதல் செலவுக்கு.",
+  "doc": {
+   "pages": 4,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "location",
+    "en": "PHC Gudiyalathur, Medical Officer quarters: ₹47 lakh.",
+    "ta": "குடியாலத்தூர், மருத்துவ அலுவலர் குடியிருப்பு: ₹47 லட்சம்.",
+    "page": 2
+   },
+   {
+    "k": "location",
+    "en": "PHC Hongalvady: Medical Officer quarters ₹47.50 lakh, Staff Nurse quarters ₹46.50 lakh.",
+    "ta": "ஹொங்கல்வாடி: மருத்துவ அலுவலர் குடியிருப்பு ₹47.50 லட்சம், செவிலியர் குடியிருப்பு ₹46.50 லட்சம்.",
+    "page": 2
+   },
+   {
+    "k": "location",
+    "en": "PHC Vathalmalai, Staff Nurse quarters: ₹40 lakh.",
+    "ta": "வத்தல்மலை, செவிலியர் குடியிருப்பு: ₹40 லட்சம்.",
+    "page": 2
+   }
+  ]
+ },
+ "go-fin-e-270-2026": {
+  "short": "Online tendering required for purchases above ₹10 lakh",
+  "titleTa": "₹10 லட்சத்துக்கு மேற்பட்ட கொள்முதலுக்கு இணையவழி ஒப்பந்தப்புள்ளி கட்டாயம்",
+  "summary": "Procurements above ₹10 lakh, including taxes, must be made online on the TN Tenders Portal. Departments may keep or set lower limits, and the existing instructions on using the GeM portal continue. ₹10 lakh is a threshold, not money sanctioned.",
+  "summaryTa": "வரிகள் உட்பட ₹10 லட்சத்தைத் தாண்டும் கொள்முதல்கள் TN Tenders இணையதளம் வழியே இணையவழியில் செய்யப்பட வேண்டும். துறைகள் குறைந்த வரம்புகளைத் தொடரலாம் அல்லது நிர்ணயிக்கலாம்; GeM தளம் குறித்த தற்போதைய அறிவுறுத்தல்கள் தொடரும். ₹10 லட்சம் ஒரு வரம்பு; அனுமதித் தொகை அல்ல.",
+  "doc": {
+   "pages": 2,
+   "read": 2,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "condition",
+    "en": "Above ₹10 lakh, inclusive of taxes and statutory dues: online only.",
+    "ta": "வரிகள், சட்டப்படியான கட்டணங்கள் உட்பட ₹10 லட்சத்துக்கு மேல்: இணையவழி மட்டுமே.",
+    "page": 1
+   },
+   {
+    "k": "condition",
+    "en": "Lower departmental limits stay in force.",
+    "ta": "துறைகளின் குறைந்த வரம்புகள் நடைமுறையில் தொடரும்.",
+    "page": 1
+   },
+   {
+    "k": "status",
+    "en": "The earlier order is cited as “G.O.Ms.No.262 … / 2026, Dated 05.12.2025”; the two years differ in the document.",
+    "ta": "முந்தைய ஆணை “G.O.Ms.No.262 … / 2026, Dated 05.12.2025” எனக் குறிப்பிடப்பட்டுள்ளது; ஆவணத்தில் இரு ஆண்டுகளும் வேறுபடுகின்றன.",
+    "page": 1
+   }
+  ]
+ },
+ "go-hfw-e-447-ms-2026": {
+  "short": "Vaccine grants: ₹26.77 crore matching State share released",
+  "titleTa": "தடுப்பூசி மானியம்: ₹26.77 கோடி மாநிலப் பங்கு விடுவிப்பு",
+  "summary": "Releases ₹26.7682 crore as the State’s share against ₹40.1523 crore of vaccines and supplies received in kind from the Government of India. The in-kind value is not cash, and this release is separate from the ₹63.6379 crore released earlier.",
+  "summaryTa": "இந்திய அரசிடமிருந்து பொருளாகப் பெற்ற ₹40.1523 கோடி தடுப்பூசி, பொருட்களுக்கு ஈடான மாநிலப் பங்காக ₹26.7682 கோடி விடுவிக்கப்படுகிறது. பொருள் மானிய மதிப்பு பணம் அல்ல; இத்தொகை முன்பு விடுவித்த ₹63.6379 கோடியிலிருந்து தனியானது.",
+  "doc": {
+   "pages": 5,
+   "read": 3,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "amount",
+    "en": "Released now (State share): ₹26.7682 crore.",
+    "ta": "தற்போது விடுவிப்பு (மாநிலப் பங்கு): ₹26.7682 கோடி.",
+    "page": 3
+   },
+   {
+    "k": "amount",
+    "en": "Released earlier: ₹63.6379 crore State share, against ₹95.4569 crore of central sanctions.",
+    "ta": "முன்பு விடுவிப்பு: ₹95.4569 கோடி மத்திய அனுமதிக்கு எதிராக ₹63.6379 கோடி மாநிலப் பங்கு.",
+    "page": 1
+   },
+   {
+    "k": "funding",
+    "en": "Central in-kind grants in this round: ₹42.1091 crore; certificates received for ₹40.1523 crore.",
+    "ta": "இச்சுற்றில் மத்தியப் பொருள் மானியம்: ₹42.1091 கோடி; ₹40.1523 கோடிக்குச் சான்றிதழ் கிடைத்தது.",
+    "page": 2
+   },
+   {
+    "k": "funding",
+    "en": "Central approval for in-kind grants for 2026-27: ₹423.06 crore.",
+    "ta": "2026-27 பொருள் மானியத்துக்கான மத்திய ஒப்புதல்: ₹423.06 கோடி.",
+    "page": 1
+   }
+  ]
+ },
+ "go-441": {
+  "short": "Ambedkar Law University: ₹50 lakh to digitise records and bring in e-office",
+  "titleTa": "அம்பேத்கர் சட்டப் பல்கலைக்கழகம்: ஆவண மின்மயமாக்கல், மின் அலுவலகத்துக்கு ₹50 லட்சம்",
+  "summary": "Financial sanction of ₹50 lakh for digitisation of records and an integrated e-office system at the Tamil Nadu Dr. Ambedkar Law University. This is a sanction, not recorded spending.",
+  "summaryTa": "தமிழ்நாடு டாக்டர் அம்பேத்கர் சட்டப் பல்கலைக்கழகத்தில் ஆவணங்களை மின்மயமாக்கவும் ஒருங்கிணைந்த மின் அலுவலக முறைக்கும் ₹50 லட்சம் நிதி அனுமதி. இது அனுமதித் தொகை; செலவு விவரம் அல்ல.",
+  "doc": {
+   "pages": 2,
+   "read": 2,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "objective",
+    "en": "Digitalisation of records and implementation of the integrated e-office system.",
+    "ta": "ஆவணங்களை மின்மயமாக்கி ஒருங்கிணைந்த மின் அலுவலக முறையை நடைமுறைப்படுத்துதல்.",
+    "page": 1
+   },
+   {
+    "k": "amount",
+    "en": "Financial sanction: ₹50,00,000.",
+    "ta": "நிதி அனுமதி: ₹50,00,000.",
+    "page": 2
+   }
+  ]
+ },
+ "go-wda-e-28-2026": {
+  "short": "Therapy centres for persons with disabilities: registration rules",
+  "titleTa": "மாற்றுத்திறனாளிகள் சிகிச்சை மையங்கள்: பதிவு விதிமுறைகள்",
+  "summary": "Sets minimum standards and requires therapy centres for persons with disabilities to be registered. Existing centres must apply within three months of the guidelines taking effect. A certificate may be granted for up to three years.",
+  "summaryTa": "மாற்றுத்திறனாளிகளுக்கான சிகிச்சை மையங்களுக்குக் குறைந்தபட்சத் தரங்களையும் கட்டாயப் பதிவையும் விதிக்கிறது. ஏற்கெனவே இயங்கும் மையங்கள் வழிகாட்டுதல்கள் நடைமுறைக்கு வந்த மூன்று மாதங்களுக்குள் விண்ணப்பிக்க வேண்டும். சான்றிதழ் அதிகபட்சம் மூன்று ஆண்டுகளுக்கு.",
+  "doc": {
+   "pages": 22,
+   "read": 6,
+   "how": "ocr"
+  },
+  "facts": [
+   {
+    "k": "eligibility",
+    "en": "Apply in Form-I to the Commissioner for Welfare of the Differently Abled, through the District officer, with the inspection report and recommendations.",
+    "ta": "ஆய்வறிக்கை, பரிந்துரைகளுடன் மாவட்ட அலுவலர் வழியாக மாற்றுத்திறனாளிகள் நல ஆணையருக்குப் படிவம்-I-இல் விண்ணப்பிக்க வேண்டும்.",
+    "page": 4
+   },
+   {
+    "k": "condition",
+    "en": "A certificate is given only if the centre can provide the facilities and meet the standards in Annexure-I.",
+    "ta": "இணைப்பு-I-இல் உள்ள வசதிகளையும் தரங்களையும் நிறைவேற்றக்கூடிய மையத்துக்கே சான்றிதழ்.",
+    "page": 4
+   },
+   {
+    "k": "timeline",
+    "en": "Apply for renewal at least 60 days before expiry. A late application may be considered, with reasons, up to 60 days after expiry, and never later.",
+    "ta": "காலாவதிக்குக் குறைந்தது 60 நாள்களுக்கு முன் புதுப்பிக்க விண்ணப்பிக்க வேண்டும். காரணங்களுடன் காலாவதிக்குப் பின் 60 நாள்கள் வரை பரிசீலிக்கலாம்; அதன்பின் ஏற்கப்படாது.",
+    "page": 4
+   }
+  ]
  }
 }
