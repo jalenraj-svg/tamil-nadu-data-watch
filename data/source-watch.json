@@ -1,6 +1,69 @@
 {
  "about": "Documents that two independent lists have and our records do not. For checking against the official file; nothing here is a record.",
  "lists": {
-  "Tamil Nadu Data": []
+  "Tamil Nadu Data": [],
+  "Extraordinary Gazette, 2026": [],
+  "Ordinary Gazette issues, 2026": [
+   {
+    "ref": "Ordinary Gazette 42",
+    "date": "2026-10-14",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDI=&date=MjAyNi0xMC0xNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 44",
+    "date": "2026-11-14",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDQ=&date=MjAyNi0xMS0xNA=="
+   },
+   {
+    "ref": "Ordinary Gazette 992",
+    "date": "2026-11-25",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTky&date=MjAyNi0xMS0yNQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 994",
+    "date": "2026-11-25",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTk0&date=MjAyNi0xMS0yNQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 999",
+    "date": "2026-11-25",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTk5&date=MjAyNi0xMS0yNQ=="
+   },
+   {
+    "ref": "Ordinary Gazette 991",
+    "date": "2026-11-26",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTkx&date=MjAyNi0xMS0yNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 992",
+    "date": "2026-11-26",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTky&date=MjAyNi0xMS0yNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 993",
+    "date": "2026-11-26",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTkz&date=MjAyNi0xMS0yNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 995",
+    "date": "2026-11-26",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTk1&date=MjAyNi0xMS0yNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 996",
+    "date": "2026-11-26",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTk2&date=MjAyNi0xMS0yNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 997",
+    "date": "2026-11-26",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=OTk3&date=MjAyNi0xMS0yNg=="
+   },
+   {
+    "ref": "Ordinary Gazette 48",
+    "date": "2026-12-12",
+    "link": "https://www.stationeryprinting.tn.gov.in/gazette_list_details.php?id=NDg=&date=MjAyNi0xMi0xMg=="
+   }
+  ]
  }
 }
