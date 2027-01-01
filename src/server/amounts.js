@@ -29,16 +29,20 @@ function rupees(raw,unit='',tail=''){
   return Math.round(v*(v>=1e7?1:k)*100)/100; // a figure already written out in full needs no unit
 }
 const EACH=/^[\s\-\/,.]*(?:\([^)]*\)\s*)?(?:[a-z]+\s+){0,2}?(?:each|per(?!\s*(?:cent|annum|year)))\b|^\s*x\s*[\d(]/i,RATE=/(?:\bunit cost|\brate)(?:\s+(?:of|at|is))?\s*$|\d\s*x\s*$|\d\s*பயனாளிகளுக்கு\s*$/i,SUM=/(?:totall?ing|\btotally|\bin total|\baltogether)\W*(?:of\W*)?$/i;
+const CHANGED_TO=/^[\s\-–—\/,.]*to\s*\d[\d,.]*\s*(?:\/\s*-|lakhs?\b|crores?\b)/i;
 // The one figure a subject states for the whole order. "rate" marks an amount for each person or unit.
 function statedAmount(title){
   const all=[...title.matchAll(MONEY)].map(m=>({v:rupees(m[1],m[2],title.slice(m.index+m[0].length)),unit:m[2],at:m.index,end:m.index+m[0].length})),whole=[];
   all.forEach((a,i)=>{const before=title.slice(Math.max(0,a.at-40),a.at),after=title.slice(a.end,a.end+70),next=all[i+1];
-    if(next&&/^[\s\-\/,.]*(?:to|லிருந்து)\s*$/i.test(title.slice(a.end,next.at)))a.change=next.change=true;
+    if(next&&/^[\s\-–—\/,.]*(?:(?:enhanced|raised|increased|revised)\s+)?(?:to|லிருந்து)\s*$/i.test(title.slice(a.end,next.at)))a.change=next.change=true;
+    // "from Rs.15,000/- to 50,000/-": the new figure has no "Rs." of its own, so only the old one was found. Neither stands for the order.
+    if(CHANGED_TO.test(after))a.change=a.half=true;
     a.rate=EACH.test(after)||RATE.test(before);a.sum=SUM.test(before);
     // "Rs.75 000/-", "Rs 895 4844 crore": the figure goes on after a gap. "Rs.486.690": a small sum with decimals and no unit has lost its lakh or crore.
     if(!a.unit&&(/^ \d{3,}(?=\s*(?:\/?-|crore|lakh))/i.test(after)||!a.rate&&a.v<1000&&a.v%1))a.v=null;if(!a.rate&&!a.change)whole.push(a)});
   if(!all.length)return null;
   const list=whole.length?whole:all,values=new Set(list.map(a=>a.v)),top=list.reduce((m,a)=>a.v>m.v?a:m);
+  if(!whole.length&&all.some(a=>a.half))return {many:true};
   if(values.size===1&&!(all.length>1&&(list[0].v===null||list[0].change)))return list[0].v===null?null:{...list[0],rate:!whole.length};
   // A total is used only when the subject calls it one, or when the parts beside it make exactly that sum.
   if(whole.length&&!values.has(null)&&(top.sum||list.length>2&&Math.abs(list.reduce((n,a)=>n+a.v,0)-2*top.v)<1))return top;

@@ -1,5 +1,8 @@
 // Reads a request body only up to a limit, whatever length the sender declared.
 async function smallBody(req,most){const reader=req.body?.getReader(),parts=[];if(!reader)return '';for(let size=0;;){const {done,value}=await reader.read();if(done)return new TextDecoder().decode(await new Blob(parts).arrayBuffer());size+=value.length;if(size>most){await reader.cancel().catch(()=>{});return null}parts.push(value)}}
+// A few corrections an hour from one address, before the limit that everyone shares. Kept in memory only; no address is stored.
+const correctors=new Map();
+function mayCorrect(who,now=Date.now()){for(const [k,v] of correctors)if(now-v.at>3600000)correctors.delete(k);if(who==='unknown')return true;const c=correctors.get(who)||{at:now,n:0};if(c.n>=6)return false;c.n++;if(correctors.size<5000||correctors.has(who))correctors.set(who,c);return true}
 export default {async scheduled(event,env,ctx){
   // Placed near Mumbai through the SELF binding, where the government sites answer reliably.
   const run=(path,local)=>env.SELF?env.SELF.fetch('https://internal/'+path,{method:'POST'}).then(r=>{if(!r.ok)throw Error(path+' failed: '+r.status)}):local();
@@ -25,6 +28,7 @@ export default {async scheduled(event,env,ctx){
     let d;try{d=JSON.parse(raw)}catch{}if(!d||typeof d!=='object')return json({error:'Invalid submission.'},400);
     const record=str(d.record),description=str(d.description),evidence=str(d.evidence);
     if(d.website||record.length<2||record.length>300||description.length<15||description.length>2000||evidence.length>500||(evidence&&!/^https:\/\//i.test(evidence)))return json({error:'Check the reference, description and optional evidence URL.'},400);
+    if(!mayCorrect(req.headers.get('cf-connecting-ip')||'unknown'))return json({error:'Submission limit reached; please try later.'},429);
     let threshold=new Date(Date.now()-3600000).toISOString();let recent=await env.DB.prepare('SELECT COUNT(*) AS n FROM correction_submissions WHERE created_at>?').bind(threshold).first();if(recent.n>=30)return json({error:'Submission limit reached; please try later.'},429);
     const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO correction_submissions(id,created_at,record_ref,description,evidence_url) VALUES(?,?,?,?,?)').bind(id,new Date().toISOString(),record,description,evidence||null).run();ctx?.waitUntil?.(backupCorrections(env,id).catch(()=>{}));return json({id,status:'pending'},201)
   }

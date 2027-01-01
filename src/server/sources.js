@@ -9,7 +9,7 @@ const stillCurrent=year=>year>=thisYear()||year===thisYear()-1&&todayIST().slice
 const nextDue=year=>stillCurrent(year)?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
 // Reuse the same job and its write allowance when the subject reader changes.
-const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=4;
+const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=5;
 // Creates every known job once. Safe to repeat each night; it also opens the new year on 1 January.
 async function seedJobs(env){
   const y=thisYear(),now=new Date().toISOString(),rows=[['depts','depts',null,null,null,1,now],['dedupe','dedupe',null,null,null,0,now],[RECHECK_JOB,'recheck',null,null,null,1,now],['links','links',null,null,null,1,now],['verify','verify',null,null,null,1,now],...partJobs(),['inbox','inbox',null,null,null,0,now],...Object.keys(REACH).map(k=>['reach:'+k,'reach',k,null,null,0,now])];

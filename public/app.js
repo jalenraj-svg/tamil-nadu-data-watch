@@ -6,6 +6,8 @@ const PARTIES={tvk:['TVK','தவெக (TVK)'],dmk:['DMK','திமுக (DMK
 function inOffice(date){const d=String(date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const t=TERMS.findLast(x=>x.from<=d);if(!t)return null;return t.from===d&&t!==TERMS[0]?{change:true,term:t}:{term:t}}
 const termYears=t=>t.from.slice(0,4)+'–'+(t.next?t.next.slice(0,4):'');
 const termName=(t,ta,years=true)=>PARTIES[t.party][ta?1:0]+(years?' '+termYears(t):'');
+// The list and the document itself can carry different dates. When these fall under different governments, neither is named.
+const officeUnsure=r=>{const d=r.verification?.documentDate;return !!d&&d!==r.date&&inOffice(d)?.term!==inOffice(r.date)?.term};
 const officeText=(date,ta,years=false)=>{const o=inOffice(date);return !o?(ta?'உறுதிப்படுத்தப்படவில்லை':'Not established'):o.change?(ta?'ஆட்சி மாறிய நாள்':'Day the government changed'):termName(o.term,ta,years)};
 // "dmk" means every DMK term; "dmk-2021" one term. Ends exclude the changeover day itself.
 const nextDay=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -495,16 +497,16 @@ function infographic(r,ta=false,art=''){
 // Districts as official subjects write them: the name first, then the usual English spelling, other spellings and former names, and Tamil word beginnings.
 // "Madras" alone is left out because it mostly means the High Court or an old Act.
 const DISTRICTS=`Ariyalur|ariyalur|அரியலூர
-Chengalpattu|chengalpattu|chengalpet|chengalpat|chingleput|செங்கல்பட்ட
+Chengalpattu|chengalpattu|chenglepet|chengalpet|chengalpat|chingleput|செங்கல்பட்ட
 Chennai|chennai|madras city|corporation of madras|madras corporation|சென்னை
 Coimbatore|coimbatore|kovai|கோயம்புத்தூர|கோயமுத்தூர|கோவை
 Cuddalore|cuddalore|south arcot|கடலூர
 Dharmapuri|dharmapuri|தர்மபுரி|தருமபுரி
-Dindigul|dindigul|dindugal|dindugul|திண்டுக்கல
+Dindigul|dindigul|dindukal|dindugal|dindugul|திண்டுக்கல
 Erode|erode|periyar district|ஈரோடு|ஈரோட்ட
 Kallakurichi|kallakurichi|kallakkurichi|கள்ளக்குறிச்சி
 Kancheepuram|kancheepuram|kanchipuram|kanchepuram|காஞ்சிபுர|காஞ்சீபுர
-Kanniyakumari|kanniyakumari|kanyakumari|kanniakumari|கன்னியாகுமரி
+Kanniyakumari|kanniyakumari|kanyakumari|kannyakumari|kanniakumari|கன்னியாகுமரி
 Karur|karur|கரூர
 Krishnagiri|krishnagiri|கிருஷ்ணகிரி
 Madurai|madurai|மதுரை
@@ -537,10 +539,10 @@ const placeSlug=n=>String(n).toLowerCase().replace(/^the /,'').replace(/[^a-z]+/
 // District names in a text, in the order in which they stand there. A road named after a town ("Salem main road") is not a place.
 const LATIN=DISTRICTS.map(d=>[d[0],new RegExp('(?<![a-z])(?:'+d.slice(1).filter(s=>/^[a-z]/.test(s)).join('|')+')(?![a-z])(?!\\s+(?:main\\s+)?(?:road|rd|salai|highway|bypass)\\b)','gi')]);
 const placesIn=s=>LATIN.flatMap(([n,re])=>[...String(s||'').replace(/chinna salem/gi,'').matchAll(re)].map(m=>[m.index,n])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-// Is a tender of this district? The office that invited it decides, from the smallest unit up. Zones, regions, circles and Joint Commissioner
-// offices cover several districts and decide nothing. Only when no office names a district does the place of work or the title count, and then only if it names this one alone.
+// Is a tender of this district? The office that invited it decides, from the smallest unit up. Zones, regions, circles, head offices, Chief Engineers and Joint
+// Commissioners cover several districts and decide nothing. Only when no office names a district does the place of work or the title count, and then only if it names this one alone.
 function ofDistrict(t,name){
-  for(const o of [...(t.organisation_path||[])].reverse()){if(/\b(zone|region|circle|division|joint commissioner)\b/i.test(o))continue;const at=placesIn(o).at(-1);if(at)return at===name}
+  for(const o of [...(t.organisation_path||[])].reverse()){if(/\b(zone|region|circle|division|joint commissioner|chief engineer|head office|housing unit|tahdco|gcc)\b|^CE-/i.test(o))continue;const at=placesIn(o).at(-1);if(at)return at===name}
   const at=new Set(placesIn((t.location||'')+' | '+(t.title||'')));return at.size===1&&at.has(name)}
 // The three tender lists of a district page. The server prepares exactly these ahead of time.
 const PLACE_LISTS={soon:'status=live&sort=closing_asc&limit=50',new:'status=live&limit=50',awards:'status=awarded&recent=1&limit=10'};
@@ -735,7 +737,7 @@ function syncSearch(open){const q=$('#query').value.trim(),used=activeFilters().
 // What the district and sector filters can and cannot find.
 function filterNote(view){const d=inUse('district'),s=inUse('sector'),name=d&&$('#district').selectedOptions[0].textContent,parts=[];
   if(d&&view!=='tenders'&&view!=='awards')parts.push(tr('Shows records whose subject names '+name+', in English or Tamil and in its usual spellings. Records that do not name the district are missing here.','தலைப்பில் '+name+' என்ற பெயர் (தமிழ், ஆங்கிலம், வழக்கமான எழுத்து வடிவங்கள்) உள்ள பதிவுகள் மட்டும். மாவட்டத்தைக் குறிப்பிடாத பதிவுகள் இங்கே இடம்பெறாது.'));
-  if(d&&(view==='all'||tenderView(view)))parts.push(tr('Tenders have no district field, so the archive is searched for the word “'+d.replace('The ','')+'”. Tenders that use another spelling or do not name the district are missing.','ஒப்பந்தங்களில் மாவட்டத் தகவல் தனியாக இல்லை; “'+d.replace('The ','')+'” என்ற ஆங்கிலச் சொல் காப்பகத்தில் தேடப்படுகிறது. வேறு எழுத்து வடிவம் உள்ளவை, மாவட்டத்தைக் குறிப்பிடாதவை இடம்பெறாது.'));
+  if(d&&(view==='all'||tenderView(view)))parts.push(tr('Tenders have no district field, so the archive is searched for the word “'+d.replace('The ','')+'”. Tenders that use another spelling or do not name the district are missing, and a tender elsewhere that mentions this word can appear.','ஒப்பந்தங்களில் மாவட்டத் தகவல் தனியாக இல்லை; “'+d.replace('The ','')+'” என்ற ஆங்கிலச் சொல் காப்பகத்தில் தேடப்படுகிறது. வேறு எழுத்து வடிவம் உள்ளவை, மாவட்டத்தைக் குறிப்பிடாதவை இடம்பெறாது; இச்சொல்லைக் குறிப்பிடும் வேறு மாவட்ட ஒப்பந்தமும் வரலாம்.'));
   if(s)parts.push(tr('Sector is found from words in the subject and the department name, so some records may be missing.','தலைப்பு மற்றும் துறைப் பெயரில் உள்ள சொற்களைக் கொண்டு பிரிவு கண்டறியப்படுகிறது; சில பதிவுகள் விடுபடலாம்.'));
   $('#filterNote').textContent=parts.join(' ');$('#filterNote').hidden=!parts.length}
 function fillDepartments(view){const chosen=$('#department').value,g={gazette:'g',documents:'d'}[view]||'o',names=(home?.depts||[]).filter(d=>d.grp===g).map(d=>d.dept).sort((a,b)=>deptLabel(a).localeCompare(deptLabel(b)));if(chosen&&!names.includes(chosen))names.unshift(chosen);$('#department').innerHTML='<option value="">'+tr('All departments','அனைத்துத் துறைகள்')+'</option>'+names.map(d=>'<option value="'+esc(d)+'">'+esc(deptLabel(d))+'</option>').join('');$('#department').value=chosen}
@@ -779,7 +781,7 @@ let recentWait=null;
 function digestRows(rows=[]){shown=rows;$('#digest').disabled=!shown.length}
 function row(r){
   const isAward=awarded(r),live=isTender(r)&&r.status==='live',meta=metaLine(r).map(esc);const day=isTender(r)&&dateConflict(r)?null:dateOf(r);// An audit report examines earlier years: who was in office when it was laid before the Assembly says nothing about it.
-  if(!r.documentRecord&&inOffice(day))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
+  if(!r.documentRecord&&inOffice(day)&&!officeUnsure(r))meta.push('<span class="office">'+esc((isAward?tr('Invited under ','ஏலம் கோரிய ஆட்சி: '):tr('In office: ','ஆட்சி: '))+officeText(day,lang==='ta'))+'</span>');if(dateConflict(r))meta.push(tr('Date inconsistent','தேதி முரண்பாடு'));
   let extra='';
   if(isAward)extra='<p class="meta"><strong>'+tr('Winning bidder: ','வெற்றி பெற்ற ஏலதாரர்: ')+'</strong>'+esc(awardWinner(r))+'</p>';
   else if(live&&r.closing_at)extra='<p class="meta due"><strong>'+esc(closesIn(r.closing_at))+'</strong> · '+esc(dateTime(r.closing_at))+(r.deadline_changed_at?'<br><s>'+esc(dateTime(r.first_closing_at))+'</s> → <strong>'+esc(dateTime(r.closing_at))+'</strong>':'')+(r.notices?' · <span class="tag amber">'+tr('Amendment notice','திருத்த அறிவிப்பு')+'</span>':'')+'</p>';
@@ -903,7 +905,7 @@ function officeHtml(r){
   if(r.documentRecord)return ''; // listed by year only
   const ta=lang==='ta',tender=isTender(r),rows=[],undated=[],add=(name,date)=>/^\d{4}-\d\d-\d\d/.test(date||'')?rows.push([name,date]):undated.push(name);
   if(tender){add(tr('Original announcement','முதல் அறிவிப்பு'));add(tr('Sanction order','நிர்வாக அனுமதி ஆணை'));add(tr('Tender invited','ஏலம் கோரியது'),dateConflict(r)?null:r.published_at);if(r.status==='cancelled')add(tr('Tender cancelled','ஒப்பந்தப்புள்ளி ரத்து'),cancelDay(r));else add(tr('Contract awarded','ஒப்பந்தம் வழங்கியது'),r.award_date);add(tr('Work completed','பணி நிறைவு'))}
-  else{const cited=r.goReference?citedDate(r.goReference):null;if(cited)add(tr('Order cited in this notification','இதில் குறிப்பிடப்பட்ட ஆணை'),cited);add(r.gazette?tr('Gazette publication','அரசிதழ் வெளியீடு'):r.recordType==='letter'?tr('Letter dated','கடிதம்'):tr('Order dated','ஆணை'),r.date);if(!r.gazette&&!orderKind(r)){add(tr('Tender and award','ஒப்பந்தப்புள்ளி, முடிவு'));add(tr('Work completed','பணி நிறைவு'))}}
+  else{const cited=r.goReference?citedDate(r.goReference):null;if(cited)add(tr('Order cited in this notification','இதில் குறிப்பிடப்பட்ட ஆணை'),cited);add(r.gazette?tr('Gazette publication','அரசிதழ் வெளியீடு'):r.recordType==='letter'?tr('Letter dated','கடிதம்'):tr('Order dated','ஆணை'),officeUnsure(r)?null:r.date);if(!r.gazette&&!orderKind(r)){add(tr('Tender and award','ஒப்பந்தப்புள்ளி, முடிவு'));add(tr('Work completed','பணி நிறைவு'))}}
   const parties=new Set(rows.map(x=>inOffice(x[1])).filter(o=>o&&!o.change).map(o=>o.term.party));
   return '<div class="panel"><h2>'+tr('Government in office at each stage','ஒவ்வொரு கட்டத்திலும் இருந்த ஆட்சி')+'</h2>'+(rows.length?'<dl class="keyfacts">'+rows.map(([n,d])=>'<div><dt>'+esc(n)+'<small>'+esc(niceDate(d))+'</small></dt><dd>'+esc(officeText(d,ta,true))+'</dd></div>').join('')+'</dl>':'')+(undated.length?'<p class="small">'+tr('No verified date in this record for: ','இப்பதிவில் உறுதிப்படுத்தப்பட்ட தேதி இல்லாதவை: ')+esc(undated.join(tr(', ','; ')))+'</p>':'')+(parties.size>1?'<p><strong>'+tr('These stages fall under different governments.','இந்தக் கட்டங்கள் வெவ்வேறு ஆட்சிகளில் நடந்துள்ளன.')+'</strong></p>':'')+'<p class="note">'+tr('This shows only who was in office on each date. It does not credit the project to a party: ideas, funding and work can span several governments.','ஒவ்வொரு தேதியிலும் யார் ஆட்சியில் இருந்தார்கள் என்பதை மட்டுமே இது காட்டுகிறது. திட்டத்தின் பெருமையை எந்தக் கட்சிக்கும் வழங்குவதில்லை; யோசனை, நிதி, பணி ஆகியவை பல ஆட்சிகளில் நடக்கலாம்.')+'</p></div>'}
 // Facts read from the document itself, each with its page. Only reviewed notes appear here.
