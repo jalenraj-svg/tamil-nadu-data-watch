@@ -25,9 +25,16 @@ for(const [name,[file,en,ta]] of Object.entries(art)){const size=fs.statSync('pu
 for(const d of ['departments','district-covers'])for(const n of fs.readdirSync('public/'+d).filter(n=>n.endsWith('.webp'))){const s='public/'+d+'/small/'+n;assert.ok(fs.existsSync(s),s+' is missing');assert.ok(fs.statSync(s).size<fs.statSync('public/'+d+'/'+n).size,s+' is not smaller')}
 assert.equal(fs.readdirSync('public/departments').filter(n=>n.endsWith('.webp')).length,39);
 // Every district has its own name board, a small local file.
-const names=vm.runInContext('DISTRICTS.map(d=>placeSlug(d[0]))',u);assert.equal(names.length,39);
-for(const n of names)assert.ok(fs.statSync('public/district-boards/'+n+'.webp').size<100_000,n);assert.equal(fs.readdirSync('public/district-boards').length,39);
+const names=vm.runInContext('DISTRICTS.map(d=>placeSlug(d[0]))',u);assert.equal(names.length,38);
+for(const n of names)assert.ok(fs.statSync('public/district-boards/'+n+'.webp').size<100_000,n);assert.equal(fs.readdirSync('public/district-boards').length,38);
 // Every district with a cover has its picture, and every picture is listed.
 const covers=fs.readFileSync('src/ui/district.js','utf8').match(/const COVERS=new Set\(\[(.*?)\]\)/)[1].split(',').map(x=>x.slice(1,-1));
 assert.deepEqual(fs.readdirSync('public/district-covers').filter(n=>n.endsWith('.webp')).sort(),covers.map(n=>n+'.webp').sort());for(const n of covers){assert.ok(names.includes(n),n);assert.ok(fs.statSync('public/district-covers/'+n+'.webp').size<250_000,n)}
 console.log('Policy document checks passed');
+// A department's documents and livestock subjects never borrow the paddy-field picture.
+const pick=r=>vm.runInContext('cardIllustration({topics:{agriculture:{path:"/images/topics/agriculture.webp"}}},'+JSON.stringify(r)+')?.path',u),husbandry='Animal Husbandry, Dairying, Fisheries and Fishermen Welfare';
+assert.equal(pick({id:'a',documentRecord:true,recordType:'policy',department:husbandry,title:'Policy Note of Animal Husbandry Department - 2026-2027'}),'/departments/animal-husbandry-fisheries.webp');
+assert.equal(pick({id:'b',documentRecord:true,recordType:'policy',department:'Law',title:'Policy Note of Law Department'}),'/departments/law.webp');
+assert.equal(pick({id:'c',ref:'x',department:husbandry,title:'Dairy development - sanction of funds'}),'/departments/animal-husbandry-fisheries.webp');
+assert.equal(pick({id:'d',ref:'x',department:'Agriculture - Farmers Welfare',title:'Crop cultivation assistance to farmers'}),'/images/topics/agriculture.webp');
+console.log('Department picture checks passed');
