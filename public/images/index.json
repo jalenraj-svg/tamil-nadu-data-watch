@@ -946,6 +946,76 @@
       "height": 675,
       "alt_en": "A stone quarry with a plain lorry",
       "alt_ta": "எளிய சரக்குந்துடன் கல் குவாரி"
+    },
+    "bill-and-act": {
+      "path": "/images/scenes/bill-and-act.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Law volumes on a desk",
+      "alt_ta": "மேசையில் சட்டத் தொகுப்புகள்"
+    },
+    "cooperative-society": {
+      "path": "/images/scenes/cooperative-society.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A co-operative office counter with ledgers",
+      "alt_ta": "பதிவேடுகளுடன் ஒரு கூட்டுறவு அலுவலக மேசை"
+    },
+    "labour-welfare": {
+      "path": "/images/scenes/labour-welfare.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Safety gear on a factory bench",
+      "alt_ta": "தொழிற்சாலை மேசையில் பாதுகாப்புக் கருவிகள்"
+    },
+    "local-elections": {
+      "path": "/images/scenes/local-elections.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A plain ballot box",
+      "alt_ta": "சின்னமில்லாத வாக்குப்பெட்டி"
+    },
+    "town-plan-variation": {
+      "path": "/images/scenes/town-plan-variation.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A land-use map on a desk with one plot outlined",
+      "alt_ta": "ஒரு மனை குறிக்கப்பட்ட நிலப் பயன்பாட்டு வரைபடம்"
+    },
+    "religious-endowment-records": {
+      "path": "/images/scenes/religious-endowment-records.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Ledgers and a strongbox",
+      "alt_ta": "பதிவேடுகளும் இரும்புப் பெட்டியும்"
+    },
+    "commercial-tax": {
+      "path": "/images/scenes/commercial-tax.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Invoices and a calculator on a shop counter",
+      "alt_ta": "கடை மேசையில் ரசீதுகளும் கணிப்பானும்"
+    },
+    "courtroom": {
+      "path": "/images/scenes/courtroom.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An empty courtroom",
+      "alt_ta": "வெறிச்சோடிய நீதிமன்ற அறை"
+    },
+    "land-acquisition-survey": {
+      "path": "/images/scenes/land-acquisition-survey.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Fields with boundary stakes and a measuring chain",
+      "alt_ta": "எல்லைக் கற்களும் அளவுச் சங்கிலியும் உள்ள வயல்கள்"
+    },
+    "insolvency-papers": {
+      "path": "/images/scenes/insolvency-papers.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Petition files on a desk",
+      "alt_ta": "மேசையில் மனுக் கோப்புகள்"
     }
   }
 }
