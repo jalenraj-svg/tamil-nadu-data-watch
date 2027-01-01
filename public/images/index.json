@@ -1156,6 +1156,76 @@
       "height": 675,
       "alt_en": "Sacks on a weighing platform",
       "alt_ta": "எடைமேடையில் விளைபொருள் மூட்டைகள்"
+    },
+    "tribal-welfare": {
+      "path": "/images/scenes/tribal-welfare.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A hill village among slopes",
+      "alt_ta": "மலைச்சரிவில் ஒரு கிராமம்"
+    },
+    "handloom": {
+      "path": "/images/scenes/handloom.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A wooden handloom",
+      "alt_ta": "மரக் கைத்தறி"
+    },
+    "tamil-culture": {
+      "path": "/images/scenes/tamil-culture.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Palm-leaf bundles and a drum",
+      "alt_ta": "ஓலைக்கட்டுகளும் பறையும்"
+    },
+    "land-records": {
+      "path": "/images/scenes/land-records.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Land ledgers and a field map",
+      "alt_ta": "நிலப் பதிவேடுகளும் வயல் வரைபடமும்"
+    },
+    "pension-assistance": {
+      "path": "/images/scenes/pension-assistance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A passbook, spectacles and walking stick",
+      "alt_ta": "கணக்குப்புத்தகம், கண்ணாடி, கைத்தடி"
+    },
+    "blood-donation": {
+      "path": "/images/scenes/blood-donation.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A blood bank with a donation chair",
+      "alt_ta": "இரத்த வங்கியும் தான இருக்கையும்"
+    },
+    "awards-recognition": {
+      "path": "/images/scenes/awards-recognition.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "A trophy and garland",
+      "alt_ta": "கோப்பையும் மாலையும்"
+    },
+    "crop-protection": {
+      "path": "/images/scenes/crop-protection.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Seed trays and soil sample beside a field",
+      "alt_ta": "விதைத் தட்டுகளும் மண் மாதிரியும்"
+    },
+    "health-insurance": {
+      "path": "/images/scenes/health-insurance.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "An umbrella over a card and file",
+      "alt_ta": "அட்டை, கோப்பின் மீது குடை"
+    },
+    "industrial-estate": {
+      "path": "/images/scenes/industrial-estate.webp",
+      "width": 1200,
+      "height": 675,
+      "alt_en": "Small industrial sheds along a road",
+      "alt_ta": "சாலையோரத் தொழிற்கூடங்கள்"
     }
   }
 }
