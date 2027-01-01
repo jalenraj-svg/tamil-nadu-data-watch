@@ -1,36 +1,19 @@
 {
  "version": 1,
- "run_date_ist": "2026-12-31",
- "started_ist": "2026-12-31T03:52:28+05:30",
- "finished_ist": "2026-12-31T04:15:43+05:30",
+ "run_date_ist": "2027-01-01",
+ "started_ist": "2027-01-01T03:52:00+05:30",
+ "finished_ist": "2027-01-01T04:02:12+05:30",
  "status": "complete",
- "latest_commit": "ffbcf6b50837cb646fd2319d4689531edd302c7c",
+ "latest_commit": "d6940fbfea2deeea0bbb4166baa75e512df6948b",
  "database": {
   "before": {
-   "shown": 31296,
-   "linked_duplicates": 29,
-   "orders": 9935,
-   "letters": 541,
-   "cited": 159,
-   "extraordinary": 12189,
-   "ordinary": 938,
-   "gazette_parts": 5673,
-   "acts": 672,
-   "policy_notes": 648,
-   "budgets": 118,
-   "charters": 117,
-   "audit_reports": 105,
-   "other_documents": 201,
-   "records": 31325
-  },
-  "after": {
    "shown": 31298,
-   "linked_duplicates": 29,
    "orders": 9936,
-   "letters": 541,
    "cited": 159,
-   "extraordinary": 12189,
    "ordinary": 939,
+   "linked_duplicates": 29,
+   "letters": 541,
+   "extraordinary": 12189,
    "gazette_parts": 5673,
    "acts": 672,
    "policy_notes": 648,
@@ -39,26 +22,54 @@
    "audit_reports": 105,
    "other_documents": 201,
    "records": 31327
+  },
+  "after": {
+   "shown": 31311,
+   "orders": 9936,
+   "cited": 172,
+   "ordinary": 939,
+   "linked_duplicates": 29,
+   "letters": 541,
+   "extraordinary": 12189,
+   "gazette_parts": 5673,
+   "acts": 672,
+   "policy_notes": 648,
+   "budgets": 118,
+   "charters": 117,
+   "audit_reports": 105,
+   "other_documents": 201,
+   "records": 31340
   }
  },
  "records": {
-  "new": 2,
+  "new": 13,
   "updated": 0,
   "new_ids": [
-   "gazette-ordinary-2026-12-30-52",
-   "go-maws-e-239-2026"
+   "go-sj-e-140-ms-2026",
+   "go-go-ms-no-240",
+   "go-pub-e-802-2026",
+   "go-tou-49-2026",
+   "go-tour-243-2026",
+   "go-tour-242-2026",
+   "go-tour-327-2026",
+   "go-tour-328-2026",
+   "go-tour-329-2026",
+   "go-tour-332-2026",
+   "go-tour-333-2026",
+   "go-tour-341-2026",
+   "go-tou-349-2026"
   ],
   "updated_ids": [],
   "note": "At most 200 IDs of each are listed."
  },
  "counts": {
-  "day": "2026-12-30",
-  "new": 746,
-  "updated": 3,
-  "unchanged_skipped": 4857,
-  "duplicates_prevented": 77,
-  "lists_read": 34,
-  "lists_unchanged": 151
+  "day": "2027-01-01",
+  "new": 13,
+  "updated": 0,
+  "unchanged_skipped": 59,
+  "duplicates_prevented": 0,
+  "lists_read": 46,
+  "lists_unchanged": 96
  },
  "corrections": {
   "new_24h": 0,
@@ -75,23 +86,14 @@
   "failing_lists": 0,
   "links": {
    "checked": 20,
-   "ok": 19,
-   "unknown": 0,
-   "broken": 3,
-   "broken_ids": [
-    "gazette-extra-2022-03-31-196-PartVI--Section1-2",
-    "gazette-extra-2015-04-15-90-PartIV--Section4-1",
-    "gazette-extra-2015-03-30-74-PartII--Section2-1"
-   ]
+   "ok": 18,
+   "broken": 5
   }
  },
- "source_failures": [],
+ "source_failures": [
+  "Two 2026 government-order lists timed out at the 00:04 refresh; both had recovered by this run."
+ ],
  "tests": "npm test, build and validate passed; GitHub test and browser checks passed",
- "deployment": "Live version 2b1a3756 from commit ffbcf6b; the GitHub site check (English and Tamil, phone and desktop) passed",
- "notes": [
-  "Since midnight on 31 December: 2 new, 0 updated, 255 unchanged and 0 duplicate rows. 'counts' is the last full day.",
-  "Workflows could not publish to the protected main branch: GitHub does not count checks started by a workflow. Last night's document text and comparisons went in through a pull request.",
-  "Pictures: start the images/ branch from the latest main. Its own checks now count. If main still refuses it, open a pull request and leave it for Claude.",
-  "Document facts added for five orders: go-maws-e-239-2026, go-hhtk-e-g-o-ms-202-dt-08-12-2026, go-msme-e-38-ms-2026, go-msme-e-41-ms-2026, go-hrce-t-12-2026."
- ]
+ "deployment": "Nightly results merged (PR #258); Cloudflare build succeeded",
+ "notes": []
 }

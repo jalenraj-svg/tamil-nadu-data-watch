@@ -16,8 +16,8 @@ export default {async scheduled(event,env,ctx){
   const partner=await partnerRoutes(req,env,u);if(partner)return partner;
   const reading=['GET','HEAD'].includes(req.method);if(!reading&&!(u.pathname==='/api/corrections'&&req.method==='POST'))return json({error:'Method not allowed.'},405);
   const special=reading&&await recordRoutes(req,env,u);if(special)return special;
-  if(u.pathname==='/api/tenders'){const d=await tenderSearch(env,safeTenderParams(u),ctx);return json(d,200,d.warning||d.reason?0:300)}
-  if(u.pathname.startsWith('/api/tender/')){let id=decodePath(u.pathname.slice(12));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return json({error:'Invalid tender ID'},400);try{return json(await fullTender(env,id),200,300)}catch{return json({error:'Tender details are unavailable right now. Please check the official portal or try again.'},503)}}
+  if(u.pathname==='/api/tenders'){const d=await tenderSearch(env,safeTenderParams(u),ctx);return json(d,200,d.warning||d.reason||d.checks_unavailable||d.partial?0:300)}
+  if(u.pathname.startsWith('/api/tender/')){let id=decodePath(u.pathname.slice(12));if(!/^[a-zA-Z0-9_-]{1,100}$/.test(id))return json({error:'Invalid tender ID'},400);try{const d=await fullTender(env,id);return json(d,200,d.checks_unavailable?0:300)}catch{return json({error:'Tender details are unavailable right now. Please check the official portal or try again.'},503)}}
   if(u.pathname==='/api/corrections'&&req.method==='POST'){
     if(req.headers.get('origin')!==u.origin)return json({error:'Please submit from this website.'},403);
     if(Number(req.headers.get('content-length')||0)>10000)return json({error:'Submission too large.'},413);
@@ -26,7 +26,7 @@ export default {async scheduled(event,env,ctx){
     const record=str(d.record),description=str(d.description),evidence=str(d.evidence);
     if(d.website||record.length<2||record.length>300||description.length<15||description.length>2000||evidence.length>500||(evidence&&!/^https:\/\//i.test(evidence)))return json({error:'Check the reference, description and optional evidence URL.'},400);
     let threshold=new Date(Date.now()-3600000).toISOString();let recent=await env.DB.prepare('SELECT COUNT(*) AS n FROM correction_submissions WHERE created_at>?').bind(threshold).first();if(recent.n>=30)return json({error:'Submission limit reached; please try later.'},429);
-    const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO correction_submissions(id,created_at,record_ref,description,evidence_url) VALUES(?,?,?,?,?)').bind(id,new Date().toISOString(),record,description,evidence||null).run();ctx?.waitUntil?.(backupCorrections(env).catch(()=>{}));return json({id,status:'pending'},201)
+    const id=crypto.randomUUID();await env.DB.prepare('INSERT INTO correction_submissions(id,created_at,record_ref,description,evidence_url) VALUES(?,?,?,?,?)').bind(id,new Date().toISOString(),record,description,evidence||null).run();ctx?.waitUntil?.(backupCorrections(env,id).catch(()=>{}));return json({id,status:'pending'},201)
   }
   if(u.pathname==='/favicon.ico')return new Response(null,{status:204});
   if(u.pathname!=='/'&&u.pathname!=='/index.html')return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Tamil Nadu Data Watch</title><main><h1>Page not found</h1><p lang="ta">பக்கம் கிடைக்கவில்லை.</p><p><a href="/">Go to the home page · <span lang="ta">முகப்புக்குச் செல்ல</span></a></p></main></html>',{status:404,headers:{...PAGE_HEADERS,'cache-control':'public, max-age=300'}});

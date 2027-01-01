@@ -85,15 +85,57 @@ async function thirdStored(env){try{return {schema:true,any:(await env.DB.prepar
 const copyOf=(x,main)=>({...x,main:main.id,release:1,source:linkKey(x.source)===linkKey(main.source)?x.archive:x.source});
 // Every row is compared with what is stored first. Identical rows cost nothing, changed facts are corrected with the old
 // values kept in "revisions", and a second listing of a known order becomes an extra source instead of a second record.
+// Ordinary issues can repeat a section, and even share a PDF across different subjects.
+// Reserve every existing address before assigning a suffix to an insertion.
+const partIdentity=r=>JSON.stringify([r.date.slice(0,4),r.ref,r.title,r.go_ref||'',r.source,r.origin]);
+async function partNeighbours(env,rows){
+  const parts=rows.filter(r=>r.kind==='part');
+  if(!parts.length)return [];
+  const years=[...new Set(parts.map(r=>r.date.slice(0,4)))].sort();
+  return (await env.DB.prepare("SELECT "+STORED+" FROM records r WHERE grp='g' AND kind='part' AND date BETWEEN ?1 AND ?2 AND ref IN (SELECT value FROM json_each(?3)) ORDER BY n")
+    .bind(years[0],years.at(-1)+'-12-31',JSON.stringify([...new Set(parts.map(r=>r.ref))])).all()).results;
+}
+function assignParts(rows,known){
+  const used=new Map(known.map(r=>[r.id,r])),ids=new Map(known.map(r=>[r.date+partIdentity(r),r.id]));
+  for(const r of rows){
+    if(r.kind!=='part')continue;
+    const key=r.date+partIdentity(r);
+    if(ids.has(key)){r.id=ids.get(key);continue}
+    const base=r.id.replace(/-n\d+$/,'');
+    for(let i=2;used.has(r.id);i++)r.id=base+'-n'+i;
+    ids.set(key,r.id);used.set(r.id,r);
+  }
+}
+// A conflicting listing stays addressable. Neither listed date is independently verified.
+function reconcileParts(env,rows,at){
+  const first=new Map(),duplicates=[];
+  for(const r of rows){
+    if(r.kind!=='part'||r.same_as)continue;
+    const key=partIdentity(r),main=first.get(key);
+    if(!main)first.set(key,r);
+    else if(r.id!==main.id&&r.date!==main.date)duplicates.push({...r,main:main.id});
+  }
+  if(!duplicates.length)return [];
+  const ids=JSON.stringify(duplicates.map(r=>[r.id,r.main]));
+  return [
+    env.DB.prepare("UPDATE records SET same_as=j.main FROM (SELECT value->>0 id,value->>1 main FROM json_each(?1)) j WHERE records.id=j.id AND records.same_as IS NULL").bind(ids),
+    env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.dateConflict',1) WHERE id IN (SELECT value->>1 FROM json_each(?1)) AND json_extract(extra,'$.dateConflict') IS NOT 1").bind(ids),
+    env.DB.prepare(ADD_SOURCES).bind(JSON.stringify(duplicates.map(r=>({...r,id:r.main,source:r.archive}))),at)
+  ];
+}
 async function storeRecords(env,records,again=false){
   const stats={added:0,updated:0,unchanged:0,duplicates:0,writes:0};if(!records.length)return stats;
   for(const r of records)if(r.grp==='o'){r.ukey=orderKey(r);if(!r.alt){r.alt=slug(r.ref)+'-'+r.date;r.ownAlt=true}}
+  const parts=await partNeighbours(env,records);
+  assignParts(records,parts);
   const {schema,any}=await thirdStored(env),mixed=any||records.some(isThird);if(mixed)records=[...records].sort((a,b)=>trustOf(b.origin)-trustOf(a.origin));
-  const ids=JSON.stringify(records.flatMap(r=>[r.id,...(r.alt?[r.id+'-'+r.alt]:[]),r.id+'-'+r.origin])),keys=JSON.stringify([...new Set(records.map(r=>r.ukey).filter(Boolean))]);
+  const ids=JSON.stringify(records.flatMap(r=>[r.id,...(r.alt?[r.id+'-'+r.alt]:[]),r.id+'-'+r.origin,...(portalOrder(r)?[r.id+'-dept-'+slug(canonDept(r.dept))]:[])])),keys=JSON.stringify([...new Set(records.map(r=>r.ukey).filter(Boolean))]);
   const stored=STORED+(schema?',r.vstate':''),{results}=await env.DB.prepare('SELECT '+stored+' FROM records r WHERE id IN (SELECT value FROM json_each(?1)) UNION SELECT '+stored+' FROM records r WHERE ukey IN (SELECT value FROM json_each(?2))').bind(ids,keys).all();
   const byId=new Map(results.map(x=>[x.id,x])),byKey=new Map(results.filter(x=>x.ukey).map(x=>[x.ukey,x])),at=new Date().toISOString(),fresh=[],changed=[],before=[],extra=[],names=[],replaced=[],one=x=>{const y=byId.get(x.id);if(!y){byId.set(x.id,x);return x}return Object.assign(y,x)},unseen=(keepPlaces(records,byId),records.filter(r=>{const e=byId.get(r.id);return r.grp!=='g'&&(!e||e.same_as&&e.origin!==r.origin)&&!byKey.has(r.ukey)})),orders=unseen.filter(r=>r.grp==='o'),near=[...await neighbours(env,orders),...await otherDepts(env,orders)].map(one),files=(await sameFiles(env,unseen)).map(one),cross=(mixed?await candidates(env,records.filter(r=>{const e=byId.get(r.id);return !e||e.same_as||trustOf(e.origin)!==trustOf(r.origin)}),schema):[]).map(one),alike=lookup(cross),notes=[],queue=[],added=new Set(),note=(main,r,force)=>{const n=noteFor(main,r,force);if(n)notes.push(n)};
   // A copy always leads to its main record, also when that one became a copy itself. "was" remembers what the database says now.
   const absent=[...new Set([...byId.values()].map(x=>x.same_as).filter(id=>id&&!byId.has(id)))];if(absent.length)for(const x of (await env.DB.prepare('SELECT '+stored+' FROM json_each(?1) j CROSS JOIN records r ON r.id=j.value').bind(JSON.stringify(absent)).all()).results)one(x);
+  const listedIds=new Set(records.map(r=>r.id)),byOrder=new Map();
+  for(const r of records)if(r.ukey)byOrder.set(r.ukey,(byOrder.get(r.ukey)||0)+1);
   const was=new Map([...byId.values()].map(x=>[x.id,x.same_as||null])),mainOf=x=>{x=byId.get(x.id)||x;for(let i=0;x.same_as&&i<9&&byId.has(x.same_as);i++)x=byId.get(x.same_as);return x};
   for(const r of records){
     r.link_key=isThird(r)?linkKey(r.source):null;let e=byId.get(r.id),same=null;
@@ -107,6 +149,20 @@ async function storeRecords(env,records,again=false){
       }else{r.id+='-'+r.origin;e=byId.get(r.id)}}
     // The address belongs to a copy from another source: this entry is compared like any other, under its own address.
     else if(e?.same_as&&e.origin!==r.origin){r.id+='-'+r.origin;e=byId.get(r.id)}
+    // Different departments can publish the same basename, number and date in separate folders.
+    if(e&&portalOrder(e)&&portalOrder(r)&&canonDept(e.dept)!==canonDept(r.dept)&&!sameLink(e,r)){
+      r.id+='-dept-'+slug(canonDept(r.dept));e=byId.get(r.id);
+    }
+    // Only a complete, single listing from the same portal page can replace an absent file.
+    const prior=byKey.get(r.ukey);
+    if(!e&&r.completeList&&prior&&!prior.same_as&&portalOrder(prior)&&prior.archive===r.archive&&
+       !listedIds.has(prior.id)&&byOrder.get(r.ukey)===1&&sameOrder(prior,r)&&
+       ['source','title','amount','amb'].some(k=>differs(k,prior[k],r[k]))){
+      names.push([r.id,prior.id]);r.id=prior.id;e=prior;
+      if(differs('source',prior.source,r.source))extra.push({...prior});
+      byId.set(r.id,r);
+      if(differs('amount',e.amount,r.amount))r.revisedAmount=true;
+    }
     // One file listed for two different orders: the second order gets its own address.
     if(e&&r.alt&&e.archive!==r.archive&&e.origin!=='index'&&(r.ownAlt?apart(e,r):e.ref!==r.ref||e.date!==r.date)){r.id+='-'+r.alt;e=byId.get(r.id)}
     if(e&&!same){
@@ -145,7 +201,12 @@ async function storeRecords(env,records,again=false){
   // So the rows are written in groups that name only what changed: a corrected link costs 2 writes with its history line, not 8.
   for(let g=0;g<4;g++){const rows=changed.filter(r=>(r.touch??3)===g);if(!rows.length)continue;
     const set=[...new Set(['source','archive','origin','amount','amb',...(g&1?TEXTS:[]),...(g&2?['dept','date','go_key',...(schema?['link_key']:[])]:[])])];
-    run.push(env.DB.prepare('UPDATE records SET '+set.map(c=>c+'=j.'+c).join(',')+',changed_at=?2'+(g&2?',ukey=CASE WHEN j.ukey IS NULL OR EXISTS(SELECT 1 FROM records o WHERE o.ukey=j.ukey AND o.id<>records.id) THEN records.ukey ELSE j.ukey END':'')+' FROM (SELECT '+pick(['id','ukey',...set])+' FROM json_each(?1)) j WHERE records.id=j.id').bind(JSON.stringify(rows),at))}
+    // Keep the comparison for auditing, but exclude it from coverage until the new facts are checked.
+    const stale=",extra=CASE WHEN json_extract(records.extra,'$.check.rev') IS NOT NULL THEN json_set(records.extra,'$.check.stale',1,'$.check.next',substr(?2,1,10)) ELSE records.extra END";
+    run.push(env.DB.prepare('UPDATE records SET '+set.map(c=>c+'=j.'+c).join(',')+stale+',changed_at=?2'+(g&2?',ukey=CASE WHEN j.ukey IS NULL OR EXISTS(SELECT 1 FROM records o WHERE o.ukey=j.ukey AND o.id<>records.id) THEN records.ukey ELSE j.ukey END':'')+' FROM (SELECT '+pick(['id','ukey',...set])+' FROM json_each(?1)) j WHERE records.id=j.id').bind(JSON.stringify(rows),at))}
+  const revised=changed.filter(r=>r.revisedAmount);
+  if(revised.length)run.push(env.DB.prepare("UPDATE records SET extra=json_set(coalesce(extra,'{}'),'$.revisedAmount',1) WHERE id IN (SELECT value FROM json_each(?1))").bind(JSON.stringify(revised.map(r=>r.id))));
+  run.push(...reconcileParts(env,[...parts,...fresh.filter(r=>r.kind==='part')],at));
   if(sources.length)run.push(env.DB.prepare(ADD_SOURCES).bind(JSON.stringify(sources),at));
   if(names.length)run.push(env.DB.prepare('INSERT OR IGNORE INTO aliases(old_id,id) SELECT value->>0,value->>1 FROM json_each(?1)').bind(JSON.stringify(names)));
   if(schema){run.push(...noteStatements(env,notes,at));if(queue.length)run.push(enqueueStatement(env,queue,at));
@@ -206,11 +267,11 @@ async function recheckRecords(env,after=0,size=500){
     if(rows.length)run.push(env.DB.prepare(`UPDATE records SET kind=j.kind,amount=j.amount,amb=j.amb${key?',go_key=j.go_key':''},
       extra=CASE WHEN records.amount IS NOT j.amount AND records.kind IN ('go','letter')
         AND json_extract(records.extra,'$.check.s')<>'unread'
-        THEN json_set(records.extra,'$.check.next',?2) ELSE records.extra END
+        THEN json_set(records.extra,'$.check.stale',1,'$.check.next',?2) ELSE records.extra END
       FROM (SELECT value->>'n' n,value->>'kind' kind,value->>'amount' amount,value->>'amb' amb,value->>'go_key' go_key FROM json_each(?1)) j
       WHERE records.n=j.n`).bind(JSON.stringify(rows),todayIST()));
   }
   if(keys.length)run.push(env.DB.prepare('UPDATE OR IGNORE records SET ukey=j.k FROM (SELECT value->>0 n,value->>1 k FROM json_each(?1)) j WHERE records.n=j.n').bind(JSON.stringify(keys)));
-  run.push(...linkCopies(env,copies,at));
+  run.push(...linkCopies(env,copies,at),...reconcileParts(env,await partNeighbours(env,results),at));
   return {read:results.length,changed:fixed.length,linked:copies.length,writes:run.length?written(await env.DB.batch(run)):0,next:results.at(-1)?.n??after,done:results.length<size};
 }

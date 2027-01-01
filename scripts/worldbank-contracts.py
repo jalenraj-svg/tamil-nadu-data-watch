@@ -22,23 +22,27 @@ def fetch(projects):
 def day(value):
     return datetime.datetime.strptime(value, '%d-%b-%Y').date().isoformat()
 
-def contracts(rows):
-    found = {}
+def contracts(rows, known=()):
+    found, incomplete = {}, set()
     for r in rows:
         number, method = str(r.get('wb_contract_number') or '').strip(), str(r.get('procurement_method') or '')
         if not number or 'individual' in method.lower() or 'Tamil Nadu' not in str(r.get('project_name')): continue
+        if r.get('supplier_contract_amount_usd') in (None, ''):
+            incomplete.add(number)
+            continue
         c = found.setdefault(number, {'no': number, 'd': day(r['contract_signing_date']), 'title': ' '.join(str(r.get('contract_description') or '').split()),
             'by': [], 'usd': 0.0, 'kind': r.get('procurement_category') or '', 'method': ' '.join(method.split()), 'pid': r['project_id'], 'project': r['project_name'],
             'ref': str(r.get('borrower_contract_reference_number') or '').strip()})
         name = ' '.join(str(r.get('supplier') or '').split())
         if name and name not in c['by']: c['by'].append(name)
         c['usd'] += float(r.get('supplier_contract_amount_usd') or 0)  # a joint venture is one row for each partner
-    return {n: {**c, 'usd': round(c['usd'])} for n, c in found.items() if c['usd'] >= LEAST}
+    return {n: {**c, 'usd': round(c['usd']) if c['usd'] >= LEAST else c['usd']} for n, c in found.items() if n not in incomplete and (c['usd'] >= LEAST or n in known)}
 
 def main():
     rows = json.load(open(sys.argv[1])) if len(sys.argv) > 1 else fetch(PROJECTS)
-    new = contracts(rows)
-    old = {c['no']: c for c in json.loads(OUT.read_text())['contracts']} if OUT.exists() else {}
+    saved = json.loads(OUT.read_text()) if OUT.exists() else {}
+    old = {c['no']: c for k in ('contracts', 'belowThreshold') for c in saved.get(k, [])}
+    new = contracts(rows, old)
     if not new: raise SystemExit('No contracts read; the saved list is kept')
     today = datetime.date.today().isoformat()
     for n, c in new.items():
@@ -51,7 +55,7 @@ def main():
     if kept == sorted(old.values(), key=lambda c: (c['d'], c['no']), reverse=True): return print('Nothing new')
     as_of = max(day(r['as_of_date']) for r in rows if r.get('as_of_date'))
     OUT.parent.mkdir(parents=True, exist_ok=True)
-    OUT.write_text(json.dumps({'asOf': as_of, 'leastUsd': LEAST, 'contracts': kept}, ensure_ascii=False, separators=(',', ':')) + '\n')
-    print(len(new), 'read;', len(kept), 'held')
+    OUT.write_text(json.dumps({'asOf': as_of, 'leastUsd': LEAST, 'contracts': [c for c in kept if c['usd'] >= LEAST], 'belowThreshold': [c for c in kept if c['usd'] < LEAST]}, ensure_ascii=False, separators=(',', ':')) + '\n')
+    print(len(new), 'read;', sum(c['usd'] >= LEAST for c in kept), 'listed')
 
 if __name__ == '__main__': main()

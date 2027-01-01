@@ -1,407 +1,160 @@
 {
  "version": 1,
- "generated_ist": "2026-12-31T04:15:43+05:30",
+ "generated_ist": "2027-01-01T04:02:12+05:30",
  "report_status": "complete",
  "daily_limit": 5,
  "instructions": "See automation/README.md. Topic illustrations first: each one serves thousands of records.",
  "topics": [],
  "records": [
   {
-   "id": "gazette-extra-2026-12-22-538-PartII-Section1-1",
-   "kind": "record",
-   "record_type": "gazette (extraordinary)",
-   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/gazette-extra-2026-12-22-538-PartII-Section1-1",
-   "official_source": "https://stationeryprinting.tn.gov.in/extraordinary/2026/538_Ex_II_1_2026.pdf",
-   "document_number": "Extraordinary Gazette 538 · Part II - Section 1",
-   "date": "2026-12-22",
-   "department": "Revenue and Disaster Management",
-   "government_in_office_on_date": "TVK",
-   "title_en": "24 districts declared drought-affected; ₹1,000 crore initial allocation",
-   "official_subject": "Disaster Management – Deficit Rainfall During Northeast Monsoon 2026 – Declaration of 24 Districts in the State of Tamil Nadu as affected by Drought - in the First Phase – Sanction of an initial allocation of Rs.1000 Crores - orders – issued.",
-   "title_ta": "24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிப்பு; முதற்கட்டமாக ₹1,000 கோடி ஒதுக்கீடு",
-   "title_ta_note": "Reviewed",
-   "summary_en": "After deficit rainfall in the 2026 northeast monsoon, 24 districts are declared affected by drought in a first phase, with an initial allocation of ₹1,000 crore sanctioned.",
-   "summary_ta": "2026 வடகிழக்குப் பருவமழை குறைவாகப் பெய்ததைத் தொடர்ந்து, முதற்கட்டமாக 24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிக்கப்பட்டு, தொடக்க ஒதுக்கீடாக ₹1,000 கோடிக்கு அனுமதி அளிக்கப்பட்டுள்ளது.",
-   "verified_figures": [
-    {
-     "label": "Amount stated in the document (not spending)",
-     "inr": 10000000000
-    }
-   ],
-   "facts_from_document": [
-    {
-     "kind": "objective",
-     "en": "Declares 24 districts affected by drought in a first phase. The remaining districts will still be assessed.",
-     "ta": "முதற்கட்டமாக 24 மாவட்டங்கள் வறட்சியால் பாதிக்கப்பட்டவையாக அறிவிக்கப்படுகின்றன. மீதமுள்ள மாவட்டங்களின் மதிப்பீடு தொடரும்.",
-     "page": 2
-    },
-    {
-     "kind": "location",
-     "en": "Chengalpattu, Thanjavur, Ariyalur, Cuddalore, Dharmapuri, Kancheepuram, Karur, Madurai, Mayiladuthurai, Nagapattinam, Perambalur, Pudukkottai, Ranipet, Salem, Tiruvallur, Tiruvarur, Villupuram, Tiruvannamalai, Kanniyakumari, Namakkal, Tiruppur, Erode, Krishnagiri, Kallakurichi",
-     "ta": "செங்கல்பட்டு, தஞ்சாவூர், அரியலூர், கடலூர், தருமபுரி, காஞ்சிபுரம், கரூர், மதுரை, மயிலாடுதுறை, நாகப்பட்டினம், பெரம்பலூர், புதுக்கோட்டை, இராணிப்பேட்டை, சேலம், திருவள்ளூர், திருவாரூர், விழுப்புரம், திருவண்ணாமலை, கன்னியாகுமரி, நாமக்கல், திருப்பூர், ஈரோடு, கிருஷ்ணகிரி, கள்ளக்குறிச்சி",
-     "page": 3
-    },
-    {
-     "kind": "amount",
-     "en": "₹1,000 crore initial allocation sanctioned",
-     "ta": "தொடக்க ஒதுக்கீடாக ₹1,000 கோடிக்கு அனுமதி",
-     "page": 4
-    },
-    {
-     "kind": "eligibility",
-     "en": "Based on rainfall, dry spells, vegetation, soil moisture and groundwater measures in the Drought Manual, 2020. Rainfall up to 21 December 2026 was 310.2 mm against a normal 425.0 mm, 27% below.",
-     "ta": "2020 வறட்சிக் கையேட்டின்படி மழையளவு, மழையில்லாத நாட்கள், தாவர நிலை, ஈரப்பதம், நிலத்தடி நீர் ஆகியவை மதிப்பிடப்பட்டன. 21 டிசம்பர் 2026 வரை இயல்பான 425.0 மி.மீ.க்குப் பதிலாக 310.2 மி.மீ. மழை பெய்தது; இது 27% குறைவு.",
-     "page": 1
-    },
-    {
-     "kind": "beneficiaries",
-     "en": "Measures listed include relief for farmers, fodder and drinking water for livestock, and work for agricultural labourers. Separate orders will follow for each.",
-     "ta": "விவசாயிகளுக்கு நிவாரணம், கால்நடைகளுக்குத் தீவனம் மற்றும் குடிநீர், வேளாண் தொழிலாளர்களுக்கு வேலை ஆகியவை பட்டியலிடப்பட்டுள்ளன. ஒவ்வொன்றுக்கும் தனி ஆணைகள் வெளியிடப்படும்.",
-     "page": 3
-    },
-    {
-     "kind": "timeline",
-     "en": "Departments must send their fund requirements within 15 days.",
-     "ta": "துறைகள் தங்கள் நிதித் தேவையை 15 நாட்களுக்குள் அனுப்ப வேண்டும்.",
-     "page": 4
-    }
-   ],
-   "purpose_and_benefits": "24 districts (first phase)",
-   "purpose_note": "Only the official subject and facts_from_document are verified",
-   "status": "Published by the government; completion not verified",
-   "content_hash": "9f31b25c4c91",
-   "existing_image": null,
-   "topic": "water",
-   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
-   "output": {
-    "path": "/images/records/gazette-extra-2026-12-22-538-partii-section1-1.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "score": 6,
-   "points": {
-    "money": 3,
-    "reach": 1,
-    "urgency": 2
-   },
-   "priority": 1,
-   "readiness": "ready"
-  },
-  {
-   "id": "go-rd-e-ms-207-2026",
+   "id": "go-rd-e-ms-197-2026",
    "kind": "record",
    "record_type": "go",
-   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-rd-e-ms-207-2026",
-   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/rd_e_ms_207_2026.pdf",
-   "document_number": "G.O. (Ms) No.207",
-   "date": "2026-12-23",
+   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-rd-e-ms-197-2026",
+   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/rd_e_ms_197_2026.pdf",
+   "document_number": "G.O.(Ms) No.197",
+   "date": "2026-12-04",
    "department": "Rural Development and Panchayat Raj",
    "government_in_office_on_date": "TVK",
-   "title_en": "TN-VETRI village scheme: ₹2,283 crore from the State Fund",
-   "official_subject": "Schemes – State Government Scheme – Implementation of “Tamil Nadu Village Empowerment, Transformation and Rejuvenation Initiatives (TN-VETRI)” Scheme at an estimated cost of Rs.6000 Crore – Financial Sanction for Rs.2,283 Crore from the State Fund for the year 2026-2027 – Sanctioned - Orders – Issued",
-   "title_ta": "TN-VETRI ஊராட்சித் திட்டம்: மாநில நிதியிலிருந்து ₹2,283 கோடி",
+   "title_en": "Office expenses added to the MLA constituency fund rules",
+   "official_subject": "Schemes - Rural Development and Panchayat Raj Department - Member of Legislative Assembly Constituency Development Scheme (MLACDS) for the period from 2026-27 to 2030-31 - Amendment to the Guidelines – Orders – Issued",
+   "title_ta": "சட்டமன்ற உறுப்பினர் தொகுதி மேம்பாட்டு நிதி விதிகளில் அலுவலகச் செலவுகள் சேர்ப்பு",
    "title_ta_note": "Reviewed",
-   "summary_en": "Orders the TN-VETRI village infrastructure scheme at an estimated cost of ₹6,000 crore for 2026–27, with a financial sanction of ₹2,283 crore from the State Fund.",
-   "summary_ta": "2026–27 ஆம் ஆண்டுக்கு ₹6,000 கோடி மதிப்பீட்டில் TN-VETRI ஊராட்சி உட்கட்டமைப்புத் திட்டத்தைச் செயல்படுத்த ஆணை; மாநில நிதியிலிருந்து ₹2,283 கோடிக்கு நிதி அனுமதி.",
-   "verified_figures": [
-    {
-     "label": "Amount stated in the document (not spending)",
-     "inr": 22830000000
-    }
-   ],
+   "summary_en": "The guidelines of the MLA constituency development scheme (2026–27 to 2030–31) are amended: each MLA may claim up to ₹2 lakh a month for administrative and office expenses.",
+   "summary_ta": "சட்டமன்ற உறுப்பினர் தொகுதி மேம்பாட்டுத் திட்டத்தின் (2026–27 முதல் 2030–31 வரை) வழிகாட்டுதல்கள் திருத்தப்படுகின்றன: ஒவ்வொரு உறுப்பினரும் நிர்வாக மற்றும் அலுவலகச் செலவுகளுக்கு மாதம் ₹2 லட்சம் வரை கோரலாம்.",
+   "verified_figures": [],
    "facts_from_document": [
     {
      "kind": "objective",
-     "en": "Brings the State’s rural infrastructure schemes together in one scheme for basic amenities in villages",
-     "ta": "மாநிலத்தின் ஊரக உட்கட்டமைப்புத் திட்டங்களை ஒரே திட்டமாக இணைத்து, ஊராட்சிகளில் அடிப்படை வசதிகளை ஏற்படுத்துதல்",
+     "en": "Adds “Grievance Redressal and Facilitation” to the list of permitted works, so that MLAs can maintain an office for the public",
+     "ta": "மக்களுக்கான அலுவலகத்தை உறுப்பினர்கள் பராமரிக்க, அனுமதிக்கப்பட்ட பணிகளின் பட்டியலில் “குறைதீர்ப்பு மற்றும் உதவி” சேர்க்கப்படுகிறது",
      "page": 2
     },
     {
      "kind": "amount",
-     "en": "Estimated cost of ₹6,000 crore; financial sanction of ₹2,283 crore from the State Fund",
-     "ta": "மதிப்பீட்டுச் செலவு ₹6,000 கோடி; மாநில நிதியிலிருந்து ₹2,283 கோடிக்கு நிதி அனுமதி",
-     "page": 1
-    },
-    {
-     "kind": "funding",
-     "en": "State Fund ₹2,283 crore, Capital Grant Fund ₹1,405 crore, Fund for Priority Schemes ₹1,167.96 crore, NABARD (roads and bridges) ₹835.06 crore, OMDGF ₹159 crore and NABARD-assisted water tanks ₹149.98 crore",
-     "ta": "மாநில நிதி ₹2,283 கோடி, மூலதன மானிய நிதி ₹1,405 கோடி, முன்னுரிமைத் திட்ட நிதி ₹1,167.96 கோடி, நபார்டு (சாலை மற்றும் பாலங்கள்) ₹835.06 கோடி, OMDGF ₹159 கோடி, நபார்டு உதவியுடன் குடிநீர்த் தொட்டிகள் ₹149.98 கோடி",
-     "page": 6
-    },
-    {
-     "kind": "implementation",
-     "en": "Works are chosen from the development plan of each Village Panchayat.",
-     "ta": "ஒவ்வொரு ஊராட்சியின் வளர்ச்சித் திட்டத்திலிருந்து பணிகள் தேர்வு செய்யப்படும்.",
-     "page": 8
-    },
-    {
-     "kind": "timeline",
-     "en": "To be implemented in phases from 2026–27 to 2030–31",
-     "ta": "2026–27 முதல் 2030–31 வரை கட்டம் கட்டமாகச் செயல்படுத்தப்படும்",
-     "page": 1
+     "en": "Up to ₹2 lakh a month for each MLA",
+     "ta": "ஒவ்வொரு சட்டமன்ற உறுப்பினருக்கும் மாதம் ₹2 லட்சம் வரை",
+     "page": 3
     },
     {
      "kind": "condition",
-     "en": "2% of the State Fund share is set apart for information, education and communication.",
-     "ta": "மாநில நிதிப் பங்கில் 2% தகவல், கல்வி மற்றும் தொடர்புப் பணிகளுக்கு ஒதுக்கப்படுகிறது.",
-     "page": 10
+     "en": "Reimbursed on the MLA’s own certificate of the expenditure",
+     "ta": "செலவு குறித்து உறுப்பினர் தாமே அளிக்கும் சான்றிதழின் அடிப்படையில் தொகை திரும்ப வழங்கப்படும்",
+     "page": 3
+    },
+    {
+     "kind": "funding",
+     "en": "An order of 21 July 2026 released ₹828.36 crore for the scheme in 2026–27, at ₹3.54 crore for each constituency.",
+     "ta": "21 ஜூலை 2026 ஆணைப்படி 2026–27 ஆம் ஆண்டுக்குத் திட்டத்திற்கு ₹828.36 கோடி விடுவிக்கப்பட்டது; ஒரு தொகுதிக்கு ₹3.54 கோடி.",
+     "page": 1
+    },
+    {
+     "kind": "timeline",
+     "en": "The scheme covers 2026–27 to 2030–31.",
+     "ta": "திட்டக் காலம் 2026–27 முதல் 2030–31 வரை.",
+     "page": 1
     }
    ],
    "purpose_and_benefits": null,
    "purpose_note": "Only the official subject and facts_from_document are verified",
    "status": "Published by the government; completion not verified",
-   "content_hash": "c64b1e204139",
+   "content_hash": "0a3f9ca82ee1",
    "existing_image": null,
    "topic": "public",
    "suggested_subject": "A plain scene about public administration that matches the official subject, without suggesting finished work",
    "output": {
-    "path": "/images/records/go-rd-e-ms-207-2026.webp",
+    "path": "/images/records/go-rd-e-ms-197-2026.webp",
     "width": 1200,
     "height": 675,
     "max_kb": 300
    },
-   "score": 4,
+   "score": 2,
    "points": {
-    "money": 3,
-    "reach": 1
+    "reach": 1,
+    "policy": 1
+   },
+   "priority": 1,
+   "readiness": "ready"
+  },
+  {
+   "id": "go-hfw-e-459-ms-2026",
+   "kind": "record",
+   "record_type": "go",
+   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-hfw-e-459-ms-2026",
+   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/hfw_e_459_MS_2026.pdf",
+   "document_number": "G.O.(Ms.) No.459",
+   "date": "2026-12-04",
+   "department": "Health and Family Welfare",
+   "government_in_office_on_date": "TVK",
+   "title_en": "Newborn screening for seven rare genetic diseases",
+   "official_subject": "Announcement, National Health Mission Tamil Nadu, Implementation of Comprehensive Newborn Screening Programme (CNBS) for seven rare genetic diseases to the newborns delivered in all Government Health Institutions on Hub and Spoke model, Permission accorded, Orders, Issued.",
+   "title_ta": "ஏழு அரிய மரபணு நோய்களுக்குப் பச்சிளம் குழந்தைகள் பரிசோதனைத் திட்டம்",
+   "title_ta_note": "Reviewed",
+   "summary_en": "Permission to run a comprehensive newborn screening programme for seven rare genetic diseases, for babies delivered in all government health institutions, on a hub-and-spoke model.",
+   "summary_ta": "அனைத்து அரசு மருத்துவ நிலையங்களிலும் பிறக்கும் குழந்தைகளுக்கு, ஏழு அரிய மரபணு நோய்களைக் கண்டறியும் விரிவான பரிசோதனைத் திட்டத்தைச் செயல்படுத்த அனுமதி.",
+   "verified_figures": [],
+   "facts_from_document": [
+    {
+     "kind": "objective",
+     "en": "Screen newborns for Congenital Hypothyroidism, Congenital Adrenal Hyperplasia, G6PD Deficiency, Galactosemia, Biotinidase Deficiency, Cystic Fibrosis and Phenylketonuria",
+     "ta": "பச்சிளம் குழந்தைகளுக்கு ஏழு அரிய மரபணு நோய்களுக்கான பரிசோதனை: பிறவி தைராய்டு குறைபாடு, பிறவி அட்ரீனல் மிகைவளர்ச்சி, G6PD குறைபாடு, கேலக்டோசீமியா, பயோட்டினிடேஸ் குறைபாடு, சிஸ்டிக் ஃபைப்ரோசிஸ், ஃபீனைல்கீட்டோனூரியா",
+     "page": 2
+    },
+    {
+     "kind": "amount",
+     "en": "₹6.999 crore total cost",
+     "ta": "மொத்தச் செலவு ₹6.999 கோடி",
+     "page": 3
+    },
+    {
+     "kind": "funding",
+     "en": "National Health Mission funds, shared 60% by the Centre and 40% by the State",
+     "ta": "தேசிய சுகாதார இயக்க நிதி: மத்திய அரசு 60%, மாநில அரசு 40%",
+     "page": 2
+    },
+    {
+     "kind": "beneficiaries",
+     "en": "The Assembly announcement quoted in the order speaks of about 4.5 lakh newborns.",
+     "ta": "ஆணையில் மேற்கோள் காட்டப்பட்டுள்ள சட்டமன்ற அறிவிப்பு சுமார் 4.5 லட்சம் பச்சிளம் குழந்தைகளைக் குறிப்பிடுகிறது.",
+     "page": 1
+    },
+    {
+     "kind": "beneficiaries",
+     "en": "The order’s own district table expects fewer samples: its three hub totals add up to 2,22,201.",
+     "ta": "ஆணையின் மாவட்ட அட்டவணை குறைவான மாதிரிகளை எதிர்பார்க்கிறது: மூன்று மையங்களின் கூட்டுத்தொகை 2,22,201.",
+     "page": 6
+    },
+    {
+     "kind": "location",
+     "en": "Hubs: Institute of Child Health, Chennai; Government Coimbatore Medical College Hospital; Government Rajaji Hospital, Madurai. Other government delivery facilities send samples to them.",
+     "ta": "மையங்கள்: குழந்தைகள் நல நிறுவனம், சென்னை; கோயம்புத்தூர் அரசு மருத்துவக் கல்லூரி மருத்துவமனை; அரசு இராஜாஜி மருத்துவமனை, மதுரை. மற்ற அரசு மகப்பேறு நிலையங்கள் மாதிரிகளை இவற்றுக்கு அனுப்பும்.",
+     "page": 2
+    },
+    {
+     "kind": "condition",
+     "en": "No additional staff will be sanctioned for the programme. Vendors are paid only for tests actually done.",
+     "ta": "திட்டத்திற்குக் கூடுதல் பணியாளர்கள் அனுமதிக்கப்பட மாட்டார்கள். செய்யப்பட்ட பரிசோதனைகளுக்கு மட்டுமே நிறுவனங்களுக்குப் பணம் வழங்கப்படும்.",
+     "page": 3
+    }
+   ],
+   "purpose_and_benefits": "Seven diseases",
+   "purpose_note": "Only the official subject and facts_from_document are verified",
+   "status": "Published by the government; completion not verified",
+   "content_hash": "e50d8a6399cb",
+   "existing_image": null,
+   "topic": "health",
+   "suggested_subject": "A plain scene about health that matches the official subject, without suggesting finished work",
+   "output": {
+    "path": "/images/records/go-hfw-e-459-ms-2026.webp",
+    "width": 1200,
+    "height": 675,
+    "max_kb": 300
+   },
+   "score": 2,
+   "points": {
+    "reach": 2
    },
    "priority": 2,
-   "readiness": "ready"
-  },
-  {
-   "id": "go-maws-e-696-2026",
-   "kind": "record",
-   "record_type": "go",
-   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-maws-e-696-2026",
-   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/maws_e_696_2026.pdf",
-   "document_number": "G.O.(Ms).No.656",
-   "date": "2026-12-14",
-   "department": "Municipal Administration and Water Supply",
-   "government_in_office_on_date": "TVK",
-   "title_en": "125 road works in 125 town panchayats",
-   "official_subject": "Town Panchayats - NABARD (RIDF-XXXII) Scheme - Improvement and Strengthening of 125 road Works in 125 Town Panchayats of 28 Districts at a cost of Rs.200 Crore for the year 2026-2027- Administrative Sanction - Orders - Issued.",
-   "title_ta": "125 பேரூராட்சிகளில் 125 சாலைப் பணிகள்",
-   "title_ta_note": "Reviewed",
-   "summary_en": "Administrative sanction to improve and strengthen 125 roads in 125 town panchayats across 28 districts, at a stated cost of ₹200 crore for 2026–27 under a NABARD scheme (RIDF-XXXII).",
-   "summary_ta": "நபார்டு திட்டத்தின் (RIDF-XXXII) கீழ் 2026–27 ஆம் ஆண்டுக்கு ₹200 கோடி மதிப்பில், 28 மாவட்டங்களில் உள்ள 125 பேரூராட்சிகளில் 125 சாலைகளை மேம்படுத்தி வலுப்படுத்த நிர்வாக அனுமதி.",
-   "verified_figures": [
-    {
-     "label": "Amount stated in the document (not spending)",
-     "inr": 2000000000
-    }
-   ],
-   "facts_from_document": [
-    {
-     "kind": "objective",
-     "en": "Improve and strengthen 125 roads, 212.843 km in total, in 125 town panchayats across 28 districts",
-     "ta": "28 மாவட்டங்களில் உள்ள 125 பேரூராட்சிகளில், மொத்தம் 212.843 கி.மீ. நீளமுள்ள 125 சாலைகளை மேம்படுத்தி வலுப்படுத்துதல்",
-     "page": 1
-    },
-    {
-     "kind": "amount",
-     "en": "₹200 crore administrative sanction for 2026–27",
-     "ta": "2026–27 ஆம் ஆண்டுக்கு ₹200 கோடி நிர்வாக அனுமதி",
-     "page": 1
-    },
-    {
-     "kind": "funding",
-     "en": "Loan assistance is sought from NABARD under RIDF-XXXII. The proposal was awaiting approval.",
-     "ta": "நபார்டு RIDF-XXXII திட்டத்தின் கீழ் கடனுதவி கோரப்பட்டுள்ளது. முன்மொழிவு ஒப்புதலுக்காகக் காத்திருந்தது.",
-     "page": 1
-    },
-    {
-     "kind": "condition",
-     "en": "Work orders may be issued only after NABARD clears the proposal and the Government confirms.",
-     "ta": "நபார்டு ஒப்புதலும் அரசின் உறுதிப்படுத்தலும் கிடைத்த பிறகே பணி ஆணைகள் வழங்கப்பட வேண்டும்.",
-     "page": 2
-    },
-    {
-     "kind": "implementation",
-     "en": "The Director of Town Panchayats is to follow the tender procedure.",
-     "ta": "பேரூராட்சிகள் இயக்குநர் ஒப்பந்தப்புள்ளி நடைமுறையைப் பின்பற்ற வேண்டும்.",
-     "page": 2
-    },
-    {
-     "kind": "status",
-     "en": "The document prints its number as G.O.(D) No.656. The portal lists it as G.O.(Ms).No.656.",
-     "ta": "ஆவணத்தில் அரசாணை எண் G.O.(D) No.656 என அச்சிடப்பட்டுள்ளது. அரசுத் தளத்தின் பட்டியலில் G.O.(Ms).No.656 என உள்ளது.",
-     "page": 1
-    }
-   ],
-   "purpose_and_benefits": "125 works, 28 districts",
-   "purpose_note": "Only the official subject and facts_from_document are verified",
-   "status": "Published by the government; completion not verified",
-   "content_hash": "e1f18c676577",
-   "existing_image": null,
-   "topic": "road",
-   "suggested_subject": "A plain scene about roads that matches the official subject, without suggesting finished work",
-   "output": {
-    "path": "/images/records/go-maws-e-696-2026.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "score": 3,
-   "points": {
-    "money": 2,
-    "reach": 1
-   },
-   "priority": 3,
-   "readiness": "ready"
-  },
-  {
-   "id": "go-g-o-4d-n0-46-dated-23-12-2026",
-   "kind": "record",
-   "record_type": "go",
-   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-g-o-4d-n0-46-dated-23-12-2026",
-   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/G%20O%20(4D)%20N0%2046%20Dated%2023%2012%202026.pdf",
-   "document_number": "G.O.(4D) No.46",
-   "date": "2026-12-23",
-   "department": "Municipal Administration and Water Supply",
-   "government_in_office_on_date": "TVK",
-   "title_en": "23 municipal and corporation projects",
-   "official_subject": "Chief Minister’s Integrated Urban Development Mission (CMIUDM), 2026-31’ - Financial year 2026-27 – Approval to take up 23 projects in various Municipalities and Corporations at a total cost of Rs.148.102 crore - By the Common Project Sanctioning and Monitoring Committee at its 7th meeting under CMIUDM held on 01.12.2026 - Administrative Sanction – Accorded – Orders - Issued.",
-   "title_ta": "நகராட்சிகள் மற்றும் மாநகராட்சிகளில் 23 திட்டங்கள்",
-   "title_ta_note": "Reviewed",
-   "summary_en": "Administrative sanction for 23 projects across municipalities and corporations under the 2026–31 urban development mission.",
-   "summary_ta": "2026–31 நகர்ப்புற மேம்பாட்டுத் திட்டத்தின் கீழ் நகராட்சிகள் மற்றும் மாநகராட்சிகளில் 23 திட்டங்களுக்கு நிர்வாக அனுமதி.",
-   "verified_figures": [
-    {
-     "label": "Amount stated in the document (not spending)",
-     "inr": 1481020000
-    }
-   ],
-   "facts_from_document": [
-    {
-     "kind": "objective",
-     "en": "23 projects for 2026–27: 15 parks, 1 mega park, 1 water supply, 1 sewerage vehicles, 4 safe school street and junction works, 1 beach front",
-     "ta": "2026–27 ஆம் ஆண்டுக்கு 23 திட்டங்கள்: 15 பூங்காக்கள், 1 பெரும் பூங்கா, 1 குடிநீர், 1 கழிவுநீர் வாகனங்கள், 4 பாதுகாப்பான பள்ளித் தெரு மற்றும் சந்திப்புப் பணிகள், 1 கடற்கரை மேம்பாடு",
-     "page": 2
-    },
-    {
-     "kind": "amount",
-     "en": "₹148.102 crore administrative sanction",
-     "ta": "₹148.102 கோடி நிர்வாக அனுமதி",
-     "page": 3
-    },
-    {
-     "kind": "funding",
-     "en": "Mission share ₹92.619 crore, KfW ₹26.96 crore (half loan, half grant), 16th Finance Commission ₹24.96 crore, local bodies ₹3.563 crore",
-     "ta": "இயக்கத்தின் பங்கு ₹92.619 கோடி, KfW ₹26.96 கோடி (பாதி கடன், பாதி மானியம்), 16வது நிதி ஆணையம் ₹24.96 கோடி, உள்ளாட்சி அமைப்புகள் ₹3.563 கோடி",
-     "page": 2
-    },
-    {
-     "kind": "location",
-     "en": "Largest located works: Mamallapuram water supply (₹48.05 crore)",
-     "ta": "இடம் குறிப்பிடப்பட்டவற்றில் பெரியது: மாமல்லபுரம் குடிநீர்த் திட்டம் (₹48.05 கோடி)",
-     "page": 7
-    },
-    {
-     "kind": "location",
-     "en": "Kanniyakumari beach front (₹38.51 crore)",
-     "ta": "கன்னியாகுமரி கடற்கரை மேம்பாடு (₹38.51 கோடி)",
-     "page": 9
-    },
-    {
-     "kind": "condition",
-     "en": "Subject to the conditions in each project’s appraisal report",
-     "ta": "ஒவ்வொரு திட்டத்தின் மதிப்பீட்டு அறிக்கையில் உள்ள நிபந்தனைகளுக்கு உட்பட்டது",
-     "page": 2
-    }
-   ],
-   "purpose_and_benefits": "23 projects",
-   "purpose_note": "Only the official subject and facts_from_document are verified",
-   "status": "Published by the government; completion not verified",
-   "content_hash": "7f3d44bfac92",
-   "existing_image": null,
-   "topic": "works",
-   "suggested_subject": "A plain scene about public works that matches the official subject, without suggesting finished work",
-   "output": {
-    "path": "/images/records/go-g-o-4d-n0-46-dated-23-12-2026.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "score": 2,
-   "points": {
-    "money": 2
-   },
-   "priority": 4,
-   "readiness": "ready"
-  },
-  {
-   "id": "go-g-o-4d-no-40-date-15-12-2026",
-   "kind": "record",
-   "record_type": "go",
-   "page": "https://tamil-nadu-data-watch.tndatawatch.workers.dev/record/go-g-o-4d-no-40-date-15-12-2026",
-   "official_source": "https://cms.tn.gov.in/cms_migrated/document/GO/G%20O%20(4D)%20No%2040%20Date%2015%2012%202026.pdf",
-   "document_number": "G.O.(4D) No. 40",
-   "date": "2026-12-15",
-   "department": "Municipal Administration and Water Supply",
-   "government_in_office_on_date": "TVK",
-   "title_en": "Four Chennai water and sewerage projects",
-   "official_subject": "‘Chief Minister’s Integrated Urban Development Mission (CMIUDM), 2026-31’ - Financial year 2026-27 – Approval to take up four projects of water supply and UGSS improvement works in Chennai Metropolitan Water Supply and Sewerage Board (CMWSSB) at a total project cost of Rs.106.54 crore - By the Common Project Sanctioning and Monitoring Committee at its 6th meeting under CMIUDM held on 24.11.2026 - Administrative Sanction – Accorded – Orders - Issued.",
-   "title_ta": "சென்னையில் நான்கு குடிநீர் மற்றும் கழிவுநீர்த் திட்டங்கள்",
-   "title_ta_note": "Reviewed",
-   "summary_en": "Administrative sanction for four water supply and underground sewerage improvement projects in CMWSSB.",
-   "summary_ta": "சென்னை குடிநீர் மற்றும் கழிவுநீரகற்று வாரியத்தின் நான்கு குடிநீர் மற்றும் பாதாள சாக்கடை மேம்பாட்டுத் திட்டங்களுக்கு நிர்வாக அனுமதி.",
-   "verified_figures": [
-    {
-     "label": "Amount stated in the document (not spending)",
-     "inr": 1065400000
-    }
-   ],
-   "facts_from_document": [
-    {
-     "kind": "objective",
-     "en": "Four water supply and sewerage works in Chennai for 2026–27",
-     "ta": "2026–27 ஆம் ஆண்டுக்குச் சென்னையில் நான்கு குடிநீர் மற்றும் கழிவுநீர்ப் பணிகள்",
-     "page": 2
-    },
-    {
-     "kind": "amount",
-     "en": "₹106.54 crore administrative sanction",
-     "ta": "₹106.54 கோடி நிர்வாக அனுமதி",
-     "page": 3
-    },
-    {
-     "kind": "funding",
-     "en": "Mission share ₹95.886 crore, CMWSSB ₹10.654 crore",
-     "ta": "இயக்கத்தின் பங்கு ₹95.886 கோடி, சென்னைக் குடிநீர் வாரியம் ₹10.654 கோடி",
-     "page": 3
-    },
-    {
-     "kind": "location",
-     "en": "Raw water pipeline from Rajamangalam to the Kilpauk treatment plant (₹76.54 crore); water supply in RK Nagar constituency (₹14.73 crore); sewer works at Jermiah Road (₹8.26 crore) and from Balakrishna Road to Tondiarpet (₹7.01 crore)",
-     "ta": "ராஜமங்கலத்திலிருந்து கீழ்ப்பாக்கம் சுத்திகரிப்பு நிலையத்திற்குக் குழாய் (₹76.54 கோடி); ஆர்.கே. நகர் தொகுதியில் குடிநீர் விநியோகம் (₹14.73 கோடி); ஜெர்மையா சாலை (₹8.26 கோடி), பாலகிருஷ்ணா சாலை முதல் தண்டையார்பேட்டை வரை (₹7.01 கோடி) கழிவுநீர்ப் பணிகள்",
-     "page": 2
-    },
-    {
-     "kind": "condition",
-     "en": "Subject to the conditions in each project’s appraisal report",
-     "ta": "ஒவ்வொரு திட்டத்தின் மதிப்பீட்டு அறிக்கையில் உள்ள நிபந்தனைகளுக்கு உட்பட்டது",
-     "page": 2
-    }
-   ],
-   "purpose_and_benefits": "4 projects",
-   "purpose_note": "Only the official subject and facts_from_document are verified",
-   "status": "Published by the government; completion not verified",
-   "content_hash": "9766a294eca5",
-   "existing_image": null,
-   "topic": "water",
-   "suggested_subject": "A plain scene about water that matches the official subject, without suggesting finished work",
-   "output": {
-    "path": "/images/records/go-g-o-4d-no-40-date-15-12-2026.webp",
-    "width": 1200,
-    "height": 675,
-    "max_kb": 300
-   },
-   "score": 2,
-   "points": {
-    "money": 2
-   },
-   "priority": 5,
    "readiness": "ready"
   }
  ]
