@@ -8,6 +8,7 @@ import vm from 'node:vm';
 import {pathToFileURL} from 'node:url';
 import {server,shared} from './assemble.mjs';
 import {readPdf,fileFor,fetchPdf} from './read-documents.mjs';
+import {comparisonKey,readChecks as stored} from './merge-checks.mjs';
 import {publishText} from './read-texts.mjs';
 import {datesIn,datedLine,headings,MONTHS,isoOf} from './headings.mjs';
 export {datesIn};
@@ -92,7 +93,7 @@ export function documentFinancial(pages,total,t,identity){
       // No crossing a sentence or a paragraph number to match an unrelated amount.
       if(lead.length>280||/[.!?;]\s+(?:[A-Z]|\d)/.test(lead)||NOT_GRANT.test(lead)||!/(?:^\s*(?:of|for)\s+(?:a\s+)?(?:sum\s+of\s+|amount\s+of\s+)?$|\b(?:at|of|for|to)\s+(?:a\s+)?(?:(?:total|project)\s+)*(?:cost|sum|amount|claim)\s+of\s*$|\b(?:cost|sum|amount|claim)\s+of\s*$)/i.test(lead))continue;
       if(!/^(?:Rs|₹|ரூ)/i.test(money[0])||/^\s*(?:\/-\s*|[-/]\s*)?(?:for\s+(?:each|release)|per\b|each\b|x\s*\d|to\s+Rs|to\s+₹|[\d,]+\d)/i.test(end)){ambiguous=true;continue}
-      const value=t.rupees(money[1],money[2]);if(!Number.isSafeInteger(value)||value<=0||!money[2]&&/^\s*(?:cr|la[kc]|கோ|இல|லட)/i.test(end)){ambiguous=true;continue}
+      const value=t.rupees(money[1],money[2],end);if(!Number.isSafeInteger(value)||value<=0||!money[2]&&/^\s*(?:cr|la[kc]|கோ|இல|லட)/i.test(end)){ambiguous=true;continue}
       const inWords=end.match(/^\s*(?:\/-\s*|\/\s*|-\s*)?\(\s*(?:Rupees\s+)?([a-z\s-]+?)\s+only\s*\)/i);
       const agrees=inWords?wordsAmount(inWords[1])===value:false;
       if(inWords&&!agrees){ambiguous=true;continue}
@@ -147,7 +148,7 @@ export function checkDocument(r,pages,t,total){
       if(h.date){const same=again.filter(x=>x.key===h.key&&x.date===h.date).length;out.date=h.date===r.date||r.date.length===4&&h.date.startsWith(r.date)?'ok':sure(same)?'differs':'missing';if(out.date==='differs')extra.docDate=h.date}
       else if(out.ref==='ok'&&datedLine(top)===r.date)out.date='ok'}
   }
-  if(r.amount!=null)for(const m of all.matchAll(new RegExp(t.MONEY.source,'gi'))){const v=t.rupees(m[1],m[2]);if(v!=null&&Math.abs(v-r.amount)<1){out.amount='ok';break}}
+  if(r.amount!=null)for(const m of all.matchAll(new RegExp(t.MONEY.source,'gi'))){const v=t.rupees(m[1],m[2],all.slice(m.index+m[0].length));if(v!=null&&Math.abs(v-r.amount)<1){out.amount='ok';break}}
   if(r.edition==='extraordinary'){if(gazetteSubject(r,read,t))out.subject='ok'}
   else if(share(t.titleWords(r.title),t.titleWords(all))>=.6)out.subject='ok';
   if(r.recordType==='go'&&r.amount==null){
@@ -170,11 +171,11 @@ export function checkDocument(r,pages,t,total){
 }
 // How many documents were really compared on a day; a day on which the source was down does not count.
 export const madeOn=(rows,day)=>rows.filter(x=>x.on===day&&x.s!=='unread').length;
-const indianDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10),fileOf=(day,dir=DIR)=>path.join(dir,day.slice(0,7)+'.json'),stored=f=>{try{return JSON.parse(fs.readFileSync(f,'utf8'))}catch{return []}};
+const indianDay=()=>new Date(Date.now()+19800000).toISOString().slice(0,10),fileOf=(day,dir=DIR)=>path.join(dir,day.slice(0,7)+'.json');
 // One document. The pages are read one after another until all facts are found: most orders state them on the first page.
 async function compare(r,t,ask,work,texts){
-  try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.rev===r.rev&&s.source===r.source)return checkDocument(r,s.text,t,s.pages)}catch{}
-  const pdf=await ask(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf');if(!pdf.ok)throw Object.assign(Error('HTTP '+pdf.status),{again:pdf.status>=500&&pdf.status!==503});
+  try{const s=JSON.parse(fs.readFileSync(fileFor(r.id),'utf8'));if(s.id===r.id&&!s.more&&s.rev===r.rev&&s.source===r.source)return checkDocument(r,s.text,t,s.pages)}catch{}
+  const pdf=await ask(SITE+'/api/priority/'+encodeURIComponent(r.id)+'.pdf?rev='+encodeURIComponent(r.rev));if(!pdf.ok)throw Object.assign(Error('HTTP '+pdf.status),{again:pdf.status>=500&&pdf.status!==503});
   if(pdf.body.subarray(0,5).toString()!=='%PDF-')throw Error('not a PDF');
   const local=path.join(work,'d.pdf');fs.writeFileSync(local,pdf.body);
   // An order without a listed amount is read up to its eighth page: a second grant further on changes what the first one means.
@@ -183,7 +184,7 @@ async function compare(r,t,ask,work,texts){
   publishText(r,pages,{dir:texts});return checkDocument(r,pages,t,total)}
 // What is still to do on the site's list. The same version of a record is not compared twice, in whichever month's file it stands, unless it could
 // not be read before today or its amount was never looked for.
-export function waiting(list,rows,today){const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[x.id+x.rev,x]));return list.filter(r=>{const d=done.get(r.id+r.rev);return !d||r.recordType==='go'&&r.amount==null&&!d.financial&&d.s!=='unread'})}
+export function waiting(list,rows,today){const done=new Map(rows.filter(x=>x.s!=='unread'||x.on===today).map(x=>[comparisonKey(x),x]));return list.filter(r=>{const d=done.get(comparisonKey(r));return !d||r.recordType==='go'&&r.amount==null&&!d.financial&&d.s!=='unread'})}
 const everything=dir=>fs.existsSync(dir)?fs.readdirSync(dir).filter(f=>/^\d{4}-\d\d\.json$/.test(f)).flatMap(f=>stored(path.join(dir,f))):[];
 const siteList=async()=>{const a=await fetch(SITE+'/api/documents-to-check');if(a.status===503||a.status===404)return null;if(!a.ok)throw Error('List HTTP '+a.status);return (await a.json()).results};
 export async function main(limit,minutes=40,{pause=PAUSE,readers=os.availableParallelism()+AT_ONCE,dir=DIR}={}){
@@ -207,7 +208,7 @@ export async function main(limit,minutes=40,{pause=PAUSE,readers=os.availablePar
       if(e.again&&!retried.has(r.id)){retried.add(r.id);list.push(r);continue}
       result={s:'unread',why:e.message.slice(0,60)}}
     finally{fs.rmSync(work,{recursive:true,force:true})}
-    tally[result.s]=(tally[result.s]||0)+1;if(result.financial)tally['financial_'+result.financial.status]=(tally['financial_'+result.financial.status]||0)+1;rows=rows.filter(x=>x.id!==r.id);rows.push({id:r.id,rev:r.rev,on:today,...result});save()}}));
+    tally[result.s]=(tally[result.s]||0)+1;if(result.financial)tally['financial_'+result.financial.status]=(tally['financial_'+result.financial.status]||0)+1;rows=rows.filter(x=>x.id!==r.id||x.rev!==r.rev);rows.push({id:r.id,rev:r.rev,on:today,...result});save()}}));
   console.log('Compared with the document:',JSON.stringify({...tally,left,...stats,seconds:Math.round((Date.now()-began)/1000)}));
 }
 if(import.meta.url===pathToFileURL(process.argv[1]||'').href){

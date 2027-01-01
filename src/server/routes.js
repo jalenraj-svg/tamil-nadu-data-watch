@@ -1,17 +1,20 @@
 // Documents waiting to be read, for the text-extraction workflow: only those on the priority list and on the day's list to compare.
 // The longer list is searched by the database, not unpacked here, so a request stays far below the free processor time.
-async function waitingSource(env,id){
-  const d=(await readCache(env,'priority'))?.data,r=[...(d?.results||[]),...(d?.sanctions||[])].find(x=>x.id===id);if(r)return r.source;
-  return (await env.DB.prepare("SELECT r.source FROM source_cache c CROSS JOIN records r ON r.id=?1 WHERE c.name='to_check' AND instr(c.body,?2)>0").bind(id,'"id":'+JSON.stringify(id)+',').first())?.source
-    // And an order whose contributor reading still has to be compared with the official file.
-    ||(await env.DB.prepare("SELECT source FROM records WHERE id=?1 AND json_extract(extra,'$.story.partner')=1 AND json_extract(extra,'$.story.checked') IS NULL").bind(id).first())?.source
-    // And an order whose file was found to differ from the official list, so that the difference can be looked at again.
-    ||(await env.DB.prepare("SELECT source FROM records WHERE id=?1 AND json_extract(extra,'$.check.s')='conflict'").bind(id).first())?.source}
+async function waitingSource(env,id,rev){
+  // A cached list grants eligibility, never authority over the current file.
+  const d=(await readCache(env,'priority'))?.data,priority=[...(d?.results||[]),...(d?.sanctions||[])].some(x=>x.id===id);
+  const row=await env.DB.prepare(`SELECT * FROM records r WHERE r.id=?1 AND same_as IS NULL AND
+    (?2 OR (json_extract(extra,'$.story.partner')=1 AND json_extract(extra,'$.story.checked') IS NULL)
+     OR (json_extract(extra,'$.check.s')='conflict' AND json_extract(extra,'$.check.stale') IS NOT 1)
+     OR EXISTS(SELECT 1 FROM source_cache c,json_each(c.body,'$.results') j WHERE c.name='to_check' AND j.value->>'id'=?1))`).bind(id,Number(priority)).first();
+  if(!row||rev&&shape(row,false,false).rev!==rev&&shape(row).rev!==rev)return null;
+  return row.source;
+}
 const PDF_MOST=15e6;
 // One range from the start or the middle of a file, so that a very large document need not be fetched whole.
 const onePart=h=>{const m=/^bytes=(\d{1,10})-(\d{1,10})$/.exec(h||'');return m&&+m[2]>=+m[1]&&m[2]-m[1]<PDF_MOST?m[0]:null};
-async function priorityDocument(env,id,method='GET',range=null){
-  const source=await waitingSource(env,id);if(!source)return json({error:'Only documents waiting to be read are available here.'},404);
+async function priorityDocument(env,id,method='GET',range=null,rev=null){
+  const source=await waitingSource(env,id,rev);if(!source)return json({error:'Only documents waiting to be read are available here.'},404);
   if(!allowedLink(source))return json({error:'Not an official address.'},404);
   // The time limit is for the answer to begin. A large file may take longer to arrive: it is passed on as it comes.
   const stop=new AbortController(),timer=setTimeout(()=>stop.abort(),25000),part=method==='GET'?onePart(range):null;let f;
@@ -23,7 +26,7 @@ async function priorityDocument(env,id,method='GET',range=null){
   if((f.url&&!allowedLink(f.url))||/^text\/html/i.test(f.headers.get('content-type')||''))return refuse('The source did not return a document.',502);
   const got=f.status===206?f.headers.get('content-range'):null,size=got?/\/(\d+)$/.exec(got)?.[1]:f.headers.get('content-length'),modified=f.headers.get('last-modified');
   if(method==='GET'&&!got&&Number(size||0)>PDF_MOST)return refuse('Document too large. Ask for a part of it.',413);
-  return new Response(method==='HEAD'?null:f.body,{status:got?206:200,headers:{...(size?{'x-source-size':size}:{}),...(modified?{'x-source-modified':modified}:{}),...(got?{'content-range':got}:{}),'content-type':'application/pdf','cache-control':'public, max-age=86400','x-robots-tag':'noindex','x-content-type-options':'nosniff'}});
+  return new Response(method==='HEAD'?null:f.body,{status:got?206:200,headers:{...(size?{'x-source-size':size}:{}),...(modified?{'x-source-modified':modified}:{}),...(got?{'content-range':got}:{}),'content-type':'application/pdf','cache-control':'no-store','x-robots-tag':'noindex','x-content-type-options':'nosniff'}});
 }
 // The same reusable raster illustration used for the on-page PNG. No remote image calls or database writes.
 async function cardArt(env,origin,r){try{const pic=cardIllustration(await images(env,origin),r);if(!pic||!env.ASSETS)return {data:'',etag:''};const res=await env.ASSETS.fetch(new Request(origin+pic.path));if(!res.ok)return {data:'',etag:''};const mime=res.headers.get('content-type')?.split(';')[0];if(!/^image\/(?:png|jpeg|webp)$/.test(mime||'')||Number(res.headers.get('content-length')||0)>400000)return {data:'',etag:''};const bytes=new Uint8Array(await res.arrayBuffer());if(bytes.length>400000)return {data:'',etag:''};let bin='';for(let i=0;i<bytes.length;i+=8192)bin+=String.fromCharCode(...bytes.subarray(i,i+8192));return {data:'data:'+mime+';base64,'+btoa(bin),etag:pic.path+(res.headers.get('etag')||'')};}catch{return {data:'',etag:''}}}
@@ -41,7 +44,7 @@ async function recordRoutes(req,env,u){
   if(path.startsWith('/api/record/')){const r=await getRecord(env,decodePath(path.slice(12)));return r?json(r,200,300):json({error:'Record not found.'},404)}
   if(path==='/api/home')return storedJson(env,'home',300);
   if(path==='/api/priority')return storedJson(env,'priority',900);
-  const pd=path.match(/^\/api\/priority\/(.+)\.pdf$/);if(pd)return priorityDocument(env,decodePath(pd[1]),req.method==='HEAD'?'HEAD':'GET',req.headers.get('range'));
+  const pd=path.match(/^\/api\/priority\/(.+)\.pdf$/);if(pd)return priorityDocument(env,decodePath(pd[1]),req.method==='HEAD'?'HEAD':'GET',req.headers.get('range'),u.searchParams.get('rev'));
   // Infographic drawn on request from the record's fields. Nothing is generated ahead or stored for each record.
   const card=path.match(/^\/card\/(tender\/)?(.+)\.svg$/);
   if(card){const id=decodePath(card[2]);let r=null;if(card[1]){if(/^[a-zA-Z0-9_-]{1,100}$/.test(id))try{r=await fullTender(env,id,DETAIL_TIMEOUT)}catch{}}else r=await getRecord(env,id,false);

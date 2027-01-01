@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import vm from 'node:vm';
 import {server,shared} from '../scripts/assemble.mjs';
-import {publishText,clearOld} from '../scripts/read-texts.mjs';
+import {publishText,clearOld,fromSaved} from '../scripts/read-texts.mjs';
 const c=vm.createContext({URL,URLSearchParams,TextEncoder,btoa,atob,console,Response,Request,crypto});vm.runInContext('const PAGE="";'+shared()+server().replace(/export default/,'globalThis.w=')+';globalThis.t={approvalStated,settleStory,checkStory,orderText,readOrder,infographic,JOBS,READ_UNITS}',c);const t=c.t,plain=x=>JSON.parse(JSON.stringify(x));
 const pages=[{page:1,method:'ocr',text:'ABSTRACT\nMission works - Approval to take up 20 projects at a total cost of Rs.10.50 crore for the year 2026-27 - Administrative Sanction - Orders - Issued.\nThe work order to be issued only after the clearance from the NABARD and the Government in this Department.\nOther words about the scheme and its guidelines follow in this paragraph of the order.'},
  {page:2,method:'ocr',text:'Rs.in crore\nNo Type of Work Works Appraised share share\n1. | Parks 15 2.500 2,250 0.250\n2. | Water Supply 5 8.000 7.200 0.800\nTotal 20 10.500 9.450 1.050\nwith a State share of Rs.9.45 crore and a local share of Rs.1.05 crore for these works\n\nTo\nThe Accountant General, Chennai.'}];
@@ -51,6 +51,34 @@ for(const lang of [false,true]){const v=t.infographic({ref:'G.O.(D) No.1',title:
 {const dir=fs.mkdtempSync(os.tmpdir()+'/read-'),long='Government order text. '.repeat(30),one=(id,text=long,today='2026-12-29',most=2)=>publishText({id,source:'https://x/'+id+'.pdf'},[{page:1,method:'text',text}],{dir,today,most});
  assert.equal(one('A 1'),true);assert.equal(one('A 1'),false);assert.equal(one('B'),true);assert.equal(one('C'),false,'the day is full');assert.equal(one('D','short','2026-12-30'),false);assert.equal(one('C',long,'2026-12-30'),true);
  assert.equal(clearOld({dir,today:'2027-01-09'}),2);assert.deepEqual(JSON.parse(fs.readFileSync(dir+'/index.json','utf8')).map(x=>x.id),['C']);assert.deepEqual(fs.readdirSync(dir).sort(),['c.json','index.json']);fs.rmSync(dir,{recursive:true})}
+// Replaying priority texts must not roll back a direct read, revive expired files or overwrite another ID.
+{
+  const root=fs.mkdtempSync(os.tmpdir()+'/read-history-'),dir=root+'/read',today='2026-12-29',opts={dir,today};
+  const text=[{page:1,text:'A source paragraph. '.repeat(24)}],source='https://cms.tn.gov.in/a.pdf';
+  const one=(id,rev='2')=>publishText({id,rev,source},text,opts);
+  const rows=()=>JSON.parse(fs.readFileSync(dir+'/index.json','utf8'));
+  try{
+    fs.mkdirSync(root+'/docs');
+    const save=(id,read_on)=>fs.writeFileSync(root+'/docs/'+id+'.json',JSON.stringify({id,read_on,text,source:source+'?old',rev:'1'}));
+    save('go-a-b',today);save('go-expired','2026-12-01');
+    for(const id of ['go-a-b','go-a_b','index','a'.repeat(101),'a'.repeat(100)+'b'])assert.equal(one(id),true);
+    assert.equal(fromSaved(root+'/docs',opts),0);
+    assert.equal(new Set(rows().map(x=>x.file)).size,5);
+    for(const x of rows()){
+      const body=JSON.parse(fs.readFileSync(dir+'/'+x.file,'utf8'));
+      assert.equal(body.id,x.id);assert.equal(body.rev,'2');assert.equal(body.source,source);
+    }
+    assert.equal(one('go-a-b','3'),true,'same URL, new revision');
+    fs.unlinkSync(dir+'/go-a-b.json');
+    fs.writeFileSync(root+'/docs/go-a-b.json',JSON.stringify({id:'go-a-b',read_on:today,text,source,rev:'3'}));
+    const manifest=rows();
+    assert.equal(fromSaved(root+'/docs',opts),1,'repair missing file using an identical saved copy');
+    assert.deepEqual(rows(),manifest);
+    assert.equal(clearOld({dir,today:'2027-01-09'}),5);
+    assert.equal(fromSaved(root+'/docs',{dir,today:'2027-01-09'}),0);
+    assert.deepEqual(rows(),[]);
+  }finally{fs.rmSync(root,{recursive:true,force:true})}
+}
 console.log('Reader checks passed');
 { // The document's own word for the main figure: a project cost is not called "Amount sanctioned". Without such a word the label stays.
   const r={ref:'G.O.(4D) No.43',title:'Construction of 3279 dwelling units at a total project cost of Rs.77682.64 lakh – Administrative Sanction – Orders',date:'2026-11-11',amount:7768264000,amountKind:'sanction',recordType:'go'},story=l=>({title:['Homes','வீடுகள்'],subtitle:['Homes','வீடுகள்'],status:['Administrative sanction accorded','நிர்வாக ஒப்புதல்'],numbers:[{v:null,rs:7768264000,l,p:5}],tables:[],points:[]});

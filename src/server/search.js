@@ -31,7 +31,7 @@ function deepQuery(q){
   let text=str(q).normalize('NFC').toLowerCase().slice(0,150);const fixed=[],years=[];
   text=text.replace(/\b((?:19|20)\d\d)\s*[-–]\s*(\d{2}|\d{4})\b/g,(_,a,b)=>{fixed.push('"'+a+' '+b.slice(-2)+'"');return ' '});
   const words=[];for(const w of text.split(/[^\p{L}\p{M}\p{N}]+/u)){if(!w||FILLER.has(w))continue;
-    if(/^(19|20)\d\d$/.test(w))years.push(+w);else if(/^\d+$/.test(w))fixed.push('"'+w+'"');else if(w.length>1&&!words.includes(w))words.push(w)}
+    if(/^(18|19|20)\d\d$/.test(w))years.push(+w);else if(/^\d+$/.test(w))fixed.push('"'+w+'"');else if(w.length>1&&!words.includes(w))words.push(w)}
   let district='';const keywords=[],groups=words.slice(0,6).map(w=>{
     const place=findDistrict(w);if(place){district||=place[0];return anyOf([w+'*',...place.slice(1)])}
     let en=inEnglish(w)?.split('|')||[];
@@ -75,7 +75,13 @@ async function searchRecords(env,p,deep){
   const scope=where.slice(),scopeArgs=args.slice();
   if(grp)where.push('r.grp='+bind(grp));if(/^[a-z]{2,15}$/.test(kind||''))where.push('r.kind='+bind(kind));
   if(p.get('dept')){const name=p.get('dept').slice(0,150),m=(await readCache(env,'deptmap'))?.data||{},all=[...new Set([name,...(!grp||grp==='o'?m.o?.[name]||[]:[]),...(!grp||grp==='g'?m.g?.[name]||[]:[]),...(!grp||grp==='d'?m.d?.[name]||[]:[])])].slice(0,60);where.push('r.dept IN ('+all.map(bind).join(',')+')')}
-  if(isDate(p.get('from')))where.push('r.date>='+bind(p.get('from').replace(/-01-01$/,'')));if(isDate(p.get('to')))where.push('r.date<='+bind(p.get('to')));
+  // A year-only date represents the whole year. Include it only if both bounds cover it.
+  const start=p.get('from'),through=p.get('to');
+  if(isDate(start))where.push('r.date>='+bind(start.replace(/-01-01$/,'')));
+  if(isDate(through)){
+    where.push('r.date<='+bind(through));
+    if(!through.endsWith('-12-31'))where.push('r.date<>'+bind(through.slice(0,4)));
+  }
   const gov=govRanges(p.get('gov'));if(p.get('gov')){if(!gov.length)return {count:0,results:[]};// A record with only a year, in a year when the government changed, belongs to no term.
     where.push('('+gov.map(([a,b])=>'(r.date>='+bind(a)+(b?' AND r.date<='+bind(b)+' AND r.date<>'+bind(b.slice(0,4)):'')+')').join(' OR ')+')')}
   if(deep){

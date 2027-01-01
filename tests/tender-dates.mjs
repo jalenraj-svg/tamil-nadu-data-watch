@@ -13,8 +13,8 @@ for(const r of good){assert.ok(!t.publishedWrong(r),r.tender_id);assert.ok(!t.de
 assert.ok(t.deadlineWrong(bad[0]));assert.ok(!t.deadlineWrong(bad[1]),'only its publication date was changed');assert.ok(!t.publishedWrong({published_at:null}));
 let asked;c.fetch=async u=>{u=String(u);if(u.includes('/tenders?')){asked=new URL(u).searchParams;return new Response(JSON.stringify({count:7,results:[...bad,...good].map(r=>({...r,award_detail:1}))}),{headers:{'content-type':'application/json'}})}return new Response('{}',{headers:{'content-type':'application/json'}})};
 const ask=q=>t.tenderList(t.safeTenderParams(new URL('https://x/?'+q))).then(d=>d.results.map(r=>r.tender_id));
-assert.deepEqual([...await ask(t.placeQuery('awards','Salem'))],good.map(r=>r.tender_id),'recent awards of a district');assert.equal(asked.get('limit'),'50');
-assert.deepEqual([...await ask('status=awarded&q=road&gov=tvk')],good.map(r=>r.tender_id),'the government filter leaves edited dates out');
+assert.deepEqual([...await ask(t.placeQuery('awards','Salem'))],good.filter(r=>r.published_at.slice(0,10)>=asked.get('published_from')).map(r=>r.tender_id),'recent awards of a district');assert.equal(asked.get('limit'),'50');
+assert.deepEqual([...await ask('status=awarded&q=road&gov=tvk')],good.filter(r=>r.published_at.slice(0,10)>=asked.get('published_from')).map(r=>r.tender_id),'the government filter leaves edited dates out');
 assert.equal((await ask('status=awarded&q=road')).length,7,'a plain search still finds every tender');
 const ui=['browse','record','base'].map(f=>fs.readFileSync('src/ui/'+f+'.js','utf8')).join('');assert.ok(/const dateConflict=r=>isTender\(r\)&&publishedWrong\(r\)/.test(ui));
 console.log('Tender date checks passed: '+bad.length+' edited, '+good.length+' correct');
