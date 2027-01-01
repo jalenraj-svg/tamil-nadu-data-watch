@@ -2,7 +2,7 @@
 Only the subject, ministry, date, number and the link to the official PDF are kept; no names, no figures, no summaries. A question is kept when its
 subject or its wording names Tamil Nadu or one of its places; an answer that only lists all states in a table is not. One entry for each house,
 session, kind and number. Nothing is removed. No AI and no database."""
-import json, os, re, subprocess, sys, time, urllib.parse, urllib.request
+import hashlib, json, os, re, subprocess, sys, time, urllib.parse, urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 AGENT = {'user-agent': 'TamilNaduDataWatch/1.0 (public-interest records; +https://tamil-nadu-data-watch.tndatawatch.workers.dev)'}
@@ -50,7 +50,7 @@ def merge(old, new, today):
     return sorted(have.values(), key=lambda q: (q['d'], q['h'], q['t'], q['no']), reverse=True)
 def load(path, empty):
     try: return json.load(open(path))
-    except (OSError, ValueError): return empty
+    except FileNotFoundError: return empty
 def main():
     old, done = load(TARGET, {'questions': []})['questions'], load(DONE, {})
     today = (datetime.now(timezone.utc) + timedelta(hours=5, minutes=30)).date().isoformat(); new, failed = [], []
@@ -71,33 +71,42 @@ def main():
         if not first['listOfQuestions']: break
         sessions.append((s, first)); s += 1
     opened, stop = 0, time.monotonic() + MINUTES * 60
+    def fingerprint(q):
+        return hashlib.sha256(json.dumps(q, sort_keys=True).encode()).hexdigest()[:24]
     def read(q):
         if time.monotonic() > stop: return q, None, None
-        try: return q, mentions(asked(pdf_text(q['url']))), None
+        try:
+            text = asked(pdf_text(q['url']))
+            if not text.strip(): raise ValueError('empty question text')
+            return q, mentions(text), None
         except Exception as e: return q, None, str(e)[:60]
     for s, first in reversed(sessions):
-        seen = set(done.get(f'LS{s}', [])); page, rows, total = 1, first['listOfQuestions'], int(first.get('totalRecordSize') or 0)
+        # Old checkpoints held only IDs. Revisit those gradually under the same PDF budget.
+        seen = done.get(f'LS{s}', {})
+        if not isinstance(seen, dict): seen = {}
+        page, rows, total = 1, first['listOfQuestions'], int(first.get('totalRecordSize') or 0)
         while rows:
             unread = []
             for x in rows:
                 q = from_ls(s, x)
                 if not q: continue
                 mark = f"{q['t']}{q['no']}"
-                if mentions(q['title']): new.append(q); seen.add(mark)
-                elif mark not in seen and opened + len(unread) < MOST and time.monotonic() < stop: unread.append(q)
+                if mentions(q['title']): new.append(q); seen[mark] = fingerprint(q)
+                elif seen.get(mark) != fingerprint(q) and opened + len(unread) < MOST and time.monotonic() < stop: unread.append(q)
             # Three at a time: the site answers slowly.
             with ThreadPoolExecutor(3) as pool:
                 for q, hit, error in pool.map(read, unread):
                     mark = f"{q['t']}{q['no']}"
                     if error: failed.append(f'LS {s} {mark}: {error}')
+                    opened += 1
                     if hit is None: continue
-                    opened += 1; seen.add(mark)
+                    seen[mark] = fingerprint(q)
                     if hit: new.append(q)
             if page * 100 >= total: break
             page += 1
             try: rows = json.loads(fetch(LS % (s, page)))[0]['listOfQuestions']
             except Exception as e: failed.append(f'LS {s} page {page}: {str(e)[:80]}'); break
-        done[f'LS{s}'] = sorted(seen)
+        done[f'LS{s}'] = dict(sorted(seen.items()))
     kept = merge(old, new, today)
     print(len(new), 'found,', len(kept), 'kept,', opened, 'PDFs opened,', len(failed), 'not read', failed[:10])
     os.makedirs(os.path.dirname(TARGET), exist_ok=True)

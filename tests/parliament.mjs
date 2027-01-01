@@ -19,3 +19,39 @@ console.log('Parliament question checks passed');
 {const {ui}=await import('../scripts/assemble.mjs'),fs=await import('node:fs'),built=ui();
 for(const f of fs.readdirSync('src/ui').filter(f=>f.endsWith('.js')))assert.ok(built.includes(fs.readFileSync('src/ui/'+f,'utf8')),'src/ui/'+f+' is not in the assemble list');
 assert.ok(fs.readFileSync('public/app.js','utf8').includes('function loadParliament'),'the Parliament page is missing from app.js');}
+execFileSync('python3',['-IB','-c',`
+import json,importlib.util,tempfile
+s=importlib.util.spec_from_file_location('p','scripts/parliament-questions.py')
+p=importlib.util.module_from_spec(s)
+s.loader.exec_module(p)
+with tempfile.TemporaryDirectory() as temp:
+    p.TARGET=temp+'/questions.json'
+    p.DONE=temp+'/done.json'
+    def fetch(url):
+        if url.startswith(p.RS): return b'[]'
+        rows=[dict(quesNo=n,type='UNSTARRED',date='01.02.2026',subjects='Water project '+version,ministry='Water',questionsFilePath='https://sansad.in/'+str(n)+version+'.pdf') for n in [12,13]] if 'sessionNumber=7&' in url else []
+        return json.dumps([{'listOfQuestions':rows,'totalRecordSize':len(rows)}]).encode()
+    p.fetch=fetch
+    calls=[]
+    def pdf(url):
+        calls.append(url)
+        if '13new' in url and calls.count(url)==1: raise ValueError('unreadable')
+        if '13new' in url and calls.count(url)==2: return chr(12)
+        return 'Question about Delhi' if '13old' in url else 'Question about Chennai'
+    p.pdf_text=pdf
+    for version in ['old','new']: p.main()
+    try: p.main()
+    except SystemExit as e: assert e.code==1
+    else: raise AssertionError('empty text must remain unread')
+    p.main()
+    p.main()
+    result={q['no']:q for q in json.load(open(p.TARGET))['questions']}
+    assert len(calls)==6 and set(result)=={12,13}
+    assert result[12]['was'][0]['url'].endswith('12old.pdf')
+    assert result[12]['url'].endswith('12new.pdf')
+    with open(p.TARGET,'w') as out: out.write('{')
+    try: p.main()
+    except json.JSONDecodeError: pass
+    else: raise AssertionError('an unreadable archive must not be replaced')
+    assert open(p.TARGET).read()=='{'
+`]);

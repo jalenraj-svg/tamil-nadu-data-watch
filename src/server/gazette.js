@@ -37,6 +37,6 @@ function parseIssue(html,issue){
   const rows=start<0?[]:parseRows(html.slice(start),url).filter(c=>c.length>=2&&/\bPart\b/i.test(c[0].text)),records=[],seen=new Map();
   for(const c of rows){const m=c[0].text.match(/^\d+\s*-\s*Part\s*(III|II|IV|VI|V|I)(?:[^A-Za-z0-9]*Section\s*(.+))?$/i),source=c[0].links.find(x=>/\.pdf$/i.test(x)),r=m&&source&&partRow({date:issue.date,issue:issue.issue,part:m[1],section:m[2],text:c[1].text,source,archive:url});if(!r)continue;
     // The same part again with the same file is one record; with another file it is a further one.
-    if(seen.has(r.id+'|'+source))continue;seen.set(r.id+'|'+source,1);
+    const key=JSON.stringify([r.id,source,r.title,r.go_ref]);if(seen.has(key))continue;seen.set(key,1);
     const n=(seen.get(r.id)||0)+1;seen.set(r.id,n);if(n>1)r.id+='-n'+n;records.push(r)}
   return {records,listed:rows.length,skipped:rows.length-records.length}}
