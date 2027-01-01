@@ -1,29 +1,12 @@
 {
  "version": 1,
- "run_date_ist": "2027-01-01",
- "started_ist": "2027-01-01T03:52:00+05:30",
- "finished_ist": "2027-01-01T04:02:12+05:30",
+ "run_date_ist": "2027-01-02",
+ "started_ist": "2027-01-02T03:52:00+05:30",
+ "finished_ist": "2027-01-02T04:16:19+05:30",
  "status": "complete",
- "latest_commit": "d6940fbfea2deeea0bbb4166baa75e512df6948b",
+ "latest_commit": "90039aab67ac8424abc79b489602a2df99be474d",
  "database": {
   "before": {
-   "shown": 31298,
-   "orders": 9936,
-   "cited": 159,
-   "ordinary": 939,
-   "linked_duplicates": 29,
-   "letters": 541,
-   "extraordinary": 12189,
-   "gazette_parts": 5673,
-   "acts": 672,
-   "policy_notes": 648,
-   "budgets": 118,
-   "charters": 117,
-   "audit_reports": 105,
-   "other_documents": 201,
-   "records": 31327
-  },
-  "after": {
    "shown": 31311,
    "orders": 9936,
    "cited": 172,
@@ -39,37 +22,46 @@
    "audit_reports": 105,
    "other_documents": 201,
    "records": 31340
+  },
+  "after": {
+   "shown": 31314,
+   "orders": 9937,
+   "cited": 172,
+   "ordinary": 939,
+   "linked_duplicates": 29,
+   "letters": 541,
+   "extraordinary": 12189,
+   "gazette_parts": 5675,
+   "acts": 672,
+   "policy_notes": 648,
+   "budgets": 118,
+   "charters": 117,
+   "audit_reports": 105,
+   "other_documents": 201,
+   "records": 31343
   }
  },
  "records": {
-  "new": 13,
-  "updated": 0,
+  "new": 3,
+  "updated": 1,
   "new_ids": [
-   "go-sj-e-140-ms-2026",
-   "go-go-ms-no-240",
-   "go-pub-e-802-2026",
-   "go-tou-49-2026",
-   "go-tour-243-2026",
-   "go-tour-242-2026",
-   "go-tour-327-2026",
-   "go-tour-328-2026",
-   "go-tour-329-2026",
-   "go-tour-332-2026",
-   "go-tour-333-2026",
-   "go-tour-341-2026",
-   "go-tou-349-2026"
+   "go-hfw-e-498-2026",
+   "gazette-part-2026-11-18-46-vi-1-t-sup-n2",
+   "gazette-part-2026-11-18-46-vi-1-t-sup-n3"
   ],
-  "updated_ids": [],
+  "updated_ids": [
+   "go-hmp-e-87-2026"
+  ],
   "note": "At most 200 IDs of each are listed."
  },
  "counts": {
-  "day": "2027-01-01",
-  "new": 13,
-  "updated": 0,
-  "unchanged_skipped": 59,
+  "day": "2027-01-02",
+  "new": 3,
+  "updated": 1,
+  "unchanged_skipped": 1067,
   "duplicates_prevented": 0,
-  "lists_read": 46,
-  "lists_unchanged": 96
+  "lists_read": 90,
+  "lists_unchanged": 19
  },
  "corrections": {
   "new_24h": 0,
@@ -83,17 +75,20 @@
  "data_check": {
   "linked_duplicates": 29,
   "possible_duplicates": 0,
-  "failing_lists": 0,
+  "failing_lists": 40,
   "links": {
    "checked": 20,
-   "ok": 18,
+   "ok": 20,
+   "unknown": 0,
    "broken": 5
   }
  },
  "source_failures": [
-  "Two 2026 government-order lists timed out at the 00:04 refresh; both had recovered by this run."
+  "40 government-order lists (39 for 2027, one for 2026) are being refused as empty, unreadable or timed out; stored records are unchanged and they retry automatically."
  ],
  "tests": "npm test, build and validate passed; GitHub test and browser checks passed",
- "deployment": "Nightly results merged (PR #258); Cloudflare build succeeded",
- "notes": []
+ "deployment": "Merged #273 to #276; Cloudflare builds succeeded for the code change",
+ "notes": [
+  "Document comparisons had not published since 1 January because an empty 2027 Gazette file failed the checks; fixed in #273."
+ ]
 }
