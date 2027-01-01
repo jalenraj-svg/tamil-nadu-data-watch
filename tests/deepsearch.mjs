@@ -32,6 +32,15 @@ reads=0;await get('/api/deep?q=school+buildings+today');assert.equal(reads,0,'a 
 assert.equal((await get('/api/deep?q=school&words=1')).body.keywords,'school');
 let busy=false;for(let i=0;i<50&&!busy;i++)busy=(await get('/api/deep?q=water+'+i)).status===429;assert.ok(busy,'new searches are limited');
 console.log('deep search tests passed');
+{ // Dates, grouped figures, short forms and Tamil in English letters in the ordinary search.
+  add('s1','G.O.(Ms) No.464','Vaccine store at Tiruchirappalli','2026-12-08','Health and Family Welfare');add('s2','G.O.(Ms) No.70','Metro rail corridor at a cost of Rs.19,058 crore','2026-05-02','Planning');
+  add('s3','G.O.(Ms) No.71','Drought relief to farmers','2025-05-02','Revenue');add('s4','G.O.(Ms) No.72','Drains in towns','2025-06-02','Municipal Administration and Water Supply');add('s5','G.O.(Ms) No.73','Waiving of crop loan dues','2024-06-02','Co-operation');
+  const plain=async(q,more='')=>(await get('/api/records?q='+encodeURIComponent(q)+more)).body.results.map(r=>r.id);
+  for(const [q,id] of [['G.O.Ms.No.464 dated 08.12.2026','s1'],['health 464 2026','s1'],['464 2026-12-08','s1'],['19058 crore','s2'],['cmrl','s2'],['varatchi nivaranam','s3'],['crop loan waiver','s5'],['payir kadan','s5'],['தடுப்பூசி','s1'],['மெட்ரோ','s2']])assert.deepEqual(await plain(q),[id],q);
+  assert.ok((await plain('maws')).includes('s4'));
+  assert.deepEqual(await plain('464 dated 09.12.2026'),[],'another date finds nothing');assert.deepEqual(await plain('464 31.31.2026'),[]);
+  assert.deepEqual(await plain('health 464 2026','&from=2025-01-01&to=2025-12-31'),[],'chosen dates stay');
+}
 {const b=(await get('/api/deep?q=school+building+madurai&words=1')).body;assert.equal(b.district,'Madurai','the district goes to the tender archive as a filter');assert.equal(b.keywords,'school building')}
 assert.equal((await worker.fetch(new Request('https://site.test/no-such-page'),env,{waitUntil(){}})).status,404,'an unknown address says so');
 assert.equal((await worker.fetch(new Request('https://site.test/?view=gos'),env,{waitUntil(){}})).status,200);
