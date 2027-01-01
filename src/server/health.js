@@ -1,10 +1,25 @@
 // Correction reports cannot be collected again, so they are copied to a second private database. Nothing from them is published.
-async function backupCorrections(env){
+async function backupCorrections(env,id=null){
   if(!env.BACKUP)return {ok:false,reason:'No backup database'};
-  const {results}=await env.DB.prepare('SELECT id,created_at,record_ref,description,evidence_url,status FROM correction_submissions ORDER BY created_at DESC LIMIT 2000').all();
-  if(results.length)await env.BACKUP.prepare("INSERT INTO correction_submissions(id,created_at,record_ref,description,evidence_url,status) SELECT value->>'id',value->>'created_at',value->>'record_ref',value->>'description',value->>'evidence_url',value->>'status' FROM json_each(?1) WHERE true ON CONFLICT(id) DO UPDATE SET status=excluded.status WHERE status<>excluded.status").bind(JSON.stringify(results)).run();
-  const main=(await env.DB.prepare('SELECT count(*) c FROM correction_submissions').first()).c,copy=(await env.BACKUP.prepare('SELECT count(*) c FROM correction_submissions').first()).c;
-  return {ok:copy>=main,main,copy};
+  // A submission copies just itself. Nightly reconciliation walks a stable key, independent of timestamps.
+  const cols=['id','created_at','record_ref','description','evidence_url','status'],fields=cols.join(',');
+  const count=async db=>(await db.prepare('SELECT count(*) c FROM correction_submissions').first()).c;
+  const main=id?1:await count(env.DB);
+  let after='',verified=0;
+  for(;;){
+    const {results}=await env.DB.prepare('SELECT id,created_at,record_ref,description,evidence_url,status FROM correction_submissions WHERE id'+(id?'=':'>')+'?1 ORDER BY id LIMIT 100').bind(id||after).all();
+    if(!results.length)break;
+    const sent=JSON.stringify(results),pick=cols.map(k=>"value->>'"+k+"'").join(',');
+    const change=cols.slice(1).map(k=>k+'=excluded.'+k).join(','),diff=cols.slice(1).map(k=>k+' IS NOT excluded.'+k).join(' OR ');
+    const [,check]=await env.BACKUP.batch([
+      env.BACKUP.prepare('INSERT INTO correction_submissions('+fields+') SELECT '+pick+' FROM json_each(?1) WHERE true ON CONFLICT(id) DO UPDATE SET '+change+' WHERE '+diff).bind(sent),
+      env.BACKUP.prepare('SELECT count(*) c FROM json_each(?1) j JOIN correction_submissions b ON '+cols.map(k=>"b."+k+" IS (j.value->>'"+k+"')").join(' AND ')).bind(sent)
+    ]);
+    verified+=check.results[0].c;
+    if(id||results.length<100)break;
+    after=results.at(-1).id;
+  }
+  return {ok:verified===main,main,copy:await count(env.BACKUP)};
 }
 // A private copy of everything that could not be collected again, or only with much work: records with their checks and contributor readings,
 // their sources, history and old addresses, and the contributors. A few rows each run, one round a day. Nothing is deleted from the copy,
@@ -53,4 +68,4 @@ async function health(env,backup){
   await writeCache(env,'health',data);return data;
 }
 // Once a night: open new jobs, copy private reports, take the health reading.
-async function nightly(env){const opened=await seedJobs(env);let backup;try{backup=await backupCorrections(env)}catch(e){backup={ok:false,reason:str(e.message).slice(0,120)}}return {opened,health:await health(env,backup)}}
+async function nightly(env){const opened=await seedJobs(env);let backup;try{backup=await backupCorrections(env)}catch(e){backup={ok:false,reason:'Correction backup incomplete'}}return {opened,health:await health(env,backup)}}

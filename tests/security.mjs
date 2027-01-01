@@ -27,7 +27,8 @@ for(const x of ['//evil.example','https://evil.example','\\evil.example','/../x'
 for(const p of ['/','/api/home','/api/records','/record/r1','/queue','/nightly'])for(const method of ['POST','PUT','DELETE'])assert.equal((await get(p,{method,body:'x'})).status,405,method+' '+p);
 // Not a proxy: tender numbers only, and only documents of the priority list on official sites.
 asked.length=0;for(const p of ['/api/tender/..%2F..%2Fadmin','/api/tender/a%3Fb','/record/tender/a%2Fb','/card/tender/..%2Fx.svg','/api/priority/https%3A%2F%2Fevil.example.pdf'])assert.ok((await get(p)).status>=400,p);assert.deepEqual(asked,[]);
-const list=x=>sql.prepare("INSERT INTO source_cache VALUES('priority',?,'x') ON CONFLICT(name) DO UPDATE SET body=excluded.body").run(JSON.stringify({results:[{id:'p1',source:x}]})),pdf=()=>get('/api/priority/p1.pdf');
+sql.exec("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,archive,origin) VALUES('p1','o','go','Test','Finance','Test','2026-01-01','https://cms.tn.gov.in/a.pdf','a','portal')");
+const list=x=>{sql.prepare("UPDATE records SET source=? WHERE id='p1'").run(x);return sql.prepare("INSERT INTO source_cache VALUES('priority',?,'x') ON CONFLICT(name) DO UPDATE SET body=excluded.body").run(JSON.stringify({results:[{id:'p1',source:x}]}))},pdf=()=>get('/api/priority/p1.pdf');
 list('https://evil.example/a.pdf');assert.equal((await pdf()).status,404);assert.deepEqual(asked,[]);list('https://cms.tn.gov.in/a.pdf');
 route=()=>new Response('<script>',{headers:{'content-type':'text/html'}});assert.equal((await pdf()).status,502);
 route=()=>{const x=new Response('%PDF',{headers:{'content-type':'application/pdf'}});Object.defineProperty(x,'url',{value:'https://evil.example/a.pdf'});return x};assert.equal((await pdf()).status,502);
