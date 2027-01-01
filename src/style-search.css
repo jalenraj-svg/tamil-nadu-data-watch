@@ -55,4 +55,4 @@
 #nav [data-view="corrections"]{--svg:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%221.8%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%204h16v12H10l-6%205zM8%209h8M8%2012h5%22/%3E%3C/svg%3E")}
 @media(forced-colors:active){#nav button[data-view]::before{background:CanvasText}}
 /* "View all" stays on one line; a long heading beside it wraps instead. */
-.sectionheading .outline,.sectionheading button.outline{white-space:nowrap;flex:none;max-width:none}
+.sectionheading button[data-t="viewall"]{white-space:nowrap;flex:none;max-width:none}
