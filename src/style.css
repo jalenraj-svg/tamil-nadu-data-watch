@@ -147,3 +147,4 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 /* The foot of the page starts below the first screen, so it does not jump while a list or the figures load. */
 #main{min-height:100vh}
 #insightsBody:not(:has(.years)){min-height:160vh}
+.listtools button:empty{visibility:hidden}
