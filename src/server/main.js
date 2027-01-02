@@ -7,7 +7,7 @@ export default {async scheduled(event,env,ctx){env=metered(env);if(!env.SELF||ev
   // A run that hands its work over is counted there, where the count is also saved.
   // Placed near Mumbai through the SELF binding, where the government sites answer reliably.
   const run=(path,local)=>env.SELF?env.SELF.fetch('https://internal/'+path,{method:'POST'}).then(r=>{if(!r.ok)throw Error(path+' failed: '+r.status)}):local();
-  if(event.cron==='* * * * *'){ctx.waitUntil(run('queue',()=>runQueue(env)));if(Math.floor(event.scheduledTime/60000)%2===0)ctx.waitUntil(run('place',()=>preparePlace(env)));return}
+  if(event.cron==='* * * * *'){ctx.waitUntil(run('queue',()=>runQueue(env)));if(Math.floor(event.scheduledTime/60000)%4===0)ctx.waitUntil(run('place',()=>preparePlace(env)));return}
   if(event.cron==='34 18 * * *')return ctx.waitUntil(run('nightly',()=>nightly(env)));
   ctx.waitUntil((async()=>{await buildCoverage(env);await prepareSearches(env);await saveUsage(env,0)})())
 },async fetch(req,env,ctx){const u=new URL(req.url);env=metered(env);usageTally.requests+=u.hostname==='internal'?2:1;ctx?.waitUntil?.(saveUsage(env));try{

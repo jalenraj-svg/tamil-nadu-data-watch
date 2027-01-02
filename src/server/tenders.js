@@ -93,11 +93,11 @@ async function newestPage(p,timeout){
 async function saveRecentAwards(env,timeout=45000){const old=await readCache(env,'awards_recent'),known=new Map((old?.data?.results||[]).filter(r=>r.award_winner&&r.award_amount!=null).map(r=>[r.tender_id,r]));const data=await tenderList(new URLSearchParams({status:'awarded',sort:'closing_desc',limit:SAVED_AWARDS,offset:0,published_from:daysAgo(RECENT_DAYS)}),timeout,known);if(!data.results.length)throw Error('Empty award list');const updated=await writeCache(env,'awards_recent',{count:data.count,results:data.results,positions:data.positions,rawLength:data.rawLength});return {success:true,status:'synced',updated,count:data.results.length,detailsUnavailable:data.results.filter(r=>r.award_detail_unavailable).length}}
 // True while the archive does not answer, or the month's budget asks for less: work that only prepares copies then waits.
 async function archiveRests(env){const s=(await readCache(env,'writes'))?.data;return s?.rest?.archive?.until>new Date().toISOString()||s?.level>=2}
-// The tender lists of the 38 district pages are prepared ahead, one list every second minute, so that a page opens at once and the archive is
-// asked slowly. A full round takes under four hours; searchTenders answers from these copies and renews an old one after answering.
+// The tender lists of the 38 district pages are prepared ahead, one list every fourth minute, so that a page opens at once and the archive is
+// asked slowly. A full round takes under eight hours; searchTenders answers from these copies and renews an old one after answering.
 async function preparePlace(env,minute=Math.floor(Date.now()/60000)){
   if(await archiveRests(env))return null;
-  const kinds=Object.keys(PLACE_LISTS),i=Math.floor(minute/2)%(DISTRICTS.length*kinds.length),name=DISTRICTS[i%DISTRICTS.length][0],kind=kinds[Math.floor(i/DISTRICTS.length)],p=safeTenderParams(new URL('https://x/?'+placeQuery(kind,name)));
+  const kinds=Object.keys(PLACE_LISTS),i=Math.floor(minute/4)%(DISTRICTS.length*kinds.length),name=DISTRICTS[i%DISTRICTS.length][0],kind=kinds[Math.floor(i/DISTRICTS.length)],p=safeTenderParams(new URL('https://x/?'+placeQuery(kind,name)));
   try{const d=await tenderList(p);if(d.results.some(r=>r.award_detail_unavailable))return null;await saveSearch(env,searchKey(p),d);return name+' '+kind}catch(e){console.error('District list',name,kind,str(e.message).slice(0,100));return null}}
 async function saveNewestTenders(env,strict=false){
   try{

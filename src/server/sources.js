@@ -8,7 +8,9 @@ function nextNight(minutes=0){const d=new Date();d.setUTCHours(18,31+minutes,0,0
 const stillCurrent=year=>year>=thisYear()||year===thisYear()-1&&todayIST().slice(5,7)==='01';
 // How often each kind of source is asked. Past half of the month's budget nothing changes; past three quarters the pace halves; past nine tenths,
 // once a night is enough (see budgetState).
-const HOUR=3600000,PACE={go:3*HOUR,extraordinary:6*HOUR,ordinary:6*HOUR,newest:2*HOUR,awards:6*HOUR,soonest:2*HOUR,watch:6*HOUR,cancelled:2*HOUR,awarded:6*HOUR};
+const HOUR=3600000,PACE={go:3*HOUR,extraordinary:6*HOUR,ordinary:6*HOUR,newest:2*HOUR,awards:6*HOUR,soonest:2*HOUR,watch:12*HOUR,cancelled:2*HOUR,awarded:6*HOUR};
+// The tender archive runs on one self-funded server and asks for no sustained heavy use (api.reclaimchennai.city/docs): about 800 requests a day in all,
+// as before, so only the tenders closing soonest are compared every two hours.
 // Lists of the running year are also asked just after midnight, when the portal answers best.
 const soon=(kind,level=0)=>level>=3?nextNight(15):[later(PACE[kind]*(level===2?2:1)),nextNight(kind==='go'?0:15)].sort()[0];
 const nextDue=(year,kind='go',level=0)=>stillCurrent(year)?soon(kind,level):year===thisYear()-1?later(7*DAY):later(30*DAY);

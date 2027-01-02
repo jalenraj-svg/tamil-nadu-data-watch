@@ -105,7 +105,7 @@ async function browse(){
   // An old or mistyped address can point past the last page.
   if(!shown.length&&page>0&&resultTotal>0&&!d.more&&!d.partial&&page*pageSize>=resultTotal){page=Math.ceil(resultTotal/pageSize)-1;history.replaceState(entry,'',listUrl(view));return browse()}
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
-  $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
+  $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every day.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. தினமும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
   if(shown.length)$('#records').insertAdjacentHTML('beforeend',nearHtml()+deepButton());
   if(view==='tenders')$('#records').insertAdjacentHTML('beforeend',documentButton());
   const last=Math.max(page+1,Math.ceil(resultTotal/pageSize));
