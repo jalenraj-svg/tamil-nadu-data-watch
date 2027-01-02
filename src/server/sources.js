@@ -22,7 +22,7 @@ async function seedJobs(env){
   for(let g=y;g>=GAZETTE_FIRST_YEAR;g--)for(const k of ['extraordinary','ordinary'])rows.push([k+':'+g,k,null,null,g,g===y?0:1,now]);
   // The 2,000 tenders closing soonest come first. The others take turns with the older orders: a changed deadline is noticed only once a tender is known.
   for(let p=0;p<WATCH_PAGES;p++)rows.push(['watch:'+p,'watch',String(p),null,null,p<20?0:1,now]);
-  rows.push(['newest:tenders','newest','tenders',null,null,0,now],['awards:recent','awards','recent',null,null,0,now]);
+  rows.push(['newest:tenders','newest','tenders',null,null,0,now],['awards:recent','awards','recent',null,null,0,now],['editorial','editorial',null,null,null,0,now]);
   for(const s of Object.keys(SITES))rows.push(['site:'+s,'site',s,null,null,1,now]);
   rows.push(['plan','plan',null,null,null,4,now]);
   for(const o of Object.keys(OUTCOMES))rows.push(['outcome:'+o,'outcome',o,null,null,2,now]);
