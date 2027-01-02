@@ -6,6 +6,8 @@ const PARTIES={tvk:['TVK','தவெக (TVK)'],dmk:['DMK','திமுக (DMK
 function inOffice(date){const d=String(date||'').slice(0,10);if(!/^\d{4}-\d{2}-\d{2}$/.test(d))return null;const t=TERMS.findLast(x=>x.from<=d);if(!t)return null;return t.from===d&&t!==TERMS[0]?{change:true,term:t}:{term:t}}
 const termYears=t=>t.from.slice(0,4)+'–'+(t.next?t.next.slice(0,4):'');
 const termName=(t,ta,years=true)=>PARTIES[t.party][ta?1:0]+(years?' '+termYears(t):'');
+// The list and the document itself can carry different dates. When these fall under different governments, neither is named.
+const officeUnsure=r=>{const d=r.verification?.documentDate;return !!d&&d!==r.date&&inOffice(d)?.term!==inOffice(r.date)?.term};
 const officeText=(date,ta,years=false)=>{const o=inOffice(date);return !o?(ta?'உறுதிப்படுத்தப்படவில்லை':'Not established'):o.change?(ta?'ஆட்சி மாறிய நாள்':'Day the government changed'):termName(o.term,ta,years)};
 // "dmk" means every DMK term; "dmk-2021" one term. Ends exclude the changeover day itself.
 const nextDay=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*86400000).toISOString().slice(0,10);
@@ -495,16 +497,16 @@ function infographic(r,ta=false,art=''){
 // Districts as official subjects write them: the name first, then the usual English spelling, other spellings and former names, and Tamil word beginnings.
 // "Madras" alone is left out because it mostly means the High Court or an old Act.
 const DISTRICTS=`Ariyalur|ariyalur|அரியலூர
-Chengalpattu|chengalpattu|chengalpet|chengalpat|chingleput|செங்கல்பட்ட
+Chengalpattu|chengalpattu|chenglepet|chengalpet|chengalpat|chingleput|செங்கல்பட்ட
 Chennai|chennai|madras city|corporation of madras|madras corporation|சென்னை
 Coimbatore|coimbatore|kovai|கோயம்புத்தூர|கோயமுத்தூர|கோவை
 Cuddalore|cuddalore|south arcot|கடலூர
 Dharmapuri|dharmapuri|தர்மபுரி|தருமபுரி
-Dindigul|dindigul|dindugal|dindugul|திண்டுக்கல
+Dindigul|dindigul|dindukal|dindugal|dindugul|திண்டுக்கல
 Erode|erode|periyar district|ஈரோடு|ஈரோட்ட
 Kallakurichi|kallakurichi|kallakkurichi|கள்ளக்குறிச்சி
 Kancheepuram|kancheepuram|kanchipuram|kanchepuram|காஞ்சிபுர|காஞ்சீபுர
-Kanniyakumari|kanniyakumari|kanyakumari|kanniakumari|கன்னியாகுமரி
+Kanniyakumari|kanniyakumari|kanyakumari|kannyakumari|kanniakumari|கன்னியாகுமரி
 Karur|karur|கரூர
 Krishnagiri|krishnagiri|கிருஷ்ணகிரி
 Madurai|madurai|மதுரை
@@ -537,10 +539,10 @@ const placeSlug=n=>String(n).toLowerCase().replace(/^the /,'').replace(/[^a-z]+/
 // District names in a text, in the order in which they stand there. A road named after a town ("Salem main road") is not a place.
 const LATIN=DISTRICTS.map(d=>[d[0],new RegExp('(?<![a-z])(?:'+d.slice(1).filter(s=>/^[a-z]/.test(s)).join('|')+')(?![a-z])(?!\\s+(?:main\\s+)?(?:road|rd|salai|highway|bypass)\\b)','gi')]);
 const placesIn=s=>LATIN.flatMap(([n,re])=>[...String(s||'').replace(/chinna salem/gi,'').matchAll(re)].map(m=>[m.index,n])).sort((a,b)=>a[0]-b[0]).map(x=>x[1]);
-// Is a tender of this district? The office that invited it decides, from the smallest unit up. Zones, regions, circles and Joint Commissioner
-// offices cover several districts and decide nothing. Only when no office names a district does the place of work or the title count, and then only if it names this one alone.
+// Is a tender of this district? The office that invited it decides, from the smallest unit up. Zones, regions, circles, head offices, Chief Engineers and Joint
+// Commissioners cover several districts and decide nothing. Only when no office names a district does the place of work or the title count, and then only if it names this one alone.
 function ofDistrict(t,name){
-  for(const o of [...(t.organisation_path||[])].reverse()){if(/\b(zone|region|circle|division|joint commissioner)\b/i.test(o))continue;const at=placesIn(o).at(-1);if(at)return at===name}
+  for(const o of [...(t.organisation_path||[])].reverse()){if(/\b(zone|region|circle|division|joint commissioner|chief engineer|head office|housing unit|tahdco|gcc)\b|^CE-/i.test(o))continue;const at=placesIn(o).at(-1);if(at)return at===name}
   const at=new Set(placesIn((t.location||'')+' | '+(t.title||'')));return at.size===1&&at.has(name)}
 // The three tender lists of a district page. The server prepares exactly these ahead of time.
 const PLACE_LISTS={soon:'status=live&sort=closing_asc&limit=50',new:'status=live&limit=50',awards:'status=awarded&recent=1&limit=10'};

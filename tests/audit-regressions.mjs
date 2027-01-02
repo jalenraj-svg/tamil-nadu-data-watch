@@ -291,3 +291,8 @@ assert.equal(w.cleanGO({title:'Rs. 2 crore 50 lakh 25 thousand'}).amount,2502500
 for(const title of ['Rs. 2 crore 50 lakh and 25,000','Rs. 1 lakh 5 hundred','Rs. 2 trillion','ரூ. 2 கோடி 15 ஆயிரம்'])
   assert.equal(w.cleanGO({title}).amount,undefined,title);
 console.log('Tender audit regressions passed');
+{ // A file about something else is not counted as verified, even when every word of the subject occurs in it.
+  const was=await compared();assert.equal(was.official,1);
+  await env.DB.prepare("UPDATE records SET title='Construction of vaccine storage building at Tiruchirappalli regional centre',extra=json_set(extra,'$.story',json(?)) WHERE id='go-17'").bind(JSON.stringify({title:['Modern kitchen equipment for seven hostel institutions','அ'],points:[],numbers:[],tables:[]})).run();
+  const c=await compared();assert.equal(c.conflict,was.conflict+1);assert.equal(c.official,0);
+}

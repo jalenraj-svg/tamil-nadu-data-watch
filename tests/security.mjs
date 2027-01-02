@@ -41,7 +41,8 @@ assert.equal((await send(good,{})).status,403);assert.equal((await send(good,{or
 let pulled=0;const endless=new ReadableStream({pull(c){pulled++;c.enqueue(new Uint8Array(4000))}});assert.equal((await get('/api/corrections',{method:'POST',headers:{origin:site},body:endless,duplex:'half'})).status,413);assert.ok(pulled<10,'an endless body is cut off');
 for(const x of ['','null','5','"a"','{','[]','{"record":{},"description":[]}'])assert.equal((await send(x)).status,400,x);
 r=await send(good);assert.equal(r.status,201);assert.equal(r.headers.get('cache-control'),'no-store');
-for(let i=0;i<29;i++)await send(good);assert.equal((await send(good)).status,429);
+{const one={origin:site,'cf-connecting-ip':'198.51.100.7'};for(let i=0;i<6;i++)assert.equal((await send(good,one)).status,201);assert.equal((await send(good,one)).status,429,'one address cannot use up the limit that everyone shares');}
+for(let i=0;i<23;i++)await send(good);assert.equal((await send(good)).status,429);
 // What may be kept: records and deadlines for some minutes; errors and missing pages not at all.
 route=()=>new Response('',{status:500});for(const [p,c] of [['/api/records?group=orders','public, max-age=300'],['/api/record/r1','public, max-age=300'],['/api/deadlines','public, max-age=300'],['/api/record/none','no-store'],['/record/none','no-store'],['/api/tender/T1','no-store'],['/api/tenders?q=zzz','no-store']])assert.equal((await get(p)).headers.get('cache-control'),c,p);
 globalThis.fetch=realFetch;console.error=realError;console.log('Security checks passed');

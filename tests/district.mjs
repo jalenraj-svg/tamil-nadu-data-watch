@@ -15,6 +15,10 @@ vm.runInContext('const PAGE=\'<title>x</title><meta name="description" content="
     [T([dtp,'Dharmapuri Zone','Uthangarai Town Panchayat, Krishnagiri'],'storm water drain at salem main road'),'Salem',0],[T(['RD','Salem,RD,TN','ATHUR, SALEM,RD,TN']),'Salem',1],[T(['TNEB Limited','TANGEDCO','CE-Distribution-Erode - TANGEDCO','SE-Salem - TANGEDCO']),'Salem',1],[T(['TNEB Limited','TANGEDCO','CE-Distribution-Erode - TANGEDCO','SE-Salem - TANGEDCO']),'Erode',0],
     [T(['PWD','Buildings (C and M) Circle, Coimbatore'],'x','SOLUR'),'Coimbatore',0],[T(['PWD','Buildings Circle, Coimbatore'],'School building at Nilgiris'),'The Nilgiris',1],[T(['PWD'],'Road from Salem to Erode'),'Salem',0],[T(['PWD'],'Repair of salem main road'),'Salem',0],[T([],'Chinna Salem block office'),'Salem',0],[T(),'Salem',0],[T([dtp,'Thiruppathur Town Panchayat, Sivagangai']),'Tirupathur',0],[T(['RD','The Nilgiris,RD,TN','UTHAGAMANDALAM - VP, THE NILGIRIS,RD,TN']),'The Nilgiris',1]])
     assert.equal(+t.ofDistrict(x,name),want,name+': '+JSON.stringify(x));
+  // Offices that serve several districts decide nothing; the place of work does.
+  assert.equal(t.ofDistrict(T(['TNEB Limited','TANGEDCO','CE-Distribution-Tirunelveli'],'Works at Kanyakumari'),'Kanniyakumari'),true);
+  assert.equal(t.ofDistrict(T(['Tamil Nadu Civil Supplies Corporation','Head Office - Chennai'],'Godown at Salem'),'Chennai'),false);
+  assert.equal(t.ofDistrict(T(['TNEB Limited','CE-Distribution-Erode - TANGEDCO','SE-Distribution-Salem']),'Salem'),true);
   assert.equal(t.DISTRICTS.length,38);const slugs=t.DISTRICTS.map(d=>t.placeSlug(d[0]));assert.equal(new Set(slugs).size,38);for(const [i,s] of slugs.entries()){assert.ok(/^[a-z]+$/.test(s));assert.equal(t.placeOf(s),t.DISTRICTS[i][0])}assert.equal(t.placeOf('mumbai'),null);
 }
 { const none={bind:()=>none,first:async()=>({m:1}),all:async()=>({results:[]}),run:async()=>({meta:{}})},env={DB:{prepare:()=>none,batch:async a=>a.map(()=>({results:[]}))}},get=p=>c.w.fetch(new Request('https://site.test'+p),env,{waitUntil(){}});

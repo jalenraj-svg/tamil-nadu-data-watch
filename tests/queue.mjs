@@ -154,7 +154,7 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   }
   const done=jobState();
   assert.ok(done.due>'2030');
-  assert.equal(JSON.parse(done.note).amountRules,4,'the new parser revision is recorded only on completion');
+  assert.equal(JSON.parse(done.note).amountRules,5,'the new parser revision is recorded only on completion');
   await seedJobs(env);
   assert.deepEqual(jobState(),done,'nightly setup leaves the completed pass alone');
 }

@@ -90,3 +90,7 @@ assert.ok(writes>0);assert.equal(facts(),was,'official facts are untouched');ass
 assert.equal(get('o1','amount'),877400000);assert.equal(get('o2','kind'),'go');assert.equal(get('o2','ukey'),'law|ms-166-2024|2024-01-01');assert.equal(get('o4','same_as'),'o3');assert.equal(get('o3','same_as'),null);assert.equal(get('o5','same_as'),'o6','the full date stays');assert.equal(get('g1','go_key'),'ms-4-2024');assert.equal(get('g2','go_key'),'ms-74-2024','a shortened citation keeps its key');
 at=0;done=false;writes=0;while(!done){const r=await f.recheckRecords(env,at,4);at=r.next;done=r.done;writes+=r.writes}assert.equal(writes,0,'repeating the repair writes nothing');
 console.log('Accuracy checks passed');
+// An old figure and its replacement: neither is the amount of the order. A following count of people is not a new figure.
+for(const title of ['Monthly pension of Rs.500/- - enhanced to Rs.750/- per month - Orders issued.','Financial Assistance from Rs.15,000/- to 50,000/- and income limit from Rs.24,000/- to Rs.48,000/- - Orders issued.','Maximum subsidy Rs.75,000/- to 1,25,000/- under the programme','Ceiling limit from Rs.1.00 lakh to 2.00lakh – Orders'])assert.equal(read(title),'many',title);
+assert.equal(read('Share Capital Assistance of Rs.2,500/- each to 1,000 women members'),2500);assert.equal(read('Grant of Rs.5,00,000/- to 12 schools'),500000);
+assert.equal(read('Enhancement of allowance from Rs.1000/- to Rs.1500/- per month – sanction of funds Rs.1,29,78,000/- - Orders'),12978000);
