@@ -10,10 +10,9 @@ on:
   workflow_dispatch:
   push:
     branches: [main]
-    paths: ["scripts/read-documents.mjs", "scripts/check-documents.mjs", "scripts/headings.mjs", "scripts/check-gazette.mjs", "scripts/read-texts.mjs", "scripts/merge-checks.mjs", "scripts/publish-tested.sh", ".github/workflows/documents.yml"]
+    paths: ["scripts/read-documents.mjs", "scripts/check-documents.mjs", "scripts/headings.mjs", "scripts/check-gazette.mjs", "scripts/read-texts.mjs", "scripts/merge-checks.mjs", ".github/workflows/documents.yml"]
 permissions:
-  contents: write
-  actions: write # starts the checks that main requires
+  contents: read # it only collects; .github/workflows/publish.yml publishes
 concurrency: documents
 jobs:
   read:
@@ -54,13 +53,11 @@ jobs:
       # Texts for the infographics: the documents read above, and files older than ten days go.
       - run: node scripts/read-texts.mjs
       # At most one commit a run; also when only kept comparisons are waiting. If main is too busy, they go out with the next run.
-      - name: Save new text
+      - name: Hand over what changed
         run: |
+          mkdir -p "$RUNNER_TEMP/nightly"
           git add data/documents public/read
           [ ! -d public/checks ] || git add public/checks
-          git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Read priority documents and compare records"
-          scripts/publish-tested.sh documents rebase
-        env: { GH_TOKEN: "${{ github.token }}" }
+          git diff --cached --quiet || git diff --cached --binary --full-index > "$RUNNER_TEMP/nightly/changes.patch"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: nightly, path: "${{ runner.temp }}/nightly/changes.patch", if-no-files-found: ignore, retention-days: 14 }
