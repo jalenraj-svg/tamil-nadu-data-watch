@@ -49,6 +49,17 @@ def main():
                 check(page.locator('#records mark').count() > 0, name + ': the searched word is not marked')
                 check(page.locator('.near .chip').count() >= 3, name + ': no related searches')
                 page.click('#saveSearch')
+                # Nothing of the page lies over the header or the open menu, also after scrolling.
+                page.evaluate("window.scrollTo({top: 700, behavior: 'instant'})")
+                page.wait_for_timeout(200)
+                over = "sel => { const t = document.querySelector(sel).getBoundingClientRect(), out = []; for (let y = t.top + 4; y < Math.min(t.bottom, innerHeight) - 4; y += 12) for (const x of [t.left + 12, (t.left + t.right) / 2, t.right - 12]) { const e = document.elementFromPoint(x, y); if (e && !e.closest('.top,#toast')) out.push(e.id || e.className || e.tagName) } return [...new Set(out)].join(', ') }"
+                check(page.evaluate(over, '.top') == '', name + ': something lies over the header: ' + page.evaluate(over, '.top'))
+                if page.locator('#menu').is_visible():
+                    page.click('#menu')
+                    page.wait_for_timeout(350)
+                    check(page.evaluate(over, '#nav') == '', name + ': something lies over the menu: ' + page.evaluate(over, '#nav'))
+                    page.keyboard.press('Escape')
+                page.evaluate("window.scrollTo({top: 0, behavior: 'instant'})")
                 # A preview without leaving the list, then saving from it.
                 before = len(sent)
                 page.locator('#records [data-preview]').first.click()

@@ -161,7 +161,7 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 .minepick{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0}.minepick select,.minepick input,.minepart select{min-height:42px;max-width:100%;padding:8px 10px;border:1px solid #b8c8bf;border-radius:8px;background:#fff}.follow{border-top:1px solid var(--border);padding:6px 0}.follow summary{cursor:pointer;min-height:40px;padding:8px 0;font-weight:650}.tick{display:inline-flex;gap:8px;align-items:center;min-height:36px}.tick input{width:20px;height:20px}
 .compare .differs td{background:#fff7dc}.compare td{overflow-wrap:anywhere;min-width:130px}
 .lowdata .stat-art,.lowdata .topic,.lowdata .heroaside,.lowdata .placeart,.lowdata .detail-board{display:none}
-@media(max-width:680px){#browse .searchbar{position:sticky;top:0;z-index:20;background:var(--paper)}.listtools button,.recordtools button{flex:1 1 auto}}
+@media(max-width:680px){.listtools button,.recordtools button{flex:1 1 auto}}
 @media print{header,footer,.crumbs,.recordtools,.sharebuttons,.totop,.offline,#toast,aside,.sourcebanner,#reportRecord{display:none!important}.detailgrid{display:block!important}.panel{break-inside:avoid;border:1px solid #bbb;box-shadow:none}body{background:#fff;color:#000}a[href^="http"]:after{content:" (" attr(href) ")";font-size:11px;word-break:break-all}}
 .mineclear{text-align:center;margin:18px 0 4px}.mineclear button{font-size:13px;min-height:40px}
 /* Search filters. They open with the search button; the first few show, the rest are folded. */
