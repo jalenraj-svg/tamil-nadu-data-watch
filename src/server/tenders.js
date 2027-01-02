@@ -91,23 +91,24 @@ async function newestPage(p,timeout){
 // The unfiltered award list means recent tenders. In the whole archive, many of the latest closing dates belong to tenders
 // published years ago, which look like source errors, and that query can take over a minute. Any search or filter covers everything.
 async function saveRecentAwards(env,timeout=45000){const old=await readCache(env,'awards_recent'),known=new Map((old?.data?.results||[]).filter(r=>r.award_winner&&r.award_amount!=null).map(r=>[r.tender_id,r]));const data=await tenderList(new URLSearchParams({status:'awarded',sort:'closing_desc',limit:SAVED_AWARDS,offset:0,published_from:daysAgo(RECENT_DAYS)}),timeout,known);if(!data.results.length)throw Error('Empty award list');const updated=await writeCache(env,'awards_recent',{count:data.count,results:data.results,positions:data.positions,rawLength:data.rawLength});return {success:true,status:'synced',updated,count:data.results.length,detailsUnavailable:data.results.filter(r=>r.award_detail_unavailable).length}}
-// Runs every three hours: retries a missed copy and fills in winners beyond the lookup limit.
-async function topUpAwards(env){const old=await readCache(env,'awards_recent');if(!old||Date.now()-Date.parse(old.updated)>20*3600000||old.data.results.some(r=>r.award_detail_unavailable))try{await saveRecentAwards(env,120000)}catch(e){console.error('Awards copy',e.message)}}
+// True while the archive does not answer, or the month's budget asks for less: work that only prepares copies then waits.
+async function archiveRests(env){const s=(await readCache(env,'writes'))?.data;return s?.rest?.archive?.until>new Date().toISOString()||s?.level>=2}
 // The tender lists of the 38 district pages are prepared ahead, one list every second minute, so that a page opens at once and the archive is
 // asked slowly. A full round takes under four hours; searchTenders answers from these copies and renews an old one after answering.
 async function preparePlace(env,minute=Math.floor(Date.now()/60000)){
+  if(await archiveRests(env))return null;
   const kinds=Object.keys(PLACE_LISTS),i=Math.floor(minute/2)%(DISTRICTS.length*kinds.length),name=DISTRICTS[i%DISTRICTS.length][0],kind=kinds[Math.floor(i/DISTRICTS.length)],p=safeTenderParams(new URL('https://x/?'+placeQuery(kind,name)));
   try{const d=await tenderList(p);if(d.results.some(r=>r.award_detail_unavailable))return null;await saveSearch(env,searchKey(p),d);return name+' '+kind}catch(e){console.error('District list',name,kind,str(e.message).slice(0,100));return null}}
-async function saveNewestTenders(env){
+async function saveNewestTenders(env,strict=false){
   try{
     const p=safeTenderParams(new URL('https://x/?limit=20&offset=0')),d=await tenderList(p);
     if(d.results.length){await writeCache(env,'tenders',d);await saveSearch(env,searchKey(p),d)}
-  }catch(e){console.error('Tender copy',e.message)}
+  }catch(e){if(strict)throw e;console.error('Tender copy',e.message)}
 }
 async function saveSearch(env,key,data){try{await writeCache(env,key,data);await env.DB.prepare("DELETE FROM source_cache WHERE name LIKE 'search:%' AND name NOT IN (SELECT name FROM source_cache WHERE name LIKE 'search:%' ORDER BY updated_at DESC LIMIT 450)").run()}catch{}}
 const searchKey=p=>{const k=new URLSearchParams(p);if(k.get('status')!=='awarded'&&k.get('published_to')===todayIST())k.delete('published_to');k.sort();return 'search:v4:'+k};
 // The searches offered on the front page are prepared every three hours, one at a time.
-async function prepareSearches(env){for(const q of ['road','water','school'])for(const more of ['limit=5','limit=20','limit=5&status=awarded']){const p=safeTenderParams(new URL('https://x/?offset=0&q='+q+'&'+more)),old=await readCache(env,searchKey(p));if(old&&Date.now()-Date.parse(old.updated)<5*3600000)continue;
+async function prepareSearches(env){if(await archiveRests(env))return;for(const q of ['road','water','school'])for(const more of ['limit=5','limit=20','limit=5&status=awarded']){const p=safeTenderParams(new URL('https://x/?offset=0&q='+q+'&'+more)),old=await readCache(env,searchKey(p));if(old&&Date.now()-Date.parse(old.updated)<5*3600000)continue;
   try{const d=await tenderList(p,100000);await saveSearch(env,searchKey(p),d)}catch(e){console.error('Prepared search',q,e.message)}}}
 // Awards whose value does not fit the tender's own other figures (scripts/awards-quality.mjs, refreshed weekly). Such a value is never used as
 // the award value: it moves to award_doubt, as printed, with the reason, and nothing is corrected. Saved copies keep what the archive said,

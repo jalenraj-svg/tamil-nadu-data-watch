@@ -73,9 +73,17 @@ function sourceNote(view,d){
   if(d.partial)parts.push(tr('Only part of the archive could be checked. Continue with Next.','காப்பகத்தின் ஒரு பகுதியை மட்டுமே சரிபார்க்க முடிந்தது. அடுத்து என்பதைத் தேர்ந்தெடுக்கவும்.'));
   if(d.left_out)parts.push(tr('Duplicates or records with unreliable publication dates were omitted. Try searching by tender number.','நகல் பதிவுகள் அல்லது நம்பகமற்ற வெளியீட்டுத் தேதிகளைக் கொண்ட பதிவுகள் நீக்கப்பட்டுள்ளன. ஒப்பந்தப்புள்ளி எண் கொண்டு தேடவும்.'));
   if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஏலக் கடைசித் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
+// When the lists behind this page were last asked, and how often that happens. Shown only when it is known.
+let freshAt=0,freshData=null;
+const FRESH_OF={gos:'orders',gazette:'gazette',tenders:'tenders',awards:'awards',deadlines:'deadlines'};
+async function loadFresh(){if(!freshData||Date.now()-freshAt>300000){freshData=await api('/api/freshness');freshAt=Date.now()}return freshData}
+const everyText=h=>tr('checked every '+h+' hours',h+' மணி நேரத்திற்கு ஒருமுறை சரிபார்க்கப்படுகிறது'),lateText=()=>tr('the source is slow or not answering now, so the last good copy is shown','ஆதாரத் தளம் இப்போது தாமதமாகிறது அல்லது பதிலளிக்கவில்லை; கடைசியாகக் கிடைத்த சரியான நகல் காட்டப்படுகிறது');
+async function freshLine(view){const box=$('#freshLine');box.hidden=true;const key=FRESH_OF[view];if(!key)return;let s;try{s=(await loadFresh()).sources.find(x=>x.key===key)}catch{return}
+  if(!s?.checked||currentPage!==view)return;
+  box.textContent=[tr('Source last checked ','ஆதாரம் கடைசியாகச் சரிபார்த்தது ')+savedAt(s.checked),...(s.changed?[tr('last new or changed record ','கடைசியாகப் புதிய அல்லது மாறிய பதிவு ')+savedAt(s.changed)]:[]),s.state==='ok'?everyText(s.every):lateText()].join(' · ');box.hidden=false}
 let cursors={},cursorFor='';
 async function browse(){
-  const seq=++sequence,view=currentPage,kept=keptList(view);digestRows();resultTotal=0;
+  const seq=++sequence,view=currentPage,kept=keptList(view);freshLine(view);digestRows();resultTotal=0;
   if(kept){syncMore(false);syncSearch(false);syncListTools();filterNote(view);({pageSize,resultTotal,cursorFor}=kept);cursors={...kept.cursors};digestRows(kept.shown);kept.shown.forEach(remembered);$('#records').innerHTML=kept.records;$('#resultCount').innerHTML=kept.count;$('#resultState').innerHTML=kept.state;$('#pagination').innerHTML=kept.pages;return}
   pageSize=view==='awards'||view==='tenders'&&$('#status').value==='awarded'?10:20;
   syncMore(false);syncSearch(false);syncListTools();filterNote(view);if(view==='all')return browseAll(seq);
