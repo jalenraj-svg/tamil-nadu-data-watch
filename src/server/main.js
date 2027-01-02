@@ -34,5 +34,5 @@ export default {async scheduled(event,env,ctx){
   }
   if(u.pathname==='/favicon.ico')return new Response(null,{status:204});
   if(u.pathname!=='/'&&u.pathname!=='/index.html')return new Response('<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Page not found · Tamil Nadu Data Watch</title><main><h1>Page not found</h1><p lang="ta">பக்கம் கிடைக்கவில்லை.</p><p><a href="/">Go to the home page · <span lang="ta">முகப்புக்குச் செல்ல</span></a></p></main></html>',{status:404,headers:{...PAGE_HEADERS,'cache-control':'public, max-age=300'}});
-  return new Response(PAGE,{headers:{...PAGE_HEADERS,'cache-control':'public, max-age=300'}});
+  return new Response(viewPage(u),{headers:{...PAGE_HEADERS,'cache-control':'public, max-age=300'}});
 }catch(e){if(e instanceof BadRequest)return json({error:e.message},400);console.error(u.pathname,str(e.message).slice(0,300));return json({error:'Service temporarily unavailable'},503)}}}

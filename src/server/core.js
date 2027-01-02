@@ -7,7 +7,7 @@ const SEARCH_TIMEOUT=25000, SLOW_SEARCH=48000, RECENT_MONTHS=3, DETAIL_TIMEOUT=6
 const jsonHeaders=seconds=>({'content-type':'application/json; charset=utf-8','cache-control':seconds?'public, max-age='+seconds:'no-store','x-content-type-options':'nosniff'});
 const json=(body,status=200,seconds=0)=>new Response(JSON.stringify(body),{status,headers:jsonHeaders(status===200?seconds:0)});
 // The site's own files only. Styles may be inline (bar widths, drawings); scripts may not, so text from a record can never run as one.
-const PAGE_HEADERS={'content-type':'text/html; charset=utf-8','x-content-type-options':'nosniff','referrer-policy':'strict-origin-when-cross-origin','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",'permissions-policy':'camera=(), geolocation=(), microphone=(), payment=()'};
+const PAGE_HEADERS={'content-type':'text/html; charset=utf-8','x-content-type-options':'nosniff','strict-transport-security':'max-age=31536000','referrer-policy':'strict-origin-when-cross-origin','content-security-policy':"default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src 'self'; font-src 'self'; manifest-src 'self'; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",'permissions-policy':'camera=(), geolocation=(), microphone=(), payment=()'};
 class BadRequest extends Error{}
 // An address that is not valid percent-encoding is the visitor's mistake, not a failure of the site.
 const decodePath=s=>{try{return decodeURIComponent(s)}catch{throw new BadRequest('Invalid address')}};
