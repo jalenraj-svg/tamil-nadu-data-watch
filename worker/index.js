@@ -592,8 +592,8 @@ const daysAgo=n=>new Date(Date.now()+19800000-n*86400000).toISOString().slice(0,
 // How much of the Cloudflare plan this site uses, counted here because a Worker cannot ask for its own bill. One row called "usage" holds the month.
 // The plan's monthly amounts are included in its fixed price. The site's own budget is half of each, so that nothing is ever charged beyond it.
 const INCLUDED={requests:1e7,cpu:3e7,read:25e9,written:5e7,storage:5e9},BUDGET=Object.fromEntries(Object.entries(INCLUDED).map(([k,v])=>[k,v/2]));
-// Processor time cannot be measured from inside. The busiest day so far came to 33 ms for each request; ordinary days to about 5.
-const CPU_EACH=35,LEVELS=[.5,.75,.9],usageTally={requests:0,read:0,written:0,flushing:0};
+// Processor time cannot be measured from inside. Cloudflare's own figures for 2 January 2027, with this schedule, came to 4.8 ms for each request.
+const CPU_EACH=15,LEVELS=[.5,.75,.9],usageTally={requests:0,read:0,written:0,flushing:0};
 const monthIST=()=>todayIST().slice(0,7);
 function counted(r){for(const x of Array.isArray(r)?r:[r]){usageTally.read+=x?.meta?.rows_read||0;usageTally.written+=x?.meta?.rows_written||0}return r}
 // The same database, with every answer's row counts added to the tally.
@@ -2289,7 +2289,7 @@ async function buildCoverage(env,working=false,fresh=false){
 // When each kind of source was last asked, when something new or changed last came in, and whether it answers now. Read live, not from the prepared counts.
 async function freshness(env){
   const from=daysAgo(75),[jobs,o,g,t,u]=(await env.DB.batch([
-    env.DB.prepare("SELECT name,kind,part,year,done_at,error,due FROM jobs WHERE kind IN ('newest','awards','outcome') OR kind='watch' AND CAST(part AS INTEGER)<"+SOONEST_PAGES+" OR kind IN ('go','extraordinary','ordinary') AND year>="+(thisYear()-1)),
+    env.DB.prepare("SELECT name,kind,part,year,done_at,error,due FROM jobs WHERE kind IN ('newest','awards') OR kind='watch' AND CAST(part AS INTEGER)<"+SOONEST_PAGES+" OR kind IN ('go','extraordinary','ordinary') AND year>="+(thisYear()-1)),
     env.DB.prepare("SELECT max(max(added_at),coalesce(max(changed_at),'')) m FROM records WHERE grp='o' AND date>=?1").bind(from),env.DB.prepare("SELECT max(max(added_at),coalesce(max(changed_at),'')) m FROM records WHERE grp='g' AND date>=?1").bind(from),
     env.DB.prepare('SELECT max(changed_at) m FROM tender_watch WHERE changed_at IS NOT NULL'),env.DB.prepare("SELECT name,body,updated_at FROM source_cache WHERE name IN ('usage','writes')")])).map(r=>r.results),
     row=n=>{try{return JSON.parse(u.find(x=>x.name===n).body)}catch{return null}},state=row('writes'),usage=budgetState(row('usage'),state?.size||0),now=Date.now();
@@ -2298,7 +2298,7 @@ async function freshness(env){
   const year=j=>stillCurrent(j.year);
   return {now:new Date(now).toISOString(),level:usage.level,percent:usage.percent,expected:usage.expected,sources:[
     sum('orders',PACE.go,j=>j.kind==='go'&&year(j),o[0]?.m),sum('gazette',PACE.ordinary,j=>/ordinary$/.test(j.kind)&&year(j),g[0]?.m),sum('tenders',PACE.newest,j=>j.kind==='newest'),
-    sum('deadlines',PACE.soonest,j=>j.kind==='watch'||j.name==='outcome:cancelled',t[0]?.m),sum('awards',PACE.awards,j=>j.kind==='awards')].filter(Boolean)}}
+    sum('deadlines',PACE.soonest,j=>j.kind==='watch',t[0]?.m),sum('awards',PACE.awards,j=>j.kind==='awards')].filter(Boolean)}}
 async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELECT body,updated_at FROM source_cache WHERE name=?').bind(name).first();if(!row)return json({error:'This page is being prepared. Please try again in a few minutes.'},503);return new Response(row.body.replace(/^\{/,'{"updated":"'+row.updated_at+'",'),{headers:jsonHeaders(seconds)})}
 // The shape the site already uses for a record.
 // New: first seen on the official list in the last 48 hours, and dated in the 30 days before that. Older documents that are collected now are not new.
@@ -2817,13 +2817,14 @@ async function smallBody(req,most){const reader=req.body?.getReader(),parts=[];i
 // A few corrections an hour from one address, before the limit that everyone shares. Kept in memory only; no address is stored.
 const correctors=new Map();
 function mayCorrect(who,now=Date.now()){for(const [k,v] of correctors)if(now-v.at>3600000)correctors.delete(k);if(who==='unknown')return true;const c=correctors.get(who)||{at:now,n:0};if(c.n>=6)return false;c.n++;if(correctors.size<5000||correctors.has(who))correctors.set(who,c);return true}
-export default {async scheduled(event,env,ctx){env=metered(env);usageTally.requests++;
+export default {async scheduled(event,env,ctx){env=metered(env);if(!env.SELF||event.cron==='45 */3 * * *')usageTally.requests++;
+  // A run that hands its work over is counted there, where the count is also saved.
   // Placed near Mumbai through the SELF binding, where the government sites answer reliably.
   const run=(path,local)=>env.SELF?env.SELF.fetch('https://internal/'+path,{method:'POST'}).then(r=>{if(!r.ok)throw Error(path+' failed: '+r.status)}):local();
   if(event.cron==='* * * * *'){ctx.waitUntil(run('queue',()=>runQueue(env)));if(Math.floor(event.scheduledTime/60000)%2===0)ctx.waitUntil(run('place',()=>preparePlace(env)));return}
   if(event.cron==='34 18 * * *')return ctx.waitUntil(run('nightly',()=>nightly(env)));
   ctx.waitUntil((async()=>{await buildCoverage(env);await prepareSearches(env);await saveUsage(env,0)})())
-},async fetch(req,env,ctx){const u=new URL(req.url);env=metered(env);usageTally.requests++;ctx?.waitUntil?.(saveUsage(env));try{
+},async fetch(req,env,ctx){const u=new URL(req.url);env=metered(env);usageTally.requests+=u.hostname==='internal'?2:1;ctx?.waitUntil?.(saveUsage(env));try{
   // Only reachable through the SELF binding: public requests always carry the site's own host name.
   if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):u.pathname==='/place'?json({prepared:await preparePlace(env)}):u.pathname==='/nightly'?json(await nightly(env)):json({error:'Not found'},404);
   if(['/api/gos','/api/gazette','/api/status','/api/refresh'].includes(u.pathname))return json({error:'Replaced by /api/records and /api/coverage.'},410);
