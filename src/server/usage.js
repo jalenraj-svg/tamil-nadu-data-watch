@@ -1,8 +1,8 @@
 // How much of the Cloudflare plan this site uses, counted here because a Worker cannot ask for its own bill. One row called "usage" holds the month.
 // The plan's monthly amounts are included in its fixed price. The site's own budget is half of each, so that nothing is ever charged beyond it.
 const INCLUDED={requests:1e7,cpu:3e7,read:25e9,written:5e7,storage:5e9},BUDGET=Object.fromEntries(Object.entries(INCLUDED).map(([k,v])=>[k,v/2]));
-// Processor time cannot be measured from inside. The busiest day so far came to 33 ms for each request; ordinary days to about 5.
-const CPU_EACH=35,LEVELS=[.5,.75,.9],usageTally={requests:0,read:0,written:0,flushing:0};
+// Processor time cannot be measured from inside. Cloudflare's own figures for 2 January 2027, with this schedule, came to 4.8 ms for each request.
+const CPU_EACH=15,LEVELS=[.5,.75,.9],usageTally={requests:0,read:0,written:0,flushing:0};
 const monthIST=()=>todayIST().slice(0,7);
 function counted(r){for(const x of Array.isArray(r)?r:[r]){usageTally.read+=x?.meta?.rows_read||0;usageTally.written+=x?.meta?.rows_written||0}return r}
 // The same database, with every answer's row counts added to the tally.

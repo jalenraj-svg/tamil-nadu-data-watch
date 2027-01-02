@@ -71,7 +71,7 @@ async function buildCoverage(env,working=false,fresh=false){
 // When each kind of source was last asked, when something new or changed last came in, and whether it answers now. Read live, not from the prepared counts.
 async function freshness(env){
   const from=daysAgo(75),[jobs,o,g,t,u]=(await env.DB.batch([
-    env.DB.prepare("SELECT name,kind,part,year,done_at,error,due FROM jobs WHERE kind IN ('newest','awards','outcome') OR kind='watch' AND CAST(part AS INTEGER)<"+SOONEST_PAGES+" OR kind IN ('go','extraordinary','ordinary') AND year>="+(thisYear()-1)),
+    env.DB.prepare("SELECT name,kind,part,year,done_at,error,due FROM jobs WHERE kind IN ('newest','awards') OR kind='watch' AND CAST(part AS INTEGER)<"+SOONEST_PAGES+" OR kind IN ('go','extraordinary','ordinary') AND year>="+(thisYear()-1)),
     env.DB.prepare("SELECT max(max(added_at),coalesce(max(changed_at),'')) m FROM records WHERE grp='o' AND date>=?1").bind(from),env.DB.prepare("SELECT max(max(added_at),coalesce(max(changed_at),'')) m FROM records WHERE grp='g' AND date>=?1").bind(from),
     env.DB.prepare('SELECT max(changed_at) m FROM tender_watch WHERE changed_at IS NOT NULL'),env.DB.prepare("SELECT name,body,updated_at FROM source_cache WHERE name IN ('usage','writes')")])).map(r=>r.results),
     row=n=>{try{return JSON.parse(u.find(x=>x.name===n).body)}catch{return null}},state=row('writes'),usage=budgetState(row('usage'),state?.size||0),now=Date.now();
@@ -80,7 +80,7 @@ async function freshness(env){
   const year=j=>stillCurrent(j.year);
   return {now:new Date(now).toISOString(),level:usage.level,percent:usage.percent,expected:usage.expected,sources:[
     sum('orders',PACE.go,j=>j.kind==='go'&&year(j),o[0]?.m),sum('gazette',PACE.ordinary,j=>/ordinary$/.test(j.kind)&&year(j),g[0]?.m),sum('tenders',PACE.newest,j=>j.kind==='newest'),
-    sum('deadlines',PACE.soonest,j=>j.kind==='watch'||j.name==='outcome:cancelled',t[0]?.m),sum('awards',PACE.awards,j=>j.kind==='awards')].filter(Boolean)}}
+    sum('deadlines',PACE.soonest,j=>j.kind==='watch',t[0]?.m),sum('awards',PACE.awards,j=>j.kind==='awards')].filter(Boolean)}}
 async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELECT body,updated_at FROM source_cache WHERE name=?').bind(name).first();if(!row)return json({error:'This page is being prepared. Please try again in a few minutes.'},503);return new Response(row.body.replace(/^\{/,'{"updated":"'+row.updated_at+'",'),{headers:jsonHeaders(seconds)})}
 // The shape the site already uses for a record.
 // New: first seen on the official list in the last 48 hours, and dated in the 30 days before that. Older documents that are collected now are not new.
