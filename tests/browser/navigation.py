@@ -10,7 +10,7 @@ from playwright.sync_api import sync_playwright
 
 ROOT = Path(__file__).resolve().parents[2]
 SITE = 'http://127.0.0.1:8897'
-LINK = 'article h3 a[data-record], .recordlist a[data-record], li a[data-record], a[data-record]'
+CHROME = os.environ.get('CHROME', '/usr/bin/google-chrome')
 # Every kind of page that leads to a record.
 STARTS = ['/?view=gos', '/?view=gos&page=3', '/?view=gos&q=school&sector=education', '/?view=gazette&page=2', '/?view=tenders', '/?view=awards', '/?view=documents', '/?view=all&q=road', '/district/salem', '/', '/?view=policies&year=2026']
 SETTLED = "() => !restoring && ![...document.querySelectorAll('#main .skeleton')].some(x => x.offsetParent)"
@@ -70,7 +70,7 @@ def main():
             except OSError:
                 time.sleep(1)
         with sync_playwright() as p:
-            browser = p.chromium.launch(executable_path=os.environ.get('CHROME') or None)
+            browser = p.chromium.launch(executable_path=CHROME, args=['--no-sandbox', '--no-proxy-server'])
             for name, size, touch in (('phone', (390, 844), True), ('desktop', (1280, 900), False)):
                 context = browser.new_context(viewport={'width': size[0], 'height': size[1]}, has_touch=touch, is_mobile=touch)
                 page = context.new_page()
