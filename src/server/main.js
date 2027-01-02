@@ -3,13 +3,13 @@ async function smallBody(req,most){const reader=req.body?.getReader(),parts=[];i
 // A few corrections an hour from one address, before the limit that everyone shares. Kept in memory only; no address is stored.
 const correctors=new Map();
 function mayCorrect(who,now=Date.now()){for(const [k,v] of correctors)if(now-v.at>3600000)correctors.delete(k);if(who==='unknown')return true;const c=correctors.get(who)||{at:now,n:0};if(c.n>=6)return false;c.n++;if(correctors.size<5000||correctors.has(who))correctors.set(who,c);return true}
-export default {async scheduled(event,env,ctx){
+export default {async scheduled(event,env,ctx){env=metered(env);usageTally.requests++;
   // Placed near Mumbai through the SELF binding, where the government sites answer reliably.
   const run=(path,local)=>env.SELF?env.SELF.fetch('https://internal/'+path,{method:'POST'}).then(r=>{if(!r.ok)throw Error(path+' failed: '+r.status)}):local();
   if(event.cron==='* * * * *'){ctx.waitUntil(run('queue',()=>runQueue(env)));if(Math.floor(event.scheduledTime/60000)%2===0)ctx.waitUntil(run('place',()=>preparePlace(env)));return}
   if(event.cron==='34 18 * * *')return ctx.waitUntil(run('nightly',()=>nightly(env)));
-  ctx.waitUntil((async()=>{await topUpAwards(env);await saveNewestTenders(env);await buildCoverage(env);await prepareSearches(env)})())
-},async fetch(req,env,ctx){const u=new URL(req.url);try{
+  ctx.waitUntil((async()=>{await buildCoverage(env);await prepareSearches(env);await saveUsage(env,0)})())
+},async fetch(req,env,ctx){const u=new URL(req.url);env=metered(env);usageTally.requests++;ctx?.waitUntil?.(saveUsage(env));try{
   // Only reachable through the SELF binding: public requests always carry the site's own host name.
   if(u.hostname==='internal')return u.pathname==='/queue'?json({ran:await runQueue(env)}):u.pathname==='/place'?json({prepared:await preparePlace(env)}):u.pathname==='/nightly'?json(await nightly(env)):json({error:'Not found'},404);
   if(['/api/gos','/api/gazette','/api/status','/api/refresh'].includes(u.pathname))return json({error:'Replaced by /api/records and /api/coverage.'},410);

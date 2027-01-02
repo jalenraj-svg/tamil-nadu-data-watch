@@ -69,16 +69,16 @@ const month=new Date(Date.now()+19800000).toISOString().slice(0,7),past=month+'-
   route=()=>Response.json({count:4,results:[1,2,3,4].map(n=>tender(n))});await w.JOBS.watch(env,{part:'0'});
   let calls=[];route=u=>{calls.push(u.searchParams);const s=u.searchParams.get('status'),o=+u.searchParams.get('offset');if(u.searchParams.get('published_from').slice(0,7)!==month)return Response.json({results:[]});
     return Response.json({results:s==='cancelled'?o?[tender(1,{status:s,cancelled_at:past})]:Array.from({length:100},(_,i)=>tender('x'+i,{status:s})):[tender(2,{status:s,closing_at:past,awarded_at:null}),tender(3,{status:'closed'}),tender(4,{status:s,closing_at:past,awarded_at:'2999-01-01'})]})};
-  let j={part:'cancelled',note:null},r=await w.JOBS.outcome(env,j);assert.deepEqual([r.writes,r.note],[0,{month,offset:100}],'tenders that were never watched cost nothing');
+  let j={part:'cancelled',note:null},r=await w.JOBS.outcome(env,j);assert.deepEqual([r.writes,r.note],[0,{month,offset:100,pages:1}],'tenders that were never watched cost nothing');
   r=await w.JOBS.outcome(env,{...j,note:JSON.stringify(r.note)});assert.equal(r.writes,1);assert.deepEqual(row(1),{outcome:'cancelled',outcome_at:past});
-  for(let i=0;i<9&&r.note;i++)r=await w.JOBS.outcome(env,{...j,note:JSON.stringify(r.note)});assert.equal(r.note,null,'a pass ends');assert.ok(r.due>new Date(Date.now()+80000000).toISOString());assert.ok(calls.every(c=>c.get('published_from')>='2026-10-01'&&c.get('published_to')>=c.get('published_from')));
+  for(let i=0;i<9&&r.note;i++)r=await w.JOBS.outcome(env,{...j,note:JSON.stringify(r.note)});assert.equal(r.note,null,'a pass ends');assert.ok(r.due>new Date().toISOString()&&r.due<=new Date(Date.now()+7200000).toISOString(),'cancellations are looked for every two hours');assert.ok(calls.every(c=>c.get('published_from')>='2026-10-01'&&c.get('published_to')>=c.get('published_from')));
   r=await w.JOBS.outcome(env,{part:'awarded'});assert.equal(r.writes,2);assert.deepEqual([row(2),row(3),row(4)],[{outcome:'awarded',outcome_at:null},{outcome:null,outcome_at:null},{outcome:'awarded',outcome_at:null}],'no date, or an impossible one, stays empty');
   assert.equal((await w.JOBS.outcome(env,{part:'awarded'})).writes,0,'a second pass writes nothing');
   route=()=>Response.json({count:1,results:[tender(1)]});assert.equal((await w.JOBS.watch(env,{part:'0'})).writes,1);assert.deepEqual(row(1),{outcome:'relisted',outcome_at:past});assert.equal((await w.JOBS.watch(env,{part:'0'})).writes,0);
   assert.equal(sql.prepare('SELECT count(*) c FROM tender_watch').get().c,4,'nothing is deleted');
   // Through the queue: the place in the list survives from run to run; pages opened earlier with the lowest priority move up once.
   sql.exec("INSERT INTO jobs(name,kind,part,prio,due) VALUES('outcome:cancelled','outcome','cancelled',2,'2000')");route=u=>Response.json({results:u.searchParams.get('offset')==='0'?Array.from({length:100},(_,i)=>tender('y'+i,{status:'cancelled'})):[]});
-  await w.runQueue(env);assert.deepEqual(JSON.parse(sql.prepare("SELECT note n FROM jobs WHERE kind='outcome'").get().n),{month,offset:100});
+  await w.runQueue(env);assert.deepEqual(JSON.parse(sql.prepare("SELECT note n FROM jobs WHERE kind='outcome'").get().n),{month,offset:100,pages:1});
   sql.exec("INSERT INTO jobs(name,kind,part,prio,due) VALUES('watch:50','watch','50',3,'2000')");await w.seedJobs(env);assert.equal(sql.prepare("SELECT max(prio) p FROM jobs WHERE kind='watch'").get().p,1);const n=sql.prepare('SELECT total_changes() c').get().c;await w.seedJobs(env);assert.equal(sql.prepare('SELECT total_changes() c').get().c,n,'opening the same jobs again writes nothing');
 }
 { // The parts of ordinary Gazette issues. Labels, subjects and links as on the official pages of issues 2/2010, 13/2016 and 50/2026.
