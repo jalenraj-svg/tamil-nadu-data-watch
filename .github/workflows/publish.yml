@@ -1,6 +1,7 @@
 name: Publish
 # Publishes what the collectors and the picture check hand over. This is the only workflow that may write, and it runs no code from a branch:
-# it always uses the files on main. Rules: scripts/publish-guard.mjs. Switch: the repository variable AUTO_PUBLISH ("on").
+# it always uses the files on main. Rules: scripts/publish-guard.mjs.
+# Switch: the owner's issue with the label "publishing-switch". Close it to stop everything, also what is waiting; open it again to go on.
 on:
   workflow_run:
     workflows: [Documents, District notices, Parliament questions, Tenders, World Bank contracts, Images]
@@ -8,6 +9,8 @@ on:
 permissions:
   contents: write # the auto/ branch and the merge; the protection of main applies to it like to everyone
   actions: read # the file handed over by the collector
+  checks: read # the results of test and browser for the exact commit
+  issues: read # the switch
 jobs:
   publish:
     # Only from this repository: a collector that ran on main, or a picture branch that passed its check.
@@ -18,7 +21,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 120
     environment: nightly-publish # holds the App's key; only main may use it
-    concurrency: { group: "publish-${{ github.event.workflow_run.name }}", cancel-in-progress: false }
+    concurrency: { group: nightly-publish, cancel-in-progress: false, queue: max } # one at a time, in turn; a waiting one is not dropped
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with: { fetch-depth: 0, ref: main }
@@ -35,7 +38,7 @@ jobs:
           gh run download "$RUN" --name nightly --dir "$dir"; [ -s "$dir/changes.patch" ] && [ ! -L "$dir/changes.patch" ]
           echo "how=patch" >> "$GITHUB_OUTPUT"; echo "what=$dir/changes.patch" >> "$GITHUB_OUTPUT"
       - id: app
-        if: steps.what.outputs.how && vars.AUTO_PUBLISH == 'on'
+        if: steps.what.outputs.how && vars.PUBLISH_APP_CLIENT_ID != ''
         uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
         with:
           client-id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
