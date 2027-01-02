@@ -3,7 +3,7 @@
 const MINE_KEY='tndw-mine',MINE_MAX={saved:500,recent:50,searches:50,watch:30,districts:38,depts:20};
 const text1=(v,n)=>typeof v==='string'?v.replace(/[\u0000-\u001f]/g,' ').trim().slice(0,n):'';
 const isoDay=v=>/^\d{4}(-\d\d(-\d\d(T[\d:.]+Z?)?)?)?$/.test(v||'')?v:'';
-// Every entry is read through here, also those from an imported file: only known fields, in their own form and length.
+// Every entry is read through here, also what another program left there: only known fields, in their own form and length.
 function cleanCard(x){
   const id=text1(x?.id,200),kind=x?.kind==='tender'?'tender':'go',en=text1(x?.t,400);if(!id||!en||/[\s<>"]/.test(id)||kind==='tender'&&!/^[\w-]{1,100}$/.test(id))return null;
   const c={id,kind,t:en,ref:text1(x.ref,120),date:isoDay(x.date),dept:text1(x.dept,160),type:text1(x.type,20),at:isoDay(x.at)};

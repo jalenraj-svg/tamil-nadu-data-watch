@@ -42,7 +42,8 @@ def main():
                 sent = []
                 page.on('pageerror', lambda e: problems.append(name + ': script error: ' + str(e)))
                 page.on('request', lambda r: sent.append(r.url + ' ' + (r.post_data or '')))
-                page.on('dialog', lambda d: d.accept())
+                answer = {'yes': True}
+                page.on('dialog', lambda d: d.accept() if answer['yes'] else d.dismiss())
                 page.goto(SITE + '/?view=gos&q=water')
                 quiet(page)
                 check(page.locator('#records mark').count() > 0, name + ': the searched word is not marked')
@@ -119,23 +120,28 @@ def main():
                     check(wide <= 1, f'{name}: {path} with the largest letters is {wide}px too wide')
                 page.goto(SITE + '/?view=mine')
                 quiet(page)
-                with page.expect_download() as got:
-                    page.click('#mineExport')
-                file = json.loads(Path(got.value.path()).read_text())
-                check(len(file['saved']) == 2 and len(file['searches']) == 1 and file['districts'] == ['Salem'], name + ': the exported file is not complete')
+                file = page.evaluate("JSON.parse(localStorage.getItem('tndw-mine'))")
+                check(len(file['saved']) == 2 and len(file['searches']) == 1 and file['districts'] == ['Salem'] and file['prefs']['size'] == 1.5, name + ': something kept is lost')
+                check(page.locator('#mineExport, #mineImport, #mineFile, [data-wipe=prefs]').count() == 0, name + ': a removed option is still there')
+                check(page.evaluate("[...document.querySelectorAll('#nav button[data-view]')].at(-1).dataset.view") == 'mine', name + ': My Data Watch is not the last entry of the menu')
                 page.locator('[data-search]').first.click()
                 quiet(page)
                 check('q=water' in page.url and page.input_value('#query') == 'water', name + ': a saved search does not open')
                 page.goto(SITE + '/?view=mine')
                 quiet(page)
+                answer['yes'] = False
+                page.locator('[data-wipe=all]').click()
+                check(page.locator('#mineSaved h3').count() == 2, name + ': cleared without a yes')
+                answer['yes'] = True
                 page.locator('[data-wipe=all]').click()
                 page.wait_for_timeout(200)
                 check(page.locator('#mineSaved h3').count() == 0 and page.evaluate("localStorage.getItem('tndw-mine')") is None, name + ': not everything is removed')
-                # A file with code and wrong addresses in it: only clean entries come in.
+                # Code and wrong addresses in the browser's own store: only clean entries are read.
                 bad = {'saved': [*file['saved'], {'id': 'x', 'kind': 'go', 't': '<img src=x onerror=window.hit=1>'}, {'id': '"><script>', 't': 'bad'}, 5], 'searches': [{'n': 'evil', 'u': 'javascript:alert(1)'}, {'n': '<b>b</b>', 'u': '/?view=gos&q=a'}, {'n': 'out', 'u': '//evil.example/?view=gos'}], 'prefs': {'size': 99}}
-                page.set_input_files('#mineFile', files=[{'name': 'x.json', 'mimeType': 'application/json', 'buffer': json.dumps(bad).encode()}])
-                page.wait_for_timeout(500)
-                check(page.locator('#mineSaved h3').count() == 3 and page.locator('[data-search]').count() == 1 and not page.evaluate('window.hit'), name + ': an imported file is not cleaned')
+                page.evaluate("x => localStorage.setItem('tndw-mine', x)", json.dumps(bad))
+                page.goto(SITE + '/?view=mine')
+                quiet(page)
+                check(page.locator('#mineSaved h3').count() == 3 and page.locator('[data-search]').count() == 1 and not page.evaluate('window.hit'), name + ': a spoiled store is not cleaned')
                 check(not [x for x in sent if x.startswith(SITE) and ('onerror' in x or 'tndw-mine' in x)], name + ': something kept was sent')
                 context.close()
             # Without a connection: pages opened before, and a word on how old they are.
