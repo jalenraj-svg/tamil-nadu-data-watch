@@ -6,8 +6,7 @@ on:
     - cron: "11 21 * * 6" # Sunday 02:41 IST
   workflow_dispatch:
 permissions:
-  contents: write
-  actions: write # starts the checks that main requires
+  contents: read # it only collects; .github/workflows/publish.yml publishes
 concurrency: tenders
 jobs:
   renew:
@@ -36,15 +35,13 @@ jobs:
       - id: reasons
         run: pip install -q duckdb && python scripts/cancel-reasons.py "$RUNNER_TEMP/parquet"
         continue-on-error: true
-      - name: Save what changed
+      - name: Hand over what changed
         run: |
+          mkdir -p "$RUNNER_TEMP/nightly"
           git add public/data/tenders public/checks/awards.json public/checks/awards-years.json
-          git diff --cached --quiet && exit 0
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -qm "Renew tender counts and award checks"
-          scripts/publish-tested.sh tenders rebase
-        env: { GH_TOKEN: "${{ github.token }}" }
+          git diff --cached --quiet || git diff --cached --binary --full-index > "$RUNNER_TEMP/nightly/changes.patch"
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with: { name: nightly, path: "${{ runner.temp }}/nightly/changes.patch", if-no-files-found: ignore, retention-days: 14 }
       # One failed part does not lose the other, but the run is still shown as failed.
       - if: steps.counts.outcome == 'failure' || steps.awards.outcome == 'failure' || steps.insights.outcome == 'failure' || steps.life.outcome == 'failure' || steps.letters.outcome == 'failure' || steps.reasons.outcome == 'failure'
         run: exit 1

@@ -1,0 +1,51 @@
+name: Publish
+# Publishes what the collectors and the picture check hand over. This is the only workflow that may write, and it runs no code from a branch:
+# it always uses the files on main. Rules: scripts/publish-guard.mjs. Switch: the repository variable AUTO_PUBLISH ("on").
+on:
+  workflow_run:
+    workflows: [Documents, District notices, Parliament questions, Tenders, World Bank contracts, Images]
+    types: [completed]
+permissions:
+  contents: write # the auto/ branch and the merge; the protection of main applies to it like to everyone
+  actions: read # the file handed over by the collector
+jobs:
+  publish:
+    # Only from this repository: a collector that ran on main, or a picture branch that passed its check.
+    if: >-
+      github.event.workflow_run.head_repository.full_name == github.repository &&
+      ((github.event.workflow_run.name != 'Images' && github.event.workflow_run.head_branch == 'main') ||
+       (github.event.workflow_run.name == 'Images' && github.event.workflow_run.event == 'push' && startsWith(github.event.workflow_run.head_branch, 'images/') && github.event.workflow_run.conclusion == 'success'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    environment: nightly-publish # holds the App's key; only main may use it
+    concurrency: { group: "publish-${{ github.event.workflow_run.name }}", cancel-in-progress: false }
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with: { fetch-depth: 0, ref: main }
+      - uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7
+        with: { node-version: 22 }
+      - id: what
+        env: { KIND: "${{ github.event.workflow_run.name }}", RUN: "${{ github.event.workflow_run.id }}", SHA: "${{ github.event.workflow_run.head_sha }}", GH_TOKEN: "${{ github.token }}" }
+        run: |
+          case "$KIND" in Documents) n=documents;; "District notices") n=notices;; "Parliament questions") n=parliament;; Tenders) n=tenders;; "World Bank contracts") n=worldbank;; Images) n=images;; *) exit 1;; esac
+          echo "name=$n" >> "$GITHUB_OUTPUT"
+          if [ "$n" = images ]; then echo "how=images" >> "$GITHUB_OUTPUT"; echo "what=$SHA" >> "$GITHUB_OUTPUT"; exit 0; fi
+          dir="$RUNNER_TEMP/handed"; count=$(gh api "repos/$GITHUB_REPOSITORY/actions/runs/$RUN/artifacts" --jq '[.artifacts[]|select(.name=="nightly" and .expired==false)]|length')
+          [ "$count" != 0 ] || { echo "Nothing was handed over"; exit 0; }
+          gh run download "$RUN" --name nightly --dir "$dir"; [ -s "$dir/changes.patch" ] && [ ! -L "$dir/changes.patch" ]
+          echo "how=patch" >> "$GITHUB_OUTPUT"; echo "what=$dir/changes.patch" >> "$GITHUB_OUTPUT"
+      - id: app
+        if: steps.what.outputs.how && vars.AUTO_PUBLISH == 'on'
+        uses: actions/create-github-app-token@acaece7d8da19e4b5d04e168913c70a76932682e # v3.5.0
+        with:
+          client-id: ${{ vars.PUBLISH_APP_CLIENT_ID }}
+          private-key: ${{ secrets.PUBLISH_APP_KEY }}
+          permission-pull-requests: write
+      - if: steps.what.outputs.how
+        run: bash scripts/publish-nightly.sh "$NAME" "$HOW" "$WHAT"
+        env:
+          NAME: ${{ steps.what.outputs.name }}
+          HOW: ${{ steps.what.outputs.how }}
+          WHAT: ${{ steps.what.outputs.what }}
+          GH_TOKEN: ${{ github.token }}
+          PR_TOKEN: ${{ steps.app.outputs.token }}

@@ -70,7 +70,7 @@ What the tests protect: amounts and dates, award rules, duplicate prevention, re
 
 Cloudflare builds only `main`; there are no previews, because they would share the live database.
 
-Rule for `main`: no deletion, no force push, and only commits whose *test* and *browser* checks have passed. No approval by another person is needed. The owner switches on the matching protection in GitHub (Settings, Rules). The nightly workflows follow the same rule through `scripts/publish-tested.sh`.
+Rule for `main`: no deletion, no force push, and only commits whose *test* and *browser* checks have passed. No approval by another person is needed. The owner switches on the matching protection in GitHub (Settings, Rules). The nightly collectors only read; `publish.yml` alone publishes what they hand over, through a pull request that must pass the same tests. `scripts/publish-guard.mjs` lists the data and picture files it may change. Code, workflows, deletions, lost or repeated entries, and a new picture in place of an approved one are left for a person. Switch it off with the repository variable `AUTO_PUBLISH` (any value but `on`): results then wait on `auto/` branches.
 
 **Only the owner's side merges** changes to:
 - `drizzle/` – the migration must be applied to the live database *before* the code that needs it is deployed
