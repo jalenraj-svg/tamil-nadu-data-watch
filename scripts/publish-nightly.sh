@@ -20,13 +20,12 @@ state(){ gh api "repos/$repo/commits/$1/check-runs?app_id=15368&check_name=$2&fi
 ours(){ [ "$(pr "repos/$repo/pulls/$number" --jq '.state+" "+.head.sha+" "+.base.ref')" = "open $sha main" ]; }
 live(){ curl -fsS --max-time 30 -H 'cache-control: no-cache' "$site$1"; }
 healthy(){ live "/?check=$RANDOM" | grep -q 'id="main"' && live "/api/home?check=$RANDOM" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8"));process.exit(d.years&&d.latest?0:1)'; }
-# The Cloudflare build of a commit failed.
+# The Cloudflare build of a commit on main failed. Asked only after the live files: a side branch may have a failed build of the same commit.
 broken(){ [ "$(gh api "repos/$repo/commits/$1/check-runs?filter=latest&per_page=100" --jq '[.check_runs[]|select(.app.slug=="cloudflare-workers-and-pages" and .status=="completed" and .conclusion!="success" and .conclusion!="neutral" and .conclusion!="skipped")]|length' 2>/dev/null || echo 0)" != 0 ]; }
 # The live site shows these files exactly as they are in a commit, and answers. Waits up to the given number of rounds.
 shows(){ local commit=$1 rounds=${PUBLISH_ROUNDS:-$2} f ok; shift 2; for _ in $(seq "$rounds"); do ok=1
     for f in "$@"; do [ "$(live "${f#public}?check=$RANDOM" 2>/dev/null | git hash-object --stdin)" = "$(git rev-parse "$commit:$f")" ] || { ok=""; break; }; done
     if [ -n "$ok" ] && healthy; then return 0; fi
-    if broken "$commit"; then return 1; fi
     sleep "$wait"; done; return 1; }
 # What the last change on main brought to the site, and the two files that every page needs.
 newest(){ { git log -1 --first-parent -m --name-only --diff-filter=AM --format= "$1" -- public | grep . | head -n 5 || true; git ls-tree --name-only "$1" public/app.js public/style.css; } | sort -u; }
@@ -51,7 +50,7 @@ for round in 1 2 3; do
   if [ "$result" != success ]; then say "Not merged: the tests are $result. A person should look at it."; echo "::error::The tests are $result; pull request $number stays open and main is unchanged."; exit 1; fi
   # Nothing goes on top of a failed deployment: what is on main now must be live first. This holds until it is repaired.
   mapfile -t before < <(newest "$base")
-  if broken "$base" || ! shows "$base" 40 "${before[@]}"; then say "@${repo%%/*} Not merged: the live site does not show what is on main, so an earlier deployment has failed or is stuck. Publishing waits until that is repaired."; echo "::error::An earlier deployment is not live. Nothing was published."; exit 1; fi
+  if ! shows "$base" 40 "${before[@]}" || broken "$base"; then say "@${repo%%/*} Not merged: the live site does not show what is on main, so an earlier deployment has failed or is stuck. Publishing waits until that is repaired."; echo "::error::An earlier deployment is not live. Nothing was published."; exit 1; fi
   if ! ours; then echo "::notice::Pull request $number was closed or changed by someone. Nothing was published."; exit 0; fi
   if ! on; then say "Stopped: automatic publishing was switched off. Nothing was merged."; echo "::notice::Switched off. Nothing was published."; exit 0; fi
   # main moves forward to the tested commit itself, in one step. If main has changed since, or a check is missing, GitHub refuses this.
