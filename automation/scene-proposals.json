@@ -160,7 +160,7 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "insolvency|\\bI\\.P\\. ?Nos?\\b|company jurisdiction|companies act",
+   "match": "insolvency|\\bI\\.P\\. ?Nos?\\b|company jurisdiction|(?<!under the )companies act",
    "generate": true,
    "batch": 1
   },
@@ -272,7 +272,7 @@
    "width": 1200,
    "height": 675,
    "format": "webp",
-   "match": "(?<!medical )\\bexaminations?\\b",
+   "match": "(?<!medical )\\bexaminations?\\b(?! (?:of|into)\\b)",
    "generate": true,
    "batch": 2
   },

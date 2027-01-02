@@ -6,7 +6,14 @@ function nextNight(minutes=0){const d=new Date();d.setUTCHours(18,31+minutes,0,0
 // In January the year just ended is still being filled, so it is read nightly too.
 // The year just ended counts as current through January: departments file December orders and Gazette issues late.
 const stillCurrent=year=>year>=thisYear()||year===thisYear()-1&&todayIST().slice(5,7)==='01';
-const nextDue=year=>stillCurrent(year)?nextNight():year===thisYear()-1?later(7*DAY):later(30*DAY);
+// How often each kind of source is asked. Past half of the month's budget nothing changes; past three quarters the pace halves; past nine tenths,
+// once a night is enough (see budgetState).
+const HOUR=3600000,PACE={go:3*HOUR,extraordinary:6*HOUR,ordinary:6*HOUR,newest:2*HOUR,awards:6*HOUR,soonest:2*HOUR,watch:12*HOUR,cancelled:2*HOUR,awarded:6*HOUR};
+// The tender archive runs on one self-funded server and asks for no sustained heavy use (api.reclaimchennai.city/docs): about 800 requests a day in all,
+// as before, so only the tenders closing soonest are compared every two hours.
+// Lists of the running year are also asked just after midnight, when the portal answers best.
+const soon=(kind,level=0)=>level>=3?nextNight(15):[later(PACE[kind]*(level===2?2:1)),nextNight(kind==='go'?0:15)].sort()[0];
+const nextDue=(year,kind='go',level=0)=>stillCurrent(year)?soon(kind,level):year===thisYear()-1?later(7*DAY):later(30*DAY);
 async function addJobs(env,rows){return written(await env.DB.prepare("INSERT INTO jobs(name,kind,part,label,year,prio,due) SELECT value->>0,value->>1,value->>2,value->>3,value->>4,value->>5,value->>6 FROM json_each(?1) WHERE true ON CONFLICT(name) DO NOTHING").bind(JSON.stringify(rows)).run())}
 // Reuse the same job and its write allowance when the subject reader changes.
 const RECHECK_JOB='recheck:2026-12-30',AMOUNT_RULES=5;
@@ -17,6 +24,7 @@ async function seedJobs(env){
   for(let g=y;g>=GAZETTE_FIRST_YEAR;g--)for(const k of ['extraordinary','ordinary'])rows.push([k+':'+g,k,null,null,g,g===y?0:1,now]);
   // The 2,000 tenders closing soonest come first. The others take turns with the older orders: a changed deadline is noticed only once a tender is known.
   for(let p=0;p<WATCH_PAGES;p++)rows.push(['watch:'+p,'watch',String(p),null,null,p<20?0:1,now]);
+  rows.push(['newest:tenders','newest','tenders',null,null,0,now],['awards:recent','awards','recent',null,null,0,now],['editorial','editorial',null,null,null,0,now]);
   for(const s of Object.keys(SITES))rows.push(['site:'+s,'site',s,null,null,1,now]);
   rows.push(['plan','plan',null,null,null,4,now]);
   for(const o of Object.keys(OUTCOMES))rows.push(['outcome:'+o,'outcome',o,null,null,2,now]);
@@ -33,8 +41,8 @@ async function seedJobs(env){
     AND coalesce(json_extract(note,'$.amountRules'),0)<?3`).bind(now,RECHECK_JOB,AMOUNT_RULES).run();
   return addJobs(env,rows);
 }
-// What became of watched tenders: how many months of invitations are looked at, and the days between two passes.
-const OUTCOMES={cancelled:[3,1],awarded:[7,7]},OUTCOME_FROM='2026-10';
+// What became of watched tenders: how many months of invitations are looked at. A pass takes one request for each month, or few more.
+const OUTCOMES={cancelled:3,awarded:7},OUTCOME_FROM='2026-10';
 const monthBefore=(m,n=1)=>{const d=new Date(m+'-01T00:00:00Z');d.setUTCMonth(d.getUTCMonth()-n);return d.toISOString().slice(0,7)};
 // Owner activation only. The directory links selected departments, not every department.
 const CIRCULARS=null;

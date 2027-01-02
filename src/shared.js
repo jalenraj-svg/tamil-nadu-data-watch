@@ -91,14 +91,14 @@ const SCENES=[
  ['flooring',/flooring|floor tiles?/i],
  ['painting',/painting|white ?wash\w*/i],
  ['doors-windows',/doors?\b|(?<!single )windows?\b|grills?\b|weld ?mesh/i],
- ['new-school',/(?:construct|new)\w*[^.]{0,50}(?:school|class ?rooms?)/i],
+ ['new-school',/(?:construct|new)\w*(?:(?!hostel|\bbus|toilet|quarters)[^.]){0,50}(?:school|class ?rooms?)/i],
  ['electrical-works',/electrical (?:works?|installation|arrangement)|wiring|E\.?I\.? (?:and|arrangement)|plug point/i],
  ['lift-aircon',/\blifts?\b|elevator|air ?condition\w*/i],
- ['generator-ups',/generators?\b|\bUPS\b|batter(?:y|ies)/i],
+ ['generator-ups',/generators?\b|\bUPS\b|(?<!vehicles? )batter(?:y|ies)\b(?! (?:energy storage|pallet|operated|vehicles?|cars?))/i],
  ['school-repair',/(?:repair|renovat)\w*[^.]{0,50}(?:school|class ?rooms?)/i],
  ['smart-class',/smart class\w*|hi.?tech lab|computer lab/i],
  ['furniture',/furniture|cots?\b|desks?\b|bench(?:es)?\b|chairs?\b|almirah|racks?\b/i],
- ['computers',/computers?|laptops?|printers?|servers?\b|software|website|toner/i],
+ ['computers',/computers?(?! screens?)|laptops?|printers?|servers?\b|software|website|toner/i],
  ['printing',/printing|stationery/i],
  ['uniforms-textiles',/uniforms?\b|cloth\b|textile|footwear|blankets?|bed ?sheets?/i],
  ['college',/colleges?\b[^.]{0,40}(?:building|construct)|(?:building|construct)\w*[^.]{0,40}colleges?\b/i],
@@ -106,7 +106,7 @@ const SCENES=[
  ['hostel',/hostels?\b/i],
  ['anganwadi',/anganwadi|child(?:ren)? cent(?:re|er)/i],
  ['noon-meal',/noon meal|breakfast scheme|nutritious meal/i],
- ['medicines',/(?<!narcotic )drugs?\b(?! abuse)|(?<!(?:indian|system of|systems of) )medicines?\b|surgicals?|reagents?|consumables?/i],
+ ['medicines',/(?<!narcotic )drugs?\b(?!(?: abuse|[ -]free))|(?<!(?:indian|system of|systems of|thoracic|preventive|herbal|sports) )medicines?\b(?!, dentistry)|surgicals?|reagents?|consumables?/i],
  ['lab-instruments',/chromatograph\w*|analy[sz]er|spectro\w*|laboratory equipment/i],
  ['hospital',/(?:construct|building|block)\w*[^.]{0,50}hospital|hospital[^.]{0,40}(?:building|block)/i],
  ['phc',/primary health|health (?:sub.?)?cent(?:re|er)/i],
@@ -121,7 +121,7 @@ const SCENES=[
  ['parking',/parking/i],
  ['fishing-lease',/fishery|fishing rights?/i],
  ['tree-yield',/usufruct|tree yield|yield of (?:trees|tamarind|coconut)/i],
- ['lease-auction',/^(?!.*(?:borrowing|government stock|securities)).*auction|leas(?:e|ing)\b|licen[cs]e fee|collection of fees?/i],
+ ['lease-auction',/^(?!.*(?:borrowing|government stock|securities)).*auction|leas(?:e|ing)\b|licen[cs]e fee|collection of fees?\b(?!\)? act)/i],
  ['market',/market (?:complex|building|shed)|daily market|shandy/i],
  ['food-supplies',/dh?all?\b|palm ?oil|sugar\b|\brice\b|\beggs?\b|provisions\b|grocer\w*/i],
  ['milk-dairy',/aavin|dairy|milk\b|chilling/i],
@@ -151,17 +151,17 @@ const SCENES=[
  ['fodder-cattle',/fodder|cattle|poultry|goats?\b/i],
  ['veterinary',/veterinary (?:hospital|dispensary|institution)|cattle shed/i],
  ['tourism',/tourism|tourist (?:facility|facilities|amenit\w*)/i],
- ['vehicle-spares',/tyres?\b|spares?\b|lubricants?|diesel|(?<!turbine )fuel\b/i],
+ ['vehicle-spares',/^(?!.*(?:value added tax|retail outlets?)).*(?:tyres?\b|spares?\b|lubricants?|diesel|(?<!turbine )fuel\b)/i],
  ['heavy-machinery',/JCB|excavator|earth ?mover|road roller/i],
  ['manpower-services',/man ?power|outsourc\w*|security (?:guard|services)|house ?keeping/i],
  ['events',/shamiana|pandal|exhibition|decorations?/i],
  ['consultancy-survey',/consultan\w*|\bDPR\b|detailed project report|feasibility/i],
- ['memorial',/memorial|manimandapam/i],
+ ['memorial',/memorial\b(?! (?:[\w.]+ ){0,3}(?:hospital|college|school|library|stadium|park|market|polytechnic)\b)|manimandapam/i],
  ['mining-quarry',/quarry|sand\b|mineral/i],
  // Pictures for paperwork and services (third value). Used only when no kind of work matches, never for tenders. Order is precedence.
  ['certificate-lost',/loss of certificates?|loss of .{0,20}certificates?|officers? loss/i,1],
  ['railway-electrification',/energisation of .{0,60}(?:overhead|equipment)|overhead equipment/i,1],
- ['insolvency-papers',/insolvency|\bI\.P\. ?Nos?\b|company jurisdiction|companies act/i,1],
+ ['insolvency-papers',/insolvency|\bI\.P\. ?Nos?\b|company jurisdiction|(?<!under the )companies act/i,1],
  ['professional-register',/(?:medical|pharmacy|bar|dental|midwives|veterinary|acupuncture|siddha) council|registered (?:medical )?practitioners/i,1],
  ['university-governance',/\bsenate\b|\bsyndicate\b|university authorit|academic council/i,1],
  ['blood-donation',/blood (?:banks?|donation|transfusion|storage)/i,1],
@@ -180,7 +180,7 @@ const SCENES=[
  ['legal-aid',/legal services|legal aid|lok adalat/i,1],
  ['audit-report',/\baudit report|(?:performance|compliance) audit|accountant general/i,1],
  ['skill-training',/skill (?:development(?! department)|training)|\bITIs?\b|industrial training institute|vocational (?:training|education)|apprentice/i,1],
- ['examinations',/(?<!medical )\bexaminations?\b/i,1],
+ ['examinations',/(?<!medical )\bexaminations?\b(?! (?:of|into)\b)/i,1],
  ['local-elections',/\b(?:bye.?)?elections?\b|state election commission/i,1],
  ['panchayat-meeting',/panchayats? acts?\b|panchayat (?:president|chairman|chairperson|ward member)|gram sabha|disqualification of .{0,60}panchayat/i,1],
  ['legislature',/(?:prorogation|summoning|seats?) .{0,40}legislative (?:assembly|council)|legislative assembly secretariat|council of states|\bprorogation\b|governor.?s address/i,1],
@@ -228,10 +228,13 @@ const SCENES=[
 const NOT_WORK=/\b(posts?|posting|promotion|transfer|pay|salary|leave|retire\w*|court case|w\.?p\.?|contempt|amendment|rules|disciplinary|establishment|appointment|land acquisition)\b/i;
 // A rule must start at the start of a word: "release" is not a lease, "thousand" is not sand and "medal" is not dal.
 const AT_WORD=new Map(),says=(re,s)=>{let x=AT_WORD.get(re);if(!x)AT_WORD.set(re,x=new RegExp('(?<![a-z])(?:'+re.source+')',re.flags));return x.test(s)};
-function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>!x[2]&&says(x[1],s))?.[0]||null}
+// Words that only name a department, a course or the occasion say nothing about the work itself.
+const ASIDE=/stationery (?:and|&) printing(?: department)?|minister for msme|announcement[^.]{0,40}\bdemands? for grants?|\bdemands? for grants? announcements?|educational qualification\b.*$/gi;
+const sceneText=r=>[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ').replace(ASIDE,' ');
+function sceneOf(r){const s=sceneText(r);return NOT_WORK.test(s)?null:SCENES.find(x=>!x[2]&&says(x[1],s))?.[0]||null}
 // Notices and orders about rules, land or elections are not works, so they have their own match. Staff, court and named-person matters stay without.
 const NOT_SUBJECT=/\b(posts?(?!.?(?:matric|harvest))|posting|promotion|transfers?|pay|salary|leave|court case|w\.?p\.?|contempt|disciplinary|appointment|recruitment)\b|^(?:establishment|estt)\b/i;
-function subjectSceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');if(r.tender_id||namesPerson(r)||NOT_SUBJECT.test(s))return null;const found=SCENES.filter(x=>x[2]&&says(x[1],s));
+function subjectSceneOf(r){const s=sceneText(r);if(r.tender_id||namesPerson(r)||NOT_SUBJECT.test(s))return null;const found=SCENES.filter(x=>x[2]&&says(x[1],s));
   // A weekly Gazette heading can list unrelated notices together: no one of them stands for the issue. An Act beside one subject is not a second one.
   return /^Ordinary Gazette\b/i.test(s)&&found.filter(x=>x[0]!=='bill-and-act').length>1?null:found[0]?.[0]||null}
 const pictureScene=r=>sceneOf(r)||subjectSceneOf(r);

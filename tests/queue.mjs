@@ -29,6 +29,13 @@ globalThis.fetch=async u=>{const x=new URL(u);calls.push(x.pathname);if(x.pathna
   const hours=[];for(let h=0;h<4;h++)hours.push(used.slice(60+h*60,120+h*60).reduce((a,b)=>a+b,0));if(SCALE===10)assert.ok(Math.min(...hours)>0&&Math.max(...hours)<85000/SCALE/8,'steady through the day '+hours);
   const total=x.total()-before,real=mind(x);if(process.env.SCALE)console.log({lists:LISTS,pages:PAGES,minutes:minute,days:minute/1440,writes:total,orders:one(x,'SELECT count(*) c FROM records').c,hours,real:real.by});
 }
+{ // A year with no orders yet sends the visitor to the same department's other year: that is an empty list, not a fault. Any other odd page still is one.
+  const x=open(),was=globalThis.fetch,page=to=>'<b>Keyword</b><div class="event-card"><script>window.location.href = \''+to+'\'</script></div>',b=v=>btoa(String(v));let to;globalThis.fetch=async()=>new Response(page(to));
+  const j={name:'go:24:2027',kind:'go',part:'24',label:'Public',year:2027,stored:0};
+  to='go.php?dep_id='+b(24)+'&year='+b(2026);const r=await w.JOBS.go(x.env,j);assert.deepEqual([r.listed,r.stored],[0,0]);
+  for(to of ['go.php?dep_id='+b(24)+'&year='+b(2027),'go.php?dep_id='+b(11)+'&year='+b(2026),'login.php','go.php?dep_id=%%&year='+b('x')])await assert.rejects(()=>w.JOBS.go(x.env,j),/empty or unreadable/,to);
+  to='go.php?dep_id='+b(24)+'&year='+b(2026);await assert.rejects(()=>w.JOBS.go(x.env,{...j,stored:3}),/came back empty/,'a list that held orders never turns empty');globalThis.fetch=was;
+}
 { // Fair share: what one side does not need goes to the other, and urgent lists are never held back by it.
   const g={kind:'go',prio:1},t={kind:'watch',prio:1},d={kind:'docs',prio:4},n={kind:'go',prio:0};
   assert.equal(w.takeNext([g,t],{go:300,watch:90}),t);assert.equal(w.takeNext([t,g],{go:300,watch:110}),g);assert.equal(w.takeNext([g,d],{go:9e9}),g);assert.equal(w.takeNext([n,t],{go:9e9}),n);

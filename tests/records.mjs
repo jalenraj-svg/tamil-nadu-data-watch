@@ -15,7 +15,7 @@ const realFetch=globalThis.fetch;let route=()=>new Response('',{status:404});glo
 const worker=(await import('data:text/javascript;base64,'+Buffer.from(fs.readFileSync('worker/index.js','utf8')).toString('base64'))).default;
 const waits=[],cron=async c=>{await worker.scheduled({cron:c},env,{waitUntil:p=>waits.push(p)});await Promise.all(waits.splice(0))},tick=()=>cron('* * * * *');
 const get=async(path,opts)=>worker.fetch(new Request('https://site.test'+path,opts),env,{waitUntil:p=>waits.push(p)});
-const one=(q,...a)=>sql.prepare(q).get(...a),count=(w='1')=>one('SELECT count(*) c FROM records WHERE '+w).c,again=w=>sql.exec("UPDATE jobs SET due='2000-01-01'"+(w?' WHERE '+w:''));
+const one=(q,...a)=>sql.prepare(q).get(...a),count=(w='1')=>one('SELECT count(*) c FROM records WHERE '+w).c,again=w=>sql.exec("UPDATE jobs SET due='2000-01-01'"+(w?' WHERE '+w:'')+";DELETE FROM source_cache WHERE name='writes'");
 const go=(date,ref,title,file)=>`<div class="row go-list"><p class="Day"><center><b>${date}</b></center></p><h4 class="event-name"><a target='_blank' href='${file?'https://cms.tn.gov.in/cms_migrated/document/GO/'+file:''}'>${ref}</a></h4><p class="event-detail">
  ${title}<a href="x"><img src="pdf_img.png"></a></p></div>`;
 const page=(rows,years=[])=>(rows.length?'':'No Data Found for current Year')+'<div class="swiper">News</div>'+rows.join('')+years.map(y=>`<a href='go.php?dep_id=Ng==&year=${btoa(String(y))}'>`).join('');
@@ -31,7 +31,7 @@ route=u=>{const x=new URL(u),dec=k=>atob(x.searchParams.get(k)||'');
  if(x.pathname==='/document.php')return new Response(dec('dep_id')==='2'?`<div class="row go-list"><h4 class="event-name"><a href='https://cms.tn.gov.in/cms_migrated/document/docfiles/agri_pn_${x.searchParams.get('year')}.pdf'>Policy Note</a></h4></div>`:'');
  if(x.pathname==='/extra_ordinary_lists.php')return failGazette?new Response('',{status:500}):new Response(dec('id')==='2026'?'<table>'+gx(3,'02-11-2026')+gx(1,'01-11-2026')+'<tr><td>9</td><td>01-01-1970</td><td><a href="extraordinary/2026/"> </a></td><td></td><td></td><td></td><td></td>'+'</table>':'<table></table>');
  if(x.pathname==='/Gazette_Publications_2008.php')return new Response('<table></table>');
- if(x.hostname==='api.reclaim.city'){if(x.searchParams.get('status')==='live')return Response.json({count:1,results:x.searchParams.get('offset')==='0'?[{tender_id:'T_1',title:'Road work',organisation:'Highways',closing_at:closing,published_at:'2026-12-01',corrigenda:[{title:'x'}]}]:[]});return Response.json({count:10,results:[]})}
+ if(x.hostname==='api.reclaim.city'){if(x.searchParams.get('status')==='live')return Response.json({count:1,results:x.searchParams.get('offset')==='0'?[{tender_id:'T_1',title:'Road work',organisation:'Highways',closing_at:closing,published_at:'2026-12-01',corrigenda:[{title:'x'}]}]:[]});return Response.json({count:10,results:x.searchParams.get('limit')==='100'&&x.searchParams.get('sort')==='closing_desc'?[{tender_id:'T_9',title:'Done',status:'awarded',published_at:'2026-11-01',closing_at:'2026-11-20T15:00:00',awarded_at:'2026-12-01',awarded_to:'X',award_value_inr:5}]:[]})}
  if(/\.pdf$/.test(x.pathname))return deadLink?new Response('',{status:404}):new Response('%PDF-1.4',{headers:{'content-type':'application/pdf'}});
  return new Response('',{status:404})};
 for(let i=0;i<220;i++)await tick();

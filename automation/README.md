@@ -1,14 +1,27 @@
 # Nightly automation and the image handover
 
-Two assistants work on this project. They never do each other's work.
+Conventional code does nearly everything. Two assistants do the little that is left, and never each other's work.
 
-| Time (IST) | Who | Does |
-|---|---|---|
-| 00:04 | The website itself | Reads new official records, backs up correction reports and checks its own data (no AI) |
-| 01:53, 06:23, 10:11, 20:41 | GitHub | Reads priority PDFs into `data/documents/` and compares records with their own PDFs (no AI) |
-| Sunday 02:41 | GitHub | Renews tender counts and award checks when the archive has changed (no AI) |
-| about 03:52 | Claude | Data, code, tests, releases, then writes the two handover files |
-| 05:00 | ChatGPT | Shared illustrations, templates and at most five requested pictures |
+| When (IST) | Who | Does | AI |
+|---|---|---|---|
+| Every minute | Cloudflare | Works through a queue: orders every 3 hours; new tenders, deadlines and cancellations every 2; awards and Gazette every 6; older years weekly or monthly. Writes straight to the database | none |
+| Every hour | Cloudflare | Summaries in both languages from texts already extracted, each figure checked against the document | free hosted model, capped below the free daily allowance |
+| Every 6 hours | Cloudflare | Makes the work list at `/api/editorial` | none |
+| 00:04 | Cloudflare | Opens new jobs, backs up correction reports, checks its own data | none |
+| 01:53, 06:23, 10:11, 20:41 | GitHub | Reads PDFs, including scans, and compares records with them | none |
+| 06:53; four times a day; Sundays; Mondays | GitHub | Parliament questions; district notices and audit reports; tender counts and award checks; World Bank contracts | none |
+| 03:52 | Claude | Looks at `/api/editorial` first and stops when nothing waits. Longer work on Mondays only | economical model |
+| daily | ChatGPT | Missing pictures named in `/api/editorial`, and nothing when none is missing | economical model; images only when asked |
+
+## The work list: `/api/editorial`
+
+The only list of work for a model. Nothing else is sent to one. It is short, and each task is complete in itself: stable ID, content hash, subject, the address of the extracted text, verified facts, and the action.
+
+- `attention`: faults that did not put themselves right within a day. Empty is normal.
+- `texts.tasks`: `summarise` (economical model) where the free reader could not prove its summary; `settle_conflict` (stronger model) where the document and the list disagree. Read only the named `/read/...` file. Write the result to `public/notes/YYYY-MM.json` under the record's ID with `"rev"` set to the task's `hash`. The task then leaves the list, and comes back only if the record itself changes.
+- `pictures.scenes` and `pictures.records`: what to draw, where to save it, and the alt text. At most ten scenes and five records a day.
+
+Use a stronger model only for legal or financial provisions, figures that disagree, a doubtful identity, or a task that failed its checks. If no economical model is available, leave the task: records stay visible with their source, and collection never waits for it. Never switch to a paid service.
 
 ## Once a week (Monday, Claude's run)
 
@@ -38,7 +51,7 @@ Its art comes from the record's **topic**, so one good topic illustration improv
 
 ## Adding pictures (ChatGPT)
 
-1. Read `automation/nightly-report.json`. If `status` is `in_progress`, wait or work on topics only.
+1. Read `/api/editorial` on the website (`pictures`). If both lists are empty, stop. The two files named above are kept for older instructions.
 2. Create a branch named `images/YYYY-MM-DD` from the latest `main`.
 3. Add files only under `public/images/topics/` or `public/images/records/`, and update `public/images/index.json`. Keep every existing entry.
 4. Push. The *Images* workflow checks the branch, waits for the *Checks* of the same push and, if both pass, moves `main` to it; Cloudflare then deploys it. This needs a branch that contains the latest `main`. If `main` has moved on, merge it into the branch and push again.

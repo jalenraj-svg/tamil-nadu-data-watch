@@ -91,14 +91,14 @@ const SCENES=[
  ['flooring',/flooring|floor tiles?/i],
  ['painting',/painting|white ?wash\w*/i],
  ['doors-windows',/doors?\b|(?<!single )windows?\b|grills?\b|weld ?mesh/i],
- ['new-school',/(?:construct|new)\w*[^.]{0,50}(?:school|class ?rooms?)/i],
+ ['new-school',/(?:construct|new)\w*(?:(?!hostel|\bbus|toilet|quarters)[^.]){0,50}(?:school|class ?rooms?)/i],
  ['electrical-works',/electrical (?:works?|installation|arrangement)|wiring|E\.?I\.? (?:and|arrangement)|plug point/i],
  ['lift-aircon',/\blifts?\b|elevator|air ?condition\w*/i],
- ['generator-ups',/generators?\b|\bUPS\b|batter(?:y|ies)/i],
+ ['generator-ups',/generators?\b|\bUPS\b|(?<!vehicles? )batter(?:y|ies)\b(?! (?:energy storage|pallet|operated|vehicles?|cars?))/i],
  ['school-repair',/(?:repair|renovat)\w*[^.]{0,50}(?:school|class ?rooms?)/i],
  ['smart-class',/smart class\w*|hi.?tech lab|computer lab/i],
  ['furniture',/furniture|cots?\b|desks?\b|bench(?:es)?\b|chairs?\b|almirah|racks?\b/i],
- ['computers',/computers?|laptops?|printers?|servers?\b|software|website|toner/i],
+ ['computers',/computers?(?! screens?)|laptops?|printers?|servers?\b|software|website|toner/i],
  ['printing',/printing|stationery/i],
  ['uniforms-textiles',/uniforms?\b|cloth\b|textile|footwear|blankets?|bed ?sheets?/i],
  ['college',/colleges?\b[^.]{0,40}(?:building|construct)|(?:building|construct)\w*[^.]{0,40}colleges?\b/i],
@@ -106,7 +106,7 @@ const SCENES=[
  ['hostel',/hostels?\b/i],
  ['anganwadi',/anganwadi|child(?:ren)? cent(?:re|er)/i],
  ['noon-meal',/noon meal|breakfast scheme|nutritious meal/i],
- ['medicines',/(?<!narcotic )drugs?\b(?! abuse)|(?<!(?:indian|system of|systems of) )medicines?\b|surgicals?|reagents?|consumables?/i],
+ ['medicines',/(?<!narcotic )drugs?\b(?!(?: abuse|[ -]free))|(?<!(?:indian|system of|systems of|thoracic|preventive|herbal|sports) )medicines?\b(?!, dentistry)|surgicals?|reagents?|consumables?/i],
  ['lab-instruments',/chromatograph\w*|analy[sz]er|spectro\w*|laboratory equipment/i],
  ['hospital',/(?:construct|building|block)\w*[^.]{0,50}hospital|hospital[^.]{0,40}(?:building|block)/i],
  ['phc',/primary health|health (?:sub.?)?cent(?:re|er)/i],
@@ -121,7 +121,7 @@ const SCENES=[
  ['parking',/parking/i],
  ['fishing-lease',/fishery|fishing rights?/i],
  ['tree-yield',/usufruct|tree yield|yield of (?:trees|tamarind|coconut)/i],
- ['lease-auction',/^(?!.*(?:borrowing|government stock|securities)).*auction|leas(?:e|ing)\b|licen[cs]e fee|collection of fees?/i],
+ ['lease-auction',/^(?!.*(?:borrowing|government stock|securities)).*auction|leas(?:e|ing)\b|licen[cs]e fee|collection of fees?\b(?!\)? act)/i],
  ['market',/market (?:complex|building|shed)|daily market|shandy/i],
  ['food-supplies',/dh?all?\b|palm ?oil|sugar\b|\brice\b|\beggs?\b|provisions\b|grocer\w*/i],
  ['milk-dairy',/aavin|dairy|milk\b|chilling/i],
@@ -151,17 +151,17 @@ const SCENES=[
  ['fodder-cattle',/fodder|cattle|poultry|goats?\b/i],
  ['veterinary',/veterinary (?:hospital|dispensary|institution)|cattle shed/i],
  ['tourism',/tourism|tourist (?:facility|facilities|amenit\w*)/i],
- ['vehicle-spares',/tyres?\b|spares?\b|lubricants?|diesel|(?<!turbine )fuel\b/i],
+ ['vehicle-spares',/^(?!.*(?:value added tax|retail outlets?)).*(?:tyres?\b|spares?\b|lubricants?|diesel|(?<!turbine )fuel\b)/i],
  ['heavy-machinery',/JCB|excavator|earth ?mover|road roller/i],
  ['manpower-services',/man ?power|outsourc\w*|security (?:guard|services)|house ?keeping/i],
  ['events',/shamiana|pandal|exhibition|decorations?/i],
  ['consultancy-survey',/consultan\w*|\bDPR\b|detailed project report|feasibility/i],
- ['memorial',/memorial|manimandapam/i],
+ ['memorial',/memorial\b(?! (?:[\w.]+ ){0,3}(?:hospital|college|school|library|stadium|park|market|polytechnic)\b)|manimandapam/i],
  ['mining-quarry',/quarry|sand\b|mineral/i],
  // Pictures for paperwork and services (third value). Used only when no kind of work matches, never for tenders. Order is precedence.
  ['certificate-lost',/loss of certificates?|loss of .{0,20}certificates?|officers? loss/i,1],
  ['railway-electrification',/energisation of .{0,60}(?:overhead|equipment)|overhead equipment/i,1],
- ['insolvency-papers',/insolvency|\bI\.P\. ?Nos?\b|company jurisdiction|companies act/i,1],
+ ['insolvency-papers',/insolvency|\bI\.P\. ?Nos?\b|company jurisdiction|(?<!under the )companies act/i,1],
  ['professional-register',/(?:medical|pharmacy|bar|dental|midwives|veterinary|acupuncture|siddha) council|registered (?:medical )?practitioners/i,1],
  ['university-governance',/\bsenate\b|\bsyndicate\b|university authorit|academic council/i,1],
  ['blood-donation',/blood (?:banks?|donation|transfusion|storage)/i,1],
@@ -180,7 +180,7 @@ const SCENES=[
  ['legal-aid',/legal services|legal aid|lok adalat/i,1],
  ['audit-report',/\baudit report|(?:performance|compliance) audit|accountant general/i,1],
  ['skill-training',/skill (?:development(?! department)|training)|\bITIs?\b|industrial training institute|vocational (?:training|education)|apprentice/i,1],
- ['examinations',/(?<!medical )\bexaminations?\b/i,1],
+ ['examinations',/(?<!medical )\bexaminations?\b(?! (?:of|into)\b)/i,1],
  ['local-elections',/\b(?:bye.?)?elections?\b|state election commission/i,1],
  ['panchayat-meeting',/panchayats? acts?\b|panchayat (?:president|chairman|chairperson|ward member)|gram sabha|disqualification of .{0,60}panchayat/i,1],
  ['legislature',/(?:prorogation|summoning|seats?) .{0,40}legislative (?:assembly|council)|legislative assembly secretariat|council of states|\bprorogation\b|governor.?s address/i,1],
@@ -228,10 +228,13 @@ const SCENES=[
 const NOT_WORK=/\b(posts?|posting|promotion|transfer|pay|salary|leave|retire\w*|court case|w\.?p\.?|contempt|amendment|rules|disciplinary|establishment|appointment|land acquisition)\b/i;
 // A rule must start at the start of a word: "release" is not a lease, "thousand" is not sand and "medal" is not dal.
 const AT_WORD=new Map(),says=(re,s)=>{let x=AT_WORD.get(re);if(!x)AT_WORD.set(re,x=new RegExp('(?<![a-z])(?:'+re.source+')',re.flags));return x.test(s)};
-function sceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');return NOT_WORK.test(s)?null:SCENES.find(x=>!x[2]&&says(x[1],s))?.[0]||null}
+// Words that only name a department, a course or the occasion say nothing about the work itself.
+const ASIDE=/stationery (?:and|&) printing(?: department)?|minister for msme|announcement[^.]{0,40}\bdemands? for grants?|\bdemands? for grants? announcements?|educational qualification\b.*$/gi;
+const sceneText=r=>[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ').replace(ASIDE,' ');
+function sceneOf(r){const s=sceneText(r);return NOT_WORK.test(s)?null:SCENES.find(x=>!x[2]&&says(x[1],s))?.[0]||null}
 // Notices and orders about rules, land or elections are not works, so they have their own match. Staff, court and named-person matters stay without.
 const NOT_SUBJECT=/\b(posts?(?!.?(?:matric|harvest))|posting|promotion|transfers?|pay|salary|leave|court case|w\.?p\.?|contempt|disciplinary|appointment|recruitment)\b|^(?:establishment|estt)\b/i;
-function subjectSceneOf(r){const s=[r.title,r.shortTitle,r.short_name].filter(Boolean).join(' ');if(r.tender_id||namesPerson(r)||NOT_SUBJECT.test(s))return null;const found=SCENES.filter(x=>x[2]&&says(x[1],s));
+function subjectSceneOf(r){const s=sceneText(r);if(r.tender_id||namesPerson(r)||NOT_SUBJECT.test(s))return null;const found=SCENES.filter(x=>x[2]&&says(x[1],s));
   // A weekly Gazette heading can list unrelated notices together: no one of them stands for the issue. An Act beside one subject is not a second one.
   return /^Ordinary Gazette\b/i.test(s)&&found.filter(x=>x[0]!=='bill-and-act').length>1?null:found[0]?.[0]||null}
 const pictureScene=r=>sceneOf(r)||subjectSceneOf(r);
@@ -998,9 +1001,17 @@ function sourceNote(view,d){
   if(d.partial)parts.push(tr('Only part of the archive could be checked. Continue with Next.','காப்பகத்தின் ஒரு பகுதியை மட்டுமே சரிபார்க்க முடிந்தது. அடுத்து என்பதைத் தேர்ந்தெடுக்கவும்.'));
   if(d.left_out)parts.push(tr('Duplicates or records with unreliable publication dates were omitted. Try searching by tender number.','நகல் பதிவுகள் அல்லது நம்பகமற்ற வெளியீட்டுத் தேதிகளைக் கொண்ட பதிவுகள் நீக்கப்பட்டுள்ளன. ஒப்பந்தப்புள்ளி எண் கொண்டு தேடவும்.'));
   if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஏலக் கடைசித் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
+// When the lists behind this page were last asked, and how often that happens. Shown only when it is known.
+let freshAt=0,freshData=null;
+const FRESH_OF={gos:'orders',gazette:'gazette',tenders:'tenders',awards:'awards',deadlines:'deadlines'};
+async function loadFresh(){if(!freshData||Date.now()-freshAt>300000){freshData=await api('/api/freshness');freshAt=Date.now()}return freshData}
+const everyText=h=>tr('checked every '+h+' hours',h+' மணி நேரத்திற்கு ஒருமுறை சரிபார்க்கப்படுகிறது'),lateText=()=>tr('the source is slow or not answering now, so the last good copy is shown','ஆதாரத் தளம் இப்போது தாமதமாகிறது அல்லது பதிலளிக்கவில்லை; கடைசியாகக் கிடைத்த சரியான நகல் காட்டப்படுகிறது');
+async function freshLine(view){const box=$('#freshLine');box.hidden=true;const key=FRESH_OF[view];if(!key)return;let s;try{s=(await loadFresh()).sources.find(x=>x.key===key)}catch{return}
+  if(!s?.checked||currentPage!==view)return;
+  box.textContent=[tr('Source last checked ','ஆதாரம் கடைசியாகச் சரிபார்த்தது ')+savedAt(s.checked),...(s.changed?[tr('last new or changed record ','கடைசியாகப் புதிய அல்லது மாறிய பதிவு ')+savedAt(s.changed)]:[]),s.state==='ok'?everyText(s.every):lateText()].join(' · ');box.hidden=false}
 let cursors={},cursorFor='';
 async function browse(){
-  const seq=++sequence,view=currentPage,kept=keptList(view);digestRows();resultTotal=0;
+  const seq=++sequence,view=currentPage,kept=keptList(view);freshLine(view);digestRows();resultTotal=0;
   if(kept){syncMore(false);syncSearch(false);syncListTools();filterNote(view);({pageSize,resultTotal,cursorFor}=kept);cursors={...kept.cursors};digestRows(kept.shown);kept.shown.forEach(remembered);$('#records').innerHTML=kept.records;$('#resultCount').innerHTML=kept.count;$('#resultState').innerHTML=kept.state;$('#pagination').innerHTML=kept.pages;return}
   pageSize=view==='awards'||view==='tenders'&&$('#status').value==='awarded'?10:20;
   syncMore(false);syncSearch(false);syncListTools();filterNote(view);if(view==='all')return browseAll(seq);
@@ -1022,7 +1033,7 @@ async function browse(){
   // An old or mistyped address can point past the last page.
   if(!shown.length&&page>0&&resultTotal>0&&!d.more&&!d.partial&&page*pageSize>=resultTotal){page=Math.ceil(resultTotal/pageSize)-1;history.replaceState(entry,'',listUrl(view));return browse()}
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
-  $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
+  $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every day.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. தினமும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
   if(shown.length)$('#records').insertAdjacentHTML('beforeend',nearHtml()+deepButton());
   if(view==='tenders')$('#records').insertAdjacentHTML('beforeend',documentButton());
   const last=Math.max(page+1,Math.ceil(resultTotal/pageSize));
@@ -1191,7 +1202,7 @@ async function detail(id,kind,save=true){let seq=++sequence;currentRecord=curren
   try{r=await api((kind==='tender'?'/api/tender/':'/api/record/')+encodeURIComponent(id))}catch(e){r=kind==='tender'?recent.find(x=>x.tender_id===id):null;if(!r&&seq===sequence)$('#detail').innerHTML='<button class="back" data-view="'+(kind==='tender'?'tenders':'gos')+'">‹ '+t(kind==='tender'?'tenders':'gos')+'</button><div class="empty">'+esc(e.message)+'</div>'}
   if(seq!==sequence||!r)return;currentRecord=r;currentKind=kind;renderDetail()}
 async function renderDetail(){if(!pictures)await Promise.race([imagesReady(),new Promise(f=>setTimeout(f,800))]);const r=currentRecord;if(r?.gazette)await Promise.race([deadLinks(),new Promise(f=>setTimeout(f,2000))]);if(!r||currentRecord!==r||currentPage!=='detail')return;const tender=isTender(r);let label=tender?'tenders':r.gazette?'gazette':r.documentRecord?'documents':'gos';document.title=(title(r)||'').slice(0,90)+' | Tamil Nadu Data Watch';const known=!r.origin||/^(portal|tnpcb|cma|dte|gazette|index)$/.test(r.origin),officialLink=onOfficialSite(r.source);let evidence=tender?tr('Reclaim Chennai public tender archive · '+(r.mode||'retrieved record'),'Reclaim Chennai பொது ஒப்பந்தப்புள்ளிக் காப்பகம் · '+(/saved/.test(r.mode)?'சேமித்த நகல்':'நேரடிக் காப்பகம்')):!known?tr('Found through another source. The link below opens the page or file it gave.','வேறொரு ஆதாரம் வழியாகக் கண்டறியப்பட்டது. அது தந்த பக்கம் அல்லது கோப்பு கீழே உள்ள இணைப்பில் உள்ளது.'):r.gazette?tr('Official Gazette list; the date is the Gazette publication date.','அதிகாரப்பூர்வ அரசிதழ் பட்டியல்; தேதி அரசிதழ் வெளியீட்டுத் தேதி.'):r.recordType==='cited'?tr('Order cited in an official Gazette notification.','அதிகாரப்பூர்வ அரசிதழ் அறிவிப்பில் குறிப்பிடப்பட்ட ஆணை.'):r.documentRecord?tr('Official Government of Tamil Nadu portal; only the year is listed.','தமிழ்நாடு அரசின் அதிகாரப்பூர்வ தளம்; ஆண்டு மட்டுமே உள்ளது.'):r.origin==='tnpcb'?tr('Official Tamil Nadu Pollution Control Board list of orders.','தமிழ்நாடு மாசுக் கட்டுப்பாட்டு வாரியத்தின் அதிகாரப்பூர்வ ஆணைப் பட்டியல்.'):r.origin==='cma'?tr('Official list of the Directorate of Municipal Administration; date as stated in the order number.','நகராட்சி நிர்வாக இயக்குநரகத்தின் அதிகாரப்பூர்வ பட்டியல்; ஆணை எண்ணில் உள்ள தேதி.'):r.origin==='dte'?tr('Official Directorate of Technical Education list. Many entries give only the year.','தொழில்நுட்பக் கல்வி இயக்ககத்தின் அதிகாரப்பூர்வ பட்டியல். பல பதிவுகளில் ஆண்டு மட்டுமே உள்ளது.'):r.origin==='portal'?tr('Official Government of Tamil Nadu G.O. list; date as listed there.','தமிழ்நாடு அரசின் அதிகாரப்பூர்வ அரசாணைப் பட்டியல்; தேதி அங்குள்ளபடி.'):tr('Credited G.O. index (Tamil Nadu Data) linking to the official file.','Tamil Nadu Data பட்டியல்; அதிகாரப்பூர்வ கோப்பிற்கான இணைப்புடன்.');const long=tender?(r.work_description!==title(r)?r.work_description:''):title(r)!==r.title?r.title:'',link=(text,url,cls)=>'<a class="'+cls+'" target="_blank" rel="noopener" href="'+href(url)+'">'+text+'</a>';
-let main='<div class="panel"><h2>'+tr('In simple terms','எளிய விளக்கம்')+'</h2><p>'+esc(summary(r,true))+'</p>'+(tender&&dateConflict(r)?'<p class="note">'+tr('The date in the archive does not fit this tender’s own number, deadline, bid opening or award. The portal can change it when an old tender is edited. So we do not say when it was invited or which government was in office; check the original notice.','காப்பகத்தில் உள்ள தேதி, இந்த ஒப்பந்தப்புள்ளியின் எண், கடைசித் தேதி, ஏலம் திறந்த நாள் அல்லது முடிவுடன் பொருந்தவில்லை. பழைய ஒப்பந்தப்புள்ளியைத் திருத்தும்போது தளம் இதை மாற்றக்கூடும். எனவே ஏலம் கோரிய நாளையும் அப்போதைய ஆட்சியையும் குறிப்பிடவில்லை; மூல அறிவிப்பைச் சரிபார்க்கவும்.')+'</p>':'')+keyFacts(r)+verifiedHtml(r)
+let main='<div class="panel"><h2>'+tr('In simple terms','எளிய விளக்கம்')+'</h2><p>'+esc(summary(r,true))+'</p>'+(!tender&&['go','letter'].includes(r.recordType)&&!r.story&&!r.summary&&!r.identityConflict&&/\.pdf/i.test(r.source||'')?'<p class="small">'+tr('Made from the official list. A summary of the document itself is not ready yet; the original is linked on this page.','அதிகாரப்பூர்வப் பட்டியலிலிருந்து உருவாக்கப்பட்டது. ஆவணத்தின் சுருக்கம் இன்னும் தயாராகவில்லை; அசல் ஆவணத்தின் இணைப்பு இந்தப் பக்கத்தில் உள்ளது.')+'</p>':'')+(tender&&dateConflict(r)?'<p class="note">'+tr('The date in the archive does not fit this tender’s own number, deadline, bid opening or award. The portal can change it when an old tender is edited. So we do not say when it was invited or which government was in office; check the original notice.','காப்பகத்தில் உள்ள தேதி, இந்த ஒப்பந்தப்புள்ளியின் எண், கடைசித் தேதி, ஏலம் திறந்த நாள் அல்லது முடிவுடன் பொருந்தவில்லை. பழைய ஒப்பந்தப்புள்ளியைத் திருத்தும்போது தளம் இதை மாற்றக்கூடும். எனவே ஏலம் கோரிய நாளையும் அப்போதைய ஆட்சியையும் குறிப்பிடவில்லை; மூல அறிவிப்பைச் சரிபார்க்கவும்.')+'</p>':'')+keyFacts(r)+verifiedHtml(r)
 +gazetteLinkNotice(r)+'<p class="actions">'+(tender?link(tr('Open the archive record','காப்பகப் பதிவைத் திறக்க'),archiveUrl(r),'primary'):link(officialLink&&!r.noFile?tr('Open the official document','அதிகாரப்பூர்வ ஆவணத்தைத் திறக்க'):r.noFile?tr('Open the official list','அதிகாரப்பூர்வப் பட்டியலைத் திறக்க'):tr('Open the source page','ஆதாரப் பக்கத்தைத் திறக்க'),r.source,'primary'))+'</p>'
 +(orderKind(r)?'':'<p class="note">'+esc(awarded(r)?tr('The awarded value is the contract amount. It is not proof that the money was spent or the work completed.','ஒப்பந்தத் தொகை என்பது ஒப்பந்தத்தில் ஏற்கப்பட்ட தொகை. பணம் செலவானதற்கோ பணி முடிந்ததற்கோ ஆதாரம் அல்ல.'):tender?tr('A tender is a procurement notice, not proof that a contract has been awarded or work completed.','ஒப்பந்தப்புள்ளி என்பது ஏலம் கோரும் அறிவிப்பு. ஒப்பந்தம் வழங்கப்பட்டதற்கோ பணி முடிந்ததற்கோ ஆதாரம் அல்ல.'):r.documentRecord?tr('The official document is the authority. This page only lists it.','அதிகாரப்பூர்வ ஆவணமே இறுதியானது. இப்பக்கம் அதைப் பட்டியலிடுகிறது.'):tr('An order or financial sanction is not proof that work was completed or money was spent.','ஆணை அல்லது நிதி அனுமதி என்பது பணி முடிந்ததற்கோ பணம் செலவானதற்கோ ஆதாரம் அல்ல.'))+'</p>')
 +(long?'<details><summary>'+(tender?tr('Work description','பணி விவரம்'):tr('Official subject','அதிகாரப்பூர்வ தலைப்பு'))+'</summary><p'+langOf(long)+'>'+esc(long)+'</p></details>':'')+(tender?portalFacts(r):'')
@@ -1348,8 +1359,10 @@ const sourceItem=s=>{const row=(k,v)=>v?'<div><dt>'+k+'</dt><dd'+langOf(v)+'>'+e
 async function loadSources(){const box=$('#sourceRegister');box.hidden=true;let list;try{list=await api('/api/sources')}catch{return}if(!Array.isArray(list)||!list.length)return;
   const part=(official,title,about)=>{const l=list.filter(s=>(s.type==='official')===official);return l.length?'<h3>'+title+' ('+l.length+')</h3><p class="small">'+about+'</p><ul>'+l.map(sourceItem).join('')+'</ul>':''};
   box.innerHTML='<h2>'+tr('Register of sources','ஆதாரங்களின் பதிவேடு')+'</h2>'+part(true,tr('Official sources','அதிகாரப்பூர்வ ஆதாரங்கள்'),tr('Published by a government body.','அரசு அமைப்புகள் வெளியிடுபவை.'))+part(false,tr('Third-party sources','மூன்றாம் தரப்பு ஆதாரங்கள்'),tr('Used to find records. Their details are marked until they are compared with an official document.','பதிவுகளைக் கண்டறியப் பயன்படுபவை. அதிகாரப்பூர்வ ஆவணத்துடன் ஒப்பிடும் வரை அவற்றின் விவரங்கள் குறியிட்டுக் காட்டப்படும்.'));box.hidden=false}
-async function loadStatus(){loadSources();const box=$('#syncStatus');try{const c=await api('/api/coverage'),line=(name,rows)=>{const ok=rows.filter(x=>x.checked).length,bad=rows.filter(x=>x.error).length,last=rows.map(x=>x.checked||'').sort().at(-1);return '<p><span class="tag '+(bad||ok<rows.length?'amber':'green')+'">'+(ok<rows.length?tr('Loading','ஏற்றப்படுகிறது'):bad?tr('Retrying','மீண்டும் முயல்கிறது'):tr('Up to date','புதுப்பிக்கப்பட்டது'))+'</span> '+esc(name)+' · '+tr(ok+' of '+rows.length+' lists read',rows.length+' பட்டியல்களில் '+ok+' படிக்கப்பட்டன')+(last?' · '+esc(savedAt(last)):'')+'</p>'};
-  box.innerHTML=line(t('gos'),c.orders)+line(t('gazette'),c.gazette)+line(tr('Pollution Control, Technical Education and Acts','மாசுக் கட்டுப்பாடு, தொழில்நுட்பக் கல்வி, சட்டங்கள்'),c.sites||[])+line(tr('Yearly tender counts','ஆண்டு வாரியான ஒப்பந்தப்புள்ளி எண்ணிக்கை'),c.tenders)+(c.documents?'<p>'+tr('Policy documents: '+c.documents.read+' of '+c.documents.lists+' lists read','கொள்கை ஆவணங்கள்: '+c.documents.lists+' பட்டியல்களில் '+c.documents.read+' படிக்கப்பட்டன')+'</p>':'')+'<p class="note">'+tr('Automatic social media posting is off. Comparisons between governments are off until older records are complete.','தானியங்கி சமூக ஊடகப் பதிவு இல்லை. பழைய பதிவுகள் முழுமையடையும் வரை ஆட்சி ஒப்பீடுகள் இல்லை.')+'</p>'}catch(e){box.textContent=e.message}}
+const FRESH_NAMES={orders:()=>t('gos'),gazette:()=>t('gazette'),tenders:()=>t('tenders'),deadlines:()=>tr('Tender deadlines and cancellations','ஒப்பந்தப்புள்ளிக் கடைசித் தேதிகள், ரத்துகள்'),awards:()=>t('awards')};
+const freshTable=f=>f?.sources?.length?'<h3>'+tr('Automatic checks','தானியங்கிச் சரிபார்ப்புகள்')+'</h3><ul>'+f.sources.map(s=>'<li><span class="tag '+(s.state==='ok'?'green':'amber')+'">'+(s.state==='ok'?tr('Up to date','புதுப்பிக்கப்பட்டது'):tr('Retrying','மீண்டும் முயல்கிறது'))+'</span> <strong>'+esc(FRESH_NAMES[s.key]?.()||s.key)+'</strong> · '+esc(everyText(s.every))+(s.checked?' · '+tr('last checked ','கடைசியாகச் சரிபார்த்தது ')+esc(savedAt(s.checked)):'')+(s.changed?' · '+tr('last new or changed record ','கடைசியாகப் புதிய அல்லது மாறிய பதிவு ')+esc(savedAt(s.changed)):'')+'</li>').join('')+'</ul>':'';
+async function loadStatus(){loadSources();const box=$('#syncStatus');try{const [c,fresh]=await Promise.all([api('/api/coverage'),loadFresh().catch(()=>null)]),line=(name,rows)=>{const ok=rows.filter(x=>x.checked).length,bad=rows.filter(x=>x.error).length,last=rows.map(x=>x.checked||'').sort().at(-1);return '<p><span class="tag '+(bad||ok<rows.length?'amber':'green')+'">'+(ok<rows.length?tr('Loading','ஏற்றப்படுகிறது'):bad?tr('Retrying','மீண்டும் முயல்கிறது'):tr('Up to date','புதுப்பிக்கப்பட்டது'))+'</span> '+esc(name)+' · '+tr(ok+' of '+rows.length+' lists read',rows.length+' பட்டியல்களில் '+ok+' படிக்கப்பட்டன')+(last?' · '+esc(savedAt(last)):'')+'</p>'};
+  box.innerHTML=freshTable(fresh)+line(t('gos'),c.orders)+line(t('gazette'),c.gazette)+line(tr('Pollution Control, Technical Education and Acts','மாசுக் கட்டுப்பாடு, தொழில்நுட்பக் கல்வி, சட்டங்கள்'),c.sites||[])+line(tr('Yearly tender counts','ஆண்டு வாரியான ஒப்பந்தப்புள்ளி எண்ணிக்கை'),c.tenders)+(c.documents?'<p>'+tr('Policy documents: '+c.documents.read+' of '+c.documents.lists+' lists read','கொள்கை ஆவணங்கள்: '+c.documents.lists+' பட்டியல்களில் '+c.documents.read+' படிக்கப்பட்டன')+'</p>':'')+'<p class="note">'+tr('Automatic social media posting is off. Comparisons between governments are off until older records are complete.','தானியங்கி சமூக ஊடகப் பதிவு இல்லை. பழைய பதிவுகள் முழுமையடையும் வரை ஆட்சி ஒப்பீடுகள் இல்லை.')+'</p>'}catch(e){box.textContent=e.message}}
 
 // One page for each district: tenders that close soon, the newest ones, recent awards, orders and Gazette notices that name it.
 let currentPlace=null;
