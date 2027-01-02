@@ -742,26 +742,88 @@ function filterNote(view){const d=inUse('district'),s=inUse('sector'),name=d&&$(
   $('#filterNote').textContent=parts.join(' ');$('#filterNote').hidden=!parts.length}
 function fillDepartments(view){const chosen=$('#department').value,g={gazette:'g',documents:'d'}[view]||'o',names=(home?.depts||[]).filter(d=>d.grp===g).map(d=>d.dept).sort((a,b)=>deptLabel(a).localeCompare(deptLabel(b)));if(chosen&&!names.includes(chosen))names.unshift(chosen);$('#department').innerHTML='<option value="">'+tr('All departments','அனைத்துத் துறைகள்')+'</option>'+names.map(d=>'<option value="'+esc(d)+'">'+esc(deptLabel(d))+'</option>').join('');$('#department').value=chosen}
 const INTRO={all:()=>tr('One search across orders, Gazette, tenders and awards.','அரசாணை, அரசிதழ், ஒப்பந்தப்புள்ளி, முடிவுகள் அனைத்திலும் ஒரே தேடல்.'),gos:()=>tr('Orders and letters published on the official portal. Not every order is published online.','அதிகாரப்பூர்வ தளத்தில் வெளியான ஆணைகள், கடிதங்கள். எல்லா ஆணைகளும் இணையத்தில் வெளியாவதில்லை.'),documents:()=>tr('Acts, policy notes, performance budgets and citizen charters. Most are listed by year only.','சட்டங்கள், கொள்கை விளக்கக் குறிப்புகள், செயல்திறன் வரவு செலவுத் திட்டங்கள், மக்கள் சாசனங்கள். பெரும்பாலானவை ஆண்டு வாரியாக மட்டுமே உள்ளன.'),gazette:()=>tr('Entries from the official Extraordinary and Ordinary Gazette lists.','அதிகாரப்பூர்வ சிறப்பு மற்றும் வழக்கமான அரசிதழ் பட்டியல்கள்.'),tenders:()=>tr('Search the public tender archive by organisation, bidder and status.','துறை, ஏலதாரர் மற்றும் நிலை அடிப்படையில் பொது ஒப்பந்தத் தரவுத்தளத்தைத் தேடுக.'),awards:()=>tr('Year and month filter the tender publication date. Results are sorted by closing date. Only explicit award dates are shown.','ஆண்டும் மாதமும் ஒப்பந்தப்புள்ளி வெளியீட்டுத் தேதிக்கானவை. ஏலக் கடைசித் தேதி வரிசை; வழங்கப்பட்ட தேதி வரிசை அல்ல. உறுதிப்படுத்தப்பட்ட தேதிகள் மட்டும் காட்டப்படும்.'),deadlines:()=>tr('Open tenders by closing time, changed deadlines and cancellations. Confirm on the official portal before bidding.','முடிவு நேர வரிசையில் திறந்த ஒப்பந்தப்புள்ளிகள், மாற்றப்பட்ட தேதிகள், ரத்துகள். ஏலத்திற்கு முன் அதிகாரப்பூர்வ தளத்தில் உறுதிசெய்யவும்.')};
+// Where the reader was. Each entry of the browser's history has a number of its own; its place on the page is kept under that number for this tab
+// only, so that Back, Forward and a refresh return to the same line. A list also keeps its loaded records, and returns without asking again.
+const KEPT='tndw-places',PLACES_MAX=60,LISTS_MAX=8,LIST_AGE=15*60000;
+let places={},restoring=null,left=false,entry={k:0,d:0,v:null,l:null},placeTimer=0,entryUrl=location.href;const lists=new Map();
+try{history.scrollRestoration='manual'}catch{}
+try{const x=JSON.parse(sessionStorage.getItem(KEPT)||'{}');if(x&&typeof x==='object'&&!Array.isArray(x))places=x}catch{}
+const newKey=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+// The first record in view, with its distance from the top: text above it may have another height when it is drawn again.
+function readPlace(){
+  const y=Math.round(window.scrollY),p={y};
+  if(y>0){const seen={};for(const a of $('#main').querySelectorAll('[data-record]')){const id=a.dataset.record,n=seen[id]=(seen[id]||0)+1,b=a.getBoundingClientRect();if(b.height&&b.top>=60){p.r=id;p.n=n;p.o=Math.round(b.top);break}}
+    const open=[...$('#main').querySelectorAll('details')].map((d,i)=>d.open&&d.offsetParent?i:-1).filter(i=>i>=0);if(open.length)p.s=open.slice(0,30)}
+  return p;
+}
+function storePlaces(){const keys=Object.keys(places);for(const k of keys.slice(0,Math.max(0,keys.length-PLACES_MAX)))delete places[k];try{sessionStorage.setItem(KEPT,JSON.stringify(places))}catch{}}
+function savePlace(store=true){clearTimeout(placeTimer);placeTimer=0;if(restoring||left||!entry.k)return;const p=readPlace();delete places[entry.k];places[entry.k]=p;if(store)storePlaces()}
+// Before the page changes, while the old one still stands.
+function leavePage(){
+  if(left||restoring)return;savePlace();
+  if(browseViews.includes(entry.v)&&entry.v===currentPage&&!$('#browse').hidden&&$('#records').querySelector('[data-record]')&&!$('#records').querySelector('.skeleton')){
+    lists.delete(entry.k);lists.set(entry.k,{at:Date.now(),lang,view:entry.v,url:entryUrl,records:$('#records').innerHTML,count:$('#resultCount').innerHTML,state:$('#resultState').innerHTML,pages:$('#pagination').innerHTML,shown,resultTotal,pageSize,cursors:{...cursors},cursorFor});
+    if(lists.size>LISTS_MAX)lists.delete(lists.keys().next().value)}
+  left=true;setTimeout(()=>{left=false});
+}
+// A new page in the history. "l" is the last page before a record, where the record's own Back button goes.
+function visit(url){
+  leavePage();const from=entry,record=currentPage==='detail';
+  entry={k:newKey(),d:from.d+1,v:currentPage,p:from.v,l:record?(from.v==='detail'?from.l:{d:from.d,v:from.v}):null};
+  history.pushState(entry,'',url);entryUrl=location.href;
+}
+// The list as it was left, for the entry being returned to.
+function keptList(view){const x=restoring&&lists.get(entry.k);return x&&x.view===view&&x.lang===lang&&x.url===location.href&&Date.now()-x.at<LIST_AGE?x:null}
+function stopRestoring(){restoring=null}
+function restorePlace(p){
+  const run=restoring={},began=performance.now();let calm=0,opened=false,last=-1;if(!p){p={y:0};opened=true}
+  const step=()=>{
+    if(restoring!==run)return;const main=$('#main'),waiting=[...main.querySelectorAll('.skeleton')].some(x=>x.offsetParent);
+    if(!opened&&!waiting&&p.s){const all=main.querySelectorAll('details');for(const i of p.s)if(all[i]&&!all[i].open)all[i].open=true}if(!waiting)opened=true;
+    let y=p.y;if(p.r&&y){let n=0;for(const a of main.querySelectorAll('[data-record]'))if(a.dataset.record===p.r&&++n===p.n){const b=a.getBoundingClientRect();if(b.height)y=Math.round(b.top+window.scrollY-p.o);break}}
+    const most=Math.max(0,document.documentElement.scrollHeight-window.innerHeight),to=Math.min(Math.max(0,y),most);
+    if(Math.abs(window.scrollY-to)>1)window.scrollTo({top:to,behavior:'instant'});
+    calm=!waiting&&(y<=most+1||performance.now()-began>3000)&&to===last?calm+1:0;last=to;
+    if(calm>20||performance.now()-began>12000){restoring=null;savePlace();return}
+    requestAnimationFrame(step)};
+  requestAnimationFrame(step);
+}
+// The entry the browser has gone to. An address opened for the first time gets its number here.
+function enter(state,first=false){
+  if(state?.k){entry=state;restorePlace(places[state.k])}
+  else{stopRestoring();entry={k:newKey(),d:first?0:entry.d+1,v:null,p:first?null:entry.v,l:null};history.replaceState(entry,'',location.href)}
+  entryUrl=location.href;
+}
+// The view is known only once the address has been read.
+function named(view){if(entry.v!==view){entry={...entry,v:view};history.replaceState(entry,'',location.href)}}
+// The page's own Back button goes back in the browser's history when the page it names is there, and so keeps Forward working.
+function goBack(view){
+  const steps=currentPage==='detail'?entry.l?.v===view&&entry.l.d-entry.d:entry.p===view&&-1;
+  if(!(steps<0))return false;history.go(steps);return true;
+}
+for(const kind of ['wheel','touchstart','pointerdown','keydown'])window.addEventListener(kind,stopRestoring,{passive:true,capture:true});
+window.addEventListener('scroll',()=>{if(!restoring&&!placeTimer)placeTimer=setTimeout(savePlace,200)},{passive:true});
+window.addEventListener('pagehide',()=>savePlace());
 const PAGES=['home','browse','detail','coverage','priority','districts','insights','numbers','wanted','rules','parliament','worldbank','policies','sources','corrections'];
 function choose(view,save=true,keepPage=false){
-  closeMenu(false);currentPage=view;const listing=browseViews.includes(view);if(!listing&&view!=='detail')searching=false;
+  leavePage();closeMenu(false);currentPage=view;const listing=browseViews.includes(view);if(!listing&&view!=='detail')searching=false;
   document.body.dataset.view=view==='detail'?lastBrowse||'home':view;document.body.classList.toggle('searching',searching&&listing);
   for(const id of PAGES)$('#'+id).hidden=id!==(listing?'browse':view);
   markMenu(view);
   if(view!=='detail')document.title=(view==='home'?'':(view==='coverage'?t('coveragenav'):view==='insights'?t('insightshead'):view==='numbers'?t('numbershead'):view==='wanted'?t('wantedhead'):view==='rules'?t('ruleshead'):view==='worldbank'?t('worldbankhead'):view==='parliament'?t('parliamenthead'):view==='sources'?t('sourcehead'):t(view))+' | ')+'Tamil Nadu Data Watch';
-  if(view==='home'){showHome();if(save)history.pushState({},'','/')}
-  else if(view==='coverage'){loadCoverage();if(save)history.pushState({},'','/?view=coverage')}
-  else if(view==='districts'){loadDistrict();if(save)history.pushState({},'',placeUrl(currentPlace))}
-  else if(view==='numbers'){loadNumbers();if(save)history.pushState({},'','/?view=numbers')}
-  else if(view==='rules'){loadRules();if(save)history.pushState({},'','/?view=rules')}
-  else if(view==='wanted'){loadWanted();if(save)history.pushState({},'','/?view=wanted')}
-  else if(view==='worldbank'){loadWorldBank();if(save)history.pushState({},'','/?view=worldbank')}
-  else if(view==='parliament'){loadParliament();if(save)history.pushState({},'','/?view=parliament')}
-  else if(view==='policies'){lastBrowse=view;loadPolicies();if(save)history.pushState({},'',policiesUrl(policyYear))}
-  else if(view==='insights'){loadInsights();if(save)history.pushState({},'','/?view=insights')}
-  else if(view==='priority'){loadPriority();if(save)history.pushState({},'','/?view=priority')}
-  else if(view==='sources'){loadStatus();if(save)history.pushState({},'','/?view=sources')}
-  else if(view==='corrections'){if(save)history.pushState({},'','/?view=corrections')}
+  if(view==='home'){showHome();if(save)visit('/')}
+  else if(view==='coverage'){loadCoverage();if(save)visit('/?view=coverage')}
+  else if(view==='districts'){loadDistrict();if(save)visit(placeUrl(currentPlace))}
+  else if(view==='numbers'){loadNumbers();if(save)visit('/?view=numbers')}
+  else if(view==='rules'){loadRules();if(save)visit('/?view=rules')}
+  else if(view==='wanted'){loadWanted();if(save)visit('/?view=wanted')}
+  else if(view==='worldbank'){loadWorldBank();if(save)visit('/?view=worldbank')}
+  else if(view==='parliament'){loadParliament();if(save)visit('/?view=parliament')}
+  else if(view==='policies'){lastBrowse=view;loadPolicies();if(save)visit(policiesUrl(policyYear))}
+  else if(view==='insights'){loadInsights();if(save)visit('/?view=insights')}
+  else if(view==='priority'){loadPriority();if(save)visit('/?view=priority')}
+  else if(view==='sources'){loadStatus();if(save)visit('/?view=sources')}
+  else if(view==='corrections'){if(save)visit('/?view=corrections')}
   else if(listing){
     const tender=tenderView(view);$('#browseTitle').textContent=t(view);$('#browseIntro').textContent=INTRO[view]();lastBrowse=view;if(tender)fillOrgs();else fillDepartments(view);
     $('#monthWrap').hidden=$('#yearWrap').hidden=view==='deadlines';$('#showWrap').hidden=view!=='deadlines';pageSize=view==='awards'?10:20;
@@ -769,7 +831,7 @@ function choose(view,save=true,keepPage=false){
     if(view==='documents'){$('#monthWrap').hidden=true;$('#month').value=''}$('#kindWrap').hidden=!KINDS[view];$('#districtWrap').hidden=view==='deadlines';$('#sectorWrap').hidden=tender||view==='all';fillChoices(view);
     const first={documents:'kindWrap',deadlines:'showWrap',awards:'orgWrap'}[view]||'yearWrap';for(const el of $$('#filters .field,#filters>label'))el.classList.toggle('extra',!['queryWrap','typeWrap',first].includes(el.id));
     $('#deptWrap').hidden=tender||view==='all';$('#orgWrap').hidden=!tender;$('#statusWrap').hidden=!tender||view==='deadlines';$('#bidderWrap').hidden=!tender||view==='deadlines';$('#status').disabled=view==='awards';if(view==='awards')$('#status').value='awarded';else if($('#status').value==='awarded'&&!keepPage)$('#status').value='';
-    $('#govWrap').hidden=view==='deadlines';fillGovernments(view);fillDates(view,keepPage);syncCombos();if(!keepPage)page=0;markMenu(view);if(view==='documents'&&$('#kind').value==='audit'){$('#browseTitle').textContent=statusText({documentRecord:true,recordType:'audit'});$('#browseIntro').textContent=tr('Reports of the Comptroller and Auditor General of India on Tamil Nadu since 2009. They examine earlier years, and the findings are the auditor’s. Government replies, where given, are in the reports.','தமிழ்நாடு குறித்த இந்தியக் கணக்குத் தணிக்கைத் தலைவரின் அறிக்கைகள், 2009 முதல். இவை முந்தைய ஆண்டுகளை ஆய்வு செய்கின்றன; கண்டறிதல்கள் தணிக்கையாளருடையவை. அரசின் பதில்கள் இருப்பின் அறிக்கையிலேயே உள்ளன.')}if(save)history.pushState({},'',listUrl(view));browse()}
+    $('#govWrap').hidden=view==='deadlines';fillGovernments(view);fillDates(view,keepPage);syncCombos();if(!keepPage)page=0;markMenu(view);if(view==='documents'&&$('#kind').value==='audit'){$('#browseTitle').textContent=statusText({documentRecord:true,recordType:'audit'});$('#browseIntro').textContent=tr('Reports of the Comptroller and Auditor General of India on Tamil Nadu since 2009. They examine earlier years, and the findings are the auditor’s. Government replies, where given, are in the reports.','தமிழ்நாடு குறித்த இந்தியக் கணக்குத் தணிக்கைத் தலைவரின் அறிக்கைகள், 2009 முதல். இவை முந்தைய ஆண்டுகளை ஆய்வு செய்கின்றன; கண்டறிதல்கள் தணிக்கையாளருடையவை. அரசின் பதில்கள் இருப்பின் அறிக்கையிலேயே உள்ளன.')}if(save)visit(listUrl(view));browse()}
   window.scrollTo({top:0,behavior:'instant'})}
 
 // The side menu. On a wide screen it always stands at the left; on a phone it slides in over the page and holds the keyboard until it is closed.
@@ -854,7 +916,8 @@ function sourceNote(view,d){
   if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஏலக் கடைசித் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
 let cursors={},cursorFor='';
 async function browse(){
-  const seq=++sequence,view=currentPage;digestRows();resultTotal=0;
+  const seq=++sequence,view=currentPage,kept=keptList(view);digestRows();resultTotal=0;
+  if(kept){syncMore(false);syncSearch(false);filterNote(view);({pageSize,resultTotal,cursorFor}=kept);cursors={...kept.cursors};digestRows(kept.shown);$('#records').innerHTML=kept.records;$('#resultCount').innerHTML=kept.count;$('#resultState').innerHTML=kept.state;$('#pagination').innerHTML=kept.pages;return}
   pageSize=view==='awards'||view==='tenders'&&$('#status').value==='awarded'?10:20;
   syncMore(false);syncSearch(false);filterNote(view);if(view==='all')return browseAll(seq);
   $('#records').innerHTML=loading(tenderView(view));$('#resultCount').textContent='';$('#resultState').textContent='';$('#pagination').innerHTML='';let d;
@@ -873,7 +936,7 @@ async function browse(){
   if(d.cursor)cursors[page+1]=d.cursor;else delete cursors[page+1];
   digestRows(d.results||[]);resultTotal=d.count??shown.length;
   // An old or mistyped address can point past the last page.
-  if(!shown.length&&page>0&&resultTotal>0&&!d.more&&!d.partial&&page*pageSize>=resultTotal){page=Math.ceil(resultTotal/pageSize)-1;history.replaceState({},'',listUrl(view));return browse()}
+  if(!shown.length&&page>0&&resultTotal>0&&!d.more&&!d.partial&&page*pageSize>=resultTotal){page=Math.ceil(resultTotal/pageSize)-1;history.replaceState(entry,'',listUrl(view));return browse()}
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
   $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
   if(shown.length)$('#records').insertAdjacentHTML('beforeend',deepButton());
@@ -1040,7 +1103,7 @@ function boardImg(n){
     </text></svg>`;
 }
 const recordBoard=r=>{const n=recordPlaces(r);return n.length===1?'<a class="boardlink" href="'+placeUrl(n[0])+'" data-place="'+esc(n[0])+'">'+boardImg(n[0])+'<span>'+esc(placeLabel(n[0]))+'</span></a>':''};
-async function detail(id,kind,save=true){let seq=++sequence;currentRecord=currentKind=null;choose('detail',false);document.title=t(kind==='tender'?'tenders':'gos')+' | Tamil Nadu Data Watch';if(save)history.pushState({},'','/record/'+(kind==='tender'?'tender/':'')+encodeURIComponent(id));$('#detail').innerHTML=loading(false);let r;
+async function detail(id,kind,save=true){let seq=++sequence;currentRecord=currentKind=null;choose('detail',false);document.title=t(kind==='tender'?'tenders':'gos')+' | Tamil Nadu Data Watch';if(save)visit('/record/'+(kind==='tender'?'tender/':'')+encodeURIComponent(id));$('#detail').innerHTML=loading(false);let r;
   try{r=await api((kind==='tender'?'/api/tender/':'/api/record/')+encodeURIComponent(id))}catch(e){r=kind==='tender'?recent.find(x=>x.tender_id===id):null;if(!r&&seq===sequence)$('#detail').innerHTML='<button class="back" data-view="'+(kind==='tender'?'tenders':'gos')+'">‹ '+t(kind==='tender'?'tenders':'gos')+'</button><div class="empty">'+esc(e.message)+'</div>'}
   if(seq!==sequence||!r)return;currentRecord=r;currentKind=kind;renderDetail()}
 async function renderDetail(){if(!pictures)await Promise.race([imagesReady(),new Promise(f=>setTimeout(f,800))]);const r=currentRecord;if(r?.gazette)await Promise.race([deadLinks(),new Promise(f=>setTimeout(f,2000))]);if(!r||currentRecord!==r||currentPage!=='detail')return;const tender=isTender(r);let label=tender?'tenders':r.gazette?'gazette':r.documentRecord?'documents':'gos';document.title=(title(r)||'').slice(0,90)+' | Tamil Nadu Data Watch';const known=!r.origin||/^(portal|tnpcb|cma|dte|gazette|index)$/.test(r.origin),officialLink=onOfficialSite(r.source);let evidence=tender?tr('Reclaim Chennai public tender archive · '+(r.mode||'retrieved record'),'Reclaim Chennai பொது ஒப்பந்தப்புள்ளிக் காப்பகம் · '+(/saved/.test(r.mode)?'சேமித்த நகல்':'நேரடிக் காப்பகம்')):!known?tr('Found through another source. The link below opens the page or file it gave.','வேறொரு ஆதாரம் வழியாகக் கண்டறியப்பட்டது. அது தந்த பக்கம் அல்லது கோப்பு கீழே உள்ள இணைப்பில் உள்ளது.'):r.gazette?tr('Official Gazette list; the date is the Gazette publication date.','அதிகாரப்பூர்வ அரசிதழ் பட்டியல்; தேதி அரசிதழ் வெளியீட்டுத் தேதி.'):r.recordType==='cited'?tr('Order cited in an official Gazette notification.','அதிகாரப்பூர்வ அரசிதழ் அறிவிப்பில் குறிப்பிடப்பட்ட ஆணை.'):r.documentRecord?tr('Official Government of Tamil Nadu portal; only the year is listed.','தமிழ்நாடு அரசின் அதிகாரப்பூர்வ தளம்; ஆண்டு மட்டுமே உள்ளது.'):r.origin==='tnpcb'?tr('Official Tamil Nadu Pollution Control Board list of orders.','தமிழ்நாடு மாசுக் கட்டுப்பாட்டு வாரியத்தின் அதிகாரப்பூர்வ ஆணைப் பட்டியல்.'):r.origin==='cma'?tr('Official list of the Directorate of Municipal Administration; date as stated in the order number.','நகராட்சி நிர்வாக இயக்குநரகத்தின் அதிகாரப்பூர்வ பட்டியல்; ஆணை எண்ணில் உள்ள தேதி.'):r.origin==='dte'?tr('Official Directorate of Technical Education list. Many entries give only the year.','தொழில்நுட்பக் கல்வி இயக்ககத்தின் அதிகாரப்பூர்வ பட்டியல். பல பதிவுகளில் ஆண்டு மட்டுமே உள்ளது.'):r.origin==='portal'?tr('Official Government of Tamil Nadu G.O. list; date as listed there.','தமிழ்நாடு அரசின் அதிகாரப்பூர்வ அரசாணைப் பட்டியல்; தேதி அங்குள்ளபடி.'):tr('Credited G.O. index (Tamil Nadu Data) linking to the official file.','Tamil Nadu Data பட்டியல்; அதிகாரப்பூர்வ கோப்பிற்கான இணைப்புடன்.');const long=tender?(r.work_description!==title(r)?r.work_description:''):title(r)!==r.title?r.title:'',link=(text,url,cls)=>'<a class="'+cls+'" target="_blank" rel="noopener" href="'+href(url)+'">'+text+'</a>';
@@ -1051,9 +1114,9 @@ let main='<div class="panel"><h2>'+tr('In simple terms','எளிய விள�
 +(awarded(r)?'<details><summary>'+tr('Where the award details come from','ஒப்பந்த முடிவு விவரங்கள் எடுக்கப்பட்ட இடம்')+'</summary><p class="small">'+tr('The award date is the archive’s awarded_at field, not the publication, first-seen or update time; verify it against the original award notice (AOC). If the award heading is blank, only a bidder marked Accepted-AOC with an awarded value is used.','ஒப்பந்த முடிவுத் தேதி காப்பகத்தின் awarded_at புலத்திலிருந்து எடுக்கப்பட்டது; வெளியீடு அல்லது புதுப்பிப்புத் தேதி அல்ல. அசல் ஒப்பந்த முடிவு அறிவிப்புடன் (AOC) சரிபார்க்கவும். முடிவில் விவரம் இல்லையெனில், Accepted-AOC எனப் பதிவான ஏலதாரரின் விவரம் மட்டுமே பயன்படுத்தப்படுகிறது.')+'</p></details>':'')+'</div>'+(pictures&&pictureOf(r)?'<div id="art"></div>':'<div id="art" hidden></div>')+factsHtml(r)+postsHtml(r)+storyHtml(r);
 if(tender)main+=letterHtml(r)+cancelPaperHtml(r)+sameWorkHtml(r)+lifecycle(r)+noticesHtml(r)+'<div class="panel"><h2>'+tr('Bidders and evaluation','ஏலதாரர்களும் மதிப்பீடும்')+'</h2>'+bidHtml(r)+'</div>';
 main+='<div class="panel"><h2>'+tr('Sources and documents','ஆதாரங்களும் ஆவணங்களும்')+'</h2><p class="small">'+esc(evidence)+'</p>'+(tender?docHtml(r):'<a class="outline" target="_blank" rel="noopener" href="'+href(r.source)+'">'+(officialLink?tr('Original government source','அசல் அரசு ஆதாரம்'):tr('Source page','ஆதாரப் பக்கம்'))+'</a> <a class="outline" target="_blank" rel="noopener" href="'+href(r.archive||(known?'https://www.tn.gov.in/rti/govt_orders.htm':r.source))+'">'+tr('Source index','ஆதாரப் பட்டியல்')+'</a>')+'</div>';
-main+=officeHtml(r)+relatedHtml(r)+historyHtml(r);if(lastBrowse&&lastBrowse!=='all'&&(GROUP[lastBrowse]?!tender:tender)||lastBrowse==='all'||lastBrowse==='policies'&&r.documentRecord)label=lastBrowse;
+main+=officeHtml(r)+relatedHtml(r)+historyHtml(r);if(lastBrowse&&lastBrowse!=='all'&&(GROUP[lastBrowse]?!tender:tender)||lastBrowse==='all'||lastBrowse==='policies'&&r.documentRecord)label=lastBrowse;if(entry.l)label=entry.l.v;const backName=words[label]?t(label):words[label+'head']?t(label+'head'):tr('Back','பின்செல்');
 const lengthy=String(title(r)||'').length>140;
-$('#detail').innerHTML='<button class="back" data-view="'+label+'">‹ '+t(label)+'</button><div class="pagehead"><div>'+newTag(r)+'<span class="tag '+badgeClass(r)+'">'+esc(statusText(r))+'</span><h1 id="recordTitle" class="detailtitle'+(lengthy?' long cut':'')+'"'+langOf(title(r))+'>'+esc(title(r))+'</h1>'+(lengthy?'<button type="button" class="textlink" id="wholeTitle" aria-expanded="false" aria-controls="recordTitle">'+tr('Show the full subject','முழுத் தலைப்பையும் காட்டு')+'</button>':'')+'</div>'+recordBoard(r)+'</div><div class="detailgrid"><div>'+main+'</div><aside><div class="panel"><h2>'+tr('Shareable infographic','பகிரக்கூடிய தகவல் படம்')+'</h2><p class="small">'+tr('4:5 portrait · 1080 × 1350 PNG','4:5 வடிவம் · 1080 × 1350 PNG')+'</p><div class="preview"><img id="infographic" width="1080" height="1350" alt="'+esc(tr('Infographic of this record','இப்பதிவின் தகவல் படம்'))+'"></div><div class="sharebuttons"><button class="primary" id="downloadPng">'+tr('Download PNG','படத்தைப் பதிவிறக்கு')+'</button><button class="outline" id="copyCaption">'+tr('Copy caption','விளக்கத்தை நகலெடு')+'</button><button class="outline" id="shareRecord">'+tr('Share','பகிர்')+'</button><button class="outline" id="copyLink">'+tr('Copy link','இணைப்பை நகலெடு')+'</button><button class="outline" id="shareX">X</button><button class="outline" id="shareWhatsApp">WhatsApp</button></div><p class="small">'+tr('Generated from the available record. Check the original source before sharing.','கிடைத்த தரவிலிருந்து உருவாக்கப்பட்டது. பகிர்வதற்கு முன் அசல் ஆதாரத்தைச் சரிபார்க்கவும்.')+'</p><button class="textlink" id="reportRecord">'+tr('Report an error in this record','இப்பதிவில் உள்ள தவறைத் தெரிவிக்கவும்')+'</button></div></aside></div>';showPictures(r);if(lengthy){fitHeading();$('#wholeTitle').onclick=e=>{const b=e.currentTarget,open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);b.textContent=open?tr('Show less','சுருக்கிக் காட்டு'):tr('Show the full subject','முழுத் தலைப்பையும் காட்டு');fitHeading()}}$('#copyLink').onclick=()=>copyText(shareUrl(r));$('#reportRecord').onclick=()=>{choose('corrections');$('#correctionRef').value=shareUrl(r).slice(0,300);$('#correctionDescription').focus()};$('#downloadPng').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{saveFile(rid(r).slice(0,80).replace(/[^\w.-]+/g,'-')+'-'+lang+'.png','image/png',await cardPng(r))}catch{toast(tr('The picture could not be made. Please try again.','படத்தை உருவாக்க முடியவில்லை. மீண்டும் முயலவும்.'))}b.disabled=false};$('#copyCaption').onclick=()=>copyText(caption(r));$('#shareRecord').onclick=async()=>{try{if(navigator.share){let blob=await cardPng(r);let file=new File([blob],rid(r)+'.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){await navigator.share({title:title(r),text:caption(r),files:[file]});return}await navigator.share({title:title(r),text:title(r),url:shareUrl(r)})}else await copyText(caption(r))}catch(e){if(e.name!=='AbortError')copyText(caption(r))}};$('#shareX').onclick=()=>open('https://twitter.com/intent/tweet?text='+encodeURIComponent(brief(r))+'&url='+encodeURIComponent(shareUrl(r)),'_blank','noopener');$('#shareWhatsApp').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(caption(r)),'_blank','noopener');if(tender)showChanges(r)}
+$('#detail').innerHTML='<button class="back" data-view="'+label+'">‹ '+backName+'</button><div class="pagehead"><div>'+newTag(r)+'<span class="tag '+badgeClass(r)+'">'+esc(statusText(r))+'</span><h1 id="recordTitle" class="detailtitle'+(lengthy?' long cut':'')+'"'+langOf(title(r))+'>'+esc(title(r))+'</h1>'+(lengthy?'<button type="button" class="textlink" id="wholeTitle" aria-expanded="false" aria-controls="recordTitle">'+tr('Show the full subject','முழுத் தலைப்பையும் காட்டு')+'</button>':'')+'</div>'+recordBoard(r)+'</div><div class="detailgrid"><div>'+main+'</div><aside><div class="panel"><h2>'+tr('Shareable infographic','பகிரக்கூடிய தகவல் படம்')+'</h2><p class="small">'+tr('4:5 portrait · 1080 × 1350 PNG','4:5 வடிவம் · 1080 × 1350 PNG')+'</p><div class="preview"><img id="infographic" width="1080" height="1350" alt="'+esc(tr('Infographic of this record','இப்பதிவின் தகவல் படம்'))+'"></div><div class="sharebuttons"><button class="primary" id="downloadPng">'+tr('Download PNG','படத்தைப் பதிவிறக்கு')+'</button><button class="outline" id="copyCaption">'+tr('Copy caption','விளக்கத்தை நகலெடு')+'</button><button class="outline" id="shareRecord">'+tr('Share','பகிர்')+'</button><button class="outline" id="copyLink">'+tr('Copy link','இணைப்பை நகலெடு')+'</button><button class="outline" id="shareX">X</button><button class="outline" id="shareWhatsApp">WhatsApp</button></div><p class="small">'+tr('Generated from the available record. Check the original source before sharing.','கிடைத்த தரவிலிருந்து உருவாக்கப்பட்டது. பகிர்வதற்கு முன் அசல் ஆதாரத்தைச் சரிபார்க்கவும்.')+'</p><button class="textlink" id="reportRecord">'+tr('Report an error in this record','இப்பதிவில் உள்ள தவறைத் தெரிவிக்கவும்')+'</button></div></aside></div>';showPictures(r);if(lengthy){fitHeading();$('#wholeTitle').onclick=e=>{const b=e.currentTarget,open=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',open);b.textContent=open?tr('Show less','சுருக்கிக் காட்டு'):tr('Show the full subject','முழுத் தலைப்பையும் காட்டு');fitHeading()}}$('#copyLink').onclick=()=>copyText(shareUrl(r));$('#reportRecord').onclick=()=>{choose('corrections');$('#correctionRef').value=shareUrl(r).slice(0,300);$('#correctionDescription').focus()};$('#downloadPng').onclick=async e=>{const b=e.currentTarget;b.disabled=true;try{saveFile(rid(r).slice(0,80).replace(/[^\w.-]+/g,'-')+'-'+lang+'.png','image/png',await cardPng(r))}catch{toast(tr('The picture could not be made. Please try again.','படத்தை உருவாக்க முடியவில்லை. மீண்டும் முயலவும்.'))}b.disabled=false};$('#copyCaption').onclick=()=>copyText(caption(r));$('#shareRecord').onclick=async()=>{try{if(navigator.share){let blob=await cardPng(r);let file=new File([blob],rid(r)+'.png',{type:'image/png'});if(navigator.canShare?.({files:[file]})){await navigator.share({title:title(r),text:caption(r),files:[file]});return}await navigator.share({title:title(r),text:title(r),url:shareUrl(r)})}else await copyText(caption(r))}catch(e){if(e.name!=='AbortError')copyText(caption(r))}};$('#shareX').onclick=()=>open('https://twitter.com/intent/tweet?text='+encodeURIComponent(brief(r))+'&url='+encodeURIComponent(shareUrl(r)),'_blank','noopener');$('#shareWhatsApp').onclick=()=>open('https://wa.me/?text='+encodeURIComponent(caption(r)),'_blank','noopener');if(tender)showChanges(r)}
 const shareUrl=r=>location.origin+pathOf(r);
 const shorten=(x,n)=>{x=String(x||'').replace(/\s+/g,' ').trim();return x.length>n?x.slice(0,n-1).replace(/\s+\S*$/,'')+'…':x};
 // Fits a post on X with its link (Tamil letters count double there).
@@ -1378,7 +1441,7 @@ async function loadWorldBank(keep=false){
 const deptPicture=d=>{const a=DEPT_ART[d];return a?'<img class="deptpic" src="/departments/'+a[0]+'.webp" srcset="/departments/small/'+a[0]+'.webp 720w, /departments/'+a[0]+'.webp 960w" sizes="(max-width: 640px) 100vw, 260px" width="960" height="540" loading="lazy" decoding="async" alt="'+esc(tr(a[1],a[2]))+'">':''};
 let policyYear=null;
 const policiesUrl=y=>'/?view=policies'+(y?'&year='+y:''),budgetYear=y=>y+'–'+String(y+1).slice(2);
-function openPolicies(y,save=true){policyYear=y;choose('policies',false);if(save)history.pushState({},'',policiesUrl(y))}
+function openPolicies(y,save=true){policyYear=y;choose('policies',false);if(save)visit(policiesUrl(y))}
 // The governments in office at any time from 1 April of the year to 31 March of the next.
 const officesInYear=y=>TERMS.filter(x=>x.from<=(y+1)+'-03-31'&&(!x.next||x.next>y+'-04-01'));
 const officesHtml=y=>officesInYear(y).map(x=>'<span class="tag">'+esc(termName(x,lang==='ta'))+'</span>').join(' '+tr('then','பின்னர்')+' ');
@@ -1402,14 +1465,14 @@ async function loadPolicies(){
 $('#correctionForm').onsubmit=async e=>{e.preventDefault();let b=$('#correctionSubmit');b.disabled=true;try{const result=await api('/api/corrections',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({record:$('#correctionRef').value,description:$('#correctionDescription').value,evidence:$('#correctionEvidence').value,website:$('#correctionWebsite').value})});$('#correctionResult').textContent=tr('Received for review. Reference: ','மதிப்பாய்வுக்குப் பெறப்பட்டது. எண்: ')+result.id;e.target.reset()}catch(error){$('#correctionResult').textContent=error.message}finally{b.disabled=false}};
 $('#language').onclick=()=>{lang=lang==='ta'?'en':'ta';try{localStorage.setItem('tndw-lang',lang)}catch{}applyLanguage();if(currentPage==='detail'){if(currentRecord)renderDetail()}else if(currentPage==='home')showHome();else if(currentPage==='insights')loadInsights();else if(currentPage==='numbers')loadNumbers();else if(currentPage==='wanted')loadWanted();else if(currentPage==='rules')loadRules();else if(currentPage==='worldbank')loadWorldBank(true);else if(currentPage==='parliament')loadParliament();else if(currentPage==='policies')loadPolicies();else if(currentPage==='districts')loadDistrict();else if(currentPage==='sources')loadStatus();else if(currentPage==='coverage')loadCoverage();else if(currentPage==='priority')loadPriority();else if(browseViews.includes(currentPage))choose(currentPage,false,true)};
 const clearFilters=()=>{HTMLFormElement.prototype.reset.call($('#filters'));for(const id of ['department','org'])$('#'+id).value='';showMode='7'};
-$('#filters').onsubmit=e=>{e.preventDefault();for(const i of $$('.combo input'))i.blur();searching=true;document.body.classList.add('searching');page=0;showMode=$('#show').value;history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'instant'})};
+$('#filters').onsubmit=e=>{e.preventDefault();for(const i of $$('.combo input'))i.blur();searching=true;document.body.classList.add('searching');page=0;showMode=$('#show').value;visit(listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'instant'})};
 $('#recordType').onchange=e=>{choose(e.target.value);syncSearch(true)};$('#show').onchange=()=>$('#filters').requestSubmit();
 $('#month').onchange=()=>{if($('#month').value&&!$('#year').value)$('#year').selectedIndex=1};
 // The years offered follow the government; a year outside its term is cleared.
 $('#gov').onchange=()=>{fillDates(currentPage);syncMore()};$('#more').onclick=()=>syncMore(!$('#filters').classList.contains('open'));$('#filters').addEventListener('change',()=>syncMore());
 // One filter less, or other words, for the same list.
-function change(set){set();fillDates(currentPage,true);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse();$('#resultCount').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
-$('#reset').onclick=()=>{clearFilters();if(currentPage==='awards')$('#status').value='awarded';fillDates(currentPage);syncCombos();page=0;history.pushState({},'',listUrl(currentPage));browse()};
+function change(set){set();fillDates(currentPage,true);syncCombos();page=0;visit(listUrl(currentPage));browse();$('#resultCount').focus({preventScroll:true});window.scrollTo({top:0,behavior:'instant'})}
+$('#reset').onclick=()=>{clearFilters();if(currentPage==='awards')$('#status').value='awarded';fillDates(currentPage);syncCombos();page=0;visit(listUrl(currentPage));browse()};
 $('#menu').onclick=()=>$('#menu').getAttribute('aria-expanded')==='true'?closeMenu():openMenu();$('#menuClose').onclick=$('#menuShade').onclick=()=>closeMenu();
 document.addEventListener('keydown',e=>{if($('#menu').getAttribute('aria-expanded')!=='true')return;if(e.key==='Escape')return closeMenu();if(e.key!=='Tab')return;const all=[...$$('#nav button')],first=all[0],last=all.at(-1);if(e.shiftKey&&document.activeElement===first){e.preventDefault();last.focus()}else if(!e.shiftKey&&document.activeElement===last){e.preventDefault();first.focus()}});
 window.addEventListener('resize',()=>{if(sideMenu())closeMenu(false)});
@@ -1421,6 +1484,7 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!
   if(el.dataset.record){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();detail(el.dataset.record,el.dataset.kind)}
   else if(el.dataset.place!==undefined){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();openPlace(el.dataset.place)}
   else if(el.dataset.placelist){clearFilters();searching=true;fillChoices(el.dataset.placelist);$('#district').value=currentPlace;choose(el.dataset.placelist)}
+  else if(el.dataset.view&&el.classList.contains('back')&&goBack(el.dataset.view));
   else if(el.dataset.view==='districts')openPlace(null);
   else if(el.dataset.policyyear){if(e.ctrlKey||e.metaKey||e.shiftKey||e.button)return;e.preventDefault();openPolicies(Number(el.dataset.policyyear))}
   else if(el.dataset.view==='policies')openPolicies(el.classList.contains('back')&&currentPage==='detail'?policyYear:null);
@@ -1432,16 +1496,17 @@ document.addEventListener('click',e=>{const el=e.target.closest('button,a');if(!
   else if(el.dataset.docsearch!==undefined)documentRun(Number(el.dataset.docsearch)||0);
   else if(el.dataset.words)change(()=>{$('#query').value=el.dataset.words})
   else if(el.dataset.query){clearFilters();$('#query').value=el.dataset.query;searching=true;choose('all')}
-  else if(el.dataset.page){page=Math.max(0,page+Number(el.dataset.page));history.pushState({},'',listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'smooth'})}});
+  else if(el.dataset.page){page=Math.max(0,page+Number(el.dataset.page));visit(listUrl(currentPage));browse();window.scrollTo({top:0,behavior:'smooth'})}});
 let embedded=$('#recordData');
 async function route(){
   const visit=++sequence,href=location.href;
   const m=location.pathname.match(/^\/record\/(tender\/)?(.+)$/),p=new URLSearchParams(location.search);
+  if(m||p.get('record'))named('detail');
   if(m){if(embedded){const x=JSON.parse(embedded.textContent);embedded.remove();embedded=null;currentRecord=x.record;currentKind=x.kind;choose('detail',false);return renderDetail()}return detail(decodeURIComponent(m[2]),m[1]?'tender':'go',false)}
-  const at=location.pathname.match(/^\/district(?:\/([a-z-]+))?\/?$/);if(at)return openPlace(at[1]?placeOf(at[1]):null,false);
+  const at=location.pathname.match(/^\/district(?:\/([a-z-]+))?\/?$/);if(at){named('districts');return openPlace(at[1]?placeOf(at[1]):null,false)}
   if(p.get('record'))return detail(p.get('record'),p.get('type')||'go',false);
-  if(p.get('view')==='policies')return openPolicies(/^(19|20)\d\d$/.test(p.get('year')||'')?Number(p.get('year')):null,false);
-  const view=[...browseViews,'coverage','insights','numbers','wanted','rules','parliament','worldbank','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';
+  if(p.get('view')==='policies'){named('policies');return openPolicies(/^(19|20)\d\d$/.test(p.get('year')||'')?Number(p.get('year')):null,false)}
+  const view=[...browseViews,'coverage','insights','numbers','wanted','rules','parliament','worldbank','priority','sources','corrections'].includes(p.get('view'))?p.get('view'):'home';named(view);
   if(browseViews.includes(view)){if(!home){for(const id of PAGES)$('#'+id).hidden=id!=='browse';$('#browseTitle').textContent=t(view);$('#records').innerHTML=loading(tenderView(view))}if(!tenderView(view)){
       await loadHome();
       if(visit!==sequence||location.href!==href)return;
@@ -1450,4 +1515,4 @@ async function route(){
     for(const [k,id] of Object.entries(FIELDS)){const el=$('#'+id),v=p.get(k)||'';if(id==='department'&&v&&![...el.options].some(o=>o.value===v))el.add(new Option(deptLabel(v),v));if(id==='year'&&/^(18|19|20)\d\d$/.test(v)&&![...el.options].some(o=>o.value===v))el.add(new Option(v,v));el.value=v;if(el.selectedIndex===-1)el.value=''}
     page=Math.max(0,(Number(p.get('page'))||1)-1);searching=!!(p.get('q')||p.get('dept')||p.get('org')||p.get('gov')||p.get('district')||p.get('sector'));return choose(view,false,true)}
   choose(view,false)}
-window.addEventListener('popstate',route);window.addEventListener('resize',fitHeading);applyLanguage();loadHome();route();
+window.addEventListener('popstate',e=>{leavePage();enter(e.state);route()});window.addEventListener('resize',fitHeading);enter(history.state,true);applyLanguage();loadHome();route();
