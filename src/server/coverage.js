@@ -47,6 +47,10 @@ async function buildCoverage(env,working=false,fresh=false){
     ...(await tenderCoverage(env)),
     pending:jobs.filter(j=>!j.done_at&&!['docs','notes','links','dedupe','plan','recheck','outcome','verify'].includes(j.kind)).length,failing:jobs.filter(j=>j.error).length};
   const recent=(await env.DB.prepare('SELECT * FROM records WHERE grp=?1 AND date>=?2 AND same_as IS NULL UNION ALL SELECT * FROM records WHERE grp=?3 AND date>=?2 AND same_as IS NULL ORDER BY date DESC LIMIT 1500').bind('o',daysAgo(30),'g').all()).results.map(r=>shape(r));
+  // What was added or changed in the last 30 days, for "since your last visit". Found while the counts are made, so that no visit has to search for it.
+  const from=new Date(Date.now()-30*DAY).toISOString(),limit=120,late="date>=date(added_at,'-30 days')",pick=(what,cond,at)=>env.DB.prepare("SELECT * FROM (SELECT id,title,ref,dept,date,kind,grp,source,"+at+" at,'"+what+"' what FROM records WHERE same_as IS NULL AND kind<>'part' AND "+at+">=?1 AND "+cond+" ORDER BY "+at+" DESC LIMIT "+limit+")").bind(from);
+  const moved=(await env.DB.batch([pick('new',late,'added_at'),pick('older','NOT('+late+')','added_at'),pick('changed','changed_at>added_at','changed_at')])).flatMap(x=>x.results);
+  await writeCache(env,'changes',{from,limit,results:moved.map(r=>({id:r.id,title:str(r.title).slice(0,300),ref:r.ref,department:canonDept(r.dept),date:r.date,at:r.at,what:r.what,...(r.grp==='g'?{gazette:true}:{})}))});
   const listed=(await withGazetteChecks(env,recent)).map(x=>({...x,...priorityOf(x)})).filter(x=>x.score>=2).sort((a,b)=>b.score-a.score||b.date.localeCompare(a.date)||(b.amount||0)-(a.amount||0)),docs=new Set(),series=new Map();
   // One entry per document and at most two from a run of near-identical subjects.
   const top=listed.filter(x=>{const key=x.title.toLowerCase().replace(/[^a-z0-9\u0b80-\u0bff]+/g,'').slice(0,45),n=series.get(key)||0;if(docs.has(x.source)||n>=2)return false;docs.add(x.source);series.set(key,n+1);return true}).slice(0,20);

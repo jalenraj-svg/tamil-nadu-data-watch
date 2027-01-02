@@ -29,7 +29,7 @@ for(const [f,x] of [...mine.map(f=>[f,read(f)]),['index.html',html]])assert.equa
 // The page stand-in: each selector gives one object that keeps what is written to it.
 const els={},el=s=>els[s]??={dataset:{},style:{},hidden:false,innerHTML:'',textContent:'',remove(){},classList:{add(){},remove(){}},focus(){}};
 const c=vm.createContext({console,setTimeout,clearTimeout,URL,encodeURIComponent,location:{origin:'https://site.test'},localStorage:{getItem:()=>null,setItem(){}},document:{querySelector:el,querySelectorAll:()=>[],documentElement:{}},fetch:async u=>({ok:true,json:async()=>u==='/dead-links.json'?JSON.parse(fs.readFileSync('public/dead-links.json','utf8')):{topics:{},records:{}}})});
-vm.runInContext(shared()+mine.map(read).join('')+";const orgName=o=>o;let lastBrowse=null;const GROUP={};globalThis.ui={words,metaLine,amountLabel,AMOUNT_KINDS,priorityItem,card,caption,brief,WHY,explain,PRIORITY,VERIFIED,verifiedLabel,loadSources,downloadRecords,set:(l,r)=>{lang=l;currentPage='detail';currentRecord=r},draw:renderDetail}",c);
+vm.runInContext(shared()+mine.map(read).join('')+";const orgName=o=>o;const amendmentHtml=()=>'',recordTools=()=>'',wireRecord=()=>{},remembered=()=>'',marked=esc,mine={districts:[]},followLabel=()=>'';let entry={},lastBrowse=null;const GROUP={};globalThis.ui={words,metaLine,amountLabel,AMOUNT_KINDS,priorityItem,card,caption,brief,WHY,explain,PRIORITY,VERIFIED,verifiedLabel,loadSources,downloadRecords,set:(l,r)=>{lang=l;currentPage='detail';currentRecord=r},draw:renderDetail}",c);
 const ui=c.ui,text=h=>h.replace(/<[^>]+>/g,' ').replace(/\s+/g,' '),draw=async(l,r)=>{ui.set(l,r);await ui.draw();return els['#detail'].innerHTML};
 {
   const board=vm.runInContext("boardImg",c);

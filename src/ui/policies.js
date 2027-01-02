@@ -3,7 +3,7 @@
 const deptPicture=d=>{const a=DEPT_ART[d];return a?'<img class="deptpic" src="/departments/'+a[0]+'.webp" srcset="/departments/small/'+a[0]+'.webp 720w, /departments/'+a[0]+'.webp 960w" sizes="(max-width: 640px) 100vw, 260px" width="960" height="540" loading="lazy" decoding="async" alt="'+esc(tr(a[1],a[2]))+'">':''};
 let policyYear=null;
 const policiesUrl=y=>'/?view=policies'+(y?'&year='+y:''),budgetYear=y=>y+'–'+String(y+1).slice(2);
-function openPolicies(y,save=true){policyYear=y;choose('policies',false);if(save)history.pushState({},'',policiesUrl(y))}
+function openPolicies(y,save=true){policyYear=y;choose('policies',false);if(save)visit(policiesUrl(y))}
 // The governments in office at any time from 1 April of the year to 31 March of the next.
 const officesInYear=y=>TERMS.filter(x=>x.from<=(y+1)+'-03-31'&&(!x.next||x.next>y+'-04-01'));
 const officesHtml=y=>officesInYear(y).map(x=>'<span class="tag">'+esc(termName(x,lang==='ta'))+'</span>').join(' '+tr('then','பின்னர்')+' ');

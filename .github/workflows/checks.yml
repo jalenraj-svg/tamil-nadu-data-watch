@@ -27,5 +27,8 @@ jobs:
       - run: python3 -m venv /tmp/venv && /tmp/venv/bin/pip install -q playwright
       - run: npm install --prefix /tmp/axe --no-audit --no-fund axe-core
       - run: node scripts/assemble.mjs
+      - run: /tmp/venv/bin/python tests/browser/navigation.py
+      - run: /tmp/venv/bin/python tests/browser/mine.py
+        env: { AXE: /tmp/axe/node_modules/axe-core/axe.min.js }
       - run: /tmp/venv/bin/python tests/browser/accessibility.py
         env: { AXE: /tmp/axe/node_modules/axe-core/axe.min.js }

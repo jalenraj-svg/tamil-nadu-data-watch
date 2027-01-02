@@ -9,7 +9,7 @@ function row(r){
   else if(r.status==='cancelled')extra='<p class="meta"><strong>'+tr('Cancelled','ரத்து')+(cancelDay(r)?': ':'')+'</strong>'+esc(cancelDay(r)?niceDate(cancelDay(r)):'')+(r.cancellation_note?' · '+esc(r.cancellation_note):'')+'</p>';
   if(!live&&r.deadline_changed_at)extra+='<p class="meta"><s>'+esc(dateTime(r.first_closing_at))+'</s> → '+esc(dateTime(r.closing_at))+'</p>';
   const amount=isAward?esc(awardAmount(r))+'<small>'+tr('Awarded value','ஒப்பந்தத் தொகை')+'</small><small>'+tr('Estimate: ','மதிப்பீடு: ')+esc(displayValue(r))+'</small>'+(awardGap(r)?'<small>'+tr('Difference: ','வித்தியாசம்: ')+gapHtml(r)+'</small>':''):value(r)!=null||r.amountAmbiguous||isTender(r)?esc(displayValue(r))+'<small>'+esc(amountLabel(r))+(documentAmountPage(r)?' · '+esc(documentAmountPage(r)):'')+'</small>':r.documentAmount?'<small>'+esc(displayValue(r))+'</small>':'';
-  return '<article class="recordrow"><div class="topic" aria-hidden="true">'+themeIcon(r)+'</div><div>'+newTag(r)+'<span class="tag '+badgeClass(r)+'">'+esc(statusText(r))+'</span> '+verifiedTag(listVerified(r))+'<h3'+langOf(title(r))+'>'+linkTo(r,'plain clamp',esc(title(r)))+'</h3><div class="meta">'+meta.join(' · ')+'</div>'+extra+'</div><div class="amount">'+amount+'</div>'+linkTo(r,'outline view',tr('View record','காண்க'))+'</article>'}
+  const key=remembered(r);return '<article class="recordrow"><div class="topic" aria-hidden="true">'+themeIcon(r)+'</div><div>'+newTag(r)+'<span class="tag '+badgeClass(r)+'">'+esc(statusText(r))+'</span> '+verifiedTag(listVerified(r))+'<h3'+langOf(title(r))+'>'+linkTo(r,'plain clamp',marked(title(r)))+'</h3><div class="meta">'+meta.join(' · ')+'</div>'+extra+'<button type="button" class="textlink peek" data-preview="'+esc(key)+'" aria-haspopup="dialog" aria-label="'+esc(tr('Preview: ','முன்னோட்டம்: ')+String(title(r)).slice(0,80))+'">'+tr('Preview','முன்னோட்டம்')+'</button></div><div class="amount">'+amount+'</div>'+linkTo(r,'outline view',tr('View record','காண்க'))+'</article>'}
 const loading=slow=>'<div class="skeleton">'+(slow?tr('Loading records… The tender archive can take up to 30 seconds.','பதிவுகள் ஏற்றப்படுகின்றன… ஒப்பந்தப்புள்ளிக் காப்பகம் 30 விநாடிகள் வரை எடுக்கலாம்.'):tr('Loading records…','பதிவுகள் ஏற்றப்படுகின்றன…'))+'</div>';
 // Next steps for an empty result, from what is already on the page: no further search is made to suggest them.
 function deepButton(){return $('#query').value.trim()?'<p class="deep"><button type="button" class="primary" data-deep>'+tr('Deep search','ஆழ்ந்த தேடல்')+'</button> <span class="muted">'+tr('Also tries related words and close spellings.','தொடர்புடைய சொற்களையும் நெருங்கிய எழுத்துக்கூட்டல்களையும் தேடும்.')+'</span></p>':''}
@@ -75,9 +75,10 @@ function sourceNote(view,d){
   if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஏலக் கடைசித் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
 let cursors={},cursorFor='';
 async function browse(){
-  const seq=++sequence,view=currentPage;digestRows();resultTotal=0;
+  const seq=++sequence,view=currentPage,kept=keptList(view);digestRows();resultTotal=0;
+  if(kept){syncMore(false);syncSearch(false);syncListTools();filterNote(view);({pageSize,resultTotal,cursorFor}=kept);cursors={...kept.cursors};digestRows(kept.shown);kept.shown.forEach(remembered);$('#records').innerHTML=kept.records;$('#resultCount').innerHTML=kept.count;$('#resultState').innerHTML=kept.state;$('#pagination').innerHTML=kept.pages;return}
   pageSize=view==='awards'||view==='tenders'&&$('#status').value==='awarded'?10:20;
-  syncMore(false);syncSearch(false);filterNote(view);if(view==='all')return browseAll(seq);
+  syncMore(false);syncSearch(false);syncListTools();filterNote(view);if(view==='all')return browseAll(seq);
   $('#records').innerHTML=loading(tenderView(view));$('#resultCount').textContent='';$('#resultState').textContent='';$('#pagination').innerHTML='';let d;
   const base=request(view,pageSize,0);if(base!==cursorFor){cursorFor=base;cursors={}}
   const linked=new URLSearchParams(location.search).get('cursor');
@@ -94,10 +95,10 @@ async function browse(){
   if(d.cursor)cursors[page+1]=d.cursor;else delete cursors[page+1];
   digestRows(d.results||[]);resultTotal=d.count??shown.length;
   // An old or mistyped address can point past the last page.
-  if(!shown.length&&page>0&&resultTotal>0&&!d.more&&!d.partial&&page*pageSize>=resultTotal){page=Math.ceil(resultTotal/pageSize)-1;history.replaceState({},'',listUrl(view));return browse()}
+  if(!shown.length&&page>0&&resultTotal>0&&!d.more&&!d.partial&&page*pageSize>=resultTotal){page=Math.ceil(resultTotal/pageSize)-1;history.replaceState(entry,'',listUrl(view));return browse()}
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
   $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
-  if(shown.length)$('#records').insertAdjacentHTML('beforeend',deepButton());
+  if(shown.length)$('#records').insertAdjacentHTML('beforeend',nearHtml()+deepButton());
   if(view==='tenders')$('#records').insertAdjacentHTML('beforeend',documentButton());
   const last=Math.max(page+1,Math.ceil(resultTotal/pageSize));
   $('#pagination').innerHTML='<button class="outline" data-page="-1" '+(page===0?'disabled':'')+'>'+tr('Previous','முந்தையது')+'</button><span class="pageno">'+(page+1).toLocaleString('en-IN')+(d.more?'':' / '+last.toLocaleString('en-IN'))+'</span><button class="outline" data-page="1" '+((d.more?!d.cursor:page+1>=last)||(tenderView(view)&&page>=499)?'disabled':'')+'>'+tr('Next','அடுத்தது')+'</button>'}
