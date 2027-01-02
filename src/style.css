@@ -147,6 +147,9 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 /* The foot of the page starts below the first screen, so it does not jump while a list or the figures load. */
 #main{min-height:100vh}
 #insightsBody:not(:has(.years)){min-height:160vh}
+<<<<<<< HEAD
+.listtools button:empty{visibility:hidden}
+=======
 /* Kept records, tools of a list and of a record */
 .listtools,.recordtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.recordtools{margin:12px 0 4px}.listtools button,.recordtools button{min-height:38px}[aria-pressed=true].keep,#saveSearch[aria-pressed=true]{background:var(--tint);color:var(--strong)}
 .crumbs{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.crumbs span{color:var(--muted);font-size:13px;overflow-wrap:anywhere}
@@ -162,3 +165,4 @@ summary h2.inline{display:inline;margin:0 0 0 4px;font-size:19px}
 .lowdata .stat-art,.lowdata .topic,.lowdata .heroaside,.lowdata .placeart,.lowdata .detail-board{display:none}
 @media(max-width:680px){#browse .searchbar{position:sticky;top:0;z-index:20;background:var(--paper)}.listtools button,.recordtools button{flex:1 1 auto}}
 @media print{header,footer,.crumbs,.recordtools,.sharebuttons,.totop,.offline,#toast,aside,.sourcebanner,#reportRecord{display:none!important}.detailgrid{display:block!important}.panel{break-inside:avoid;border:1px solid #bbb;box-shadow:none}body{background:#fff;color:#000}a[href^="http"]:after{content:" (" attr(href) ")";font-size:11px;word-break:break-all}}
+>>>>>>> origin/main

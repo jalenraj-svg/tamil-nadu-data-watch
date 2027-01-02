@@ -2,6 +2,20 @@
 
 Newest first. One entry a day. Security details are not recorded here.
 
+## 2 January 2027
+
+**Completed**
+- Full test of pages, data, search, pictures, speed, automation and addresses. Fixed: Download PNG (failed since 29 December), wrong districts for offices that serve several, old figures shown as the amount of an order, a wrong file counted as verified, pictures chosen from look-alike words, search by date and by grouped figures (#278 to #282).
+- Back, Forward and refresh return to the same place (#283).
+- My Data Watch: saved and recent records, searches, watched tenders, follows, previews, offline copy, text size and low-data mode, all kept in the reader's browser (#284).
+
+**Remaining**
+- Documents to read before correcting: see the comment of 2 January on #152.
+- Owner: automatic publishing of nightly results to the protected branch still needs a person or Claude to merge.
+- Not tested: Firefox, Safari, real phones and screen readers.
+
+**Spending:** unchanged.
+
 ## 31 December 2026
 
 **Completed**
