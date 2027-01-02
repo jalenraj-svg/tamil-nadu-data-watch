@@ -20,6 +20,16 @@ state(){ gh api "repos/$repo/commits/$1/check-runs?app_id=15368&check_name=$2&fi
 ours(){ [ "$(pr "repos/$repo/pulls/$number" --jq '.state+" "+.head.sha+" "+.base.ref')" = "open $sha main" ]; }
 live(){ curl -fsS --max-time 30 -H 'cache-control: no-cache' "$site$1"; }
 healthy(){ live "/?check=$RANDOM" | grep -q 'id="main"' && live "/api/home?check=$RANDOM" | node -e 'const d=JSON.parse(require("fs").readFileSync(0,"utf8"));process.exit(d.years&&d.latest?0:1)'; }
+# The Cloudflare build of a commit failed.
+broken(){ [ "$(gh api "repos/$repo/commits/$1/check-runs?filter=latest&per_page=100" --jq '[.check_runs[]|select(.app.slug=="cloudflare-workers-and-pages" and .status=="completed" and .conclusion!="success" and .conclusion!="neutral" and .conclusion!="skipped")]|length' 2>/dev/null || echo 0)" != 0 ]; }
+# The live site shows these files exactly as they are in a commit, and answers. Waits up to the given number of rounds.
+shows(){ local commit=$1 rounds=${PUBLISH_ROUNDS:-$2} f ok; shift 2; for _ in $(seq "$rounds"); do ok=1
+    for f in "$@"; do [ "$(live "${f#public}?check=$RANDOM" 2>/dev/null | git hash-object --stdin)" = "$(git rev-parse "$commit:$f")" ] || { ok=""; break; }; done
+    if [ -n "$ok" ] && healthy; then return 0; fi
+    if broken "$commit"; then return 1; fi
+    sleep "$wait"; done; return 1; }
+# What the last change on main brought to the site, and the two files that every page needs.
+newest(){ { git log -1 --first-parent -m --name-only --diff-filter=AM --format= "$1" -- public | grep . | head -n 5 || true; git ls-tree --name-only "$1" public/app.js public/style.css; } | sort -u; }
 git config user.name "github-actions[bot]"; git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 for round in 1 2 3; do
   git fetch -q origin main; base=$(git rev-parse origin/main); branch="auto/$name-$run-$round"
@@ -39,7 +49,9 @@ for round in 1 2 3; do
     a=$(state "$sha" test || echo pending); b=$(state "$sha" browser || echo pending)
     case "$a$b" in *failed*) result=failed; break;; successsuccess) result=success; break;; esac; done
   if [ "$result" != success ]; then say "Not merged: the tests are $result. A person should look at it."; echo "::error::The tests are $result; pull request $number stays open and main is unchanged."; exit 1; fi
-  if ! healthy; then say "Not merged: the live site does not answer as it should."; echo "::error::The live site is not well. Nothing was published."; exit 1; fi
+  # Nothing goes on top of a failed deployment: what is on main now must be live first. This holds until it is repaired.
+  mapfile -t before < <(newest "$base")
+  if broken "$base" || ! shows "$base" 40 "${before[@]}"; then say "@${repo%%/*} Not merged: the live site does not show what is on main, so an earlier deployment has failed or is stuck. Publishing waits until that is repaired."; echo "::error::An earlier deployment is not live. Nothing was published."; exit 1; fi
   if ! ours; then echo "::notice::Pull request $number was closed or changed by someone. Nothing was published."; exit 0; fi
   if ! on; then say "Stopped: automatic publishing was switched off. Nothing was merged."; echo "::notice::Switched off. Nothing was published."; exit 0; fi
   # main moves forward to the tested commit itself, in one step. If main has changed since, or a check is missing, GitHub refuses this.
@@ -51,9 +63,8 @@ for round in 1 2 3; do
   [ "$round" != 3 ] || { echo "::error::main moved three times. The next run publishes this."; exit 1; }
 done
 # The live site must show the new files themselves, byte for byte, and still answer.
-mapfile -t files < <(git diff --name-only --diff-filter=AM "$base" "$sha" -- public | head -n 5); good=""
-for _ in $(seq 60); do sleep "$wait"; good=1
-  for f in "${files[@]}"; do [ "$(live "${f#public}?check=$RANDOM" 2>/dev/null | git hash-object --stdin)" = "$(git rev-parse "$sha:$f")" ] || { good=""; break; }; done
-  [ -z "$good" ] || { healthy && break; good=""; }; done
-if [ -z "$good" ]; then echo "::error::Published $sha, but the live site does not show it yet or does not answer. Look at the Cloudflare build. To undo: open pull request $number and press Revert."; exit 1; fi
+mapfile -t files < <(git diff --name-only --diff-filter=AM "$base" "$sha" -- public | head -n 5)
+if ! shows "$sha" 60 "${files[@]}"; then
+  say "@${repo%%/*} Published, but the live site does not show it or does not answer. Look at the Cloudflare build. Further publishing stops by itself until the site shows what is on main. To undo this change, press Revert here."
+  echo "::error::Published $sha, but it is not live. Further publishing waits. To undo: open pull request $number and press Revert."; exit 1; fi
 echo "Live: ${#files[@]} new file(s) checked on $site"

@@ -23,7 +23,7 @@ import {JOBS,RULES,problemIn,compare,ruleFor} from '../scripts/publish-guard.mjs
   no('documents','public/checks/2027-01.json','[]',null,/deleted/);no('images','public/images/scenes/a.webp','old','new',/approved picture/);no('notices','public/data/releases/salem.json',null,'{"items":',/not valid JSON/);no('notices','public/data/releases/salem.json',null,'{"items":[{"url":"ghp_'+'a'.repeat(36)+'"}]}',/key or a token/);
   no('parliament','data/parliament-checked.json','{"RS270":9}','{"RS270":4}',/goes back/);
 }
-const root=path.resolve('.'),dir=fs.mkdtempSync(os.tmpdir()+'/publish-'),env={...process.env,PATH:dir+'/bin:'+process.env.PATH,PUBLISH_WAIT:'0.05',GITHUB_RUN_ID:'7',GITHUB_RUN_ATTEMPT:'1',GITHUB_REPOSITORY:'o/r',GH_TOKEN:'run',PR_TOKEN:'app',SITE:'https://site.test',GIT_CONFIG_GLOBAL:dir+'/config',GIT_CONFIG_SYSTEM:'/dev/null'};
+const root=path.resolve('.'),dir=fs.mkdtempSync(os.tmpdir()+'/publish-'),env={...process.env,PATH:dir+'/bin:'+process.env.PATH,PUBLISH_WAIT:'0.05',PUBLISH_ROUNDS:'5',GITHUB_RUN_ID:'7',GITHUB_RUN_ATTEMPT:'1',GITHUB_REPOSITORY:'o/r',GH_TOKEN:'run',PR_TOKEN:'app',SITE:'https://site.test',GIT_CONFIG_GLOBAL:dir+'/config',GIT_CONFIG_SYSTEM:'/dev/null'};
 for(const k of Object.keys(env))if(/^GIT_(DIR|WORK_TREE|INDEX_FILE)$/.test(k))delete env[k];
 fs.writeFileSync(dir+'/config','[user]\nname=t\nemail=t@example.org\n[init]\ndefaultBranch=main\n');fs.mkdirSync(dir+'/bin');
 const git=(cwd,...a)=>execFileSync('git',a,{cwd,env,stdio:['ignore','pipe','pipe']}).toString().trim(),remote=dir+'/r.git',work=dir+'/w',other=dir+'/other',flag=(f,v)=>v===null?fs.rmSync(dir+'/'+f,{force:true}):fs.writeFileSync(dir+'/'+f,v);
@@ -33,6 +33,7 @@ fs.writeFileSync(dir+'/bin/gh',`#!/bin/bash
 echo "$GH_TOKEN $*" >> ${dir}/calls
 case "$*" in
   *issues?state=open*) cat ${dir}/switch;;
+  *check-runs?filter=latest*) if [ -e ${dir}/broken ]; then echo 1; else echo 0; fi;;
   *check-runs*) cat ${dir}/state
     if [ -e ${dir}/switch-after ]; then rm ${dir}/switch-after; echo 0 > ${dir}/switch; fi
     if [ -e ${dir}/move ]; then rm ${dir}/move; ( cd ${other} && git pull -q && echo x >> moved && git add . && git commit -qm moved && touch ${dir}/open && git push -q origin HEAD:main; rm -f ${dir}/open ) >/dev/null 2>&1; fi;;
@@ -44,7 +45,7 @@ exit 0
 // The live site shows what is on main, unless the build is broken.
 fs.writeFileSync(dir+'/bin/curl',`#!/bin/bash
 u="\${@: -1}"; p="\${u#https://site.test}"; p="\${p%%\\?*}"; [ ! -e ${dir}/down ] || exit 22
-case "$p" in /) echo '<main id="main">';; /api/home) echo '{"years":{},"latest":{}}';; *) [ ! -e ${dir}/stale ] || { echo old; exit 0; }; git -C ${remote} cat-file blob "main:public$p";; esac
+case "$p" in /) echo '<main id="main">';; /api/home) echo '{"years":{},"latest":{}}';; *) git -C ${remote} cat-file blob "$(cat ${dir}/shown 2>/dev/null || echo main):public$p";; esac
 `,{mode:0o755});
 const refs=()=>git(remote,'for-each-ref','--format=%(refname:short)').split('\n').sort(),head=r=>git(remote,'rev-parse',r),calls=()=>{const c=fs.existsSync(dir+'/calls')?fs.readFileSync(dir+'/calls','utf8'):'';flag('calls',null);return c};
 const fresh=()=>{git(work,'checkout','-q','-f','main');git(work,'pull','-q')},args=(name,patch)=>[root+'/scripts/publish-nightly.sh',name,'patch',patch],run=(name,patch,more={})=>{fresh();return spawnSync('bash',args(name,patch),{cwd:work,env:{...env,...more},encoding:'utf8'})};
@@ -83,7 +84,11 @@ try{
   // Two results that clash: the later one is not forced in. The same result again changes nothing.
   const a=good(),b=good();assert.equal(run('notices',a).status,0);was=head('main');x=run('notices',b);same('a clash');assert.match(x.stdout,/clash/);x=run('notices',a);assert.equal(head('main'),was);assert.deepEqual(refs(),['main']);
   // Published, but the site does not show it: reported, with the way back.
-  flag('stale','');x=run('notices',good());assert.equal(x.status,1);assert.match(x.stdout,/press Revert/);
+  calls();flag('shown',head('main'));x=run('notices',good());assert.equal(x.status,1);assert.match(x.stdout,/press Revert/);assert.match(calls(),/^app api .*comments -f body=@o Published, but the live site/m,'the owner is told');
+  // Until that is repaired nothing more is published. Then it goes on by itself.
+  was=head('main');x=run('notices',good());same('an earlier deployment failed');assert.match(x.stdout,/An earlier deployment is not live/);assert.match(calls(),/@o Not merged/);drop('auto/notices-7-1-1');
+  flag('shown',null);flag('broken','');x=run('notices',good());same('the Cloudflare build failed');drop('auto/notices-7-1-1');
+  flag('broken',null);x=run('notices',good());assert.equal(x.status,0,x.stdout+x.stderr);assert.match(x.stdout,/Live: 1/);
 }finally{fs.rmSync(dir,{recursive:true,force:true})}
 { // The workflows: only one may write, and the key is used in one place.
   const w=fs.readdirSync('.github/workflows').map(f=>[f,fs.readFileSync('.github/workflows/'+f,'utf8')]);
