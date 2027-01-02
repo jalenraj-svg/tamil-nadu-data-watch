@@ -1911,7 +1911,7 @@ const JOBS={
     if(from<0&&j.stored)throw Error('Official list came back empty; earlier records kept');
     if(hash===j.hash)return {bytes:html.length,same:true};
     const p=parseGoPage(html,j.part,j.year);
-    if(!p.records.length&&(j.stored||p.listed||!/No Data Found for current Year/i.test(html)))throw Error('Official list empty or unreadable; earlier records kept (entries on page '+p.listed+', unreadable '+p.skipped+', list markup '+(from<0?'absent':'present')+'; the page says: '+(plain(html.replace(/<(script|style|head|header|footer|nav)\b[\s\S]*?<\/\1>/gi,' ')).match(/.{0,80}\b(?:no (?:data|records?)|not found|error|unavailable|maintenance)\b.{0,80}/i)?.[0]||plain(html.replace(/<(script|style|head|header|footer|nav)\b[\s\S]*?<\/\1>/gi,' ')).slice(0,160)||'nothing')+')');
+    if(!p.records.length&&(j.stored||p.listed||!/No Data Found for current Year/i.test(html)))throw Error('Official list empty or unreadable; earlier records kept (entries on page '+p.listed+', unreadable '+p.skipped+', list markup '+(from<0?'absent':'present')+'; '+html.length+' characters; the page says: '+(plain(html.replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi,' ').replace(/<(header|footer|nav)\b[\s\S]*?<\/\1>/gi,' ')).slice(0,400)||'nothing')+')');
     if(!p.skipped)for(const r of p.records)r.completeList=true;
     const stats=await storeRecords(env,p.records);let writes=stats.writes;
     const known=p.years.filter(y=>y!==j.year&&y<=thisYear());if(known.length)writes+=await addJobs(env,known.map(y=>['go:'+j.part+':'+y,'go',j.part,j.label,y,1,new Date().toISOString()]));
@@ -2119,7 +2119,7 @@ async function runQueue(env){
     const before=writes,claim=await env.DB.prepare('UPDATE jobs SET tries=tries+1,error=?1 WHERE name=?2 AND error IS NOT ?1').bind(RUNNING,j.name).run();if(!written(claim))continue;writes+=written(claim);ran++;
     try{const r=await JOBS[j.kind](env,j);bytes+=r.bytes;writes+=r.writes||0;const due=r.due||(j.kind==='depts'?later(7*DAY):j.kind==='watch'?nextNight(15):nextDue(j.year));if(r.same)tally.pages_unchanged++;else if(r.stats){tally.pages_read++;for(const k of ['added','updated','unchanged','duplicates'])tally[k]+=r.stats[k];if(r.stats.added)got[j.kind]=(got[j.kind]||0)+r.stats.added}
       await (r.same?save('due=?,tries=0,error=NULL,done_at=?',due,now,j.name):save('due=?,tries=0,error=NULL,done_at=?,listed=?,stored=?,hash=?,note=?',due,now,r.listed,r.stored,r.hash||null,r.note?JSON.stringify(r.note):null,j.name));delete rest[server];if(due<=new Date().toISOString())waiting.add(j.name);report.push(j.name)} // asks to go on at once
-    catch(e){bytes+=50000;await save('due=?,error=?',backoff(j.tries),str(e.message).slice(0,150)||'Failed',j.name);report.push(j.name+' failed');
+    catch(e){bytes+=50000;await save('due=?,error=?',backoff(j.tries),str(e.message).slice(0,600)||'Failed',j.name);report.push(j.name+' failed');
       // A page that came but could not be used is that list's own problem. No page at all is the server's: after two in a row, with nothing
       // read in between, it rests for 5 minutes, then 10, 20, 40 and at most 60.
       if(/earlier records kept|list layout|expected list/i.test(e.message))delete rest[server];else{down.add(server);const fails=(rest[server]?.fails||0)+1;rest[server]={fails,until:fails<2?'':later(Math.min(60,5*2**(fails-2))*60000)}}}
