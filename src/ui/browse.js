@@ -72,7 +72,7 @@ function sourceNote(view,d){
   else parts.push(warningText(d.warning)||(d.updated?tr('saved copy, ','சேமித்த நகல், ')+savedAt(d.updated):tr('live archive','நேரடிக் காப்பகம்')));
   if(d.partial)parts.push(tr('Only part of the archive could be checked. Continue with Next.','காப்பகத்தின் ஒரு பகுதியை மட்டுமே சரிபார்க்க முடிந்தது. அடுத்து என்பதைத் தேர்ந்தெடுக்கவும்.'));
   if(d.left_out)parts.push(tr('Duplicates or records with unreliable publication dates were omitted. Try searching by tender number.','நகல் பதிவுகள் அல்லது நம்பகமற்ற வெளியீட்டுத் தேதிகளைக் கொண்ட பதிவுகள் நீக்கப்பட்டுள்ளன. ஒப்பந்தப்புள்ளி எண் கொண்டு தேடவும்.'));
-  if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஒப்பந்தப்புள்ளி முடிவுத் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
+  if($('#gov').value)parts.push(tr('Tenders invited during that term; the award may fall in another','அந்த ஆட்சியில் கோரப்பட்ட ஒப்பந்தப்புள்ளிகள்; முடிவு வேறு ஆட்சியில் இருக்கலாம்'));if(view==='awards')parts.push(tr('Sorted by tender closing date, not award date','ஏலக் கடைசித் தேதி வரிசை'));if(d.scope==='recent'&&!d.since)parts.push(tr('Tenders published in the last 210 days; search to cover all years','கடந்த 210 நாட்களில் வெளியான ஒப்பந்தப்புள்ளிகள்; அனைத்து ஆண்டுகளுக்கும் தேடவும்'));return parts.join(' · ')}
 let cursors={},cursorFor='';
 async function browse(){
   const seq=++sequence,view=currentPage;digestRows();resultTotal=0;
@@ -93,6 +93,8 @@ async function browse(){
   }
   if(d.cursor)cursors[page+1]=d.cursor;else delete cursors[page+1];
   digestRows(d.results||[]);resultTotal=d.count??shown.length;
+  // An old or mistyped address can point past the last page.
+  if(!shown.length&&page>0&&resultTotal>0&&!d.more&&!d.partial&&page*pageSize>=resultTotal){page=Math.ceil(resultTotal/pageSize)-1;history.replaceState({},'',listUrl(view));return browse()}
   $('#resultCount').textContent=resultTotal.toLocaleString('en-IN')+(d.more?'+':'')+' '+tr('matching records','பொருந்தும் பதிவுகள்');$('#resultState').textContent=sourceNote(view,d);
   $('#records').innerHTML=shown.map(row).join('')||(d.partial?'<div class="note">'+tr('No matches in this part of the archive.','காப்பகத்தின் இந்தப் பகுதியில் பொருத்தங்கள் இல்லை.')+'</div>':view==='deadlines'&&showMode==='changed'?'<div class="empty">'+tr('No changed deadline noticed yet. Open tenders are compared every night.','மாற்றப்பட்ட கடைசித் தேதி இதுவரை இல்லை. ஒவ்வொரு இரவும் ஒப்பிடப்படுகிறது.')+'</div>':nothing(nextSteps(view)));
   if(shown.length)$('#records').insertAdjacentHTML('beforeend',deepButton());

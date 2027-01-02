@@ -70,6 +70,7 @@ WIDE = """() => { const room = document.documentElement.clientWidth; if (documen
 def main():
     server = subprocess.Popen(['node', '--no-warnings', 'scripts/dev.mjs'], cwd=ROOT, env={**os.environ, 'PORT': PORT}, stdout=subprocess.DEVNULL)
     problems = {}
+    downloads = 0
     try:
         for _ in range(90):
             if server.poll() is not None:
@@ -135,6 +136,16 @@ def main():
                             if wide:
                                 note('with wide letters: ' + wide)
                         page.evaluate(AXE + ';0')
+                        if width < 500 and page.locator('#downloadPng').count() and page.locator('#downloadPng').is_visible():  # the picture is really made and saved, 1080 x 1350
+                            try:
+                                with page.expect_download(timeout=20000) as got:
+                                    page.click('#downloadPng')
+                                head = open(got.value.path(), 'rb').read(24)
+                                if head[:8] != b'\x89PNG\r\n\x1a\n' or (int.from_bytes(head[16:20], 'big'), int.from_bytes(head[20:24], 'big')) != (1080, 1350):
+                                    note('the downloaded picture is not a PNG of 1080 x 1350')
+                                downloads += 1
+                            except Exception as e:
+                                note('Download PNG gives no picture: ' + type(e).__name__)
                         if width < 500 and path == '/' and not marked:  # the side menu: opens, holds the keyboard, closes with Escape and after a choice
                             page.click('#menu')
                             page.wait_for_timeout(300)
@@ -172,6 +183,9 @@ def main():
     finally:
         server.terminate()
         server.wait()
+    if not downloads:
+        problems['No record picture was downloaded, so Download PNG was not tested'] = ['the whole run']
+    print(f'Pictures downloaded: {downloads}')
     if os.environ.get('GITHUB_ACTIONS'):  # shown on the pull request itself
         for text, at in problems.items():
             print('::error::' + text.replace('\n', ' ') + f' ({len(at)} time(s), first on {at[0]})')
