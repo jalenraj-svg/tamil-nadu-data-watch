@@ -29,7 +29,7 @@ vm.runInContext('const PAGE=\'<title>x</title><meta name="description" content="
 { // Each district list is prepared under the very name the page asks for, all 114 in one round, and a failed one is not stored.
   const kept=[],env={DB:{prepare:sql=>({bind:(...v)=>({run:async()=>{if(/INSERT/i.test(sql))kept.push(v[0]);return {meta:{}}},first:async()=>null,all:async()=>({results:[]})}),run:async()=>({meta:{}})})}};
   const asked=[];c.fetch=async u=>{asked.push(String(u));return new Response(JSON.stringify({count:0,results:[]}),{headers:{'content-type':'application/json'}})};
-  const made=new Set();for(let i=0;i<114;i++)made.add(await t.preparePlace(env,i*2));assert.equal(made.size,114);assert.ok(!made.has(null));
+  const made=new Set();for(let i=0;i<114;i++)made.add(await t.preparePlace(env,i*4));assert.equal(made.size,114);assert.ok(!made.has(null));
   const page=t.searchKey(t.safeTenderParams(new URL('https://x/api/tenders?'+t.placeQuery('awards','Salem'))));assert.ok(kept.includes(page),'the page finds the prepared list');
   const before=kept.length;c.fetch=async()=>{throw Error('down')};assert.equal(await t.preparePlace(env,0),null);assert.equal(kept.length,before);
 }
