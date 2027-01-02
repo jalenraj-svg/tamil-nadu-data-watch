@@ -81,6 +81,15 @@ async function freshness(env){
   return {now:new Date(now).toISOString(),level:usage.level,percent:usage.percent,expected:usage.expected,sources:[
     sum('orders',PACE.go,j=>j.kind==='go'&&year(j),o[0]?.m),sum('gazette',PACE.ordinary,j=>/ordinary$/.test(j.kind)&&year(j),g[0]?.m),sum('tenders',PACE.newest,j=>j.kind==='newest'),
     sum('deadlines',PACE.soonest,j=>j.kind==='watch',t[0]?.m),sum('awards',PACE.awards,j=>j.kind==='awards')].filter(Boolean)}}
+// The last 24 hours on one small page, so that a daily summary needs no other reading. "new" is recent by its own date; "older" was only found now.
+async function dayDigest(env){
+  const since=new Date(Date.now()-DAY).toISOString(),ist=new Date(Date.now()+19800000-DAY).toISOString().slice(0,19),[t,d]=(await env.DB.batch([
+    env.DB.prepare("SELECT sum(published_at>=?1 AND published_at<=?2) published,sum(changed_at>=?3) deadline_changed,sum(outcome='cancelled' AND outcome_at>=?1) cancelled FROM tender_watch").bind(ist,new Date(Date.now()+19800000).toISOString().slice(0,19),since),
+    env.DB.prepare('SELECT day,added,updated,unchanged,duplicates FROM daily ORDER BY day DESC LIMIT 2')])).map(r=>r.results),
+    all=(await readCache(env,'changes'))?.data?.results?.filter(r=>r.at>=since)||[],by=w=>all.filter(r=>r.what===w),e=(await readCache(env,'editorial'))?.data,f=await freshness(env);
+  return {from:since,to:f.now,records:{new:by('new').length,older_found:by('older').length,changed:by('changed').length,list:by('new').slice(0,15).map(r=>({title:r.title.slice(0,160),ref:r.ref,department:r.department,date:r.date,page:'/record/'+encodeURIComponent(r.id)}))},
+    tenders:{published:t[0].published||0,deadline_changed:t[0].deadline_changed||0,cancelled:t[0].cancelled||0},days:d,sources:f.sources.map(s=>({key:s.key,state:s.state,checked:s.checked})),budget_percent:f.expected,
+    waiting:e?{faults:e.attention.map(a=>a.what),texts:e.texts.waiting,scenes:e.pictures.scenes.waiting,record_pictures:e.pictures.records.waiting}:null}}
 async function storedJson(env,name,seconds){const row=await env.DB.prepare('SELECT body,updated_at FROM source_cache WHERE name=?').bind(name).first();if(!row)return json({error:'This page is being prepared. Please try again in a few minutes.'},503);return new Response(row.body.replace(/^\{/,'{"updated":"'+row.updated_at+'",'),{headers:jsonHeaders(seconds)})}
 // The shape the site already uses for a record.
 // New: first seen on the official list in the last 48 hours, and dated in the 30 days before that. Older documents that are collected now are not new.

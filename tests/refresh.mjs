@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import {DatabaseSync} from 'node:sqlite';
 import {server,shared} from '../scripts/assemble.mjs';
-const w=await import('data:text/javascript;base64,'+Buffer.from('const PAGE="";\n'+shared()+server()+'\nexport {runQueue,JOBS,soon,backoff,paceOf,budgetState,BUDGET,meteredDb,saveUsage,usageTally,freshness,preparePlace,seedJobs,todayIST,monthIST};').toString('base64'));
+const w=await import('data:text/javascript;base64,'+Buffer.from('const PAGE="";\n'+shared()+server()+'\nexport {runQueue,JOBS,soon,backoff,paceOf,budgetState,BUDGET,meteredDb,saveUsage,usageTally,freshness,dayDigest,preparePlace,seedJobs,todayIST,monthIST};').toString('base64'));
 let failWrites=false;
 const open=()=>{const db=new DatabaseSync(':memory:');for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+f,'utf8'));
   const stmt=(q,a=[])=>({bind:(...x)=>stmt(q,x),async run(){if(failWrites&&/tender_watch/.test(q)&&/INSERT/.test(q))throw Error('D1_ERROR: database is busy');const s=db.prepare(q);if(/^\s*(SELECT|WITH)/i.test(q)){const results=s.all(...a);return {results,meta:{rows_written:0,rows_read:results.length}}}const n=Number(s.run(...a).changes);return {results:[],meta:{rows_written:n,rows_read:0}}},all(){return this.run()},async first(){return (await this.run()).results[0]??null}});
@@ -69,5 +69,11 @@ const plan=x=>x.db.exec("DELETE FROM source_cache WHERE name='writes'");
 { // What the site says about it.
   const x=open(),y=+day(0).slice(0,4),now=new Date().toISOString();job(x,'go:1:'+y,'go','1',{year:y,done:now});job(x,'go:2:'+y,'go','2',{year:y,done:new Date(Date.now()-20*HOUR).toISOString()});job(x,'newest:tenders','newest','tenders',{done:now});job(x,'awards:recent','awards','recent');
   const f=await w.freshness(x.env),s=Object.fromEntries(f.sources.map(s=>[s.key,s.state]));assert.deepEqual(s,{orders:'delayed',tenders:'ok',awards:'waiting'});assert.equal(f.sources[0].checked,now);assert.equal(f.sources[0].every,3);
+}
+{ // The day's digest: the last 24 hours only, and small.
+  const x=open(),now=new Date().toISOString(),old=new Date(Date.now()-3*86400000).toISOString(),r=(id,at,what)=>({id,title:'T '.repeat(200),ref:'G.O. 1',department:'Public',date:day(0),at,what});
+  x.db.prepare("INSERT INTO source_cache VALUES('changes',?,'x')").run(JSON.stringify({results:[...Array.from({length:40},(_,i)=>r('n'+i,now,'new')),r('o',now,'older'),r('gone',old,'new')]}));
+  x.db.prepare("INSERT INTO tender_watch(tender_id,title,published_at,closing_at,first_closing_at,changed_at) VALUES('a','A',?,'2999','2999',?),('b','B','2020-01-01T10:00:00','2999','2999',NULL),('c','C','2999-01-01T10:00:00','2999','2999',NULL)").run(new Date(Date.now()+19800000-HOUR).toISOString().slice(0,19),now);
+  const d=await w.dayDigest(x.env);assert.deepEqual([d.records.new,d.records.older_found,d.records.list.length],[40,1,15]);assert.deepEqual(d.tenders,{published:1,deadline_changed:1,cancelled:0});assert.equal(d.waiting,null);assert.ok(JSON.stringify(d).length<8000);
 }
 console.log('Refresh checks passed');

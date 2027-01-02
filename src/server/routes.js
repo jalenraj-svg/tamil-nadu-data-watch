@@ -55,6 +55,7 @@ async function recordRoutes(req,env,u){
   if(path==='/api/sources')return json(sourceList(),200,3600);
   if(path==='/api/policies')return json(await policies(env,u.searchParams.get('year')),200,900);
   if(path==='/api/coverage')return storedJson(env,'coverage',900);
+  if(path==='/api/digest')return json(await dayDigest(env),200,600);
   if(path==='/api/freshness')return json(await freshness(env),200,120);
   if(path==='/api/changes')return storedJson(env,'changes',900);
   if(path==='/api/editorial')return storedJson(env,'editorial',300);
