@@ -8,6 +8,19 @@ async function getRecord(env,id,related=true){
   if(related)out.verification={...await verificationOf(env,r),...(out.verification.facts||out.verification.status==='conflict'&&out.verification.fields?out.verification:{})};
   if(related){const [also,past]=(await env.DB.batch([env.DB.prepare('SELECT source,ref,title,date,origin,archive FROM record_sources WHERE record_id=? LIMIT 10').bind(r.id),env.DB.prepare('SELECT at,before FROM revisions WHERE record_id=? ORDER BY at DESC LIMIT 10').bind(r.id)])).map(x=>x.results);if(also.length)out.sources=also;if(past.length)out.revisions=past.map(x=>({at:x.at,before:JSON.parse(x.before)}))}
   if(related&&r.go_key){const {results}=await env.DB.prepare('SELECT * FROM records WHERE go_key=? AND n<>? AND same_as IS NULL LIMIT 20').bind(r.go_key,r.n).all();const same=results.filter(x=>sameDept(x.dept+' '+(x.go_ref||''),r.dept+' '+(r.go_ref||''))).slice(0,6).map(r=>shape(r));if(same.length)out.related=await withGazetteChecks(env,same)}
+  if(related&&r.kind==='go')out.named=await namedOrders(env,r);if(out.named&&!out.named.length)delete out.named;
+  return out;
+}
+// Orders tied together by an official subject: "Amendment to G.O.(Ms) No.65, Revenue Department, dated 2.3.2020". Series, number, year and department must
+// agree, and the subject must say that it amends, modifies, replaces or cancels. A similar title is never enough.
+const AMENDS=/\b(?:amend(?:ment|ments|ed|ing|s)?|modif(?:y|ied|ication|ications)|supersed\w*|supersession|cancel(?:led|lation)|rescind\w*|revoked|corrigendum|erratum)\b/i;
+async function namedOrders(env,r){
+  const year=r.date.slice(0,4),out=[],own=sameDept,says=x=>AMENDS.test(x.title)?citedKey(x.title.replace(/^.*?(?=\bG\s*\.?\s*[O0])/i,''),x.date.slice(0,4)):null,key=says(r);
+  if(key&&key!==r.go_key&&!key.startsWith('x-')){const {results}=await env.DB.prepare("SELECT * FROM records WHERE go_key=? AND kind='go' AND same_as IS NULL LIMIT 20").bind(key).all(),fit=results.filter(x=>x.date<=r.date&&own(x.dept,r.dept));
+    if(fit.length===1)out.push({by:'this',ref:fit[0].ref,record:shape(fit[0])});else if(!results.length){const [s,n,y]=key.split('-');out.push({by:'this',ref:'G.O.('+s.toUpperCase()+') No.'+n+', '+y})}}
+  const [s,n]=str(r.go_key).split('-');
+  if(n&&s!=='x'){const {results}=await env.DB.prepare('SELECT r.* FROM records_fts f JOIN records r ON r.n=f.rowid WHERE records_fts MATCH ?1 AND r.kind=\'go\' AND r.same_as IS NULL AND r.date>=?2 AND r.n<>?3 LIMIT 60').bind('{title} : ("'+n+'" AND (amend* OR modif* OR supers* OR cancel* OR rescind* OR revoked OR corrigendum OR erratum))',r.date,r.n).all();
+    for(const x of results)if(out.length<6&&says(x)===r.go_key&&own(x.dept,r.dept))out.push({by:'later',ref:x.ref,record:shape(x)})}
   return out;
 }
 const attr=s=>str(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -48,7 +61,7 @@ const SITEMAP_SIZE=5000,xml=body=>new Response('<?xml version="1.0" encoding="UT
 async function sitemap(env,origin,part){
   if(!part){const top=(await env.DB.prepare('SELECT max(n) m FROM records').first())?.m||0,pages=Math.ceil(top/SITEMAP_SIZE);return xml('<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+Array.from({length:pages},(_,i)=>'<sitemap><loc>'+origin+'/sitemap-'+(i+1)+'.xml</loc></sitemap>').join('')+'</sitemapindex>')}
   const {results}=await env.DB.prepare('SELECT id FROM records WHERE n>? AND n<=? AND same_as IS NULL').bind((part-1)*SITEMAP_SIZE,part*SITEMAP_SIZE).all();
-  return xml('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+(part===1?'<url><loc>'+origin+'/</loc></url>'+Object.keys(VIEWS).filter(v=>v!=='corrections').map(v=>'<url><loc>'+origin+'/?view='+v+'</loc></url>').join('')+['',...DISTRICTS.map(d=>'/'+placeSlug(d[0]))].map(s=>'<url><loc>'+origin+'/district'+s+'</loc></url>').join(''):'')+results.map(r=>'<url><loc>'+attr(origin+'/record/'+encodeURIComponent(r.id))+'</loc></url>').join('')+'</urlset>');
+  return xml('<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">'+(part===1?'<url><loc>'+origin+'/</loc></url>'+Object.keys(VIEWS).filter(v=>!['corrections','mine'].includes(v)).map(v=>'<url><loc>'+origin+'/?view='+v+'</loc></url>').join('')+['',...DISTRICTS.map(d=>'/'+placeSlug(d[0]))].map(s=>'<url><loc>'+origin+'/district'+s+'</loc></url>').join(''):'')+results.map(r=>'<url><loc>'+attr(origin+'/record/'+encodeURIComponent(r.id))+'</loc></url>').join('')+'</urlset>');
 }
 async function deadlines(env,p){
   const mode=p.get('mode')==='changed'?'changed':'closing',now=new Date(Date.now()+19800000).toISOString().slice(0,19),where=[],args=[];
