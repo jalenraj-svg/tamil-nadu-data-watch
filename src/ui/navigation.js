@@ -1,11 +1,12 @@
-const PAGES=['home','browse','detail','coverage','priority','districts','insights','numbers','wanted','rules','parliament','worldbank','policies','sources','corrections'];
+const PAGES=['home','browse','detail','coverage','priority','districts','insights','numbers','wanted','rules','parliament','worldbank','policies','mine','sources','corrections'];
 function choose(view,save=true,keepPage=false){
   leavePage();closeMenu(false);currentPage=view;const listing=browseViews.includes(view);if(!listing&&view!=='detail')searching=false;
   document.body.dataset.view=view==='detail'?lastBrowse||'home':view;document.body.classList.toggle('searching',searching&&listing);
   for(const id of PAGES)$('#'+id).hidden=id!==(listing?'browse':view);
   markMenu(view);
-  if(view!=='detail')document.title=(view==='home'?'':(view==='coverage'?t('coveragenav'):view==='insights'?t('insightshead'):view==='numbers'?t('numbershead'):view==='wanted'?t('wantedhead'):view==='rules'?t('ruleshead'):view==='worldbank'?t('worldbankhead'):view==='parliament'?t('parliamenthead'):view==='sources'?t('sourcehead'):t(view))+' | ')+'Tamil Nadu Data Watch';
+  if(view!=='detail')document.title=(view==='home'?'':(view==='coverage'?t('coveragenav'):view==='insights'?t('insightshead'):view==='mine'?t('minehead'):view==='numbers'?t('numbershead'):view==='wanted'?t('wantedhead'):view==='rules'?t('ruleshead'):view==='worldbank'?t('worldbankhead'):view==='parliament'?t('parliamenthead'):view==='sources'?t('sourcehead'):t(view))+' | ')+'Tamil Nadu Data Watch';
   if(view==='home'){showHome();if(save)visit('/')}
+  else if(view==='mine'){loadMine();if(save)visit('/?view=mine')}
   else if(view==='coverage'){loadCoverage();if(save)visit('/?view=coverage')}
   else if(view==='districts'){loadDistrict();if(save)visit(placeUrl(currentPlace))}
   else if(view==='numbers'){loadNumbers();if(save)visit('/?view=numbers')}

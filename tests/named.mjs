@@ -1,0 +1,26 @@
+// Orders tied by an official subject, and the list of what was added or changed, on a real database in memory.
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {DatabaseSync} from 'node:sqlite';
+import {server,shared} from '../scripts/assemble.mjs';
+const db=new DatabaseSync(':memory:');for(const f of fs.readdirSync('drizzle').filter(f=>f.endsWith('.sql')).sort())db.exec(fs.readFileSync('drizzle/'+f,'utf8'));
+const stmt=(q,a=[])=>({bind:(...v)=>stmt(q,v),run:async()=>{const r=db.prepare(q).run(...a);return {meta:{rows_written:Number(r.changes)},results:[]}},all:async()=>({results:db.prepare(q).all(...a),meta:{}}),first:async()=>db.prepare(q).get(...a)??null});
+const env={DB:{prepare:q=>stmt(q),batch:async l=>{const out=[];for(const s of l)out.push(await s.all());return out}},ASSETS:{fetch:async()=>new Response('',{status:404})}};
+const w=await import('data:text/javascript;base64,'+Buffer.from('const PAGE="";\n'+shared()+server()+'\nexport{getRecord,buildCoverage};').toString('base64'));
+const day=n=>new Date(Date.now()-n*86400000).toISOString();
+const add=(id,key,title,date,dept='Revenue and Disaster Management',at=day(3),changed=at)=>{db.prepare("INSERT INTO records(id,grp,kind,ref,dept,title,date,source,go_key,added_at,changed_at,archive,origin) VALUES(?,'o','go',?,?,?,?,?,?,?,?,'','portal')").run(id,'G.O.('+key.split('-')[0]+') No.'+key.split('-')[1],dept,title,date,'https://cms.tn.gov.in/'+id+'.pdf',key,at,changed);db.prepare('INSERT INTO records_fts(rowid,ref,dept,title,go_ref) SELECT n,ref,dept,title,go_ref FROM records WHERE id=?').run(id)};
+add('old','ms-65-2020','Relief assistance to families - Orders issued','2020-03-02');
+add('amend','ms-90-2021','Relief assistance to families - Amendment to G.O.(Ms) No.65, Revenue and Disaster Management Department, dated 02.03.2020 - Issued','2021-05-01');
+add('alike','ms-91-2021','Relief assistance to families - Orders issued','2021-06-01');
+add('mention','ms-92-2021','Funds as per G.O.(Ms) No.65, Revenue Department, dated 02.03.2020 released','2021-07-01');
+add('other','ms-93-2021','Amendment to G.O.(Ms) No.65, Transport Department, dated 02.03.2020','2021-08-01','Transport');
+add('lost','ms-94-2021','Modification of G.O.(Ms) No.777, Revenue and Disaster Management Department, dated 05.06.2019','2021-09-01');
+const named=async id=>((await w.getRecord(env,id)).named||[]).map(x=>x.by+':'+(x.record?.id||x.ref));
+assert.deepEqual(await named('amend'),['this:old']);
+assert.deepEqual(await named('old'),['later:amend'],'a like title, a mere mention and another department are not ties');
+assert.deepEqual(await named('alike'),[]);assert.deepEqual(await named('mention'),[]);assert.deepEqual(await named('other'),[]);
+assert.deepEqual(await named('lost'),['this:G.O.(MS) No.777, 2019'],'an order that is not held is named, without a link');
+const fresh=day(5).slice(0,10);add('fresh','ms-1-2026','New order','2026-01-01','Transport',day(1));db.prepare('UPDATE records SET date=? WHERE id=?').run(fresh,'fresh');add('moved','ms-2-2019','Old order, corrected','2019-01-01','Transport',day(60),day(2));
+await w.buildCoverage(env,false,true);const d=JSON.parse(db.prepare("SELECT body FROM source_cache WHERE name='changes'").get().body),what=id=>d.results.filter(x=>x.id===id).map(x=>x.what).join();
+assert.equal(what('fresh'),'new');assert.equal(what('old'),'older','an old document found now is not called new');assert.equal(what('moved'),'changed');assert.ok(d.results.every(x=>x.at>=d.from));
+console.log('Named orders and changes checks passed');
