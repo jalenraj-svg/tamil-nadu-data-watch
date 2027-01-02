@@ -91,7 +91,10 @@ const JOBS={
     if(from<0&&j.stored)throw Error('Official list came back empty; earlier records kept');
     if(hash===j.hash)return {bytes:html.length,same:true};
     const p=parseGoPage(html,j.part,j.year);
-    if(!p.records.length&&(j.stored||p.listed||!/No Data Found for current Year/i.test(html)))throw Error('Official list empty or unreadable; earlier records kept (entries on page '+p.listed+', unreadable '+p.skipped+', list markup '+(from<0?'absent':'present')+'; '+html.length+' characters; the page says: '+(plain(html.replace(/<(script|style|head)\b[\s\S]*?<\/\1>/gi,' ')).split('Skip To Main Content').pop().trim().slice(0,500)||'nothing')+'; its markup: '+html.slice(Math.max(0,html.search(/Keyword/i))).replace(/\s+/g,' ').slice(0,700)+')');
+    // A year with no orders yet says so, or sends the visitor to the same department's list of another year.
+    const sent=html.match(/location\.href\s*=\s*['"]go\.php\?dep_id=([\w+/=]+)&year=([\w+/=]+)['"]/),un=v=>{try{return atob(v)}catch{return ''}};
+    const none=/No Data Found for current Year/i.test(html)||!!sent&&un(sent[1])===String(j.part)&&/^(19|20)\d\d$/.test(un(sent[2]))&&+un(sent[2])!==+j.year;
+    if(!p.records.length&&(j.stored||p.listed||!none))throw Error('Official list empty or unreadable; earlier records kept (entries on page '+p.listed+', unreadable '+p.skipped+', list markup '+(from<0?'absent':'present')+', '+html.length+' characters); its markup: '+html.slice(Math.max(0,html.search(/Keyword/i))).replace(/\s+/g,' ').slice(0,420));
     if(!p.skipped)for(const r of p.records)r.completeList=true;
     const stats=await storeRecords(env,p.records);let writes=stats.writes;
     const known=p.years.filter(y=>y!==j.year&&y<=thisYear());if(known.length)writes+=await addJobs(env,known.map(y=>['go:'+j.part+':'+y,'go',j.part,j.label,y,1,new Date().toISOString()]));

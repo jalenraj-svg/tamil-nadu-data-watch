@@ -46,7 +46,7 @@ async function runQueue(env){
     const before=writes,claim=await env.DB.prepare('UPDATE jobs SET tries=tries+1,error=?1 WHERE name=?2 AND error IS NOT ?1').bind(RUNNING,j.name).run();if(!written(claim))continue;writes+=written(claim);ran++;
     try{const r=await JOBS[j.kind](env,j);bytes+=r.bytes;writes+=r.writes||0;const due=r.due||(j.kind==='depts'?later(7*DAY):j.kind==='watch'?nextNight(15):nextDue(j.year));if(r.same)tally.pages_unchanged++;else if(r.stats){tally.pages_read++;for(const k of ['added','updated','unchanged','duplicates'])tally[k]+=r.stats[k];if(r.stats.added)got[j.kind]=(got[j.kind]||0)+r.stats.added}
       await (r.same?save('due=?,tries=0,error=NULL,done_at=?',due,now,j.name):save('due=?,tries=0,error=NULL,done_at=?,listed=?,stored=?,hash=?,note=?',due,now,r.listed,r.stored,r.hash||null,r.note?JSON.stringify(r.note):null,j.name));delete rest[server];if(due<=new Date().toISOString())waiting.add(j.name);report.push(j.name)} // asks to go on at once
-    catch(e){bytes+=50000;await save('due=?,error=?',backoff(j.tries),str(e.message).slice(0,1500)||'Failed',j.name);report.push(j.name+' failed');
+    catch(e){bytes+=50000;await save('due=?,error=?',backoff(j.tries),str(e.message).slice(0,600)||'Failed',j.name);report.push(j.name+' failed');
       // A page that came but could not be used is that list's own problem. No page at all is the server's: after two in a row, with nothing
       // read in between, it rests for 5 minutes, then 10, 20, 40 and at most 60.
       if(/earlier records kept|list layout|expected list/i.test(e.message))delete rest[server];else{down.add(server);const fails=(rest[server]?.fails||0)+1;rest[server]={fails,until:fails<2?'':later(Math.min(60,5*2**(fails-2))*60000)}}}
